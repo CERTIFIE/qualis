@@ -70,6 +70,16 @@ Useful options: `--issues` lists every issue, `--coverage coverage/lcov.info` an
 
 More: [Analyze a repository](https://certifie.github.io/qualis/usage.html) · [Command line](https://certifie.github.io/qualis/cli.html) · [Configuration](https://certifie.github.io/qualis/configuration.html) · [CI integration](https://certifie.github.io/qualis/ci.html)
 
+To run the tests before the analysis, list their commands in `qualis.config.json`; they run in the system shell from the project root, so any tool works:
+
+```json
+{
+  "tests": { "run": ["dotnet test --logger trx", "npm test"], "reports": ["**/*.trx", "reports/junit.xml"] }
+}
+```
+
+A failing command (for example, failing tests) is reported as a warning and the analysis goes on; the failed tests are counted from the reports. `--no-run-tests` skips the commands. More: [Coverage and tests](https://certifie.github.io/qualis/coverage-and-tests.html#run-the-tests-before-the-analysis)
+
 ## 3. Plugins
 
 The CLI comes with these plugins, installed and enabled by default:

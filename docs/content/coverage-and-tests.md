@@ -2,7 +2,32 @@
 title: Coverage and tests
 description: Import code coverage (LCOV, Cobertura) and test results (JUnit XML, TRX).
 ---
-Qualis does not run your tests: it reads the reports your test runner already produces. Configure them with `coverage.reports` and `tests.reports` (glob patterns) or with `--coverage` and `--tests`.
+Qualis reads the reports your test runner produces. Configure them with `coverage.reports` and `tests.reports` (glob patterns) or with `--coverage` and `--tests`. Qualis can also run the tests itself before the analysis, with the commands listed in [`tests.run`](#run-the-tests-before-the-analysis).
+
+## Run the tests before the analysis
+
+`tests.run` holds one command line, or a list of them, that `qualis analyze` runs before it reads any report. The commands are tool-agnostic: Qualis passes each one to the system shell (`/bin/sh` on Linux and macOS, `cmd.exe` on Windows), exactly as you would type it in a terminal, so any test runner works and the shell's syntax (`&&`, pipes, redirections, variables) is available.
+
+```json title="qualis.config.json"
+{
+  "tests": {
+    "run": [
+      "dotnet test --logger trx --collect \"XPlat Code Coverage\"",
+      "npm test -- --coverage"
+    ],
+    "reports": ["**/*.trx", "reports/junit.xml"]
+  },
+  "coverage": { "reports": ["**/coverage.cobertura.xml", "coverage/lcov.info"] }
+}
+```
+
+- The commands run in the project root (the folder being analyzed), one after the other, in the order listed. To stop at the first failure, write them as one command joined with `&&`.
+- Their output is shown on the terminal as it is written (on stderr, so stdout keeps only the summary), each preceded by `$ <command>`. `--quiet` hides it.
+- A command that fails, usually because some tests failed, does **not** stop the analysis: Qualis records a warning in the report's `diagnostics`, with the exit code and the last lines of output, runs the next commands and then reads the reports they wrote. Failed tests are counted from the reports and fail the default quality gate (`testFailures`), so the build still breaks for the right reason, and the report shows which tests failed. A program that cannot be found fails in the same way (exit code 127 with `/bin/sh`).
+- Running the tests first also refreshes what the analysis reads besides test and coverage reports: for example `dotnet test` builds the projects and rewrites their [build error logs](external-issues.html#net-build-error-logs).
+- After the commands, Qualis warns about each test or coverage report matched by the configuration that is older than the run: the commands did not rewrite it, so it may belong to an earlier run.
+
+`qualis analyze --no-run-tests` skips the commands, for example in a pipeline whose earlier step already ran the tests; `--run-tests <command>` (repeatable) replaces the list for one run.
 
 ## Coverage
 

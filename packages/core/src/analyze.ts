@@ -1,6 +1,6 @@
 import { compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import {
@@ -22,6 +22,7 @@ import {
   type Severity,
 } from "@qualis/schema";
 import { LineIndex, stripBom, type Logger, type LogLevel, type PluginFile } from "@qualis/plugin-api";
+import { runShellCommand } from "./commands.js";
 import { loadConfig, type ResolvedConfig } from "./config.js";
 import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } from "./coverage.js";
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
@@ -47,6 +48,7 @@ import { CORE_VERSION } from "./version.js";
 
 export type ProgressEvent =
   | { type: "plugins-loaded"; plugins: PluginInfo[] }
+  | { type: "command"; command: string; index: number; total: number }
   | { type: "files-discovered"; total: number }
   | { type: "file-analyzed"; path: string; done: number; total: number }
   | { type: "phase"; name: "external issues" | "duplication" | "coverage" | "tests" | "measures" };
@@ -61,6 +63,8 @@ export interface AnalyzeOptions {
     newCodeReference?: string | null;
     coverageReports?: string[];
     testReports?: string[];
+    /** Replaces `tests.run`; `[]` runs no command. */
+    testCommands?: string[];
     externalIssueReports?: string[];
     includeSources?: boolean;
   };
@@ -70,6 +74,8 @@ export interface AnalyzeOptions {
   strictPlugins?: boolean;
   log?: Logger;
   onProgress?: (event: ProgressEvent) => void;
+  /** Receives the output of the `tests.run` commands as they write it (default: discarded). */
+  onCommandOutput?: (chunk: string) => void;
 }
 
 const silentLogger: Logger = { log: () => undefined };
@@ -102,6 +108,16 @@ async function globReports(patterns: string[], baseDir: string): Promise<string[
   return [...new Set(found)].sort();
 }
 
+/** Reports that are older than `since` (ms), e.g. not rewritten by the `tests.run` commands. */
+async function olderThan(files: string[], since: number): Promise<string[]> {
+  const old: string[] = [];
+  // One second of tolerance for file systems with a coarse modification time.
+  for (const file of files) if ((await stat(file)).mtimeMs < since - 1000) old.push(file);
+  return old;
+}
+
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+
 function intersectSize(a: Set<number>, b: Set<number>): number {
   let n = 0;
   for (const x of a) if (b.has(x)) n++;
@@ -118,6 +134,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   if (o.newCodeReference !== undefined) config.newCodeReference = o.newCodeReference;
   if (o.coverageReports) config.coverageReports = o.coverageReports;
   if (o.testReports) config.testReports = o.testReports;
+  if (o.testCommands) config.testCommands = o.testCommands;
   if (o.externalIssueReports) config.externalIssues.reports = o.externalIssueReports;
   if (o.includeSources !== undefined) config.output.includeSources = o.includeSources;
   checkConditions(config.qualityGate.conditions);
@@ -134,6 +151,35 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       else log.log(level, `[${source}] ${message}`);
     },
   });
+
+  // Test commands: run first, so that the analysis reads the reports (and build logs) they write.
+  const commandsStarted = Date.now();
+  for (const [i, command] of config.testCommands.entries()) {
+    progress({ type: "command", command, index: i + 1, total: config.testCommands.length });
+    const result = await runShellCommand(command, { cwd: baseDir, ...(options.onCommandOutput && { onOutput: options.onCommandOutput }) });
+    if (result.error !== undefined) {
+      diag("error", "tests.run", `Cannot run "${command}": ${result.error}`);
+    } else if (result.exitCode !== 0) {
+      const how = result.signal ? `was ended by ${result.signal}` : `exited with code ${result.exitCode}`;
+      const last = result.tail.slice(-10);
+      diag(
+        "warning",
+        "tests.run",
+        `"${command}" ${how} after ${seconds(result.durationMs)}; the analysis goes on with the reports it wrote` +
+          (last.length > 0 ? `. Last output:\n${last.join("\n")}` : ""),
+      );
+    } else {
+      diag("info", "tests.run", `"${command}" succeeded in ${seconds(result.durationMs)}`);
+    }
+  }
+  const checkFreshness = async (files: string[], kind: string) => {
+    if (config.testCommands.length === 0) return;
+    const old = await olderThan(files, commandsStarted);
+    if (old.length > 0) {
+      const names = old.map((f) => toPosix(path.relative(baseDir, f))).join(", ");
+      diag("warning", "core", `${old.length} ${kind} report(s) were not rewritten by tests.run and may be stale: ${names}`);
+    }
+  };
 
   // Version control and new code.
   const vcs = await vcsInfo(baseDir);
@@ -425,6 +471,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     if (config.coverageReports.length > 0 && coverageFiles.length === 0) {
       diag("warning", "core", `No coverage report matches ${config.coverageReports.join(", ")}`);
     }
+    await checkFreshness(coverageFiles, "coverage");
     let coverage: CoverageData = new Map();
     if (coverageFiles.length > 0) {
       const imported = await importCoverage(coverageFiles, baseDir, projectFiles);
@@ -459,6 +506,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     if (config.testReports.length > 0 && testFiles.length === 0) {
       diag("warning", "core", `No test report matches ${config.testReports.join(", ")}`);
     }
+    await checkFreshness(testFiles, "test");
     const tests = testFiles.length > 0 ? await importTests(testFiles, baseDir) : null;
     for (const w of tests?.warnings ?? []) diag("warning", "core", w);
 

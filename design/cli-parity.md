@@ -620,6 +620,7 @@ Grouped by purpose. "Data" says what each command reads.
 | Multi-project question, `--as project\|solution`, `--projects <glob,...>` | [Section 7](#7-deep-dive-one-folder-several-projects). |
 | `--print compact\|show\|none` | What is printed after the analysis (default `compact`, the shared renderer). `--issues` stays. |
 | `--json` | Prints the `status` JSON of the new analysis on stdout (the report file is written as usual). |
+| `tests.run`, `--run-tests <command>`, `--no-run-tests` (exist) | Shell commands run from the project root before the analysis, to produce the test and coverage reports. Their output goes to stderr (never stdout, so `--json` stays parseable); a failing command is a diagnostic, not an error, and the analysis goes on. This is the one place where `analyze` runs project code: read commands never run `tests.run`. |
 
 Core changes: CI branch detection, `vcs.committedAt`, `vcs.untracked`, `vcs.path`, `analysis.ci`, `analysis.settings` ([10.1](#101-additive-changes-schema-110)); atomic writes; retention per branch ([10.1](#101-additive-changes-schema-110)).
 

@@ -140,3 +140,24 @@ describe("qualis analyze history", () => {
     }
   }, 120_000);
 });
+
+describe("qualis analyze tests.run", () => {
+  it("runs the test commands, streams their output to stderr and can skip them", async () => {
+    const out: string[] = [];
+    const err: string[] = [];
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => (out.push(String(chunk)), true));
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => (err.push(String(chunk)), true));
+    try {
+      const command = `${JSON.stringify(process.execPath)} -e "console.log('tests ran here')"`;
+      expect(await main(["analyze", root, "--no-fail", "--run-tests", command])).toBe(EXIT.ok);
+      expect(err.join("")).toContain(`$ ${command}`);
+      expect(err.join("")).toContain("tests ran here");
+      expect(out.join("")).not.toContain("tests ran here");
+      err.length = 0;
+      expect(await main(["analyze", root, "--no-fail", "--run-tests", command, "--no-run-tests"])).toBe(EXIT.ok);
+      expect(err.join("")).not.toContain("tests ran here");
+    } finally {
+      vi.restoreAllMocks();
+    }
+  }, 60_000);
+});

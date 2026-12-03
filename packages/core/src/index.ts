@@ -13,6 +13,7 @@ export {
   resolveConfig,
   type ResolvedConfig,
 } from "./config.js";
+export { runShellCommand, type CommandResult, type RunCommandOptions } from "./commands.js";
 export { coverageMeasures, importCoverage, parseCobertura, parseLcov, parseOpenCover } from "./coverage.js";
 export { detectDuplications, type CpdInput, type DuplicationResult } from "./duplication.js";
 export { externalRuleId, importExternalIssues, type ExternalFinding, type ExternalImport, type ExternalRuleInfo } from "./external.js";
