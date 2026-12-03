@@ -158,3 +158,29 @@ async function realFolder(rel: string): Promise<string> {
   const { realpath } = await import("node:fs/promises");
   return realpath(path.join(root, rel));
 }
+
+describe("folder analysed as a solution after being a project", () => {
+  it("reports the solution analysis only when solution.json is newer than the folder's own report", async () => {
+    const { utimes } = await import("node:fs/promises");
+    const mono = await project("mono", "mono");
+    await project("mono/a", "a");
+    await project("mono/b", "b");
+    const store = new ProjectStore({ dataDir, ttlMs: 0 });
+    await store.importFolder(mono);
+    expect((await store.folderStatus(mono)).solutionAnalysis).toBeUndefined();
+
+    const index = path.join(mono, ".qualis", "solution.json");
+    await put(index, { schemaVersion: "1.0.0", name: "Mono", members: [{ path: "a", key: "a", name: "A" }, { path: "b", key: "b", name: "B" }] });
+    const later = new Date(Date.now() + 60_000);
+    await utimes(index, later, later);
+    const status = await store.folderStatus(mono);
+    expect(status.imported?.key).toBe("mono");
+    expect(status.solutionAnalysis).toEqual({ name: "Mono", members: ["a", "b"] });
+
+    // Analysed again as one project: the report is the newer file.
+    const report = path.join(mono, ".qualis", "report.json");
+    const latest = new Date(Date.now() + 120_000);
+    await utimes(report, latest, latest);
+    expect((await store.folderStatus(mono)).solutionAnalysis).toBeUndefined();
+  });
+});
