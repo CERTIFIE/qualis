@@ -99,7 +99,7 @@ Without rule ids, the directive applies to every rule. Prefer listing the rule i
 
 | Field | Meaning |
 |---|---|
-| `coverage.reports` | Glob patterns of LCOV, Cobertura XML or OpenCover XML files. See [Coverage and tests](coverage-and-tests.html). |
+| `coverage.reports` | Glob patterns of LCOV, Cobertura XML, OpenCover XML, JaCoCo XML, Clover XML or Go coverage profile files. See [Coverage and tests](coverage-and-tests.html). |
 | `coverage.missingFiles` | `"uncovered"` (default) counts source files that no report mentions as not covered, for the languages present in the reports; `"ignore"` leaves them out. |
 | `coverage.exclude` | Files not expected to be covered, besides the test code (default: `*.d.ts` and `*.config.*` files). Replaces the default list. |
 | `tests.reports` | Glob patterns of JUnit XML or Visual Studio TRX files. |

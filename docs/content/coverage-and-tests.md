@@ -1,6 +1,6 @@
 ---
 title: Coverage and tests
-description: Import code coverage (LCOV, Cobertura) and test results (JUnit XML, TRX).
+description: Import code coverage (LCOV, Cobertura, OpenCover, JaCoCo, Clover, Go) and test results (JUnit XML, TRX).
 ---
 Qualis does not run your tests: it reads the reports your test runner already produces. Configure them with `coverage.reports` and `tests.reports` (glob patterns) or with `--coverage` and `--tests`.
 
@@ -11,14 +11,23 @@ Qualis does not run your tests: it reads the reports your test runner already pr
 | LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, many others |
 | Cobertura XML | coverlet / `dotnet test --collect "XPlat Code Coverage"`, Python coverage.py, many others |
 | OpenCover XML | coverlet with `Format=opencover`, OpenCover, AltCover |
+| JaCoCo XML (`jacoco.xml`) | JaCoCo with Maven (`jacoco:report`) or Gradle (`jacocoTestReport`, XML enabled), Kotlin and other JVM languages |
+| Clover XML (`clover.xml`) | PHPUnit (`--coverage-clover`), OpenClover, Istanbul / Jest (`clover` reporter) |
+| Go coverage profile | `go test -coverprofile=coverage.out ./...` |
 
 The format is detected from the content. Paths in the report are matched with the analyzed files relative to the project root, to the report folder or to the `<source>` roots of a Cobertura file; reports produced in another folder or container are matched by a unique path suffix. Files of the report that do not match are counted in a warning.
 
+- **JaCoCo** names files by package and source file (`com/example/Cart.java`), without the source folder: Qualis matches them with the unique analyzed file whose path ends that way (for example `src/main/java/com/example/Cart.java`).
+- **Go** profiles name files by import path (`example.com/shop/internal/cart/cart.go`): Qualis reads the `module` line of the `go.mod` files above the analyzed `.go` files and maps the path into that module's folder, so repositories with several modules work too. Without a matching `go.mod` the path is matched by suffix. Files outside a module (`_/abs/path/file.go`) are read as absolute paths.
+- **Clover** files are matched by their `path` attribute (absolute in most reports).
+
+Coverage counts only for analyzed files, so Java, Kotlin, PHP or Go coverage needs a [plugin](plugins.html) for that language.
+
 | Measure | Definition |
 |---|---|
-| Lines to cover | Lines the report lists as executable (LCOV `DA` records, Cobertura lines, OpenCover sequence points). A line that only has branch records counts its conditions, not itself, as SonarQube does: Vitest's V8 coverage writes such records on JSX lines. |
+| Lines to cover | Lines the report lists as executable (LCOV `DA` records, Cobertura lines, OpenCover sequence points, JaCoCo lines with instructions, Clover `stmt` lines, lines of Go blocks with statements). A line that only has branch records counts its conditions, not itself, as SonarQube does: Vitest's V8 coverage writes such records on JSX lines. |
 | Line coverage | Covered lines ÷ lines to cover × 100. |
-| Branch coverage | Covered conditions ÷ conditions to cover × 100 (from LCOV `BRDA` records, Cobertura `condition-coverage` or OpenCover branch points). |
+| Branch coverage | Covered conditions ÷ conditions to cover × 100 (from LCOV `BRDA` records, Cobertura `condition-coverage`, OpenCover branch points, JaCoCo `mb`/`cb` counters or Clover `cond` lines). Go profiles have no branch data. |
 | Coverage | (covered lines + covered conditions) ÷ (lines to cover + conditions to cover) × 100. |
 
 ### Files missing from the reports
@@ -31,6 +40,12 @@ Test runners usually report only the files the tests loaded: a page or module th
 Test code ([`tests.sources`](configuration.html#test-code)) is never expected to be covered: it is left out of the reports and of the missing files. Other files are excluded with `coverage.exclude`; the default list holds `**/*.d.ts` and `**/*.config.{js,cjs,mjs,ts,cts,mts}`. Setting `coverage.exclude` replaces this list.
 
 OpenCover reports count *sequence points* (statements) rather than lines: Qualis marks every line a sequence point spans with its visit count, and counts each branch point as one condition of its line. Generated files (for example the `obj/` output of source generators) are not part of the analysis, so they are left out of the totals; this is why the coverage can differ slightly from the summary written in the OpenCover file.
+
+JaCoCo measures bytecode instructions: a line is covered when at least one of its instructions ran (`ci` > 0), and each of its branches (`mb` + `cb`) is a condition, as in SonarQube.
+
+A Go profile is a list of blocks with a statement count and an execution count: every line a block spans gets its count, so a line is covered when any block on it ran. Blocks without statements are skipped. Profiles merged from several runs may repeat blocks; their counts add up.
+
+Clover reports differ by tool. OpenClover writes one `cond` line per branch with how often it was true and false: Qualis counts two conditions, each covered when its count is above zero. Istanbul (Jest's default `clover.xml`) writes on a `cond` line the covered (`truecount`) and uncovered (`falsecount`) branches of the line, and Qualis counts them as such; the two are told apart because Istanbul also writes the line's `count`. `method` lines mark declarations and are not lines to cover, as in LCOV. Jest writes both `clover.xml` and `lcov.info` by default: import one of them.
 
 The report keeps, for every file, the covered, uncovered and partially covered lines, so viewers can colour the source.
 

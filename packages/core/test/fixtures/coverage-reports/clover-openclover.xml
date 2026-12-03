@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1764770000000" clover="4.5.2">
+  <project timestamp="1764770000000" name="shop">
+    <metrics statements="4" coveredstatements="3" conditionals="4" coveredconditionals="3"/>
+    <package name="com.example.shop">
+      <file name="Cart.java" path="/build/shop/src/main/java/com/example/shop/Cart.java">
+        <line num="5" type="method" signature="add(int) : void" count="3"/>
+        <line num="6" type="stmt" count="3"/>
+        <line num="6" type="cond" truecount="2" falsecount="1"/>
+        <line num="7" type="stmt" count="0"/>
+        <line num="8" type="cond" truecount="0" falsecount="4"/>
+        <line num="8" type="stmt" count="4"/>
+      </file>
+    </package>
+  </project>
+  <testproject timestamp="1764770000000" name="shop tests"><metrics statements="0"/></testproject>
+</coverage>

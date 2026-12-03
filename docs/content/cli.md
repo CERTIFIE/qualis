@@ -21,7 +21,7 @@ The results always go to the project's `.qualis/` folder (or `--output`): `repor
 | `-f, --format <list>` | Comma-separated formats: `json`, `sarif`. |
 | `--new-code <ref>` | Git reference new code is compared with. |
 | `--no-new-code` | Disable new-code detection. |
-| `--coverage <glob>` | Coverage report (LCOV, Cobertura or OpenCover). Repeatable. |
+| `--coverage <glob>` | Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profile). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
 | `--include-sources` | Embed file contents in the report (only needed for viewers without access to the project folder). |
