@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -140,6 +140,35 @@ describe("analyze (end to end)", () => {
     expect(written.map((w) => path.basename(w))).toEqual(["report.json", "report.sarif"]);
     const sarif = JSON.parse(readFileSync(path.join(out, "report.sarif"), "utf8")) as ReturnType<typeof toSarif> & { runs: { results: unknown[] }[] };
     expect(sarif.runs[0]!.results.length).toBe(report.issues.length);
+    expect(readdirSync(out).filter((f) => f.endsWith(".tmp"))).toEqual([]);
+  });
+
+  it("gives GitHub code scanning what it needs in SARIF: base ids, repository paths, security severity", () => {
+    type Sarif = {
+      runs: {
+        originalUriBaseIds: Record<string, unknown>;
+        tool: { driver: { rules: { id: string; properties: { tags: string[]; "security-severity"?: string } }[] } };
+        results: { ruleId: string; locations: { physicalLocation: { artifactLocation: { uri: string; uriBaseId: string } } }[] }[];
+      }[];
+    };
+    const sarif = toSarif(report) as Sarif;
+    const run = sarif.runs[0]!;
+    expect(Object.keys(run.originalUriBaseIds)).toEqual(["%SRCROOT%"]);
+    const evalRule = run.tool.driver.rules.find((r) => r.id === "typescript:no-eval")!;
+    expect(evalRule.properties["security-severity"]).toBe("9.0");
+    expect(evalRule.properties.tags).toContain("security");
+    const smell = run.tool.driver.rules.find((r) => !r.properties.tags.includes("security"));
+    if (smell) expect(smell.properties["security-severity"]).toBeUndefined();
+    expect(report.analysis.vcs?.projectPath).toBe("");
+    expect(report.analysis.parameters).toEqual({
+      ratings: { developmentCostMinutesPerLine: 30, maintainabilityThresholds: [5, 10, 20, 50] },
+      duplication: { enabled: true, minTokens: 60, minLines: 10 },
+      coverage: { missingFiles: "uncovered" },
+    });
+    expect(run.results.find((r) => r.ruleId === "typescript:no-eval")!.locations[0]!.physicalLocation.artifactLocation).toEqual({ uri: "src/run.ts", uriBaseId: "%SRCROOT%" });
+    // A project in a subfolder of the repository: paths from the repository root.
+    const nested = toSarif({ ...report, analysis: { ...report.analysis, vcs: { ...report.analysis.vcs!, projectPath: "apps/web" } } }) as Sarif;
+    expect(nested.runs[0]!.results[0]!.locations[0]!.physicalLocation.artifactLocation.uri).toMatch(/^apps\/web\/(src|config)\//);
   });
 });
 

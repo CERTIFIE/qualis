@@ -35,11 +35,13 @@ export async function vcsInfo(cwd: string): Promise<VcsInfo | null> {
   const revision = await tryGit(cwd, ["rev-parse", "HEAD"]);
   const branch = await tryGit(cwd, ["rev-parse", "--abbrev-ref", "HEAD"]);
   const status = await tryGit(cwd, ["status", "--porcelain", "--untracked-files=no"]);
+  const prefix = await tryGit(cwd, ["rev-parse", "--show-prefix"]);
   return {
     type: "git",
     revision,
     branch: branch && branch !== "HEAD" ? branch : null,
     dirty: Boolean(status),
+    ...(prefix !== null && { projectPath: prefix.replace(/\/+$/, "") }),
   };
 }
 

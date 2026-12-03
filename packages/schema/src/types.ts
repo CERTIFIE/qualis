@@ -580,6 +580,8 @@ export interface VcsInfo {
   branch: string | null;
   /** True when the working tree has uncommitted changes. */
   dirty: boolean;
+  /** Folder of the project relative to the root of the work tree, with forward slashes (`""` at the root). */
+  projectPath?: string;
 }
 
 export interface NewCodeInfo {
@@ -587,6 +589,13 @@ export interface NewCodeInfo {
   reference: string;
   /** Commit the diff was computed against (merge base). */
   baseRevision: string;
+}
+
+/** Settings the measures and ratings of an analysis depend on. */
+export interface AnalysisParameters {
+  ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
+  duplication: { enabled: boolean; minTokens: number; minLines: number };
+  coverage: { missingFiles: "uncovered" | "ignore" };
 }
 
 /** Why an analysis has no new code. */
@@ -614,6 +623,8 @@ export interface Report {
     newCode: NewCodeInfo | null;
     /** Set when `newCode` is null: why. */
     newCodeStatus?: NewCodeStatus;
+    /** The settings the measures and ratings were computed with, so that a reader can reproduce them. */
+    parameters?: AnalysisParameters;
   };
   qualityGate: QualityGateResult;
   measures: {

@@ -1,6 +1,6 @@
 import { compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import {
@@ -693,6 +693,11 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
         vcs,
         newCode: baseline ? { reference: baseline.reference, baseRevision: baseline.baseRevision } : null,
         ...(newCodeStatus && { newCodeStatus }),
+        parameters: {
+          ratings: { ...config.ratings, maintainabilityThresholds: [...config.ratings.maintainabilityThresholds] },
+          duplication: { enabled: config.duplication.enabled, minTokens: config.duplication.minTokens, minLines: config.duplication.minLines },
+          coverage: { missingFiles: config.coverageMissingFiles },
+        },
       },
       qualityGate,
       measures: { overall, newCode },
@@ -834,6 +839,18 @@ function buildFile(
   };
 }
 
+/** Writes a file through a temporary file and a rename, so that readers (the UI polls report.json) never see half of it. */
+async function writeAtomic(file: string, content: string): Promise<void> {
+  const temp = `${file}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`;
+  try {
+    await writeFile(temp, content);
+    await rename(temp, file);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
+}
+
 /**
  * Writes the report (and SARIF if requested) to the output directory, and keeps
  * a copy in `history/` pruned to the newest `history` analyses. Returns the written paths.
@@ -848,14 +865,14 @@ export async function writeReport(
   const written: string[] = [];
   if (formats.includes("json")) {
     const file = path.join(outputDir, "report.json");
-    await writeFile(file, JSON.stringify(report, null, 2) + "\n");
+    await writeAtomic(file, JSON.stringify(report, null, 2) + "\n");
     written.push(file);
   }
   if (history > 0) {
     const dir = path.join(outputDir, "history");
     await mkdir(dir, { recursive: true });
     const file = path.join(dir, `${report.analysis.finishedAt.replace(/[-:.]/g, "")}.json`);
-    await writeFile(file, JSON.stringify(report) + "\n");
+    await writeAtomic(file, JSON.stringify(report) + "\n");
     written.push(file);
     // Timestamped names sort chronologically.
     const kept = (await readdir(dir)).filter((f) => /^\d{8}T\d{6,9}Z\.json$/.test(f)).sort();
@@ -863,7 +880,7 @@ export async function writeReport(
   }
   if (formats.includes("sarif")) {
     const file = path.join(outputDir, "report.sarif");
-    await writeFile(file, JSON.stringify(toSarif(report), null, 2) + "\n");
+    await writeAtomic(file, JSON.stringify(toSarif(report), null, 2) + "\n");
     written.push(file);
   }
   return written;

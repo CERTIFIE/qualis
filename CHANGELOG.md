@@ -18,6 +18,9 @@ uses [Semantic Versioning](https://semver.org/).
   the type-aware rules that report values typed `any` (`ts-no-unsafe-*` and
   similar), which otherwise flood the report with false positives; option
   `dependencyCheck: false` turns the check off.
+- `analysis.parameters` in the report: the rating, duplication and coverage
+  settings the measures were computed with, so that they can be reproduced.
+- `analysis.vcs.projectPath`: folder of the project in the git work tree.
 
 ### Fixed
 
@@ -28,6 +31,12 @@ uses [Semantic Versioning](https://semver.org/).
 - A coverage or test report given with `--coverage` or `--tests` that matches
   no file stops the analysis (exit code 2); coverage reports that name none of
   the analysed files give a warning.
+- SARIF for GitHub code scanning: `originalUriBaseIds` is declared, file paths
+  are relative to the repository root also for a project in a subfolder (they
+  were relative to the project), and vulnerabilities and security hotspots carry
+  `security-severity` and the `security` tag, so alerts are ranked.
+- Reports are written atomically (temporary file and rename): the UI, which
+  polls `report.json`, never reads half a report.
 
 ## [1.0.0] - 2026-11-23
 
