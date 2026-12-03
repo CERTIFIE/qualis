@@ -1,5 +1,6 @@
-import { readdir, realpath, stat } from "node:fs/promises";
+import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
+import type { SolutionIndex } from "@qualis/schema";
 
 // Server-side folder browser for "Import project": lists directories below QUALIS_BROWSE_ROOT only.
 // Every path is resolved with realpath, so `..` segments and symbolic links cannot escape the root.
@@ -163,4 +164,25 @@ export async function discoverProjects(root: string, folder: string, options: Di
     level = next;
   }
   return out.sort((a, b) => (a.rel === "" ? -1 : b.rel === "" ? 1 : a.rel.localeCompare(b.rel)));
+}
+
+/**
+ * The `.qualis/solution.json` a solution analysis writes in its root folder (`qualis analyze` on a folder with
+ * several projects); null when there is none. It names the solution and lists its members.
+ */
+export async function readSolutionIndex(folder: string): Promise<SolutionIndex | null> {
+  try {
+    const data = JSON.parse(await readFile(path.join(/*turbopackIgnore: true*/ folder, ".qualis", "solution.json"), "utf8")) as Partial<SolutionIndex>;
+    if (typeof data.name !== "string" || !Array.isArray(data.members)) return null;
+    return { schemaVersion: String(data.schemaVersion ?? "1.0.0"), name: data.name, members: data.members.filter((m) => m && typeof m.path === "string") };
+  } catch {
+    return null;
+  }
+}
+
+/** The discovered projects that a solution index lists (all of them without an index). */
+export function membersOf(found: DiscoveredProject[], index: SolutionIndex | null): DiscoveredProject[] {
+  if (!index) return found;
+  const paths = new Set(index.members.map((m) => m.path));
+  return found.filter((d) => d.rel !== "" && paths.has(d.rel));
 }

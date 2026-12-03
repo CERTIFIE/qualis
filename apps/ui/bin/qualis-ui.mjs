@@ -28,8 +28,8 @@ Options:
       --open                 Open the browser
   -V, --version              Print the version
 
-The folder is imported if it contains analyses (.qualis/report.json, written by qualis analyze), or projects with
-analyses in its subfolders. Stop the UI with Ctrl+C.
+The folder is imported as a project if it contains analyses (.qualis/report.json, written by qualis analyze), or as
+a solution if it was analysed as one or has projects with analyses in its subfolders. Stop the UI with Ctrl+C.
 `;
 
 const [command, ...rest] = process.argv.slice(2);
@@ -114,7 +114,10 @@ async function importFolder(base, dir) {
     return response.json().catch(() => ({}));
   };
   try {
-    const project = await post("/api/projects", { path: dir });
+    // A folder analysed as a solution (qualis analyze --as solution) has .qualis/solution.json and no report of its
+    // own: it is imported as a solution, like a folder whose projects are only in subfolders.
+    const isSolution = existsSync(path.join(dir, ".qualis", "solution.json")) && !existsSync(path.join(dir, ".qualis", "report.json"));
+    const project = isSolution ? { status: "solution" } : await post("/api/projects", { path: dir });
     if (project.status === "imported" || project.status === "linked" || project.status === "already") {
       if (project.status !== "already") console.log(`\nImported project ${project.name} from ${dir}`);
       return `/p/${encodeURIComponent(project.key)}`;
@@ -123,7 +126,7 @@ async function importFolder(base, dir) {
       console.log(`\n${dir} has the analyses of project ${project.key}, already imported from ${project.folder}.`);
       return "/";
     }
-    const solution = await post("/api/solutions/import", { path: dir, name: path.basename(dir) });
+    const solution = await post("/api/solutions/import", { path: dir });
     if (solution.status === "imported" || solution.status === "updated") {
       console.log(`\nImported ${solution.projects} project(s) of ${dir} as solution ${solution.name}`);
       return `/s/${encodeURIComponent(solution.id)}`;

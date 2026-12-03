@@ -20,6 +20,17 @@ Qualis reads `qualis.config.json` (or `.qualis.json`) from the project root. Eve
 }
 ```
 
+## Several projects
+
+In a folder that contains several projects (a monorepo with workspaces, a .NET solution with several `.csproj`), the root's file says how to analyse it. See [Several projects in one folder](several-projects.html).
+
+| Field | Meaning |
+|---|---|
+| `layout` | `"project"`: one report for the whole folder. `"solution"`: one report per detected project. |
+| `solution.name` | Solution name (default: the `.sln`, the root `package.json` name, or the folder name). |
+| `solution.projects` | Member folders or globs relative to the root (`packages/*`, `!packages/docs`); default: the detected projects. A `solution` section implies `"layout": "solution"`. |
+| `extends` | `false` in a member's file: ignore the root's settings. Otherwise a member uses the root's configuration overridden by its own. |
+
 ## Files
 
 | Field | Default | Meaning |

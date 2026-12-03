@@ -8,7 +8,9 @@ The CLI exits with a code a pipeline can act on:
 |---|---|
 | `0` | The quality gate passed, or `--no-fail` was given. |
 | `1` | The quality gate failed. |
-| `2` | The analysis could not run (invalid configuration, plugin failure, missing reference). |
+| `2` | The analysis could not run (invalid configuration, plugin failure, missing reference), or the folder contains several projects and neither the configuration nor `--as` says how to analyse it. |
+
+A monorepo or a .NET solution with several projects needs its choice committed in `qualis.config.json` (`"layout": "project"` or a `solution` section, as `qualis init` writes it), or `--as project|solution` in the pipeline: CI cannot answer the question a terminal asks. See [Several projects in one folder](several-projects.html).
 
 New code is detected automatically on pull requests: Qualis reads the target branch from `GITHUB_BASE_REF` (GitHub Actions), `SYSTEM_PULLREQUEST_TARGETBRANCH` (Azure DevOps) or `CI_MERGE_REQUEST_TARGET_BRANCH_NAME` (GitLab). The pipeline must fetch enough history for `git merge-base` to find the common ancestor.
 

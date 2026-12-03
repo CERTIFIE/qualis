@@ -22,6 +22,37 @@
         }
       }
     },
+    "extends": {
+      "const": false,
+      "description": "false in a solution member's file: ignore the settings of the solution's root configuration."
+    },
+    "layout": {
+      "enum": [
+        "project",
+        "solution"
+      ],
+      "description": "Root folder only: how a folder that contains several projects is analysed. `project`: one report for the whole folder; `solution`: one report per project (see `solution`)."
+    },
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Root folder only: analyse the folder as a solution, one report per project. Implies layout \"solution\".",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Solution name (default: the folder name)."
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Member folders relative to this file, globs allowed (packages/*); a leading ! excludes. Default: the projects Qualis detects."
+        }
+      }
+    },
     "include": {
       "type": "array",
       "items": {
