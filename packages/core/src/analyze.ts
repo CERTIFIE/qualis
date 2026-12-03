@@ -23,7 +23,7 @@ import {
 } from "@qualis/schema";
 import { LineIndex, stripBom, type Logger, type LogLevel, type PluginFile } from "@qualis/plugin-api";
 import { runShellCommand } from "./commands.js";
-import { loadConfig, type ResolvedConfig } from "./config.js";
+import { loadConfig, type ParentConfig, type ResolvedConfig } from "./config.js";
 import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } from "./coverage.js";
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
 import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReportInput, type ExternalRuleInfo } from "./external.js";
@@ -70,6 +70,8 @@ export interface AnalyzeOptions {
   };
   /** Extra directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
+  /** Solution root whose configuration this project inherits (default: looked up in the parent folders; null: none). */
+  parentConfig?: ParentConfig | null;
   /** Validate in-process plugin results against the schema (slower; process plugins are always validated). */
   strictPlugins?: boolean;
   log?: Logger;
@@ -129,7 +131,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   const started = new Date();
   const log = options.log ?? silentLogger;
   const progress = options.onProgress ?? (() => undefined);
-  const config: ResolvedConfig = loadConfig(options.baseDir, options.configFile);
+  const config: ResolvedConfig = loadConfig(options.baseDir, options.configFile, { ...(options.parentConfig !== undefined && { parent: options.parentConfig }) });
   const o = options.overrides ?? {};
   if (o.newCodeReference !== undefined) config.newCodeReference = o.newCodeReference;
   if (o.coverageReports) config.coverageReports = o.coverageReports;

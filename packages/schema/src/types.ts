@@ -239,6 +239,8 @@ export interface FileAnalysis {
 // ---------------------------------------------------------------------------
 
 export const REPORT_SCHEMA_VERSION = "1.0.0";
+/** Version of the solution index format (`.qualis/solution.json`). */
+export const SOLUTION_SCHEMA_VERSION = "1.0.0";
 
 export interface PluginInfo {
   id: string;
@@ -697,6 +699,17 @@ export type RuleSetting =
 export interface QualisConfig {
   $schema?: string;
   project?: { key?: string; name?: string };
+  /** `false` in a solution member's file: ignore the settings of the solution's root configuration. */
+  extends?: false;
+  /** Root folder only: how a folder that contains several projects is analysed. */
+  layout?: "project" | "solution";
+  /** Root folder only: analyse the folder as a solution, one report per project (implies `layout: "solution"`). */
+  solution?: {
+    /** Default: the folder name. */
+    name?: string;
+    /** Member folders relative to this file; globs allowed, a leading `!` excludes. Default: the detected projects. */
+    projects?: string[];
+  };
   /** Glob patterns of files to analyse, relative to the project root. */
   include?: string[];
   /** Glob patterns of files to skip. */
@@ -755,4 +768,21 @@ export interface QualisConfig {
     /** Analyses kept in `<dir>/history`, the latest included (default 20; 0 disables the history). */
     history?: number;
   };
+}
+
+/** `.qualis/solution.json`: written in the root folder of a solution analysis; declares membership only. */
+export interface SolutionIndex {
+  $schema?: string;
+  schemaVersion: string;
+  name: string;
+  /** When the solution was last analysed from its root. */
+  analyzedAt?: string;
+  members: Array<{
+    /** Relative to the solution root, forward slashes. */
+    path: string;
+    key: string;
+    name: string;
+    /** The member's latest report, relative to the solution root. */
+    report?: string;
+  }>;
 }

@@ -14,8 +14,12 @@ Analyzes the project in `dir` (default: the current directory), writes the repor
 
 The results always go to the project's `.qualis/` folder (or `--output`): `report.json` is the latest analysis and `history/` keeps a timestamped copy of each recent analysis, the latest included. This folder is what the [Qualis UI](web-ui.html) imports. Add `.qualis/` to the project's `.gitignore`.
 
+When `dir` contains several projects (workspaces, several `.csproj`) and the configuration does not say how to analyse it, `analyze` asks in a terminal and exits with 2 in CI: see [Several projects in one folder](several-projects.html). Analysed as a solution, each project gets its own `.qualis/` and the root gets `.qualis/solution.json`.
+
 | Option | Meaning |
 |---|---|
+| `--as project\|solution` | One report for the whole folder, or one report per project. Overrides `layout`/`solution` of the configuration for this run. |
+| `--projects <globs>` | The solution's projects, comma-separated folders or globs (`packages/*,!packages/docs`). Implies `--as solution`. |
 | `-c, --config <file>` | Configuration file (default: `qualis.config.json` in `dir`). |
 | `-o, --output <dir>` | Output directory (default: `output.dir`, `.qualis`). |
 | `-f, --format <list>` | Comma-separated formats: `json`, `sarif`. |
@@ -44,6 +48,8 @@ qualis analyze --coverage "**/coverage.opencover.xml" --tests "**/*.trx"
 qualis analyze --run-tests "npm test" --tests reports/junit.xml   # run the tests first
 qualis analyze --new-code origin/main            # new code since the merge base with origin/main
 qualis analyze --no-fail --quiet                 # write the report, never fail the build
+qualis analyze --as solution                     # a monorepo: one report per project
+qualis analyze --projects "packages/*"           # only the packages, as a solution
 ```
 
 ## qualis rules
@@ -57,10 +63,10 @@ Lists the rules of the configured plugins with their type, effective severity an
 ## qualis init
 
 ```bash
-qualis init [dir]
+qualis init [dir] [--as project|solution] [--projects <globs>]
 ```
 
-Writes a `qualis.config.json` with the default quality gate and common report locations. It does not overwrite an existing file.
+Writes a `qualis.config.json` with the default quality gate and common report locations. It does not overwrite an existing file. When the folder contains several projects it asks the [project/solution question](several-projects.html#the-question) in a terminal and writes the answer; `--as` and `--projects` answer it on the command line.
 
 ## qualis validate
 
@@ -74,6 +80,8 @@ Checks a report against the published schema. Useful when you write your own too
 
 The argument is optional and can be a report file or a folder (default: the current folder). In a folder, Qualis uses `report.json` if the folder contains one, otherwise `report.json` in the output folder: `output.dir` of the folder's `qualis.config.json` (or the file given with `--config`), then `.qualis`. When no report is found, the command says where it looked and exits with `2`.
 
+On the root of a [solution](several-projects.html) (a folder with `.qualis/solution.json` and no report of its own, or configured as a solution), `validate` checks `solution.json` and every project's latest report, and exits with `2` when one is missing or invalid.
+
 ## qualis result
 
 ```bash
@@ -82,7 +90,7 @@ qualis result path/to/project
 qualis result --json
 ```
 
-Prints the result of the latest analysis without running it again: the quality gate with its conditions and the same summary as `qualis analyze`. It finds the report like `qualis validate`.
+Prints the result of the latest analysis without running it again: the quality gate with its conditions and the same summary as `qualis analyze`. It finds the report like `qualis validate`. On the root of a [solution](several-projects.html) it prints the solution summary from every project's latest report (with `--json`, one entry per project); it exits with `1` when a project's gate failed and `2` when a project has no report.
 
 | Option | Effect |
 |---|---|
@@ -95,4 +103,4 @@ It exits with `1` when the quality gate of the analysis failed, so a CI step can
 
 ## Exit codes
 
-`0` the gate passed (or `--no-fail`), `1` the gate failed, `2` an error occurred.
+`0` the gate passed (or `--no-fail`), `1` the gate failed, `2` an error occurred. For a solution: `1` when any project's gate failed, `2` when a project could not be analysed, or when the folder contains several projects and nothing says how to analyse it.

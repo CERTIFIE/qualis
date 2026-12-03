@@ -1,7 +1,7 @@
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import type { Ratings, Report } from "@qualis/schema";
-import { discoverProjects, inspectQualis, type QualisFolder } from "./browse";
+import { discoverProjects, inspectQualis, membersOf, readSolutionIndex, type QualisFolder } from "./browse";
 import { isSafeKey, Registry, type RegisteredProject, type RegisteredSolution } from "./registry";
 import type { Member } from "./solutions";
 import { parseReport } from "./validate";
@@ -302,7 +302,9 @@ export class ProjectStore {
   async importSolution(root: string, input: string, name: string, include?: string[]): Promise<SolutionImportResult> {
     if (await this.isRoot(root, input)) return { status: "root" };
     const folder = await realpath(input).catch(() => input);
-    const found = await discoverProjects(root, folder);
+    // A folder analysed as a solution says which projects it groups, and its name.
+    const index = await readSolutionIndex(folder);
+    const found = membersOf(await discoverProjects(root, folder), index);
     if (!found.length) return { status: "none" };
     const wanted = include ? new Set(await Promise.all(include.map((p) => realpath(p).catch(() => p)))) : null;
     const chosen = wanted ? found.filter((d) => wanted.has(d.path)) : found;
@@ -321,7 +323,7 @@ export class ProjectStore {
       id = existing.id;
       solutionName = existing.name;
     } else {
-      const created = await this.registry.addSolution({ name: name.trim() || path.basename(folder), folder, projects: keys });
+      const created = await this.registry.addSolution({ name: name.trim() || index?.name || path.basename(folder), folder, projects: keys });
       id = created.id;
       solutionName = created.name;
     }
@@ -334,7 +336,7 @@ export class ProjectStore {
     const solution = await this.registry.solution(id);
     if (!solution) return { status: "not-found" };
     if (!solution.folder) return { status: "manual" };
-    const found = await discoverProjects(root, solution.folder);
+    const found = membersOf(await discoverProjects(root, solution.folder), await readSolutionIndex(solution.folder));
     if (!found.length) return { status: "missing" };
     let added = 0;
     for (const d of found) {
