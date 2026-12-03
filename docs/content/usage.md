@@ -123,7 +123,7 @@ dotnet test --logger trx --collect "XPlat Code Coverage;Format=opencover"
 qualis analyze --coverage "**/coverage.opencover.xml" --tests "**/*.trx"
 ```
 
-Coverage reports may be LCOV, Cobertura or OpenCover; test reports JUnit XML or TRX. `--coverage` and `--tests` are repeatable and accept glob patterns; put them in `qualis.config.json` to avoid repeating them. Source files missing from the coverage report count as uncovered: see [Coverage and tests](coverage-and-tests.html).
+Coverage reports may be LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profiles; test reports JUnit XML or TRX. `--coverage` and `--tests` are repeatable and accept glob patterns; put them in `qualis.config.json` to avoid repeating them. Source files missing from the coverage report count as uncovered: see [Coverage and tests](coverage-and-tests.html).
 
 ## Compare with a branch
 

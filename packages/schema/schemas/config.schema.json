@@ -193,7 +193,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Glob patterns of LCOV, Cobertura XML or OpenCover XML reports."
+          "description": "Glob patterns of coverage reports: LCOV, Cobertura XML, OpenCover XML, JaCoCo XML, Clover XML or Go coverage profiles."
         },
         "missingFiles": {
           "enum": [

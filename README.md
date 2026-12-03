@@ -32,6 +32,8 @@ your repository ──► qualis analyze ──► results in the terminal
                                   └──► .qualis/report.json ──► Qualis UI, or your own site and tools
 ```
 
+Coverage is imported from LCOV, Cobertura, OpenCover, JaCoCo, Clover and Go coverage profiles, test results from JUnit XML and TRX: see [Coverage and tests](https://certifie.github.io/qualis/coverage-and-tests.html).
+
 ## 1. Install the CLI
 
 You need **Node.js 20.19** or later and **git**. The **.NET SDK 10** is optional: it enables the Microsoft analyzers for C#.

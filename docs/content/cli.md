@@ -25,7 +25,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `-f, --format <list>` | Comma-separated formats: `json`, `sarif`. |
 | `--new-code <ref>` | Git reference new code is compared with. |
 | `--no-new-code` | Disable new-code detection. |
-| `--coverage <glob>` | Coverage report (LCOV, Cobertura or OpenCover). Repeatable. |
+| `--coverage <glob>` | Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profile). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
 | `--run-tests <command>` | Command run in the system shell before the analysis, typically to produce the test and coverage reports. Replaces `tests.run` of the configuration. Repeatable. |
 | `--no-run-tests` | Do not run the `tests.run` commands. |

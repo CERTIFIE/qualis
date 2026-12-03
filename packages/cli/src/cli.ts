@@ -55,7 +55,7 @@ Options for analyze:
   -f, --format <list>        Comma-separated output formats: json, sarif (default: json)
       --new-code <ref>       Git reference new code is compared with (default: auto)
       --no-new-code          Disable new-code detection
-      --coverage <glob>      Coverage report (LCOV, Cobertura or OpenCover); repeatable
+      --coverage <glob>      Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go); repeatable
       --tests <glob>         Test report (JUnit XML or TRX); repeatable
       --run-tests <command>  Shell command run before the analysis, replaces
                              tests.run of the configuration; repeatable
@@ -244,7 +244,7 @@ async function runInit(args: string[]): Promise<number> {
     $schema: "./node_modules/@qualis/schema/schemas/config.schema.json",
     project: { name: path.basename(baseDir) },
     exclude: [],
-    coverage: { reports: ["coverage/lcov.info", "**/coverage.cobertura.xml", "**/coverage.opencover.xml"] },
+    coverage: { reports: ["coverage/lcov.info", "**/coverage.cobertura.xml", "**/coverage.opencover.xml", "**/jacoco.xml", "**/jacocoTestReport.xml", "coverage.out"] },
     tests: { reports: ["**/junit.xml", "**/TestResults/*.trx"] },
     newCode: { reference: "auto" },
     rules: {},
