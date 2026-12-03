@@ -44,7 +44,7 @@ const treeUrl = (dir) => `${REPO_URL}/tree/${SOURCE_REF}/${dir}`;
 
 /** The Roslyn rule pack runs as a .NET process: read its manifest through the host. */
 async function roslynManifest() {
-  const handle = await loadPlugin("@qualis/plugin-roslyn", { baseDir: DOCS, log: { log: () => undefined } });
+  const handle = await loadPlugin("@qualis/plugin-roslyn", { baseDir: DOCS, resolveFrom: [DOCS], log: { log: () => undefined } });
   try {
     if (handle.manifest.rules.length === 0) {
       console.warn("Roslyn rule pack unavailable (.NET 10 or the helper build is missing): its rules are not documented.");
