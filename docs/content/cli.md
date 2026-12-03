@@ -62,10 +62,33 @@ Writes a `qualis.config.json` with the default quality gate and common report lo
 ## qualis validate
 
 ```bash
-qualis validate .qualis/report.json
+qualis validate                       # the report of the current folder
+qualis validate path/to/project       # the report of another folder
+qualis validate .qualis/report.json   # a report file
 ```
 
 Checks a report against the published schema. Useful when you write your own tooling on top of the report.
+
+The argument is optional and can be a report file or a folder (default: the current folder). In a folder, Qualis uses `report.json` if the folder contains one, otherwise `report.json` in the output folder: `output.dir` of the folder's `qualis.config.json` (or the file given with `--config`), then `.qualis`. When no report is found, the command says where it looked and exits with `2`.
+
+## qualis result
+
+```bash
+qualis result                 # the latest analysis of the current folder
+qualis result path/to/project
+qualis result --json
+```
+
+Prints the result of the latest analysis without running it again: the quality gate with its conditions and the same summary as `qualis analyze`. It finds the report like `qualis validate`.
+
+| Option | Effect |
+|---|---|
+| `-c, --config <file>` | Configuration file used to find `output.dir`. |
+| `--issues` | Print every issue. |
+| `--json` | Print the project, analysis, quality gate and measures as JSON. |
+| `--no-fail` | Exit with `0` even when the quality gate failed. |
+
+It exits with `1` when the quality gate of the analysis failed, so a CI step can check a report written by an earlier step.
 
 ## Exit codes
 

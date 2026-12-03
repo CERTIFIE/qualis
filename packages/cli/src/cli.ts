@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -32,7 +32,8 @@ Usage:
   qualis analyze [dir]       Analyse a project and evaluate the quality gate
   qualis rules [dir]         List the rules of the configured plugins
   qualis init [dir]          Create a qualis.config.json with the defaults
-  qualis validate <report>   Validate a report against the published JSON Schema
+  qualis validate [path]     Validate a report against the published JSON Schema
+  qualis result [path]       Print the result of the latest analysis from its report
 
 Options for analyze:
   -c, --config <file>        Configuration file (default: qualis.config.json in dir)
@@ -53,6 +54,18 @@ Options for analyze:
 
 Options for rules:
       --json                 Print rule definitions as JSON
+
+Options for validate:
+  [path] is a report file or a folder (default: the current folder). In a folder
+  qualis looks for report.json, then for <output>/report.json, where <output> is
+  output.dir of the folder's configuration (default: .qualis).
+  -c, --config <file>        Configuration file (default: qualis.config.json in the folder)
+
+Options for result (finds the report like validate):
+  -c, --config <file>        Configuration file (default: qualis.config.json in the folder)
+      --issues               Print every issue
+      --json                 Print the quality gate and measures as JSON
+      --no-fail              Exit with 0 even when the quality gate failed
 
 Exit codes: 0 gate passed, 1 gate failed, 2 error.
 `;
@@ -182,18 +195,72 @@ function runInit(args: string[]): number {
   return EXIT.ok;
 }
 
+/**
+ * Finds the report `qualis validate` checks: the file itself, or in a folder `report.json`,
+ * then `<output.dir>/report.json` (output.dir from the folder's configuration, default `.qualis`).
+ */
+export function findReport(target: string, configFile?: string): string {
+  const resolved = path.resolve(target);
+  if (!existsSync(resolved)) throw new Error(`No such file or folder: ${target}`);
+  if (!statSync(resolved).isDirectory()) return resolved;
+  const own = path.join(resolved, "report.json");
+  const candidates = [own];
+  if (!existsSync(own)) {
+    const outputDir = loadConfig(resolved, configFile).output.dir;
+    candidates.push(path.join(path.resolve(resolved, outputDir), "report.json"));
+    if (path.resolve(resolved, outputDir) !== path.join(resolved, ".qualis")) candidates.push(path.join(resolved, ".qualis", "report.json"));
+  }
+  const found = candidates.find((f) => existsSync(f) && statSync(f).isFile());
+  if (found) return found;
+  const tried = candidates.map((f) => path.relative(process.cwd(), f) || f).join(", ");
+  throw new Error(`No report.json found in ${path.relative(process.cwd(), resolved) || "."} (looked for ${tried}). Run "qualis analyze" first or pass the report file.`);
+}
+
 function runValidate(args: string[]): number {
-  const { positionals } = parseArgs({ args, allowPositionals: true, options: {} });
-  const file = positionals[0];
-  if (!file) throw new Error("Usage: qualis validate <report.json>");
+  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { config: { type: "string", short: "c" } } });
+  if (positionals.length > 1) throw new Error("Usage: qualis validate [report.json | folder]");
+  const file = findReport(positionals[0] ?? ".", values.config);
+  const shown = path.relative(process.cwd(), file) || file;
   const report = JSON.parse(readFileSync(file, "utf8")) as Report;
   const result = validate("report", report);
   if (result.valid) {
-    process.stdout.write(`${file}: valid Qualis report (schema ${report.schemaVersion})\n`);
+    process.stdout.write(`${shown}: valid Qualis report (schema ${report.schemaVersion})\n`);
     return EXIT.ok;
   }
-  process.stderr.write(`${file}: invalid report\n  ${result.errors.join("\n  ")}\n`);
+  process.stderr.write(`${shown}: invalid report\n  ${result.errors.join("\n  ")}\n`);
   return EXIT.error;
+}
+
+function runResult(args: string[]): number {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      config: { type: "string", short: "c" },
+      issues: { type: "boolean" },
+      json: { type: "boolean" },
+      "no-fail": { type: "boolean" },
+    },
+  });
+  if (positionals.length > 1) throw new Error("Usage: qualis result [report.json | folder]");
+  const file = findReport(positionals[0] ?? ".", values.config);
+  const shown = path.relative(process.cwd(), file) || file;
+  const report = JSON.parse(readFileSync(file, "utf8")) as Report;
+  if (!report || typeof report !== "object" || !report.qualityGate || !report.measures) {
+    throw new Error(`${shown} is not a Qualis report (run "qualis validate ${shown}" for details)`);
+  }
+  const exit = report.qualityGate.status === "failed" && !values["no-fail"] ? EXIT.gateFailed : EXIT.ok;
+  if (values.json) {
+    const { project, analysis, qualityGate, measures } = report;
+    process.stdout.write(JSON.stringify({ report: shown, project, analysis, qualityGate, measures }, null, 2) + "\n");
+    return exit;
+  }
+  if (values.issues && report.issues.length) process.stdout.write(issueLines(report) + "\n");
+  const vcs = report.analysis.vcs;
+  const where = vcs ? ` · ${[vcs.branch, vcs.revision?.slice(0, 7)].filter(Boolean).join(" ")}${vcs.dirty ? " (uncommitted changes)" : ""}` : "";
+  process.stdout.write(`\n${dim(`Analysis of ${new Date(report.analysis.finishedAt).toLocaleString()}${where}`)}\n`);
+  process.stdout.write(summary(report, [shown]));
+  return exit;
 }
 
 /** Entry point; returns the process exit code. */
@@ -209,6 +276,8 @@ export async function main(argv: string[]): Promise<number> {
         return runInit(rest);
       case "validate":
         return runValidate(rest);
+      case "result":
+        return runResult(rest);
       case "--version":
       case "-V":
         process.stdout.write(VERSION + "\n");

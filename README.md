@@ -50,6 +50,8 @@ In the root of your repository:
 ```bash
 qualis init       # optional: creates qualis.config.json with the defaults
 qualis analyze    # analyzes the repository
+qualis result     # prints the result of the latest analysis again, from .qualis/report.json
+qualis validate   # checks .qualis/report.json against the published schema
 ```
 
 `qualis analyze` prints a summary and the quality gate result, and writes the results into `.qualis/`:
@@ -61,6 +63,8 @@ qualis analyze    # analyzes the repository
 | `.qualis/report.sarif` | SARIF 2.1.0 for GitHub or Azure DevOps code scanning, with `--format json,sarif` or when `qualis.config.json` lists it (as `qualis init` does). |
 
 Add `.qualis/` to your `.gitignore`. The command exits with `0` when the quality gate passes, `1` when it fails and `2` on errors, so it can stop a CI build.
+
+`qualis result` and `qualis validate` take an optional report file or folder (default: the current folder). In a folder they use `report.json`, or else the one in the output folder (`output.dir` of `qualis.config.json`, default `.qualis`).
 
 Useful options: `--issues` lists every issue, `--coverage coverage/lcov.info` and `--tests "reports/*.xml"` import coverage and test results, `--new-code origin/main` compares with a branch.
 
