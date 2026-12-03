@@ -6,7 +6,7 @@ Qualis reads `qualis.config.json` (or `.qualis.json`) from the project root. Eve
 
 ```json title="qualis.config.json"
 {
-  "$schema": "./node_modules/@qualis/schema/schemas/config.schema.json",
+  "$schema": "{{site-url}}schemas/config.schema.json",
   "project": { "key": "shop", "name": "Shop" },
   "exclude": ["**/generated/**"],
   "coverage": { "reports": ["coverage/lcov.info"] },

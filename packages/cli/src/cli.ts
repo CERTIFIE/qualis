@@ -1,4 +1,6 @@
+import { spawn } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -17,12 +19,18 @@ import type { LogLevel } from "@qualis/plugin-api";
 import type { Report } from "@qualis/schema";
 import { bold, dim, issueLines, red, summary } from "./format.js";
 
-export const VERSION: string = (
-  JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }
-).version;
+const MANIFEST = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+  version: string;
+  /** Written by the release packing: the published name of the web UI package (@<owner>/qualis-ui). */
+  qualis?: { ui?: string };
+};
+export const VERSION: string = MANIFEST.version;
 
 /** Where the bundled plugins are installed (next to the CLI). */
 const CLI_DIR = path.dirname(fileURLToPath(import.meta.url));
+
+/** The configuration schema as published with the documentation (a global install puts nothing in node_modules). */
+const CONFIG_SCHEMA_URL = "https://certifie.github.io/qualis/schemas/config.schema.json";
 
 export const EXIT = { ok: 0, gateFailed: 1, error: 2 } as const;
 
@@ -33,6 +41,7 @@ Usage:
   qualis rules [dir]         List the rules of the configured plugins
   qualis init [dir]          Create a qualis.config.json with the defaults
   qualis validate <report>   Validate a report against the published JSON Schema
+  qualis ui [dir]            Start the web UI and import dir (needs the qualis-ui package)
 
 Options for analyze:
   -c, --config <file>        Configuration file (default: qualis.config.json in dir)
@@ -167,7 +176,7 @@ function runInit(args: string[]): number {
   }
   const file = path.join(baseDir, CONFIG_FILE_NAMES[0]);
   const config = {
-    $schema: "./node_modules/@qualis/schema/schemas/config.schema.json",
+    $schema: CONFIG_SCHEMA_URL,
     project: { name: path.basename(baseDir) },
     exclude: [],
     coverage: { reports: ["coverage/lcov.info", "**/coverage.cobertura.xml", "**/coverage.opencover.xml"] },
@@ -196,6 +205,33 @@ function runValidate(args: string[]): number {
   return EXIT.error;
 }
 
+/** `qualis ui [args]`: runs `qualis-ui start [args]` of the web UI package, installed next to the CLI. */
+async function runUi(args: string[]): Promise<number> {
+  const name = MANIFEST.qualis?.ui ?? "@qualis/ui";
+  let bin: string;
+  try {
+    const require = createRequire(import.meta.url);
+    const manifestFile = require.resolve(`${name}/package.json`);
+    const { bin: bins } = JSON.parse(readFileSync(manifestFile, "utf8")) as { bin?: Record<string, string> };
+    if (!bins?.["qualis-ui"]) throw new Error("no qualis-ui command");
+    bin = path.resolve(path.dirname(manifestFile), bins["qualis-ui"]);
+  } catch {
+    if (!MANIFEST.qualis?.ui) {
+      process.stderr.write("The web UI is not installed next to this build of qualis: in a checkout of the repository, run pnpm ui.\n");
+      return EXIT.error;
+    }
+    process.stderr.write(
+      `The web UI is a separate package. Install it next to qualis, then run qualis ui again (or qualis-ui start):\n\n` +
+        `  npm install --global ${name}      (or --save-dev in a project)\n\n` +
+        `Without installing it: npx ${name} start\n`,
+    );
+    return EXIT.error;
+  }
+  const child = spawn(process.execPath, [bin, "start", ...args], { stdio: "inherit" });
+  for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => child.kill(signal));
+  return await new Promise<number>((resolve) => child.on("exit", (code) => resolve(code ?? EXIT.ok)));
+}
+
 /** Entry point; returns the process exit code. */
 export async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
@@ -209,6 +245,8 @@ export async function main(argv: string[]): Promise<number> {
         return runInit(rest);
       case "validate":
         return runValidate(rest);
+      case "ui":
+        return await runUi(rest);
       case "--version":
       case "-V":
         process.stdout.write(VERSION + "\n");

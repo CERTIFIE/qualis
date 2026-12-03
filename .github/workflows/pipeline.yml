@@ -121,6 +121,8 @@ jobs:
           QUALIS_CHANNEL: ${{ needs.version.outputs.docs-channel }}
           QUALIS_SOURCE_REF: ${{ github.sha }}
         run: pnpm --filter @qualis/docs build
+      - name: Web UI
+        run: pnpm --filter @qualis/ui build
       - name: Pack
         run: node scripts/release/pack.mjs --repo "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4

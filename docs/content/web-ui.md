@@ -13,7 +13,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-**Step 2.** Open Qualis UI (http://localhost:3000, see [Install Qualis UI](ui-install.html)), choose **Import project** and pick the repository folder in the folder browser. With Docker, the folders you mounted are under `/workspace`.
+**Step 2.** In the repository folder run `qualis-ui start` ([installed from npm](ui-install.html#with-npm)): it opens with the repository already imported. Or open Qualis UI (http://localhost:3000, see [Install Qualis UI](ui-install.html)), choose **Import project** and pick the repository folder in the folder browser. With Docker, the folders you mounted are under `/workspace`.
 
 **Step 3.** That's it: the UI reads `.qualis/` on every visit, so each new `qualis analyze` appears by itself, with the history of the previous ones. The UI never writes into the folder.
 

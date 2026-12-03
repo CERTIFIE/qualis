@@ -67,6 +67,14 @@ qualis validate .qualis/report.json
 
 Checks a report against the published schema. Useful when you write your own tooling on top of the report.
 
+## qualis ui
+
+```bash
+qualis ui [dir] [options]
+```
+
+Starts [Qualis UI](ui-install.html#with-npm) and imports `dir` (default: the current folder). It runs `qualis-ui start` of the `{{npm-scope}}/qualis-ui` package, which is installed separately: `npm install --global {{npm-scope}}/qualis-ui`. The options are those of `qualis-ui start`.
+
 ## Exit codes
 
 `0` the gate passed (or `--no-fail`), `1` the gate failed, `2` an error occurred.
