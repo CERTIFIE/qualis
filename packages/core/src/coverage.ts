@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { XMLParser } from "fast-xml-parser";
@@ -59,7 +60,10 @@ export function createPathResolver(baseDir: string, projectFiles: Set<string>) {
     }
     // Reports produced on another machine or in a container: match by suffix.
     const name = normalized.slice(normalized.lastIndexOf("/") + 1);
-    const matches = (bySuffix.get(name) ?? []).filter((f) => normalized.endsWith(`/${f}`) || normalized === f);
+    // A relative path shorter than the project path (JaCoCo's `package/File.java`) matches the end of a project file.
+    const matches = (bySuffix.get(name) ?? []).filter(
+      (f) => normalized.endsWith(`/${f}`) || normalized === f || f.endsWith(`/${normalized}`),
+    );
     return matches.length === 1 ? matches[0]! : null;
   };
 }
@@ -126,6 +130,9 @@ const xml = new XMLParser({
       "Method",
       "SequencePoint",
       "BranchPoint",
+      "group",
+      "sourcefile",
+      "file",
     ].includes(name),
 });
 
@@ -219,9 +226,178 @@ export function parseOpenCover(content: string): Map<string, Map<number, LineCov
   return files;
 }
 
-/** Reads coverage reports (LCOV, Cobertura XML or OpenCover XML, detected from content). */
+/**
+ * Parses a JaCoCo XML report (`jacoco.xml`, Gradle's `jacocoTestReport.xml`). Files are reported as
+ * `package/SourceFile.java`; a line is to cover when it has instructions (`mi` + `ci`), covered when one ran
+ * (`ci` > 0), and its branches (`mb` + `cb`) are its conditions.
+ */
+export function parseJacoco(content: string): Map<string, Map<number, LineCoverage>> {
+  const doc = parseXml(content) as { report?: Record<string, any> };
+  const report = doc.report;
+  if (!report) throw new Error("not a JaCoCo report (missing <report>)");
+  const files = new Map<string, Map<number, LineCoverage>>();
+  const visit = (node: Record<string, any>) => {
+    for (const group of node.group ?? []) visit(group);
+    for (const pkg of node.package ?? []) {
+      const dir = String(pkg.name ?? "").replace(/\\/g, "/").replace(/\/+$/, "");
+      for (const source of pkg.sourcefile ?? []) {
+        const name = String(source.name ?? "");
+        if (!name) continue;
+        const file = dir ? `${dir}/${name}` : name;
+        const lines = files.get(file) ?? new Map<number, LineCoverage>();
+        files.set(file, lines);
+        for (const l of source.line ?? []) {
+          const n = Number(l.nr);
+          const missed = Number(l.mi) || 0;
+          const covered = Number(l.ci) || 0;
+          const branches = (Number(l.mb) || 0) + (Number(l.cb) || 0);
+          if (!(n > 0) || missed + covered + branches === 0) continue;
+          const value: LineCoverage = { hits: covered > 0 ? 1 : 0, conditions: branches, coveredConditions: Number(l.cb) || 0 };
+          if (missed + covered === 0) value.branchOnly = true;
+          mergeLine(lines, n, value);
+        }
+      }
+    }
+  };
+  visit(report);
+  return files;
+}
+
+/**
+ * Parses a Go coverage profile (`go test -coverprofile`). Each block `file.go:l1.c1,l2.c2 statements count`
+ * marks its lines with its count; a line is covered when any block on it ran. Blocks without statements are
+ * skipped. File names are import paths (`example.com/mod/pkg/file.go`), resolved with the project's go.mod files.
+ */
+export function parseGoCover(content: string): Map<string, Map<number, LineCoverage>> {
+  const files = new Map<string, Map<number, LineCoverage>>();
+  let sawMode = false;
+  for (const raw of content.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("mode:")) {
+      sawMode = true;
+      continue;
+    }
+    const m = /^(.+):(\d+)\.\d+,(\d+)\.\d+ (\d+) (\d+)$/.exec(line);
+    if (!m) continue;
+    const [, file, start, end, statements, count] = m;
+    if (Number(statements) === 0) continue;
+    const lines = files.get(file!) ?? new Map<number, LineCoverage>();
+    files.set(file!, lines);
+    const first = Number(start);
+    const last = Math.max(first, Number(end));
+    for (let n = first; n <= last; n++) mergeLine(lines, n, { hits: Number(count) || 0, conditions: 0, coveredConditions: 0 });
+  }
+  if (!sawMode) throw new Error("not a Go coverage profile (missing mode: line)");
+  return files;
+}
+
+/**
+ * Maps a Go import path to a project file using the go.mod files found above the analyzed `.go` files.
+ * GOPATH-less local packages are written `_/absolute/path/file.go`.
+ */
+function createGoResolver(baseDir: string, projectFiles: Set<string>) {
+  let modules: { path: string; dir: string }[] | null = null;
+  const load = () => {
+    const found = new Map<string, string>();
+    const seen = new Set<string>();
+    for (const file of projectFiles) {
+      if (!file.endsWith(".go")) continue;
+      let dir = path.posix.dirname(file);
+      for (;;) {
+        if (seen.has(dir)) break;
+        seen.add(dir);
+        const goMod = path.join(baseDir, dir, "go.mod");
+        if (existsSync(goMod)) {
+          const m = /^\s*module\s+("?)([^\s"]+)\1/m.exec(readFileSync(goMod, "utf8"));
+          if (m) found.set(m[2]!, dir === "." ? "" : dir);
+          break;
+        }
+        if (dir === ".") break;
+        dir = path.posix.dirname(dir);
+      }
+    }
+    return [...found].map(([p, dir]) => ({ path: p, dir })).sort((a, b) => b.path.length - a.path.length);
+  };
+  return (reported: string): string | null => {
+    if (reported.startsWith("_/") || /^_[a-zA-Z]:[\\/]/.test(reported)) return null;
+    modules ??= load();
+    for (const mod of modules) {
+      if (!reported.startsWith(`${mod.path}/`)) continue;
+      const rest = reported.slice(mod.path.length + 1);
+      const file = mod.dir ? `${mod.dir}/${rest}` : rest;
+      if (projectFiles.has(file)) return file;
+    }
+    return null;
+  };
+}
+
+/**
+ * Parses a Clover XML report (OpenClover, PHPUnit `--coverage-clover`, Istanbul's `clover.xml`). `stmt` lines are
+ * lines to cover; `method` lines (declarations) are not. A `cond` line from OpenClover is one branch with two
+ * conditions (true and false) covered by `truecount` and `falsecount`; Istanbul writes one `cond` line per line,
+ * with a `count`, where `truecount` and `falsecount` are its covered and uncovered branches.
+ */
+export function parseClover(content: string): Map<string, Map<number, LineCoverage>> {
+  const doc = parseXml(content) as { coverage?: Record<string, any> };
+  const projects = [doc.coverage?.["project"]].flat().filter(Boolean) as Record<string, any>[];
+  if (projects.length === 0) throw new Error("not a Clover report (missing <coverage><project>)");
+  const files = new Map<string, Map<number, LineCoverage>>();
+  const readFileNode = (file: Record<string, any>) => {
+    const name = String(file.path ?? file.name ?? "");
+    if (!name) return;
+    const lines = files.get(name) ?? new Map<number, LineCoverage>();
+    files.set(name, lines);
+    const branches = new Map<number, { total: number; covered: number }>();
+    for (const l of file.line ?? []) {
+      const n = Number(l.num);
+      if (!(n > 0)) continue;
+      const type = String(l.type ?? "stmt");
+      if (type === "stmt") {
+        mergeLine(lines, n, { hits: Number(l.count) || 0, conditions: 0, coveredConditions: 0 });
+      } else if (type === "cond") {
+        const t = Number(l.truecount) || 0;
+        const f = Number(l.falsecount) || 0;
+        if (l.count !== undefined) {
+          mergeLine(lines, n, { hits: Number(l.count) || 0, conditions: t + f, coveredConditions: t });
+        } else {
+          const b = branches.get(n) ?? { total: 0, covered: 0 };
+          b.total += 2;
+          b.covered += (t > 0 ? 1 : 0) + (f > 0 ? 1 : 0);
+          branches.set(n, b);
+        }
+      }
+    }
+    for (const [n, b] of branches) {
+      const entry = lines.get(n) ?? { hits: 0, conditions: 0, coveredConditions: 0, branchOnly: true };
+      entry.conditions = Math.max(entry.conditions, b.total);
+      entry.coveredConditions = Math.max(entry.coveredConditions, b.covered);
+      lines.set(n, entry);
+    }
+  };
+  for (const project of projects) {
+    for (const file of project.file ?? []) readFileNode(file);
+    for (const pkg of project.package ?? []) for (const file of pkg.file ?? []) readFileNode(file);
+  }
+  return files;
+}
+
+type CoverageFormat = "lcov" | "go" | "opencover" | "jacoco" | "clover" | "cobertura";
+
+/** Detects the format of a coverage report from its content. */
+export function detectCoverageFormat(content: string): CoverageFormat {
+  const text = content.trimStart();
+  if (!text.startsWith("<")) return /^mode:\s*(set|count|atomic)\b/.test(text) ? "go" : "lcov";
+  if (/<CoverageSession[\s>]/.test(text)) return "opencover";
+  if (/<!DOCTYPE\s+report\b|<report[\s>]/.test(text) && !/<coverage[\s>]/.test(text)) return "jacoco";
+  if (/<coverage[\s>][^]*?<project[\s>]/.test(text) && !/<packages[\s>]/.test(text)) return "clover";
+  return "cobertura";
+}
+
+/** Reads coverage reports (LCOV, Cobertura, OpenCover, JaCoCo, Clover XML or Go profiles, detected from content). */
 export async function importCoverage(reports: string[], baseDir: string, projectFiles: Set<string>): Promise<CoverageImport> {
   const resolvePath = createPathResolver(baseDir, projectFiles);
+  const resolveGo = createGoResolver(baseDir, projectFiles);
   const data: CoverageData = new Map();
   const warnings: string[] = [];
   for (const report of reports) {
@@ -233,10 +409,14 @@ export async function importCoverage(reports: string[], baseDir: string, project
       continue;
     }
     const reportDir = path.dirname(report);
+    const format = detectCoverageFormat(content);
     let parsed: { sources: string[]; files: Map<string, Map<number, LineCoverage>> };
     try {
-      if (!content.trimStart().startsWith("<")) parsed = { sources: [], files: parseLcov(content) };
-      else if (/<CoverageSession[\s>]/.test(content)) parsed = { sources: [], files: parseOpenCover(content) };
+      if (format === "lcov") parsed = { sources: [], files: parseLcov(content) };
+      else if (format === "go") parsed = { sources: [], files: parseGoCover(content) };
+      else if (format === "opencover") parsed = { sources: [], files: parseOpenCover(content) };
+      else if (format === "jacoco") parsed = { sources: [], files: parseJacoco(content) };
+      else if (format === "clover") parsed = { sources: [], files: parseClover(content) };
       else parsed = parseCobertura(content);
     } catch (error) {
       warnings.push(`Cannot parse coverage report ${report}: ${(error as Error).message}`);
@@ -245,7 +425,8 @@ export async function importCoverage(reports: string[], baseDir: string, project
     const roots = [...parsed.sources.map((s) => path.resolve(reportDir, s)), reportDir];
     let unmatched = 0;
     for (const [reported, lines] of parsed.files) {
-      const file = resolvePath(reported, roots);
+      const local = format === "go" && /^_(\/|[a-zA-Z]:[\\/])/.test(reported) ? reported.slice(1) : reported;
+      const file = (format === "go" ? resolveGo(reported) : null) ?? resolvePath(local, roots);
       if (!file) {
         unmatched++;
         continue;

@@ -99,7 +99,7 @@ Without rule ids, the directive applies to every rule. Prefer listing the rule i
 
 | Field | Meaning |
 |---|---|
-| `coverage.reports` | Glob patterns of LCOV, Cobertura XML or OpenCover XML files. See [Coverage and tests](coverage-and-tests.html). |
+| `coverage.reports` | Glob patterns of LCOV, Cobertura XML, OpenCover XML, JaCoCo XML, Clover XML or Go coverage profile files. See [Coverage and tests](coverage-and-tests.html). |
 | `coverage.missingFiles` | `"uncovered"` (default) counts source files that no report mentions as not covered, for the languages present in the reports; `"ignore"` leaves them out. |
 | `coverage.exclude` | Files not expected to be covered, besides the test code (default: `*.d.ts` and `*.config.*` files). Replaces the default list. |
 | `tests.run` | Command line, or list of command lines, run in the system shell from the project root before the analysis, for example `"dotnet test --logger trx"` or `["npm test", "pytest --junitxml=reports/pytest.xml"]`. A failing command is a warning; the analysis goes on. See [Run the tests before the analysis](coverage-and-tests.html#run-the-tests-before-the-analysis). |

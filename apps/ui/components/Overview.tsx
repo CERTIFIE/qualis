@@ -298,7 +298,7 @@ export function Overview({
           </>
         ) : (
           <Empty icon={Target} title="No coverage report">
-            Add <code>coverage.reports</code> (LCOV, Cobertura or OpenCover) or <code>--coverage</code> to the analysis.
+            Add <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go) or <code>--coverage</code> to the analysis.
           </Empty>
         )}
       </div>
