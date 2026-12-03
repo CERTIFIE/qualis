@@ -30,6 +30,29 @@ describe("rule examples", () => {
 });
 
 describe("specific rule behaviour", () => {
+  it("reports blocking on any task the file declares, not only on ...Async calls", async () => {
+    const code = `class Worker {
+  private readonly Task<int> _warmup;
+  public int Get(Task<int> pending, ValueTask<int> value, IResult result) {
+    var a = pending.Result;
+    pending.Wait();
+    var b = pending.GetAwaiter().GetResult();
+    var c = _warmup.Result;
+    var running = Task.Run(() => 1);
+    var d = running.Result;
+    var e = value.Result;
+    var f = result.Result;
+    return a + b + c + d + e + f;
+  }
+  public async Task<int> Both(Task<int> x, Task<int> y) {
+    await Task.WhenAll(x, y);
+    return x.Result + y.Result;
+  }
+}`;
+    const lines = (await analyzeSnippet(code)).issues.filter((i) => i.ruleId === "csharp:no-blocking-async").map((i) => i.range.startLine);
+    expect(lines).toEqual([4, 5, 6, 7, 9, 10]);
+  });
+
   it("classifies SQL by insertion position and resolves file constants", async () => {
     const code = `class Repo {
   const string Published = "published";

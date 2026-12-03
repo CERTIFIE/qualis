@@ -35,6 +35,19 @@ uses [Semantic Versioning](https://semver.org/).
   are relative to the repository root also for a project in a subfolder (they
   were relative to the project), and vulnerabilities and security hotspots carry
   `security-severity` and the `security` tag, so alerts are ranked.
+- `typescript:no-sql-injection` and `typescript:dynamic-sql-review` follow SQL
+  built in a `const` of the same function and passed to the query
+  (`const sql = "..." + name; db.query(sql)`), the most common form, which was
+  missed. Numbers and booleans inserted in SQL (by type, annotation, `Number()`
+  or `parseInt()`) are no longer reported as critical vulnerabilities.
+- `typescript:no-weak-hash` is a security hotspot to review instead of a
+  vulnerability: MD5 or SHA-1 for an ETag or a cache key is legitimate, and the
+  rule cannot tell the use.
+- `csharp:no-blocking-async` reports `.Result`, `.Wait()` and
+  `.GetAwaiter().GetResult()` on any task the file declares (parameters,
+  locals, fields of type `Task`/`ValueTask`, `Task.Run`, `Task.WhenAll`), not
+  only on calls of `...Async` methods; tasks awaited earlier in the method are
+  not reported.
 - Reports are written atomically (temporary file and rename): the UI, which
   polls `report.json`, never reads half a report.
 

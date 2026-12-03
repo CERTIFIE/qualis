@@ -104,6 +104,48 @@ describe("specific rule behaviour", () => {
     expect(byLine).toContain("4:typescript:no-sql-injection");
   });
 
+  describe.each([true, false])("SQL data flow and value types (type information: %s)", (typeCheck) => {
+    const sqlIssues = async (code: string) =>
+      (await analyzeSnippet(code, { typeCheck })).issues.filter((i) => i.ruleId.includes("sql")).map((i) => `${i.range.startLine}:${i.ruleId}`);
+
+    it("follows SQL built in a const of the same function", async () => {
+      const code = [
+        "declare const db: { query(sql: string): unknown };",
+        "export function find(name: string) {",
+        "  const sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";",
+        "  return db.query(sql);",
+        "}",
+        "export function order(column: string) {",
+        "  const sql = `SELECT * FROM users ORDER BY ${column}`;",
+        "  return db.query(sql);",
+        "}",
+        "export function fixed() {",
+        "  const sql = \"SELECT * FROM users\";",
+        "  return db.query(sql);",
+        "}",
+        "",
+      ].join("\n");
+      expect(await sqlIssues(code)).toEqual(["4:typescript:no-sql-injection", "8:typescript:dynamic-sql-review"]);
+    });
+
+    it("does not report numbers and booleans inserted as values", async () => {
+      const code = [
+        "declare const db: { query(sql: string): unknown };",
+        "export function byId(id: number, active: boolean, raw: string) {",
+        "  db.query(`SELECT * FROM users WHERE id = ${id} AND active = ${active}`);",
+        "  db.query(`SELECT * FROM users WHERE id = ${Number(raw)}`);",
+        "  db.query(`SELECT * FROM users WHERE id = ${raw}`);",
+        "}",
+        "",
+      ].join("\n");
+      expect(await sqlIssues(code)).toEqual(["5:typescript:no-sql-injection"]);
+    });
+  });
+
+  it("reports weak hashes as a hotspot to review, not a vulnerability", () => {
+    expect(RULES.find((r) => r.definition.id === "typescript:no-weak-hash")!.definition.type).toBe("security-hotspot");
+  });
+
   it("only reports child_process functions resolved from the module", async () => {
     const result = await analyzeSnippet("const exec = (s: string) => s;\ndeclare const cmd: string;\nexec(cmd);\n");
     expect(ruleIds(result)).not.toContain("typescript:no-os-command-injection");
