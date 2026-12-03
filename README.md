@@ -115,7 +115,17 @@ The last entry is a plugin that runs as a separate program, here written in Pyth
 
 ## 4. Install Qualis UI
 
-Qualis UI is published as a container image. Mount the folder that contains your repositories under `/workspace`:
+Install it from npm and start it in a repository you analyzed:
+
+```bash
+npm install --global @certifie/qualis-ui
+cd my-repo
+qualis-ui start
+```
+
+It opens on http://127.0.0.1:3000 (or the next free port) with the current folder already imported, and keeps its own data in `~/.qualis-ui`. `qualis ui` does the same from the CLI once the package is installed. Options: `qualis-ui --help`.
+
+Or run the container image, mounting the folder that contains your repositories under `/workspace`:
 
 ```bash
 docker run -d --name qualis-ui -p 3000:3000 \
@@ -124,12 +134,12 @@ docker run -d --name qualis-ui -p 3000:3000 \
   ghcr.io/certifie/qualis-ui:latest
 ```
 
-Open http://localhost:3000. The UI only reads your folders; it keeps its own data in the `qualis-data` volume. To run it from source instead, clone this repository and run `pnpm install && pnpm ui`. More: [Install Qualis UI](https://certifie.github.io/qualis/ui-install.html)
+Open http://localhost:3000. The UI only reads your folders; in Docker it keeps its own data in the `qualis-data` volume. To run it from source instead, clone this repository and run `pnpm install && pnpm ui`. More: [Install Qualis UI](https://certifie.github.io/qualis/ui-install.html)
 
 ## 5. Use Qualis UI with the CLI
 
 1. Run `qualis analyze` in your repository: it writes `.qualis/report.json`.
-2. In Qualis UI choose **Import project** and pick the repository folder (with Docker, it is under `/workspace`).
+2. Start Qualis UI there with `qualis-ui start`, or in Qualis UI choose **Import project** and pick the repository folder (with Docker, it is under `/workspace`).
 3. Every new `qualis analyze` appears in the UI by itself, with the history of the previous ones.
 
 No folder to share, for example when the analysis runs in CI? Choose **Read analysis** and upload the `report.json`. Several repositories of one product can be grouped in a **solution**. More: [Use Qualis UI](https://certifie.github.io/qualis/web-ui.html)

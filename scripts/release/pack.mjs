@@ -1,7 +1,9 @@
-// Builds the release artifacts into release/ (run after `pnpm build` and `pnpm --filter @qualis/docs build`):
+// Builds the release artifacts into release/ (run after `pnpm build`, `pnpm --filter @qualis/docs build` and
+// `pnpm --filter @qualis/ui build`):
 //
 //   release/npm/*.tgz           the publishable packages, scoped with the owner (@<owner>/qualis, @<owner>/qualis-core, ...),
 //                               published both on GitHub Packages and on npmjs (registry.npmjs.org)
+//                               (with @<owner>/qualis-ui, the web UI and its `qualis-ui start` command)
 //   release/npmjs/*.tgz         the CLI also as the unscoped "qualis" package, published only on npmjs
 //                               (GitHub Packages rejects unscoped names), so that `npm install --global qualis` works
 //   release/assets/qualis-<version>.tar.gz|.zip   the qualis command with all its dependencies (no registry needed)
@@ -70,6 +72,8 @@ for (const pkg of packages) {
     }
   }
   manifest.repository = { type: "git", url: `git+${repoUrl}.git`, directory: pkg.dir };
+  // `qualis ui` starts the web UI package under its published name.
+  if (pkg.name === "qualis") manifest.qualis = { ui: scopedName("@qualis/ui") };
   manifest.homepage = `https://${owner.toLowerCase()}.github.io/${repoName}/`;
   manifest.bugs = { url: `${repoUrl}/issues` };
   // Scoped packages are private by default on npmjs: these are public (GitHub Packages ignores the field).
@@ -92,6 +96,71 @@ for (const pkg of packages) {
     const unscoped = JSON.parse(run("npm", ["pack", "--json", "--pack-destination", NPMJS, "./package"], work))[0].filename;
     console.log(`npm    qualis@${version}  ->  release/npmjs/${unscoped}`);
   }
+}
+
+// 1b. Web UI -------------------------------------------------------------------------------------------------------
+// @<owner>/qualis-ui with the `qualis-ui` command: the Next.js standalone build of apps/ui (pnpm --filter @qualis/ui
+// build), whose node_modules npm would not pack, so next, react and react-dom become its dependencies instead
+// (everything else is bundled in the build). The documentation pages shown under /docs come from docs/site/app.
+{
+  const ui = path.join(root, "apps/ui");
+  const standalone = path.join(ui, ".next/standalone/apps/ui");
+  if (!existsSync(path.join(standalone, "server.js"))) throw new Error("apps/ui is not built: run `pnpm --filter @qualis/ui build` first.");
+  const docs = path.join(root, "docs/site/app");
+  if (!existsSync(path.join(docs, "nav.json"))) throw new Error("docs/site/app is missing: run `pnpm --filter @qualis/docs build` first.");
+  const source = readJson(path.join(ui, "package.json"));
+  const work = path.join(TMP, "ui", "package");
+  const server = path.join(work, "server");
+  mkdirSync(server, { recursive: true });
+  cpSync(standalone, server, { recursive: true, filter: (src) => src !== path.join(standalone, "node_modules") && src !== path.join(standalone, "package.json") });
+  cpSync(path.join(ui, ".next/static"), path.join(server, ".next/static"), { recursive: true });
+  cpSync(path.join(ui, "public"), path.join(server, "public"), { recursive: true });
+  cpSync(docs, path.join(work, "docs"), { recursive: true });
+  cpSync(path.join(ui, "bin"), path.join(work, "bin"), { recursive: true });
+  for (const file of ["LICENSE", "NOTICE"]) cpSync(path.join(root, file), path.join(work, file));
+  const runtime = ["next", "react", "react-dom"];
+  const manifest = {
+    name: scopedName(source.name),
+    version,
+    description: source.description,
+    license: source.license,
+    type: "module",
+    bin: { "qualis-ui": "./bin/qualis-ui.mjs" },
+    files: ["bin", "server", "docs", "README.md", "LICENSE", "NOTICE"],
+    engines: { node: ">=20.19" },
+    dependencies: Object.fromEntries(runtime.map((dep) => [dep, source.dependencies[dep]])),
+    repository: { type: "git", url: `git+${repoUrl}.git`, directory: "apps/ui" },
+    homepage: `https://${owner.toLowerCase()}.github.io/${repoName}/`,
+    bugs: { url: `${repoUrl}/issues` },
+    publishConfig: { access: "public" },
+  };
+  writeFileSync(path.join(work, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  writeFileSync(
+    path.join(work, "README.md"),
+    `# ${manifest.name}
+
+${manifest.description}
+
+\`\`\`bash
+npm install --global ${manifest.name}
+qualis-ui start
+\`\`\`
+
+\`qualis-ui start [dir]\` serves the UI on http://127.0.0.1:3000 (or the next free port) and imports \`dir\`, by default the
+current folder, if it contains analyses written by \`qualis analyze\` (\`.qualis/report.json\`). Options: \`--port\`, \`--host\`,
+\`--data\` (default \`~/.qualis-ui\`), \`--browse-root\`, \`--no-import\`, \`--open\`; \`qualis-ui --help\` lists them.
+
+Without installing it: \`npx ${manifest.name} start\`. The UI is also published as a Docker image:
+\`ghcr.io/${owner.toLowerCase()}/${repoName.toLowerCase()}-ui\`.
+
+- Documentation: ${manifest.homepage}
+- Source code: ${repoUrl} (\`apps/ui\`)
+- License: Apache-2.0
+`,
+  );
+  const filename = JSON.parse(run("npm", ["pack", "--json", "--pack-destination", NPM, "./package"], path.dirname(work)))[0].filename;
+  cpSync(path.join(NPM, filename), path.join(ASSETS, filename));
+  console.log(`npm    ${manifest.name}@${version}  ->  release/npm/${filename}`);
 }
 
 /** Short README of a package that has none: what it is and where the documentation is. */

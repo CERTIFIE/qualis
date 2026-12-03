@@ -85,4 +85,4 @@ The CLI depends on all the packages below, so installing it installs them too. I
 | [`@qualis/plugin-csharp`]({{tree-url}}/plugins/csharp) | `{{npm-scope}}/qualis-plugin-csharp` | C# plugin (tree-sitter, no .NET needed). |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | Rule pack: ESLint and typescript-eslint recommended rules. |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | Rule pack: Microsoft .NET code analysis rules (CA), run by a .NET helper. |
-| [`@qualis/ui`]({{tree-url}}/apps/ui) | `{{ui-image}}` | [Qualis UI](ui-install.html), as a container image. |
+| [`@qualis/ui`]({{tree-url}}/apps/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html) with the `qualis-ui` command, and as a container image. Not a dependency of the CLI: install it separately. |

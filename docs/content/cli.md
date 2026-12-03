@@ -101,6 +101,14 @@ Prints the result of the latest analysis without running it again: the quality g
 
 It exits with `1` when the quality gate of the analysis failed, so a CI step can check a report written by an earlier step.
 
+## qualis ui
+
+```bash
+qualis ui [dir] [options]
+```
+
+Starts [Qualis UI](ui-install.html#with-npm) and imports `dir` (default: the current folder). It runs `qualis-ui start` of the `{{npm-scope}}/qualis-ui` package, which is installed separately: `npm install --global {{npm-scope}}/qualis-ui`. The options are those of `qualis-ui start`.
+
 ## Exit codes
 
 `0` the gate passed (or `--no-fail`), `1` the gate failed, `2` an error occurred. For a solution: `1` when any project's gate failed, `2` when a project could not be analysed, or when the folder contains several projects and nothing says how to analyse it.

@@ -1,8 +1,32 @@
 ---
 title: Install Qualis UI
-description: Run Qualis UI from its container image or from a checkout of the repository, and the settings it reads.
+description: Run Qualis UI from npm, from its container image or from a checkout of the repository, and the settings it reads.
 ---
 Qualis UI is a web application that shows the results of the `qualis` command. It is optional: the CLI works without it. Once it runs, [connect your repositories](web-ui.html).
+
+## With npm
+
+You need **Node.js 20.19** or later. Install the `qualis-ui` command and start it in a repository you analyzed with `qualis analyze`:
+
+```bash
+npm install --global {{npm-scope}}/qualis-ui{{npm-tag}}
+cd ~/projects/my-app
+qualis-ui start
+```
+
+It serves http://127.0.0.1:3000, or the next free port, and imports the current folder: as a project if it contains `.qualis/report.json`, as a [solution](web-ui.html) if its subfolders do. Stop it with Ctrl+C. The UI keeps its own data in `~/.qualis-ui`, so the projects imported earlier are there the next time. With the CLI installed, `qualis ui` runs the same command. Without installing it: `npx {{npm-scope}}/qualis-ui start`.
+
+| Option | Meaning |
+|---|---|
+| `[dir]` | Folder to import (default: the current folder). |
+| `-p, --port <n>` | Port (default: 3000, or the next free one). |
+| `--host <address>` | Address to listen on (default `127.0.0.1`: only this computer). `0.0.0.0` makes it reachable from other computers, which then see the folders you import. |
+| `--data <dir>` | Where the list of projects and uploaded analyses are kept (default `~/.qualis-ui`). |
+| `--browse-root <dir>` | Folder Import project can browse (default: your home folder, or `dir` when it is outside it). |
+| `--no-import` | Start without importing a folder. |
+| `--open` | Open the browser. |
+
+To update it, run the same `npm install` again.
 
 ## With Docker
 
@@ -47,11 +71,11 @@ docker build -f apps/ui/Dockerfile -t qualis-ui .
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `QUALIS_DATA_DIR` | `/data` in Docker, `.qualis-ui/` with `pnpm ui` | Registered projects and solutions (`projects.json`) and uploaded analyses (`uploads/<project>/`). |
-| `QUALIS_BROWSE_ROOT` | `/workspace` in Docker, your home folder with `pnpm ui` | The only part of the disk the folder browser can see; symbolic links and `..` cannot leave it. |
+| `QUALIS_DATA_DIR` | `~/.qualis-ui` with `qualis-ui start` (or `--data`), `/data` in Docker, `.qualis-ui/` with `pnpm ui` | Registered projects and solutions (`projects.json`) and uploaded analyses (`uploads/<project>/`). |
+| `QUALIS_BROWSE_ROOT` | your home folder with `qualis-ui start` (or `--browse-root`) and `pnpm ui`, `/workspace` in Docker | The only part of the disk the folder browser can see; symbolic links and `..` cannot leave it. |
 | `QUALIS_MAX_UPLOAD_MB` | `50` | Largest report.json Read analysis accepts. |
 | `QUALIS_SCAN_INTERVAL_MS` | `2000` | Minimum time between two reads of the project folders. |
 | `QUALIS_DOCS_DIR` | `/app/docs` in Docker, `docs/site/app` of the repository with `pnpm ui` | The documentation pages shown under **Docs**. |
-| `PORT` | `3000` | HTTP port. |
+| `PORT` | `3000` | HTTP port (`--port` with `qualis-ui start`). |
 
 Next: [Use Qualis UI](web-ui.html).
