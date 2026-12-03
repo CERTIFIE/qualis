@@ -185,6 +185,22 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "run": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
+          "description": "Command lines run in the system shell (`/bin/sh` on Unix, `cmd.exe` on Windows) from the project root before the analysis, one after the other, typically to produce the test and coverage reports (e.g. `dotnet test`, `npm test`, `pytest`). A command that fails is reported as a warning and the analysis goes on. `qualis analyze --no-run-tests` skips them."
+        },
         "reports": {
           "type": "array",
           "items": {

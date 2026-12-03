@@ -39,11 +39,11 @@ Coverage is imported from LCOV, Cobertura, OpenCover, JaCoCo, Clover and Go cove
 You need **Node.js 20.19** or later and **git**. The **.NET SDK 10** is optional: it enables the Microsoft analyzers for C#.
 
 ```bash
-npm install --global qualis
+npm install --global @certifie/qualis
 qualis --version
 ```
 
-The packages are public on [npmjs](https://www.npmjs.com/package/qualis), so no `.npmrc` or token is needed. To pin the version in a project, add it as a development dependency: `npm install --save-dev qualis`. Without access to npmjs, download `qualis-<version>.tar.gz` (macOS, Linux) or `qualis-<version>.zip` (Windows) from the [latest release](https://github.com/CERTIFIE/qualis/releases/latest) and run `npm install --global ./qualis-<version>` on the extracted folder. See [Install the CLI](https://certifie.github.io/qualis/installation.html).
+The packages are public on [npmjs](https://www.npmjs.com/package/@certifie/qualis), so no `.npmrc` or token is needed, and the command is `qualis`. To pin the version in a project, add it as a development dependency: `npm install --save-dev @certifie/qualis`. Without access to npmjs, download `qualis-<version>.tar.gz` (macOS, Linux) or `qualis-<version>.zip` (Windows) from the [latest release](https://github.com/CERTIFIE/qualis/releases/latest) and run `npm install --global ./qualis-<version>` on the extracted folder. See [Install the CLI](https://certifie.github.io/qualis/installation.html).
 
 ## 2. Use the CLI
 
@@ -52,6 +52,8 @@ In the root of your repository:
 ```bash
 qualis init       # optional: creates qualis.config.json with the defaults
 qualis analyze    # analyzes the repository
+qualis result     # prints the result of the latest analysis again, from .qualis/report.json
+qualis validate   # checks .qualis/report.json against the published schema
 ```
 
 `qualis analyze` prints a summary and the quality gate result, and writes the results into `.qualis/`:
@@ -64,9 +66,21 @@ qualis analyze    # analyzes the repository
 
 Add `.qualis/` to your `.gitignore`. The command exits with `0` when the quality gate passes, `1` when it fails and `2` on errors, so it can stop a CI build.
 
+`qualis result` and `qualis validate` take an optional report file or folder (default: the current folder). In a folder they use `report.json`, or else the one in the output folder (`output.dir` of `qualis.config.json`, default `.qualis`).
+
 Useful options: `--issues` lists every issue, `--coverage coverage/lcov.info` and `--tests "reports/*.xml"` import coverage and test results, `--new-code origin/main` compares with a branch.
 
 More: [Analyze a repository](https://certifie.github.io/qualis/usage.html) · [Command line](https://certifie.github.io/qualis/cli.html) · [Configuration](https://certifie.github.io/qualis/configuration.html) · [CI integration](https://certifie.github.io/qualis/ci.html)
+
+To run the tests before the analysis, list their commands in `qualis.config.json`; they run in the system shell from the project root, so any tool works:
+
+```json
+{
+  "tests": { "run": ["dotnet test --logger trx", "npm test"], "reports": ["**/*.trx", "reports/junit.xml"] }
+}
+```
+
+A failing command (for example, failing tests) is reported as a warning and the analysis goes on; the failed tests are counted from the reports. `--no-run-tests` skips the commands. More: [Coverage and tests](https://certifie.github.io/qualis/coverage-and-tests.html#run-the-tests-before-the-analysis)
 
 ## 3. Plugins
 

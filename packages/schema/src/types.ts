@@ -717,6 +717,11 @@ export interface QualisConfig {
     exclude?: string[];
   };
   tests?: {
+    /**
+     * Command lines run in the system shell from the project root before the analysis,
+     * one after the other (e.g. `dotnet test`, `npm test`); a failing command is a warning.
+     */
+    run?: string | string[];
     /** JUnit XML or TRX reports. */
     reports?: string[];
     /** Glob patterns of test code. Replaces the default list. */

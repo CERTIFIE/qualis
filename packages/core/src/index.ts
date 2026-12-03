@@ -13,6 +13,7 @@ export {
   resolveConfig,
   type ResolvedConfig,
 } from "./config.js";
+export { runShellCommand, type CommandResult, type RunCommandOptions } from "./commands.js";
 export {
   coverageMeasures,
   detectCoverageFormat,
