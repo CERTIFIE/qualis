@@ -10,6 +10,7 @@ export const SCHEMA_NAMES = [
   "plugin-manifest",
   "file-analysis",
   "plugin-protocol",
+  "solution",
 ] as const;
 
 export type SchemaName = (typeof SCHEMA_NAMES)[number];
@@ -22,6 +23,7 @@ export const SCHEMA_IDS: Readonly<Record<SchemaName, string>> = {
   "plugin-manifest": "urn:qualis:schema:plugin-manifest:1",
   "file-analysis": "urn:qualis:schema:file-analysis:1",
   "plugin-protocol": "urn:qualis:schema:plugin-protocol:1",
+  solution: "urn:qualis:schema:solution:1",
 };
 
 /** Absolute path of a JSON Schema file shipped with this package. */

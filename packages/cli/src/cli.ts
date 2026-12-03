@@ -6,6 +6,9 @@ import {
   analyze,
   CONFIG_FILE_NAMES,
   DEFAULT_QUALITY_GATE,
+  detectProjects,
+  hasSeveralProjects,
+  planLayout,
   loadConfig,
   loadPlugin,
   resolveRules,
@@ -14,8 +17,15 @@ import {
   type ProgressEvent,
 } from "@qualis/core";
 import type { LogLevel } from "@qualis/plugin-api";
-import type { Report } from "@qualis/schema";
+import type { QualisConfig, Report } from "@qualis/schema";
 import { bold, dim, issueLines, red, summary } from "./format.js";
+import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, runSolution, terminalPrompt } from "./solution.js";
+
+/** `--as` and `--projects` as `decideLayout` takes them. */
+function layoutFlags(values: { as?: string; projects?: string }): { as?: string; projects?: string[] } {
+  const projects = values.projects?.split(",").map((p) => p.trim()).filter(Boolean);
+  return { ...(values.as !== undefined && { as: values.as }), ...(projects && { projects }) };
+}
 
 export const VERSION: string = (
   JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }
@@ -35,6 +45,10 @@ Usage:
   qualis validate <report>   Validate a report against the published JSON Schema
 
 Options for analyze:
+      --as <layout>          project: one report for the whole folder; solution: one
+                             report per project found in it (default: as configured,
+                             otherwise asked when the folder contains several projects)
+      --projects <globs>     Solution projects, comma-separated (implies --as solution)
   -c, --config <file>        Configuration file (default: qualis.config.json in dir)
   -o, --output <dir>         Output directory (default: .qualis)
   -f, --format <list>        Comma-separated output formats: json, sarif (default: json)
@@ -50,6 +64,9 @@ Options for analyze:
       --strict-plugins       Validate in-process plugin results against the schema
   -q, --quiet                Print nothing but errors
   -v, --verbose              Print progress and plugin logs
+
+Options for init:
+      --as <layout>, --projects <globs>   Answer the project/solution question
 
 Options for rules:
       --json                 Print rule definitions as JSON
@@ -71,6 +88,8 @@ async function runAnalyze(args: string[]): Promise<number> {
     args,
     allowPositionals: true,
     options: {
+      as: { type: "string" },
+      projects: { type: "string" },
       config: { type: "string", short: "c" },
       output: { type: "string", short: "o" },
       format: { type: "string", short: "f" },
@@ -103,6 +122,23 @@ async function runAnalyze(args: string[]): Promise<number> {
   if (values.tests) overrides.testReports = values.tests;
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
+
+  // One folder, several projects: one report for the folder, or one per project (design/cli-parity.md, section 7).
+  const layout = await decideLayout(baseDir, { ...(values.config && { configFile: values.config }), ...layoutFlags(values), interactive: canAsk() });
+  if (layout.kind === "exit") return layout.code;
+  if (layout.kind === "solution") {
+    return runSolution({
+      plan: layout.plan,
+      parent: layout.parent,
+      analyzeOptions: { overrides, resolvePluginsFrom: [CLI_DIR], strictPlugins: Boolean(values["strict-plugins"]), log: logger(verbose), onProgress: progress },
+      ...(values.format && { format: values.format }),
+      ...(values.output && { output: values.output }),
+      ...(values.history && { history: values.history }),
+      issues: Boolean(values.issues),
+      quiet,
+      noFail: Boolean(values["no-fail"]),
+    });
+  }
 
   const report = await analyze({
     baseDir,
@@ -157,8 +193,8 @@ async function runRules(args: string[]): Promise<number> {
   return EXIT.ok;
 }
 
-function runInit(args: string[]): number {
-  const { positionals } = parseArgs({ args, allowPositionals: true, options: {} });
+async function runInit(args: string[]): Promise<number> {
+  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { as: { type: "string" }, projects: { type: "string" } } });
   const baseDir = path.resolve(positionals[0] ?? ".");
   const existing = CONFIG_FILE_NAMES.map((n) => path.join(baseDir, n)).find((f) => existsSync(f));
   if (existing) {
@@ -166,7 +202,7 @@ function runInit(args: string[]): number {
     return EXIT.error;
   }
   const file = path.join(baseDir, CONFIG_FILE_NAMES[0]);
-  const config = {
+  let config: QualisConfig = {
     $schema: "./node_modules/@qualis/schema/schemas/config.schema.json",
     project: { name: path.basename(baseDir) },
     exclude: [],
@@ -177,8 +213,35 @@ function runInit(args: string[]): number {
     qualityGate: DEFAULT_QUALITY_GATE,
     output: { dir: ".qualis", formats: ["json", "sarif"] },
   };
+  // Several projects in the folder: the same question as analyze, answered here once (design/cli-parity.md, 7.3).
+  const flags = layoutFlags(values);
+  if (flags.as !== undefined && flags.as !== "project" && flags.as !== "solution") throw new Error(`--as must be "project" or "solution", not "${flags.as}"`);
+  if (flags.as === "project" && flags.projects) throw new Error("--projects needs --as solution (or no --as)");
+  let note = "";
+  if (flags.as === "project") config = applyChoice(config, { as: "project" });
+  else if (flags.as === "solution" || flags.projects) {
+    const plan = await planLayout(baseDir, {}, { as: "solution", ...(flags.projects && { projects: flags.projects }) });
+    if (plan.kind === "solution") config = applyChoice(config, { as: "solution", name: plan.name, ...(flags.projects && { projects: flags.projects }) });
+  } else {
+    const detection = await detectProjects(baseDir);
+    if (hasSeveralProjects(detection)) {
+      if (canAsk()) {
+        const prompt = terminalPrompt();
+        try {
+          config = applyChoice(config, (await askLayout(detection, prompt, { askSave: false })).choice);
+        } finally {
+          prompt.close();
+        }
+      } else {
+        note =
+          `This folder contains several projects:\n${describeProjects(detection)}\n` +
+          `Set "layout": "project" or a "solution" section in ${CONFIG_FILE_NAMES[0]}, or run qualis init --as project | --as solution.\n`;
+      }
+    }
+  }
   writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
-  process.stdout.write(`Created ${path.relative(process.cwd(), file)}\n`);
+  process.stdout.write(`Created ${path.relative(process.cwd(), file)}${config.solution ? ` (solution "${config.solution.name}")` : ""}\n`);
+  if (note) process.stderr.write(note);
   return EXIT.ok;
 }
 
@@ -206,7 +269,7 @@ export async function main(argv: string[]): Promise<number> {
       case "rules":
         return await runRules(rest);
       case "init":
-        return runInit(rest);
+        return await runInit(rest);
       case "validate":
         return runValidate(rest);
       case "--version":

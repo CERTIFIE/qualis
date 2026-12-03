@@ -1,6 +1,6 @@
 # CLI parity with the web UI
 
-Status: design proposal, not implemented. Date: 2026-11-05, revised 2026-11-06 with the decisions in [section 12](#12-decisions-and-open-questions).
+Status: design proposal, not implemented, except [section 7](#7-deep-dive-one-folder-several-projects) (one folder, several projects), implemented in `analyze` and `init` (see 7.6 for the differences). Date: 2026-11-05, revised 2026-11-06 with the decisions in [section 12](#12-decisions-and-open-questions).
 Scope: the terminal commands of the `qualis` package once installed in a project (`pnpm add -D qualis`, then `qualis …`), so that everything the web UI shows can be obtained from the terminal alone.
 
 ## Contents
@@ -605,6 +605,22 @@ A silent default would make CI produce a different result from the developer's m
   `qualis config` (or `validate --effective`) prints the resulting configuration of a member, with the file each value comes from.
 - The run prints the solution summary (as `qualis solution`) and exits 1 when any member's gate failed.
 - The UI: importing a folder with `.qualis/solution.json` imports it as a solution with that name and those members, without its own heuristics.
+
+### 7.6 Implementation notes (2026-12-03)
+
+Section 7 is implemented in `@qualis/core` (`detectProjects`, `planLayout`, `loadConfig` with inheritance, `writeSolutionIndex`/`readSolutionIndex`) and in `qualis analyze` and `qualis init`. Where it differs from or adds to the text above:
+
+- **Workspaces** define the JavaScript candidates exactly; `.csproj` files and sub-folders with a Qualis configuration are still added, so a mixed repository lists both.
+- **Test data**: `package.json` files below `test`, `tests`, `__tests__` and `fixtures` folders are not candidates (they are fixtures). `.csproj` files there are, as test projects.
+- **Nested candidates**: a candidate inside another candidate is part of it and is not listed.
+- **When to ask**: at least two candidates that are not test projects (a project and its test project alone is one project).
+- **`.qualis/` in a sub-folder** counts only when it holds a `report.json`, so an empty output folder (or the root's own `solution.json`) is no signal.
+- **Default solution name**: the `.sln`/`.slnx`, else the root `package.json` name, else the folder name.
+- **Saved patterns**: choosing every workspace package saves the workspace patterns (`packages/*`); other choices save the folders. `"layout": "solution"` without `projects` takes the detected projects at each run.
+- **Configuration inheritance** (Q2) follows 7.5, with two precisions: `project` is not inherited (otherwise every member would have the root's key), and glob patterns (include, exclude, report globs, test sources) are matched inside the member whichever file they come from, so the root's `coverage/lcov.info` means each member's own report. Local plugin paths of the root stay relative to the root. A member analysed on its own finds the root through its parent folders (up to the git work tree's root) when the root declares a solution that lists it.
+- **`solution.json`** also records `analyzedAt` and each member's `report` path (relative to the root), so tools find the reports without reading the members' configurations. It still declares membership only.
+- **Summary**: `qualis solution` and `aggregateSolution()` do not exist yet; the run prints a smaller summary (one line per member, worst ratings, coverage weighted by lines to cover with how many members have coverage). Exit code 2 when a member could not be analysed (the others are analysed anyway), else 1 when a member's gate failed.
+- **UI**: importing a folder with `.qualis/solution.json` takes its name and its members (and no longer imports the root as an empty project).
 
 ## 8. The command set
 

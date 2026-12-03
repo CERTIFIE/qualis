@@ -62,6 +62,8 @@ qualis analyze    # analyzes the repository
 
 Add `.qualis/` to your `.gitignore`. The command exits with `0` when the quality gate passes, `1` when it fails and `2` on errors, so it can stop a CI build.
 
+**Monorepos and .NET solutions.** When the folder contains several projects (workspaces, several `.csproj`), `qualis analyze` asks once whether to analyse it as one project or as a solution with one report per project, and saves the answer in `qualis.config.json`. As a solution, each project gets its own `.qualis/` (coverage and test reports are looked up in each project's folder) and the root gets `.qualis/solution.json`. In CI, without a saved choice, it exits with `2`; `--as project|solution` and `--projects "packages/*"` decide on the command line. More: [Several projects in one folder](https://certifie.github.io/qualis/several-projects.html).
+
 Useful options: `--issues` lists every issue, `--coverage coverage/lcov.info` and `--tests "reports/*.xml"` import coverage and test results, `--new-code origin/main` compares with a branch.
 
 More: [Analyze a repository](https://certifie.github.io/qualis/usage.html) · [Command line](https://certifie.github.io/qualis/cli.html) · [Configuration](https://certifie.github.io/qualis/configuration.html) · [CI integration](https://certifie.github.io/qualis/ci.html)

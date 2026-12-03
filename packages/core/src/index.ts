@@ -8,11 +8,38 @@ export {
   DEFAULT_PLUGINS,
   DEFAULT_QUALITY_GATE,
   findConfigFile,
+  findParentConfig,
+  isSolutionConfig,
   loadConfig,
+  manifestName,
+  matchesProjects,
+  mergeConfig,
   readConfigFile,
   resolveConfig,
+  type LoadConfigOptions,
+  type ParentConfig,
   type ResolvedConfig,
 } from "./config.js";
+export {
+  defaultMembers,
+  detectProjects,
+  hasSeveralProjects,
+  parsePnpmWorkspace,
+  planLayout,
+  projectPatterns,
+  readSolutionIndex,
+  resolveMembers,
+  solutionIndexPath,
+  workspacePatterns,
+  writeSolutionIndex,
+  type LayoutOverride,
+  type LayoutPlan,
+  type LayoutSource,
+  type ProjectCandidate,
+  type ProjectDetection,
+  type ProjectMarker,
+  type SolutionMember,
+} from "./projects.js";
 export { coverageMeasures, importCoverage, parseCobertura, parseLcov, parseOpenCover } from "./coverage.js";
 export { detectDuplications, type CpdInput, type DuplicationResult } from "./duplication.js";
 export { externalRuleId, importExternalIssues, type ExternalFinding, type ExternalImport, type ExternalRuleInfo } from "./external.js";
