@@ -48,6 +48,10 @@ uses [Semantic Versioning](https://semver.org/).
   locals, fields of type `Task`/`ValueTask`, `Task.Run`, `Task.WhenAll`), not
   only on calls of `...Async` methods; tasks awaited earlier in the method are
   not reported.
+- Files with type declarations only (interfaces, type aliases, `declare`) no
+  longer count as uncovered code when they are missing from the coverage
+  reports: the TypeScript plugin now reports the executable lines of a file,
+  as the C# plugin does.
 - Reports are written atomically (temporary file and rename): the UI, which
   polls `report.json`, never reads half a report.
 
