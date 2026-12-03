@@ -67,7 +67,7 @@ export {
   maintainabilityRating,
   severityRating,
 } from "./metrics.js";
-export { loadPlugin, PluginError, type PluginHandle } from "./plugins/host.js";
+export { loadPlugin, PluginError, pluginNeedsTrust, UntrustedPluginError, type PluginHandle } from "./plugins/host.js";
 export { defaultScope, resolveRules } from "./rules.js";
 export { toSarif } from "./sarif.js";
 export { parseJUnit, parseTrx, testMeasures } from "./tests.js";

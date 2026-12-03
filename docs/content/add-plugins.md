@@ -38,7 +38,7 @@ A plugin can also be any program on disk, written in any language: then there is
 }
 ```
 
-Each entry is a package name, a package with options (`{ "module": "…", "options": { … } }`), or a command that starts a plugin running as a separate program (`{ "command": "…", "args": [ … ], "options": { … } }`). Package names resolve from the repository's `node_modules` first, then from the installation of the CLI, which holds the bundled plugins.
+Each entry is a package name, a package with options (`{ "module": "…", "options": { … } }`), or a command that starts a plugin running as a separate program (`{ "command": "…", "args": [ … ], "options": { … } }`). Package names resolve from the installation of the CLI, which holds the bundled plugins. Modules named by a path, commands, and packages installed only in the repository are code from the project: they load only when the project is trusted (`qualis analyze --trust`, `QUALIS_TRUST=1`, or a yes when Qualis asks on a terminal), and the project's `node_modules` is then searched first. See [Security model](security.html).
 
 **Step 3.** Check the result:
 

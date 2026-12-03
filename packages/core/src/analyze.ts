@@ -1,6 +1,6 @@
 import { compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import {
@@ -28,7 +28,7 @@ import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } fro
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
 import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReportInput, type ExternalRuleInfo } from "./external.js";
 import { detectDuplications, type CpdInput } from "./duplication.js";
-import { discoverFiles, matcher } from "./files.js";
+import { discoverFiles, isInside, matcher } from "./files.js";
 import { checkConditions, evaluateGate } from "./gate.js";
 import { changedLines, resolveNewCodeBaseline, vcsInfo, type NewCodeBaseline } from "./git.js";
 import {
@@ -68,8 +68,15 @@ export interface AnalyzeOptions {
     externalIssueReports?: string[];
     includeSources?: boolean;
   };
-  /** Extra directories to resolve plugin packages from (e.g. where the CLI is installed). */
+  /** Extra trusted directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
+  /**
+   * Whether the analysed project's own code may run (default false). Trust allows the `tests.run` commands of
+   * its configuration, plugins its configuration names by path or command, and plugin packages installed in the
+   * project. Without it those commands are skipped (with a warning) and those plugins are refused. Commands
+   * passed as `overrides.testCommands` come from the caller and always run.
+   */
+  trustProject?: boolean;
   /** Solution root whose configuration this project inherits (default: looked up in the parent folders; null: none). */
   parentConfig?: ParentConfig | null;
   /** Validate in-process plugin results against the schema (slower; process plugins are always validated). */
@@ -107,7 +114,11 @@ interface AnalyzedFile {
 async function globReports(patterns: string[], baseDir: string): Promise<string[]> {
   if (patterns.length === 0) return [];
   const found = await fg(patterns, { cwd: baseDir, absolute: true, dot: true, onlyFiles: true, ignore: ["**/node_modules/**"] });
-  return [...new Set(found)].sort();
+  // Reports are read only from inside the project, even through a symbolic link (see discoverFiles).
+  const realBase = await realpath(baseDir);
+  const inside: string[] = [];
+  for (const file of new Set(found)) if (await isInside(realBase, file)) inside.push(file);
+  return inside.sort();
 }
 
 /** Reports that are older than `since` (ms), e.g. not rewritten by the `tests.run` commands. */
@@ -136,6 +147,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   if (o.newCodeReference !== undefined) config.newCodeReference = o.newCodeReference;
   if (o.coverageReports) config.coverageReports = o.coverageReports;
   if (o.testReports) config.testReports = o.testReports;
+  const configCommands = config.testCommands;
   if (o.testCommands) config.testCommands = o.testCommands;
   if (o.externalIssueReports) config.externalIssues.reports = o.externalIssueReports;
   if (o.includeSources !== undefined) config.output.includeSources = o.includeSources;
@@ -153,6 +165,17 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       else log.log(level, `[${source}] ${message}`);
     },
   });
+
+  // The tests.run commands of an untrusted project are not run: reading a repository must not execute it.
+  if (!o.testCommands && !options.trustProject && configCommands.length > 0) {
+    config.testCommands = [];
+    diag(
+      "warning",
+      "tests.run",
+      `Not run, because the project is not trusted: ${configCommands.map((c) => `"${c}"`).join(", ")}. ` +
+        "Pass --trust (or QUALIS_TRUST=1) to run the commands of the configuration, or --run-tests <command>.",
+    );
+  }
 
   // Test commands: run first, so that the analysis reads the reports (and build logs) they write.
   const commandsStarted = Date.now();
@@ -203,6 +226,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       const plugin = await loadPlugin(reference, {
         baseDir,
         resolveFrom: options.resolvePluginsFrom ?? [],
+        trustProject: options.trustProject ?? false,
         validateModuleResults: options.strictPlugins ?? false,
         log: pluginLog(label),
       });
@@ -247,7 +271,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Files.
     const discovered = await discoverFiles(baseDir, config);
-    for (const s of discovered.skipped) diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    for (const s of discovered.skipped) diag(s.outside ? "warning" : "info", "core", `Skipped: ${s.reason}`, s.path);
     const assigned = new Map<PluginHandle, PluginFile[]>();
     for (const f of discovered.files) {
       const lower = f.path.toLowerCase();

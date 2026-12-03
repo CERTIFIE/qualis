@@ -58,7 +58,7 @@ pnpm install
 pnpm ui
 ```
 
-It serves http://localhost:3000, keeps its data in `.qualis-ui/` of the checkout and lets Import project browse your home folder. `pnpm ui:dev` runs the Next.js development server instead.
+It serves http://127.0.0.1:3000 (only this computer; `QUALIS_HOST=0.0.0.0` serves the network), keeps its data in `.qualis-ui/` of the checkout and lets Import project browse your home folder. `pnpm ui:dev` runs the Next.js development server instead.
 
 To build the image yourself, from the repository root (the image copies the documentation pages, so build them first):
 
@@ -77,5 +77,7 @@ docker build -f apps/ui/Dockerfile -t qualis-ui .
 | `QUALIS_SCAN_INTERVAL_MS` | `2000` | Minimum time between two reads of the project folders. |
 | `QUALIS_DOCS_DIR` | `/app/docs` in Docker, `docs/site/app` of the repository with `pnpm ui` | The documentation pages shown under **Docs**. |
 | `PORT` | `3000` | HTTP port (`--port` with `qualis-ui start`). |
+| `QUALIS_HOST` | `127.0.0.1` with `pnpm ui` | Address `pnpm ui` listens on (`--host` with `qualis-ui start`). |
+| `QUALIS_ALLOWED_HOSTS` | none | Host names the UI answers besides `localhost` and IP addresses, comma-separated (`*`: any). Set it when the UI is reached under a name of its own, e.g. behind a reverse proxy. See [Security model](security.html#the-web-ui). |
 
 Next: [Use Qualis UI](web-ui.html).

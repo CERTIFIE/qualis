@@ -17,6 +17,9 @@ Enable it in `qualis.config.json` next to the bundled plugins:
 }
 ```
 
+A plugin started by a command runs only when the project is trusted: run
+`qualis analyze --trust`, set `QUALIS_TRUST=1`, or answer yes when Qualis asks.
+
 It needs Python 3.8 or later and only the standard library. It is an example:
 it has a single rule (`python:bare-except`) and does not compute cognitive
 complexity.

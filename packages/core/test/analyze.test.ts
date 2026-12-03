@@ -60,7 +60,7 @@ describe("analyze (end to end)", () => {
         newCode: { reference: "main" },
       }),
     );
-    report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], strictPlugins: true });
+    report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], strictPlugins: true, trustProject: true });
   }, 120_000);
 
   afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -109,9 +109,9 @@ describe("analyze (end to end)", () => {
       writeFileSync(path.join(root, name), JSON.stringify({ ...base, coverage: { reports: ["coverage/lcov.info"], ...coverage } }));
       return path.join(root, name);
     };
-    const ignored = await analyze({ baseDir: root, configFile: write("ignore.json", { missingFiles: "ignore" }), resolvePluginsFrom: [CLI_DIR] });
+    const ignored = await analyze({ baseDir: root, configFile: write("ignore.json", { missingFiles: "ignore" }), resolvePluginsFrom: [CLI_DIR], trustProject: true });
     expect(ignored.measures.overall.coverage).toMatchObject({ linesToCover: 2, coveredLines: 1, lineCoverage: 50 });
-    const excluded = await analyze({ baseDir: root, configFile: write("exclude.json", { exclude: ["src/copy.ts"] }), resolvePluginsFrom: [CLI_DIR] });
+    const excluded = await analyze({ baseDir: root, configFile: write("exclude.json", { exclude: ["src/copy.ts"] }), resolvePluginsFrom: [CLI_DIR], trustProject: true });
     expect(excluded.measures.overall.coverage).toMatchObject({ linesToCover: 20, coveredLines: 1 });
     expect(excluded.files.find((f) => f.path === "src/copy.ts")!.coverage).toBeUndefined();
   }, 120_000);
@@ -130,7 +130,7 @@ describe("analyze (end to end)", () => {
   });
 
   it("produces stable issue fingerprints", async () => {
-    const again = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
+    const again = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], trustProject: true });
     expect(again.issues.map((i) => i.id)).toEqual(report.issues.map((i) => i.id));
   }, 60_000);
 
@@ -352,7 +352,7 @@ describe.runIf(hasPython)("example Python plugin (stdio protocol, another langua
     try {
       write(root, "app.py", "# app\n\ndef load(path, retries=3):\n    try:\n        return open(path).read()\n    except:\n        return None if retries else ''\n");
       write(root, "qualis.config.json", JSON.stringify({ plugins: [{ command: "python3", args: [path.join(repoRoot, "examples/python-plugin/qualis_python.py")] }], newCode: { reference: null } }));
-      const report = await analyze({ baseDir: root });
+      const report = await analyze({ baseDir: root, trustProject: true });
       expect(validate("report", report).errors).toEqual([]);
       expect(report.issues.map((i) => `${i.ruleId}@${i.range.startLine}`)).toEqual(["python:bare-except@6"]);
       const load = report.files[0]!.functions[0]!;
@@ -392,7 +392,7 @@ describe("tests.run commands", () => {
   const run = async (tests: Record<string, unknown>, overrides: Record<string, unknown> = {}) => {
     write(root, "qualis.config.json", JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, tests }));
     let output = "";
-    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], overrides, onCommandOutput: (chunk) => (output += chunk) });
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], trustProject: true, overrides, onCommandOutput: (chunk) => (output += chunk) });
     expect(validate("report", report).errors).toEqual([]);
     return { report, output, messages: report.diagnostics.filter((d) => d.source === "tests.run").map((d) => `${d.level}: ${d.message}`) };
   };

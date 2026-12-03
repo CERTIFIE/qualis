@@ -27,6 +27,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--no-new-code` | Disable new-code detection. |
 | `--coverage <glob>` | Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profile). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
+| `--trust` | Trust the analysed project: run the `tests.run` commands of its configuration and load the plugins it provides (by path, by command or installed in the project). Also `QUALIS_TRUST=1`. Without it, on a terminal Qualis asks first; elsewhere it skips those commands and refuses those plugins. See [Security model](security.html). |
 | `--run-tests <command>` | Command run in the system shell before the analysis, typically to produce the test and coverage reports. Replaces `tests.run` of the configuration. Repeatable. |
 | `--no-run-tests` | Do not run the `tests.run` commands. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
