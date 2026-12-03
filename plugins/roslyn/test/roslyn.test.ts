@@ -23,7 +23,7 @@ describe("Roslyn rule pack when .NET is not available", () => {
 
 describe.runIf(!reason)("Roslyn rule pack (.NET helper over stdio)", () => {
   it("publishes the Microsoft CA rules with Microsoft Learn references", async () => {
-    const plugin = await loadPlugin(path.resolve(here, ".."), { baseDir: here, log: silent });
+    const plugin = await loadPlugin(path.resolve(here, ".."), { baseDir: here, trustProject: true, log: silent });
     try {
       expect(plugin.transport).toBe("process");
       expect(validate("plugin-manifest", plugin.manifest).errors).toEqual([]);
