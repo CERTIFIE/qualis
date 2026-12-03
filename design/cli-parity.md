@@ -51,16 +51,17 @@ Principles:
 
 ### 2.1 The CLI today
 
-`packages/cli/src/cli.ts` offers four commands:
+`packages/cli/src/cli.ts` offers five commands:
 
 | Command | What it does |
 |---|---|
 | `analyze [dir]` | Runs the analysis, writes `report.json` (+ `history/`, + `report.sarif`), prints a summary (`format.ts`), optionally every issue (`--issues`), exits 0/1/2 on the gate. |
 | `rules [dir]` | Loads the configured plugins and lists their rules (enabled, type, effective severity), `--json` for definitions. |
 | `init [dir]` | Writes `qualis.config.json` with the default gate. |
-| `validate <report>` | Validates a report against the schema. |
+| `validate [file-or-dir]` | Validates a report against the schema. Without arguments, or with a folder, it uses `report.json` in the folder, else `<output.dir>/report.json` (default `.qualis`). |
+| `result [file-or-dir]` | Prints the latest analysis from its report (same lookup as `validate`): gate, conditions and the `analyze` summary; `--issues`, `--json`, exit 1 on a failed gate (`--no-fail`). |
 
-There is no way to read an existing analysis without re-running it: once `analyze` has printed its summary, the terminal has nothing else to offer. History, issue filters, files, rules of the analysis, solutions, freshness and docs exist only in the UI.
+`result` is the only way to read an existing analysis without re-running it, and it prints just the `analyze` summary of the latest report. History, issue filters, files, rules of the analysis, solutions, freshness and docs exist only in the UI.
 
 ### 2.2 What the UI computes that the CLI cannot
 
@@ -635,6 +636,7 @@ Grouped by purpose. "Data" says what each command reads.
 | Multi-project question, `--as project\|solution`, `--projects <glob,...>` | [Section 7](#7-deep-dive-one-folder-several-projects). |
 | `--print compact\|show\|none` | What is printed after the analysis (default `compact`, the shared renderer). `--issues` stays. |
 | `--json` | Prints the `status` JSON of the new analysis on stdout (the report file is written as usual). |
+| `tests.run`, `--run-tests <command>`, `--no-run-tests` (exist) | Shell commands run from the project root before the analysis, to produce the test and coverage reports. Their output goes to stderr (never stdout, so `--json` stays parseable); a failing command is a diagnostic, not an error, and the analysis goes on. This is the one place where `analyze` runs project code: read commands never run `tests.run`. |
 
 Core changes: CI branch detection, `vcs.committedAt`, `vcs.untracked`, `vcs.path`, `analysis.ci`, `analysis.settings` ([10.1](#101-additive-changes-schema-110)); atomic writes; retention per branch ([10.1](#101-additive-changes-schema-110)).
 
@@ -648,7 +650,7 @@ Asks the project/solution question of [7.3](#73-the-question-interactive-termina
 qualis validate [file-or-dir ...]
 ```
 
-Detects what it is given: a report, a `qualis.config.json` (schema plus gate semantics, `checkConditions()`), a `solution.json`, or a `.qualis` folder (report, every history file, and that they agree on `project.key`). Without arguments: the project's configuration and `.qualis`.
+Detects what it is given: a report, a `qualis.config.json` (schema plus gate semantics, `checkConditions()`), a `solution.json`, or a `.qualis` folder (report, every history file, and that they agree on `project.key`). Without arguments: the project's configuration and `.qualis`. Already in place: a folder or no argument selects `report.json` in the folder, else `<output.dir>/report.json` (default `.qualis`).
 
 ```text
 $ qualis validate
@@ -664,6 +666,8 @@ Exit: 0 valid, 1 invalid, 2 unreadable. Data: files only.
 #### `qualis status`
 
 The command to run first, like `git status`: what was analysed, whether it is still current, the gate verdict, what to do next.
+
+`qualis result` (exists) already prints the gate and summary of the latest report found in a folder; `status` extends it with freshness and next steps, and `result` can then stay as the plain summary or become an alias.
 
 ```text
 $ qualis status

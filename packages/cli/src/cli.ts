@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -19,7 +19,7 @@ import {
 import type { LogLevel } from "@qualis/plugin-api";
 import type { QualisConfig, Report } from "@qualis/schema";
 import { bold, dim, issueLines, red, summary } from "./format.js";
-import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, runSolution, terminalPrompt } from "./solution.js";
+import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, findSolution, runSolution, solutionResult, terminalPrompt, validateSolution } from "./solution.js";
 
 /** `--as` and `--projects` as `decideLayout` takes them. */
 function layoutFlags(values: { as?: string; projects?: string }): { as?: string; projects?: string[] } {
@@ -42,7 +42,8 @@ Usage:
   qualis analyze [dir]       Analyse a project and evaluate the quality gate
   qualis rules [dir]         List the rules of the configured plugins
   qualis init [dir]          Create a qualis.config.json with the defaults
-  qualis validate <report>   Validate a report against the published JSON Schema
+  qualis validate [path]     Validate a report against the published JSON Schema
+  qualis result [path]       Print the result of the latest analysis from its report
 
 Options for analyze:
       --as <layout>          project: one report for the whole folder; solution: one
@@ -56,6 +57,9 @@ Options for analyze:
       --no-new-code          Disable new-code detection
       --coverage <glob>      Coverage report (LCOV, Cobertura or OpenCover); repeatable
       --tests <glob>         Test report (JUnit XML or TRX); repeatable
+      --run-tests <command>  Shell command run before the analysis, replaces
+                             tests.run of the configuration; repeatable
+      --no-run-tests         Do not run the tests.run commands
       --external <glob>      Linter report to import (SARIF or ESLint JSON); repeatable
       --include-sources      Embed file contents in the report (for viewers)
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
@@ -70,6 +74,21 @@ Options for init:
 
 Options for rules:
       --json                 Print rule definitions as JSON
+
+Options for validate:
+  [path] is a report file or a folder (default: the current folder). In a folder
+  qualis looks for report.json, then for <output>/report.json, where <output> is
+  output.dir of the folder's configuration (default: .qualis). The root of a
+  solution (with <output>/solution.json) validates solution.json and every
+  project's report.
+  -c, --config <file>        Configuration file (default: qualis.config.json in the folder)
+
+Options for result (finds the report like validate; on a solution root, the
+solution summary from every project's latest report):
+  -c, --config <file>        Configuration file (default: qualis.config.json in the folder)
+      --issues               Print every issue
+      --json                 Print the quality gate and measures as JSON
+      --no-fail              Exit with 0 even when the quality gate failed
 
 Exit codes: 0 gate passed, 1 gate failed, 2 error.
 `;
@@ -97,6 +116,8 @@ async function runAnalyze(args: string[]): Promise<number> {
       "no-new-code": { type: "boolean" },
       coverage: { type: "string", multiple: true },
       tests: { type: "string", multiple: true },
+      "run-tests": { type: "string", multiple: true },
+      "no-run-tests": { type: "boolean" },
       external: { type: "string", multiple: true },
       "include-sources": { type: "boolean" },
       history: { type: "string" },
@@ -111,7 +132,13 @@ async function runAnalyze(args: string[]): Promise<number> {
   const verbose = Boolean(values.verbose);
   const quiet = Boolean(values.quiet);
   const progress = (event: ProgressEvent) => {
-    if (quiet || !process.stderr.isTTY) return;
+    if (quiet) return;
+    if (event.type === "command") {
+      const clear = process.stderr.isTTY ? "\r\x1b[K" : "";
+      process.stderr.write(`${clear}${bold(`$ ${event.command}`)}${dim(` (tests.run ${event.index}/${event.total})`)}\n`);
+      return;
+    }
+    if (!process.stderr.isTTY) return;
     if (event.type === "file-analyzed") process.stderr.write(`\r${dim(`Analysing ${event.done}/${event.total}`)}\x1b[K`);
     else if (event.type === "phase") process.stderr.write(`\r${dim(`Computing ${event.name}…`)}\x1b[K`);
   };
@@ -120,6 +147,8 @@ async function runAnalyze(args: string[]): Promise<number> {
   else if (values["new-code"]) overrides.newCodeReference = values["new-code"];
   if (values.coverage) overrides.coverageReports = values.coverage;
   if (values.tests) overrides.testReports = values.tests;
+  if (values["no-run-tests"]) overrides.testCommands = [];
+  else if (values["run-tests"]) overrides.testCommands = values["run-tests"];
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
 
@@ -130,7 +159,14 @@ async function runAnalyze(args: string[]): Promise<number> {
     return runSolution({
       plan: layout.plan,
       parent: layout.parent,
-      analyzeOptions: { overrides, resolvePluginsFrom: [CLI_DIR], strictPlugins: Boolean(values["strict-plugins"]), log: logger(verbose), onProgress: progress },
+      analyzeOptions: {
+        overrides,
+        resolvePluginsFrom: [CLI_DIR],
+        strictPlugins: Boolean(values["strict-plugins"]),
+        log: logger(verbose),
+        onProgress: progress,
+        ...(!quiet && { onCommandOutput: (chunk: string) => void process.stderr.write(chunk) }),
+      },
       ...(values.format && { format: values.format }),
       ...(values.output && { output: values.output }),
       ...(values.history && { history: values.history }),
@@ -148,6 +184,8 @@ async function runAnalyze(args: string[]): Promise<number> {
     strictPlugins: Boolean(values["strict-plugins"]),
     log: logger(verbose),
     onProgress: progress,
+    // The test commands' output goes to stderr, so that stdout keeps only the summary.
+    ...(!quiet && { onCommandOutput: (chunk: string) => void process.stderr.write(chunk) }),
   });
   if (!quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
 
@@ -245,18 +283,76 @@ async function runInit(args: string[]): Promise<number> {
   return EXIT.ok;
 }
 
+/**
+ * Finds the report `qualis validate` checks: the file itself, or in a folder `report.json`,
+ * then `<output.dir>/report.json` (output.dir from the folder's configuration, default `.qualis`).
+ */
+export function findReport(target: string, configFile?: string): string {
+  const resolved = path.resolve(target);
+  if (!existsSync(resolved)) throw new Error(`No such file or folder: ${target}`);
+  if (!statSync(resolved).isDirectory()) return resolved;
+  const own = path.join(resolved, "report.json");
+  const candidates = [own];
+  if (!existsSync(own)) {
+    const outputDir = loadConfig(resolved, configFile).output.dir;
+    candidates.push(path.join(path.resolve(resolved, outputDir), "report.json"));
+    if (path.resolve(resolved, outputDir) !== path.join(resolved, ".qualis")) candidates.push(path.join(resolved, ".qualis", "report.json"));
+  }
+  const found = candidates.find((f) => existsSync(f) && statSync(f).isFile());
+  if (found) return found;
+  const tried = candidates.map((f) => path.relative(process.cwd(), f) || f).join(", ");
+  throw new Error(`No report.json found in ${path.relative(process.cwd(), resolved) || "."} (looked for ${tried}). Run "qualis analyze" first or pass the report file.`);
+}
+
 function runValidate(args: string[]): number {
-  const { positionals } = parseArgs({ args, allowPositionals: true, options: {} });
-  const file = positionals[0];
-  if (!file) throw new Error("Usage: qualis validate <report.json>");
+  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { config: { type: "string", short: "c" } } });
+  if (positionals.length > 1) throw new Error("Usage: qualis validate [report.json | folder]");
+  const solution = findSolution(positionals[0] ?? ".", values.config);
+  if (solution) return validateSolution(solution);
+  const file = findReport(positionals[0] ?? ".", values.config);
+  const shown = path.relative(process.cwd(), file) || file;
   const report = JSON.parse(readFileSync(file, "utf8")) as Report;
   const result = validate("report", report);
   if (result.valid) {
-    process.stdout.write(`${file}: valid Qualis report (schema ${report.schemaVersion})\n`);
+    process.stdout.write(`${shown}: valid Qualis report (schema ${report.schemaVersion})\n`);
     return EXIT.ok;
   }
-  process.stderr.write(`${file}: invalid report\n  ${result.errors.join("\n  ")}\n`);
+  process.stderr.write(`${shown}: invalid report\n  ${result.errors.join("\n  ")}\n`);
   return EXIT.error;
+}
+
+function runResult(args: string[]): number {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      config: { type: "string", short: "c" },
+      issues: { type: "boolean" },
+      json: { type: "boolean" },
+      "no-fail": { type: "boolean" },
+    },
+  });
+  if (positionals.length > 1) throw new Error("Usage: qualis result [report.json | folder]");
+  const solution = findSolution(positionals[0] ?? ".", values.config);
+  if (solution) return solutionResult(solution, { issues: Boolean(values.issues), json: Boolean(values.json), noFail: Boolean(values["no-fail"]) });
+  const file = findReport(positionals[0] ?? ".", values.config);
+  const shown = path.relative(process.cwd(), file) || file;
+  const report = JSON.parse(readFileSync(file, "utf8")) as Report;
+  if (!report || typeof report !== "object" || !report.qualityGate || !report.measures) {
+    throw new Error(`${shown} is not a Qualis report (run "qualis validate ${shown}" for details)`);
+  }
+  const exit = report.qualityGate.status === "failed" && !values["no-fail"] ? EXIT.gateFailed : EXIT.ok;
+  if (values.json) {
+    const { project, analysis, qualityGate, measures } = report;
+    process.stdout.write(JSON.stringify({ report: shown, project, analysis, qualityGate, measures }, null, 2) + "\n");
+    return exit;
+  }
+  if (values.issues && report.issues.length) process.stdout.write(issueLines(report) + "\n");
+  const vcs = report.analysis.vcs;
+  const where = vcs ? ` · ${[vcs.branch, vcs.revision?.slice(0, 7)].filter(Boolean).join(" ")}${vcs.dirty ? " (uncommitted changes)" : ""}` : "";
+  process.stdout.write(`\n${dim(`Analysis of ${new Date(report.analysis.finishedAt).toLocaleString()}${where}`)}\n`);
+  process.stdout.write(summary(report, [shown]));
+  return exit;
 }
 
 /** Entry point; returns the process exit code. */
@@ -272,6 +368,8 @@ export async function main(argv: string[]): Promise<number> {
         return await runInit(rest);
       case "validate":
         return runValidate(rest);
+      case "result":
+        return runResult(rest);
       case "--version":
       case "-V":
         process.stdout.write(VERSION + "\n");

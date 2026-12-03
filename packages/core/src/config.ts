@@ -83,6 +83,8 @@ export interface ResolvedConfig {
   coverageReports: string[];
   coverageMissingFiles: "uncovered" | "ignore";
   coverageExclude: string[];
+  /** Command lines run in the system shell before the analysis (`tests.run`). */
+  testCommands: string[];
   testReports: string[];
   testSources: string[];
   externalIssues: { reports: string[]; types: Record<string, IssueType>; effortMinutes: number; dotnetErrorLogs: boolean };
@@ -154,6 +156,7 @@ export function resolveConfig(
     coverageReports: config.coverage?.reports ?? [],
     coverageMissingFiles: config.coverage?.missingFiles ?? "uncovered",
     coverageExclude: config.coverage?.exclude ?? DEFAULT_COVERAGE_EXCLUDES,
+    testCommands: typeof config.tests?.run === "string" ? [config.tests.run] : (config.tests?.run ?? []),
     testReports: config.tests?.reports ?? [],
     testSources: config.tests?.sources ?? DEFAULT_TEST_SOURCES,
     externalIssues: {

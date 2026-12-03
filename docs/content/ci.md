@@ -58,6 +58,8 @@ steps:
     displayName: Qualis
 ```
 
+Alternatively, list the test commands in [`tests.run`](coverage-and-tests.html#run-the-tests-before-the-analysis) of `qualis.config.json`: `qualis analyze` then runs them itself, and the same configuration works on a developer's machine and in the pipeline. In a pipeline that runs the tests in a step of its own, as above, add `--no-run-tests`.
+
 ## Keep the report
 
 Archive `.qualis/report.json` as a build artifact: it contains everything a viewer needs, and comparing two reports shows how quality evolves. Add `--include-sources` when the viewer runs without access to the repository.

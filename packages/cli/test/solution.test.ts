@@ -161,3 +161,40 @@ describe("the project/solution question", () => {
     expect(config.solution).toEqual({ name: "gitcat", projects: ["packages/core", "packages/desktop"] });
   });
 });
+
+describe("qualis validate and result on a solution root", () => {
+  it("read solution.json and every project's report", async () => {
+    const root = monorepo({ solution: { projects: ["packages/core", "packages/website"] } });
+    capture();
+    try {
+      expect(await main(["analyze", root, "-q"])).toBe(EXIT.gateFailed);
+    } finally {
+      vi.restoreAllMocks();
+    }
+    let io = capture();
+    try {
+      expect(await main(["validate", root])).toBe(EXIT.ok);
+      expect(io.out()).toContain('valid solution index "gitcat" (2 projects)');
+      expect(io.out()).toMatch(/packages\/core\/\.qualis\/report\.json: valid Qualis report/);
+      expect(await main(["result", root])).toBe(EXIT.gateFailed);
+      expect(io.out()).toContain("1 of 2 quality gates failing: @gitcat/website");
+      expect(await main(["result", root, "--no-fail", "--issues"])).toBe(EXIT.ok);
+      expect(io.out()).toMatch(/packages\/website\/src\/run\.js:1:/);
+    } finally {
+      vi.restoreAllMocks();
+    }
+    io = capture();
+    try {
+      expect(await main(["result", root, "--json"])).toBe(EXIT.gateFailed);
+      const json = JSON.parse(io.out());
+      expect(json.solution.name).toBe("gitcat");
+      expect(json.members.map((m: { project: { key: string } }) => m.project.key)).toEqual(["gitcat-core", "gitcat-website"]);
+      rmSync(path.join(root, "packages/core/.qualis"), { recursive: true });
+      expect(await main(["validate", root])).toBe(EXIT.error);
+      expect(await main(["result", root])).toBe(EXIT.error);
+      expect(await main(["validate", path.join(root, "packages/website")])).toBe(EXIT.ok);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  }, 120_000);
+});

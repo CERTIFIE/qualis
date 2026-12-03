@@ -10,7 +10,7 @@ Qualis reads `qualis.config.json` (or `.qualis.json`) from the project root. Eve
   "project": { "key": "shop", "name": "Shop" },
   "exclude": ["**/generated/**"],
   "coverage": { "reports": ["coverage/lcov.info"] },
-  "tests": { "reports": ["reports/junit.xml"] },
+  "tests": { "run": "npm test", "reports": ["reports/junit.xml"] },
   "newCode": { "reference": "auto" },
   "rules": {
     "typescript:strict-equality": "off",
@@ -113,13 +113,14 @@ Without rule ids, the directive applies to every rule. Prefer listing the rule i
 | `coverage.reports` | Glob patterns of LCOV, Cobertura XML or OpenCover XML files. See [Coverage and tests](coverage-and-tests.html). |
 | `coverage.missingFiles` | `"uncovered"` (default) counts source files that no report mentions as not covered, for the languages present in the reports; `"ignore"` leaves them out. |
 | `coverage.exclude` | Files not expected to be covered, besides the test code (default: `*.d.ts` and `*.config.*` files). Replaces the default list. |
+| `tests.run` | Command line, or list of command lines, run in the system shell from the project root before the analysis, for example `"dotnet test --logger trx"` or `["npm test", "pytest --junitxml=reports/pytest.xml"]`. A failing command is a warning; the analysis goes on. See [Run the tests before the analysis](coverage-and-tests.html#run-the-tests-before-the-analysis). |
 | `tests.reports` | Glob patterns of JUnit XML or Visual Studio TRX files. |
 | `externalIssues.reports` | Glob patterns of SARIF 2.1.0 or ESLint JSON reports of other linters and analyzers. See [External issues](external-issues.html). |
 | `externalIssues.types` | Issue type per external rule id (`external:<tool>:<rule>`, `*` matches any text). Default: code smell, or security hotspot for rules the tool tags as security. |
 | `externalIssues.dotnetErrorLogs` | Read the build error log (SARIF) of each `.csproj` and `.vbproj` for the files of that project (default `true`). See [.NET build error logs](external-issues.html#net-build-error-logs). |
 | `externalIssues.effortMinutes` | Remediation effort of one external issue, in minutes (default 5). |
 
-The command-line options `--coverage`, `--tests` and `--external` override these lists.
+The command-line options `--coverage`, `--tests`, `--run-tests` and `--external` override these lists; `--no-run-tests` skips `tests.run`.
 
 ## New code
 
