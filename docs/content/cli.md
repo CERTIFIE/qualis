@@ -21,8 +21,10 @@ The results always go to the project's `.qualis/` folder (or `--output`): `repor
 | `-f, --format <list>` | Comma-separated formats: `json`, `sarif`. |
 | `--new-code <ref>` | Git reference new code is compared with. |
 | `--no-new-code` | Disable new-code detection. |
-| `--coverage <glob>` | Coverage report (LCOV, Cobertura or OpenCover). Repeatable. |
+| `--coverage <glob>` | Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profile). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
+| `--run-tests <command>` | Command run in the system shell before the analysis, typically to produce the test and coverage reports. Replaces `tests.run` of the configuration. Repeatable. |
+| `--no-run-tests` | Do not run the `tests.run` commands. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
 | `--include-sources` | Embed file contents in the report (only needed for viewers without access to the project folder). |
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
@@ -39,6 +41,7 @@ qualis analyze                                   # the current folder
 qualis analyze ~/projects/my-app --issues        # another folder, every issue printed
 qualis analyze --format json,sarif               # also write .qualis/report.sarif
 qualis analyze --coverage "**/coverage.opencover.xml" --tests "**/*.trx"
+qualis analyze --run-tests "npm test" --tests reports/junit.xml   # run the tests first
 qualis analyze --new-code origin/main            # new code since the merge base with origin/main
 qualis analyze --no-fail --quiet                 # write the report, never fail the build
 ```
@@ -62,10 +65,33 @@ Writes a `qualis.config.json` with the default quality gate and common report lo
 ## qualis validate
 
 ```bash
-qualis validate .qualis/report.json
+qualis validate                       # the report of the current folder
+qualis validate path/to/project       # the report of another folder
+qualis validate .qualis/report.json   # a report file
 ```
 
 Checks a report against the published schema. Useful when you write your own tooling on top of the report.
+
+The argument is optional and can be a report file or a folder (default: the current folder). In a folder, Qualis uses `report.json` if the folder contains one, otherwise `report.json` in the output folder: `output.dir` of the folder's `qualis.config.json` (or the file given with `--config`), then `.qualis`. When no report is found, the command says where it looked and exits with `2`.
+
+## qualis result
+
+```bash
+qualis result                 # the latest analysis of the current folder
+qualis result path/to/project
+qualis result --json
+```
+
+Prints the result of the latest analysis without running it again: the quality gate with its conditions and the same summary as `qualis analyze`. It finds the report like `qualis validate`.
+
+| Option | Effect |
+|---|---|
+| `-c, --config <file>` | Configuration file used to find `output.dir`. |
+| `--issues` | Print every issue. |
+| `--json` | Print the project, analysis, quality gate and measures as JSON. |
+| `--no-fail` | Exit with `0` even when the quality gate failed. |
+
+It exits with `1` when the quality gate of the analysis failed, so a CI step can check a report written by an earlier step.
 
 ## qualis ui
 
