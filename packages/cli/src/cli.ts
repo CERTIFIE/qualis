@@ -42,6 +42,9 @@ Options for analyze:
       --no-new-code          Disable new-code detection
       --coverage <glob>      Coverage report (LCOV, Cobertura or OpenCover); repeatable
       --tests <glob>         Test report (JUnit XML or TRX); repeatable
+      --run-tests <command>  Shell command run before the analysis, replaces
+                             tests.run of the configuration; repeatable
+      --no-run-tests         Do not run the tests.run commands
       --external <glob>      Linter report to import (SARIF or ESLint JSON); repeatable
       --include-sources      Embed file contents in the report (for viewers)
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
@@ -78,6 +81,8 @@ async function runAnalyze(args: string[]): Promise<number> {
       "no-new-code": { type: "boolean" },
       coverage: { type: "string", multiple: true },
       tests: { type: "string", multiple: true },
+      "run-tests": { type: "string", multiple: true },
+      "no-run-tests": { type: "boolean" },
       external: { type: "string", multiple: true },
       "include-sources": { type: "boolean" },
       history: { type: "string" },
@@ -92,7 +97,13 @@ async function runAnalyze(args: string[]): Promise<number> {
   const verbose = Boolean(values.verbose);
   const quiet = Boolean(values.quiet);
   const progress = (event: ProgressEvent) => {
-    if (quiet || !process.stderr.isTTY) return;
+    if (quiet) return;
+    if (event.type === "command") {
+      const clear = process.stderr.isTTY ? "\r\x1b[K" : "";
+      process.stderr.write(`${clear}${bold(`$ ${event.command}`)}${dim(` (tests.run ${event.index}/${event.total})`)}\n`);
+      return;
+    }
+    if (!process.stderr.isTTY) return;
     if (event.type === "file-analyzed") process.stderr.write(`\r${dim(`Analysing ${event.done}/${event.total}`)}\x1b[K`);
     else if (event.type === "phase") process.stderr.write(`\r${dim(`Computing ${event.name}…`)}\x1b[K`);
   };
@@ -101,6 +112,8 @@ async function runAnalyze(args: string[]): Promise<number> {
   else if (values["new-code"]) overrides.newCodeReference = values["new-code"];
   if (values.coverage) overrides.coverageReports = values.coverage;
   if (values.tests) overrides.testReports = values.tests;
+  if (values["no-run-tests"]) overrides.testCommands = [];
+  else if (values["run-tests"]) overrides.testCommands = values["run-tests"];
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
 
@@ -112,6 +125,8 @@ async function runAnalyze(args: string[]): Promise<number> {
     strictPlugins: Boolean(values["strict-plugins"]),
     log: logger(verbose),
     onProgress: progress,
+    // The test commands' output goes to stderr, so that stdout keeps only the summary.
+    ...(!quiet && { onCommandOutput: (chunk: string) => void process.stderr.write(chunk) }),
   });
   if (!quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
 

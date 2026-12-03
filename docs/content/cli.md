@@ -23,6 +23,8 @@ The results always go to the project's `.qualis/` folder (or `--output`): `repor
 | `--no-new-code` | Disable new-code detection. |
 | `--coverage <glob>` | Coverage report (LCOV, Cobertura or OpenCover). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
+| `--run-tests <command>` | Command run in the system shell before the analysis, typically to produce the test and coverage reports. Replaces `tests.run` of the configuration. Repeatable. |
+| `--no-run-tests` | Do not run the `tests.run` commands. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
 | `--include-sources` | Embed file contents in the report (only needed for viewers without access to the project folder). |
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
@@ -39,6 +41,7 @@ qualis analyze                                   # the current folder
 qualis analyze ~/projects/my-app --issues        # another folder, every issue printed
 qualis analyze --format json,sarif               # also write .qualis/report.sarif
 qualis analyze --coverage "**/coverage.opencover.xml" --tests "**/*.trx"
+qualis analyze --run-tests "npm test" --tests reports/junit.xml   # run the tests first
 qualis analyze --new-code origin/main            # new code since the merge base with origin/main
 qualis analyze --no-fail --quiet                 # write the report, never fail the build
 ```
