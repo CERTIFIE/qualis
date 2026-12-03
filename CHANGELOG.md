@@ -13,6 +13,11 @@ uses [Semantic Versioning](https://semver.org/).
   data can fail the gate. Conditions without data carry the `reason` and the
   `onNoData` policy in the report and in the summary.
 - `analysis.newCodeStatus` in the report: why an analysis has no new code.
+- The ESLint plugin checks that the packages and types the code imports are
+  installed. When some are missing it writes one warning naming them and skips
+  the type-aware rules that report values typed `any` (`ts-no-unsafe-*` and
+  similar), which otherwise flood the report with false positives; option
+  `dependencyCheck: false` turns the check off.
 
 ### Fixed
 
