@@ -10,6 +10,8 @@ import {
   type Diagnostic,
   type IssueType,
   type FileAnalysis,
+  type NewCodeStatus,
+  type NoDataPolicy,
   type FileReport,
   type FunctionReport,
   type Issue,
@@ -30,7 +32,7 @@ import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReport
 import { detectDuplications, type CpdInput } from "./duplication.js";
 import { discoverFiles, matcher } from "./files.js";
 import { checkConditions, evaluateGate } from "./gate.js";
-import { changedLines, resolveNewCodeBaseline, vcsInfo, type NewCodeBaseline } from "./git.js";
+import { changedLines, detectNewCode, vcsInfo, type NewCodeBaseline } from "./git.js";
 import {
   countIssues,
   functionReport,
@@ -67,6 +69,8 @@ export interface AnalyzeOptions {
     testCommands?: string[];
     externalIssueReports?: string[];
     includeSources?: boolean;
+    /** Policy for the quality gate conditions without data, over `qualityGate.onNoData` (e.g. `fail` for `--strict`). */
+    onNoData?: NoDataPolicy;
   };
   /** Extra directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
@@ -187,12 +191,21 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   const vcs = await vcsInfo(baseDir);
   let baseline: NewCodeBaseline | null = null;
   let changed: Map<string, number[] | "all"> | null = null;
+  let newCodeStatus: NewCodeStatus | null = null;
   try {
-    baseline = await resolveNewCodeBaseline(baseDir, config.newCodeReference);
-    if (baseline) changed = await changedLines(baseDir, baseline.baseRevision);
+    const detection = await detectNewCode(baseDir, config.newCodeReference);
+    if (detection.status === "detected") {
+      baseline = detection.baseline;
+      changed = await changedLines(baseDir, baseline.baseRevision);
+    } else {
+      newCodeStatus = { status: detection.status, message: detection.message };
+      if (detection.status === "unavailable") diag("warning", "core", `New code cannot be determined: ${detection.message}`);
+      else diag("info", "core", `No new code: ${detection.message}`);
+    }
   } catch (error) {
     if (config.newCodeReference !== "auto") throw error;
-    diag("warning", "core", `New code detection disabled: ${(error as Error).message}`);
+    newCodeStatus = { status: "unavailable", message: (error as Error).message };
+    diag("warning", "core", `New code cannot be determined: ${(error as Error).message}`);
   }
 
   // Plugins.
@@ -470,7 +483,11 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     progress({ type: "phase", name: "coverage" });
     const projectFiles = new Set(analyzed.map((a) => a.file.path));
     const coverageFiles = await globReports(config.coverageReports, baseDir);
-    if (config.coverageReports.length > 0 && coverageFiles.length === 0) {
+    let noCoverage: string | null = null;
+    if (config.coverageReports.length === 0) noCoverage = "no coverage report is configured (coverage.reports)";
+    else if (coverageFiles.length === 0) {
+      noCoverage = `no file matches the coverage reports ${config.coverageReports.join(", ")}`;
+      if (o.coverageReports) throw new Error(`Coverage report ${config.coverageReports.join(", ")}: no such file`);
       diag("warning", "core", `No coverage report matches ${config.coverageReports.join(", ")}`);
     }
     await checkFreshness(coverageFiles, "coverage");
@@ -479,6 +496,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       const imported = await importCoverage(coverageFiles, baseDir, projectFiles);
       coverage = imported.data;
       for (const w of imported.warnings) diag("warning", "core", w);
+      if (coverage.size === 0) {
+        noCoverage = `the coverage reports (${coverageFiles.map(reportName).join(", ")}) name none of the analysed files`;
+        diag("warning", "core", `Coverage: ${noCoverage}; check the paths in the reports`);
+      }
     }
     const notInReports = new Set<string>();
     if (coverage.size > 0) {
@@ -505,7 +526,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     // Tests.
     progress({ type: "phase", name: "tests" });
     const testFiles = await globReports(config.testReports, baseDir);
+    let noTests: string | null = config.testReports.length === 0 ? "no test report is configured (tests.reports)" : null;
     if (config.testReports.length > 0 && testFiles.length === 0) {
+      noTests = `no file matches the test reports ${config.testReports.join(", ")}`;
+      if (o.testReports) throw new Error(`Test report ${config.testReports.join(", ")}: no such file`);
       diag("warning", "core", `No test report matches ${config.testReports.join(", ")}`);
     }
     await checkFreshness(testFiles, "test");
@@ -603,7 +627,24 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       };
     }
 
-    const qualityGate = evaluateGate(config.qualityGate, overall, newCode);
+    const qualityGate = evaluateGate(config.qualityGate, overall, newCode, {
+      ...(o.onNoData && { onNoData: o.onNoData }),
+      newCode: newCodeStatus,
+      coverage: noCoverage,
+      tests: noTests,
+    });
+    const unchecked = qualityGate.conditions.filter((c) => c.actual === null && c.onNoData !== "ignore");
+    if (unchecked.length > 0) {
+      const list = unchecked.map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`).join("; ");
+      const failing = unchecked.filter((c) => c.onNoData === "fail").length;
+      diag(
+        "warning",
+        "quality-gate",
+        failing > 0
+          ? `${failing} condition(s) without data fail the gate: ${list}`
+          : `${unchecked.length} condition(s) were not evaluated for lack of data and do not fail the gate: ${list}. Set qualityGate.onNoData to "fail" (or run with --strict) to fail it`,
+      );
+    }
 
     const files: FileReport[] = analyzed.map((a) => {
       const m = a.analysis.measures;
@@ -651,6 +692,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
         durationMs: finished.getTime() - started.getTime(),
         vcs,
         newCode: baseline ? { reference: baseline.reference, baseRevision: baseline.baseRevision } : null,
+        ...(newCodeStatus && { newCodeStatus }),
       },
       qualityGate,
       measures: { overall, newCode },

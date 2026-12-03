@@ -6,6 +6,24 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `qualityGate.onNoData` (`warn` by default, `fail`, `ignore`), also per
+  condition, and `qualis analyze --strict`: quality gate conditions without
+  data can fail the gate. Conditions without data carry the `reason` and the
+  `onNoData` policy in the report and in the summary.
+- `analysis.newCodeStatus` in the report: why an analysis has no new code.
+
+### Fixed
+
+- The quality gate no longer passes silently when new code cannot be
+  determined: a shallow clone, a pull request whose target branch was not
+  fetched, or a missing merge base now give a warning with the fix
+  (`fetch-depth: 0`), instead of being taken for the default branch.
+- A coverage or test report given with `--coverage` or `--tests` that matches
+  no file stops the analysis (exit code 2); coverage reports that name none of
+  the analysed files give a warning.
+
 ## [1.0.0] - 2026-11-23
 
 All packages are published on npmjs at 1.0.0. The release pipeline takes

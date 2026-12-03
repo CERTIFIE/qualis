@@ -185,6 +185,26 @@
               }
             }
           ]
+        },
+        "newCodeStatus": {
+          "description": "Why there is no new code when newCode is null. unavailable means it should exist but could not be determined (e.g. a shallow clone).",
+          "type": "object",
+          "required": [
+            "status",
+            "message"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "disabled",
+                "reference-branch",
+                "unavailable"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -262,6 +282,18 @@
                   "failed",
                   "no-data"
                 ]
+              },
+              "onNoData": {
+                "description": "Set when the condition had no data: the policy that applied (fail turns the status into failed). Conditions that do not apply to the analysis (new code on the reference branch, or new code disabled) get ignore.",
+                "enum": [
+                  "ignore",
+                  "warn",
+                  "fail"
+                ]
+              },
+              "reason": {
+                "description": "Set when the condition had no data: why, in words.",
+                "type": "string"
               }
             }
           }

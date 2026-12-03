@@ -13,8 +13,8 @@ All paths are relative to the project root and use forward slashes. Lines and co
 | `schemaVersion` | Version of the report format. |
 | `tool` | Qualis version and the plugins used (id, version, transport, languages). |
 | `project` | `key` and `name`. |
-| `analysis` | Id, start and end time, duration, git revision and branch, new-code reference and merge base. |
-| `qualityGate` | Name, `passed` or `failed`, and each condition with its actual value and status. |
+| `analysis` | Id, start and end time, duration, git revision and branch, new-code reference and merge base; without new code, `newCodeStatus` says why (`disabled`, `reference-branch` or `unavailable`, with a message). |
+| `qualityGate` | Name, `passed` or `failed`, and each condition with its actual value and status; a condition without data also has `reason` and the `onNoData` policy that applied. |
 | `measures.overall` | Project measures (see below). |
 | `measures.newCode` | Measures on new code, or `null` without a reference. |
 | `files` | One entry per analyzed file. |
