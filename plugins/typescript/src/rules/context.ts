@@ -1,4 +1,5 @@
 import ts from "typescript";
+import { bindingOf } from "./dataflow.js";
 import type { FileMeasures, LineIndex, PluginIssue, RuleDefinition, TextRange } from "@qualis/plugin-api";
 import type { Comment, FunctionInfo } from "../analysis.js";
 
@@ -156,10 +157,8 @@ function constDeclaration(id: ts.Identifier, scope: ConstantScope): ts.VariableD
     if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = scope.checker.getAliasedSymbol(symbol);
     declaration = symbol?.valueDeclaration;
   } else {
-    for (const statement of scope.sf.statements) {
-      if (!ts.isVariableStatement(statement)) continue;
-      declaration ??= statement.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === id.text);
-    }
+    // By lexical scope: an inner binding (parameter, loop variable, catch) shadows an outer const.
+    declaration = bindingOf(id, { checker: undefined });
   }
   if (!declaration || !ts.isVariableDeclaration(declaration) || !declaration.initializer) return undefined;
   return ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.Const ? declaration : undefined;

@@ -79,7 +79,7 @@ describe("specific rule behaviour", () => {
         "declare const db: any, table: string, id: string;",
         "const COLUMNS = 't.hash, t.height';",
         "const ALL = `${COLUMNS}, t.time`;",
-        "let mutable = 't.hash';",
+        "let mutable = 't.hash'; // never reassigned: constant text",
         "db.query(`select ${COLUMNS} from txs t where t.height = $1`, [id]);",
         "db.query(`select ${ALL} from txs t`);",
         "db.query('select ' + COLUMNS + ' from txs t');",
@@ -91,7 +91,7 @@ describe("specific rule behaviour", () => {
       ].join("\n"),
     );
     const byLine = result.issues.filter((i) => i.ruleId.includes("sql")).map((i) => `${i.range.startLine}:${i.ruleId}`);
-    expect(byLine).toEqual(["8:typescript:dynamic-sql-review", "9:typescript:dynamic-sql-review"]);
+    expect(byLine).toEqual(["9:typescript:dynamic-sql-review"]);
   });
 
   it("classifies interpolated identifiers as a hotspot and values as a vulnerability", async () => {
@@ -128,6 +128,83 @@ describe("specific rule behaviour", () => {
       expect(await sqlIssues(code)).toEqual(["4:typescript:no-sql-injection", "8:typescript:dynamic-sql-review"]);
     });
 
+    it("follows let, reassignments, +=, join, push, const chains and object properties", async () => {
+      const code = [
+        "declare const db: { query(sql: string): unknown };",
+        "export function letReassigned(name: string, admin: boolean) {",
+        "  let sql = 'SELECT * FROM users';",
+        "  if (admin) sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";",
+        "  return db.query(sql);",
+        "}",
+        "export function appended(name: string) {",
+        "  let sql = 'SELECT * FROM users WHERE 1 = 1';",
+        "  sql += \" AND name = '\" + name + \"'\";",
+        "  return db.query(sql);",
+        "}",
+        "export function selfAssigned(name: string) {",
+        "  let sql = 'SELECT * FROM users WHERE 1 = 1';",
+        "  sql = sql + ` AND name = '${name}'`;",
+        "  return db.query(sql);",
+        "}",
+        "export function joined(name: string) {",
+        "  const parts = ['SELECT * FROM users', 'WHERE name =', name];",
+        "  return db.query(parts.join(' '));",
+        "}",
+        "export function pushed(name: string) {",
+        "  const parts = ['SELECT * FROM users WHERE'];",
+        "  parts.push(`name = '${name}'`);",
+        "  return db.query(parts.join(' '));",
+        "}",
+        "export function chained(name: string) {",
+        "  const a = `SELECT * FROM users WHERE name = '${name}'`;",
+        "  const b = a;",
+        "  return db.query(b);",
+        "}",
+        "export function twoVariables(name: string) {",
+        "  const where = `WHERE name = '${name}'`;",
+        "  const sql = 'SELECT * FROM users ' + where;",
+        "  return db.query(sql);",
+        "}",
+        "export function property(name: string) {",
+        "  const parts = { sql: `SELECT * FROM users WHERE name = '${name}'` };",
+        "  return db.query(parts.sql);",
+        "}",
+        "",
+      ].join("\n");
+      expect(await sqlIssues(code)).toEqual([
+        "5:typescript:no-sql-injection",
+        "10:typescript:no-sql-injection",
+        "15:typescript:no-sql-injection",
+        "19:typescript:no-sql-injection",
+        "24:typescript:no-sql-injection",
+        "29:typescript:no-sql-injection",
+        "34:typescript:no-sql-injection",
+        "38:typescript:no-sql-injection",
+      ]);
+    });
+
+    it("resolves names by scope: a safe inner binding shadows a tainted outer one", async () => {
+      const code = [
+        "declare const db: { query(sql: string): unknown };",
+        "declare const SAFE: string[];",
+        "export function shadows(name: string) {",
+        "  const sql = `SELECT * FROM users WHERE name = '${name}'`;",
+        "  for (const sql of SAFE) db.query(sql);",
+        "  for (let i = 0, sql = 'SELECT 1'; i < 1; i++) db.query(sql);",
+        "  try { db.query('SELECT 1'); } catch (sql) { db.query(sql as string); }",
+        "  { const sql = 'SELECT * FROM users'; db.query(sql); }",
+        "  return sql;",
+        "}",
+        "export function hoisted(name: string) {",
+        "  return run();",
+        "  function run() { return db.query(QUERY + name + \"'\"); }",
+        "}",
+        "const QUERY = \"SELECT * FROM users WHERE name = '\";",
+        "",
+      ].join("\n");
+      expect(await sqlIssues(code)).toEqual(["13:typescript:no-sql-injection"]);
+    });
+
     it("does not report numbers and booleans inserted as values", async () => {
       const code = [
         "declare const db: { query(sql: string): unknown };",
@@ -144,6 +221,25 @@ describe("specific rule behaviour", () => {
 
   it("reports weak hashes as a hotspot to review, not a vulnerability", () => {
     expect(RULES.find((r) => r.definition.id === "typescript:no-weak-hash")!.definition.type).toBe("security-hotspot");
+  });
+
+  it("follows const aliases of dangerous functions and const algorithm names", async () => {
+    const code = [
+      "import { exec } from \"node:child_process\";",
+      "import { createHash } from \"node:crypto\";",
+      "declare const cmd: string;",
+      "const run = exec;",
+      "run(cmd);",
+      "const ALG = \"md5\";",
+      "createHash(ALG);",
+      "const LS = \"ls -la\";",
+      "exec(LS);",
+      "",
+    ].join("\n");
+    const byLine = (await analyzeSnippet(code)).issues.map((i) => `${i.range.startLine}:${i.ruleId}`);
+    expect(byLine).toContain("5:typescript:no-os-command-injection");
+    expect(byLine).toContain("7:typescript:no-weak-hash");
+    expect(byLine).not.toContain("9:typescript:no-os-command-injection");
   });
 
   it("only reports child_process functions resolved from the module", async () => {

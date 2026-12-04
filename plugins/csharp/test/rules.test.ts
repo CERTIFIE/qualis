@@ -53,6 +53,37 @@ describe("specific rule behaviour", () => {
     expect(lines).toEqual([4, 5, 6, 7, 9, 10]);
   });
 
+  it("finds tasks from local methods, factories, var and this., and requires an await on every path", async () => {
+    const code = `class Worker {
+  private Task<int> _f;
+  Task<int> Compute() => Task.FromResult(1);
+  async Task Log(string m) { }
+  public async Task<int> Run(bool c, Task<int> t, Task<int> u) {
+    var v = Compute();
+    var a = v.Result;
+    Task.FromResult(1).Wait();
+    var b = this._f.Result;
+    Task.WaitAll(t, u);
+    if (c) { await t; }
+    var d = t.Result;
+    await Log("x");
+    var e = u.Result;
+    await u;
+    var g = u.Result;
+    return a + b + d + e + g;
+  }
+}`;
+    const lines = (await analyzeSnippet(code)).issues.filter((i) => i.ruleId === "csharp:no-blocking-async").map((i) => i.range.startLine);
+    expect(lines).toEqual([7, 8, 9, 10, 12, 14]);
+  });
+
+  it("reports weak hashes as a hotspot to review, as the TypeScript rule does", async () => {
+    const result = await analyzeSnippet("class A { void M() { var h = MD5.Create(); } }");
+    expect(result.issues.map((i) => i.ruleId)).toContain("csharp:no-weak-hash");
+    const rule = RULES.find((r) => r.definition.id === "csharp:no-weak-hash")?.definition;
+    expect(rule?.type).toBe("security-hotspot");
+  });
+
   it("classifies SQL by insertion position and resolves file constants", async () => {
     const code = `class Repo {
   const string Published = "published";

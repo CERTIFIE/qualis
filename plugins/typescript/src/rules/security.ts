@@ -13,6 +13,7 @@ import {
   stringValue,
   type Rule,
 } from "./context.js";
+import { bindingOf, definitionsOf, isConst, mentions, pushedInto } from "./dataflow.js";
 
 const isGlobalEval = (callee: ts.Expression): boolean => {
   if (ts.isIdentifier(callee)) return callee.text === "eval";
@@ -92,6 +93,24 @@ export const noImpliedEval: Rule = {
 const SHELL_COMMANDS = new Set(["exec", "execSync"]);
 const SPAWN_COMMANDS = new Set(["spawn", "spawnSync", "execFile", "execFileSync"]);
 
+/**
+ * The module function a callee refers to, also through `const` aliases in the file (`const run = exec`,
+ * `const { exec: run } = cp` is not followed): an alias must not hide a dangerous call.
+ */
+function resolveCallee(callee: ts.Expression, ctx: RuleContext, depth = 0): ReturnType<typeof resolveImportedCallee> {
+  const direct = resolveImportedCallee(callee, ctx.imports);
+  if (direct || depth > 4) return direct;
+  const e = skipParens(callee);
+  if (!ts.isIdentifier(e)) return undefined;
+  const declaration = bindingOf(e, ctx);
+  if (!declaration || !ts.isVariableDeclaration(declaration) || !isConst(declaration) || !declaration.initializer) return undefined;
+  const init = skipParens(declaration.initializer);
+  return ts.isIdentifier(init) || ts.isPropertyAccessExpression(init) ? resolveCallee(init, ctx, depth + 1) : undefined;
+}
+
+/** A string argument whose value is known: a literal, or built from constants (`const ALG = "md5"`). */
+const knownString = (node: ts.Expression | undefined, ctx: RuleContext) => (node ? constantStringValue(node, ctx) : undefined);
+
 function hasShellOption(args: readonly ts.Expression[]): boolean {
   return args.some(
     (arg) =>
@@ -119,17 +138,17 @@ export const noOsCommandInjection: Rule = {
       "Reports `child_process.exec()` / `execSync()` calls whose command is not a constant string, and `spawn()` / `execFile()` (and their sync variants) called with the `shell` option and a non-constant command.",
     rationale:
       "These functions run the command through a system shell. The Node.js documentation warns never to pass unsanitized user input to them, because shell metacharacters can trigger arbitrary command execution. OWASP recommends avoiding shell invocation and passing arguments as a separate array (`execFile`/`spawn` without `shell`). The weakness is OS command injection (CWE-78).",
-    exceptions: "Only callees resolved to the `child_process` module (import or require) are checked.",
+    exceptions: "Only callees resolved to the `child_process` module (import or require, also through a `const` alias such as `const run = exec`) are checked.",
     noncompliantExample: "import { exec } from \"node:child_process\";\nexec(`convert ${file} out.png`);",
     compliantExample: "import { execFile } from \"node:child_process\";\nexecFile(\"convert\", [file, \"out.png\"]);",
     references: [REF.nodeExec, REF.owaspCommandInjection, REF.cwe78],
   },
   visit(node, ctx) {
     if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
-    const target = resolveImportedCallee(node.expression, ctx.imports);
+    const target = resolveCallee(node.expression, ctx);
     if (!target || target.module !== "child_process") return;
     const command = node.arguments[0]!;
-    if (isConstantString(command)) return;
+    if (isConstantString(command) || knownString(command, ctx) !== undefined) return;
     if (SHELL_COMMANDS.has(target.member)) {
       ctx.report(command, `Do not build the command of ${target.member}() from variable data; use execFile() with an argument array.`);
     } else if (SPAWN_COMMANDS.has(target.member) && hasShellOption(node.arguments.slice(1))) {
@@ -196,10 +215,10 @@ export const noWeakHash: Rule = {
   },
   visit(node, ctx) {
     if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
-    const target = resolveImportedCallee(node.expression, ctx.imports);
+    const target = resolveCallee(node.expression, ctx);
     const isCreateHash = target ? target.module === "crypto" && target.member === "createHash" : calleeName(node.expression) === "createHash" && ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && node.expression.expression.text === "crypto";
     if (!isCreateHash) return;
-    const algorithm = stringValue(node.arguments[0]);
+    const algorithm = knownString(node.arguments[0], ctx);
     if (algorithm && WEAK_HASH.test(algorithm)) ctx.report(node.arguments[0]!, `Use a stronger hash algorithm than ${algorithm.toUpperCase()} (e.g. SHA-256).`);
   },
 };
@@ -227,9 +246,9 @@ export const noWeakCipher: Rule = {
   },
   visit(node, ctx) {
     if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
-    const name = resolveImportedCallee(node.expression, ctx.imports)?.member ?? calleeName(node.expression);
+    const name = resolveCallee(node.expression, ctx)?.member ?? calleeName(node.expression);
     if (!name || !/^create(De)?[Cc]ipher(iv)?$/.test(name)) return;
-    const algorithm = stringValue(node.arguments[0]);
+    const algorithm = knownString(node.arguments[0], ctx);
     if (algorithm && WEAK_CIPHER.test(algorithm)) ctx.report(node.arguments[0]!, `"${algorithm}" is a broken or risky cipher; use AES-GCM or ChaCha20-Poly1305.`);
   },
 };
@@ -312,8 +331,9 @@ function isSafeTypeNode(type: ts.TypeNode | undefined): boolean {
 
 /**
  * True when the inserted value is a number, bigint or boolean: its text cannot change the statement. Uses the type
- * checker when available, otherwise the type annotation of a local parameter or variable, and `Number(...)`,
- * `parseInt(...)`, `parseFloat(...)` and unary `+`.
+ * checker when available, otherwise the type annotation of the parameter or variable, and `Number(...)`,
+ * `parseInt(...)`, `parseFloat(...)` and unary `+`. TypeScript types are not checked at run time (`any`, casts,
+ * unvalidated JSON typed as a number): trusting them is a deliberate trade-off against false positives.
  */
 function isNumericValue(expr: ts.Expression, scope: ConstantScope | undefined): boolean {
   const e = skipParens(expr);
@@ -327,40 +347,10 @@ function isNumericValue(expr: ts.Expression, scope: ConstantScope | undefined): 
     return type.isUnion() ? type.types.every((t) => (t.flags & safe) !== 0) : (type.flags & safe) !== 0;
   }
   if (ts.isIdentifier(e)) {
-    const declaration = localDeclaration(e);
+    const declaration = bindingOf(e, { checker: undefined });
     if (declaration && (ts.isParameter(declaration) || ts.isVariableDeclaration(declaration))) return isSafeTypeNode(declaration.type);
   }
   return false;
-}
-
-/** The parameter or variable an identifier refers to, looked up in the enclosing functions and blocks (no checker). */
-function localDeclaration(id: ts.Identifier): ts.ParameterDeclaration | ts.VariableDeclaration | undefined {
-  for (let node: ts.Node | undefined = id.parent; node; node = node.parent) {
-    if (ts.isFunctionLike(node)) {
-      const parameter = node.parameters.find((p) => ts.isIdentifier(p.name) && p.name.text === id.text);
-      if (parameter) return parameter;
-    }
-    const statements = ts.isBlock(node) || ts.isSourceFile(node) || ts.isModuleBlock(node) || ts.isCaseClause(node) ? node.statements : undefined;
-    for (const statement of statements ?? []) {
-      if (statement.pos > id.pos) break;
-      if (!ts.isVariableStatement(statement)) continue;
-      const found = statement.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === id.text);
-      if (found) return found;
-    }
-  }
-  return undefined;
-}
-
-/**
- * The SQL text of a sink argument: the argument itself, or, for an identifier bound by `const` in the same function
- * (`const sql = "SELECT ..." + name; db.query(sql)`), the expression it was built from.
- */
-function sqlSource(arg: ts.Expression): ts.Expression {
-  const e = skipParens(arg);
-  if (!ts.isIdentifier(e)) return arg;
-  const declaration = localDeclaration(e);
-  if (!declaration || !ts.isVariableDeclaration(declaration) || !declaration.initializer) return arg;
-  return ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.Const ? declaration.initializer : arg;
 }
 
 /** Inserted expression as SQL text: its value when constant (a `const` column list stays readable SQL), "?" for numbers. */
@@ -371,33 +361,112 @@ function constantPiece(e: ts.Expression, scope: ConstantScope | undefined): Piec
   return value === undefined ? undefined : { text: value };
 }
 
-function pieces(expr: ts.Expression, scope: ConstantScope | undefined, out: Piece[] = []): Piece[] {
-  const e = skipParens(expr);
-  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) out.push({ text: e.text });
-  else if (ts.isTemplateExpression(e)) {
-    out.push({ text: e.head.text });
-    for (const span of e.templateSpans) {
-      out.push(constantPiece(span.expression, scope) ?? { inserted: span.expression });
-      out.push({ text: span.literal.text });
-    }
-  } else if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
-    pieces(e.left, scope, out);
-    pieces(e.right, scope, out);
-  } else out.push(constantPiece(e, scope) ?? { inserted: e });
+/** At most this many ways a statement can be built are examined (branches multiply them). */
+const MAX_CANDIDATES = 32;
+/** How many definitions deep a value is followed (`const b = a`, `sql = base + where`, …). */
+const MAX_DEPTH = 6;
+
+/** Every way of concatenating one candidate of each part, in order. */
+function concat(parts: Piece[][][]): Piece[][] {
+  let out: Piece[][] = [[]];
+  for (const options of parts) {
+    const next: Piece[][] = [];
+    for (const prefix of out) for (const option of options) if (next.length < MAX_CANDIDATES) next.push([...prefix, ...option]);
+    out = next;
+  }
   return out;
 }
 
+interface Walk {
+  scope: ConstantScope | undefined;
+  depth: number;
+  /** Variables being expanded: a mention of one of them inside its own definition is its previous value. */
+  visiting: Set<ts.Declaration>;
+}
+
+/** The ways a variable may have been built: each initializer or assignment, followed by every `+=` append. */
+function variableCandidates(declaration: ts.VariableDeclaration, w: Walk): Piece[][] {
+  const scope = w.scope ?? { sf: declaration.getSourceFile(), checker: undefined };
+  const defs = definitionsOf(declaration, scope);
+  const inner: Walk = { ...w, depth: w.depth + 1, visiting: new Set([...w.visiting, declaration]) };
+  const bases: Piece[][] = [];
+  const appends: Piece[][][] = [];
+  for (const d of defs) {
+    // `sql = sql + "…"` appends to the previous value, like `sql += "…"`.
+    if (d.kind === "append" || (d.kind === "assign" && mentions(d.value, declaration, scope))) appends.push(candidates(d.value, inner));
+    else bases.push(...candidates(d.value, inner));
+  }
+  if (bases.length === 0) bases.push([]);
+  return concat([bases.slice(0, MAX_CANDIDATES), ...appends]);
+}
+
+/** The elements of an array built by a literal and `push` calls, for `.join(separator)`. */
+function joinCandidates(target: ts.Expression, separator: string | undefined, w: Walk): Piece[][] | undefined {
+  const t = skipParens(target);
+  let elements: ts.Expression[] | undefined;
+  if (ts.isArrayLiteralExpression(t)) elements = [...t.elements];
+  else if (ts.isIdentifier(t)) {
+    const declaration = bindingOf(t, w.scope ?? { checker: undefined });
+    if (declaration && ts.isVariableDeclaration(declaration) && declaration.initializer && ts.isArrayLiteralExpression(skipParens(declaration.initializer))) {
+      elements = [...(skipParens(declaration.initializer) as ts.ArrayLiteralExpression).elements, ...pushedInto(declaration, w.scope ?? { checker: undefined })];
+    }
+  }
+  if (!elements) return undefined;
+  const inner: Walk = { ...w, depth: w.depth + 1 };
+  const parts: Piece[][][] = [];
+  for (const [i, element] of elements.entries()) {
+    if (i > 0) parts.push([[{ text: separator ?? "" }]]);
+    parts.push(ts.isSpreadElement(element) ? [[{ inserted: element.expression }]] : candidates(element, inner));
+  }
+  return concat(parts);
+}
+
 /**
- * Classifies a string expression used as SQL text: "value" when variable data is
- * inserted where a data value is expected, "structure" when only identifiers or
- * fragments are inserted, undefined when the SQL is constant or not SQL. With a
- * scope, identifiers bound by `const` to a constant string count as constant text.
+ * The ways an expression used as SQL text may have been built, as sequences of constant text and inserted values.
+ * Variables are followed to their definitions in the same function: `const` and `let`/`var` initializers,
+ * reassignments, `+=` appends, `[…].join()` of arrays built with `push`, and properties of a `const` object literal.
  */
-export function classifySql(expr: ts.Expression, scope?: ConstantScope): "value" | "structure" | undefined {
+function candidates(expr: ts.Expression, w: Walk): Piece[][] {
   const e = skipParens(expr);
-  if (!ts.isTemplateExpression(e) && !(ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken)) return undefined;
-  const parts = pieces(e, scope);
-  const first = parts[0];
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return [[{ text: e.text }]];
+  if (ts.isTemplateExpression(e)) {
+    const parts: Piece[][][] = [[[{ text: e.head.text }]]];
+    for (const span of e.templateSpans) {
+      parts.push(candidates(span.expression, w));
+      parts.push([[{ text: span.literal.text }]]);
+    }
+    return concat(parts);
+  }
+  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) return concat([candidates(e.left, w), candidates(e.right, w)]);
+  const constant = constantPiece(e, w.scope);
+  if (constant) return [[constant]];
+  if (w.depth < MAX_DEPTH) {
+    const scope = w.scope ?? { checker: undefined };
+    if (ts.isIdentifier(e)) {
+      const declaration = bindingOf(e, scope);
+      if (declaration && w.visiting.has(declaration)) return [[]];
+      if (declaration && ts.isVariableDeclaration(declaration) && ts.isIdentifier(declaration.name) && (declaration.initializer !== undefined || !isConst(declaration))) {
+        return variableCandidates(declaration, w);
+      }
+    } else if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === "join" && e.arguments.length <= 1) {
+      const separator = e.arguments[0] ? (w.scope ? constantStringValue(e.arguments[0], w.scope) : stringValue(e.arguments[0])) : ",";
+      const joined = joinCandidates(e.expression.expression, separator, w);
+      if (joined) return joined;
+    } else if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression)) {
+      const declaration = bindingOf(e.expression, scope);
+      const init = declaration && ts.isVariableDeclaration(declaration) && isConst(declaration) && declaration.initializer ? skipParens(declaration.initializer) : undefined;
+      const property = init && ts.isObjectLiteralExpression(init)
+        ? init.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && propertyNameText(p.name) === e.name.text)
+        : undefined;
+      if (property) return candidates(property.initializer, { ...w, depth: w.depth + 1 });
+    }
+  }
+  return [[{ inserted: e }]];
+}
+
+/** Classifies one way of building a statement (see {@link classifySql}). */
+function classifyPieces(parts: Piece[]): "value" | "structure" | undefined {
+  const first = parts.find((p) => !("text" in p) || p.text.trim() !== "");
   if (!first || !("text" in first) || !SQL_START.test(first.text)) return undefined;
   let before = "";
   let kind: "structure" | undefined;
@@ -413,17 +482,37 @@ export function classifySql(expr: ts.Expression, scope?: ConstantScope): "value"
   return kind;
 }
 
-/** The SQL argument of a database call, and the expression it was built from (see {@link sqlSource}). */
-function sqlText(node: ts.Node): { arg: ts.Expression; source: ts.Expression } | undefined {
+/**
+ * Classifies a string expression used as SQL text: "value" when variable data is inserted where a data value is
+ * expected, "structure" when only identifiers or fragments are inserted, undefined when the SQL is constant or not
+ * SQL. The expression is followed through the variables it was built from (see {@link candidates}); when it may
+ * have been built in several ways, the worst one counts.
+ */
+export function classifySql(expr: ts.Expression, scope?: ConstantScope): "value" | "structure" | undefined {
+  let result: "structure" | undefined;
+  for (const parts of candidates(expr, { scope, depth: 0, visiting: new Set() })) {
+    const kind = classifyPieces(parts);
+    if (kind === "value") return "value";
+    result ??= kind;
+  }
+  return result;
+}
+
+/** The SQL argument of a database call. */
+function sqlText(node: ts.Node): ts.Expression | undefined {
   if (!ts.isCallExpression(node) || node.arguments.length === 0) return undefined;
   const name = calleeName(node.expression);
   if (!name || !SQL_METHODS.has(name)) return undefined;
-  const arg = node.arguments[0]!;
-  return { arg, source: sqlSource(arg) };
+  return node.arguments[0]!;
 }
 
-function builtAt(sql: { arg: ts.Expression; source: ts.Expression }, ctx: RuleContext): string {
-  return sql.source === sql.arg ? "" : ` (the SQL is built at line ${ctx.lines.lineOf(sql.source.getStart(ctx.sf))})`;
+/** Where the SQL passed as a variable was built, for the message. */
+function builtAt(arg: ts.Expression, ctx: RuleContext): string {
+  const e = skipParens(arg);
+  if (!ts.isIdentifier(e)) return "";
+  const declaration = bindingOf(e, ctx);
+  if (!declaration || !ts.isVariableDeclaration(declaration) || declaration.getSourceFile() !== ctx.sf) return "";
+  return ` (the SQL is built from line ${ctx.lines.lineOf(declaration.getStart(ctx.sf))})`;
 }
 
 const SQL_DESCRIPTION_SINKS = "`query`, `execute`, `raw`, `unsafe`, `$queryRawUnsafe` and similar database methods";
@@ -438,18 +527,18 @@ export const noSqlInjection: Rule = {
     tags: ["injection", "sql", "cwe-89"],
     enabledByDefault: true,
     effortMinutes: 30,
-    description: `Reports SQL statements passed to ${SQL_DESCRIPTION_SINKS} when a variable expression is interpolated or concatenated where SQL expects a data value: inside a quoted literal ('\${email}') or after a comparison, IN (, LIKE, VALUES (, BETWEEN, LIMIT or OFFSET. The statement may be written in the call or in a \`const\` of the same function passed to it. Numbers and booleans (by type, or converted with Number(), parseInt() or unary +) are not reported: their text cannot change the statement.`,
+    description: `Reports SQL statements passed to ${SQL_DESCRIPTION_SINKS} when a variable expression is interpolated or concatenated where SQL expects a data value: inside a quoted literal ('\${email}') or after a comparison, IN (, LIKE, VALUES (, BETWEEN, LIMIT or OFFSET. The statement may be written in the call or built in variables of the same function: \`const\`, \`let\` and \`var\` with their reassignments and \`+=\` appends, arrays joined with \`join()\` (and filled with \`push()\`), and properties of a \`const\` object. Numbers and booleans (by type, or converted with Number(), parseInt() or unary +) are not reported: their text cannot change the statement.`,
     rationale:
       "When data is pasted into the text of an SQL statement, a crafted value can change the statement itself. The OWASP SQL Injection Prevention Cheat Sheet names prepared statements with parameterized queries as the primary defense; building queries by concatenation is the classic SQL injection weakness (CWE-89). Tagged templates such as sql`...` are not reported because the library receives the values separately.",
     exceptions:
-      "Identifiers and SQL fragments inserted outside a value position are reported by `typescript:dynamic-sql-review` instead. Beyond a `const` of the same function, the rule has no data-flow analysis: SQL built in another function, or in a variable that is reassigned, is not followed.",
+      "Identifiers and SQL fragments inserted outside a value position are reported by `typescript:dynamic-sql-review` instead. The data flow is followed inside the function only, without paths (every definition of a variable may reach the query): SQL built in another function, returned by a call or stored in an object property that is assigned later is not followed. Values typed `number`, `bigint` or `boolean` are trusted, although TypeScript does not check types at run time.",
     noncompliantExample: "await db.query(`SELECT * FROM users WHERE email = '${email}'`);\n\nconst sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\nawait db.query(sql);",
     compliantExample: "await db.query(\"SELECT * FROM users WHERE email = $1\", [email]);",
     references: [REF.owaspSqli, REF.cwe89],
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql.source, ctx) === "value") ctx.report(sql.arg, `Pass this value as a query parameter instead of inserting it into the SQL text${builtAt(sql, ctx)}.`);
+    if (sql && classifySql(sql, ctx) === "value") ctx.report(sql, `Pass this value as a query parameter instead of inserting it into the SQL text${builtAt(sql, ctx)}.`);
   },
 };
 
@@ -473,8 +562,8 @@ export const dynamicSqlReview: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql.source, ctx) === "structure") {
-      ctx.report(sql.arg, `Review this dynamic SQL${builtAt(sql, ctx)}: make sure the inserted identifiers or fragments cannot be influenced by users.`);
+    if (sql && classifySql(sql, ctx) === "structure") {
+      ctx.report(sql, `Review this dynamic SQL${builtAt(sql, ctx)}: make sure the inserted identifiers or fragments cannot be influenced by users.`);
     }
   },
 };

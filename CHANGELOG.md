@@ -84,6 +84,25 @@ uses [Semantic Versioning](https://semver.org/).
   as the C# plugin does.
 - Reports are written atomically (temporary file and rename): the UI, which
   polls `report.json`, never reads half a report.
+- `typescript:no-sql-injection` and `typescript:dynamic-sql-review` follow how
+  a query is built: `let` variables assigned or appended (`+=`) in the
+  function, arrays joined with `.join()` (also after `push`), constant object
+  properties and chains of variables. Every way the query can be built is
+  classified and the worst one is reported. Without type information the
+  plugin resolves names lexically, so a shadowed variable is no longer
+  confused with an outer one.
+- Command and hash rules follow `const` aliases of the function they call and
+  algorithm names held in constants.
+- C# cyclomatic and cognitive complexity count `when` clauses of switch cases
+  and catch filters, and `and` / `or` patterns.
+- `csharp:no-blocking-async` recognises the methods of the file that return a
+  task (whatever their name), `Task.FromResult` and similar factories, `var`
+  variables and `this.` fields, and reports `Task.WaitAll` / `Task.WaitAny`. A
+  task counts as awaited only when the `await` runs on every path before the
+  use: an await in one branch of an `if` no longer hides a later `.Result`.
+- `csharp:no-weak-hash` is a security hotspot to review, like
+  `typescript:no-weak-hash`: the same finding has the same type in both
+  languages.
 
 ### Quality gate and results
 

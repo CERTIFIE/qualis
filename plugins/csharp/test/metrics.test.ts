@@ -8,6 +8,25 @@ const fn = (analysis: Awaited<ReturnType<typeof analyzeSnippet>>, name: string) 
 };
 
 describe("complexity metrics", () => {
+  it("counts when guards, catch filters and and/or patterns as decisions", async () => {
+    const result = await analyzeSnippet(`
+class A {
+  int Sw(int x) {
+    switch (x) { case 1 when x > 0: return 1; case int y when y < 0: return 2; default: return 0; }
+  }
+  void Cat() {
+    try { } catch (System.Exception e) when (e is System.IO.IOException) { }
+  }
+  bool Pat(object o) => o is int and > 0 or < -5;
+}`);
+    // Sw: 1 + 2 cases + 2 guards; Cat: 1 + catch + filter; Pat: 1 + and + or.
+    expect(fn(result, "A.Sw").complexity).toBe(5);
+    expect(fn(result, "A.Cat").complexity).toBe(3);
+    expect(fn(result, "A.Pat").complexity).toBe(3);
+    // and then or: a sequence that changes combinator once, like && then ||.
+    expect(fn(result, "A.Pat").cognitiveComplexity).toBe(2);
+  });
+
   // Examples from G. A. Campbell, "Cognitive Complexity" (sumOfPrimes = 7, getWords = 1).
   it("computes cognitive complexity as in the reference examples", async () => {
     const result = await analyzeSnippet(`
