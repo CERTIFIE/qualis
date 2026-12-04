@@ -14,6 +14,8 @@ export {
   manifestName,
   matchesProjects,
   mergeConfig,
+  PROJECT_BUILDING_PLUGINS,
+  projectBuilds,
   readConfigFile,
   resolveConfig,
   type LoadConfigOptions,

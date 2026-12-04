@@ -8,6 +8,7 @@ import {
   type EnabledRule,
   type Logger,
   type PluginFile,
+  type PluginFactoryContext,
   type ProcessPluginDescriptor,
   type QualisPlugin,
 } from "@qualis/plugin-api";
@@ -175,7 +176,8 @@ export async function loadPlugin(reference: PluginReference, options: LoadPlugin
   } catch (error) {
     throw new PluginError(`Cannot load plugin "${specifier}": ${(error as Error).message}`);
   }
-  const value = typeof exported === "function" ? await (exported as () => unknown)() : exported;
+  const context: PluginFactoryContext = { trustProject: options.trustProject ?? false };
+  const value = typeof exported === "function" ? await (exported as (context: PluginFactoryContext) => unknown)(context) : exported;
   // A module may ask to be started as a separate process (plugins written in other languages).
   const descriptor = value as Partial<ProcessPluginDescriptor> | undefined;
   if (descriptor && typeof descriptor.command === "string" && !("analyzeFile" in descriptor)) {
@@ -184,6 +186,7 @@ export async function loadPlugin(reference: PluginReference, options: LoadPlugin
         command: descriptor.command,
         ...(descriptor.args && { args: descriptor.args }),
         ...(descriptor.env && { env: descriptor.env }),
+        ...(descriptor.cwd && { cwd: descriptor.cwd }),
         options: pluginOptions,
       },
       options.baseDir,

@@ -99,6 +99,31 @@ Analysing a repository no longer runs or leaks anything the repository chooses
   top of the project overview in the web UI. A copy of a bundled plugin found
   in the project is reported too.
 - `SECURITY.md` with the disclosure policy.
+- **Breaking:** the Roslyn rule pack builds a .NET project (`dotnet restore`,
+  MSBuild design-time load, which run `Directory.Build.*`, targets, NuGet
+  feeds and packages, source generators) only when the project is trusted.
+  Otherwise the syntactic C# rules run and a warning says why. Plugins receive
+  `PluginFactoryContext.trustProject` and must not run project code without
+  it. On a terminal the trust question lists the builds too.
+- git runs with the repository's command drivers neutralised
+  (`core.fsmonitor`, filter, diff, textconv and merge drivers, hooks,
+  `diff.external`), and is looked up in `PATH`, never in the analysed folder:
+  a `.git/config` of a downloaded project no longer runs code.
+- An untrusted configuration can no longer make Qualis write outside the
+  project: `output.dir`, a committed `.qualis` or `.qualis/history` link, and
+  `dependencies.cacheDir` must lead inside it (`--output` stays free).
+- The trust question, security warnings, issue lines and errors show control
+  characters and bidirectional overrides as escapes; GitHub annotation
+  properties escape `,` and `:`. A command can no longer hide part of itself.
+- Dependency check: packages from a private registry (lockfile `resolved`
+  URL, `.npmrc`, `.yarnrc.yml`) are never sent to the advisory databases
+  (`dependencies.privatePackages: "check"` to send them); the GitHub token is
+  sent only to the API origin (pagination links elsewhere are not followed);
+  a token GitHub rejects falls back to the anonymous API with a warning;
+  advisory text is plain text and only `https://` references are kept.
+- `pnpm ui` rebuilds the UI when its sources are newer than the build.
+- CI: GitHub Actions pinned by commit SHA, `pnpm audit --prod` (high and
+  critical fail), Dependabot for npm, NuGet and Actions.
 
 ## [1.0.0] - 2026-11-23
 

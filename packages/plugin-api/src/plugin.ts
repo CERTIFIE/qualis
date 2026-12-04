@@ -80,7 +80,20 @@ export interface RulePackPlugin extends PluginManifest {
 
 export type QualisPlugin = LanguagePlugin | RulePackPlugin;
 
-export type LanguagePluginFactory = () => LanguagePlugin | Promise<LanguagePlugin>;
+/**
+ * What the host tells a plugin module's default export when it calls it as a factory.
+ *
+ * `trustProject` is false unless the person running Qualis said the analysed project is trusted (`--trust`,
+ * `QUALIS_TRUST=1` or the question on a terminal). Analysing a repository must not run it: a plugin that would run
+ * code of the analysed project (build or restore it, evaluate its build files, load its analyzers or source
+ * generators, run its tools) must not do so when `trustProject` is false. It should instead fall back to what it
+ * can do without running the project, or fail in `prepare` with the reason, so that the person sees it.
+ */
+export interface PluginFactoryContext {
+  trustProject: boolean;
+}
+
+export type LanguagePluginFactory = (context?: PluginFactoryContext) => LanguagePlugin | Promise<LanguagePlugin>;
 
 /**
  * What a plugin module may export to be started as a separate process: the
@@ -91,6 +104,8 @@ export interface ProcessPluginDescriptor {
   command: string;
   args?: string[];
   env?: Record<string, string>;
+  /** Working folder of the process (default: the analysed project). An absolute path keeps the process out of it. */
+  cwd?: string;
 }
 
 /** Identity helper giving type checking to plugin authors. */
