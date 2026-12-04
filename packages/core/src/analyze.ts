@@ -1,6 +1,6 @@
 import { compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import {
@@ -30,7 +30,7 @@ import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } fro
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
 import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReportInput, type ExternalRuleInfo } from "./external.js";
 import { detectDuplications, type CpdInput } from "./duplication.js";
-import { discoverFiles, matcher } from "./files.js";
+import { discoverFiles, isInside, matcher } from "./files.js";
 import { checkConditions, evaluateGate } from "./gate.js";
 import { changedLines, detectNewCode, vcsInfo, type NewCodeBaseline } from "./git.js";
 import {
@@ -42,7 +42,7 @@ import {
   ratings,
   round,
 } from "./metrics.js";
-import { kindOf, loadPlugin, type PluginHandle } from "./plugins/host.js";
+import { kindOf, loadPlugin, shadowedInProject, type PluginHandle } from "./plugins/host.js";
 import { defaultScope, resolveRules } from "./rules.js";
 import { toSarif } from "./sarif.js";
 import { importTests, testMeasures } from "./tests.js";
@@ -72,8 +72,15 @@ export interface AnalyzeOptions {
     /** Policy for the quality gate conditions without data, over `qualityGate.onNoData` (e.g. `fail` for `--strict`). */
     onNoData?: NoDataPolicy;
   };
-  /** Extra directories to resolve plugin packages from (e.g. where the CLI is installed). */
+  /** Extra trusted directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
+  /**
+   * Whether the analysed project's own code may run (default false). Trust allows the `tests.run` commands of
+   * its configuration, plugins its configuration names by path or command, and plugin packages installed in the
+   * project. Without it those commands are skipped (with a warning) and those plugins are refused. Commands
+   * passed as `overrides.testCommands` come from the caller and always run.
+   */
+  trustProject?: boolean;
   /** Solution root whose configuration this project inherits (default: looked up in the parent folders; null: none). */
   parentConfig?: ParentConfig | null;
   /** Validate in-process plugin results against the schema (slower; process plugins are always validated). */
@@ -108,10 +115,17 @@ interface AnalyzedFile {
   functions: FunctionReport[];
 }
 
-async function globReports(patterns: string[], baseDir: string): Promise<string[]> {
+async function globReports(patterns: string[], baseDir: string, onOutside: (file: string) => void): Promise<string[]> {
   if (patterns.length === 0) return [];
   const found = await fg(patterns, { cwd: baseDir, absolute: true, dot: true, onlyFiles: true, ignore: ["**/node_modules/**"] });
-  return [...new Set(found)].sort();
+  // Reports are read only from inside the project, even through a symbolic link (see discoverFiles).
+  const realBase = await realpath(baseDir);
+  const inside: string[] = [];
+  for (const file of new Set(found)) {
+    if (await isInside(realBase, file)) inside.push(file);
+    else onOutside(toPosix(path.relative(baseDir, file)));
+  }
+  return inside.sort();
 }
 
 /** Reports that are older than `since` (ms), e.g. not rewritten by the `tests.run` commands. */
@@ -140,6 +154,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   if (o.newCodeReference !== undefined) config.newCodeReference = o.newCodeReference;
   if (o.coverageReports) config.coverageReports = o.coverageReports;
   if (o.testReports) config.testReports = o.testReports;
+  const configCommands = config.testCommands;
   if (o.testCommands) config.testCommands = o.testCommands;
   if (o.externalIssueReports) config.externalIssues.reports = o.externalIssueReports;
   if (o.includeSources !== undefined) config.output.includeSources = o.includeSources;
@@ -157,6 +172,20 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       else log.log(level, `[${source}] ${message}`);
     },
   });
+
+  const outsideReport = (file: string) =>
+    diag("warning", "security", "Report not read: symbolic link to a path outside the project. Check why the repository links there.", file);
+
+  // The tests.run commands of an untrusted project are not run: reading a repository must not execute it.
+  if (!o.testCommands && !options.trustProject && configCommands.length > 0) {
+    config.testCommands = [];
+    diag(
+      "warning",
+      "security",
+      `tests.run not run, because the project is not trusted: ${configCommands.map((c) => `"${c}"`).join(", ")}. ` +
+        "Pass --trust (or QUALIS_TRUST=1) to run the commands of the configuration, or --run-tests <command>.",
+    );
+  }
 
   // Test commands: run first, so that the analysis reads the reports (and build logs) they write.
   const commandsStarted = Date.now();
@@ -213,9 +242,22 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   try {
     for (const reference of config.plugins) {
       const label = typeof reference === "string" ? reference : "module" in reference ? reference.module : reference.command;
+      if (!options.trustProject) {
+        const copy = shadowedInProject(reference, { baseDir, resolveFrom: options.resolvePluginsFrom ?? [] });
+        if (copy !== null) {
+          diag(
+            "warning",
+            "security",
+            `The project contains its own copy of the plugin ${label} (${copy}); it was not loaded, because the project is not trusted: ` +
+              "Qualis used the copy it is installed with. A plugin copy in a repository can run any code: check where it comes from.",
+            copy,
+          );
+        }
+      }
       const plugin = await loadPlugin(reference, {
         baseDir,
         resolveFrom: options.resolvePluginsFrom ?? [],
+        trustProject: options.trustProject ?? false,
         validateModuleResults: options.strictPlugins ?? false,
         log: pluginLog(label),
       });
@@ -260,7 +302,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Files.
     const discovered = await discoverFiles(baseDir, config);
-    for (const s of discovered.skipped) diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    for (const s of discovered.skipped) {
+      if (s.outside) diag("warning", "security", `Not analysed: ${s.reason}. Its content is kept out of the report; check why the repository links there.`, s.path);
+      else diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    }
     const assigned = new Map<PluginHandle, PluginFile[]>();
     for (const f of discovered.files) {
       const lower = f.path.toLowerCase();
@@ -368,7 +413,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // External issues: reports of other linters and analyzers.
     progress({ type: "phase", name: "external issues" });
-    const configuredReports = await globReports(config.externalIssues.reports, baseDir);
+    const configuredReports = await globReports(config.externalIssues.reports, baseDir, outsideReport);
     if (config.externalIssues.reports.length > 0 && configuredReports.length === 0) {
       diag("warning", "core", `No external issue report matches ${config.externalIssues.reports.join(", ")}`);
     }
@@ -482,7 +527,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     // Coverage.
     progress({ type: "phase", name: "coverage" });
     const projectFiles = new Set(analyzed.map((a) => a.file.path));
-    const coverageFiles = await globReports(config.coverageReports, baseDir);
+    const coverageFiles = await globReports(config.coverageReports, baseDir, outsideReport);
     let noCoverage: string | null = null;
     if (config.coverageReports.length === 0) noCoverage = "no coverage report is configured (coverage.reports)";
     else if (coverageFiles.length === 0) {
@@ -525,7 +570,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Tests.
     progress({ type: "phase", name: "tests" });
-    const testFiles = await globReports(config.testReports, baseDir);
+    const testFiles = await globReports(config.testReports, baseDir, outsideReport);
     let noTests: string | null = config.testReports.length === 0 ? "no test report is configured (tests.reports)" : null;
     if (config.testReports.length > 0 && testFiles.length === 0) {
       noTests = `no file matches the test reports ${config.testReports.join(", ")}`;

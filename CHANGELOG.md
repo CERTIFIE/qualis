@@ -55,6 +55,35 @@ uses [Semantic Versioning](https://semver.org/).
 - Reports are written atomically (temporary file and rename): the UI, which
   polls `report.json`, never reads half a report.
 
+### Security
+
+Analysing a repository no longer runs or leaks anything the repository chooses
+(see the new [Security model](docs/content/security.md) page).
+
+- **Breaking:** `tests.run` commands of the configuration, plugins named by a
+  path or a command, and plugin packages installed only in the analysed project
+  run only when the project is trusted: `qualis analyze --trust`,
+  `QUALIS_TRUST=1`, or a yes at the question Qualis asks on a terminal.
+  `--run-tests <command>` still always runs. Pipelines that rely on
+  `tests.run` must add `--trust`.
+- Bundled plugins resolve from the installation of Qualis first, so a fake
+  copy in the project's `node_modules` is never loaded.
+- Symbolic links that leave the project (to home files, `/proc/self/environ`)
+  are skipped with a warning, for source files and for coverage, test and
+  linter reports, so their content cannot reach the report.
+- Web UI: `pnpm ui` listens on `127.0.0.1`; requests for unknown host names
+  (DNS rebinding) and cross-site requests that change data (CSRF) are refused;
+  pages send `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff` and
+  `Referrer-Policy`. New settings `QUALIS_ALLOWED_HOSTS` and `QUALIS_HOST`.
+- Dependencies: next 16.4.6, fast-xml-parser 5.12.1, eslint 10.16 (fixes the
+  critical cross-spawn advisory).
+- Each of these cases is reported, never silent: a security warning in the
+  report's diagnostics (`source: "security"`), printed by the CLI even with
+  `--quiet`, a `::warning` annotation on GitHub Actions, and a notice at the
+  top of the project overview in the web UI. A copy of a bundled plugin found
+  in the project is reported too.
+- `SECURITY.md` with the disclosure policy.
+
 ## [1.0.0] - 2026-11-23
 
 All packages are published on npmjs at 1.0.0. The release pipeline takes

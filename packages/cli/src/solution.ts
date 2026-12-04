@@ -23,7 +23,7 @@ import {
   type ProjectDetection,
 } from "@qualis/core";
 import type { QualisConfig, Rating, Report, SolutionIndex } from "@qualis/schema";
-import { bold, dim, green, issueLines, red, yellow } from "./format.js";
+import { bold, dim, errorLine, green, issueLines, red, securityWarnings, yellow } from "./format.js";
 
 // One folder, several projects (design/cli-parity.md, section 7): the question, the saved answer, and the analysis
 // of a solution (one report per project, plus <output>/solution.json in the root).
@@ -308,6 +308,7 @@ export async function runSolution(options: SolutionRunOptions): Promise<number> 
     try {
       const report = await analyze({ ...options.analyzeOptions, baseDir: member.absolutePath, parentConfig: parent });
       if (!options.quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
+      process.stderr.write(securityWarnings(report, member.path));
       const config = loadConfig(member.absolutePath, undefined, { parent });
       const formats = (options.format?.split(",").map((f) => f.trim()) ?? config.output.formats) as ("json" | "sarif")[];
       for (const f of formats) if (f !== "json" && f !== "sarif") throw new Error(`Unknown format "${String(f)}"`);
@@ -320,7 +321,7 @@ export async function runSolution(options: SolutionRunOptions): Promise<number> 
     } catch (error) {
       if (!options.quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
       const message = (error as Error).message;
-      process.stderr.write(red(`error: ${member.path}: ${message}`) + "\n");
+      process.stderr.write(errorLine(`${member.path}: ${message}`));
       results.push({ path: member.path, name: member.name, report: null, written: [], error: message });
     }
   }

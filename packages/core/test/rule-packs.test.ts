@@ -15,7 +15,7 @@ async function run(config: QualisConfig, files: Record<string, string> = { "note
   roots.push(root);
   for (const [name, content] of Object.entries(files)) writeFileSync(path.join(root, name), content);
   writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ newCode: { reference: null }, ...config }));
-  return analyze({ baseDir: root, strictPlugins: true });
+  return analyze({ baseDir: root, strictPlugins: true, trustProject: true });
 }
 
 const language = path.join(fixtures, "txt-language.mjs");

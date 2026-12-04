@@ -27,6 +27,8 @@ Qualis reads the reports your test runner produces. Configure them with `coverag
 - Running the tests first also refreshes what the analysis reads besides test and coverage reports: for example `dotnet test` builds the projects and rewrites their [build error logs](external-issues.html#net-build-error-logs).
 - After the commands, Qualis warns about each test or coverage report matched by the configuration that is older than the run: the commands did not rewrite it, so it may belong to an earlier run.
 
+The commands come from the repository, so they run only when the project is trusted: `qualis analyze --trust`, `QUALIS_TRUST=1`, or a yes when Qualis asks on a terminal. Otherwise they are skipped with a warning (see [Security model](security.html)).
+
 `qualis analyze --no-run-tests` skips the commands, for example in a pipeline whose earlier step already ran the tests; `--run-tests <command>` (repeatable) replaces the list for one run.
 
 ## Coverage
