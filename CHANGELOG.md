@@ -47,6 +47,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The dependency check of a workspace member (npm, pnpm or yarn workspaces,
+  e.g. a project of a solution) reads the lockfile of the workspace root,
+  restricted to the packages the member uses, instead of reporting that the
+  member has no lockfile and checking nothing.
 - The Python example plugin answers an unsupported `apiVersion` with the
   JSON-RPC error -32602 (invalid params), and documents its limitations
   (UTF-8 byte columns, no suppression comments).

@@ -11,6 +11,8 @@ description: Check the package versions of the lockfiles against OSV.dev, the Gi
 | npm | `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` (v5 to v9), `yarn.lock` (classic and Berry) |
 | NuGet | `packages.lock.json`; `obj/project.assets.json` after `dotnet restore` (transitive packages included); otherwise the `PackageReference` versions of `*.csproj`/`*.fsproj`/`*.vbproj` with `Directory.Packages.props`; `packages.config` |
 
+A project that is a member of an npm, pnpm or yarn workspace usually has no lockfile of its own: Qualis then looks for the lockfile in the parent folders, up to the workspace root (a folder with `workspaces` in its `package.json` or a `pnpm-workspace.yaml`) and never above the git work tree, and reads from it only the packages this project uses: its own dependencies, those of the workspace packages it depends on, and theirs, transitively. The issues are then raised on the project's `package.json`, on the line of the direct dependency that brings the package in.
+
 Links, workspace members, `file:` and git dependencies are not published packages and are skipped. Nothing else is skipped silently: a `package.json` without lockfile, a NuGet version range (`[3.0,4.0)`) or a manifest that cannot be read is a warning in the diagnostics.
 
 ## The sources

@@ -5,6 +5,7 @@ import { XMLParser } from "fast-xml-parser";
 import { isInside } from "../files.js";
 import { compareStrings, toPosix } from "../paths.js";
 import { isVersion } from "./versions.js";
+import { findWorkspaceLock, memberPackages, toLockedPackages, type MemberPackage, type PackageJson } from "./workspace.js";
 
 /** Package ecosystems, named as OSV names them. */
 export type Ecosystem = "npm" | "NuGet";
@@ -395,10 +396,28 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
     else if (names.has("package.json")) {
       const pkg = rel("package.json");
       try {
-        const json = JSON.parse(await read(pkg)) as { dependencies?: object; devDependencies?: object; optionalDependencies?: object };
+        const text = await read(pkg);
+        const json = JSON.parse(text) as PackageJson;
         const count = Object.keys({ ...json.dependencies, ...json.devDependencies, ...json.optionalDependencies }).length;
         if (count > 0 && !hasAncestorLock(dir, byDir)) {
-          notes.push({ level: "warning", message: `${pkg} declares ${count} dependencies but has no lockfile (package-lock.json, pnpm-lock.yaml or yarn.lock): their versions are not known, so they are not checked for vulnerabilities`, path: pkg });
+          // A workspace member: the lockfile is in the workspace root, above the project.
+          const workspace = findWorkspaceLock(path.join(baseDir, dir));
+          const lockName = workspace ? toPosix(path.relative(baseDir, workspace.file)) : "";
+          let members: MemberPackage[] | null = null;
+          if (workspace) {
+            try {
+              members = memberPackages(workspace.file, (await readFile(workspace.file, "utf8")).replace(/^\uFEFF/, ""), workspace.member, json);
+              if (!members) notes.push({ level: "warning", message: `${pkg}: the workspace lockfile ${lockName} does not list this folder (${workspace.member}) as a workspace member, so its dependencies are not checked; run the package manager's install in the workspace root`, path: pkg });
+            } catch (error) {
+              notes.push({ level: "warning", message: `Cannot read the workspace lockfile ${lockName} of ${pkg}, its dependencies are not checked: ${(error as Error).message}`, path: pkg });
+            }
+          }
+          if (members) {
+            manifests.push({ path: pkg, ecosystem: "npm", kind: `workspace lockfile ${lockName}`, packages: toLockedPackages(members, pkg, text, workspace!.file) });
+            notes.push({ level: "info", message: `${pkg}: versions read from the workspace lockfile ${lockName} (${members.length} packages used by this project)`, path: pkg });
+          } else if (!workspace) {
+            notes.push({ level: "warning", message: `${pkg} declares ${count} dependencies but has no lockfile (package-lock.json, pnpm-lock.yaml or yarn.lock), here or in its workspace root: their versions are not known, so they are not checked for vulnerabilities`, path: pkg });
+          }
         }
       } catch {
         // not a package manifest of ours to judge
