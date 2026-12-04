@@ -208,6 +208,7 @@ describe("checkDependencies", () => {
     timeoutSeconds: 20,
     exclude: [],
     ignore: [],
+    privatePackages: "skip",
     ...over,
   });
   const env = { NVD_API_KEY: "test" };
@@ -310,6 +311,65 @@ describe("checkDependencies", () => {
     const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ exclude: ["lodash", "express"], cacheDir: null }), fetch: fakeFetch([], calls), env });
     expect(calls.some((c) => c.includes("lodash"))).toBe(false);
     expect(result.report.packages).toBe(1);
+  });
+
+  it("never sends the names of packages from a private registry, and says which ones it kept back", async () => {
+    write(root, "package-lock.json", JSON.stringify({
+      lockfileVersion: 3,
+      packages: {
+        "": { dependencies: { lodash: "^4.17.0", "@acme-internal/billing-secret": "1.2.3", "@corp/ui": "2.0.0" } },
+        "node_modules/lodash": { version: "4.17.15", resolved: "https://registry.npmjs.org/lodash/-/lodash-4.17.15.tgz" },
+        "node_modules/@acme-internal/billing-secret": { version: "1.2.3", resolved: "https://npm.acme.internal/@acme-internal/billing-secret/-/billing-secret-1.2.3.tgz" },
+        "node_modules/@corp/ui": { version: "2.0.0" },
+      },
+    }));
+    write(root, ".npmrc", "@corp:registry=https://npm.corp.example/\n//npm.corp.example/:_authToken=${TOKEN}\n");
+    const calls: string[] = [];
+    const sent: string[] = [];
+    const spy: FetchLike = async (url, init) => (sent.push(`${url} ${init?.body ?? ""}`), fakeFetch([], calls)(url, init));
+    const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ cacheDir: null }), fetch: spy, env });
+    expect(sent.join("\n")).not.toMatch(/billing-secret|@corp\/ui/);
+    expect(sent.join("\n")).toContain("lodash");
+    const notes = result.notes.map((n) => n.message);
+    expect(notes.some((n) => n.startsWith("1 package(s) from the private registry npm.acme.internal were not sent") && n.includes("@acme-internal/billing-secret"))).toBe(true);
+    expect(notes.some((n) => n.startsWith("1 package(s) from the private registry npm.corp.example") && n.includes("@corp/ui"))).toBe(true);
+    const checked = await checkDependencies({ baseDir: root, exclude: [], options: options({ cacheDir: null, privatePackages: "check" }), fetch: spy, env });
+    expect(checked.report.packages).toBe(4);
+  });
+
+  it("sends the GitHub token only to the API's own origin, and goes on without a token GitHub rejects", async () => {
+    const seen: { url: string; auth: string | undefined }[] = [];
+    let first = true;
+    const fetch: FetchLike = async (url, init) => {
+      const auth = (init?.headers as Record<string, string> | undefined)?.["authorization"];
+      seen.push({ url, auth });
+      if (new URL(url).host !== "api.github.com") return fakeFetch()(url, init);
+      if (auth) return json({ message: "Bad credentials" }, 401);
+      if (first) {
+        first = false;
+        return json([], 200, { link: '<https://attacker.example/steal?page=2>; rel="next"' });
+      }
+      return json([]);
+    };
+    const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ cacheDir: null, sources: ["github"] }), fetch, env: { GITHUB_TOKEN: "ghp_secret" } });
+    expect(seen.some((s) => s.url.includes("attacker.example"))).toBe(false);
+    expect(seen.filter((s) => s.auth).length).toBe(1);
+    expect(result.report.sources.find((s) => s.id === "github")).toMatchObject({ status: "ok", authenticated: false });
+    expect(result.notes.some((n) => n.level === "warning" && n.message.includes("rejected with HTTP 401"))).toBe(true);
+  });
+
+  it("keeps advisory text plain and links on https", async () => {
+    const forged: FetchLike = async (url, init) => {
+      if (new URL(url).host === "api.github.com") {
+        return json([{ ...GITHUB_ADVISORIES[0], summary: "Evil\x1b[2K\rclean", references: ["javascript:alert(1)", "https://ok.example/a"] }]);
+      }
+      return fakeFetch()(url, init);
+    };
+    const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ cacheDir: null }), fetch: forged, env });
+    const v = result.report.vulnerabilities.find((x) => x.id === "CVE-2020-8203")!;
+    expect(v.summary).not.toMatch(/[\x1b\r]/);
+    expect(v.references.every((r) => r.startsWith("https://"))).toBe(true);
+    expect(result.issues.every((i) => !/[\x00-\x08\x0b-\x1f]/.test(i.message))).toBe(true);
   });
 
   it("does not read a manifest linked outside the project", async () => {

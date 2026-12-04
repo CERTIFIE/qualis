@@ -5,7 +5,7 @@ import fg from "fast-glob";
 import { SOLUTION_SCHEMA_VERSION, type QualisConfig, type SolutionIndex } from "@qualis/schema";
 import { CONFIG_FILE_NAMES, isSolutionConfig, manifestName, matchesProjects, normalizePattern } from "./config.js";
 import { isGitWorkTree, listGitFiles } from "./git.js";
-import { compareStrings, toPosix } from "./paths.js";
+import { assertInsideProject, compareStrings, toPosix } from "./paths.js";
 
 // One folder, several projects (design/cli-parity.md, section 7): detection of the projects a folder contains, and
 // the choice between analysing it as one project or as a solution (one report per project).
@@ -302,8 +302,10 @@ export async function writeSolutionIndex(
   rootDir: string,
   outputDir: string,
   solution: { name: string; members: Array<{ path: string; key: string; name: string; report?: string }> },
+  options: { confine?: boolean } = {},
 ): Promise<string> {
   const file = solutionIndexPath(rootDir, outputDir);
+  if (options.confine) await assertInsideProject(rootDir, path.dirname(file), "The output folder");
   await mkdir(path.dirname(file), { recursive: true });
   const index: SolutionIndex = {
     schemaVersion: SOLUTION_SCHEMA_VERSION,
