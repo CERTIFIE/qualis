@@ -153,7 +153,8 @@ describe("qualis analyze tests.run", () => {
       expect(await main(["analyze", root, "--no-fail", "--run-tests", command])).toBe(EXIT.ok);
       expect(err.join("")).toContain(`$ ${command}`);
       expect(err.join("")).toContain("tests ran here");
-      expect(out.join("")).not.toContain("tests ran here");
+      // The report may quote the command (why no test report was found), but not its output.
+      expect(out.join("")).not.toMatch(/^tests ran here$/m);
       err.length = 0;
       expect(await main(["analyze", root, "--no-fail", "--run-tests", command, "--no-run-tests"])).toBe(EXIT.ok);
       expect(err.join("")).not.toContain("tests ran here");

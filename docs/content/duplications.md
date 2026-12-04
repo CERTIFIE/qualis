@@ -24,6 +24,8 @@ Qualis finds **type-1 clones** in the classification of Roy and Cordy: identical
 
 Each duplication group in the report lists its occurrences with file and line range.
 
+Only production code is compared: test code (`tests.sources`) and `duplication.exclude` are left out, and in a solution each project is compared with itself, not with the other projects. A density of 0% means that no block of at least `minTokens` tokens and `minLines` lines repeats; the UI says which thresholds and how many files the analysis compared. Copies of shorter helper functions (a 20-line function is often fewer than 100 tokens) need a lower `minTokens`. When `duplication.enabled` is false the UI says that detection is off instead of showing 0%.
+
 ## Tuning
 
 Raise `duplication.minTokens` to report only large copies; list generated or vendored code in `duplication.exclude` to keep it in the analysis but out of the duplication measures.

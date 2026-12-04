@@ -22,6 +22,7 @@ import {
   type Report,
   type RuleScope,
   type Severity,
+  type MissingData,
 } from "@qualis/schema";
 import { LineIndex, stripBom, type Logger, type LogLevel, type PluginFile } from "@qualis/plugin-api";
 import { runShellCommand } from "./commands.js";
@@ -48,6 +49,8 @@ import {
 import { kindOf, loadPlugin, shadowedInProject, type PluginHandle } from "./plugins/host.js";
 import { defaultScope, resolveRules } from "./rules.js";
 import { toSarif } from "./sarif.js";
+import { missingCoverage, missingTests, type MissingDataContext } from "./missing-data.js";
+import { detectTestRunner } from "./test-runners.js";
 import { importTests, testMeasures } from "./tests.js";
 import { CORE_VERSION } from "./version.js";
 
@@ -186,6 +189,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     diag("warning", "security", "Report not read: symbolic link to a path outside the project. Check why the repository links there.", file);
 
   // The tests.run commands of an untrusted project are not run: reading a repository must not execute it.
+  const skippedCommands = !o.testCommands && !options.trustProject ? configCommands : [];
   if (!o.testCommands && !options.trustProject && configCommands.length > 0) {
     config.testCommands = [];
     diag(
@@ -198,9 +202,11 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
   // Test commands: run first, so that the analysis reads the reports (and build logs) they write.
   const commandsStarted = Date.now();
+  const failedCommands: string[] = [];
   for (const [i, command] of config.testCommands.entries()) {
     progress({ type: "command", command, index: i + 1, total: config.testCommands.length });
     const result = await runShellCommand(command, { cwd: baseDir, ...(options.onCommandOutput && { onOutput: options.onCommandOutput }) });
+    if (result.error !== undefined || result.exitCode !== 0) failedCommands.push(command);
     if (result.error !== undefined) {
       diag("error", "tests.run", `Cannot run "${command}": ${result.error}`);
     } else if (result.exitCode !== 0) {
@@ -590,6 +596,28 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     const tests = testFiles.length > 0 ? await importTests(testFiles, baseDir) : null;
     for (const w of tests?.warnings ?? []) diag("warning", "core", w);
 
+    // Missing tests or coverage: say why, and how to get them, instead of leaving them empty.
+    const missingData: { tests?: MissingData; coverage?: MissingData } = {};
+    if (!tests || noCoverage) {
+      const runner = await detectTestRunner(baseDir);
+      const context: MissingDataContext = {
+        runner,
+        testFiles: testCode.length,
+        skippedCommands,
+        ranCommands: config.testCommands,
+        failedCommands,
+      };
+      if (!tests) missingData.tests = missingTests(config.testReports.length === 0 ? "not-configured" : "no-match", config.testReports, context);
+      if (noCoverage) {
+        missingData.coverage = missingCoverage(
+          config.coverageReports.length === 0 ? "not-configured" : coverageFiles.length === 0 ? "no-match" : "unmatched-files",
+          config.coverageReports,
+          noCoverage,
+          context,
+        );
+      }
+    }
+
     // Dependencies: known vulnerabilities of the locked package versions.
     progress({ type: "phase", name: "dependencies" });
     const dependencyCheck = config.dependencies.enabled
@@ -761,6 +789,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
         vcs,
         newCode: baseline ? { reference: baseline.reference, baseRevision: baseline.baseRevision } : null,
         ...(newCodeStatus && { newCodeStatus }),
+        ...(Object.keys(missingData).length > 0 && { missingData }),
         parameters: {
           ratings: { ...config.ratings, maintainabilityThresholds: [...config.ratings.maintainabilityThresholds] },
           duplication: { enabled: config.duplication.enabled, minTokens: config.duplication.minTokens, minLines: config.duplication.minLines },

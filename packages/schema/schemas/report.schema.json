@@ -273,6 +273,18 @@
               "type": "string"
             }
           }
+        },
+        "missingData": {
+          "description": "Set for each of measures.overall.tests and measures.overall.coverage that is null: why, and how to get the data.",
+          "type": "object",
+          "properties": {
+            "tests": {
+              "$ref": "#/$defs/missingData"
+            },
+            "coverage": {
+              "$ref": "#/$defs/missingData"
+            }
+          }
         }
       }
     },
@@ -1657,6 +1669,71 @@
               "type": "string"
             },
             "until": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "missingData": {
+      "type": "object",
+      "required": [
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "reason": {
+          "enum": [
+            "not-configured",
+            "no-match",
+            "not-trusted",
+            "command-failed",
+            "unmatched-files",
+            "no-test-code"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "string",
+          "description": "What to do to get the data."
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The report patterns that were searched."
+        },
+        "testFiles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Test source files found in the project."
+        },
+        "runner": {
+          "type": "object",
+          "description": "A test runner found in the project, and the command that makes it write a report Qualis reads.",
+          "required": [
+            "name",
+            "command",
+            "reports"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string",
+              "description": "Run in the project folder."
+            },
+            "reports": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
               "type": "string"
             }
           }
