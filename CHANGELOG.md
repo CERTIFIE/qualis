@@ -32,6 +32,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The dependency check of a workspace member (npm, pnpm or yarn workspaces,
+  e.g. a project of a solution) reads the lockfile of the workspace root,
+  restricted to the packages the member uses, instead of reporting that the
+  member has no lockfile and checking nothing.
+
 - The quality gate no longer passes silently when new code cannot be
   determined: a shallow clone, a pull request whose target branch was not
   fetched, or a missing merge base now give a warning with the fix
