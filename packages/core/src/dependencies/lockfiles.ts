@@ -5,7 +5,7 @@ import { XMLParser } from "fast-xml-parser";
 import { isInside } from "../files.js";
 import { compareStrings, toPosix } from "../paths.js";
 import { isVersion } from "./versions.js";
-import { findWorkspaceLock, memberPackages, toLocked, type MemberPackage, type PackageJson } from "./workspace.js";
+import { findWorkspaceLock, memberPackages, toLockedPackages, type MemberPackage, type PackageJson } from "./workspace.js";
 
 /** Package ecosystems, named as OSV names them. */
 export type Ecosystem = "npm" | "NuGet";
@@ -413,7 +413,7 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
             }
           }
           if (members) {
-            manifests.push({ path: pkg, ecosystem: "npm", kind: `workspace lockfile ${lockName}`, packages: members.map((m) => toLocked(m, pkg, text)) });
+            manifests.push({ path: pkg, ecosystem: "npm", kind: `workspace lockfile ${lockName}`, packages: toLockedPackages(members, pkg, text, workspace!.file) });
             notes.push({ level: "info", message: `${pkg}: versions read from the workspace lockfile ${lockName} (${members.length} packages used by this project)`, path: pkg });
           } else if (!workspace) {
             notes.push({ level: "warning", message: `${pkg} declares ${count} dependencies but has no lockfile (package-lock.json, pnpm-lock.yaml or yarn.lock), here or in its workspace root: their versions are not known, so they are not checked for vulnerabilities`, path: pkg });

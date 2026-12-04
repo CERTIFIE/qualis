@@ -1,6 +1,6 @@
 import { existsSync, lstatSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { LockedPackage } from "./lockfiles.js";
+import { parseRegistryConfig, privateRegistry, type LockedPackage } from "./lockfiles.js";
 import { isVersion } from "./versions.js";
 
 /**
@@ -81,12 +81,14 @@ export interface MemberPackage {
   dev: boolean;
   /** Direct dependency that brings it in (itself for a direct one). */
   via: string;
+  /** Where the lockfile says it was downloaded from, when it says so. */
+  resolved?: string;
 }
 
 type Edge = { name: string; ref: string; dev: boolean };
 
 /** Breadth-first walk of a dependency graph from the member's own dependencies. */
-function walk(roots: Edge[], resolve: (edge: Edge, from: string | null) => { key: string; name: string; version: string; deps: Edge[] } | null): MemberPackage[] {
+function walk(roots: Edge[], resolve: (edge: Edge, from: string | null) => { key: string; name: string; version: string; deps: Edge[]; resolved?: string } | null): MemberPackage[] {
   const out = new Map<string, MemberPackage>();
   const queue: { edge: Edge; from: string | null; via: string; dev: boolean; direct: boolean }[] = roots.map((edge) => ({ edge, from: null, via: edge.name, dev: edge.dev, direct: true }));
   const seen = new Map<string, boolean>(); // key -> reached from production code
@@ -99,7 +101,7 @@ function walk(roots: Edge[], resolve: (edge: Edge, from: string | null) => { key
     seen.set(node.key, !item.dev);
     const id = `${node.name}@${node.version}`;
     const existing = out.get(id);
-    if (!existing) out.set(id, { name: node.name, version: node.version, direct: item.direct, dev: item.dev, via: item.via });
+    if (!existing) out.set(id, { name: node.name, version: node.version, direct: item.direct, dev: item.dev, via: item.via, ...(node.resolved && { resolved: node.resolved }) });
     else {
       if (!item.dev) existing.dev = false;
       if (item.direct) existing.direct = true;
@@ -157,7 +159,7 @@ export function npmMemberPackages(text: string, member: string, pkg: PackageJson
       return { key, name: edge.name, version: "", deps: rootEdges({ dependencies: entry.dependencies, optionalDependencies: entry.optionalDependencies }) };
     }
     if (!entry.version || /^(file:|git)/.test(entry.resolved ?? "")) return null;
-    return { key, name: entry.name ?? edge.name, version: entry.version, deps: rootEdges({ dependencies: entry.dependencies, optionalDependencies: entry.optionalDependencies }) };
+    return { key, name: entry.name ?? edge.name, version: entry.version, deps: rootEdges({ dependencies: entry.dependencies, optionalDependencies: entry.optionalDependencies }), ...(entry.resolved && { resolved: entry.resolved }) };
   });
 }
 
@@ -223,7 +225,11 @@ export function pnpmMemberPackages(text: string, member: string): MemberPackage[
     const candidates = [`${name}@${full}`, `/${name}@${full}`, `/${name}/${full}`];
     const key = candidates.find((k) => k in snapshots) ?? candidates.find((k) => k in packages);
     const node = key ? asMap(snapshots[key] ?? packages[key]) : {};
-    return { key: key ?? `${name}@${full}`, name, version, deps: edges(node, false) };
+    // The resolution (with the tarball URL of a non-default registry) is in `packages`, without the peer suffix.
+    const meta = [`${name}@${version}`, `/${name}@${version}`, `/${name}/${version}`].map((k) => packages[k]).find((v) => v !== undefined) ?? (key ? packages[key] : undefined);
+    const resolution = typeof meta === "object" && typeof meta["resolution"] === "string" ? meta["resolution"] : "";
+    const tarball = /\btarball:\s*['"]?([^,}'"\s]+)/.exec(resolution)?.[1];
+    return { key: key ?? `${name}@${full}`, name, version, deps: edges(node, false), ...(tarball && { resolved: tarball }) };
   });
 }
 
@@ -233,6 +239,7 @@ export function pnpmMemberPackages(text: string, member: string): MemberPackage[
 
 interface YarnEntry {
   version: string;
+  resolved?: string;
   dependencies: Record<string, string>;
 }
 
@@ -255,6 +262,8 @@ function parseYarnEntries(text: string): Map<string, YarnEntry> {
       inDeps = /^(dependencies|optionalDependencies):?$/.test(line);
       const v = /^version:?\s+"?([^"\s]+)"?$/.exec(line);
       if (v) current.version = v[1]!;
+      const r = /^resolved:?\s+"?([^"\s#]+)/.exec(line);
+      if (r) current.resolved = r[1]!;
     } else if (indent === 4 && inDeps) {
       const d = /^("?)(@?[^"\s:]+)\1:?\s+"?([^"]+?)"?$/.exec(line);
       if (d) current.dependencies[d[2]!] = d[3]!;
@@ -269,7 +278,7 @@ export function yarnMemberPackages(text: string, pkg: PackageJson): MemberPackag
   return walk(rootEdges(pkg), (edge) => {
     const entry = lookup(edge.name, edge.ref);
     if (!entry || /^(workspace|file|link|portal):/.test(edge.ref)) return null;
-    return { key: `${edge.name}@${entry.version}`, name: edge.name, version: entry.version, deps: Object.entries(entry.dependencies).map(([name, ref]) => ({ name, ref, dev: false })) };
+    return { key: `${edge.name}@${entry.version}`, name: edge.name, version: entry.version, deps: Object.entries(entry.dependencies).map(([name, ref]) => ({ name, ref, dev: false })), ...(entry.resolved && { resolved: entry.resolved }) };
   });
 }
 
@@ -289,12 +298,35 @@ export function lineInPackageJson(text: string, name: string): number {
 }
 
 export type { PackageJson };
-export const toLocked = (p: MemberPackage, manifest: string, text: string): LockedPackage => ({
-  ecosystem: "npm",
-  name: p.name,
-  version: p.version,
-  manifest,
-  line: lineInPackageJson(text, p.via),
-  direct: p.direct,
-  dev: p.dev,
-});
+/** A real file's content (not a link), or null. */
+function readPlain(file: string): string | null {
+  try {
+    return lstatSync(file).isFile() ? readFileSync(file, "utf8") : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The member's packages as locked packages of its package.json. A package served by a private registry (its
+ * `resolved` URL, or the registry the workspace root's `.npmrc` / `.yarnrc.yml` sets for it) is marked as such,
+ * so that its name is never sent to the advisory databases.
+ */
+export function toLockedPackages(members: MemberPackage[], manifest: string, text: string, lockFile: string): LockedPackage[] {
+  const root = path.dirname(lockFile);
+  const config = parseRegistryConfig(readPlain(path.join(root, ".npmrc")), readPlain(path.join(root, ".yarnrc.yml")));
+  return members.map((p) => {
+    const scope = p.name.startsWith("@") ? p.name.slice(0, p.name.indexOf("/")).toLowerCase() : null;
+    const registry = privateRegistry(p.resolved) ?? ((scope && config.scopes.get(scope)) || config.all);
+    return {
+      ecosystem: "npm",
+      name: p.name,
+      version: p.version,
+      manifest,
+      line: lineInPackageJson(text, p.via),
+      direct: p.direct,
+      dev: p.dev,
+      ...(registry && { registry }),
+    };
+  });
+}

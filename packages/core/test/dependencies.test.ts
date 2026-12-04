@@ -437,7 +437,7 @@ describe("analyze with dependencies", () => {
 
 describe("workspace members", () => {
   let repo: string;
-  const options: DependencyOptions = { enabled: true, sources: [], offline: false, cacheDir: null, cacheHours: 24, timeoutSeconds: 5, exclude: [], ignore: [] };
+  const options: DependencyOptions = { enabled: true, sources: [], offline: false, cacheDir: null, cacheHours: 24, timeoutSeconds: 5, exclude: [], ignore: [], privatePackages: "skip" };
   const desktopJson = JSON.stringify({ name: "desktop", dependencies: { "@g/core": "*", electron: "^30.0.0" }, devDependencies: { vitest: "^1.0.0" } }, null, 2);
 
   beforeEach(() => {
@@ -561,6 +561,33 @@ describe("workspace members", () => {
     const { scanManifests } = await import("../src/index.js");
     const scan = await scanManifests(path.join(repo, "packages/desktop"), []);
     expect(scan.manifests[0]!.packages.map((p) => `${p.name}@${p.version}`).sort()).toEqual(["electron@30.0.0", "got@11.8.0", "vitest@1.0.0"]);
+  });
+
+  it("never sends a member's private-registry packages", async () => {
+    write(repo, ".npmrc", "@acme:registry=https://npm.acme.example/\n");
+    write(repo, "packages/desktop/package.json", JSON.stringify({ name: "desktop", dependencies: { "@acme/secret": "^1.0.0", internal: "^2.0.0", electron: "^30.0.0" } }));
+    write(
+      repo,
+      "package-lock.json",
+      JSON.stringify({
+        lockfileVersion: 3,
+        packages: {
+          "": { name: "root", workspaces: ["packages/*"] },
+          "packages/desktop": { name: "desktop", dependencies: { "@acme/secret": "^1.0.0", internal: "^2.0.0", electron: "^30.0.0" } },
+          "node_modules/@acme/secret": { version: "1.0.0" },
+          "node_modules/internal": { version: "2.0.0", resolved: "https://nexus.corp.example/repository/npm/internal/-/internal-2.0.0.tgz" },
+          "node_modules/electron": { version: "30.0.0", resolved: "https://registry.npmjs.org/electron/-/electron-30.0.0.tgz" },
+        },
+      }),
+    );
+    const { scanManifests } = await import("../src/index.js");
+    const scan = await scanManifests(path.join(repo, "packages/desktop"), []);
+    expect(scan.manifests[0]!.packages.map((p) => `${p.name}:${p.registry ?? "public"}`).sort()).toEqual(["@acme/secret:npm.acme.example", "electron:public", "internal:nexus.corp.example"]);
+    const calls: string[] = [];
+    await checkDependencies({ baseDir: path.join(repo, "packages/desktop"), exclude: [], options: { ...options, sources: ["github"] }, fetch: fakeFetch([], calls), env: {} });
+    expect(calls.length).toBeGreaterThan(0);
+    expect(decodeURIComponent(calls.join(" "))).toContain("electron@30.0.0");
+    expect(decodeURIComponent(calls.join(" "))).not.toMatch(/acme|internal/);
   });
 
   it("says so when the workspace lockfile does not list the member", async () => {
