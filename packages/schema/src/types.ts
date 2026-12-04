@@ -578,6 +578,26 @@ export interface Diagnostic {
   path?: string;
 }
 
+/** The phases of an analysis, in the order they run. */
+export const PHASE_NAMES = [
+  "commands",
+  "vcs",
+  "plugins",
+  "files",
+  "external issues",
+  "duplication",
+  "coverage",
+  "tests",
+  "dependencies",
+  "measures",
+] as const;
+export type PhaseName = (typeof PHASE_NAMES)[number];
+
+export interface AnalysisPhase {
+  name: PhaseName;
+  durationMs: number;
+}
+
 export interface VcsInfo {
   type: "git";
   revision: string | null;
@@ -663,6 +683,8 @@ export interface Report {
     missingData?: { tests?: MissingData; coverage?: MissingData };
     /** The settings the measures and ratings were computed with, so that a reader can reproduce them. */
     parameters?: AnalysisParameters;
+    /** Time spent in each phase of the analysis, in the order they ran: where a slow analysis spends its time. */
+    phases?: AnalysisPhase[];
   };
   qualityGate: QualityGateResult;
   measures: {

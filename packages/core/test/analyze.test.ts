@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Report } from "@qualis/schema";
+import { PHASE_NAMES, type Report } from "@qualis/schema";
 import { analyze, toSarif, validate, writeReport } from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -166,6 +166,9 @@ describe("analyze (end to end)", () => {
       coverage: { missingFiles: "uncovered" },
       dependencies: { sources: ["osv", "github", "nvd"], offline: false, privatePackages: "skip", skipPaths: expect.arrayContaining(["**/fixtures/**"]), ignored: [] },
     });
+    // Every phase is timed, in the order it ran.
+    expect(report.analysis.phases?.map((p) => p.name)).toEqual([...PHASE_NAMES]);
+    expect(report.analysis.phases?.every((p) => p.durationMs >= 0)).toBe(true);
     expect(run.results.find((r) => r.ruleId === "typescript:no-eval")!.locations[0]!.physicalLocation.artifactLocation).toEqual({ uri: "src/run.ts", uriBaseId: "%SRCROOT%" });
     // A project in a subfolder of the repository: paths from the repository root.
     const nested = toSarif({ ...report, analysis: { ...report.analysis, vcs: { ...report.analysis.vcs!, projectPath: "apps/web" } } }) as Sarif;
