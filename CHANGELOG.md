@@ -8,6 +8,11 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Documentation: a Language plugin guide for engineers adding a programming
+  language, with the full plugin contract (every protocol message, manifest
+  and rule metadata, positions in UTF-16 columns, suppression comments, the
+  exact definition of each measure, Halstead and duplication tokens,
+  invariants, failures and their effect, testing, packaging and trust).
 - Check the dependencies for known vulnerabilities: the versions locked by
   npm, pnpm, yarn and NuGet (lockfiles, restored projects, project files)
   are checked against OSV.dev and the GitHub Advisory Database, and NIST NVD
@@ -32,6 +37,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The Python example plugin answers an unsupported `apiVersion` with the
+  JSON-RPC error -32602 (invalid params), and documents its limitations
+  (UTF-8 byte columns, no suppression comments).
 - The quality gate no longer passes silently when new code cannot be
   determined: a shallow clone, a pull request whose target branch was not
   fetched, or a missing merge base now give a warning with the fix
