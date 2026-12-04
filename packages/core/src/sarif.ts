@@ -27,11 +27,11 @@ const SRCROOT = "%SRCROOT%";
 export function toSarif(report: Report): object {
   const prefix = report.analysis.vcs?.projectPath ? `${report.analysis.vcs.projectPath}/` : "";
   const uri = (file: string) => encodeURI(prefix + file);
-  const rules = report.rules.map((rule) => {
-    const securitySeverity = SECURITY_SEVERITY[rule.type]?.[rule.severity];
+  const describe = (rule: Report["rules"][number], severity: Severity, id = rule.id) => {
+    const securitySeverity = SECURITY_SEVERITY[rule.type]?.[severity];
     const tags = securitySeverity && !rule.tags.includes("security") ? [...rule.tags, "security"] : rule.tags;
     return {
-      id: rule.id,
+      id,
       name: rule.name,
       shortDescription: { text: rule.name },
       fullDescription: { text: rule.description },
@@ -39,16 +39,28 @@ export function toSarif(report: Report): object {
         text: `${rule.rationale}\n\nReferences:\n${rule.references.map((r) => `- ${r.title}: ${r.url}`).join("\n")}`,
       },
       helpUri: rule.references[0]?.url,
-      defaultConfiguration: { level: LEVEL[rule.severity] },
+      defaultConfiguration: { level: LEVEL[severity] },
       properties: {
         tags,
         type: rule.type,
-        severity: rule.severity,
+        severity,
         plugin: rule.plugin,
         ...(securitySeverity && { "security-severity": securitySeverity }),
       },
     };
-  });
+  };
+  const rules = report.rules.map((rule) => describe(rule, rule.severity));
+  // Code scanning ranks an alert by the security-severity of its rule. When an issue is more (or less) severe than
+  // its rule (a critical CVE raised by the dependency rule), it gets a variant of the rule with its own severity.
+  const byId = new Map(report.rules.map((r) => [r.id, r]));
+  const sarifRuleId = (issue: Report["issues"][number]) => {
+    const rule = byId.get(issue.ruleId);
+    if (!rule || issue.severity === rule.severity || !SECURITY_SEVERITY[rule.type]) return issue.ruleId;
+    const id = `${rule.id}/${issue.severity}`;
+    if (!rules.some((r) => r.id === id)) rules.push(describe(rule, issue.severity, id));
+    return id;
+  };
+  const resultRules = report.issues.map(sarifRuleId);
   const ruleIndex = new Map(rules.map((r, i) => [r.id, i]));
   return {
     $schema: "https://json.schemastore.org/sarif-2.1.0.json",
@@ -75,9 +87,9 @@ export function toSarif(report: Report): object {
             },
           ],
         }),
-        results: report.issues.map((issue) => ({
-          ruleId: issue.ruleId,
-          ruleIndex: ruleIndex.get(issue.ruleId),
+        results: report.issues.map((issue, i) => ({
+          ruleId: resultRules[i],
+          ruleIndex: ruleIndex.get(resultRules[i]!),
           level: LEVEL[issue.severity],
           message: { text: issue.message },
           locations: [
@@ -96,7 +108,13 @@ export function toSarif(report: Report): object {
             })),
           }),
           partialFingerprints: { "qualis/v1": issue.id },
-          properties: { severity: issue.severity, type: issue.type, isNew: issue.isNew, effortMinutes: issue.effortMinutes },
+          properties: {
+            severity: issue.severity,
+            type: issue.type,
+            isNew: issue.isNew,
+            effortMinutes: issue.effortMinutes,
+            ...(SECURITY_SEVERITY[issue.type] && { "security-severity": SECURITY_SEVERITY[issue.type]![issue.severity] }),
+          },
         })),
       },
     ],

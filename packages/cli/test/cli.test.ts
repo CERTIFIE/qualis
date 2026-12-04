@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { EXIT, findReport, main } from "../src/cli.js";
+import { EXIT, findReport, isCI, main } from "../src/cli.js";
 import { safeText, securityWarnings } from "../src/format.js";
 import { decideTrust } from "../src/trust.js";
 
@@ -294,7 +294,7 @@ describe("output folder of an untrusted project", () => {
       expect(await main(["analyze", project, "-q"])).toBe(EXIT.error);
       expect(existsSync(path.join(victim, ".qualis"))).toBe(false);
       // --output is the caller's own choice.
-      expect(await main(["analyze", project, "-q", "--output", path.join(victim, "chosen")])).toBe(EXIT.ok);
+      expect(await main(["analyze", project, "-q", "--no-strict", "--output", path.join(victim, "chosen")])).toBe(EXIT.ok);
       expect(existsSync(path.join(victim, "chosen/report.json"))).toBe(true);
       if (process.platform !== "win32") {
         writeFileSync(path.join(project, "qualis.config.json"), JSON.stringify({ newCode: { reference: null }, dependencies: { enabled: false } }));
@@ -305,6 +305,38 @@ describe("output folder of an untrusted project", () => {
     } finally {
       vi.restoreAllMocks();
       rmSync(base, { recursive: true, force: true });
+    }
+  }, 60_000);
+});
+
+describe("quality gate in CI", () => {
+  it("fails on conditions without data when CI is set, unless the configuration or --no-strict says otherwise", async () => {
+    const project = mkdtempSync(path.join(tmpdir(), "qualis-ci-"));
+    const saved = process.env["CI"];
+    try {
+      writeFileSync(path.join(project, "a.ts"), "export const a = 1;\n");
+      // A test condition without a test report: no data.
+      const gate = { conditions: [{ metric: "testFailures", operator: "gt", threshold: 0 }] };
+      writeFileSync(path.join(project, "qualis.config.json"), JSON.stringify({ newCode: { reference: null }, dependencies: { enabled: false }, qualityGate: gate }));
+      const errors: string[] = [];
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation((chunk) => (errors.push(String(chunk)), true));
+      process.env["CI"] = "true";
+      expect(isCI({ CI: "true" })).toBe(true);
+      expect(isCI({ CI: "false" })).toBe(false);
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.gateFailed);
+      // -q still says why.
+      expect(errors.join("")).toContain("testFailures (overall) fails the gate: no test report");
+      expect(await main(["analyze", project, "-q", "--no-strict"])).toBe(EXIT.ok);
+      writeFileSync(path.join(project, "qualis.config.json"), JSON.stringify({ newCode: { reference: null }, dependencies: { enabled: false }, qualityGate: { ...gate, onNoData: "warn" } }));
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.ok);
+      delete process.env["CI"];
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.ok);
+    } finally {
+      if (saved === undefined) delete process.env["CI"];
+      else process.env["CI"] = saved;
+      vi.restoreAllMocks();
+      rmSync(project, { recursive: true, force: true });
     }
   }, 60_000);
 });

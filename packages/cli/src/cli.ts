@@ -20,7 +20,7 @@ import {
 } from "@qualis/core";
 import type { LogLevel } from "@qualis/plugin-api";
 import type { QualisConfig, Report } from "@qualis/schema";
-import { bold, dim, errorLine, issueLines, red, securityWarnings, summary } from "./format.js";
+import { bold, dim, errorLine, issueLines, quietNotices, red, securityWarnings, summary } from "./format.js";
 import { decideTrust, trustRequest, type TrustRequest } from "./trust.js";
 import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, findSolution, runSolution, solutionResult, terminalPrompt, validateSolution } from "./solution.js";
 
@@ -44,6 +44,13 @@ const CLI_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_SCHEMA_URL = "https://certifie.github.io/qualis/schemas/config.schema.json";
 
 export const EXIT = { ok: 0, gateFailed: 1, error: 2 } as const;
+
+/** Whether qualis runs in a CI pipeline: CI set to anything but false/0 (GitHub Actions, GitLab, Azure, Jenkins…). */
+export function isCI(env: NodeJS.ProcessEnv = process.env): boolean {
+  const ci = env["CI"]?.trim().toLowerCase();
+  if (ci !== undefined && ci !== "" && ci !== "false" && ci !== "0") return true;
+  return Boolean(env["TF_BUILD"] || env["JENKINS_URL"] || env["BUILDKITE"] || env["TEAMCITY_VERSION"]);
+}
 
 const HELP = `qualis ${VERSION} – static code analysis with an open report format
 
@@ -81,9 +88,12 @@ Options for analyze:
       --issues               Print every issue
       --no-fail              Exit with 0 even when the quality gate fails
       --strict               Quality gate conditions without data fail the gate
-                             (qualityGate.onNoData: "fail"), e.g. in CI
+                             (qualityGate.onNoData: "fail"). The default in CI
+                             (CI set) when the configuration sets no onNoData
+      --no-strict            Conditions without data only warn, also in CI
       --strict-plugins       Validate in-process plugin results against the schema
-  -q, --quiet                Print nothing but errors
+  -q, --quiet                Print only errors, security warnings, files not
+                             analysed and gate conditions without data
   -v, --verbose              Print progress and plugin logs
 
 Options for init:
@@ -145,6 +155,7 @@ async function runAnalyze(args: string[]): Promise<number> {
       issues: { type: "boolean" },
       "no-fail": { type: "boolean" },
       strict: { type: "boolean" },
+      "no-strict": { type: "boolean" },
       "strict-plugins": { type: "boolean" },
       quiet: { type: "boolean", short: "q" },
       verbose: { type: "boolean", short: "v" },
@@ -174,7 +185,12 @@ async function runAnalyze(args: string[]): Promise<number> {
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
   if (values["no-dependencies"] || values.offline) overrides.dependencies = { ...(values["no-dependencies"] && { enabled: false }), ...(values.offline && { offline: true }) };
+  if (values.strict && values["no-strict"]) throw new Error("--strict and --no-strict cannot be used together");
   if (values.strict) overrides.onNoData = "fail";
+  else if (values["no-strict"]) overrides.onNoData = "warn";
+  // In CI nobody reads the warnings of a passing run: conditions without data fail the gate there, unless the
+  // configuration sets qualityGate.onNoData or --no-strict is given.
+  else if (isCI()) overrides.onNoDataDefault = "fail";
 
   // One folder, several projects: one report for the folder, or one per project (design/cli-parity.md, section 7).
   const layout = await decideLayout(baseDir, { ...(values.config && { configFile: values.config }), ...layoutFlags(values), interactive: canAsk() });
@@ -231,6 +247,7 @@ async function runAnalyze(args: string[]): Promise<number> {
   });
   if (!quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
   process.stderr.write(securityWarnings(report));
+  if (quiet) process.stderr.write(quietNotices(report));
 
   const config = loadConfig(baseDir, values.config);
   const formats = (values.format?.split(",").map((f) => f.trim()) ?? config.output.formats) as ("json" | "sarif")[];

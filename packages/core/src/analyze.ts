@@ -79,6 +79,11 @@ export interface AnalyzeOptions {
     dependencies?: { enabled?: boolean; offline?: boolean };
     /** Policy for the quality gate conditions without data, over `qualityGate.onNoData` (e.g. `fail` for `--strict`). */
     onNoData?: NoDataPolicy;
+    /**
+     * Policy when neither `onNoData` nor `qualityGate.onNoData` sets one (default `warn`); the CLI passes `fail` in
+     * CI, so that a pipeline never passes on data it does not have unless its configuration says so.
+     */
+    onNoDataDefault?: NoDataPolicy;
   };
   /** Extra trusted directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
@@ -403,13 +408,17 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Language plugins: one worker per plugin, files in order.
     const results: { file: PluginFile; plugin: string; content: string; analysis: FileAnalysis }[] = [];
+    /** Files a language plugin claimed but could not analyse. */
+    const failed = new Set<string>();
     const languageWork = [...assigned].map(async ([plugin, files]) => {
       const pluginId = plugin.manifest.id;
       const enabled = enabledRulesOf(pluginId);
       try {
         await plugin.prepare(baseDir, files, enabled, pluginLog(pluginId));
       } catch (error) {
-        diag("error", pluginId, `prepare failed: ${(error as Error).message}`);
+        // Every file of the plugin is then missing from the analysis: each one is named, none disappears silently.
+        diag("error", pluginId, `prepare failed, ${files.length} file(s) not analysed: ${(error as Error).message}`);
+        for (const file of files) failed.add(file.path);
         return;
       }
       for (const file of files) {
@@ -419,7 +428,8 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
           for (const d of analysis.diagnostics ?? []) diag(d.level, pluginId, d.message, file.path);
           results.push({ file, plugin: pluginId, content, analysis });
         } catch (error) {
-          diag("error", pluginId, `analysis failed: ${(error as Error).message}`, file.path);
+          diag("error", pluginId, `analysis failed, the file is missing from the measures: ${(error as Error).message}`, file.path);
+          failed.add(file.path);
         }
         progress({ type: "file-analyzed", path: file.path, done: ++done, total });
       }
@@ -701,6 +711,8 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
         lines: sum((a) => a.analysis.measures.lines, testCode),
         ncloc: sum((a) => a.analysis.measures.ncloc, testCode),
       },
+      failedFiles: failed.size,
+      uncheckedDependencies: dependencyCheck ? dependencyCheck.unchecked : null,
     };
 
     let newCode: NewCodeMeasures | null = null;
@@ -733,12 +745,16 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     }
 
     const qualityGate = evaluateGate(config.qualityGate, overall, newCode, {
-      ...(o.onNoData && { onNoData: o.onNoData }),
+      onNoData: o.onNoData ?? config.qualityGate.onNoData ?? o.onNoDataDefault ?? "warn",
       newCode: newCodeStatus,
       coverage: noCoverage,
       tests: noTests,
+      dependencies:
+        dependencyCheck && dependencyCheck.unchecked > 0
+          ? `${dependencyCheck.unchecked} of ${dependencyCheck.report.packages} dependency version(s) were not checked for vulnerabilities (${dependencyCheck.uncheckedReason}); the result covers the code and the checked packages only`
+          : null,
     });
-    const unchecked = qualityGate.conditions.filter((c) => c.actual === null && c.onNoData !== "ignore");
+    const unchecked = qualityGate.conditions.filter((c) => c.reason !== undefined && c.onNoData !== "ignore");
     if (unchecked.length > 0) {
       const list = unchecked.map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`).join("; ");
       const failing = unchecked.filter((c) => c.onNoData === "fail").length;
@@ -803,6 +819,15 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
           ratings: { ...config.ratings, maintainabilityThresholds: [...config.ratings.maintainabilityThresholds] },
           duplication: { enabled: config.duplication.enabled, minTokens: config.duplication.minTokens, minLines: config.duplication.minLines },
           coverage: { missingFiles: config.coverageMissingFiles },
+          ...(dependencyCheck && {
+            dependencies: {
+              sources: [...config.dependencies.sources],
+              offline: config.dependencies.offline,
+              privatePackages: config.dependencies.privatePackages,
+              skipPaths: [...config.dependencies.skipPaths],
+              ignored: config.dependencies.ignore.map((i) => i.id),
+            },
+          }),
         },
       },
       qualityGate,

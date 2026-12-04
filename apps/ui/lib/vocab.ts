@@ -65,6 +65,8 @@ export const METRIC: Record<GateMetric, { label: string; kind: MetricKind }> = {
   duplicatedLinesDensity: { label: "Duplicated lines", kind: "pct" },
   testFailures: { label: "Test failures", kind: "int" },
   testSuccessDensity: { label: "Test success", kind: "pct" },
+  failedFiles: { label: "Files not analysed", kind: "int" },
+  uncheckedDependencies: { label: "Dependencies not checked", kind: "int" },
 };
 
 export const LANGUAGE: Record<string, { name: string; color: string }> = {
