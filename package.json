@@ -23,10 +23,10 @@
     "ui": "node scripts/ui.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.15.0",
+    "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "typescript": "~7.0.2",
-    "vitest": "^5.1.0"
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }
