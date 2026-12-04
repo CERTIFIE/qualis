@@ -45,13 +45,18 @@ export async function discoverFiles(
   if (options.respectGitignore && (await isGitWorkTree(baseDir))) {
     candidates = await listGitFiles(baseDir);
   } else {
-    candidates = await fg(options.include, {
-      cwd: baseDir,
-      dot: true,
-      onlyFiles: true,
-      followSymbolicLinks: false,
-      ignore: options.exclude,
-    });
+    // Symbolic links are listed but not entered (onlyFiles would drop them in silence): the loop below keeps the
+    // ones that stay inside the project and reports the others.
+    candidates = (
+      await fg(options.include, {
+        cwd: baseDir,
+        dot: true,
+        onlyFiles: false,
+        markDirectories: true,
+        followSymbolicLinks: false,
+        ignore: options.exclude,
+      })
+    ).filter((entry) => !entry.endsWith("/"));
   }
   const files: DiscoveredFile[] = [];
   const skipped: SkippedFile[] = [];

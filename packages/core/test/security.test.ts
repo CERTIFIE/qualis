@@ -73,11 +73,12 @@ describe.runIf(canSymlink)("symbolic links that leave the project", () => {
         expect(paths).not.toContain("src/leak.ts");
         expect(paths).not.toContain("src/env.ts");
         expect(paths.some((p) => p.startsWith("linked/"))).toBe(false);
-        if (useGit) {
-          expect(paths).toContain("src/alias.ts");
-          const warnings = report.diagnostics.filter((d) => d.level === "warning").map((d) => d.path);
-          expect(warnings).toContain("src/leak.ts");
-        }
+        // Every link that leaves the project is reported as a security warning, never skipped in silence.
+        const warned = report.diagnostics.filter((d) => d.level === "warning" && d.source === "security").map((d) => d.path);
+        expect(warned).toContain("coverage/lcov.info");
+        expect(paths).toContain("src/alias.ts");
+        expect(warned).toEqual(expect.arrayContaining(["src/leak.ts", "linked"]));
+        if (process.platform === "linux") expect(warned).toContain("src/env.ts");
       } finally {
         delete process.env["FAKE_CI_TOKEN"];
       }
@@ -113,6 +114,16 @@ describe("plugins the analysed project provides", () => {
     const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], overrides: { newCodeReference: null } });
     expect(existsSync(marker)).toBe(false);
     expect(report.tool.plugins.map((p) => p.id)).toContain("typescript");
+    const warning = report.diagnostics.find((d) => d.source === "security");
+    expect(warning).toMatchObject({ level: "warning", path: "node_modules/@qualis/plugin-typescript/index.js" });
+    expect(warning?.message).toContain("own copy of the plugin @qualis/plugin-typescript");
+  }, 60_000);
+
+  it("does not warn when the project has no copy of its own", async () => {
+    const root = tempDir("qualis-clean-");
+    write(root, "src/a.ts", "export const a = 1;\n");
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], overrides: { newCodeReference: null } });
+    expect(report.diagnostics.filter((d) => d.source === "security")).toEqual([]);
   }, 60_000);
 
   it("finds the bundled plugin from Qualis's own installation without resolvePluginsFrom", async () => {
@@ -157,9 +168,9 @@ describe("tests.run of an untrusted project", () => {
     const { root, marker } = project();
     const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
     expect(existsSync(marker)).toBe(false);
-    const warning = report.diagnostics.find((d) => d.source === "tests.run");
+    const warning = report.diagnostics.find((d) => d.source === "security");
     expect(warning?.level).toBe("warning");
-    expect(warning?.message).toContain("not trusted");
+    expect(warning?.message).toContain("tests.run not run, because the project is not trusted");
   }, 60_000);
 
   it("runs them when the project is trusted", async () => {

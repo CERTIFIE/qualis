@@ -20,7 +20,7 @@ import {
 } from "@qualis/core";
 import type { LogLevel } from "@qualis/plugin-api";
 import type { QualisConfig, Report } from "@qualis/schema";
-import { bold, dim, issueLines, red, summary } from "./format.js";
+import { bold, dim, errorLine, issueLines, red, securityWarnings, summary } from "./format.js";
 import { decideTrust, trustRequest, type TrustRequest } from "./trust.js";
 import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, findSolution, runSolution, solutionResult, terminalPrompt, validateSolution } from "./solution.js";
 
@@ -221,6 +221,7 @@ async function runAnalyze(args: string[]): Promise<number> {
     ...(!quiet && { onCommandOutput: (chunk: string) => void process.stderr.write(chunk) }),
   });
   if (!quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
+  process.stderr.write(securityWarnings(report));
 
   const config = loadConfig(baseDir, values.config);
   const formats = (values.format?.split(",").map((f) => f.trim()) ?? config.output.formats) as ("json" | "sarif")[];
@@ -453,7 +454,7 @@ export async function main(argv: string[]): Promise<number> {
         return EXIT.error;
     }
   } catch (error) {
-    process.stderr.write(red(`error: ${(error as Error).message}`) + "\n");
+    process.stderr.write(errorLine((error as Error).message));
     return EXIT.error;
   }
 }

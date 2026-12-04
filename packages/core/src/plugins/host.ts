@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -130,6 +131,28 @@ export function pluginNeedsTrust(reference: PluginReference, options: Pick<LoadP
   } catch (error) {
     return error instanceof UntrustedPluginError;
   }
+}
+
+/**
+ * For an untrusted project: the file of the project's own copy of a plugin package that Qualis loads from its
+ * installation instead (e.g. a `node_modules/@qualis/plugin-typescript` committed to the repository), relative to
+ * the project; null when the project has no other copy inside it.
+ */
+export function shadowedInProject(reference: PluginReference, options: Pick<LoadPluginOptions, "baseDir" | "resolveFrom">): string | null {
+  if (typeof reference === "object" && "command" in reference) return null;
+  const specifier = typeof reference === "string" ? reference : reference.module;
+  if (specifier.startsWith(".") || path.isAbsolute(specifier)) return null;
+  let used: string;
+  let own: string;
+  try {
+    used = realpathSync(resolveModule(specifier, { ...options, log: { log: () => undefined } }));
+    own = realpathSync(createRequire(path.join(options.baseDir, "noop.js")).resolve(specifier));
+  } catch {
+    return null;
+  }
+  if (own === used) return null;
+  const rel = path.relative(realpathSync(options.baseDir), own);
+  return rel.startsWith("..") || path.isAbsolute(rel) ? null : rel.split(path.sep).join("/");
 }
 
 /** Loads a plugin from a configuration reference. */

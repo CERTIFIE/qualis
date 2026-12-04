@@ -24,9 +24,19 @@ You trust a project in one of three ways:
 
 Commands you pass yourself with `--run-tests <command>` always run: they come from you, not from the repository. `--no-run-tests` still skips every command.
 
+## You are told every time
+
+Qualis never protects you in silence: each time it refuses something from the repository, it says so.
+
+- Every case above, and every link skipped below, is a **security warning** in the report's `diagnostics` (`"source": "security"`, with the file when there is one).
+- The CLI prints these warnings on stderr after the analysis, even with `--quiet`, and the summary counts them. On GitHub Actions each one is also a `::warning` annotation, shown on the run and on the pull request.
+- A plugin that is refused stops the analysis with an error that names it (exit code 2), also as an `::error` annotation on GitHub Actions.
+- A copy of a bundled plugin found in the project (for example a `node_modules/@qualis/plugin-typescript` committed to the repository) is not loaded and is reported: a plugin copy in a repository can run any code, so check where it comes from.
+- Qualis UI shows the security warnings at the top of the project's overview.
+
 ## Files outside the project are never read
 
-The analysis reads only regular files inside the analysed folder. A symbolic link is followed only when its target is inside the folder too; a link that leaves it (to `~/.ssh/id_rsa`, to `/proc/self/environ` with the pipeline's secrets) is skipped with a warning in `diagnostics`, so its content cannot reach the report, even with `--include-sources`. Coverage, test and linter reports matched by the configuration follow the same rule, and the file paths written in those reports must be inside the project too.
+The analysis reads only regular files inside the analysed folder. A symbolic link is followed only when its target is inside the folder too; a link that leaves it (to `~/.ssh/id_rsa`, to `/proc/self/environ` with the pipeline's secrets) is skipped with a security warning, so its content cannot reach the report, even with `--include-sources`. Coverage, test and linter reports matched by the configuration follow the same rule, and the file paths written in those reports must be inside the project too.
 
 ## Analysing pull requests in CI
 

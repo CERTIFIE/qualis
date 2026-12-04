@@ -28,6 +28,11 @@ Analysing a repository no longer runs or leaks anything the repository chooses
   `Referrer-Policy`. New settings `QUALIS_ALLOWED_HOSTS` and `QUALIS_HOST`.
 - Dependencies: next 16.4.6, fast-xml-parser 5.12.1, eslint 10.16 (fixes the
   critical cross-spawn advisory).
+- Each of these cases is reported, never silent: a security warning in the
+  report's diagnostics (`source: "security"`), printed by the CLI even with
+  `--quiet`, a `::warning` annotation on GitHub Actions, and a notice at the
+  top of the project overview in the web UI. A copy of a bundled plugin found
+  in the project is reported too.
 - `SECURITY.md` with the disclosure policy.
 
 ## [1.0.0] - 2026-11-23

@@ -40,7 +40,7 @@ import {
   ratings,
   round,
 } from "./metrics.js";
-import { kindOf, loadPlugin, type PluginHandle } from "./plugins/host.js";
+import { kindOf, loadPlugin, shadowedInProject, type PluginHandle } from "./plugins/host.js";
 import { defaultScope, resolveRules } from "./rules.js";
 import { toSarif } from "./sarif.js";
 import { importTests, testMeasures } from "./tests.js";
@@ -111,13 +111,16 @@ interface AnalyzedFile {
   functions: FunctionReport[];
 }
 
-async function globReports(patterns: string[], baseDir: string): Promise<string[]> {
+async function globReports(patterns: string[], baseDir: string, onOutside: (file: string) => void): Promise<string[]> {
   if (patterns.length === 0) return [];
   const found = await fg(patterns, { cwd: baseDir, absolute: true, dot: true, onlyFiles: true, ignore: ["**/node_modules/**"] });
   // Reports are read only from inside the project, even through a symbolic link (see discoverFiles).
   const realBase = await realpath(baseDir);
   const inside: string[] = [];
-  for (const file of new Set(found)) if (await isInside(realBase, file)) inside.push(file);
+  for (const file of new Set(found)) {
+    if (await isInside(realBase, file)) inside.push(file);
+    else onOutside(toPosix(path.relative(baseDir, file)));
+  }
   return inside.sort();
 }
 
@@ -166,13 +169,16 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     },
   });
 
+  const outsideReport = (file: string) =>
+    diag("warning", "security", "Report not read: symbolic link to a path outside the project. Check why the repository links there.", file);
+
   // The tests.run commands of an untrusted project are not run: reading a repository must not execute it.
   if (!o.testCommands && !options.trustProject && configCommands.length > 0) {
     config.testCommands = [];
     diag(
       "warning",
-      "tests.run",
-      `Not run, because the project is not trusted: ${configCommands.map((c) => `"${c}"`).join(", ")}. ` +
+      "security",
+      `tests.run not run, because the project is not trusted: ${configCommands.map((c) => `"${c}"`).join(", ")}. ` +
         "Pass --trust (or QUALIS_TRUST=1) to run the commands of the configuration, or --run-tests <command>.",
     );
   }
@@ -223,6 +229,18 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   try {
     for (const reference of config.plugins) {
       const label = typeof reference === "string" ? reference : "module" in reference ? reference.module : reference.command;
+      if (!options.trustProject) {
+        const copy = shadowedInProject(reference, { baseDir, resolveFrom: options.resolvePluginsFrom ?? [] });
+        if (copy !== null) {
+          diag(
+            "warning",
+            "security",
+            `The project contains its own copy of the plugin ${label} (${copy}); it was not loaded, because the project is not trusted: ` +
+              "Qualis used the copy it is installed with. A plugin copy in a repository can run any code: check where it comes from.",
+            copy,
+          );
+        }
+      }
       const plugin = await loadPlugin(reference, {
         baseDir,
         resolveFrom: options.resolvePluginsFrom ?? [],
@@ -271,7 +289,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Files.
     const discovered = await discoverFiles(baseDir, config);
-    for (const s of discovered.skipped) diag(s.outside ? "warning" : "info", "core", `Skipped: ${s.reason}`, s.path);
+    for (const s of discovered.skipped) {
+      if (s.outside) diag("warning", "security", `Not analysed: ${s.reason}. Its content is kept out of the report; check why the repository links there.`, s.path);
+      else diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    }
     const assigned = new Map<PluginHandle, PluginFile[]>();
     for (const f of discovered.files) {
       const lower = f.path.toLowerCase();
@@ -379,7 +400,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // External issues: reports of other linters and analyzers.
     progress({ type: "phase", name: "external issues" });
-    const configuredReports = await globReports(config.externalIssues.reports, baseDir);
+    const configuredReports = await globReports(config.externalIssues.reports, baseDir, outsideReport);
     if (config.externalIssues.reports.length > 0 && configuredReports.length === 0) {
       diag("warning", "core", `No external issue report matches ${config.externalIssues.reports.join(", ")}`);
     }
@@ -493,7 +514,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     // Coverage.
     progress({ type: "phase", name: "coverage" });
     const projectFiles = new Set(analyzed.map((a) => a.file.path));
-    const coverageFiles = await globReports(config.coverageReports, baseDir);
+    const coverageFiles = await globReports(config.coverageReports, baseDir, outsideReport);
     if (config.coverageReports.length > 0 && coverageFiles.length === 0) {
       diag("warning", "core", `No coverage report matches ${config.coverageReports.join(", ")}`);
     }
@@ -528,7 +549,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Tests.
     progress({ type: "phase", name: "tests" });
-    const testFiles = await globReports(config.testReports, baseDir);
+    const testFiles = await globReports(config.testReports, baseDir, outsideReport);
     if (config.testReports.length > 0 && testFiles.length === 0) {
       diag("warning", "core", `No test report matches ${config.testReports.join(", ")}`);
     }

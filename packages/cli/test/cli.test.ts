@@ -179,8 +179,28 @@ describe("qualis analyze --trust", () => {
       expect(await main(["analyze", project, "-q", "--no-fail"])).toBe(EXIT.ok);
       expect(existsSync(marker)).toBe(false);
       const report = JSON.parse(readFileSync(path.join(project, ".qualis/report.json"), "utf8"));
-      expect(report.diagnostics.some((d: { source: string; message: string }) => d.source === "tests.run" && d.message.includes("not trusted"))).toBe(true);
+      expect(report.diagnostics.some((d: { source: string; message: string }) => d.source === "security" && d.message.includes("not trusted"))).toBe(true);
     } finally {
+      vi.restoreAllMocks();
+    }
+  }, 60_000);
+
+  it("tells the person, even with --quiet, and annotates the run on GitHub Actions", async () => {
+    const err: string[] = [];
+    const out: string[] = [];
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => (out.push(String(chunk)), true));
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => (err.push(String(chunk)), true));
+    const before = process.env["GITHUB_ACTIONS"];
+    process.env["GITHUB_ACTIONS"] = "true";
+    try {
+      expect(await main(["analyze", project, "-q", "--no-fail"])).toBe(EXIT.ok);
+      const text = err.join("");
+      expect(text).toContain("security: tests.run not run, because the project is not trusted");
+      expect(text).toContain("::warning title=Qualis security::tests.run not run");
+      expect(existsSync(marker)).toBe(false);
+    } finally {
+      if (before === undefined) delete process.env["GITHUB_ACTIONS"];
+      else process.env["GITHUB_ACTIONS"] = before;
       vi.restoreAllMocks();
     }
   }, 60_000);
