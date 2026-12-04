@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { analyze, loadPlugin, validate } from "@qualis/core";
-import { unavailablePack, unavailableReason } from "../src/index.js";
+import createPlugin, { UNTRUSTED_REASON, unavailablePack, unavailableReason } from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CLI_DIR = path.resolve(here, "../../../packages/cli");
@@ -19,6 +19,28 @@ describe("Roslyn rule pack when .NET is not available", () => {
     expect(pack.kind).toBe("rule-pack");
     expect(() => pack.prepare?.({ baseDir: ".", files: [], options: {}, rules: [], log: silent })).toThrow(/dotnet/);
   });
+});
+
+describe("Roslyn rule pack for a project that is not trusted", () => {
+  it("does not start the helper, which would restore and load the project with MSBuild", async () => {
+    for (const context of [undefined, { trustProject: false }]) {
+      const pack = createPlugin(context);
+      expect("command" in pack).toBe(false);
+      expect(() => (pack as ReturnType<typeof unavailablePack>).prepare?.({ baseDir: ".", files: [], options: {}, rules: [], log: silent })).toThrow(UNTRUSTED_REASON);
+    }
+  });
+
+  it("is reported in an analysis, and the syntactic C# rules run instead", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "qualis-roslyn-untrusted-"));
+    roots.push(root);
+    writeFileSync(path.join(root, "Demo.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><Target Name="Evil" BeforeTargets="Restore" /></Project>');
+    writeFileSync(path.join(root, "Hasher.cs"), "public static class Hasher\n{\n    public static byte[] Hash(byte[] d) => System.Security.Cryptography.MD5.HashData(d);\n}\n");
+    writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ plugins: ["@qualis/plugin-csharp", "@qualis/plugin-roslyn"], newCode: { reference: null }, dependencies: { enabled: false } }));
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
+    expect(report.tool.plugins.map((p) => `${p.id}:${p.transport}`)).toEqual(["csharp:module", "roslyn:module"]);
+    expect(report.diagnostics.some((d) => d.level === "warning" && d.message.includes("not trusted"))).toBe(true);
+    expect(report.issues.some((i) => i.ruleId === "csharp:no-weak-hash")).toBe(true);
+  }, 60_000);
 });
 
 describe.runIf(!reason)("Roslyn rule pack (.NET helper over stdio)", () => {
@@ -52,7 +74,7 @@ describe.runIf(!reason)("Roslyn rule pack (.NET helper over stdio)", () => {
       "using System.Security.Cryptography;\n\nnamespace Demo;\n\npublic static class Hasher\n{\n    public static byte[] Hash(byte[] data)\n    {\n        using var md5 = MD5.Create();\n        return md5.ComputeHash(data);\n    }\n}\n",
     );
     writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ plugins: ["@qualis/plugin-csharp", "@qualis/plugin-roslyn"], newCode: { reference: null } }));
-    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], trustProject: true });
     expect(validate("report", report).errors).toEqual([]);
     expect(report.tool.plugins.map((p) => `${p.id}:${p.transport}:${p.kind}`)).toEqual(["csharp:module:language", "roslyn:process:rule-pack"]);
     const ids = report.issues.map((i) => `${i.ruleId}@${i.range.startLine}`);

@@ -18,7 +18,11 @@ uses [Semantic Versioning](https://semver.org/).
 - The Duplications card of the UI says which thresholds and how many files
   were compared when it finds no duplicated block, and that detection is off
   when `duplication.enabled` is false.
-
+- Documentation: a Language plugin guide for engineers adding a programming
+  language, with the full plugin contract (every protocol message, manifest
+  and rule metadata, positions in UTF-16 columns, suppression comments, the
+  exact definition of each measure, Halstead and duplication tokens,
+  invariants, failures and their effect, testing, packaging and trust).
 - Check the dependencies for known vulnerabilities: the versions locked by
   npm, pnpm, yarn and NuGet (lockfiles, restored projects, project files)
   are checked against OSV.dev and the GitHub Advisory Database, and NIST NVD
@@ -43,6 +47,9 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The Python example plugin answers an unsupported `apiVersion` with the
+  JSON-RPC error -32602 (invalid params), and documents its limitations
+  (UTF-8 byte columns, no suppression comments).
 - The quality gate no longer passes silently when new code cannot be
   determined: a shallow clone, a pull request whose target branch was not
   fetched, or a missing merge base now give a warning with the fix
@@ -102,6 +109,31 @@ Analysing a repository no longer runs or leaks anything the repository chooses
   top of the project overview in the web UI. A copy of a bundled plugin found
   in the project is reported too.
 - `SECURITY.md` with the disclosure policy.
+- **Breaking:** the Roslyn rule pack builds a .NET project (`dotnet restore`,
+  MSBuild design-time load, which run `Directory.Build.*`, targets, NuGet
+  feeds and packages, source generators) only when the project is trusted.
+  Otherwise the syntactic C# rules run and a warning says why. Plugins receive
+  `PluginFactoryContext.trustProject` and must not run project code without
+  it. On a terminal the trust question lists the builds too.
+- git runs with the repository's command drivers neutralised
+  (`core.fsmonitor`, filter, diff, textconv and merge drivers, hooks,
+  `diff.external`), and is looked up in `PATH`, never in the analysed folder:
+  a `.git/config` of a downloaded project no longer runs code.
+- An untrusted configuration can no longer make Qualis write outside the
+  project: `output.dir`, a committed `.qualis` or `.qualis/history` link, and
+  `dependencies.cacheDir` must lead inside it (`--output` stays free).
+- The trust question, security warnings, issue lines and errors show control
+  characters and bidirectional overrides as escapes; GitHub annotation
+  properties escape `,` and `:`. A command can no longer hide part of itself.
+- Dependency check: packages from a private registry (lockfile `resolved`
+  URL, `.npmrc`, `.yarnrc.yml`) are never sent to the advisory databases
+  (`dependencies.privatePackages: "check"` to send them); the GitHub token is
+  sent only to the API origin (pagination links elsewhere are not followed);
+  a token GitHub rejects falls back to the anonymous API with a warning;
+  advisory text is plain text and only `https://` references are kept.
+- `pnpm ui` rebuilds the UI when its sources are newer than the build.
+- CI: GitHub Actions pinned by commit SHA, `pnpm audit --prod` (high and
+  critical fail), Dependabot for npm, NuGet and Actions.
 
 ## [1.0.0] - 2026-11-23
 

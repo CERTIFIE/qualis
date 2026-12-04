@@ -395,6 +395,14 @@
               }
             }
           }
+        },
+        "privatePackages": {
+          "enum": [
+            "skip",
+            "check"
+          ],
+          "default": "skip",
+          "description": "Packages served by a private registry (a `resolved` URL of the lockfile that is not the public npm registry, or the registry that `.npmrc` or `.yarnrc.yml` sets for their scope). `skip` never sends their names to the advisory databases and lists them in a note; `check` sends them like the others."
         }
       }
     },

@@ -1,5 +1,5 @@
-import { pluginNeedsTrust, type ResolvedConfig } from "@qualis/core";
-import { bold, dim, yellow } from "./format.js";
+import { pluginNeedsTrust, projectBuilds, type ResolvedConfig } from "@qualis/core";
+import { bold, dim, safeText, yellow } from "./format.js";
 import { terminalPrompt, type Prompt } from "./solution.js";
 
 // Analysing a repository must not run it. The code of the analysed project (the tests.run commands of its
@@ -12,6 +12,8 @@ export interface TrustRequest {
   project: string;
   commands: string[];
   plugins: string[];
+  /** Bundled plugins that would build the project, running its build files (e.g. Roslyn with MSBuild). */
+  builds?: string[];
 }
 
 /** QUALIS_TRUST set to 1, true or yes. */
@@ -35,9 +37,10 @@ export function trustRequest(
           ? reference.module.startsWith(".") || reference.module.startsWith("/")
             ? reference.module
             : `${reference.module} (installed in the project)`
-          : [reference.command, ...(reference.args ?? [])].join(" "),
+          : [reference.command, ...(reference.args ?? [])].map((a) => JSON.stringify(a)).join(" "),
     );
-  return commands.length > 0 || plugins.length > 0 ? { project, commands, plugins } : null;
+  const builds = projectBuilds(config);
+  return commands.length > 0 || plugins.length > 0 || builds.length > 0 ? { project, commands, plugins, ...(builds.length > 0 && { builds }) } : null;
 }
 
 /**
@@ -54,9 +57,11 @@ export async function decideTrust(
   try {
     const lines = [yellow(bold("The configuration of the analysed project asks to run its own code:"))];
     for (const r of requests) {
-      const where = r.project ? `${r.project}: ` : "";
-      for (const c of r.commands) lines.push(`  ${where}tests.run   ${c}`);
-      for (const p of r.plugins) lines.push(`  ${where}plugin      ${p}`);
+      // Exactly what would run: quoted, with control characters shown, so that the text cannot hide part of itself.
+      const where = r.project ? `${safeText(r.project, true)}: ` : "";
+      for (const c of r.commands) lines.push(`  ${where}tests.run   ${safeText(JSON.stringify(c), true)}`);
+      for (const p of r.plugins) lines.push(`  ${where}plugin      ${safeText(p, true)}`);
+      for (const b of r.builds ?? []) lines.push(`  ${where}build       ${safeText(b, true)}`);
     }
     lines.push(dim("It runs with your permissions. Allow it only for a repository you trust (--trust skips this question)."));
     prompt.write(lines.join("\n") + "\n");

@@ -238,7 +238,8 @@ async function runAnalyze(args: string[]): Promise<number> {
   const outputDir = path.resolve(baseDir, values.output ?? config.output.dir);
   const history = values.history === undefined ? config.output.history : Number(values.history);
   if (!Number.isInteger(history) || history < 0) throw new Error("--history must be a non-negative integer");
-  const written = await writeReport(report, outputDir, formats, history);
+  // The output folder named by an untrusted project's configuration must stay inside it; --output is the caller's choice.
+  const written = await writeReport(report, outputDir, formats, history, { ...(values.output === undefined && !trustProject && { confineTo: baseDir }) });
 
   if (!quiet) {
     if (values.issues && report.issues.length) process.stdout.write(issueLines(report) + "\n");

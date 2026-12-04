@@ -1,21 +1,89 @@
 import { execFile } from "node:child_process";
+import { accessSync, constants, statSync } from "node:fs";
+import { devNull } from "node:os";
+import path from "node:path";
 import type { VcsInfo } from "@qualis/schema";
 
 const MAX_BUFFER = 256 * 1024 * 1024;
 
-/** Runs git in `cwd`; resolves stdout, rejects on non-zero exit. */
-export function git(cwd: string, args: string[]): Promise<string> {
+// The analysed folder is not trusted, and neither is its .git/config: a downloaded archive or a shared work tree can
+// set keys that make git run commands (core.fsmonitor, filter drivers, diff drivers, hooks). Every git call
+// overrides them on the command line, which takes precedence over every configuration file.
+
+/** Configuration that never lets git run a program while Qualis reads the repository. */
+const SAFE_CONFIG = [
+  "core.quotepath=off",
+  "core.fsmonitor=false",
+  `core.hooksPath=${devNull}`,
+  "core.pager=cat",
+  "diff.external=",
+  "protocol.allow=never",
+];
+
+/** Keys of drivers that run a command: filter.<name>.clean|smudge|process, diff.<name>.textconv|command, merge.<name>.driver. */
+const DRIVER_KEYS = "^(filter\\..+\\.(clean|smudge|process)|diff\\..+\\.(textconv|command)|merge\\..+\\.driver)$";
+
+const executables = new Map<string, string>();
+
+/**
+ * The absolute path of a program found in PATH. A program is never looked up in the current folder: on Windows a
+ * plain name would also find a git.exe committed to the analysed project when the process runs in it.
+ */
+export function findExecutable(name: string, env: NodeJS.ProcessEnv = process.env): string {
+  const cached = executables.get(name);
+  if (cached) return cached;
+  const windows = process.platform === "win32";
+  const extensions = windows ? (env["PATHEXT"] ?? ".EXE;.CMD;.BAT;.COM").split(";").filter(Boolean) : [""];
+  for (const dir of (env["PATH"] ?? env["Path"] ?? "").split(path.delimiter)) {
+    if (!dir || !path.isAbsolute(dir)) continue; // "" and relative entries mean the current folder
+    for (const ext of windows && path.extname(name) === "" ? extensions : [""]) {
+      const candidate = path.join(dir, name + ext);
+      try {
+        if (!statSync(candidate).isFile()) continue;
+        if (!windows) accessSync(candidate, constants.X_OK);
+        executables.set(name, candidate);
+        return candidate;
+      } catch {
+        // next candidate
+      }
+    }
+  }
+  return name;
+}
+
+function runGit(cwd: string, args: string[]): Promise<string> {
   return new Promise((resolve, reject) => {
     execFile(
-      "git",
-      ["-c", "core.quotepath=off", ...args],
-      { cwd, maxBuffer: MAX_BUFFER, encoding: "utf8" },
+      findExecutable("git"),
+      args,
+      { cwd, maxBuffer: MAX_BUFFER, encoding: "utf8", env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0" } },
       (error, stdout, stderr) => {
         if (error) reject(new Error(stderr.trim() || error.message));
         else resolve(stdout);
       },
     );
   });
+}
+
+const driverOverrides = new Map<string, Promise<string[]>>();
+
+/** `-c <key>=` for every command driver the repository configures, so that git runs none of them. */
+function neutralizedDrivers(cwd: string): Promise<string[]> {
+  let overrides = driverOverrides.get(cwd);
+  if (!overrides) {
+    // Reading the configuration runs nothing; the keys found are then emptied on every call.
+    overrides = runGit(cwd, ["config", "--includes", "--name-only", "--get-regexp", DRIVER_KEYS])
+      .then((out) => out.split("\n").map((k) => k.trim()).filter(Boolean).flatMap((key) => ["-c", `${key}=`]))
+      .catch(() => []);
+    driverOverrides.set(cwd, overrides);
+  }
+  return overrides;
+}
+
+/** Runs git in `cwd` with a configuration that runs no program of the repository; resolves stdout, rejects on non-zero exit. */
+export async function git(cwd: string, args: string[]): Promise<string> {
+  const safe = SAFE_CONFIG.flatMap((c) => ["-c", c]);
+  return runGit(cwd, [...safe, ...(await neutralizedDrivers(cwd)), ...args]);
 }
 
 async function tryGit(cwd: string, args: string[]): Promise<string | null> {
@@ -188,7 +256,7 @@ export function parseUnifiedDiff(diff: string): Map<string, number[]> {
  * relative to `cwd`. Untracked files are reported with `"all"`.
  */
 export async function changedLines(cwd: string, baseRevision: string): Promise<Map<string, number[] | "all">> {
-  const diff = await git(cwd, ["diff", "--unified=0", "--no-color", "--no-ext-diff", "--relative", baseRevision, "--", "."]);
+  const diff = await git(cwd, ["diff", "--unified=0", "--no-color", "--no-ext-diff", "--no-textconv", "--relative", baseRevision, "--", "."]);
   const result = new Map<string, number[] | "all">(parseUnifiedDiff(diff));
   const untracked = await git(cwd, ["ls-files", "-z", "--others", "--exclude-standard"]);
   for (const file of untracked.split("\0").filter(Boolean)) result.set(file, "all");

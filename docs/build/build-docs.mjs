@@ -128,6 +128,7 @@ const NAV = [
       ["ui-install", "Install Qualis UI"],
       ["web-ui", "Use Qualis UI"],
       ["plugins", "Write a plugin"],
+      ["language-plugins", "Language plugin guide"],
       ["contributing", "Contribute"],
     ],
   },

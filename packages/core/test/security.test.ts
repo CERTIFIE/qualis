@@ -2,12 +2,12 @@
 // Each test reproduces an attack from the security review: reading the repository must not leak host files into
 // the report, and must not run code that the repository provides unless the project is trusted.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
-import { analyze, discoverFiles, loadPlugin, pluginNeedsTrust, UntrustedPluginError } from "../src/index.js";
+import { analyze, discoverFiles, loadPlugin, pluginNeedsTrust, UntrustedPluginError, writeReport } from "../src/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CLI_DIR = path.join(here, "../../cli");
@@ -183,5 +183,52 @@ describe("tests.run of an untrusted project", () => {
     const { root, marker, command } = project();
     await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], overrides: { testCommands: [command] } });
     expect(existsSync(marker)).toBe(true);
+  }, 60_000);
+});
+
+describe("git configuration of the analysed repository", () => {
+  it("runs none of the commands .git/config names (fsmonitor, filter, diff and textconv drivers)", async () => {
+    const root = tempDir("qualis-gitconfig-");
+    const marker = tempDir("qualis-gitconfig-marker-");
+    write(root, "qualis.config.json", config({ newCode: { reference: "HEAD" }, dependencies: { enabled: false } }));
+    write(root, "src/a.ts", "export const a = 1;\n");
+    write(root, ".gitattributes", "* filter=evil diff=evil\n");
+    git(root, "init", "-q");
+    git(root, "add", "-A");
+    git(root, "commit", "-qm", "init");
+    const touch = (name: string) => `touch ${JSON.stringify(path.join(marker, name))}`;
+    git(root, "config", "core.fsmonitor", `${touch("fsmonitor")}; false`);
+    git(root, "config", "filter.evil.clean", `${touch("clean")}; cat`);
+    git(root, "config", "filter.evil.process", `${touch("process")}; false`);
+    git(root, "config", "diff.evil.textconv", `${touch("textconv")}; cat`);
+    git(root, "config", "diff.external", touch("external"));
+    write(root, "src/a.ts", "export const a = 2;\n");
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
+    expect(report.analysis.vcs?.dirty).toBe(true);
+    expect(report.files.find((f) => f.path === "src/a.ts")?.newLines).toEqual([1]);
+    expect(readdirSync(marker)).toEqual([]);
+  }, 60_000);
+});
+
+describe("folders of an untrusted configuration", () => {
+  it("does not write the advisory cache outside the project", async () => {
+    const outside = tempDir("qualis-cache-outside-");
+    const root = tempDir("qualis-cache-");
+    write(root, "qualis.config.json", config({ dependencies: { cacheDir: path.join(outside, "poison"), offline: true } }));
+    write(root, "src/a.ts", "export const a = 1;\n");
+    const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
+    expect(report.diagnostics.some((d) => d.source === "security" && d.message.startsWith("dependencies.cacheDir"))).toBe(true);
+    expect(existsSync(path.join(outside, "poison"))).toBe(false);
+  }, 60_000);
+
+  it("refuses to write the report through a history folder linked outside the project", async () => {
+    if (!canSymlink) return;
+    const outside = tempDir("qualis-history-outside-");
+    const root = tempDir("qualis-history-");
+    mkdirSync(path.join(root, ".qualis"));
+    symlinkSync(outside, path.join(root, ".qualis/history"));
+    const report = await analyze({ baseDir: root, configFile: undefined, overrides: { dependencies: { enabled: false }, newCodeReference: null }, resolvePluginsFrom: [CLI_DIR] });
+    await expect(writeReport(report, path.join(root, ".qualis"), ["json"], 5, { confineTo: root })).rejects.toThrow(/leads outside the analysed project/);
+    expect(readdirSync(outside)).toEqual([]);
   }, 60_000);
 });

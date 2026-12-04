@@ -915,6 +915,8 @@ export interface QualisConfig {
     exclude?: string[];
     /** Accepted vulnerabilities: listed in the report without an issue. */
     ignore?: { id: string; reason: string; package?: string; until?: string }[];
+    /** Packages from a private registry (lockfile `resolved` URL, `.npmrc`, `.yarnrc.yml`): `skip` (default) or `check`. */
+    privatePackages?: "skip" | "check";
   };
   /** `auto` (default), a git ref, or null to disable new-code detection. */
   newCode?: { reference?: string | null };
