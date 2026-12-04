@@ -111,6 +111,11 @@ uses [Semantic Versioning](https://semver.org/).
   folders are left out and listed (`dependencies.skipPaths`); a nested
   `package.json` that the root lockfile does not lock is reported; the
   settings are recorded in `analysis.parameters.dependencies`.
+- The report records the time spent in each phase of the analysis
+  (`analysis.phases`): plugins, files, coverage, dependencies and the others.
+- Internal: the analysis is split into one function per phase (`analysis/` in
+  the core package) instead of one function of 660 lines; the largest has a
+  cognitive complexity of 33, down from 306. The report is unchanged.
 
 ### Security
 

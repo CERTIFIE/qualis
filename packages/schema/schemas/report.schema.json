@@ -128,6 +128,21 @@
           "type": "number",
           "minimum": 0
         },
+        "phases": {
+          "description": "Time spent in each phase of the analysis, in the order they ran.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "durationMs"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "enum": ["commands", "vcs", "plugins", "files", "external issues", "duplication", "coverage", "tests", "dependencies", "measures"]
+              },
+              "durationMs": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
         "vcs": {
           "oneOf": [
             {
