@@ -6,7 +6,10 @@ script and talks JSON-RPC 2.0 over stdin/stdout, one JSON message per line.
 Only the Python standard library is used (ast, tokenize).
 
 Limitations of this example: cognitive complexity is not computed (reported
-as 0) and columns are reported as code points.
+as 0), suppression comments are not applied, and columns come from
+ast.col_offset, a UTF-8 byte offset, instead of UTF-16 code units (they differ
+on lines with non-ASCII text). See the language plugin guide in the
+documentation for the full contract.
 """
 
 import ast
@@ -162,10 +165,14 @@ def analyze_file(params):
     }
 
 
+class InvalidParams(Exception):
+    """Answered with the JSON-RPC error -32602 (invalid params)."""
+
+
 def handle(method, params):
     if method == "initialize":
         if params.get("apiVersion") != API_VERSION:
-            raise ValueError("unsupported plugin API version")
+            raise InvalidParams(f"unsupported plugin API version {params.get('apiVersion')}")
         return MANIFEST
     if method == "prepare":
         return None
@@ -188,6 +195,8 @@ def main():
             continue
         try:
             send({"jsonrpc": "2.0", "id": message["id"], "result": handle(method, message.get("params") or {})})
+        except InvalidParams as error:
+            send({"jsonrpc": "2.0", "id": message["id"], "error": {"code": -32602, "message": str(error)}})
         except LookupError:
             send({"jsonrpc": "2.0", "id": message["id"], "error": {"code": -32601, "message": f"Unknown method {method}"}})
         except Exception as error:  # report any failure to the host

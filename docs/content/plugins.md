@@ -4,6 +4,9 @@ description: What you need and the steps to write a Qualis plugin, as a JavaScri
 ---
 A plugin declares the languages and rules it supports and, for each file, returns issues (and, for a language plugin, measures). Everything else (duplication detection, coverage, tests, new code, ratings, quality gate, report) is done by the core, so a plugin stays small.
 
+> [!TIP]
+> Adding a new programming language? The [Language plugin guide](language-plugins.html) is the complete technical contract: every protocol message, positions, suppressions, the exact definition of each metric, error handling, testing, packaging and trust.
+
 ## What you need
 
 | To write it in… | You need |
@@ -57,7 +60,7 @@ For each file a language plugin returns a **file analysis** ([schema](schemas/fi
 | `halstead` | no | File-level Halstead counts. |
 | `codeLines` | no | Lines that contain code; used to measure new code precisely. |
 | `executableLines` | no | Lines a coverage tool would count as executable; the lines to cover of files missing from the coverage reports. |
-| `cpdTokens` | no | Normalised tokens with lines, for duplication detection. |
+| `cpdTokens` | no | Tokens in source order, with their text and lines, for duplication detection. |
 | `diagnostics` | no | Warnings such as syntax errors. |
 
 ## In-process plugins (JavaScript)
