@@ -1,7 +1,7 @@
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import type { Ratings, Report } from "@qualis/schema";
-import { discoverProjects, inspectQualis, membersOf, readSolutionIndex, type QualisFolder } from "./browse";
+import { discoverProjects, inspectQualis, membersOf, readSolutionIndex, solutionAnalysis, type QualisFolder } from "./browse";
 import { isSafeKey, Registry, type RegisteredProject, type RegisteredSolution } from "./registry";
 import type { Member } from "./solutions";
 import { parseReport } from "./validate";
@@ -98,6 +98,8 @@ export interface FolderStatus {
   imported?: { key: string; name: string };
   linkTo?: { key: string; name: string; uploads: number };
   conflict?: { key: string; folder: string };
+  /** The folder's latest analysis is a solution analysis (`qualis analyze` with several projects). */
+  solutionAnalysis?: { name: string; members: string[] };
 }
 
 export interface ProjectStoreOptions {
@@ -249,6 +251,8 @@ export class ProjectStore {
     const imported = await this.registry.byFolder(folder);
     if (imported) status.imported = { key: imported.key, name: imported.name };
     if (!qualis) return status;
+    const index = await solutionAnalysis(folder);
+    if (index) status.solutionAnalysis = { name: index.name, members: index.members.map((m) => m.path) };
     const latest = await this.latestInFolder(folder);
     if (latest) status.latest = { key: latest.projectKey, name: latest.projectName, finishedAt: latest.finishedAt };
     if (imported) return status;

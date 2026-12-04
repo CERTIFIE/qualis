@@ -14,15 +14,20 @@ cd ~/projects/my-app
 qualis-ui start
 ```
 
-It serves http://127.0.0.1:3000, or the next free port, and imports the current folder: as a project if it contains `.qualis/report.json`, as a [solution](web-ui.html) if its subfolders do. Stop it with Ctrl+C. The UI keeps its own data in `~/.qualis-ui`, so the projects imported earlier are there the next time. With the CLI installed, `qualis ui` runs the same command. Without installing it: `npx {{npm-scope}}/qualis-ui start`.
+It serves http://127.0.0.1:3000, or the next free port, and imports the folder as it was last analysed: as a project if it contains `.qualis/report.json`, as a [solution](web-ui.html) if it was analysed as one (`.qualis/solution.json` newer than its own report) or its subfolders have analyses. Stop it with Ctrl+C. With the CLI installed, `qualis ui` runs the same command.
+
+What the UI remembers depends on where it is installed:
+
+- **In a project** (`npm install --save-dev {{npm-scope}}/qualis-ui`, then `npx qualis-ui start`, from any folder of the project): it imports that project and keeps nothing after Ctrl+C, so every start shows the project as its `.qualis` is now.
+- **Globally** (`npm install --global`, or `npx {{npm-scope}}/qualis-ui start` without installing it): it imports the current folder and remembers every imported project in `~/.qualis-ui`. A folder imported earlier as one project and analysed since as a solution becomes the solution, and its old project is removed from the UI (unless it has uploaded analyses).
 
 | Option | Meaning |
 |---|---|
-| `[dir]` | Folder to import (default: the current folder). |
+| `[dir]` | Folder to import (default: the project it is installed in, otherwise the current folder). |
 | `-p, --port <n>` | Port (default: 3000, or the next free one). |
 | `--host <address>` | Address to listen on (default `127.0.0.1`: only this computer). `0.0.0.0` makes it reachable from other computers, which then see the folders you import. |
-| `--data <dir>` | Where the list of projects and uploaded analyses are kept (default `~/.qualis-ui`). |
-| `--browse-root <dir>` | Folder Import project can browse (default: your home folder, or `dir` when it is outside it). |
+| `--data <dir>` | Where the list of projects and uploaded analyses are kept (default `~/.qualis-ui` when installed globally, nothing kept when installed in a project). |
+| `--browse-root <dir>` | Folder Import project can browse (default: your home folder, or the parent of `dir` when it is outside it). |
 | `--no-import` | Start without importing a folder. |
 | `--open` | Open the browser. |
 
