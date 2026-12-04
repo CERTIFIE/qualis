@@ -132,7 +132,7 @@ const NAV = [
     ],
   },
   { title: "Guides", icon: "terminal-2", items: [["configuration", "Configuration"], ["several-projects", "Several projects in one folder"], ["ci", "CI integration"], ["cli", "Command line"]] },
-  { title: "Concepts", icon: "chart-dots", items: [["metrics", "Metrics"], ["ratings", "Ratings and technical debt"], ["quality-gate", "Quality gate"], ["new-code", "New code"], ["coverage-and-tests", "Coverage and tests"], ["external-issues", "External issues"], ["duplications", "Duplications"]] },
+  { title: "Concepts", icon: "chart-dots", items: [["metrics", "Metrics"], ["ratings", "Ratings and technical debt"], ["quality-gate", "Quality gate"], ["new-code", "New code"], ["coverage-and-tests", "Coverage and tests"], ["external-issues", "External issues"], ["dependencies", "Vulnerable dependencies"], ["duplications", "Duplications"]] },
   { title: "Rules", icon: "list-check", items: [["rules/index", "All rules"], ...plugins.map((p) => [`rules/${p.id}`, p.name])] },
   { title: "Reference", icon: "book-2", items: [["report-format", "Report format"], ["sources", "Sources"]] },
 ];

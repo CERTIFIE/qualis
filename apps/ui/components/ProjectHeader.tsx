@@ -11,7 +11,7 @@ import { staleness } from "@/lib/staleness";
 import { projectHref } from "@/lib/project";
 import type { AnalysisSummary, ProjectView } from "@/lib/store";
 
-export type ProjectTab = "overview" | "issues" | "code" | "rules";
+export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies";
 
 /** Where a project's analyses come from: its folder's .qualis, uploads, or both. */
 export function SourceChips({ project }: { project: ProjectView }) {
@@ -90,6 +90,9 @@ export function ProjectHeader({
         ["issues", "Issues", projectHref(project.key, "issues", ap), report.issues.length],
         ["code", "Code", projectHref(project.key, "code", ap), report.files.length],
         ["rules", "Rules", projectHref(project.key, "rules", ap), report.rules.length],
+        ...(report.dependencies
+          ? [["dependencies", "Dependencies", projectHref(project.key, "dependencies", ap), report.dependencies.vulnerabilities.filter((v) => !v.ignored).length] as [ProjectTab, string, string, number]]
+          : []),
       ]
     : [];
   return (

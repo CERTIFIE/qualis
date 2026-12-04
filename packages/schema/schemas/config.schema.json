@@ -306,6 +306,98 @@
         }
       }
     },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Known vulnerabilities of the dependencies: the package versions of the lockfiles (npm, pnpm, yarn, NuGet) and .NET project files, checked against OSV.dev, the GitHub Advisory Database and NIST NVD. Every source that cannot be reached is reported as a warning.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check the dependencies."
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "osv",
+              "github",
+              "nvd"
+            ]
+          },
+          "default": [
+            "osv",
+            "github",
+            "nvd"
+          ],
+          "description": "Advisory databases to consult. NVD confirms the CVEs found by the other two and adds their CVSS score."
+        },
+        "offline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use only the cache, make no network request; packages not in the cache are reported as not checked."
+        },
+        "cacheDir": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Cache folder, relative to the project root (default: the user's cache folder, qualis/advisories); null disables the cache."
+        },
+        "cacheHours": {
+          "type": "number",
+          "minimum": 0,
+          "default": 24,
+          "description": "Hours a cached answer is used without asking the source again."
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "default": 120,
+          "description": "Time limit of each source, in seconds."
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Package names (globs, e.g. `@acme/*`) never sent to the sources: private packages."
+        },
+        "ignore": {
+          "type": "array",
+          "description": "Accepted vulnerabilities: listed in the report, without an issue.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "CVE, GHSA or OSV id."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why it is accepted."
+              },
+              "package": {
+                "type": "string",
+                "description": "Only for this package (default: any)."
+              },
+              "until": {
+                "type": "string",
+                "format": "date",
+                "description": "Expiry date (YYYY-MM-DD); after it the vulnerability is reported again."
+              }
+            }
+          }
+        }
+      }
+    },
     "newCode": {
       "type": "object",
       "additionalProperties": false,

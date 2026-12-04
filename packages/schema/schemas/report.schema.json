@@ -516,6 +516,9 @@
       },
       "description": "External issue reports that were imported (`externalIssues.reports`)."
     },
+    "dependencies": {
+      "$ref": "#/$defs/DependencyReport"
+    },
     "diagnostics": {
       "type": "array",
       "items": {
@@ -1295,6 +1298,268 @@
         },
         "isNew": {
           "type": "boolean"
+        }
+      }
+    },
+    "DependencyReport": {
+      "type": "object",
+      "description": "Known vulnerabilities of the dependencies (absent when the check is disabled).",
+      "required": [
+        "manifests",
+        "packages",
+        "sources",
+        "vulnerabilities"
+      ],
+      "properties": {
+        "manifests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "ecosystem",
+              "kind",
+              "packages"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "ecosystem": {
+                "enum": [
+                  "npm",
+                  "NuGet"
+                ]
+              },
+              "kind": {
+                "type": "string"
+              },
+              "packages": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "packages": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Distinct package versions found."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "status",
+              "checked",
+              "total",
+              "fromCache"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "osv",
+                  "github",
+                  "nvd"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "partial",
+                  "failed",
+                  "disabled"
+                ]
+              },
+              "checked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fromCache": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "staleSince": {
+                "type": "string"
+              },
+              "authenticated": {
+                "type": "boolean"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "vulnerabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DependencyVulnerability"
+          }
+        }
+      }
+    },
+    "DependencyVulnerability": {
+      "type": "object",
+      "required": [
+        "id",
+        "aliases",
+        "ecosystem",
+        "package",
+        "version",
+        "locations",
+        "severity",
+        "summary",
+        "sources",
+        "references"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ecosystem": {
+          "enum": [
+            "npm",
+            "NuGet"
+          ]
+        },
+        "package": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "line"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "direct": {
+          "type": "boolean"
+        },
+        "dev": {
+          "type": "boolean"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "cvss": {
+          "type": "object",
+          "required": [
+            "version",
+            "source"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            },
+            "vector": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "osv",
+                "github",
+                "nvd"
+              ]
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "affectedVersions": {
+          "type": "string"
+        },
+        "fixedVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "osv",
+              "github",
+              "nvd"
+            ]
+          }
+        },
+        "nvdStatus": {
+          "type": "string"
+        },
+        "cwes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "published": {
+          "type": "string"
+        },
+        "malicious": {
+          "type": "boolean"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ignored": {
+          "type": "object",
+          "required": [
+            "reason"
+          ],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "until": {
+              "type": "string"
+            }
+          }
         }
       }
     }

@@ -71,6 +71,8 @@ Options for analyze:
       --no-run-tests         Do not run the tests.run commands
       --external <glob>      Linter report to import (SARIF or ESLint JSON); repeatable
       --include-sources      Embed file contents in the report (for viewers)
+      --no-dependencies      Do not check the dependencies for known vulnerabilities
+      --offline              Check the dependencies with the advisory cache only (no network)
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
       --issues               Print every issue
       --no-fail              Exit with 0 even when the quality gate fails
@@ -129,6 +131,8 @@ async function runAnalyze(args: string[]): Promise<number> {
       "no-run-tests": { type: "boolean" },
       external: { type: "string", multiple: true },
       "include-sources": { type: "boolean" },
+      "no-dependencies": { type: "boolean" },
+      offline: { type: "boolean" },
       history: { type: "string" },
       issues: { type: "boolean" },
       "no-fail": { type: "boolean" },
@@ -160,6 +164,7 @@ async function runAnalyze(args: string[]): Promise<number> {
   else if (values["run-tests"]) overrides.testCommands = values["run-tests"];
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
+  if (values["no-dependencies"] || values.offline) overrides.dependencies = { ...(values["no-dependencies"] && { enabled: false }), ...(values.offline && { offline: true }) };
 
   // One folder, several projects: one report for the folder, or one per project (design/cli-parity.md, section 7).
   const layout = await decideLayout(baseDir, { ...(values.config && { configFile: values.config }), ...layoutFlags(values), interactive: canAsk() });

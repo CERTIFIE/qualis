@@ -73,3 +73,24 @@ export { toSarif } from "./sarif.js";
 export { parseJUnit, parseTrx, testMeasures } from "./tests.js";
 export { validate, type ValidationResult } from "./validation.js";
 export { CORE_VERSION } from "./version.js";
+export {
+  ALL_SOURCES,
+  checkDependencies,
+  compareVersions,
+  defaultCacheDir,
+  DEPENDENCY_RULE_ID,
+  inGithubRange,
+  osvFix,
+  parseNpmLock,
+  parseNugetLock,
+  parsePackagesConfig,
+  parsePnpmLock,
+  parseProjectAssets,
+  parseProjectFile,
+  parseYarnLock,
+  scanManifests,
+  type CheckDependenciesOptions,
+  type DependencyCheck,
+  type DependencyOptions,
+  type FetchLike,
+} from "./dependencies/index.js";

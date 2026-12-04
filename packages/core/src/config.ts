@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import picomatch from "picomatch";
 import type { GateCondition, IssueType, PluginReference, QualisConfig, RuleSetting } from "@qualis/schema";
+import { ALL_SOURCES, defaultCacheDir, type DependencyOptions } from "./dependencies/index.js";
 import { validate } from "./validation.js";
 
 export const CONFIG_FILE_NAMES = ["qualis.config.json", ".qualis.json"] as const;
@@ -89,6 +90,7 @@ export interface ResolvedConfig {
   testSources: string[];
   externalIssues: { reports: string[]; types: Record<string, IssueType>; effortMinutes: number; dotnetErrorLogs: boolean };
   duplication: { enabled: boolean; minTokens: number; minLines: number; exclude: string[] };
+  dependencies: DependencyOptions;
   newCodeReference: string | null;
   qualityGate: { name: string; conditions: GateCondition[] };
   ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
@@ -171,6 +173,16 @@ export function resolveConfig(
       minLines: config.duplication?.minLines ?? 10,
       exclude: config.duplication?.exclude ?? [],
     },
+    dependencies: {
+      enabled: config.dependencies?.enabled ?? true,
+      sources: config.dependencies?.sources ?? ALL_SOURCES,
+      offline: config.dependencies?.offline ?? false,
+      cacheDir: config.dependencies?.cacheDir === null ? null : config.dependencies?.cacheDir ? path.resolve(absoluteBase, config.dependencies.cacheDir) : defaultCacheDir(),
+      cacheHours: config.dependencies?.cacheHours ?? 24,
+      timeoutSeconds: config.dependencies?.timeoutSeconds ?? 120,
+      exclude: config.dependencies?.exclude ?? [],
+      ignore: config.dependencies?.ignore ?? [],
+    },
     newCodeReference: config.newCode?.reference === undefined ? "auto" : config.newCode.reference,
     qualityGate: {
       name: config.qualityGate?.name ?? (config.qualityGate?.conditions ? "Custom" : DEFAULT_QUALITY_GATE.name),
@@ -210,7 +222,7 @@ export function isSolutionConfig(config: QualisConfig): boolean {
   return config.layout === "solution" || (config.solution !== undefined && config.layout !== "project");
 }
 
-const SECTIONS_MERGED_PER_KEY = ["coverage", "tests", "externalIssues", "duplication", "newCode", "ratings", "output"] as const;
+const SECTIONS_MERGED_PER_KEY = ["coverage", "tests", "externalIssues", "duplication", "dependencies", "newCode", "ratings", "output"] as const;
 /** Settings of the root that a member never inherits: they describe the root folder itself. */
 const NOT_INHERITED = new Set(["$schema", "project", "layout", "solution", "extends"]);
 
