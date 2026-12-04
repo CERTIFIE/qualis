@@ -11,6 +11,8 @@ description: Check the package versions of the lockfiles against OSV.dev, the Gi
 | npm | `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` (v5 to v9), `yarn.lock` (classic and Berry) |
 | NuGet | `packages.lock.json`; `obj/project.assets.json` after `dotnet restore` (transitive packages included); otherwise the `PackageReference` versions of `*.csproj`/`*.fsproj`/`*.vbproj` with `Directory.Packages.props`; `packages.config` |
 
+A project that is a member of an npm, pnpm or yarn workspace usually has no lockfile of its own: Qualis then looks for the lockfile in the parent folders, up to the workspace root (a folder with `workspaces` in its `package.json` or a `pnpm-workspace.yaml`) and never above the git work tree, and reads from it only the packages this project uses: its own dependencies, those of the workspace packages it depends on, and theirs, transitively. The issues are then raised on the project's `package.json`, on the line of the direct dependency that brings the package in.
+
 Links, workspace members, `file:` and git dependencies are not published packages and are skipped. Nothing else is skipped silently: a `package.json` without lockfile, a NuGet version range (`[3.0,4.0)`) or a manifest that cannot be read is a warning in the diagnostics.
 
 ## The sources
@@ -43,6 +45,16 @@ Optional credentials, read from the environment:
 | --- | --- |
 | `GITHUB_TOKEN` (or `GH_TOKEN`, `QUALIS_GITHUB_TOKEN`) | GitHub rate limit 5,000 requests per hour instead of 60. Any token works, no scope is needed. |
 | `NVD_API_KEY` | NVD rate limit 50 requests in 30 seconds instead of 5 ([request a key](https://nvd.nist.gov/developers/request-an-api-key)). Without it, a project with many CVEs takes a while the first time. |
+
+## Test fixtures, examples and docs
+
+Lockfiles in test, fixture, example, sample and documentation folders (`**/test/**`, `**/tests/**`, `**/__tests__/**`, `**/fixtures/**`, `**/__fixtures__/**`, `**/testdata/**`, `**/example(s)/**`, `**/sample(s)/**`, `**/docs/**`) describe what a test or an example installs, not what the project ships: they are not checked, and a note lists them. Set `dependencies.skipPaths` to other globs, or to `[]` to check every lockfile.
+
+A `package.json` with dependencies is reported when no lockfile locks it: neither its own nor a parent lockfile that names its folder as a workspace member.
+
+## When nothing could be checked
+
+Package versions that no source could check are counted in `measures.overall.uncheckedDependencies`. The security rating then covers the code and the checked packages only, and the summary says so. An overall `securityRating` or `vulnerabilities` condition of the quality gate that would pass has incomplete data and follows `onNoData`: a warning by default, a failure with `--strict` and in CI. See [Quality gate](quality-gate.html#no-data).
 
 ## Privacy
 

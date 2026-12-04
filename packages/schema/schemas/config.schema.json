@@ -403,6 +403,13 @@
           ],
           "default": "skip",
           "description": "Packages served by a private registry (a `resolved` URL of the lockfile that is not the public npm registry, or the registry that `.npmrc` or `.yarnrc.yml` sets for their scope). `skip` never sends their names to the advisory databases and lists them in a note; `check` sends them like the others."
+        },
+        "skipPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Globs of folders whose lockfiles are not the project's dependencies and are not checked; a note lists the lockfiles left out. Default: test, tests, __tests__, fixtures, __fixtures__, testdata, example(s), sample(s) and docs folders. `[]` checks every lockfile."
         }
       }
     },

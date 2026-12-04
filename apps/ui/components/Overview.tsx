@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { GateMetric, QualityGateConditionResult, Report } from "@qualis/schema";
+import type { GateMetric, MissingData, QualityGateConditionResult, Report } from "@qualis/schema";
 import type { ReactNode } from "react";
 import { ChevronRight, Code, FlaskConical, GitBranch, Gauge, Hourglass, Layers, Bug, Target, TriangleAlert } from "@/components/icons";
 import { HistoryChart, type HistoryPoint } from "./HistoryChart";
@@ -118,7 +118,7 @@ export function Overview({
                 </div>
                 <div className="th">
                   {thresholdText(c)}
-                  {c.actual === null && <i> · {noDataReason(c)}</i>}
+                  {(c.actual === null || c.reason) && <i> · {noDataReason(c)}</i>}
                 </div>
               </div>
               <div className="act">{c.actual === null ? <span className="muted">—</span> : meta.kind === "rating" ? <RatingBadge rating={c.actual as "A"} size="md" /> : fmtMetric(c.actual, meta.kind)}</div>
@@ -300,26 +300,46 @@ export function Overview({
             )}
           </>
         ) : (
-          <Empty icon={Target} title="No coverage report">
-            Add <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go) or <code>--coverage</code> to the analysis.
+          <Empty icon={Target} title={isNew && o.coverage ? "No coverage on new code" : missingTitle("coverage", report.analysis.missingData?.coverage)}>
+            {isNew && o.coverage ? (
+              "The coverage reports name none of the new lines."
+            ) : (
+              <MissingDataHint data={report.analysis.missingData?.coverage}>
+                Add <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go) or <code>--coverage</code> to the analysis.
+              </MissingDataHint>
+            )}
           </Empty>
         )}
       </div>
     </div>
   );
 
+  const dupParams = report.analysis.parameters?.duplication;
+  const testFiles = o.testCode?.files ?? 0;
   const dupDensity = isNew && nc ? nc.duplicatedLinesDensity : o.duplication.duplicatedLinesDensity;
   const dupLines = isNew && nc ? nc.duplicatedLines : o.duplication.duplicatedLines;
   const dupCard = (
     <div className="card">
       <CardHeader title="Duplications" docs={{ href: "/docs/duplications", label: "How duplications are detected" }} subtitle={isNew ? "New lines in duplicated blocks" : "Duplicated lines over all lines"} />
+      {dupParams && !dupParams.enabled ? (
+        <Empty icon={Layers} title="Duplication detection is off">
+          The configuration sets <code>duplication.enabled</code> to false, so this analysis did not look for duplicated blocks. Remove it to measure them.
+        </Empty>
+      ) : (
       <div className="card-bd grid justify-items-center gap-3 text-center">
         <Ring pct={dupDensity} size={108} stroke={7} color="var(--dup)" center={<><b>{dupDensity.toFixed(1)}%</b><small>duplicated</small></>} label={`Duplicated lines ${dupDensity}%`} />
         <div className="text-[13px] text-muted">
           {fInt(dupLines)} lines{!isNew && ` · ${fInt(o.duplication.duplicatedBlocks)} blocks · ${fInt(o.duplication.duplicatedFiles)} files`}
         </div>
         {dupLines === 0 ? <StatusBadge status="passed" label="No duplicated blocks" /> : null}
+        {dupLines === 0 && !isNew && dupParams ? (
+          <p className="text-[12.5px] text-faint">
+            No block of at least {fInt(dupParams.minTokens)} tokens and {fInt(dupParams.minLines)} lines repeats in the {fInt(o.files)} source {o.files === 1 ? "file" : "files"} ({fInt(o.ncloc)} lines of code)
+            {testFiles > 0 ? `; the ${fInt(testFiles)} test ${testFiles === 1 ? "file is" : "files are"} not compared` : ""}. Smaller blocks count with a lower <code>duplication.minTokens</code>.
+          </p>
+        ) : null}
       </div>
+      )}
     </div>
   );
 
@@ -367,9 +387,11 @@ export function Overview({
           </div>
         </div>
       ) : (
-        <Empty icon={FlaskConical} title="No test reports in this analysis">
-          Qualis reads the reports your test runner produces. Add <code>tests.reports</code> or <code>--tests &quot;**/junit.xml&quot;</code> to see totals, failures and durations. <i>Test failures</i> reports no data until
-          then.
+        <Empty icon={FlaskConical} title={missingTitle("tests", report.analysis.missingData?.tests)}>
+          <MissingDataHint data={report.analysis.missingData?.tests}>
+            Qualis reads the reports your test runner produces. Add <code>tests.reports</code> or <code>--tests &quot;**/junit.xml&quot;</code> to see totals, failures and durations.
+          </MissingDataHint>{" "}
+          <i>Test failures</i> reports no data until then.
         </Empty>
       )}
     </div>
@@ -717,3 +739,45 @@ function DebtBands({ ratio }: { ratio: number }) {
   );
 }
 
+
+const MISSING_TITLE: Record<MissingData["reason"], { tests: string; coverage: string }> = {
+  "not-configured": { tests: "No test report configured", coverage: "No coverage report configured" },
+  "no-match": { tests: "No test report found", coverage: "No coverage report found" },
+  "not-trusted": { tests: "Tests not run: the project is not trusted", coverage: "Tests not run: the project is not trusted" },
+  "command-failed": { tests: "tests.run wrote no test report", coverage: "tests.run wrote no coverage report" },
+  "unmatched-files": { tests: "The test reports name no analysed file", coverage: "The coverage reports name no analysed file" },
+  "no-test-code": { tests: "No tests in this project", coverage: "No tests in this project" },
+};
+
+function missingTitle(kind: "tests" | "coverage", data: MissingData | undefined): string {
+  if (data) return MISSING_TITLE[data.reason][kind];
+  return kind === "tests" ? "No test reports in this analysis" : "No coverage report";
+}
+
+/** Why a measure has no data and how to get it, from the report; `children` for reports written before it said so. */
+function MissingDataHint({ data, children }: { data: MissingData | undefined; children: ReactNode }) {
+  if (!data) return <>{children}</>;
+  const command = data.runner?.command;
+  const fix = data.fix ?? "";
+  const at = command ? fix.indexOf(command) : -1;
+  return (
+    <>
+      {data.message}
+      {fix && (
+        <>
+          <br />
+          <br />
+          {at >= 0 && command ? (
+            <>
+              {fix.slice(0, at)}
+              <code className="break-all">{command}</code>
+              {fix.slice(at + command.length)}
+            </>
+          ) : (
+            fix
+          )}
+        </>
+      )}
+    </>
+  );
+}
