@@ -41,6 +41,11 @@ export interface DependencyOptions {
   timeoutSeconds: number;
   exclude: string[];
   ignore: { id: string; reason: string; package?: string; until?: string }[];
+  /**
+   * Packages served by a private registry (a `resolved` URL of the lockfile, or the registry of `.npmrc` /
+   * `.yarnrc.yml` for their scope): `skip` (default) never sends their names to the advisory databases.
+   */
+  privatePackages: "skip" | "check";
 }
 
 /** Default cache folder: `$XDG_CACHE_HOME`, `%LOCALAPPDATA%` or `~/.cache`, then `qualis/advisories`. */
@@ -100,7 +105,8 @@ export function groupAdvisories(advisories: Advisory[]): Advisory[][] {
 
 /** Merges the advisories of one vulnerability of one package into one entry. */
 export function mergeAdvisories(group: Advisory[], pkg: LockedPackage, nvd: Map<string, NvdRecord>): Omit<DependencyVulnerability, "locations"> {
-  const ids = [...new Set(group.flatMap((a) => [a.id, ...a.aliases]))].sort(compareStrings);
+  const ids = [...new Set(group.flatMap((a) => [a.id, ...a.aliases]))].filter((i) => ADVISORY_ID.test(i)).sort(compareStrings);
+  if (ids.length === 0) ids.push("unknown-advisory");
   const id = preferredId(ids);
   const github = group.find((a) => a.source === "github");
   const osv = group.find((a) => a.source === "osv");
@@ -130,7 +136,7 @@ export function mergeAdvisories(group: Advisory[], pkg: LockedPackage, nvd: Map<
     ...group.flatMap((a) => a.references),
     ...(record?.references ?? []),
   ];
-  const cwes = [...new Set([...group.flatMap((a) => a.cwes ?? []), ...(record?.cwes ?? [])])].sort(compareStrings);
+  const cwes = [...new Set([...group.flatMap((a) => a.cwes ?? []), ...(record?.cwes ?? [])])].filter((c) => /^CWE-\d+$/.test(c)).sort(compareStrings);
   const published = [...group.map((a) => a.published), record?.published].filter((p): p is string => Boolean(p)).sort()[0];
   return {
     id,
@@ -142,17 +148,29 @@ export function mergeAdvisories(group: Advisory[], pkg: LockedPackage, nvd: Map<
     ...(pkg.dev !== undefined && { dev: pkg.dev }),
     severity,
     ...(cvss && { cvss }),
-    summary: github?.summary ?? osv?.summary ?? record?.summary ?? group[0]!.summary ?? id,
-    ...((github?.affected ?? osv?.affected) && { affectedVersions: github?.affected ?? osv?.affected }),
-    ...(fixedVersion !== undefined && { fixedVersion }),
+    summary: plainText(github?.summary ?? osv?.summary ?? record?.summary ?? group[0]!.summary ?? id),
+    ...((github?.affected ?? osv?.affected) && { affectedVersions: plainText((github?.affected ?? osv?.affected)!) }),
+    ...(fixedVersion !== undefined && { fixedVersion: fixedVersion === null ? null : plainText(fixedVersion) }),
     sources: ALL_SOURCES.filter((s) => sources.includes(s)),
     ...(record && { nvdStatus: record.status }),
     ...(cwes.length > 0 && { cwes }),
     ...(published && { published }),
     ...(group.some((a) => a.malicious) && { malicious: true }),
-    references: [...new Set(references)].slice(0, 12),
+    // Only web links: a reference is shown as a link (UI, SARIF), so javascript: and the like are dropped.
+    references: [...new Set(references)].filter((u) => /^https:\/\/[^\s]+$/.test(u) && !/[\u0000-\u001f\u007f-\u009f]/.test(u)).slice(0, 12),
   };
 }
+
+/**
+ * Text that comes from the advisory databases, as plain text: control characters (terminal escapes, CR) and
+ * bidirectional overrides are removed, so that a forged or compromised answer cannot rewrite what the terminal shows.
+ */
+export function plainText(text: string): string {
+  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "");
+}
+
+/** Ids of advisories as the databases write them (CVE-…, GHSA-…, OSV ids); anything else is dropped. */
+const ADVISORY_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
 
 function message(v: DependencyVulnerability): string {
   const kind = [v.direct === false ? "transitive" : v.direct ? "direct" : "", v.dev ? "dev" : ""].filter(Boolean).join(" ");
@@ -186,10 +204,15 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
   const isExcluded = options.exclude.length > 0 ? picomatch(options.exclude, { nocase: true }) : () => false;
   const byKey = new Map<string, { pkg: LockedPackage; locations: { path: string; line: number }[] }>();
   const excluded = new Set<string>();
+  const privatePackages = new Map<string, Set<string>>();
   for (const m of scan.manifests) {
     for (const p of m.packages) {
       if (isExcluded(p.name)) {
         excluded.add(p.name);
+        continue;
+      }
+      if (p.registry && options.privatePackages !== "check") {
+        privatePackages.set(p.registry, (privatePackages.get(p.registry) ?? new Set()).add(p.name));
         continue;
       }
       const key = packageKey(p);
@@ -203,6 +226,15 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
     }
   }
   if (excluded.size > 0) notes.push({ level: "info", message: `${excluded.size} package(s) excluded by dependencies.exclude were not checked: ${[...excluded].sort(compareStrings).slice(0, 10).join(", ")}${excluded.size > 10 ? ", …" : ""}` });
+  for (const [host, names] of privatePackages) {
+    const list = [...names].sort(compareStrings);
+    notes.push({
+      level: "info",
+      message:
+        `${list.length} package(s) from the private registry ${host} were not sent to the advisory databases and are not checked: ` +
+        `${list.slice(0, 10).join(", ")}${list.length > 10 ? ", …" : ""}. Set dependencies.privatePackages to "check" to check them anyway`,
+    });
+  }
   const packages = [...byKey.values()].map((e) => e.pkg);
 
   const cache = new AdvisoryCache(options.cacheDir, options.cacheHours * 3_600_000);
@@ -234,8 +266,9 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
       return id === "osv" ? queryOsv(packages, common) : queryGithub(packages, { ...common, ...(githubToken && { token: githubToken }) });
     }),
   );
+  for (const r of [osv, github]) for (const n of r?.notices ?? []) notes.push({ level: "warning", message: n });
   if (osv) sources.push(status("osv", packages.length, osv, osv.advisories.size));
-  if (github) sources.push(status("github", packages.length, github, github.advisories.size, { authenticated: Boolean(githubToken) }));
+  if (github) sources.push(status("github", packages.length, github, github.advisories.size, { authenticated: Boolean(githubToken) && !github.notices.some((n) => n.includes("token")) }));
 
   // Group the advisories of each package by vulnerability.
   const perPackage = packages.map((pkg) => {

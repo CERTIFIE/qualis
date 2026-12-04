@@ -315,7 +315,9 @@ export async function runSolution(options: SolutionRunOptions): Promise<number> 
       const outputDir = path.resolve(member.absolutePath, options.output ?? config.output.dir);
       const history = options.history === undefined ? config.output.history : Number(options.history);
       if (!Number.isInteger(history) || history < 0) throw new Error("--history must be a non-negative integer");
-      const written = await writeReport(report, outputDir, formats, history);
+      const written = await writeReport(report, outputDir, formats, history, {
+        ...(options.output === undefined && !options.analyzeOptions.trustProject && { confineTo: member.absolutePath }),
+      });
       if (!options.quiet && options.issues && report.issues.length) process.stdout.write(memberIssueLines(member.path, report) + "\n");
       results.push({ path: member.path, name: report.project.name, report, written: written.map(rel) });
     } catch (error) {
@@ -339,7 +341,7 @@ export async function runSolution(options: SolutionRunOptions): Promise<number> 
         ...(json && { report: path.relative(parent.dir, json).split(path.sep).join("/") }),
       };
     }),
-  });
+  }, { confine: options.output === undefined && !options.analyzeOptions.trustProject });
   if (!options.quiet) {
     process.stdout.write(solutionSummary(plan.name, results));
     process.stdout.write(dim(`Solution: ${rel(index)}\n\n`));

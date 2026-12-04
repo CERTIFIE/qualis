@@ -186,6 +186,8 @@ export interface SourceResult {
   /** Oldest cached answer used past its lifetime (source not reachable or offline), ms since epoch. */
   staleSince?: number;
   error?: string;
+  /** Things the person must know about how the source was queried (e.g. a rejected token). */
+  notices: string[];
 }
 
 /**
@@ -199,7 +201,7 @@ async function withCache(
   offline: boolean,
   query: (missing: LockedPackage[], result: SourceResult) => Promise<void>,
 ): Promise<SourceResult> {
-  const result: SourceResult = { advisories: new Map(), fromCache: 0 };
+  const result: SourceResult = { advisories: new Map(), fromCache: 0, notices: [] };
   const missing: LockedPackage[] = [];
   const stale = new Map<string, { value: Advisory[]; fetchedAt: number }>();
   for (const p of packages) {
@@ -425,6 +427,20 @@ const GITHUB = "https://api.github.com";
 /** Kept well under the URL length GitHub accepts. */
 const MAX_AFFECTS_LENGTH = 3000;
 
+/**
+ * The next page of a GitHub answer (`Link: <…>; rel="next"`), only when it is on the API's own origin: the request
+ * carries the token, which must never be sent to another host, whatever the answer says.
+ */
+export function nextPage(link: string | null, apiUrl: string): string | null {
+  const next = /<([^>]+)>;\s*rel="next"/.exec(link ?? "")?.[1];
+  if (!next) return null;
+  try {
+    return new URL(next).origin === new URL(apiUrl).origin ? next : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function queryGithub(packages: LockedPackage[], options: SourceOptions & { token?: string; apiUrl?: string }): Promise<SourceResult> {
   const ctx: HttpContext = { fetch: options.fetch, deadline: Date.now() + options.timeoutMs };
   const headers: Record<string, string> = {
@@ -455,7 +471,13 @@ export async function queryGithub(packages: LockedPackage[], options: SourceOpti
         let url: string | null =
           `${options.apiUrl ?? GITHUB}/advisories?ecosystem=${GITHUB_ECOSYSTEM[ecosystem]}&per_page=100&affects=` + chunk.map((p) => encodeURIComponent(`${p.name}@${p.version}`)).join(",");
         while (url) {
-          const response = await request(ctx, url, { headers });
+          let response = await request(ctx, url, { headers });
+          if (response.status === 401 && headers["authorization"]) {
+            // A token that GitHub rejects (expired, revoked, of another host): go on without it, with the lower limit.
+            delete headers["authorization"];
+            result.notices.push("the GitHub token (GITHUB_TOKEN, GH_TOKEN or QUALIS_GITHUB_TOKEN) was rejected with HTTP 401; the anonymous API was used instead");
+            response = await request(ctx, url, { headers });
+          }
           if (!response.ok) {
             if ((response.status === 403 || response.status === 429) && response.headers.get("x-ratelimit-remaining") === "0") {
               const reset = Number(response.headers.get("x-ratelimit-reset"));
@@ -465,7 +487,7 @@ export async function queryGithub(packages: LockedPackage[], options: SourceOpti
             throw await failure(response, "GitHub");
           }
           advisories.push(...((await response.json()) as GithubAdvisory[]));
-          url = /<([^>]+)>;\s*rel="next"/.exec(response.headers.get("link") ?? "")?.[1] ?? null;
+          url = nextPage(response.headers.get("link"), options.apiUrl ?? GITHUB);
         }
         for (const p of chunk) {
           result.advisories.set(

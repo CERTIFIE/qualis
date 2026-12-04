@@ -122,7 +122,8 @@ Without rule ids, the directive applies to every rule. Prefer listing the rule i
 | `dependencies.enabled` | Check the locked package versions for known vulnerabilities (default `true`). See [Vulnerable dependencies](dependencies.html). |
 | `dependencies.sources` | Advisory databases: any of `osv`, `github`, `nvd` (default all three). |
 | `dependencies.offline` | Use only the advisory cache (default `false`). |
-| `dependencies.cacheDir`, `dependencies.cacheHours` | Cache folder (default the user's cache folder; `null` disables it) and lifetime of an answer (default 24 hours). |
+| `dependencies.cacheDir`, `dependencies.cacheHours` | Cache folder (default the user's cache folder; `null` disables it) and lifetime of an answer (default 24 hours). For a project that is not trusted, a folder outside the project is replaced by the default one. |
+| `dependencies.privatePackages` | `skip` (default): packages from a private registry are not sent to the advisory databases and are listed in a note; `check`: send them too. |
 | `dependencies.timeoutSeconds` | Time limit of each source (default 120). |
 | `dependencies.exclude` | Package names (globs) never sent to the sources. |
 | `dependencies.ignore` | Accepted vulnerabilities: `{ "id", "reason", "package"?, "until"? }`. |

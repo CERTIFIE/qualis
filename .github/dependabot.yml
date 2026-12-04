@@ -1,0 +1,20 @@
+# Updates of the dependencies and of the pinned GitHub Actions, as pull requests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      production:
+        dependency-type: production
+      development:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /plugins/roslyn/dotnet
+    schedule:
+      interval: weekly

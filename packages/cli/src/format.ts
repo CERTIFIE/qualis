@@ -8,6 +8,20 @@ export const red = paint(31);
 export const green = paint(32);
 export const yellow = paint(33);
 
+/**
+ * Text from the analysed project or from the network (file names, configuration values, messages, advisory text)
+ * made safe for a terminal: control characters (ESC, CR, backspace…), C1 controls and bidirectional overrides are
+ * shown as escapes, so that such text cannot move the cursor, erase a line or reorder what the person reads.
+ * Line feeds and tabs are kept unless `singleLine`.
+ */
+export function safeText(text: string, singleLine = false): string {
+  const pattern = singleLine ? /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g : /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+  return text.replace(pattern, (c) => {
+    const code = c.charCodeAt(0);
+    return code <= 0xff ? `\\x${code.toString(16).padStart(2, "0")}` : `\\u${code.toString(16).padStart(4, "0")}`;
+  });
+}
+
 const ratingColor: Record<Rating, (s: string) => string> = { A: green, B: green, C: yellow, D: red, E: red };
 const rating = (r: Rating) => ratingColor[r](bold(r));
 
@@ -40,7 +54,7 @@ export function summary(report: Report, written: string[]): string {
   const gate = report.qualityGate.status === "passed" ? green(bold("PASSED")) : red(bold("FAILED"));
   out.push("");
   const testCode = m.testCode && m.testCode.files > 0 ? ` (+ ${m.testCode.files} test files, ${m.testCode.ncloc} lines)` : "";
-  out.push(`${bold(report.project.name)}  ${dim(`${m.files} files, ${m.ncloc} lines of code${testCode}, ${report.analysis.durationMs} ms`)}`);
+  out.push(`${bold(safeText(report.project.name, true))}  ${dim(`${m.files} files, ${m.ncloc} lines of code${testCode}, ${report.analysis.durationMs} ms`)}`);
   out.push("");
   out.push(`Quality gate "${report.qualityGate.name}": ${gate}`);
   for (const c of report.qualityGate.conditions) out.push(condition(c));
@@ -73,7 +87,7 @@ export function summary(report: Report, written: string[]): string {
         : red(`${open.length} known vulnerabilities in ${packages} package(s)`) + (incomplete ? yellow(" (incomplete)") : "");
     out.push(`  Dependencies    ${found}${dim(`  ${deps.packages} packages; `)}${sources}`);
     for (const s of deps.sources.filter((s) => s.status === "partial" || s.status === "failed")) {
-      out.push(yellow(`    ${s.name}: ${s.status === "failed" ? "nothing checked" : `${s.checked}/${s.total} checked`}${s.message ? ` – ${s.message}` : ""}`));
+      out.push(yellow(`    ${s.name}: ${s.status === "failed" ? "nothing checked" : `${s.checked}/${s.total} checked`}${s.message ? ` – ${safeText(s.message, true)}` : ""}`));
     }
   }
   if (m.tests) out.push(`  Tests           ${m.tests.passed}/${m.tests.total - m.tests.skipped} passed${m.tests.failed + m.tests.errors > 0 ? red(`, ${m.tests.failed + m.tests.errors} failing`) : ""}${m.tests.skipped ? dim(`, ${m.tests.skipped} skipped`) : ""}`);
@@ -88,7 +102,7 @@ export function summary(report: Report, written: string[]): string {
   }
   if (m.hotspots.complexity.length > 0) {
     out.push(dim("  Most complex functions:"));
-    for (const h of m.hotspots.complexity.slice(0, 5)) out.push(dim(`    ${String(h.value).padStart(3)}  ${h.name}  ${h.path}:${h.startLine}`));
+    for (const h of m.hotspots.complexity.slice(0, 5)) out.push(dim(`    ${String(h.value).padStart(3)}  ${safeText(h.name, true)}  ${safeText(h.path, true)}:${h.startLine}`));
   }
   if (n) {
     out.push("");
@@ -115,12 +129,14 @@ export function summary(report: Report, written: string[]): string {
 /** One line per issue, compiler style. */
 export function issueLines(report: Report): string {
   return report.issues
-    .map((i) => `${i.path}:${i.range.startLine}:${i.range.startColumn}  ${i.severity.padEnd(8)} ${i.message}  ${dim(i.ruleId)}`)
+    .map((i) => `${safeText(i.path, true)}:${i.range.startLine}:${i.range.startColumn}  ${i.severity.padEnd(8)} ${safeText(i.message, true)}  ${dim(i.ruleId)}`)
     .join("\n");
 }
 
-/** GitHub Actions annotation text: `%`, CR and LF escaped. */
-const annotation = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+/** GitHub Actions annotation message: `%`, CR and LF escaped, other control characters made visible. */
+const annotation = (s: string) => safeText(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+/** GitHub Actions annotation property value (`file=…`): `,` and `:` also escaped, so a file name cannot add properties. */
+const annotationProperty = (s: string) => annotation(s).replace(/,/g, "%2C").replace(/:/g, "%3A");
 
 /**
  * Security warnings about the analysed project (links that leave it, its own code that was not run, a plugin copy
@@ -131,9 +147,9 @@ export function securityWarnings(report: Report, project = ""): string {
   const found = report.diagnostics.filter((d) => d.source === "security");
   if (found.length === 0) return "";
   const where = project ? `${project}: ` : "";
-  const lines = found.map((d) => yellow(`security: ${where}${d.path ? `${d.path}: ` : ""}${d.message}`));
+  const lines = found.map((d) => yellow(safeText(`security: ${where}${d.path ? `${d.path}: ` : ""}${d.message}`)));
   if (process.env["GITHUB_ACTIONS"] === "true") {
-    for (const d of found) lines.push(`::warning title=Qualis security${d.path ? `,file=${annotation(project ? `${project}/${d.path}` : d.path)}` : ""}::${annotation(where + d.message)}`);
+    for (const d of found) lines.push(`::warning title=Qualis security${d.path ? `,file=${annotationProperty(project ? `${project}/${d.path}` : d.path)}` : ""}::${annotation(where + d.message)}`);
   }
   return lines.join("\n") + "\n";
 }
@@ -141,5 +157,5 @@ export function securityWarnings(report: Report, project = ""): string {
 /** An error for stderr, also as an annotation on GitHub Actions. */
 export function errorLine(message: string): string {
   const gh = process.env["GITHUB_ACTIONS"] === "true" ? `::error title=Qualis::${annotation(message)}\n` : "";
-  return red(`error: ${message}`) + "\n" + gh;
+  return red(`error: ${safeText(message)}`) + "\n" + gh;
 }

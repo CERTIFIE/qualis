@@ -23,6 +23,22 @@ export interface LockedPackage {
   direct?: boolean;
   /** True for a development-only dependency; absent when unknown. */
   dev?: boolean;
+  /** Host of the registry the package comes from, when it is not a public one: a private package. */
+  registry?: string;
+}
+
+/** Registries whose packages are public: their names may be sent to the advisory databases. */
+const PUBLIC_REGISTRIES = new Set(["registry.npmjs.org", "registry.yarnpkg.com", "registry.npmjs.com"]);
+
+/** The host of a registry URL when it is not a public registry, otherwise undefined. */
+export function privateRegistry(url: string | undefined): string | undefined {
+  if (!url || !/^https?:\/\//i.test(url)) return undefined;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return PUBLIC_REGISTRIES.has(host) ? undefined : host;
+  } catch {
+    return undefined;
+  }
 }
 
 export interface ManifestRead {
@@ -105,6 +121,7 @@ interface NpmLock {
 }
 interface NpmV1Entry {
   version?: string;
+  resolved?: string;
   dev?: boolean;
   requires?: Record<string, string>;
   dependencies?: Record<string, NpmV1Entry>;
@@ -134,6 +151,7 @@ export function parseNpmLock(text: string, manifest: string): LockedPackage[] {
         line: line(Math.max(0, text.indexOf(JSON.stringify(key) + ":"))),
         direct: key === `node_modules/${name}` && direct.has(name),
         dev: Boolean(entry.dev),
+        ...(privateRegistry(entry.resolved) && { registry: privateRegistry(entry.resolved)! }),
       });
     }
     return unique(out);
@@ -143,7 +161,8 @@ export function parseNpmLock(text: string, manifest: string): LockedPackage[] {
     for (const [name, entry] of Object.entries(deps)) {
       if (notFromRegistry(entry.version)) continue;
       const offset = text.indexOf(JSON.stringify(name) + ":", from);
-      out.push({ ecosystem: "npm", name, version: entry.version!, manifest, line: line(Math.max(0, offset)), ...(depth > 0 && { direct: false }), dev: Boolean(entry.dev) });
+      const registry = privateRegistry(entry.resolved);
+      out.push({ ecosystem: "npm", name, version: entry.version!, manifest, line: line(Math.max(0, offset)), ...(depth > 0 && { direct: false }), dev: Boolean(entry.dev), ...(registry && { registry }) });
       if (entry.dependencies) walk(entry.dependencies, depth + 1, Math.max(0, offset));
     }
   };
@@ -186,6 +205,8 @@ export function parsePnpmLock(text: string, manifest: string): LockedPackage[] {
       out.push(current);
       continue;
     }
+    const tarball = current && /^ {4}resolution:.*\btarball:\s*['"]?([^,}'"\s]+)/.exec(raw);
+    if (current && tarball && privateRegistry(tarball[1])) current.registry = privateRegistry(tarball[1])!;
     if (current && /^ {4}dev:\s*true\s*$/.test(raw)) current.dev = true;
     else if (current && /^ {4}dev:\s*false\s*$/.test(raw)) current.dev = false;
   }
@@ -197,10 +218,12 @@ export function parseYarnLock(text: string, manifest: string): LockedPackage[] {
   const lines = text.split(/\r?\n/);
   const out: LockedPackage[] = [];
   let entry: { name: string; line: number; skip: boolean } | null = null;
+  let last: LockedPackage | null = null;
   for (const [i, raw] of lines.entries()) {
     if (raw.startsWith("#") || raw.trim() === "") continue;
     if (/^\S/.test(raw)) {
       entry = null;
+      last = null;
       if (raw.startsWith("__metadata")) continue;
       const first = raw.replace(/:\s*$/, "").split(",")[0]!.trim().replace(/^"|"$/g, "");
       const at = first.indexOf("@", 1);
@@ -211,9 +234,13 @@ export function parseYarnLock(text: string, manifest: string): LockedPackage[] {
     }
     const m = /^ {2}version:?\s+"?([^"\s]+)"?\s*$/.exec(raw);
     if (entry && m) {
-      if (!entry.skip && isVersion(m[1]!)) out.push({ ecosystem: "npm", name: entry.name, version: m[1]!, manifest, line: entry.line });
+      if (!entry.skip && isVersion(m[1]!)) out.push((last = { ecosystem: "npm", name: entry.name, version: m[1]!, manifest, line: entry.line }));
       entry = null;
+      continue;
     }
+    // classic: resolved "https://host/…"; Berry: resolution: "name@npm:1.0.0" (registry in .yarnrc.yml, see npmrcScopes)
+    const resolved = /^ {2}resolved:?\s+"?([^"\s#]+)/.exec(raw);
+    if (last && resolved && privateRegistry(resolved[1])) last.registry = privateRegistry(resolved[1])!;
   }
   return unique(out);
 }
@@ -455,8 +482,65 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
   for (const config of found.filter((f) => path.posix.basename(f) === "packages.config")) {
     await attempt(config, "NuGet", "packages.config", (t) => parsePackagesConfig(t, config));
   }
+  // Registry settings are read like the manifests: only from inside the project.
+  await markPrivateRegistries(manifests, async (rel) => ((await isInside(realBase, path.join(baseDir, rel))) ? read(rel) : Promise.reject(new Error("outside"))));
   manifests.sort((a, b) => compareStrings(a.path, b.path));
   return { manifests, notes };
+}
+
+/** Registries configured for a folder: the default one and those of scopes (`@acme`), private ones only. */
+interface RegistryConfig {
+  all?: string;
+  scopes: Map<string, string>;
+}
+
+/** Reads `.npmrc` (`registry=`, `@scope:registry=`) and `.yarnrc.yml` (`npmRegistryServer`, `npmScopes`). */
+export function parseRegistryConfig(npmrc: string | null, yarnrc: string | null): RegistryConfig {
+  const config: RegistryConfig = { scopes: new Map() };
+  for (const raw of (npmrc ?? "").split(/\r?\n/)) {
+    const m = /^\s*(?:(@[^:\s]+):)?registry\s*=\s*(\S+)/.exec(raw);
+    const host = m && privateRegistry(m[2]);
+    if (!m || !host) continue;
+    if (m[1]) config.scopes.set(m[1].toLowerCase(), host);
+    else config.all = host;
+  }
+  let scope: string | null = null;
+  for (const raw of (yarnrc ?? "").split(/\r?\n/)) {
+    const top = /^npmRegistryServer:\s*["']?([^"'\s]+)/.exec(raw);
+    if (top && privateRegistry(top[1])) config.all = privateRegistry(top[1])!;
+    const scopeLine = /^ {2}["']?@?([^"':\s]+)["']?:\s*$/.exec(raw);
+    if (scopeLine) scope = `@${scopeLine[1]!.toLowerCase()}`;
+    else if (/^\S/.test(raw)) scope = null;
+    const server = /^ {4}npmRegistryServer:\s*["']?([^"'\s]+)/.exec(raw);
+    if (scope && server && privateRegistry(server[1])) config.scopes.set(scope, privateRegistry(server[1])!);
+  }
+  return config;
+}
+
+/** Marks the npm packages of a manifest that a private registry of the folder serves (`.npmrc`, `.yarnrc.yml`). */
+async function markPrivateRegistries(manifests: ManifestRead[], read: (rel: string) => Promise<string>): Promise<void> {
+  const configs = new Map<string, RegistryConfig>();
+  const configOf = async (dir: string): Promise<RegistryConfig> => {
+    let config = configs.get(dir);
+    if (!config) {
+      const at = (name: string) => (dir === "." ? name : `${dir}/${name}`);
+      const [npmrc, yarnrc] = await Promise.all([read(at(".npmrc")).catch(() => null), read(at(".yarnrc.yml")).catch(() => null)]);
+      config = parseRegistryConfig(npmrc, yarnrc);
+      configs.set(dir, config);
+    }
+    return config;
+  };
+  for (const m of manifests.filter((m) => m.ecosystem === "npm")) {
+    // The manifest's folder, then the project root (settings of a workspace root apply to its members).
+    const own = await configOf(path.posix.dirname(m.path));
+    const root = await configOf(".");
+    for (const p of m.packages) {
+      if (p.registry) continue;
+      const scope = p.name.startsWith("@") ? p.name.slice(0, p.name.indexOf("/")).toLowerCase() : null;
+      const host = (scope && (own.scopes.get(scope) ?? root.scopes.get(scope))) || own.all || root.all;
+      if (host) p.registry = host;
+    }
+  }
 }
 
 /** True when a parent folder (inside the project) has a lockfile: a workspace member of a monorepo. */

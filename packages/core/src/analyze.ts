@@ -1,4 +1,4 @@
-import { compareStrings, relativeTo, toPosix } from "./paths.js";
+import { assertInsideProject, compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -29,7 +29,7 @@ import { loadConfig, type ParentConfig, type ResolvedConfig } from "./config.js"
 import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } from "./coverage.js";
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
 import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReportInput, type ExternalRuleInfo } from "./external.js";
-import { checkDependencies, DEPENDENCY_RULE_ID } from "./dependencies/index.js";
+import { checkDependencies, defaultCacheDir, DEPENDENCY_RULE_ID } from "./dependencies/index.js";
 import { dependencyRule, toIssues } from "./dependencies/issues.js";
 import type { FetchLike } from "./dependencies/sources.js";
 import { detectDuplications, type CpdInput } from "./duplication.js";
@@ -592,6 +592,15 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 
     // Dependencies: known vulnerabilities of the locked package versions.
     progress({ type: "phase", name: "dependencies" });
+    if (!options.trustProject && config.dependencies.cacheDir && config.dependencies.cacheDir !== defaultCacheDir()) {
+      // dependencies.cacheDir of an untrusted configuration must not make Qualis write elsewhere on the machine.
+      try {
+        await assertInsideProject(baseDir, config.dependencies.cacheDir, "dependencies.cacheDir");
+      } catch (error) {
+        diag("warning", "security", `${(error as Error).message.replace(/\. Pass --output.*$/, "")}; the default cache folder was used instead`);
+        config.dependencies.cacheDir = defaultCacheDir();
+      }
+    }
     const dependencyCheck = config.dependencies.enabled
       ? await checkDependencies({ baseDir, exclude: config.exclude, options: config.dependencies, ...(options.fetch && { fetch: options.fetch }) })
       : null;
@@ -929,7 +938,10 @@ export async function writeReport(
   outputDir: string,
   formats: ("json" | "sarif")[],
   history = 0,
+  options: { confineTo?: string } = {},
 ): Promise<string[]> {
+  // The output folder of an untrusted project's configuration (or a committed .qualis link) must not lead elsewhere.
+  if (options.confineTo) await assertInsideProject(options.confineTo, outputDir, "The output folder");
   await mkdir(outputDir, { recursive: true });
   const written: string[] = [];
   if (formats.includes("json")) {
@@ -939,6 +951,7 @@ export async function writeReport(
   }
   if (history > 0) {
     const dir = path.join(outputDir, "history");
+    if (options.confineTo) await assertInsideProject(options.confineTo, dir, "The history folder");
     await mkdir(dir, { recursive: true });
     const file = path.join(dir, `${report.analysis.finishedAt.replace(/[-:.]/g, "")}.json`);
     await writeAtomic(file, JSON.stringify(report) + "\n");

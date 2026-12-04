@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import fg from "fast-glob";
 import picomatch from "picomatch";
 import type { GateCondition, IssueType, NoDataPolicy, PluginReference, QualisConfig, RuleSetting } from "@qualis/schema";
 import { ALL_SOURCES, defaultCacheDir, type DependencyOptions } from "./dependencies/index.js";
@@ -13,6 +14,26 @@ export const DEFAULT_PLUGINS: PluginReference[] = [
   "@qualis/plugin-eslint",
   "@qualis/plugin-roslyn",
 ];
+
+/**
+ * Bundled plugins that run code of the analysed project when it is trusted, because they load it with its own build
+ * system: the plugin, the files that make it build, and what it does. Without trust they fall back to what they can
+ * do without running anything (see PluginFactoryContext in @qualis/plugin-api).
+ */
+export const PROJECT_BUILDING_PLUGINS: ReadonlyArray<readonly [plugin: string, files: string[], what: string]> = [
+  ["@qualis/plugin-roslyn", ["**/*.csproj", "**/*.sln", "**/*.slnx"], "dotnet restore and MSBuild load the projects, running their build files"],
+];
+
+/** The bundled plugins of `config` that would load the project with its build system, when it has such files. */
+export function projectBuilds(config: Pick<ResolvedConfig, "baseDir" | "plugins">): string[] {
+  const found: string[] = [];
+  for (const [plugin, patterns, what] of PROJECT_BUILDING_PLUGINS) {
+    if (!config.plugins.includes(plugin)) continue;
+    const files = fg.sync(patterns, { cwd: config.baseDir, deep: 6, onlyFiles: true, ignore: ["**/node_modules/**", "**/bin/**", "**/obj/**", "**/.git/**"] });
+    if (files.length > 0) found.push(`${plugin}: ${what} (${files.length > 1 ? `${files[0]} and ${files.length - 1} more` : files[0]})`);
+  }
+  return found;
+}
 
 /** Always excluded, in addition to `exclude` from the configuration. */
 export const BUILT_IN_EXCLUDES = [
@@ -182,6 +203,7 @@ export function resolveConfig(
       timeoutSeconds: config.dependencies?.timeoutSeconds ?? 120,
       exclude: config.dependencies?.exclude ?? [],
       ignore: config.dependencies?.ignore ?? [],
+      privatePackages: config.dependencies?.privatePackages ?? "skip",
     },
     newCodeReference: config.newCode?.reference === undefined ? "auto" : config.newCode.reference,
     qualityGate: {

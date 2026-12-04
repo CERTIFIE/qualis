@@ -48,7 +48,11 @@ Optional credentials, read from the environment:
 
 ## Privacy
 
-The names and versions of the packages are sent to OSV.dev and GitHub, and the CVE ids to NVD; no source code is sent. List private package names in `exclude` so they are never sent.
+The names and versions of the packages are sent to OSV.dev and GitHub, and the CVE ids to NVD; no source code is sent.
+
+Packages from a private registry are never sent: those whose lockfile `resolved` URL is not the public npm registry (`registry.npmjs.org`, `registry.yarnpkg.com`), and those that `.npmrc` (`@acme:registry=…`, `registry=…`) or `.yarnrc.yml` (`npmScopes`, `npmRegistryServer`) send to another registry. A note names them; they are not checked. Set `privatePackages` to `"check"` to send them anyway. List other private names in `exclude`.
+
+The GitHub token is sent only to `api.github.com`. A token that GitHub rejects (HTTP 401) is dropped for the run with a warning, and the anonymous API is used.
 
 ## Configuration
 
