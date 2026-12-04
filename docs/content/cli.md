@@ -32,6 +32,8 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--no-run-tests` | Do not run the `tests.run` commands. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
 | `--include-sources` | Embed file contents in the report (only needed for viewers without access to the project folder). |
+| `--no-dependencies` | Do not check the dependencies for known vulnerabilities. |
+| `--offline` | Check the dependencies with the advisory cache only, without network requests. |
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
 | `--issues` | Print every issue, one per line, before the summary. |
 | `--no-fail` | Exit with 0 even when the gate fails. |

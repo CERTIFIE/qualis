@@ -55,6 +55,27 @@ export function summary(report: Report, written: string[]): string {
   out.push(`  Maintainability ${rating(m.ratings.maintainability)}  ${m.issues.codeSmells} code smells, debt ${duration(m.technicalDebtMinutes)} (${m.debtRatio}%)`);
   out.push(`  Coverage        ${pct(m.coverage?.coverage)}${m.coverage ? dim(`  lines ${pct(m.coverage.lineCoverage)}, branches ${pct(m.coverage.branchCoverage)}`) : dim("  no coverage report")}`);
   out.push(`  Duplications   ${pct(m.duplication.duplicatedLinesDensity).padStart(6)}  ${dim(`${m.duplication.duplicatedBlocks} blocks, ${m.duplication.duplicatedLines} lines`)}`);
+  const deps = report.dependencies;
+  if (deps) {
+    const open = deps.vulnerabilities.filter((v) => !v.ignored);
+    const packages = new Set(open.map((v) => `${v.package}@${v.version}`)).size;
+    const mark = (st: string) => (st === "ok" ? green("✓") : st === "disabled" ? dim("–") : st === "partial" ? yellow("!") : red("✗"));
+    const sources = deps.sources.map((s) => `${s.id === "osv" ? "OSV" : s.id === "github" ? "GitHub" : "NVD"} ${s.total === 0 ? dim("–") : mark(s.status)}`).join(" ");
+    const searched = deps.sources.filter((s) => s.id !== "nvd" && s.status !== "disabled");
+    const notChecked = deps.packages > 0 && (searched.length === 0 || searched.every((s) => s.status === "failed"));
+    const incomplete = searched.some((s) => s.status !== "ok");
+    const found = notChecked
+      ? red("not checked: no advisory source answered")
+      : open.length === 0
+        ? incomplete
+          ? yellow("no known vulnerabilities in what could be checked")
+          : green("no known vulnerabilities")
+        : red(`${open.length} known vulnerabilities in ${packages} package(s)`) + (incomplete ? yellow(" (incomplete)") : "");
+    out.push(`  Dependencies    ${found}${dim(`  ${deps.packages} packages; `)}${sources}`);
+    for (const s of deps.sources.filter((s) => s.status === "partial" || s.status === "failed")) {
+      out.push(yellow(`    ${s.name}: ${s.status === "failed" ? "nothing checked" : `${s.checked}/${s.total} checked`}${s.message ? ` – ${s.message}` : ""}`));
+    }
+  }
   if (m.tests) out.push(`  Tests           ${m.tests.passed}/${m.tests.total - m.tests.skipped} passed${m.tests.failed + m.tests.errors > 0 ? red(`, ${m.tests.failed + m.tests.errors} failing`) : ""}${m.tests.skipped ? dim(`, ${m.tests.skipped} skipped`) : ""}`);
   out.push("");
   out.push(bold("Complexity"));

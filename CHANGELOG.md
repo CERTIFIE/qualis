@@ -8,6 +8,14 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Check the dependencies for known vulnerabilities: the versions locked by
+  npm, pnpm, yarn and NuGet (lockfiles, restored projects, project files)
+  are checked against OSV.dev and the GitHub Advisory Database, and NIST NVD
+  confirms the CVEs. Findings are merged by CVE/GHSA alias and reported as
+  vulnerability issues with the affected and fixed versions, in the report,
+  SARIF, the CLI summary and a new Dependencies tab of the UI. A source that
+  cannot be reached is always a warning. Cache, `--offline`,
+  `--no-dependencies`, optional `GITHUB_TOKEN` and `NVD_API_KEY`.
 - `qualityGate.onNoData` (`warn` by default, `fail`, `ignore`), also per
   condition, and `qualis analyze --strict`: quality gate conditions without
   data can fail the gate. Conditions without data carry the `reason` and the

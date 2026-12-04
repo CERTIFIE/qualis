@@ -29,6 +29,9 @@ import { loadConfig, type ParentConfig, type ResolvedConfig } from "./config.js"
 import { coverageMeasures, fileCoverage, importCoverage, type CoverageData } from "./coverage.js";
 import { findProjectErrorLogs, isProjectFile, newerThan, projectOwner } from "./dotnet.js";
 import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReportInput, type ExternalRuleInfo } from "./external.js";
+import { checkDependencies, DEPENDENCY_RULE_ID } from "./dependencies/index.js";
+import { dependencyRule, toIssues } from "./dependencies/issues.js";
+import type { FetchLike } from "./dependencies/sources.js";
 import { detectDuplications, type CpdInput } from "./duplication.js";
 import { discoverFiles, isInside, matcher } from "./files.js";
 import { checkConditions, evaluateGate } from "./gate.js";
@@ -53,7 +56,7 @@ export type ProgressEvent =
   | { type: "command"; command: string; index: number; total: number }
   | { type: "files-discovered"; total: number }
   | { type: "file-analyzed"; path: string; done: number; total: number }
-  | { type: "phase"; name: "external issues" | "duplication" | "coverage" | "tests" | "measures" };
+  | { type: "phase"; name: "external issues" | "duplication" | "coverage" | "tests" | "dependencies" | "measures" };
 
 export interface AnalyzeOptions {
   /** Project root. */
@@ -69,6 +72,8 @@ export interface AnalyzeOptions {
     testCommands?: string[];
     externalIssueReports?: string[];
     includeSources?: boolean;
+    /** `false` skips the dependency check; `offline` uses only the advisory cache. */
+    dependencies?: { enabled?: boolean; offline?: boolean };
     /** Policy for the quality gate conditions without data, over `qualityGate.onNoData` (e.g. `fail` for `--strict`). */
     onNoData?: NoDataPolicy;
   };
@@ -89,6 +94,8 @@ export interface AnalyzeOptions {
   onProgress?: (event: ProgressEvent) => void;
   /** Receives the output of the `tests.run` commands as they write it (default: discarded). */
   onCommandOutput?: (chunk: string) => void;
+  /** HTTP client of the dependency check (default: the global `fetch`); for tests. */
+  fetch?: FetchLike;
 }
 
 const silentLogger: Logger = { log: () => undefined };
@@ -158,6 +165,8 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   if (o.testCommands) config.testCommands = o.testCommands;
   if (o.externalIssueReports) config.externalIssues.reports = o.externalIssueReports;
   if (o.includeSources !== undefined) config.output.includeSources = o.includeSources;
+  if (o.dependencies?.enabled !== undefined) config.dependencies.enabled = o.dependencies.enabled;
+  if (o.dependencies?.offline !== undefined) config.dependencies.offline = o.dependencies.offline;
   checkConditions(config.qualityGate.conditions);
 
   const baseDir = config.baseDir;
@@ -581,10 +590,24 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     const tests = testFiles.length > 0 ? await importTests(testFiles, baseDir) : null;
     for (const w of tests?.warnings ?? []) diag("warning", "core", w);
 
+    // Dependencies: known vulnerabilities of the locked package versions.
+    progress({ type: "phase", name: "dependencies" });
+    const dependencyCheck = config.dependencies.enabled
+      ? await checkDependencies({ baseDir, exclude: config.exclude, options: config.dependencies, ...(options.fetch && { fetch: options.fetch }) })
+      : null;
+    if (!config.dependencies.enabled) diag("info", "dependencies", "Dependency vulnerability check disabled");
+    for (const n of dependencyCheck?.notes ?? []) diag(n.level, "dependencies", n.message);
+    if (dependencyCheck && dependencyCheck.report.manifests.length === 0) diag("info", "dependencies", "No lockfile or project file with dependencies found");
+    const dependencySetting = config.rules[DEPENDENCY_RULE_ID];
+    const vulnerableRule = dependencyCheck && dependencyCheck.issues.length > 0 ? dependencyRule(dependencySetting, dependencyCheck.issues.map((i) => i.vulnerability.ecosystem)) : null;
+    if (vulnerableRule) rules.active.set(vulnerableRule.id, vulnerableRule);
+    else if (dependencyCheck?.issues.length) diag("info", "dependencies", `${dependencyCheck.issues.length} vulnerable dependency issue(s) not raised: rule ${DEPENDENCY_RULE_ID} is off`);
+    const dependencyIssues = vulnerableRule ? toIssues(dependencyCheck!.issues, vulnerableRule, dependencySetting, changed) : [];
+
     // Measures.
     progress({ type: "phase", name: "measures" });
     const ratingOptions = config.ratings;
-    const allIssues = analyzed.flatMap((a) => a.issues);
+    const allIssues = [...analyzed.flatMap((a) => a.issues), ...dependencyIssues];
     const sum = (pick: (a: AnalyzedFile) => number, of: AnalyzedFile[] = main) => of.reduce((s, a) => s + pick(a), 0);
     const ncloc = sum((a) => a.analysis.measures.ncloc);
     const lines = sum((a) => a.analysis.measures.lines);
@@ -755,6 +778,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       tests: tests ? { reports: testFiles.map((f) => path.relative(baseDir, f).split(path.sep).join("/")), suites: tests.suites } : null,
       coverageReports: coverageFiles.map((f) => path.relative(baseDir, f).split(path.sep).join("/")),
       ...(externalFiles.length > 0 && { externalIssueReports: externalFiles.map(reportName) }),
+      ...(dependencyCheck && { dependencies: dependencyCheck.report }),
       diagnostics,
     };
   } finally {

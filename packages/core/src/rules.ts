@@ -75,7 +75,7 @@ export function resolveRules(manifests: PluginManifest[], settings: Record<strin
     }
   }
   for (const id of Object.keys(settings)) {
-    if (!known.has(id) && !id.startsWith("external:")) warnings.push(`Unknown rule "${id}" in configuration`);
+    if (!known.has(id) && !id.startsWith("external:") && !id.startsWith("dependencies:")) warnings.push(`Unknown rule "${id}" in configuration`);
   }
   return { active, excludes, warnings };
 }

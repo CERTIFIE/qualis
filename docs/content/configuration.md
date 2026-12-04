@@ -119,6 +119,13 @@ Without rule ids, the directive applies to every rule. Prefer listing the rule i
 | `externalIssues.types` | Issue type per external rule id (`external:<tool>:<rule>`, `*` matches any text). Default: code smell, or security hotspot for rules the tool tags as security. |
 | `externalIssues.dotnetErrorLogs` | Read the build error log (SARIF) of each `.csproj` and `.vbproj` for the files of that project (default `true`). See [.NET build error logs](external-issues.html#net-build-error-logs). |
 | `externalIssues.effortMinutes` | Remediation effort of one external issue, in minutes (default 5). |
+| `dependencies.enabled` | Check the locked package versions for known vulnerabilities (default `true`). See [Vulnerable dependencies](dependencies.html). |
+| `dependencies.sources` | Advisory databases: any of `osv`, `github`, `nvd` (default all three). |
+| `dependencies.offline` | Use only the advisory cache (default `false`). |
+| `dependencies.cacheDir`, `dependencies.cacheHours` | Cache folder (default the user's cache folder; `null` disables it) and lifetime of an answer (default 24 hours). |
+| `dependencies.timeoutSeconds` | Time limit of each source (default 120). |
+| `dependencies.exclude` | Package names (globs) never sent to the sources. |
+| `dependencies.ignore` | Accepted vulnerabilities: `{ "id", "reason", "package"?, "until"? }`. |
 
 The command-line options `--coverage`, `--tests`, `--run-tests` and `--external` override these lists; `--no-run-tests` skips `tests.run`.
 

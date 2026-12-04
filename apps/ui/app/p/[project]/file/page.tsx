@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, CircleCheck, Clock, EyeOff, Info, TriangleAlert } from "@/components/icons";
 import { resolveSource } from "@/lib/source";
 import type { ActiveRule, FileReport, Issue } from "@qualis/schema";
@@ -127,6 +127,10 @@ export default async function FilePage({ params, searchParams }: Props) {
   const { project, analysis, report, analysisParam } = loaded;
   const path = param(sp, "path");
   const file = report.files.find((f) => f.path === path);
+  // Vulnerable dependencies are issues on lockfiles and project files, which are not analysed source files.
+  if (path && !file && report.dependencies?.vulnerabilities.some((v) => v.locations.some((l) => l.path === path))) {
+    redirect(projectHref(slug, "dependencies", { a: analysisParam, path }));
+  }
   if (!path || !file) notFound();
 
   const fromIssues = param(sp, "from") === "issues";
