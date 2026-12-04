@@ -22,6 +22,7 @@ import type { LogLevel } from "@qualis/plugin-api";
 import type { QualisConfig, Report } from "@qualis/schema";
 import { bold, dim, errorLine, issueLines, quietNotices, red, securityWarnings, summary } from "./format.js";
 import { decideTrust, trustRequest, type TrustRequest } from "./trust.js";
+import { runUpload, UPLOAD_HELP } from "./upload.js";
 import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, findSolution, runSolution, solutionResult, terminalPrompt, validateSolution } from "./solution.js";
 
 /** `--as` and `--projects` as `decideLayout` takes them. */
@@ -61,6 +62,7 @@ Usage:
   qualis validate [path]     Validate a report against the published JSON Schema
   qualis result [path]       Print the result of the latest analysis from its report
   qualis ui [dir]            Start the web UI and import dir (needs the qualis-ui package)
+  qualis upload [path]       Send the latest analysis to a Qualis server (CI, with a token)
 
 Options for analyze:
       --as <layout>          project: one report for the whole folder; solution: one
@@ -118,6 +120,7 @@ solution summary from every project's latest report):
       --json                 Print the quality gate and measures as JSON
       --no-fail              Exit with 0 even when the quality gate failed
 
+${UPLOAD_HELP}
 Exit codes: 0 gate passed, 1 gate failed, 2 error.
 `;
 
@@ -466,6 +469,8 @@ export async function main(argv: string[]): Promise<number> {
         return await runUi(rest);
       case "result":
         return runResult(rest);
+      case "upload":
+        return await runUpload(rest, findReport);
       case "--version":
       case "-V":
         process.stdout.write(VERSION + "\n");

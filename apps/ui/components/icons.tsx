@@ -42,7 +42,9 @@ export {
   IconHourglass as Hourglass,
   IconInfoCircle as Info,
   IconLink as Link2,
+  IconKey as Key,
   IconListCheck as ListCheck,
+  IconLogout as Logout,
   IconLock as Lock,
   IconPackage as Package,
   IconPencil as Pencil,
@@ -59,6 +61,8 @@ export {
   IconTool as Wrench,
   IconTrash as Trash,
   IconUpload as Upload,
+  IconUser as User,
+  IconUsers as Users,
   IconX as X,
 } from "@tabler/icons-react";
 export type { Icon } from "@tabler/icons-react";

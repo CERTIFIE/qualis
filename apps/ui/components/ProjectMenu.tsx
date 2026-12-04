@@ -6,6 +6,7 @@ import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogs";
 import { Copy, Dots, FileUpload, Folders, Link2, Refresh, Trash, X } from "./icons";
 import { useMenu } from "./menu";
+import { usePermissions } from "./permissions";
 import { MoveToSolutionDialog } from "./solution-dialogs";
 
 /** The project's actions: re-read, copy or link the folder, read an analysis into it, move it between solutions, remove it. */
@@ -16,6 +17,8 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
   const [confirm, setConfirm] = useState(false);
   const [move, setMove] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Server mode: only what the person may do (the server checks again).
+  const can = usePermissions();
 
   const reread = async () => {
     const res = await fetch(`/api/projects/${encodeURIComponent(projectKey)}`, { method: "POST" });
@@ -38,6 +41,7 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
     router.refresh();
   };
 
+  if (!folder && !can.localFolders && !can.upload && !can.admin) return null;
   return (
     <div className="menu-wrap" ref={wrap}>
       <button ref={button} type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -65,15 +69,21 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
               </button>
             </>
           ) : (
-            <button type="button" role="menuitem" onClick={run(openImport)}>
-              <Link2 aria-hidden />
-              Link a project folder…
+            can.localFolders && (
+              <button type="button" role="menuitem" onClick={run(openImport)}>
+                <Link2 aria-hidden />
+                Link a project folder…
+              </button>
+            )
+          )}
+          {can.upload && (
+            <button type="button" role="menuitem" onClick={run(openRead)}>
+              <FileUpload aria-hidden />
+              Read analysis into this project…
             </button>
           )}
-          <button type="button" role="menuitem" onClick={run(openRead)}>
-            <FileUpload aria-hidden />
-            Read analysis into this project…
-          </button>
+          {can.admin && (
+            <>
           <hr />
           <button type="button" role="menuitem" onClick={run(() => setMove(true))}>
             <Folders aria-hidden />
@@ -90,6 +100,8 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
             <Trash aria-hidden />
             Remove from Qualis
           </button>
+            </>
+          )}
         </div>
       )}
       <MoveToSolutionDialog open={move} onClose={() => setMove(false)} projectKey={projectKey} name={name} current={solution?.id ?? null} />

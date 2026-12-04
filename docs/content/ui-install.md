@@ -85,4 +85,6 @@ docker build -f apps/ui/Dockerfile -t qualis-ui .
 | `QUALIS_HOST` | `127.0.0.1` with `pnpm ui` | Address `pnpm ui` listens on (`--host` with `qualis-ui start`). |
 | `QUALIS_ALLOWED_HOSTS` | none | Host names the UI answers besides `localhost` and IP addresses, comma-separated (`*`: any). Set it when the UI is reached under a name of its own, e.g. behind a reverse proxy. See [Security model](security.html#the-web-ui). |
 
+To share one UI with a team, with sign-in and project roles, see [Server mode](server-mode.html).
+
 Next: [Use Qualis UI](web-ui.html).

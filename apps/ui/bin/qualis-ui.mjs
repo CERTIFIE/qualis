@@ -28,6 +28,9 @@ Options:
       --browse-root <dir>    Folder "Import project" can browse (default: the home folder)
       --no-import            Do not import dir
       --open                 Open the browser
+
+Server mode (sign-in, project roles, CI uploads): set QUALIS_AUTH and the variables in
+docs/site "Server mode"; without them the UI has no login and serves only this computer.
   -V, --version              Print the version
 
 The folder is imported as a project if it contains analyses (.qualis/report.json, written by qualis analyze), or as
@@ -112,9 +115,12 @@ await import(pathToFileURL(path.join(root, "server", "server.js")).href);
 
 const local = `http://${host === "0.0.0.0" || host === "::" ? "localhost" : host.includes(":") ? `[${host}]` : host}:${port}`;
 await waitForServer(local);
+// Server mode (QUALIS_AUTH set): people sign in and analyses arrive with `qualis upload`; nothing is imported.
+const serverMode = !["", "none", "off"].includes((process.env.QUALIS_AUTH ?? "").trim().toLowerCase());
 let page = "/";
-if (!values["no-import"]) page = await importFolder(local, folder);
+if (!values["no-import"] && !serverMode) page = await importFolder(local, folder);
 console.log(`\nQualis UI ${version}: ${local}${page === "/" ? "" : page}`);
+if (serverMode) console.log(`  server mode: sign-in required (${process.env.QUALIS_AUTH}), open ${process.env.QUALIS_PUBLIC_URL ?? local}`);
 console.log(`  data: ${persistent ? dataDir : "temporary (installed in this project: nothing is kept after Ctrl+C)"}`);
 console.log(`  import from: ${browseRoot}`);
 console.log("  stop: Ctrl+C\n");

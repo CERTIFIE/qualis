@@ -62,6 +62,10 @@ steps:
 
 Alternatively, list the test commands in [`tests.run`](coverage-and-tests.html#run-the-tests-before-the-analysis) of `qualis.config.json` and run `qualis analyze --trust` (or set `QUALIS_TRUST=1`): Qualis then runs them itself, and the same configuration works on a developer's machine and in the pipeline. Without `--trust` a pipeline does not run them, because the configuration comes from the repository. Never trust pull requests from forks: see [Analysing pull requests in CI](security.html#analysing-pull-requests-in-ci).
 
+## Send the analysis to a Qualis server
+
+A Qualis UI in [server mode](server-mode.html#analyses-from-the-ci) keeps every analysis of every branch. Create a CI token under **Access**, store it as the secret `QUALIS_TOKEN`, and add `qualis upload --url https://qualis.example.com` after the analysis.
+
 ## Keep the report
 
 Archive `.qualis/report.json` as a build artifact: it contains everything a viewer needs, and comparing two reports shows how quality evolves. Add `--include-sources` when the viewer runs without access to the repository; such a report contains the source code, so publish it only where the code may be read.

@@ -64,7 +64,7 @@ The [dependency check](dependencies.html) sends the names and versions of the pa
 
 ## The web UI
 
-Qualis UI has no login: it trusts whoever can reach it, and it can list the folders under its browse root. So:
+In local mode (the default) Qualis UI has no login: it trusts whoever can reach it, and it can list the folders under its browse root. So:
 
 - It listens on `127.0.0.1` by default (`qualis-ui start`, `pnpm ui`). Listening on another address (`--host 0.0.0.0`, `QUALIS_HOST`) gives everyone on the network the same access.
 - It answers only requests for `localhost`, a loopback or IP address, or a name listed in `QUALIS_ALLOWED_HOSTS`. This stops DNS rebinding, where a web page re-points its own name to your computer to read the UI.
@@ -72,7 +72,7 @@ Qualis UI has no login: it trusts whoever can reach it, and it can list the fold
 - Its pages cannot be framed by another site.
 - `pnpm ui` in a checkout rebuilds the UI when its sources are newer than the build, so that an old build without these protections is not served.
 
-Behind a reverse proxy or under a host name of its own (the Docker image on a server), set `QUALIS_ALLOWED_HOSTS` to that name, and protect the UI with the proxy's authentication if it is reachable by more than you.
+Behind a reverse proxy or under a host name of its own (the Docker image on a server), set `QUALIS_ALLOWED_HOSTS` to that name. If it is reachable by more than you, run it in [server mode](server-mode.html): people sign in (OpenID Connect, GitHub or passwords), see only the projects they have a role on, the folder browser is off, and an audit log records sign-ins and changes.
 
 ## Limits
 

@@ -8,6 +8,21 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Server mode for Qualis UI: with `QUALIS_AUTH` set (`oidc`, `github`,
+  `password`), people sign in with any OpenID Connect provider (Entra ID,
+  Google Workspace, Okta, Keycloak, …), GitHub or e-mail and password
+  (Better Auth). Projects are visible only to people with a role on them
+  (viewer, maintainer, administrator; `*` for every project), the **Access**
+  page manages people, roles and CI tokens and shows an audit log of
+  sign-ins, uploads and changes. The folder browser and Import project are
+  off (administrators only with `QUALIS_LOCAL_FOLDERS=admin`). A
+  misconfigured server answers 503 instead of serving without login. Without
+  `QUALIS_AUTH` nothing changes: the UI is a local tool without login.
+- `qualis upload`: sends the latest analysis (every project's, at a solution
+  root) to a Qualis server with a CI token (`QUALIS_TOKEN`), adding the CI
+  branch when the report has none.
+- Projects with analyses of several branches get a Branch select, and their
+  history charts follow the branch of the analysis shown.
 - `analysis.missingData` in the report: when there are no tests or coverage,
   why (no report configured, no file matching the patterns, `tests.run`
   skipped for an untrusted project or writing no report, no test code) and
