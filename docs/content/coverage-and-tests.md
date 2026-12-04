@@ -31,6 +31,23 @@ The commands come from the repository, so they run only when the project is trus
 
 `qualis analyze --no-run-tests` skips the commands, for example in a pipeline whose earlier step already ran the tests; `--run-tests <command>` (repeatable) replaces the list for one run.
 
+## When there is no data
+
+Qualis does not run the tests unless `tests.run` says so and the project is trusted: without a report, the tests and coverage measures are empty. The report then says why in `analysis.missingData.tests` and `analysis.missingData.coverage`, and the summary of `qualis analyze` and the Tests and Coverage cards of the UI show it:
+
+| Reason | Meaning |
+|---|---|
+| `not-configured` | No report pattern is set (`tests.reports`, `coverage.reports`). |
+| `no-match` | No file matches the patterns: usually the tests were not run, or were run without a report. |
+| `not-trusted` | `tests.run` was skipped because the project is not trusted. |
+| `command-failed` | `tests.run` ran but wrote no report the patterns match. |
+| `unmatched-files` | The coverage reports name none of the analyzed files. |
+| `no-test-code` | The project has no test code (`tests.sources`) and no report. |
+
+Each entry has a `message` and a `fix`. When the project uses Vitest, Jest, Mocha, Node's test runner or a .NET test project, `runner` holds the command that runs the tests and writes a report Qualis reads, for example `npx vitest run --reporter=default --reporter=junit --outputFile.junit=junit.xml` (add `--coverage --coverage.reporter=lcov` for coverage) or `dotnet test --logger trx --results-directory TestResults`. Qualis only reads `package.json` and the project files to find it: nothing is run.
+
+In a solution each project is analyzed in its own folder, so each one needs its own reports: run the tests of each project (or put `tests.run` in the project's own `qualis.config.json`), and keep patterns such as `**/junit.xml` that match inside the project folder.
+
 ## Coverage
 
 | Format | Produced by |

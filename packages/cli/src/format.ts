@@ -90,7 +90,13 @@ export function summary(report: Report, written: string[]): string {
       out.push(yellow(`    ${s.name}: ${s.status === "failed" ? "nothing checked" : `${s.checked}/${s.total} checked`}${s.message ? ` – ${safeText(s.message, true)}` : ""}`));
     }
   }
+  const missing = report.analysis.missingData;
   if (m.tests) out.push(`  Tests           ${m.tests.passed}/${m.tests.total - m.tests.skipped} passed${m.tests.failed + m.tests.errors > 0 ? red(`, ${m.tests.failed + m.tests.errors} failing`) : ""}${m.tests.skipped ? dim(`, ${m.tests.skipped} skipped`) : ""}`);
+  else out.push(`  Tests           ${dim("no data")}${missing?.tests ? dim(`  ${missing.tests.message}`) : ""}`);
+  // One command writes both reports when the runner can: show it once.
+  const both = missing?.tests?.runner && missing.coverage?.runner && missing.tests.reason === missing.coverage.reason;
+  const fixes = both ? [["Tests and coverage", missing.coverage!.fix]] : [["Tests", missing?.tests?.fix], ["Coverage", missing?.coverage?.fix]];
+  for (const [what, fix] of fixes) if (fix) out.push(yellow(`    ${what}: ${fix}`));
   out.push("");
   out.push(bold("Complexity"));
   const fs = m.functionStats;
