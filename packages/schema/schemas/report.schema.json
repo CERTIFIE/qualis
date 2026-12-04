@@ -251,6 +251,51 @@
                   ]
                 }
               }
+            },
+            "dependencies": {
+              "type": "object",
+              "description": "Settings of the dependency check. Its findings also depend on the day of the query: the advisory databases change, so the same commit can get other findings later (see dependencies.sources for cached answers).",
+              "required": [
+                "sources",
+                "offline",
+                "privatePackages",
+                "skipPaths",
+                "ignored"
+              ],
+              "properties": {
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "osv",
+                      "github",
+                      "nvd"
+                    ]
+                  }
+                },
+                "offline": {
+                  "type": "boolean"
+                },
+                "privatePackages": {
+                  "enum": [
+                    "skip",
+                    "check"
+                  ]
+                },
+                "skipPaths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ignored": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Vulnerability ids accepted with dependencies.ignore."
+                }
+              }
             }
           }
         },
@@ -1101,6 +1146,19 @@
               "minimum": 0
             }
           }
+        },
+        "failedFiles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Files that a plugin claimed but could not analyse (its analysis failed): they are missing from every other measure. Each one is an error in diagnostics, with its path."
+        },
+        "uncheckedDependencies": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Package versions that no advisory source could check (sources unreachable, offline without cache): their vulnerabilities are unknown. Null when the dependency check is disabled."
         }
       }
     },

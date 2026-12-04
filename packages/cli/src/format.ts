@@ -41,8 +41,9 @@ function condition(c: QualityGateConditionResult): string {
   const actual = c.actual === null ? "no data" : typeof c.actual === "number" ? String(Math.round(c.actual * 10) / 10) : c.actual;
   const scope = c.scope === "new" ? "new code" : "overall";
   const line = `  ${mark} ${c.metric} (${scope}) = ${actual}  ${dim(`fails when ${OPERATOR[c.operator]} ${c.threshold}`)}`;
-  if (c.actual !== null || !c.reason) return line;
-  const why = c.onNoData === "fail" ? red(`no data: ${c.reason}`) : c.onNoData === "warn" ? yellow(`not evaluated: ${c.reason}`) : dim(c.reason);
+  if (!c.reason) return line;
+  const label = c.actual === null ? "no data" : "incomplete data";
+  const why = c.onNoData === "fail" ? red(`${label}: ${c.reason}`) : c.onNoData === "warn" ? yellow(`${c.actual === null ? "not evaluated" : "incomplete data, not failed"}: ${c.reason}`) : dim(c.reason);
   return `${line}\n      ${why}`;
 }
 
@@ -58,13 +59,14 @@ export function summary(report: Report, written: string[]): string {
   out.push("");
   out.push(`Quality gate "${report.qualityGate.name}": ${gate}`);
   for (const c of report.qualityGate.conditions) out.push(condition(c));
-  const unchecked = report.qualityGate.conditions.filter((c) => c.actual === null && c.onNoData === "warn").length;
+  const unchecked = report.qualityGate.conditions.filter((c) => c.reason !== undefined && c.onNoData === "warn").length;
   if (unchecked > 0) {
     out.push(yellow(`  ${unchecked} condition(s) not evaluated for lack of data: the gate cannot fail on them.`) + dim(" Use --strict or qualityGate.onNoData: \"fail\" in CI."));
   }
   out.push("");
   out.push(bold("Overall code"));
-  out.push(`  Security        ${rating(m.ratings.security)}  ${m.issues.vulnerabilities} vulnerabilities${m.issues.securityHotspots ? dim(`, ${m.issues.securityHotspots} security hotspots to review`) : ""}`);
+  const notChecked = m.uncheckedDependencies ? yellow(` (${m.uncheckedDependencies} dependencies not checked: the rating covers what was checked)`) : "";
+  out.push(`  Security        ${rating(m.ratings.security)}${notChecked}  ${m.issues.vulnerabilities} vulnerabilities${m.issues.securityHotspots ? dim(`, ${m.issues.securityHotspots} security hotspots to review`) : ""}`);
   out.push(`  Reliability     ${rating(m.ratings.reliability)}  ${m.issues.bugs} bugs`);
   out.push(`  Maintainability ${rating(m.ratings.maintainability)}  ${m.issues.codeSmells} code smells, debt ${duration(m.technicalDebtMinutes)} (${m.debtRatio}%)`);
   out.push(`  Coverage        ${pct(m.coverage?.coverage)}${m.coverage ? dim(`  lines ${pct(m.coverage.lineCoverage)}, branches ${pct(m.coverage.branchCoverage)}`) : dim("  no coverage report")}`);
@@ -113,10 +115,19 @@ export function summary(report: Report, written: string[]): string {
   const warnings = report.diagnostics.filter((d) => d.level === "warning");
   if (errors.length || warnings.length) {
     out.push("");
-    if (errors.length) out.push(red(`${errors.length} analysis error(s)`) + dim(" – see diagnostics in the report"));
-    if (warnings.length) out.push(yellow(`${warnings.length} warning(s)`) + dim(" – see diagnostics in the report"));
-    const security = warnings.filter((d) => d.source === "security").length;
-    if (security) out.push(yellow(`${security} of them about security`) + dim(" – listed above"));
+    if (errors.length) {
+      out.push(red(`${errors.length} analysis error(s):`));
+      for (const line of grouped(errors).slice(0, MAX_LISTED)) out.push(red(`  ${line}`));
+      if (grouped(errors).length > MAX_LISTED) out.push(dim(`  … see diagnostics in the report`));
+    }
+    const others = warnings.filter((d) => d.source !== "security");
+    if (others.length) {
+      out.push(yellow(`${warnings.length} warning(s):`));
+      for (const line of grouped(others).slice(0, MAX_LISTED)) out.push(yellow(`  ${line}`));
+      if (grouped(others).length > MAX_LISTED) out.push(dim(`  … ${grouped(others).length - MAX_LISTED} more in the diagnostics of the report`));
+    }
+    const security = warnings.length - others.length;
+    if (security) out.push(yellow(`${security} security warning(s)`) + dim(" – listed above"));
   }
   if (written.length) {
     out.push("");
@@ -124,6 +135,45 @@ export function summary(report: Report, written: string[]): string {
   }
   out.push("");
   return out.join("\n");
+}
+
+/** How many distinct errors and warnings the summary lists before pointing to the report. */
+const MAX_LISTED = 12;
+
+/**
+ * Diagnostics as lines, the same message once with a count (and its first files): a warning repeated for 20 files
+ * must not hide the one that matters.
+ */
+function grouped(diagnostics: Report["diagnostics"]): string[] {
+  const byMessage = new Map<string, { source: string; paths: string[]; count: number }>();
+  for (const d of diagnostics) {
+    const key = `${d.source}\0${d.message}`;
+    const entry = byMessage.get(key) ?? { source: d.source, paths: [], count: 0 };
+    entry.count++;
+    if (d.path) entry.paths.push(d.path);
+    byMessage.set(key, entry);
+  }
+  return [...byMessage].map(([key, e]) => {
+    const message = safeText(key.slice(key.indexOf("\0") + 1).split("\n")[0]!, true);
+    const where = e.paths.length === 0 ? "" : e.paths.length === 1 ? `${safeText(e.paths[0]!, true)}: ` : `${e.count}× (${e.paths.slice(0, 3).map((p) => safeText(p, true)).join(", ")}${e.paths.length > 3 ? ", …" : ""}): `;
+    return `${e.source}: ${where}${message}${e.count > 1 && e.paths.length === 0 ? ` (${e.count}×)` : ""}`;
+  });
+}
+
+/**
+ * What `--quiet` still prints on stderr: analysis errors (files not analysed) and the gate conditions without data,
+ * so that a quiet pipeline never passes without saying what it could not measure.
+ */
+export function quietNotices(report: Report, project = ""): string {
+  const where = project ? `${project}: ` : "";
+  const lines: string[] = [];
+  for (const line of grouped(report.diagnostics.filter((d) => d.level === "error"))) lines.push(red(`error: ${where}${line}`));
+  for (const c of report.qualityGate.conditions) {
+    if (c.reason === undefined || c.onNoData === "ignore") continue;
+    const verdict = c.onNoData === "fail" ? "fails the gate" : "not evaluated";
+    lines.push(yellow(`quality gate: ${where}${c.metric} (${c.scope === "new" ? "new code" : "overall"}) ${verdict}: ${safeText(c.reason, true)}`));
+  }
+  return lines.length > 0 ? lines.join("\n") + "\n" : "";
 }
 
 /** One line per issue, compiler style. */

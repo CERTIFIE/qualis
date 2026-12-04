@@ -7,6 +7,7 @@ import {
   analyze,
   checkDependencies,
   compareVersions,
+  DEFAULT_SKIPPED_MANIFEST_PATHS,
   inGithubRange,
   osvFix,
   parseNpmLock,
@@ -209,6 +210,7 @@ describe("checkDependencies", () => {
     exclude: [],
     ignore: [],
     privatePackages: "skip",
+    skipPaths: DEFAULT_SKIPPED_MANIFEST_PATHS,
     ...over,
   });
   const env = { NVD_API_KEY: "test" };
@@ -386,6 +388,24 @@ describe("checkDependencies", () => {
     }
   });
 
+  it("leaves out the lockfiles of test fixtures, examples and docs, and lists them", async () => {
+    write(root, "test/fixtures/old/package-lock.json", PACKAGE_LOCK);
+    write(root, "docs/example/yarn.lock", 'lodash@^4.17.0:\n  version "4.17.15"\n');
+    const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ sources: [] }), fetch: failingFetch, env });
+    expect(result.report.manifests.map((m) => m.path)).toEqual(["package-lock.json", "src/App/App.csproj"]);
+    expect(result.notes.some((n) => n.message.startsWith("2 manifest(s) in test, fixture, example or documentation folders") && n.message.includes("docs/example/yarn.lock"))).toBe(true);
+    const all = await checkDependencies({ baseDir: root, exclude: [], options: options({ sources: [], skipPaths: [] }), fetch: failingFetch, env });
+    expect(all.report.manifests).toHaveLength(4);
+  });
+
+  it("reports a nested package.json that the root lockfile does not lock", async () => {
+    write(root, "nolock/package.json", JSON.stringify({ dependencies: { lodash: "^4.17.0" } }));
+    write(root, "packages/app/package.json", JSON.stringify({ dependencies: { lodash: "^4.17.0" } }));
+    const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ sources: [] }), fetch: failingFetch, env });
+    const warned = result.notes.filter((n) => n.message.includes("has no lockfile")).map((n) => n.path);
+    expect(warned).toEqual(["nolock/package.json"]);
+  });
+
   it("reports a package.json without lockfile", async () => {
     rmSync(path.join(root, "package-lock.json"));
     write(root, "web/package.json", JSON.stringify({ dependencies: { react: "^18.0.0" } }));
@@ -433,4 +453,51 @@ describe("analyze with dependencies", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("fails the default gate on a critical CVE on the default branch (no new code)", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "qualis-deps-critical-"));
+    try {
+      write(root, "src/index.ts", "export const x = 1;\n");
+      write(root, "package-lock.json", PACKAGE_LOCK);
+      write(root, "qualis.config.json", JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, dependencies: { cacheDir: null, sources: ["github"] } }));
+      const critical: FetchLike = async (url, init) =>
+        new URL(url).host === "api.github.com" && new URL(url).searchParams.get("ecosystem") === "npm"
+          ? json([{ ...GITHUB_ADVISORIES[1], severity: "critical" }])
+          : fakeFetch()(url, init);
+      const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], fetch: critical });
+      expect(report.measures.overall.ratings.security).toBe("D");
+      const condition = report.qualityGate.conditions.find((c) => c.metric === "securityRating" && c.scope === "overall")!;
+      expect(condition).toMatchObject({ status: "failed", actual: "D", threshold: "C" });
+      expect(report.qualityGate.status).toBe("failed");
+      // Code scanning ranks the alert by its rule: the critical issue gets a rule variant with a critical score.
+      const sarif = toSarif(report) as { runs: { tool: { driver: { rules: { id: string; properties: Record<string, unknown> }[] } }; results: { ruleId: string; properties: Record<string, unknown> }[] }[] };
+      const result = sarif.runs[0]!.results.find((r) => r.ruleId.startsWith("dependencies:"))!;
+      expect(result.ruleId).toBe("dependencies:vulnerable-dependency/critical");
+      expect(result.properties["security-severity"]).toBe("9.0");
+      expect(sarif.runs[0]!.tool.driver.rules.find((r) => r.id === result.ruleId)!.properties["security-severity"]).toBe("9.0");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("does not show a passing security condition when no source could check the dependencies", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "qualis-deps-unchecked-"));
+    try {
+      write(root, "src/index.ts", "export const x = 1;\n");
+      write(root, "package-lock.json", PACKAGE_LOCK);
+      write(root, "qualis.config.json", JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, dependencies: { cacheDir: null, timeoutSeconds: 1 } }));
+      const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], fetch: failingFetch });
+      expect(report.measures.overall.uncheckedDependencies).toBe(2);
+      const condition = report.qualityGate.conditions.find((c) => c.metric === "securityRating" && c.scope === "overall")!;
+      expect(condition).toMatchObject({ status: "no-data", actual: "A", onNoData: "warn" });
+      expect(condition.reason).toMatch(/^2 of 2 dependency version\(s\) were not checked/);
+      expect(report.diagnostics.some((d) => d.source === "quality-gate" && d.message.includes("not checked"))).toBe(true);
+      const strict = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], fetch: failingFetch, overrides: { onNoData: "fail" } });
+      expect(strict.qualityGate.status).toBe("failed");
+      expect(strict.qualityGate.conditions.find((c) => c.metric === "securityRating" && c.scope === "overall")!.status).toBe("failed");
+      expect(validate("report", strict).errors).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 });

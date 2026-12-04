@@ -61,6 +61,8 @@ function overallValue(metric: GateMetric, m: OverallMeasures): MetricValue {
   if (metric === "duplicatedLinesDensity") return m.duplication.duplicatedLinesDensity;
   if (metric === "testFailures") return m.tests ? m.tests.failed + m.tests.errors : null;
   if (metric === "testSuccessDensity") return m.tests?.successDensity ?? null;
+  if (metric === "failedFiles") return m.failedFiles ?? 0;
+  if (metric === "uncheckedDependencies") return m.uncheckedDependencies ?? null;
   return null;
 }
 
@@ -105,7 +107,15 @@ export interface GateContext {
   coverage?: string | null;
   /** Why there are no test results, when there are none. */
   tests?: string | null;
+  /**
+   * Why the vulnerabilities of the dependencies are not all known (sources unreachable, offline without cache),
+   * when they are not. A security condition that passes then says so: it passes on what could be checked only.
+   */
+  dependencies?: string | null;
 }
+
+/** Conditions whose value counts the vulnerabilities of the dependencies too. */
+const DEPENDENCY_SECURITY_METRICS = new Set<GateMetric>(["securityRating", "vulnerabilities"]);
 
 const COVERAGE_METRICS = new Set<GateMetric>(["coverage", "lineCoverage", "branchCoverage"]);
 
@@ -126,6 +136,7 @@ function noDataReason(
     if (!overall.coverage) return { reason: context.coverage ?? "no coverage report", applicable: true };
     return { reason: "no new lines to cover", applicable: false };
   }
+  if (c.metric === "uncheckedDependencies") return { reason: "the dependency check is disabled", applicable: false };
   if (c.metric === "testFailures" || c.metric === "testSuccessDensity") {
     if (!overall.tests) return { reason: context.tests ?? "no test report", applicable: true };
     return { reason: "no test was executed", applicable: true };
@@ -160,6 +171,12 @@ export function evaluateGate(
     const a = toNumber(actual);
     const t = toNumber(c.threshold);
     const failed = c.operator === "gt" ? a > t : a < t;
+    // Fail closed: a security condition cannot pass on dependencies nobody checked. It passes on the code and
+    // the checked packages only, so it is a condition without (complete) data, handled by the onNoData policy.
+    if (!failed && scope === "overall" && context.dependencies && DEPENDENCY_SECURITY_METRICS.has(c.metric)) {
+      const onNoData: NoDataPolicy = c.onNoData ?? defaultPolicy;
+      return { ...base, status: onNoData === "fail" ? "failed" : "no-data", onNoData, reason: context.dependencies };
+    }
     return { ...base, status: failed ? "failed" : "passed" };
   });
   return {
@@ -169,7 +186,7 @@ export function evaluateGate(
   };
 }
 
-/** Conditions that had no data and warn about it (policy `warn`). */
+/** Conditions that had no (complete) data and were handled by `policy`. */
 export function conditionsWithoutData(result: QualityGateResult, policy: NoDataPolicy): QualityGateConditionResult[] {
-  return result.conditions.filter((c) => c.onNoData === policy && c.actual === null);
+  return result.conditions.filter((c) => c.onNoData === policy && c.reason !== undefined);
 }

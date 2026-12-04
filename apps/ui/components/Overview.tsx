@@ -118,7 +118,7 @@ export function Overview({
                 </div>
                 <div className="th">
                   {thresholdText(c)}
-                  {c.actual === null && <i> · {noDataReason(c)}</i>}
+                  {(c.actual === null || c.reason) && <i> · {noDataReason(c)}</i>}
                 </div>
               </div>
               <div className="act">{c.actual === null ? <span className="muted">—</span> : meta.kind === "rating" ? <RatingBadge rating={c.actual as "A"} size="md" /> : fmtMetric(c.actual, meta.kind)}</div>

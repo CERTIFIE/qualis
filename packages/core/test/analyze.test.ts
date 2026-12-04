@@ -164,6 +164,7 @@ describe("analyze (end to end)", () => {
       ratings: { developmentCostMinutesPerLine: 30, maintainabilityThresholds: [5, 10, 20, 50] },
       duplication: { enabled: true, minTokens: 60, minLines: 10 },
       coverage: { missingFiles: "uncovered" },
+      dependencies: { sources: ["osv", "github", "nvd"], offline: false, privatePackages: "skip", skipPaths: expect.arrayContaining(["**/fixtures/**"]), ignored: [] },
     });
     expect(run.results.find((r) => r.ruleId === "typescript:no-eval")!.locations[0]!.physicalLocation.artifactLocation).toEqual({ uri: "src/run.ts", uriBaseId: "%SRCROOT%" });
     // A project in a subfolder of the repository: paths from the repository root.
@@ -467,4 +468,36 @@ describe("tests.run commands", () => {
     expect(validate("config", { tests: { run: [1] } }).valid).toBe(false);
     expect(validate("config", { tests: { run: ["npm test", "dotnet test"] } }).valid).toBe(true);
   });
+});
+
+describe("files a plugin cannot analyse", () => {
+  it("are counted, named and fail the default gate: none disappears from the report silently", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "qualis-failed-"));
+    try {
+      write(
+        root,
+        "plugin.mjs",
+        `export default {
+  apiVersion: 1, id: "flaky", name: "Flaky", version: "1.0.0", languages: [{ id: "flaky", name: "Flaky", extensions: [".fl"] }], rules: [],
+  analyzeFile({ file }) {
+    if (file.path.includes("bad")) throw new Error("parser crashed");
+    return { measures: { lines: 1, ncloc: 1, commentLines: 0, functions: 0, classes: 0, statements: 1, complexity: 0, cognitiveComplexity: 0 }, issues: [] };
+  },
+};
+`,
+      );
+      write(root, "good.fl", "ok\n");
+      write(root, "bad.fl", "boom\n");
+      write(root, "qualis.config.json", JSON.stringify({ plugins: [{ module: "./plugin.mjs" }], newCode: { reference: null }, dependencies: { enabled: false } }));
+      const report = await analyze({ baseDir: root, trustProject: true });
+      expect(report.files.map((f) => f.path)).toEqual(["good.fl"]);
+      expect(report.measures.overall.failedFiles).toBe(1);
+      expect(report.diagnostics).toContainEqual(expect.objectContaining({ level: "error", source: "flaky", path: "bad.fl" }));
+      expect(report.qualityGate.conditions.find((c) => c.metric === "failedFiles")).toMatchObject({ status: "failed", actual: 1 });
+      expect(report.qualityGate.status).toBe("failed");
+      expect(validate("report", report).errors).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 });

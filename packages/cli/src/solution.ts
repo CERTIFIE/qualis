@@ -23,7 +23,7 @@ import {
   type ProjectDetection,
 } from "@qualis/core";
 import type { QualisConfig, Rating, Report, SolutionIndex } from "@qualis/schema";
-import { bold, dim, errorLine, green, issueLines, red, securityWarnings, yellow } from "./format.js";
+import { bold, dim, errorLine, green, issueLines, red, quietNotices, securityWarnings, yellow } from "./format.js";
 
 // One folder, several projects (design/cli-parity.md, section 7): the question, the saved answer, and the analysis
 // of a solution (one report per project, plus <output>/solution.json in the root).
@@ -309,6 +309,7 @@ export async function runSolution(options: SolutionRunOptions): Promise<number> 
       const report = await analyze({ ...options.analyzeOptions, baseDir: member.absolutePath, parentConfig: parent });
       if (!options.quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
       process.stderr.write(securityWarnings(report, member.path));
+      if (options.quiet) process.stderr.write(quietNotices(report, member.path));
       const config = loadConfig(member.absolutePath, undefined, { parent });
       const formats = (options.format?.split(",").map((f) => f.trim()) ?? config.output.formats) as ("json" | "sarif")[];
       for (const f of formats) if (f !== "json" && f !== "sarif") throw new Error(`Unknown format "${String(f)}"`);

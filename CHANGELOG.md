@@ -71,6 +71,33 @@ uses [Semantic Versioning](https://semver.org/).
 - Reports are written atomically (temporary file and rename): the UI, which
   polls `report.json`, never reads half a report.
 
+### Quality gate and results
+
+- **Breaking:** the default gate fails on a critical or blocker
+  vulnerability anywhere (overall `securityRating` worse than C), so a
+  critical CVE in a dependency fails it also on the default branch, and on a
+  file a plugin could not analyse (new metric `failedFiles`).
+- Fail closed: when advisory sources could not check every dependency
+  (`measures.overall.uncheckedDependencies`, new metric), an overall
+  `securityRating` or `vulnerabilities` condition that would pass has
+  incomplete data and follows `onNoData`; the summary says the security
+  rating covers what was checked only.
+- **Breaking:** in CI (`CI` set, Azure, Jenkins, TeamCity, Buildkite)
+  conditions without data fail the gate unless the configuration sets
+  `qualityGate.onNoData`; `--no-strict` keeps them as warnings.
+- `--quiet` still prints analysis errors and gate conditions without data.
+  The summary lists errors and warnings, each message once with a count,
+  instead of only counting them.
+- A file whose analysis fails, or every file of a language plugin whose
+  `prepare` fails, is counted and named instead of only disappearing.
+- SARIF: an issue more or less severe than its rule (a critical CVE of the
+  dependency rule) gets a rule variant with its own `security-severity`, so
+  code scanning ranks it right; results carry `security-severity` too.
+- Dependency check: lockfiles in test, fixture, example, sample and docs
+  folders are left out and listed (`dependencies.skipPaths`); a nested
+  `package.json` that the root lockfile does not lock is reported; the
+  settings are recorded in `analysis.parameters.dependencies`.
+
 ### Security
 
 Analysing a repository no longer runs or leaks anything the repository chooses

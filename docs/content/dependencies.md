@@ -44,6 +44,16 @@ Optional credentials, read from the environment:
 | `GITHUB_TOKEN` (or `GH_TOKEN`, `QUALIS_GITHUB_TOKEN`) | GitHub rate limit 5,000 requests per hour instead of 60. Any token works, no scope is needed. |
 | `NVD_API_KEY` | NVD rate limit 50 requests in 30 seconds instead of 5 ([request a key](https://nvd.nist.gov/developers/request-an-api-key)). Without it, a project with many CVEs takes a while the first time. |
 
+## Test fixtures, examples and docs
+
+Lockfiles in test, fixture, example, sample and documentation folders (`**/test/**`, `**/tests/**`, `**/__tests__/**`, `**/fixtures/**`, `**/__fixtures__/**`, `**/testdata/**`, `**/example(s)/**`, `**/sample(s)/**`, `**/docs/**`) describe what a test or an example installs, not what the project ships: they are not checked, and a note lists them. Set `dependencies.skipPaths` to other globs, or to `[]` to check every lockfile.
+
+A `package.json` with dependencies is reported when no lockfile locks it: neither its own nor a parent lockfile that names its folder as a workspace member.
+
+## When nothing could be checked
+
+Package versions that no source could check are counted in `measures.overall.uncheckedDependencies`. The security rating then covers the code and the checked packages only, and the summary says so. An overall `securityRating` or `vulnerabilities` condition of the quality gate that would pass has incomplete data and follows `onNoData`: a warning by default, a failure with `--strict` and in CI. See [Quality gate](quality-gate.html#no-data).
+
 ## Privacy
 
 The names and versions of the packages are sent to OSV.dev and GitHub, and the CVE ids to NVD; no source code is sent.
