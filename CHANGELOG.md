@@ -6,6 +6,55 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `qualityGate.onNoData` (`warn` by default, `fail`, `ignore`), also per
+  condition, and `qualis analyze --strict`: quality gate conditions without
+  data can fail the gate. Conditions without data carry the `reason` and the
+  `onNoData` policy in the report and in the summary.
+- `analysis.newCodeStatus` in the report: why an analysis has no new code.
+- The ESLint plugin checks that the packages and types the code imports are
+  installed. When some are missing it writes one warning naming them and skips
+  the type-aware rules that report values typed `any` (`ts-no-unsafe-*` and
+  similar), which otherwise flood the report with false positives; option
+  `dependencyCheck: false` turns the check off.
+- `analysis.parameters` in the report: the rating, duplication and coverage
+  settings the measures were computed with, so that they can be reproduced.
+- `analysis.vcs.projectPath`: folder of the project in the git work tree.
+
+### Fixed
+
+- The quality gate no longer passes silently when new code cannot be
+  determined: a shallow clone, a pull request whose target branch was not
+  fetched, or a missing merge base now give a warning with the fix
+  (`fetch-depth: 0`), instead of being taken for the default branch.
+- A coverage or test report given with `--coverage` or `--tests` that matches
+  no file stops the analysis (exit code 2); coverage reports that name none of
+  the analysed files give a warning.
+- SARIF for GitHub code scanning: `originalUriBaseIds` is declared, file paths
+  are relative to the repository root also for a project in a subfolder (they
+  were relative to the project), and vulnerabilities and security hotspots carry
+  `security-severity` and the `security` tag, so alerts are ranked.
+- `typescript:no-sql-injection` and `typescript:dynamic-sql-review` follow SQL
+  built in a `const` of the same function and passed to the query
+  (`const sql = "..." + name; db.query(sql)`), the most common form, which was
+  missed. Numbers and booleans inserted in SQL (by type, annotation, `Number()`
+  or `parseInt()`) are no longer reported as critical vulnerabilities.
+- `typescript:no-weak-hash` is a security hotspot to review instead of a
+  vulnerability: MD5 or SHA-1 for an ETag or a cache key is legitimate, and the
+  rule cannot tell the use.
+- `csharp:no-blocking-async` reports `.Result`, `.Wait()` and
+  `.GetAwaiter().GetResult()` on any task the file declares (parameters,
+  locals, fields of type `Task`/`ValueTask`, `Task.Run`, `Task.WhenAll`), not
+  only on calls of `...Async` methods; tasks awaited earlier in the method are
+  not reported.
+- Files with type declarations only (interfaces, type aliases, `declare`) no
+  longer count as uncovered code when they are missing from the coverage
+  reports: the TypeScript plugin now reports the executable lines of a file,
+  as the C# plugin does.
+- Reports are written atomically (temporary file and rename): the UI, which
+  polls `report.json`, never reads half a report.
+
 ## [1.0.0] - 2026-11-23
 
 All packages are published on npmjs at 1.0.0. The release pipeline takes

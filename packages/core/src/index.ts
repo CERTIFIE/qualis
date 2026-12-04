@@ -56,7 +56,7 @@ export { detectDuplications, type CpdInput, type DuplicationResult } from "./dup
 export { externalRuleId, importExternalIssues, type ExternalFinding, type ExternalImport, type ExternalRuleInfo } from "./external.js";
 export { discoverFiles } from "./files.js";
 export { checkConditions, evaluateGate, GateConfigError } from "./gate.js";
-export { parseUnifiedDiff } from "./git.js";
+export { detectNewCode, parseUnifiedDiff, type NewCodeDetection } from "./git.js";
 export {
   complexityBand,
   debtRatio,

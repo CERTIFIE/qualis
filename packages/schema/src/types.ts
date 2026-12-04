@@ -548,7 +548,17 @@ export interface QualityGateConditionResult {
   threshold: number | Rating;
   actual: number | Rating | null;
   status: "passed" | "failed" | "no-data";
+  /**
+   * Set when the condition had no data: the policy that applied (`fail` turns the status into `failed`).
+   * Conditions that do not apply to the analysis (new code on the reference branch, or disabled) get `ignore`.
+   */
+  onNoData?: NoDataPolicy;
+  /** Set when the condition had no data: why, in words. */
+  reason?: string;
 }
+
+/** What a quality gate condition without data does. */
+export type NoDataPolicy = "ignore" | "warn" | "fail";
 
 export interface QualityGateResult {
   name: string;
@@ -570,6 +580,8 @@ export interface VcsInfo {
   branch: string | null;
   /** True when the working tree has uncommitted changes. */
   dirty: boolean;
+  /** Folder of the project relative to the root of the work tree, with forward slashes (`""` at the root). */
+  projectPath?: string;
 }
 
 export interface NewCodeInfo {
@@ -577,6 +589,20 @@ export interface NewCodeInfo {
   reference: string;
   /** Commit the diff was computed against (merge base). */
   baseRevision: string;
+}
+
+/** Settings the measures and ratings of an analysis depend on. */
+export interface AnalysisParameters {
+  ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
+  duplication: { enabled: boolean; minTokens: number; minLines: number };
+  coverage: { missingFiles: "uncovered" | "ignore" };
+}
+
+/** Why an analysis has no new code. */
+export interface NewCodeStatus {
+  /** `unavailable`: new code should exist but could not be determined (no git, shallow clone, missing base branch). */
+  status: "disabled" | "reference-branch" | "unavailable";
+  message: string;
 }
 
 export interface Report {
@@ -595,6 +621,10 @@ export interface Report {
     durationMs: number;
     vcs: VcsInfo | null;
     newCode: NewCodeInfo | null;
+    /** Set when `newCode` is null: why. */
+    newCodeStatus?: NewCodeStatus;
+    /** The settings the measures and ratings were computed with, so that a reader can reproduce them. */
+    parameters?: AnalysisParameters;
   };
   qualityGate: QualityGateResult;
   measures: {
@@ -668,6 +698,8 @@ export interface GateCondition {
   /** `gt`: fails when the value is greater (worse rating) than the threshold. `lt`: fails when lower. */
   operator: GateOperator;
   threshold: number | Rating;
+  /** What the condition does without data (default: `qualityGate.onNoData`, itself `warn` by default). */
+  onNoData?: NoDataPolicy;
 }
 
 export type ModulePluginReference = string | { module: string; options?: Record<string, unknown> };
@@ -754,7 +786,12 @@ export interface QualisConfig {
   duplication?: { enabled?: boolean; minTokens?: number; minLines?: number; exclude?: string[] };
   /** `auto` (default), a git ref, or null to disable new-code detection. */
   newCode?: { reference?: string | null };
-  qualityGate?: { name?: string; conditions?: GateCondition[] };
+  qualityGate?: {
+    name?: string;
+    conditions?: GateCondition[];
+    /** Default for the conditions without data: `ignore`, `warn` (default) or `fail`. */
+    onNoData?: NoDataPolicy;
+  };
   ratings?: {
     /** Development cost of one line of code, in minutes (default 30). */
     developmentCostMinutesPerLine?: number;

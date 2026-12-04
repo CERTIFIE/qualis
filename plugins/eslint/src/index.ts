@@ -12,6 +12,7 @@ import {
   type RulePackAnalysis,
   type RulePackPlugin,
 } from "@qualis/plugin-api";
+import { findMissingDependencies, projectCompilerOptions } from "./dependencies.js";
 import { BY_ESLINT_NAME, CORE_OFF_FOR_TS, RULES } from "./rules.js";
 
 export { RULES };
@@ -24,7 +25,21 @@ const TS_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
 export interface EslintPackOptions {
   /** Run type-aware rules (default: when tsconfig.json exists in the project root). */
   typeChecked?: boolean;
+  /**
+   * Check that the dependencies the type checker needs are installed (default: true). When some are missing, the
+   * rules that report values typed `any` (they would report every use of an unresolved import) are skipped.
+   */
+  dependencyCheck?: boolean;
 }
+
+/**
+ * Type-aware rules that report values typed `any` or unresolved types: when imports cannot be resolved, every
+ * value coming from them is `any`, and these rules report clean code.
+ */
+export const ANY_SENSITIVE_RULES =
+  /^@typescript-eslint\/(?:no-unsafe-.+|no-redundant-type-constituents|no-duplicate-type-constituents|no-unnecessary-type-assertion|no-unnecessary-condition|no-base-to-string|restrict-plus-operands|restrict-template-expressions)$/;
+
+const list = (names: string[], max = 5) => names.slice(0, max).join(", ") + (names.length > max ? ` and ${names.length - max} more` : "");
 
 /** Flat configuration enabling exactly the Qualis rules requested for this analysis. */
 function buildConfig(baseDir: string, enabledNames: Set<string>, typed: boolean): Linter.Config[] {
@@ -57,7 +72,7 @@ function createPlugin(): RulePackPlugin {
   let untyped: ESLint | undefined;
   let typedReady = false;
 
-  const prepare = ({ baseDir, options, log }: PrepareContext) => {
+  const prepare = ({ baseDir, files, rules, options, log }: PrepareContext) => {
     const opts = options as EslintPackOptions;
     typedReady = opts.typeChecked ?? existsSync(path.join(baseDir, "tsconfig.json"));
     const make = (withTypes: boolean, names: Set<string>) =>
@@ -65,7 +80,26 @@ function createPlugin(): RulePackPlugin {
     // The rule set is known only per file request; build lazily with all rules and filter messages.
     const all = new Set(RULES.map((r) => r.eslintName));
     untyped = make(false, all);
-    typed = typedReady ? make(true, all) : undefined;
+    let typedNames = all;
+    if (typedReady && opts.dependencyCheck !== false) {
+      const tsFiles = files.filter((f) => /\.(ts|tsx|mts|cts)$/i.test(f.path)).map((f) => f.absolutePath);
+      const missing = findMissingDependencies(baseDir, tsFiles, projectCompilerOptions(baseDir));
+      const names = [...missing.packages, ...missing.types];
+      if (names.length > 0) {
+        const wanted = new Set((rules ?? []).map((r) => r.id));
+        const sensitive = RULES.filter((r) => r.requiresTypeChecking && ANY_SENSITIVE_RULES.test(r.eslintName));
+        const skipped = sensitive.filter((r) => wanted.has(r.definition.id)).map((r) => r.definition.id);
+        const off = new Set(sensitive.map((r) => r.eslintName));
+        typedNames = new Set([...all].filter((n) => !off.has(n)));
+        log.log(
+          "warning",
+          `The type checker cannot find ${names.length} package(s): ${list(names)}. Install the project's dependencies ` +
+            `(e.g. npm ci) before the analysis. Values from these packages are typed any, so ` +
+            (skipped.length > 0 ? `${skipped.length} rule(s) that report any are skipped: ${list(skipped, 8)}.` : "the rules that report any would be wrong."),
+        );
+      }
+    }
+    typed = typedReady ? make(true, typedNames) : undefined;
     if (!typedReady) log.log("info", "No tsconfig.json found: type-aware ESLint rules are skipped.");
   };
 

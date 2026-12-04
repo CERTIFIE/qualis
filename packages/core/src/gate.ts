@@ -4,6 +4,7 @@ import {
   type GateCondition,
   type GateMetric,
   type NewCodeMeasures,
+  type NoDataPolicy,
   type OverallMeasures,
   type QualityGateConditionResult,
   type QualityGateResult,
@@ -94,31 +95,81 @@ export function checkConditions(conditions: GateCondition[]): void {
   }
 }
 
-/**
- * Evaluates the quality gate. A condition without data (e.g. coverage without
- * reports, or new code without a reference) is reported as `no-data` and does
- * not fail the gate.
- */
-export function evaluateGate(
-  gate: { name: string; conditions: GateCondition[] },
+/** Why data is missing, to explain and classify the conditions without data. */
+export interface GateContext {
+  /** Policy for the conditions without data that overrides `qualityGate.onNoData` (e.g. `--strict`). */
+  onNoData?: NoDataPolicy;
+  /** Why there is no new code, when there is none. */
+  newCode?: { status: "disabled" | "reference-branch" | "unavailable"; message: string } | null;
+  /** Why there is no coverage, when there is none. */
+  coverage?: string | null;
+  /** Why there are no test results, when there are none. */
+  tests?: string | null;
+}
+
+const COVERAGE_METRICS = new Set<GateMetric>(["coverage", "lineCoverage", "branchCoverage"]);
+
+/** Why a condition has no data, and whether it applies at all (a condition that does not apply is never failed). */
+function noDataReason(
+  c: GateCondition,
+  scope: "overall" | "new",
   overall: OverallMeasures,
   newCode: NewCodeMeasures | null,
+  context: GateContext,
+): { reason: string; applicable: boolean } {
+  if (scope === "new" && !newCode) {
+    const status = context.newCode;
+    if (!status) return { reason: "no new code", applicable: true };
+    return { reason: status.message, applicable: status.status === "unavailable" };
+  }
+  if (COVERAGE_METRICS.has(c.metric)) {
+    if (!overall.coverage) return { reason: context.coverage ?? "no coverage report", applicable: true };
+    return { reason: "no new lines to cover", applicable: false };
+  }
+  if (c.metric === "testFailures" || c.metric === "testSuccessDensity") {
+    if (!overall.tests) return { reason: context.tests ?? "no test report", applicable: true };
+    return { reason: "no test was executed", applicable: true };
+  }
+  if (scope === "new" && newCode && newCode.ncloc === 0) return { reason: "no new lines of code", applicable: false };
+  return { reason: "no data", applicable: true };
+}
+
+/**
+ * Evaluates the quality gate. A condition without data (e.g. coverage without
+ * reports, or new code that cannot be determined) is reported as `no-data`, with
+ * the reason, and handled by its `onNoData` policy: `ignore` and `warn` (default)
+ * do not fail the gate, `fail` does. A condition that does not apply (new code on
+ * the reference branch itself, or new code disabled) is never failed.
+ */
+export function evaluateGate(
+  gate: { name: string; conditions: GateCondition[]; onNoData?: NoDataPolicy },
+  overall: OverallMeasures,
+  newCode: NewCodeMeasures | null,
+  context: GateContext = {},
 ): QualityGateResult {
+  const defaultPolicy = context.onNoData ?? gate.onNoData ?? "warn";
   const conditions: QualityGateConditionResult[] = gate.conditions.map((c) => {
     const scope = c.scope ?? "overall";
     const actual = scope === "overall" ? overallValue(c.metric, overall) : newCode ? newCodeValue(c.metric, newCode) : null;
-    let status: QualityGateConditionResult["status"] = "no-data";
-    if (actual !== null) {
-      const a = toNumber(actual);
-      const t = toNumber(c.threshold);
-      const failed = c.operator === "gt" ? a > t : a < t;
-      status = failed ? "failed" : "passed";
+    const base = { metric: c.metric, scope, operator: c.operator, threshold: c.threshold, actual };
+    if (actual === null) {
+      const { reason, applicable } = noDataReason(c, scope, overall, newCode, context);
+      const onNoData: NoDataPolicy = applicable ? (c.onNoData ?? defaultPolicy) : "ignore";
+      return { ...base, status: onNoData === "fail" ? "failed" : "no-data", onNoData, reason };
     }
-    return { metric: c.metric, scope, operator: c.operator, threshold: c.threshold, actual, status };
+    const a = toNumber(actual);
+    const t = toNumber(c.threshold);
+    const failed = c.operator === "gt" ? a > t : a < t;
+    return { ...base, status: failed ? "failed" : "passed" };
   });
   return {
     name: gate.name,
     status: conditions.some((c) => c.status === "failed") ? "failed" : "passed",
     conditions,
   };
+}
+
+/** Conditions that had no data and warn about it (policy `warn`). */
+export function conditionsWithoutData(result: QualityGateResult, policy: NoDataPolicy): QualityGateConditionResult[] {
+  return result.conditions.filter((c) => c.onNoData === policy && c.actual === null);
 }

@@ -5,6 +5,7 @@ import {
   constantStringValue,
   isConstantString,
   type ConstantScope,
+  type RuleContext,
   LANGUAGES,
   propertyNameText,
   resolveImportedCallee,
@@ -177,18 +178,18 @@ const WEAK_HASH = /^(rsa-)?(md2|md4|md5|sha1|sha-1)$/i;
 export const noWeakHash: Rule = {
   definition: {
     id: "typescript:no-weak-hash",
-    name: "Weak hash algorithms should not be used",
+    name: "Uses of weak hash algorithms should be reviewed",
     languages: LANGUAGES,
-    type: "vulnerability",
+    type: "security-hotspot",
     severity: "major",
     tags: ["crypto", "node", "cwe-328"],
     enabledByDefault: true,
     effortMinutes: 15,
-    description: "Reports `crypto.createHash()` calls with MD2, MD4, MD5 or SHA-1.",
+    description: "Reports `crypto.createHash()` calls with MD2, MD4, MD5 or SHA-1. A security hotspot: whether the weakness matters depends on the use, which only a reviewer can tell.",
     rationale:
       "Practical collision attacks exist against MD5 and SHA-1. RFC 6151 states that MD5 is no longer acceptable where collision resistance is required, NIST disallows SHA-1 for generating digital signatures (SP 800-131A Rev. 2) and its hash-function policy asks to move away from SHA-1 in all applications. Using them for integrity or security purposes is a weak-hash weakness (CWE-328).",
     exceptions:
-      "Non-security uses (cache keys, ETags, interoperability with legacy formats) can be acceptable; suppress the issue with a `qualis-ignore-next-line typescript:no-weak-hash -- reason` comment.",
+      "Non-security uses (cache keys, ETags, interoperability with legacy formats) are acceptable: this is why the rule reports a hotspot to review, not a vulnerability. Mark a reviewed occurrence with a `qualis-ignore-next-line typescript:no-weak-hash -- reason` comment.",
     noncompliantExample: "import { createHash } from \"node:crypto\";\nconst digest = createHash(\"md5\").update(password).digest(\"hex\");",
     compliantExample: "import { createHash } from \"node:crypto\";\nconst digest = createHash(\"sha256\").update(data).digest(\"hex\");",
     references: [REF.nodeCreateHash, REF.rfc6151, REF.nist800131a, REF.nistHashPolicy, REF.cwe328],
@@ -297,9 +298,74 @@ const VALUE_CONTEXT = /(=|<>|!=|<|>|\bin\s*\(|\blike|\bvalues\s*\(|\bbetween|\bl
 
 type Piece = { text: string } | { inserted: ts.Expression };
 
+const SAFE_TYPE_KEYWORDS = new Set([ts.SyntaxKind.NumberKeyword, ts.SyntaxKind.BigIntKeyword, ts.SyntaxKind.BooleanKeyword]);
+
+/** True for an annotation made of `number`, `bigint`, `boolean` and their literal types (`1 | 2`). */
+function isSafeTypeNode(type: ts.TypeNode | undefined): boolean {
+  if (!type) return false;
+  if (SAFE_TYPE_KEYWORDS.has(type.kind)) return true;
+  if (ts.isLiteralTypeNode(type)) return ts.isNumericLiteral(type.literal) || type.literal.kind === ts.SyntaxKind.TrueKeyword || type.literal.kind === ts.SyntaxKind.FalseKeyword;
+  if (ts.isUnionTypeNode(type)) return type.types.every(isSafeTypeNode);
+  if (ts.isParenthesizedTypeNode(type)) return isSafeTypeNode(type.type);
+  return false;
+}
+
+/**
+ * True when the inserted value is a number, bigint or boolean: its text cannot change the statement. Uses the type
+ * checker when available, otherwise the type annotation of a local parameter or variable, and `Number(...)`,
+ * `parseInt(...)`, `parseFloat(...)` and unary `+`.
+ */
+function isNumericValue(expr: ts.Expression, scope: ConstantScope | undefined): boolean {
+  const e = skipParens(expr);
+  if (ts.isNumericLiteral(e) || ts.isBigIntLiteral(e) || e.kind === ts.SyntaxKind.TrueKeyword || e.kind === ts.SyntaxKind.FalseKeyword) return true;
+  if (ts.isPrefixUnaryExpression(e) && (e.operator === ts.SyntaxKind.PlusToken || e.operator === ts.SyntaxKind.MinusToken)) return true;
+  if (ts.isCallExpression(e) && ts.isIdentifier(e.expression) && ["Number", "parseInt", "parseFloat", "BigInt"].includes(e.expression.text)) return true;
+  if (scope?.checker) {
+    const type = scope.checker.getTypeAtLocation(e);
+    const safe = ts.TypeFlags.NumberLike | ts.TypeFlags.BigIntLike | ts.TypeFlags.BooleanLike;
+    if (type.flags & ts.TypeFlags.Any || type.flags & ts.TypeFlags.Unknown) return false;
+    return type.isUnion() ? type.types.every((t) => (t.flags & safe) !== 0) : (type.flags & safe) !== 0;
+  }
+  if (ts.isIdentifier(e)) {
+    const declaration = localDeclaration(e);
+    if (declaration && (ts.isParameter(declaration) || ts.isVariableDeclaration(declaration))) return isSafeTypeNode(declaration.type);
+  }
+  return false;
+}
+
+/** The parameter or variable an identifier refers to, looked up in the enclosing functions and blocks (no checker). */
+function localDeclaration(id: ts.Identifier): ts.ParameterDeclaration | ts.VariableDeclaration | undefined {
+  for (let node: ts.Node | undefined = id.parent; node; node = node.parent) {
+    if (ts.isFunctionLike(node)) {
+      const parameter = node.parameters.find((p) => ts.isIdentifier(p.name) && p.name.text === id.text);
+      if (parameter) return parameter;
+    }
+    const statements = ts.isBlock(node) || ts.isSourceFile(node) || ts.isModuleBlock(node) || ts.isCaseClause(node) ? node.statements : undefined;
+    for (const statement of statements ?? []) {
+      if (statement.pos > id.pos) break;
+      if (!ts.isVariableStatement(statement)) continue;
+      const found = statement.declarationList.declarations.find((d) => ts.isIdentifier(d.name) && d.name.text === id.text);
+      if (found) return found;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The SQL text of a sink argument: the argument itself, or, for an identifier bound by `const` in the same function
+ * (`const sql = "SELECT ..." + name; db.query(sql)`), the expression it was built from.
+ */
+function sqlSource(arg: ts.Expression): ts.Expression {
+  const e = skipParens(arg);
+  if (!ts.isIdentifier(e)) return arg;
+  const declaration = localDeclaration(e);
+  if (!declaration || !ts.isVariableDeclaration(declaration) || !declaration.initializer) return arg;
+  return ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.Const ? declaration.initializer : arg;
+}
+
 /** Inserted expression as SQL text: its value when constant (a `const` column list stays readable SQL), "?" for numbers. */
 function constantPiece(e: ts.Expression, scope: ConstantScope | undefined): Piece | undefined {
-  if (ts.isNumericLiteral(skipParens(e))) return { text: "?" };
+  if (isNumericValue(e, scope)) return { text: "?" };
   if (isConstantString(e)) return { text: "?" };
   const value = scope ? constantStringValue(e, scope) : undefined;
   return value === undefined ? undefined : { text: value };
@@ -347,10 +413,17 @@ export function classifySql(expr: ts.Expression, scope?: ConstantScope): "value"
   return kind;
 }
 
-function sqlText(node: ts.Node): ts.Expression | undefined {
+/** The SQL argument of a database call, and the expression it was built from (see {@link sqlSource}). */
+function sqlText(node: ts.Node): { arg: ts.Expression; source: ts.Expression } | undefined {
   if (!ts.isCallExpression(node) || node.arguments.length === 0) return undefined;
   const name = calleeName(node.expression);
-  return name && SQL_METHODS.has(name) ? node.arguments[0] : undefined;
+  if (!name || !SQL_METHODS.has(name)) return undefined;
+  const arg = node.arguments[0]!;
+  return { arg, source: sqlSource(arg) };
+}
+
+function builtAt(sql: { arg: ts.Expression; source: ts.Expression }, ctx: RuleContext): string {
+  return sql.source === sql.arg ? "" : ` (the SQL is built at line ${ctx.lines.lineOf(sql.source.getStart(ctx.sf))})`;
 }
 
 const SQL_DESCRIPTION_SINKS = "`query`, `execute`, `raw`, `unsafe`, `$queryRawUnsafe` and similar database methods";
@@ -365,18 +438,18 @@ export const noSqlInjection: Rule = {
     tags: ["injection", "sql", "cwe-89"],
     enabledByDefault: true,
     effortMinutes: 30,
-    description: `Reports SQL statements passed to ${SQL_DESCRIPTION_SINKS} when a variable expression is interpolated or concatenated where SQL expects a data value: inside a quoted literal ('\${email}') or after a comparison, IN (, LIKE, VALUES (, BETWEEN, LIMIT or OFFSET.`,
+    description: `Reports SQL statements passed to ${SQL_DESCRIPTION_SINKS} when a variable expression is interpolated or concatenated where SQL expects a data value: inside a quoted literal ('\${email}') or after a comparison, IN (, LIKE, VALUES (, BETWEEN, LIMIT or OFFSET. The statement may be written in the call or in a \`const\` of the same function passed to it. Numbers and booleans (by type, or converted with Number(), parseInt() or unary +) are not reported: their text cannot change the statement.`,
     rationale:
       "When data is pasted into the text of an SQL statement, a crafted value can change the statement itself. The OWASP SQL Injection Prevention Cheat Sheet names prepared statements with parameterized queries as the primary defense; building queries by concatenation is the classic SQL injection weakness (CWE-89). Tagged templates such as sql`...` are not reported because the library receives the values separately.",
     exceptions:
-      "Identifiers and SQL fragments inserted outside a value position are reported by `typescript:dynamic-sql-review` instead. The rule has no data-flow analysis.",
-    noncompliantExample: "await db.query(`SELECT * FROM users WHERE email = '${email}'`);",
+      "Identifiers and SQL fragments inserted outside a value position are reported by `typescript:dynamic-sql-review` instead. Beyond a `const` of the same function, the rule has no data-flow analysis: SQL built in another function, or in a variable that is reassigned, is not followed.",
+    noncompliantExample: "await db.query(`SELECT * FROM users WHERE email = '${email}'`);\n\nconst sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\nawait db.query(sql);",
     compliantExample: "await db.query(\"SELECT * FROM users WHERE email = $1\", [email]);",
     references: [REF.owaspSqli, REF.cwe89],
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql, ctx) === "value") ctx.report(sql, "Pass this value as a query parameter instead of inserting it into the SQL text.");
+    if (sql && classifySql(sql.source, ctx) === "value") ctx.report(sql.arg, `Pass this value as a query parameter instead of inserting it into the SQL text${builtAt(sql, ctx)}.`);
   },
 };
 
@@ -400,7 +473,9 @@ export const dynamicSqlReview: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql, ctx) === "structure") ctx.report(sql, "Review this dynamic SQL: make sure the inserted identifiers or fragments cannot be influenced by users.");
+    if (sql && classifySql(sql.source, ctx) === "structure") {
+      ctx.report(sql.arg, `Review this dynamic SQL${builtAt(sql, ctx)}: make sure the inserted identifiers or fragments cannot be influenced by users.`);
+    }
   },
 };
 
