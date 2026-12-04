@@ -73,6 +73,7 @@ export { loadPlugin, PluginError, pluginNeedsTrust, shadowedInProject, Untrusted
 export { defaultScope, resolveRules } from "./rules.js";
 export { toSarif } from "./sarif.js";
 export { parseJUnit, parseTrx, testMeasures } from "./tests.js";
+export { detectTestRunner, type TestRunnerHint } from "./test-runners.js";
 export { validate, type ValidationResult } from "./validation.js";
 export { CORE_VERSION } from "./version.js";
 export {

@@ -8,6 +8,16 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `analysis.missingData` in the report: when there are no tests or coverage,
+  why (no report configured, no file matching the patterns, `tests.run`
+  skipped for an untrusted project or writing no report, no test code) and
+  how to get them. Qualis recognises Vitest, Jest, Mocha, `node --test` and
+  .NET test projects and suggests the command that writes a JUnit XML, TRX or
+  LCOV/Cobertura report. The CLI summary and the Tests and Coverage cards of
+  the UI show the reason and the command instead of a generic empty state.
+- The Duplications card of the UI says which thresholds and how many files
+  were compared when it finds no duplicated block, and that detection is off
+  when `duplication.enabled` is false.
 - Documentation: a Language plugin guide for engineers adding a programming
   language, with the full plugin contract (every protocol message, manifest
   and rule metadata, positions in UTF-16 columns, suppression comments, the
@@ -37,6 +47,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The dependency check of a workspace member (npm, pnpm or yarn workspaces,
+  e.g. a project of a solution) reads the lockfile of the workspace root,
+  restricted to the packages the member uses, instead of reporting that the
+  member has no lockfile and checking nothing.
 - The Python example plugin answers an unsupported `apiVersion` with the
   JSON-RPC error -32602 (invalid params), and documents its limitations
   (UTF-8 byte columns, no suppression comments).

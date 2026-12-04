@@ -611,6 +611,36 @@ export interface NewCodeStatus {
   message: string;
 }
 
+/** A test runner found in the project, and the command that makes it write a report Qualis reads. */
+export interface TestRunnerSuggestion {
+  name: string;
+  /** Run in the project folder. */
+  command: string;
+  /** Patterns (relative to the project folder) matching the report the command writes. */
+  reports: string[];
+  /** What else the command needs, e.g. a reporter package. */
+  note?: string;
+}
+
+/** Why a measure has no data, and how to get it. */
+export interface MissingData {
+  /**
+   * `not-configured`: no report pattern is set; `no-match`: no file matches the patterns; `not-trusted`: the
+   * `tests.run` commands were skipped because the project is not trusted; `command-failed`: they ran but wrote
+   * no report; `unmatched-files`: the reports name none of the analysed files; `no-test-code`: the project has
+   * no test code (`tests.sources`) and no report.
+   */
+  reason: "not-configured" | "no-match" | "not-trusted" | "command-failed" | "unmatched-files" | "no-test-code";
+  message: string;
+  /** What to do to get the data. */
+  fix?: string;
+  /** The report patterns that were searched. */
+  patterns?: string[];
+  /** Test source files found in the project. */
+  testFiles?: number;
+  runner?: TestRunnerSuggestion;
+}
+
 export interface Report {
   $schema?: string;
   schemaVersion: string;
@@ -629,6 +659,8 @@ export interface Report {
     newCode: NewCodeInfo | null;
     /** Set when `newCode` is null: why. */
     newCodeStatus?: NewCodeStatus;
+    /** Set for each of `measures.overall.tests` and `measures.overall.coverage` that is null: why. */
+    missingData?: { tests?: MissingData; coverage?: MissingData };
     /** The settings the measures and ratings were computed with, so that a reader can reproduce them. */
     parameters?: AnalysisParameters;
   };
