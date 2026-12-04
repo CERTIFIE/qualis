@@ -229,6 +229,11 @@ export function decisionPoints(node: Node): number {
     case "while_statement":
     case "do_statement":
     case "catch_clause":
+    // Guards and pattern combinators are decisions too: `case X when c:`, `catch (E e) when (c)`, `is A or B`, `is > 0 and < 9`.
+    case "when_clause":
+    case "catch_filter_clause":
+    case "and_pattern":
+    case "or_pattern":
       return 1;
     case "switch_section":
       return node.children.filter((c) => c?.type === "case").length;
@@ -316,6 +321,23 @@ export function cognitiveComplexity(root: Node, ownName: string | undefined, sto
       case "goto_statement":
         total += 1;
         return;
+      case "and_pattern":
+      case "or_pattern":
+        // Like && and ||: +1 for a sequence of the same combinator, +1 each time it changes.
+        if (node.parent?.type !== "and_pattern" && node.parent?.type !== "or_pattern" && node.parent?.type !== "parenthesized_pattern") {
+          const ops: string[] = [];
+          const collect = (n: Node | null): void => {
+            if (n?.type === "parenthesized_pattern") return collect(n.namedChildren[0] ?? null);
+            if (n?.type !== "and_pattern" && n?.type !== "or_pattern") return;
+            collect(n.namedChildren[0] ?? null);
+            ops.push(n.type);
+            collect(n.namedChildren[1] ?? null);
+          };
+          collect(node);
+          total += 1;
+          for (let i = 1; i < ops.length; i++) if (ops[i] !== ops[i - 1]) total += 1;
+        }
+        break;
       case "binary_expression":
         if (isLogical(node) && !counted.has(node.id) && !isLogical(unwrapParent(node))) {
           const ops: string[] = [];

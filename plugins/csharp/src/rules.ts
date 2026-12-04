@@ -232,17 +232,17 @@ const HASH_FACTORIES = new Set(["Create", "HashData", "HashDataAsync", "TryHashD
 const noWeakHash: Rule = {
   definition: {
     id: "csharp:no-weak-hash",
-    name: "Weak hash algorithms should not be used",
+    name: "Uses of weak hash algorithms should be reviewed",
     languages: LANGUAGES,
-    type: "vulnerability",
+    type: "security-hotspot",
     severity: "major",
     tags: ["crypto", "cwe-328"],
     enabledByDefault: true,
     effortMinutes: 15,
-    description: "Reports uses of MD5, SHA-1 and RIPEMD-160: `MD5.Create()`, `SHA1.HashData()`, `new SHA1Managed()` and similar.",
+    description: "Reports uses of MD5, SHA-1 and RIPEMD-160: `MD5.Create()`, `SHA1.HashData()`, `new SHA1Managed()` and similar. A security hotspot, as in the TypeScript rule: whether the weakness matters depends on the use, which only a reviewer can tell.",
     rationale:
       "Microsoft code analysis rules CA5351 (broken algorithms: MD5) and CA5350 (weak algorithms: SHA-1, RIPEMD-160) ask to replace these hash functions with SHA-2 family algorithms because collisions can be produced. Using them for integrity or security is a weak-hash weakness (CWE-328).",
-    exceptions: "Non-security uses (checksums required by an external format) can be suppressed with `// qualis-ignore-next-line csharp:no-weak-hash -- reason`.",
+    exceptions: "Non-security uses (checksums required by an external format, cache keys, ETags) are acceptable: this is why the rule reports a hotspot to review, not a vulnerability. Mark a reviewed occurrence with `// qualis-ignore-next-line csharp:no-weak-hash -- reason`.",
     noncompliantExample: "using var md5 = MD5.Create();",
     compliantExample: "using var sha = SHA256.Create();",
     references: [REF.ca5351, REF.ca5350, REF.cwe328],
@@ -557,7 +557,9 @@ const isAsyncCall = (node: Node | null | undefined): boolean => {
 
 const TASK_TYPE = /^(?:global::)?(?:System\.Threading\.Tasks\.)?(?:Value)?Task(?:\s*<.+>)?\??$/;
 /** Static methods of Task that return a task still running. */
-const TASK_FACTORIES = new Set(["Run", "WhenAll", "WhenAny", "Delay", "StartNew"]);
+const TASK_FACTORIES = new Set(["Run", "WhenAll", "WhenAny", "Delay", "StartNew", "FromResult", "FromException", "FromCanceled", "Yield"]);
+/** Static members of Task that block on several tasks at once. */
+const TASK_BLOCKERS = new Set(["WaitAll", "WaitAny"]);
 const FUNCTION_TYPES = new Set(["method_declaration", "constructor_declaration", "local_function_statement", "lambda_expression", "anonymous_method_expression", "accessor_declaration", "operator_declaration"]);
 
 /** The type and initializer of the parameter, local variable or field `name` visible from `from`, if declared in the file. */
@@ -599,14 +601,18 @@ function declarationOf(name: string, from: Node): { type: Node | null; initializ
 function isTask(node: Node | null | undefined, depth = 0): boolean {
   if (!node || depth > 4) return false;
   if (node.type === "parenthesized_expression") return isTask(node.namedChildren[0], depth + 1);
+  if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "CompletedTask") return simpleName(node.childForFieldName("expression")) === "Task";
   if (node.type === "invocation_expression") {
     if (isAsyncCall(node)) return true;
     const { receiver, name } = invocation(node);
-    return name !== undefined && TASK_FACTORIES.has(name) && ["Task", "Factory"].includes(simpleName(receiver) ?? "");
+    if (name !== undefined && TASK_FACTORIES.has(name) && ["Task", "Factory", "ValueTask"].includes(simpleName(receiver) ?? "")) return true;
+    // A method or local function of the file whose declared return type is a task, whatever its name.
+    const own = !receiver || receiver.text === "this";
+    return own && name !== undefined && methodReturnsTask(name, node);
   }
   let name: string | undefined;
   if (node.type === "identifier") name = node.text;
-  else if (node.type === "member_access_expression" && node.childForFieldName("expression")?.type === "this_expression") name = simpleName(node.childForFieldName("name"));
+  else if (node.type === "member_access_expression" && node.childForFieldName("expression")?.text === "this") name = simpleName(node.childForFieldName("name"));
   if (!name) return false;
   const declaration = declarationOf(name, node);
   if (!declaration) return false;
@@ -614,17 +620,82 @@ function isTask(node: Node | null | undefined, depth = 0): boolean {
   return isTask(declaration.initializer, depth + 1);
 }
 
-/** True when the task variable was awaited earlier in the same function (`await Task.WhenAll(a, b)`): reading its result no longer blocks. */
+/** True when a method or local function named `name`, declared in the file, returns Task, Task<T>, ValueTask or ValueTask<T>. */
+function methodReturnsTask(name: string, from: Node): boolean {
+  let root: Node = from;
+  while (root.parent) root = root.parent;
+  let found = false;
+  walk(root, (n) => {
+    if (found) return false;
+    if ((n.type === "method_declaration" || n.type === "local_function_statement") && n.childForFieldName("name")?.text === name) {
+      const returns = n.childForFieldName(n.type === "method_declaration" ? "returns" : "type");
+      if (returns && TASK_TYPE.test(returns.text)) found = true;
+    }
+    return !found;
+  });
+  return found;
+}
+
+/** Nodes an `await` may sit in without running on every path to what follows. */
+const CONDITIONAL = new Set([
+  "if_statement",
+  "switch_statement",
+  "switch_section",
+  "switch_expression",
+  "while_statement",
+  "for_statement",
+  "foreach_statement",
+  "do_statement",
+  "conditional_expression",
+  "conditional_access_expression",
+  "lambda_expression",
+  "anonymous_method_expression",
+  "local_function_statement",
+  "try_statement",
+  "catch_clause",
+]);
+
+/** True when `awaited` is the task itself, or `Task.WhenAll(…)` with the task among its arguments. */
+function awaitsTask(awaited: Node | null | undefined, name: string): boolean {
+  if (!awaited) return false;
+  if (awaited.type === "parenthesized_expression") return awaitsTask(awaited.namedChildren[0], name);
+  if (awaited.type === "identifier") return awaited.text === name;
+  if (awaited.type === "invocation_expression") {
+    const { receiver, name: method } = invocation(awaited);
+    if (method === "ConfigureAwait") return awaitsTask(receiver, name);
+    if (method !== "WhenAll" || simpleName(receiver) !== "Task") return false;
+    const direct = args(awaited).map(unwrap);
+    // WhenAll(a, b) or WhenAll(new[] { a, b })
+    return direct.some((a) => (a.type === "identifier" && a.text === name) || (a.type.endsWith("array_creation_expression") && a.descendantsOfType("identifier").some((i) => i?.text === name)));
+  }
+  return false;
+}
+
+/**
+ * True when the task variable was awaited before its use on every path: an `await` of the variable (or of
+ * `Task.WhenAll` with it) in a statement of an enclosing block, before the use and not inside a condition, loop,
+ * lambda or try. A must-analysis on the syntax tree: an await in one branch only does not count.
+ */
 function awaitedBefore(task: Node): boolean {
   if (task.type !== "identifier") return false;
   let body: Node | null = task.parent;
   while (body && !FUNCTION_TYPES.has(body.type)) body = body.parent;
   if (!body) return false;
-  const word = new RegExp(`\\b${task.text}\\b`);
+  const ancestors = new Set<number>();
+  for (let n: Node | null = task.parent; n && n !== body; n = n.parent) ancestors.add(n.id);
   let found = false;
   walk(body, (n) => {
     if (found || n.startIndex >= task.startIndex) return false;
-    if (n.type === "await_expression" && n.endIndex <= task.startIndex && word.test(n.text)) found = true;
+    if (n.type === "await_expression" && n.endIndex <= task.startIndex && awaitsTask(n.namedChildren[0], task.text)) {
+      // Climb to the statement whose block also holds the use, through unconditional nodes only.
+      for (let p: Node | null = n.parent; p && p !== body; p = p.parent) {
+        if (CONDITIONAL.has(p.type) && !ancestors.has(p.id)) break;
+        if (p.parent && p.parent.type === "block" && ancestors.has(p.parent.id)) {
+          found = true;
+          break;
+        }
+      }
+    }
     return !found;
   });
   return found;
@@ -643,7 +714,7 @@ const noBlockingAsync: Rule = {
     enabledByDefault: true,
     effortMinutes: 15,
     description:
-      "Reports `.Result`, `.Wait()` and `.GetAwaiter().GetResult()` applied to a task: the call of a method whose name ends with `Async`, `Task.Run`, `Task.WhenAll` and similar, or a parameter, local variable or field declared as `Task`, `Task<T>`, `ValueTask` or `ValueTask<T>` in the file. A task awaited earlier in the same method (for example with `await Task.WhenAll(a, b)`) is not reported.",
+      "Reports `.Result`, `.Wait()` and `.GetAwaiter().GetResult()` applied to a task, and `Task.WaitAll()` / `Task.WaitAny()`. A task is the call of a method whose name ends with `Async` or that the file declares as returning a task, `Task.Run`, `Task.WhenAll`, `Task.FromResult` and similar, or a parameter, local variable (also `var`), field or property (also through `this.`) declared as `Task`, `Task<T>`, `ValueTask` or `ValueTask<T>` in the file. A task awaited before the use on every path (for example with `await Task.WhenAll(a, b)` in the same block) is not reported; an await in one branch only does not count.",
     rationale:
       "Microsoft's async best-practices guide (\"async all the way\") explains that blocking on a task with `Task.Wait` or `Task.Result` can deadlock when a synchronization context is present and wraps exceptions in `AggregateException`. Use `await` instead.",
     exceptions: "Without type information, tasks returned by methods not named ...Async and declared outside the file are not recognised; the Roslyn rule pack (VSTHRD002 and similar analyzers) sees every task.",
@@ -657,6 +728,7 @@ const noBlockingAsync: Rule = {
     } else if (node.type === "invocation_expression") {
       const { receiver, name } = invocation(node);
       if (name === "Wait" && blocks(receiver)) ctx.report(node, "Do not block on an asynchronous call with .Wait(); await it.");
+      else if (name && TASK_BLOCKERS.has(name) && simpleName(receiver) === "Task") ctx.report(node, `Do not block on tasks with Task.${name}(); await Task.${name === "WaitAll" ? "WhenAll" : "WhenAny"}(…) instead.`);
       else if (name === "GetResult" && args(node).length === 0 && receiver?.type === "invocation_expression") {
         const inner = invocation(receiver);
         if (inner.name === "GetAwaiter" && blocks(inner.receiver)) ctx.report(node, "Do not block on an asynchronous call with .GetAwaiter().GetResult(); await it.");
