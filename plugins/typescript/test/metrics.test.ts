@@ -105,3 +105,16 @@ line\`;
     expect(result.cpdTokens?.[0]?.image).toBe("export");
   });
 });
+
+describe("executable lines", () => {
+  it("leaves out type-only code, so that a declarations file is not counted as uncovered", async () => {
+    const types = await analyzeSnippet(
+      'import type { A } from "./a";\nexport interface User {\n  id: number;\n  name: string;\n}\nexport type Id = User["id"];\ndeclare const VERSION: string;\nexport type { A };\n',
+    );
+    expect(types.executableLines).toEqual([]);
+    const code = await analyzeSnippet(
+      "export interface Options {\n  size: number;\n}\nexport function area(\n  options: Options,\n): number {\n  return options.size * options.size;\n}\nexport class Box extends Base<number> {}\ndeclare class Base<T> {}\n",
+    );
+    expect(code.executableLines).toEqual([4, 5, 6, 7, 8, 9]);
+  });
+});

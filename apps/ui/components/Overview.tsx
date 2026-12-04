@@ -33,6 +33,7 @@ function thresholdText(c: QualityGateConditionResult): string {
 }
 
 function noDataReason(c: QualityGateConditionResult): string {
+  if (c.reason) return c.onNoData === "warn" ? `not evaluated: ${c.reason}` : c.reason;
   if (c.scope === "new") return "no new code in this analysis";
   if (c.metric.startsWith("test")) return "no test reports";
   if (["coverage", "lineCoverage", "branchCoverage"].includes(c.metric)) return "no coverage report";
@@ -88,6 +89,8 @@ export function Overview({
             {fInt(nc.lines)} lines changed since <code className="mono">{report.analysis.newCode.reference}</code> · merge base{" "}
             <code className="mono">{report.analysis.newCode.baseRevision.slice(0, 7)}</code>
           </>
+        ) : report.analysis.newCodeStatus ? (
+          `No new code: ${report.analysis.newCodeStatus.message}.`
         ) : (
           "No new-code reference: this analysis ran without one (for example on the default branch)."
         )}
@@ -97,7 +100,7 @@ export function Overview({
 
   const gateCard = (
     <div className="card">
-      <CardHeader title={`Quality gate · ${gate.name}`} docs={{ href: "/docs/quality-gate", label: "How the quality gate works" }} subtitle="Fails when at least one condition fails; conditions without data do not fail it." action={<StatusBadge status={gate.status} />} />
+      <CardHeader title={`Quality gate · ${gate.name}`} docs={{ href: "/docs/quality-gate", label: "How the quality gate works" }} subtitle="Fails when at least one condition fails; conditions without data fail it only with onNoData: fail (or --strict)." action={<StatusBadge status={gate.status} />} />
       <div className="gate-sum">
         {counts.passed > 0 && <StatusBadge status="passed" label={`${counts.passed} passed`} />}
         {counts.failed > 0 && <StatusBadge status="failed" label={`${counts.failed} failed`} />}
@@ -115,7 +118,7 @@ export function Overview({
                 </div>
                 <div className="th">
                   {thresholdText(c)}
-                  {c.status === "no-data" && <i> · {noDataReason(c)}</i>}
+                  {c.actual === null && <i> · {noDataReason(c)}</i>}
                 </div>
               </div>
               <div className="act">{c.actual === null ? <span className="muted">—</span> : meta.kind === "rating" ? <RatingBadge rating={c.actual as "A"} size="md" /> : fmtMetric(c.actual, meta.kind)}</div>
@@ -625,9 +628,33 @@ export function Overview({
     </div>
   );
 
+  // Warnings about the repository itself (links leaving it, its own code not run, a plugin copy ignored): shown
+  // first, so that nobody misses them.
+  const security = diags.filter((d) => d.source === "security");
+  const securityNote = security.length > 0 && (
+    <div className="mt mb-4" role="alert">
+      <Note warn icon={TriangleAlert}>
+        <b>
+          {security.length} security {security.length === 1 ? "warning" : "warnings"} about this repository
+        </b>{" "}
+        <Link href="/docs/security" className="text-xs">
+          (security model)
+        </Link>
+        <ul className="mt-1 list-disc pl-[18px] text-xs">
+          {security.map((d, i) => (
+            <li key={i} className="mb-1">
+              {d.path && <code>{d.path}</code>} {d.message}
+            </li>
+          ))}
+        </ul>
+      </Note>
+    </div>
+  );
+
   return (
     <>
       {scopeBar}
+      {securityNote}
       {tiles}
       <div className="cards split-7-5 mt">
         {gateCard}

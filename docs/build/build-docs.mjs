@@ -44,7 +44,7 @@ const treeUrl = (dir) => `${REPO_URL}/tree/${SOURCE_REF}/${dir}`;
 
 /** The Roslyn rule pack runs as a .NET process: read its manifest through the host. */
 async function roslynManifest() {
-  const handle = await loadPlugin("@qualis/plugin-roslyn", { baseDir: DOCS, log: { log: () => undefined } });
+  const handle = await loadPlugin("@qualis/plugin-roslyn", { baseDir: DOCS, resolveFrom: [DOCS], log: { log: () => undefined } });
   try {
     if (handle.manifest.rules.length === 0) {
       console.warn("Roslyn rule pack unavailable (.NET 10 or the helper build is missing): its rules are not documented.");
@@ -131,7 +131,7 @@ const NAV = [
       ["contributing", "Contribute"],
     ],
   },
-  { title: "Guides", icon: "terminal-2", items: [["configuration", "Configuration"], ["several-projects", "Several projects in one folder"], ["ci", "CI integration"], ["cli", "Command line"]] },
+  { title: "Guides", icon: "terminal-2", items: [["configuration", "Configuration"], ["several-projects", "Several projects in one folder"], ["ci", "CI integration"], ["security", "Security model"], ["cli", "Command line"]] },
   { title: "Concepts", icon: "chart-dots", items: [["metrics", "Metrics"], ["ratings", "Ratings and technical debt"], ["quality-gate", "Quality gate"], ["new-code", "New code"], ["coverage-and-tests", "Coverage and tests"], ["external-issues", "External issues"], ["dependencies", "Vulnerable dependencies"], ["duplications", "Duplications"]] },
   { title: "Rules", icon: "list-check", items: [["rules/index", "All rules"], ...plugins.map((p) => [`rules/${p.id}`, p.name])] },
   { title: "Reference", icon: "book-2", items: [["report-format", "Report format"], ["sources", "Sources"]] },

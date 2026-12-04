@@ -16,6 +16,81 @@ uses [Semantic Versioning](https://semver.org/).
   SARIF, the CLI summary and a new Dependencies tab of the UI. A source that
   cannot be reached is always a warning. Cache, `--offline`,
   `--no-dependencies`, optional `GITHUB_TOKEN` and `NVD_API_KEY`.
+- `qualityGate.onNoData` (`warn` by default, `fail`, `ignore`), also per
+  condition, and `qualis analyze --strict`: quality gate conditions without
+  data can fail the gate. Conditions without data carry the `reason` and the
+  `onNoData` policy in the report and in the summary.
+- `analysis.newCodeStatus` in the report: why an analysis has no new code.
+- The ESLint plugin checks that the packages and types the code imports are
+  installed. When some are missing it writes one warning naming them and skips
+  the type-aware rules that report values typed `any` (`ts-no-unsafe-*` and
+  similar), which otherwise flood the report with false positives; option
+  `dependencyCheck: false` turns the check off.
+- `analysis.parameters` in the report: the rating, duplication and coverage
+  settings the measures were computed with, so that they can be reproduced.
+- `analysis.vcs.projectPath`: folder of the project in the git work tree.
+
+### Fixed
+
+- The quality gate no longer passes silently when new code cannot be
+  determined: a shallow clone, a pull request whose target branch was not
+  fetched, or a missing merge base now give a warning with the fix
+  (`fetch-depth: 0`), instead of being taken for the default branch.
+- A coverage or test report given with `--coverage` or `--tests` that matches
+  no file stops the analysis (exit code 2); coverage reports that name none of
+  the analysed files give a warning.
+- SARIF for GitHub code scanning: `originalUriBaseIds` is declared, file paths
+  are relative to the repository root also for a project in a subfolder (they
+  were relative to the project), and vulnerabilities and security hotspots carry
+  `security-severity` and the `security` tag, so alerts are ranked.
+- `typescript:no-sql-injection` and `typescript:dynamic-sql-review` follow SQL
+  built in a `const` of the same function and passed to the query
+  (`const sql = "..." + name; db.query(sql)`), the most common form, which was
+  missed. Numbers and booleans inserted in SQL (by type, annotation, `Number()`
+  or `parseInt()`) are no longer reported as critical vulnerabilities.
+- `typescript:no-weak-hash` is a security hotspot to review instead of a
+  vulnerability: MD5 or SHA-1 for an ETag or a cache key is legitimate, and the
+  rule cannot tell the use.
+- `csharp:no-blocking-async` reports `.Result`, `.Wait()` and
+  `.GetAwaiter().GetResult()` on any task the file declares (parameters,
+  locals, fields of type `Task`/`ValueTask`, `Task.Run`, `Task.WhenAll`), not
+  only on calls of `...Async` methods; tasks awaited earlier in the method are
+  not reported.
+- Files with type declarations only (interfaces, type aliases, `declare`) no
+  longer count as uncovered code when they are missing from the coverage
+  reports: the TypeScript plugin now reports the executable lines of a file,
+  as the C# plugin does.
+- Reports are written atomically (temporary file and rename): the UI, which
+  polls `report.json`, never reads half a report.
+
+### Security
+
+Analysing a repository no longer runs or leaks anything the repository chooses
+(see the new [Security model](docs/content/security.md) page).
+
+- **Breaking:** `tests.run` commands of the configuration, plugins named by a
+  path or a command, and plugin packages installed only in the analysed project
+  run only when the project is trusted: `qualis analyze --trust`,
+  `QUALIS_TRUST=1`, or a yes at the question Qualis asks on a terminal.
+  `--run-tests <command>` still always runs. Pipelines that rely on
+  `tests.run` must add `--trust`.
+- Bundled plugins resolve from the installation of Qualis first, so a fake
+  copy in the project's `node_modules` is never loaded.
+- Symbolic links that leave the project (to home files, `/proc/self/environ`)
+  are skipped with a warning, for source files and for coverage, test and
+  linter reports, so their content cannot reach the report.
+- Web UI: `pnpm ui` listens on `127.0.0.1`; requests for unknown host names
+  (DNS rebinding) and cross-site requests that change data (CSRF) are refused;
+  pages send `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff` and
+  `Referrer-Policy`. New settings `QUALIS_ALLOWED_HOSTS` and `QUALIS_HOST`.
+- Dependencies: next 16.4.6, fast-xml-parser 5.12.1, eslint 10.16 (fixes the
+  critical cross-spawn advisory).
+- Each of these cases is reported, never silent: a security warning in the
+  report's diagnostics (`source: "security"`), printed by the CLI even with
+  `--quiet`, a `::warning` annotation on GitHub Actions, and a notice at the
+  top of the project overview in the web UI. A copy of a bundled plugin found
+  in the project is reported too.
+- `SECURITY.md` with the disclosure policy.
 
 ## [1.0.0] - 2026-11-23
 

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import picomatch from "picomatch";
-import type { GateCondition, IssueType, PluginReference, QualisConfig, RuleSetting } from "@qualis/schema";
+import type { GateCondition, IssueType, NoDataPolicy, PluginReference, QualisConfig, RuleSetting } from "@qualis/schema";
 import { ALL_SOURCES, defaultCacheDir, type DependencyOptions } from "./dependencies/index.js";
 import { validate } from "./validation.js";
 
@@ -92,7 +92,7 @@ export interface ResolvedConfig {
   duplication: { enabled: boolean; minTokens: number; minLines: number; exclude: string[] };
   dependencies: DependencyOptions;
   newCodeReference: string | null;
-  qualityGate: { name: string; conditions: GateCondition[] };
+  qualityGate: { name: string; conditions: GateCondition[]; onNoData: NoDataPolicy };
   ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
   output: { dir: string; formats: ("json" | "sarif")[]; includeSources: boolean; history: number };
 }
@@ -187,6 +187,7 @@ export function resolveConfig(
     qualityGate: {
       name: config.qualityGate?.name ?? (config.qualityGate?.conditions ? "Custom" : DEFAULT_QUALITY_GATE.name),
       conditions: config.qualityGate?.conditions ?? DEFAULT_QUALITY_GATE.conditions,
+      onNoData: config.qualityGate?.onNoData ?? "warn",
     },
     ratings: {
       developmentCostMinutesPerLine: config.ratings?.developmentCostMinutesPerLine ?? 30,

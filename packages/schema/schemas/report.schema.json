@@ -159,6 +159,10 @@
                 },
                 "dirty": {
                   "type": "boolean"
+                },
+                "projectPath": {
+                  "description": "Folder of the project relative to the root of the work tree, with forward slashes (empty at the root).",
+                  "type": "string"
                 }
               }
             }
@@ -185,6 +189,90 @@
               }
             }
           ]
+        },
+        "parameters": {
+          "description": "The settings the measures and ratings were computed with, so that a reader can reproduce them.",
+          "type": "object",
+          "required": [
+            "ratings",
+            "duplication",
+            "coverage"
+          ],
+          "properties": {
+            "ratings": {
+              "type": "object",
+              "required": [
+                "developmentCostMinutesPerLine",
+                "maintainabilityThresholds"
+              ],
+              "properties": {
+                "developmentCostMinutesPerLine": {
+                  "type": "number"
+                },
+                "maintainabilityThresholds": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "duplication": {
+              "type": "object",
+              "required": [
+                "enabled",
+                "minTokens",
+                "minLines"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "minTokens": {
+                  "type": "integer"
+                },
+                "minLines": {
+                  "type": "integer"
+                }
+              }
+            },
+            "coverage": {
+              "type": "object",
+              "required": [
+                "missingFiles"
+              ],
+              "properties": {
+                "missingFiles": {
+                  "enum": [
+                    "uncovered",
+                    "ignore"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "newCodeStatus": {
+          "description": "Why there is no new code when newCode is null. unavailable means it should exist but could not be determined (e.g. a shallow clone).",
+          "type": "object",
+          "required": [
+            "status",
+            "message"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "disabled",
+                "reference-branch",
+                "unavailable"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -262,6 +350,18 @@
                   "failed",
                   "no-data"
                 ]
+              },
+              "onNoData": {
+                "description": "Set when the condition had no data: the policy that applied (fail turns the status into failed). Conditions that do not apply to the analysis (new code on the reference branch, or new code disabled) get ignore.",
+                "enum": [
+                  "ignore",
+                  "warn",
+                  "fail"
+                ]
+              },
+              "reason": {
+                "description": "Set when the condition had no data: why, in words.",
+                "type": "string"
               }
             }
           }

@@ -14,6 +14,17 @@ New code is every line **added or changed** since the reference, including uncom
 
 Qualis compares with the **merge base** of `HEAD` and the reference (`git merge-base`), so commits added to the target branch after the branch was created are not counted as new.
 
+## CI checkouts
+
+New code needs the reference branch and enough history to find the merge base. Many CI checkouts are **shallow** (`actions/checkout` fetches one commit by default) and miss both. Qualis then cannot tell which lines are new: it says so in a warning (`New code cannot be determined: …`), records the reason in `analysis.newCodeStatus` of the report, and the new-code conditions of the quality gate have no data (see [No data](quality-gate.html#no-data)). Cases detected:
+
+- the target branch named by the CI variable is not in the clone;
+- `HEAD` and the reference have no common commit in the clone (history cut by `--depth`);
+- a shallow clone of a single branch other than `main` or `master`, where `origin/HEAD` points at the cloned branch itself;
+- the project is not in a git work tree.
+
+Fetch the full history (`fetch-depth: 0` with `actions/checkout`, `fetchDepth: 0` on Azure DevOps, `git fetch --unshallow`), or set `newCode.reference` explicitly. Run with `--strict` so that a broken checkout fails the gate instead of passing it unchecked.
+
 ## What is measured
 
 | Measure | Meaning |

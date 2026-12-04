@@ -26,7 +26,10 @@ function condition(c: QualityGateConditionResult): string {
   const mark = c.status === "failed" ? red("✗") : c.status === "passed" ? green("✓") : dim("–");
   const actual = c.actual === null ? "no data" : typeof c.actual === "number" ? String(Math.round(c.actual * 10) / 10) : c.actual;
   const scope = c.scope === "new" ? "new code" : "overall";
-  return `  ${mark} ${c.metric} (${scope}) = ${actual}  ${dim(`fails when ${OPERATOR[c.operator]} ${c.threshold}`)}`;
+  const line = `  ${mark} ${c.metric} (${scope}) = ${actual}  ${dim(`fails when ${OPERATOR[c.operator]} ${c.threshold}`)}`;
+  if (c.actual !== null || !c.reason) return line;
+  const why = c.onNoData === "fail" ? red(`no data: ${c.reason}`) : c.onNoData === "warn" ? yellow(`not evaluated: ${c.reason}`) : dim(c.reason);
+  return `${line}\n      ${why}`;
 }
 
 /** Human-readable summary of a report for the terminal. */
@@ -41,6 +44,10 @@ export function summary(report: Report, written: string[]): string {
   out.push("");
   out.push(`Quality gate "${report.qualityGate.name}": ${gate}`);
   for (const c of report.qualityGate.conditions) out.push(condition(c));
+  const unchecked = report.qualityGate.conditions.filter((c) => c.actual === null && c.onNoData === "warn").length;
+  if (unchecked > 0) {
+    out.push(yellow(`  ${unchecked} condition(s) not evaluated for lack of data: the gate cannot fail on them.`) + dim(" Use --strict or qualityGate.onNoData: \"fail\" in CI."));
+  }
   out.push("");
   out.push(bold("Overall code"));
   out.push(`  Security        ${rating(m.ratings.security)}  ${m.issues.vulnerabilities} vulnerabilities${m.issues.securityHotspots ? dim(`, ${m.issues.securityHotspots} security hotspots to review`) : ""}`);
@@ -94,6 +101,8 @@ export function summary(report: Report, written: string[]): string {
     out.push("");
     if (errors.length) out.push(red(`${errors.length} analysis error(s)`) + dim(" – see diagnostics in the report"));
     if (warnings.length) out.push(yellow(`${warnings.length} warning(s)`) + dim(" – see diagnostics in the report"));
+    const security = warnings.filter((d) => d.source === "security").length;
+    if (security) out.push(yellow(`${security} of them about security`) + dim(" – listed above"));
   }
   if (written.length) {
     out.push("");
@@ -108,4 +117,29 @@ export function issueLines(report: Report): string {
   return report.issues
     .map((i) => `${i.path}:${i.range.startLine}:${i.range.startColumn}  ${i.severity.padEnd(8)} ${i.message}  ${dim(i.ruleId)}`)
     .join("\n");
+}
+
+/** GitHub Actions annotation text: `%`, CR and LF escaped. */
+const annotation = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+
+/**
+ * Security warnings about the analysed project (links that leave it, its own code that was not run, a plugin copy
+ * that was ignored), one per line, for stderr: they are shown even with --quiet, and as annotations on GitHub
+ * Actions, so that nobody misses them in a pipeline. `project` prefixes them in a solution.
+ */
+export function securityWarnings(report: Report, project = ""): string {
+  const found = report.diagnostics.filter((d) => d.source === "security");
+  if (found.length === 0) return "";
+  const where = project ? `${project}: ` : "";
+  const lines = found.map((d) => yellow(`security: ${where}${d.path ? `${d.path}: ` : ""}${d.message}`));
+  if (process.env["GITHUB_ACTIONS"] === "true") {
+    for (const d of found) lines.push(`::warning title=Qualis security${d.path ? `,file=${annotation(project ? `${project}/${d.path}` : d.path)}` : ""}::${annotation(where + d.message)}`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+/** An error for stderr, also as an annotation on GitHub Actions. */
+export function errorLine(message: string): string {
+  const gh = process.env["GITHUB_ACTIONS"] === "true" ? `::error title=Qualis::${annotation(message)}\n` : "";
+  return red(`error: ${message}`) + "\n" + gh;
 }

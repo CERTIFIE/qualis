@@ -180,6 +180,22 @@ export async function readSolutionIndex(folder: string): Promise<SolutionIndex |
   }
 }
 
+/**
+ * The solution index of a folder whose latest analysis is a solution analysis: its `.qualis/solution.json` is newer
+ * than its own `.qualis/report.json`, or it has no report. A folder analysed first as one project and then as a
+ * solution keeps the old report.json, which must not hide the solution. Null otherwise.
+ */
+export async function solutionAnalysis(folder: string): Promise<SolutionIndex | null> {
+  const dir = path.join(/*turbopackIgnore: true*/ folder, ".qualis");
+  const [index, solution, report] = await Promise.all([
+    readSolutionIndex(folder),
+    stat(path.join(dir, "solution.json")).catch(() => null),
+    stat(path.join(dir, "report.json")).catch(() => null),
+  ]);
+  if (!index || !solution) return null;
+  return report && report.mtimeMs > solution.mtimeMs ? null : index;
+}
+
 /** The discovered projects that a solution index lists (all of them without an index). */
 export function membersOf(found: DiscoveredProject[], index: SolutionIndex | null): DiscoveredProject[] {
   if (!index) return found;

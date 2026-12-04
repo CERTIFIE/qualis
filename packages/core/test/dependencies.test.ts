@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -310,6 +310,20 @@ describe("checkDependencies", () => {
     const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ exclude: ["lodash", "express"], cacheDir: null }), fetch: fakeFetch([], calls), env });
     expect(calls.some((c) => c.includes("lodash"))).toBe(false);
     expect(result.report.packages).toBe(1);
+  });
+
+  it("does not read a manifest linked outside the project", async () => {
+    const outside = mkdtempSync(path.join(tmpdir(), "qualis-outside-"));
+    try {
+      write(outside, "secret.json", '{"lockfileVersion":3,"packages":{"node_modules/x":{"version":"1.0.0"}}}');
+      rmSync(path.join(root, "package-lock.json"));
+      symlinkSync(path.join(outside, "secret.json"), path.join(root, "package-lock.json"));
+      const result = await checkDependencies({ baseDir: root, exclude: [], options: options({ sources: [] }), fetch: failingFetch, env });
+      expect(result.report.manifests.map((m) => m.path)).toEqual(["src/App/App.csproj"]);
+      expect(result.notes.some((n) => n.level === "warning" && n.message.startsWith("package-lock.json is a symbolic link to a path outside the project"))).toBe(true);
+    } finally {
+      rmSync(outside, { recursive: true, force: true });
+    }
   });
 
   it("reports a package.json without lockfile", async () => {

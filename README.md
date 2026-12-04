@@ -123,7 +123,7 @@ cd my-repo
 qualis-ui start
 ```
 
-It opens on http://127.0.0.1:3000 (or the next free port) with the current folder already imported, and keeps its own data in `~/.qualis-ui`. `qualis ui` does the same from the CLI once the package is installed. Options: `qualis-ui --help`.
+It opens on http://127.0.0.1:3000 (or the next free port) with the current folder already imported, as a project or as a solution. Installed globally, it remembers the imported projects in `~/.qualis-ui`; installed in a project (`npm install --save-dev @certifie/qualis-ui`, then `npx qualis-ui start`), it shows that project as it is now and keeps nothing. `qualis ui` does the same from the CLI once the package is installed. Options: `qualis-ui --help`.
 
 Or run the container image, mounting the folder that contains your repositories under `/workspace`:
 

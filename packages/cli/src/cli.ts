@@ -20,7 +20,8 @@ import {
 } from "@qualis/core";
 import type { LogLevel } from "@qualis/plugin-api";
 import type { QualisConfig, Report } from "@qualis/schema";
-import { bold, dim, issueLines, red, summary } from "./format.js";
+import { bold, dim, errorLine, issueLines, red, securityWarnings, summary } from "./format.js";
+import { decideTrust, trustRequest, type TrustRequest } from "./trust.js";
 import { applyChoice, askLayout, canAsk, decideLayout, describeProjects, findSolution, runSolution, solutionResult, terminalPrompt, validateSolution } from "./solution.js";
 
 /** `--as` and `--projects` as `decideLayout` takes them. */
@@ -66,6 +67,9 @@ Options for analyze:
       --no-new-code          Disable new-code detection
       --coverage <glob>      Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go); repeatable
       --tests <glob>         Test report (JUnit XML or TRX); repeatable
+      --trust                Trust the analysed project: run the tests.run commands of
+                             its configuration and load the plugins it provides
+                             (also QUALIS_TRUST=1; on a terminal qualis asks instead)
       --run-tests <command>  Shell command run before the analysis, replaces
                              tests.run of the configuration; repeatable
       --no-run-tests         Do not run the tests.run commands
@@ -76,6 +80,8 @@ Options for analyze:
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
       --issues               Print every issue
       --no-fail              Exit with 0 even when the quality gate fails
+      --strict               Quality gate conditions without data fail the gate
+                             (qualityGate.onNoData: "fail"), e.g. in CI
       --strict-plugins       Validate in-process plugin results against the schema
   -q, --quiet                Print nothing but errors
   -v, --verbose              Print progress and plugin logs
@@ -85,6 +91,7 @@ Options for init:
 
 Options for rules:
       --json                 Print rule definitions as JSON
+      --trust                Load the plugins the project provides (as for analyze)
 
 Options for validate:
   [path] is a report file or a folder (default: the current folder). In a folder
@@ -129,6 +136,7 @@ async function runAnalyze(args: string[]): Promise<number> {
       tests: { type: "string", multiple: true },
       "run-tests": { type: "string", multiple: true },
       "no-run-tests": { type: "boolean" },
+      trust: { type: "boolean" },
       external: { type: "string", multiple: true },
       "include-sources": { type: "boolean" },
       "no-dependencies": { type: "boolean" },
@@ -136,6 +144,7 @@ async function runAnalyze(args: string[]): Promise<number> {
       history: { type: "string" },
       issues: { type: "boolean" },
       "no-fail": { type: "boolean" },
+      strict: { type: "boolean" },
       "strict-plugins": { type: "boolean" },
       quiet: { type: "boolean", short: "q" },
       verbose: { type: "boolean", short: "v" },
@@ -165,10 +174,27 @@ async function runAnalyze(args: string[]): Promise<number> {
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
   if (values["no-dependencies"] || values.offline) overrides.dependencies = { ...(values["no-dependencies"] && { enabled: false }), ...(values.offline && { offline: true }) };
+  if (values.strict) overrides.onNoData = "fail";
 
   // One folder, several projects: one report for the folder, or one per project (design/cli-parity.md, section 7).
   const layout = await decideLayout(baseDir, { ...(values.config && { configFile: values.config }), ...layoutFlags(values), interactive: canAsk() });
   if (layout.kind === "exit") return layout.code;
+
+  // Trust: the project's own code (tests.run, plugins it provides) runs only when the project is trusted.
+  const commandsOverridden = overrides.testCommands !== undefined;
+  const requests: TrustRequest[] = [];
+  if (!values.trust && canAsk()) {
+    const targets =
+      layout.kind === "solution"
+        ? layout.plan.members.map((m) => ({ project: m.path, config: loadConfig(m.absolutePath, undefined, { parent: layout.parent }) }))
+        : [{ project: "", config: loadConfig(baseDir, values.config) }];
+    for (const t of targets) {
+      const request = trustRequest(t.project, t.config, { resolveFrom: [CLI_DIR], commandsOverridden });
+      if (request) requests.push(request);
+    }
+  }
+  const trustProject = await decideTrust(requests, { flag: Boolean(values.trust), interactive: canAsk() });
+
   if (layout.kind === "solution") {
     return runSolution({
       plan: layout.plan,
@@ -176,6 +202,7 @@ async function runAnalyze(args: string[]): Promise<number> {
       analyzeOptions: {
         overrides,
         resolvePluginsFrom: [CLI_DIR],
+        trustProject,
         strictPlugins: Boolean(values["strict-plugins"]),
         log: logger(verbose),
         onProgress: progress,
@@ -195,6 +222,7 @@ async function runAnalyze(args: string[]): Promise<number> {
     ...(values.config && { configFile: values.config }),
     overrides,
     resolvePluginsFrom: [CLI_DIR],
+    trustProject,
     strictPlugins: Boolean(values["strict-plugins"]),
     log: logger(verbose),
     onProgress: progress,
@@ -202,6 +230,7 @@ async function runAnalyze(args: string[]): Promise<number> {
     ...(!quiet && { onCommandOutput: (chunk: string) => void process.stderr.write(chunk) }),
   });
   if (!quiet && process.stderr.isTTY) process.stderr.write("\r\x1b[K");
+  process.stderr.write(securityWarnings(report));
 
   const config = loadConfig(baseDir, values.config);
   const formats = (values.format?.split(",").map((f) => f.trim()) ?? config.output.formats) as ("json" | "sarif")[];
@@ -219,13 +248,19 @@ async function runAnalyze(args: string[]): Promise<number> {
 }
 
 async function runRules(args: string[]): Promise<number> {
-  const { values, positionals } = parseArgs({ args, allowPositionals: true, options: { json: { type: "boolean" }, config: { type: "string", short: "c" } } });
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: { json: { type: "boolean" }, config: { type: "string", short: "c" }, trust: { type: "boolean" } },
+  });
   const baseDir = path.resolve(positionals[0] ?? ".");
   const config = loadConfig(baseDir, values.config);
   const log = logger(false);
+  const request = trustRequest("", config, { resolveFrom: [CLI_DIR], commandsOverridden: true });
+  const trustProject = await decideTrust(request ? [request] : [], { flag: Boolean(values.trust), interactive: canAsk() });
   const manifests = [];
   for (const reference of config.plugins) {
-    const plugin = await loadPlugin(reference, { baseDir, resolveFrom: [CLI_DIR], log });
+    const plugin = await loadPlugin(reference, { baseDir, resolveFrom: [CLI_DIR], trustProject, log });
     manifests.push(plugin.manifest);
     await plugin.dispose();
   }
@@ -428,7 +463,7 @@ export async function main(argv: string[]): Promise<number> {
         return EXIT.error;
     }
   } catch (error) {
-    process.stderr.write(red(`error: ${(error as Error).message}`) + "\n");
+    process.stderr.write(errorLine((error as Error).message));
     return EXIT.error;
   }
 }

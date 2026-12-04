@@ -27,6 +27,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--no-new-code` | Disable new-code detection. |
 | `--coverage <glob>` | Coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go coverage profile). Repeatable. |
 | `--tests <glob>` | Test report (JUnit XML or TRX). Repeatable. |
+| `--trust` | Trust the analysed project: run the `tests.run` commands of its configuration and load the plugins it provides (by path, by command or installed in the project). Also `QUALIS_TRUST=1`. Without it, on a terminal Qualis asks first; elsewhere it skips those commands and refuses those plugins. See [Security model](security.html). |
 | `--run-tests <command>` | Command run in the system shell before the analysis, typically to produce the test and coverage reports. Replaces `tests.run` of the configuration. Repeatable. |
 | `--no-run-tests` | Do not run the `tests.run` commands. |
 | `--external <glob>` | Report of another linter or analyzer to import (SARIF 2.1.0 or ESLint JSON). Repeatable. |
@@ -36,6 +37,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
 | `--issues` | Print every issue, one per line, before the summary. |
 | `--no-fail` | Exit with 0 even when the gate fails. |
+| `--strict` | Quality gate conditions without data fail the gate (`qualityGate.onNoData: "fail"` for every condition without its own setting). Use it in CI. |
 | `--strict-plugins` | Validate the results of in-process plugins against the schema (process plugins are always validated). |
 | `-q, --quiet` | Print nothing but errors. |
 | `-v, --verbose` | Print plugin logs and warnings. |

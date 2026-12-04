@@ -18,6 +18,7 @@ import {
   collectComments,
   collectLeaves,
   cpdTokens,
+  executableLines,
   halstead,
 } from "./analysis.js";
 import { collectImports, toIssue, type Rule, type RuleContext } from "./rules/context.js";
@@ -177,6 +178,7 @@ function createPlugin(): LanguagePlugin {
       functions: structure.functions.map((f) => f.metrics),
       halstead: halstead(sf, leaves),
       codeLines: [...code].sort((a, b) => a - b),
+      executableLines: executableLines(sf, leaves, lines),
       cpdTokens: cpdTokens(sf, leaves, lines),
       diagnostics,
     };

@@ -1,7 +1,8 @@
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import { XMLParser } from "fast-xml-parser";
+import { isInside } from "../files.js";
 import { compareStrings, toPosix } from "../paths.js";
 import { isVersion } from "./versions.js";
 
@@ -322,15 +323,26 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
     await fg(MANIFEST_PATTERNS, {
       cwd: baseDir,
       dot: true,
-      onlyFiles: true,
+      // Links are listed too, so that one leading outside the project is reported below.
+      onlyFiles: false,
+      markDirectories: true,
       followSymbolicLinks: false,
       ignore: ["**/node_modules/**", "**/.git/**", "**/.qualis/**", "**/bin/**", ...exclude],
     })
   )
+    .filter((f) => !f.endsWith("/"))
     .map(toPosix)
     .sort(compareStrings);
   const notes: ManifestScan["notes"] = [];
   const manifests: ManifestRead[] = [];
+  // A manifest that is a link to a file outside the project is not read (untrusted repositories).
+  const realBase = await realpath(baseDir);
+  const inside: string[] = [];
+  for (const f of found) {
+    if (await isInside(realBase, path.join(baseDir, f))) inside.push(f);
+    else notes.push({ level: "warning", message: `${f} is a symbolic link to a path outside the project: not read, its dependencies are not checked`, path: f });
+  }
+  found.splice(0, found.length, ...inside);
   const read = async (rel: string) => readFile(path.join(baseDir, rel), "utf8").then((t) => t.replace(/^﻿/, ""));
   const dirOf = (rel: string) => path.posix.dirname(rel);
   const byDir = new Map<string, Set<string>>();

@@ -555,6 +555,83 @@ const isAsyncCall = (node: Node | null | undefined): boolean => {
   return /Async$/.test(invocation(node).name ?? "");
 };
 
+const TASK_TYPE = /^(?:global::)?(?:System\.Threading\.Tasks\.)?(?:Value)?Task(?:\s*<.+>)?\??$/;
+/** Static methods of Task that return a task still running. */
+const TASK_FACTORIES = new Set(["Run", "WhenAll", "WhenAny", "Delay", "StartNew"]);
+const FUNCTION_TYPES = new Set(["method_declaration", "constructor_declaration", "local_function_statement", "lambda_expression", "anonymous_method_expression", "accessor_declaration", "operator_declaration"]);
+
+/** The type and initializer of the parameter, local variable or field `name` visible from `from`, if declared in the file. */
+function declarationOf(name: string, from: Node): { type: Node | null; initializer: Node | null } | undefined {
+  for (let node: Node | null = from.parent; node; node = node.parent) {
+    if (FUNCTION_TYPES.has(node.type)) {
+      const parameters = node.childForFieldName("parameters");
+      for (const p of parameters?.namedChildren ?? []) {
+        if (p?.type === "parameter" && p.childForFieldName("name")?.text === name) return { type: p.childForFieldName("type"), initializer: null };
+      }
+    }
+    const statements = node.type === "block" ? node.namedChildren : node.type === "declaration_list" ? node.namedChildren : [];
+    for (const statement of statements) {
+      if (!statement || (node.type === "block" && statement.startIndex > from.startIndex)) continue;
+      const declaration =
+        statement.type === "local_declaration_statement" || statement.type === "field_declaration"
+          ? statement.namedChildren.find((c) => c?.type === "variable_declaration")
+          : undefined;
+      if (statement.type === "property_declaration" && statement.childForFieldName("name")?.text === name) {
+        return { type: statement.childForFieldName("type"), initializer: null };
+      }
+      if (!declaration) continue;
+      for (const declarator of declaration.namedChildren) {
+        if (declarator?.type !== "variable_declarator" || declarator.childForFieldName("name")?.text !== name) continue;
+        const value = declarator.namedChildren.filter((c) => c && c !== declarator.childForFieldName("name")).at(-1) ?? null;
+        return { type: declaration.childForFieldName("type"), initializer: value?.type === "equals_value_clause" ? value.namedChildren[0] ?? null : value };
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * True when the expression is a task: the call of a method named ...Async, `Task.Run`/`WhenAll`/`WhenAny`/`Delay`,
+ * `Task.Factory.StartNew`, or a parameter, local or field declared as `Task`, `Task<T>`, `ValueTask` or
+ * `ValueTask<T>` (or `var` initialised with a task) in the file. Without type information, other expressions are
+ * not considered.
+ */
+function isTask(node: Node | null | undefined, depth = 0): boolean {
+  if (!node || depth > 4) return false;
+  if (node.type === "parenthesized_expression") return isTask(node.namedChildren[0], depth + 1);
+  if (node.type === "invocation_expression") {
+    if (isAsyncCall(node)) return true;
+    const { receiver, name } = invocation(node);
+    return name !== undefined && TASK_FACTORIES.has(name) && ["Task", "Factory"].includes(simpleName(receiver) ?? "");
+  }
+  let name: string | undefined;
+  if (node.type === "identifier") name = node.text;
+  else if (node.type === "member_access_expression" && node.childForFieldName("expression")?.type === "this_expression") name = simpleName(node.childForFieldName("name"));
+  if (!name) return false;
+  const declaration = declarationOf(name, node);
+  if (!declaration) return false;
+  if (declaration.type && declaration.type.type !== "implicit_type") return TASK_TYPE.test(declaration.type.text);
+  return isTask(declaration.initializer, depth + 1);
+}
+
+/** True when the task variable was awaited earlier in the same function (`await Task.WhenAll(a, b)`): reading its result no longer blocks. */
+function awaitedBefore(task: Node): boolean {
+  if (task.type !== "identifier") return false;
+  let body: Node | null = task.parent;
+  while (body && !FUNCTION_TYPES.has(body.type)) body = body.parent;
+  if (!body) return false;
+  const word = new RegExp(`\\b${task.text}\\b`);
+  let found = false;
+  walk(body, (n) => {
+    if (found || n.startIndex >= task.startIndex) return false;
+    if (n.type === "await_expression" && n.endIndex <= task.startIndex && word.test(n.text)) found = true;
+    return !found;
+  });
+  return found;
+}
+
+const blocks = (task: Node | null | undefined): boolean => !!task && isTask(task) && !awaitedBefore(task);
+
 const noBlockingAsync: Rule = {
   definition: {
     id: "csharp:no-blocking-async",
@@ -565,19 +642,25 @@ const noBlockingAsync: Rule = {
     tags: ["async"],
     enabledByDefault: true,
     effortMinutes: 15,
-    description: "Reports `.Result` and `.Wait()` applied directly to the call of a method whose name ends with `Async`.",
+    description:
+      "Reports `.Result`, `.Wait()` and `.GetAwaiter().GetResult()` applied to a task: the call of a method whose name ends with `Async`, `Task.Run`, `Task.WhenAll` and similar, or a parameter, local variable or field declared as `Task`, `Task<T>`, `ValueTask` or `ValueTask<T>` in the file. A task awaited earlier in the same method (for example with `await Task.WhenAll(a, b)`) is not reported.",
     rationale:
       "Microsoft's async best-practices guide (\"async all the way\") explains that blocking on a task with `Task.Wait` or `Task.Result` can deadlock when a synchronization context is present and wraps exceptions in `AggregateException`. Use `await` instead.",
-    noncompliantExample: "var user = repository.FindAsync(id).Result;",
+    exceptions: "Without type information, tasks returned by methods not named ...Async and declared outside the file are not recognised; the Roslyn rule pack (VSTHRD002 and similar analyzers) sees every task.",
+    noncompliantExample: "var user = repository.FindAsync(id).Result;\n\nvoid Save(Task<int> pending)\n{\n    var id = pending.GetAwaiter().GetResult();\n}",
     compliantExample: "var user = await repository.FindAsync(id);",
     references: [REF.asyncBestPractices],
   },
   visit(node, ctx) {
-    if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "Result" && isAsyncCall(node.childForFieldName("expression"))) {
+    if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "Result" && blocks(node.childForFieldName("expression"))) {
       ctx.report(node, "Do not block on an asynchronous call with .Result; await it.");
     } else if (node.type === "invocation_expression") {
       const { receiver, name } = invocation(node);
-      if (name === "Wait" && args(node).length === 0 && isAsyncCall(receiver)) ctx.report(node, "Do not block on an asynchronous call with .Wait(); await it.");
+      if (name === "Wait" && blocks(receiver)) ctx.report(node, "Do not block on an asynchronous call with .Wait(); await it.");
+      else if (name === "GetResult" && args(node).length === 0 && receiver?.type === "invocation_expression") {
+        const inner = invocation(receiver);
+        if (inner.name === "GetAwaiter" && blocks(inner.receiver)) ctx.report(node, "Do not block on an asynchronous call with .GetAwaiter().GetResult(); await it.");
+      }
     }
   },
 };

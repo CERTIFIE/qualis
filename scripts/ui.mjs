@@ -13,6 +13,7 @@ const dev = process.argv.includes("--dev");
 const dataDir = process.env.QUALIS_DATA_DIR ?? path.join(root, ".qualis-ui");
 const browseRoot = process.env.QUALIS_BROWSE_ROOT ?? os.homedir();
 const port = process.env.PORT ?? "3000";
+const host = process.env.QUALIS_HOST ?? "127.0.0.1";
 const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 const run = (args, cwd = root) => spawnSync(pnpm, args, { cwd, stdio: "inherit" }).status ?? 1;
 
@@ -28,8 +29,9 @@ if (!existsSync(path.join(root, "docs/site/app/nav.json"))) {
   if (run(["docs:build"]) !== 0) console.warn("The documentation could not be built: /docs explains how to build it.");
 }
 mkdirSync(dataDir, { recursive: true });
-console.log(`Qualis web UI: http://localhost:${port}  (data: ${dataDir}, import from: ${browseRoot})`);
-const server = spawn(pnpm, ["exec", "next", dev ? "dev" : "start", "-p", port], {
+console.log(`Qualis web UI: http://${host === "0.0.0.0" ? "localhost" : host}:${port}  (data: ${dataDir}, import from: ${browseRoot})`);
+// Only this computer can reach the UI (it has no login); QUALIS_HOST=0.0.0.0 serves it on the network.
+const server = spawn(pnpm, ["exec", "next", dev ? "dev" : "start", "-H", host, "-p", port], {
   cwd: ui,
   stdio: "inherit",
   env: { ...process.env, QUALIS_DATA_DIR: dataDir, QUALIS_BROWSE_ROOT: browseRoot },
