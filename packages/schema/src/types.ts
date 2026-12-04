@@ -412,6 +412,10 @@ export interface OverallMeasures {
   tests: TestMeasures | null;
   /** Size of the test code (`tests.sources`), which the other measures leave out. */
   testCode?: { files: number; lines: number; ncloc: number };
+  /** Files a plugin claimed but could not analyse: missing from every other measure (each is an error diagnostic). */
+  failedFiles?: number;
+  /** Package versions no advisory source could check; null when the dependency check is disabled. */
+  uncheckedDependencies?: number | null;
 }
 
 export interface NewCodeMeasures {
@@ -596,6 +600,8 @@ export interface AnalysisParameters {
   ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
   duplication: { enabled: boolean; minTokens: number; minLines: number };
   coverage: { missingFiles: "uncovered" | "ignore" };
+  /** Settings of the dependency check, when it ran. */
+  dependencies?: { sources: DependencySourceId[]; offline: boolean; privatePackages: "skip" | "check"; skipPaths: string[]; ignored: string[] };
 }
 
 /** Why an analysis has no new code. */
@@ -603,6 +609,36 @@ export interface NewCodeStatus {
   /** `unavailable`: new code should exist but could not be determined (no git, shallow clone, missing base branch). */
   status: "disabled" | "reference-branch" | "unavailable";
   message: string;
+}
+
+/** A test runner found in the project, and the command that makes it write a report Qualis reads. */
+export interface TestRunnerSuggestion {
+  name: string;
+  /** Run in the project folder. */
+  command: string;
+  /** Patterns (relative to the project folder) matching the report the command writes. */
+  reports: string[];
+  /** What else the command needs, e.g. a reporter package. */
+  note?: string;
+}
+
+/** Why a measure has no data, and how to get it. */
+export interface MissingData {
+  /**
+   * `not-configured`: no report pattern is set; `no-match`: no file matches the patterns; `not-trusted`: the
+   * `tests.run` commands were skipped because the project is not trusted; `command-failed`: they ran but wrote
+   * no report; `unmatched-files`: the reports name none of the analysed files; `no-test-code`: the project has
+   * no test code (`tests.sources`) and no report.
+   */
+  reason: "not-configured" | "no-match" | "not-trusted" | "command-failed" | "unmatched-files" | "no-test-code";
+  message: string;
+  /** What to do to get the data. */
+  fix?: string;
+  /** The report patterns that were searched. */
+  patterns?: string[];
+  /** Test source files found in the project. */
+  testFiles?: number;
+  runner?: TestRunnerSuggestion;
 }
 
 export interface Report {
@@ -623,6 +659,8 @@ export interface Report {
     newCode: NewCodeInfo | null;
     /** Set when `newCode` is null: why. */
     newCodeStatus?: NewCodeStatus;
+    /** Set for each of `measures.overall.tests` and `measures.overall.coverage` that is null: why. */
+    missingData?: { tests?: MissingData; coverage?: MissingData };
     /** The settings the measures and ratings were computed with, so that a reader can reproduce them. */
     parameters?: AnalysisParameters;
   };
@@ -747,6 +785,8 @@ export const GATE_METRICS = [
   "duplicatedLinesDensity",
   "testFailures",
   "testSuccessDensity",
+  "failedFiles",
+  "uncheckedDependencies",
 ] as const;
 
 export type GateMetric = (typeof GATE_METRICS)[number];
@@ -885,6 +925,8 @@ export interface QualisConfig {
     ignore?: { id: string; reason: string; package?: string; until?: string }[];
     /** Packages from a private registry (lockfile `resolved` URL, `.npmrc`, `.yarnrc.yml`): `skip` (default) or `check`. */
     privatePackages?: "skip" | "check";
+    /** Folders whose manifests are not checked (default: test, fixture, example, sample and docs folders); `[]` checks all. */
+    skipPaths?: string[];
   };
   /** `auto` (default), a git ref, or null to disable new-code detection. */
   newCode?: { reference?: string | null };

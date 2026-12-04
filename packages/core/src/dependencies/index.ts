@@ -26,7 +26,7 @@ import {
 import { compareVersions } from "./versions.js";
 
 export { compareVersions, inGithubRange, osvFix } from "./versions.js";
-export { parseNpmLock, parsePnpmLock, parseYarnLock, parseNugetLock, parseProjectFile, parseProjectAssets, parsePackagesConfig, scanManifests } from "./lockfiles.js";
+export { DEFAULT_SKIPPED_MANIFEST_PATHS, parseNpmLock, parsePnpmLock, parseYarnLock, parseNugetLock, parseProjectFile, parseProjectAssets, parsePackagesConfig, scanManifests } from "./lockfiles.js";
 export type { FetchLike } from "./sources.js";
 
 export const DEPENDENCY_RULE_ID = "dependencies:vulnerable-dependency";
@@ -46,6 +46,8 @@ export interface DependencyOptions {
    * `.yarnrc.yml` for their scope): `skip` (default) never sends their names to the advisory databases.
    */
   privatePackages: "skip" | "check";
+  /** Folders whose manifests are not checked (globs): test fixtures, examples, docs by default. */
+  skipPaths: string[];
 }
 
 /** Default cache folder: `$XDG_CACHE_HOME`, `%LOCALAPPDATA%` or `~/.cache`, then `qualis/advisories`. */
@@ -75,6 +77,10 @@ export interface DependencyCheck {
   report: DependencyReport;
   issues: DependencyIssue[];
   notes: DependencyNote[];
+  /** Package versions that no source checked: their vulnerabilities are unknown. */
+  unchecked: number;
+  /** Why they were not checked, in words (empty when all were). */
+  uncheckedReason: string;
 }
 
 const SEVERITY_RANK: Record<VulnerabilitySeverity, number> = { unknown: 0, low: 1, medium: 2, high: 3, critical: 4 };
@@ -197,7 +203,7 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
   const env = input.env ?? process.env;
   const fetchImpl = input.fetch ?? (globalThis.fetch as unknown as FetchLike);
   const notes: DependencyNote[] = [];
-  const scan = await scanManifests(input.baseDir, input.exclude);
+  const scan = await scanManifests(input.baseDir, input.exclude, options.skipPaths);
   notes.push(...scan.notes);
 
   // Distinct package versions; the manifests where each appears.
@@ -285,7 +291,7 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
       const result = await queryNvd(cves, { ...common, ...(nvdKey && { apiKey: nvdKey }) });
       nvd = result.records;
       const s = status("nvd", cves.length, result, result.records.size, { authenticated: Boolean(nvdKey) });
-      if (result.missing.length > 0) s.message = `${s.message ?? "not checked"}; CVEs not confirmed: ${result.missing.slice(0, 10).join(", ")}${result.missing.length > 10 ? ", …" : ""}${nvdKey ? "" : " (set NVD_API_KEY for a 10× higher rate limit)"}`;
+      if (result.missing.length > 0) s.message = `${s.message ?? "not checked"}; CVEs not confirmed: ${result.missing.slice(0, 10).join(", ")}${result.missing.length > 10 ? ", …" : ""}${nvdKey || options.offline ? "" : " (set NVD_API_KEY for a 10× higher rate limit)"}`;
       sources.push(s);
     } else {
       sources.push({ id: "nvd", name: SOURCE_NAMES.nvd, status: "ok", checked: 0, total: 0, fromCache: 0, authenticated: Boolean(nvdKey), message: "no CVE to confirm" });
@@ -318,7 +324,9 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
     }
   }
   const unchecked = perPackage.filter((p) => !osv?.advisories.has(p.key) && !github?.advisories.has(p.key));
-  if (unchecked.length > 0 && (osv || github)) {
+  // With OSV and GitHub both disabled nothing is searched: the person chose it, and the note above says so.
+  const searched = Boolean(osv || github);
+  if (unchecked.length > 0 && searched) {
     notes.push({
       level: "warning",
       message: `${unchecked.length} package version(s) were not checked by any source: ${unchecked.slice(0, 10).map((p) => `${p.pkg.name}@${p.pkg.version}`).join(", ")}${unchecked.length > 10 ? ", …" : ""}`,
@@ -373,5 +381,11 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
     },
     issues,
     notes,
+    unchecked: searched ? unchecked.length : 0,
+    uncheckedReason: !searched
+      ? ""
+      : options.offline
+        ? "offline mode, not in the advisory cache"
+        : [osv, github].flatMap((r) => (r?.error ? [r.error] : [])).join("; ") || "no source answered for them",
   };
 }

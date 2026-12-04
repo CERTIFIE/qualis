@@ -1,10 +1,12 @@
 import { readFile, realpath } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
+import picomatch from "picomatch";
 import { XMLParser } from "fast-xml-parser";
 import { isInside } from "../files.js";
 import { compareStrings, toPosix } from "../paths.js";
 import { isVersion } from "./versions.js";
+import { findWorkspaceLock, memberPackages, toLockedPackages, type MemberPackage, type PackageJson } from "./workspace.js";
 
 /** Package ecosystems, named as OSV names them. */
 export type Ecosystem = "npm" | "NuGet";
@@ -345,7 +347,25 @@ export function parsePackagesConfig(text: string, manifest: string): LockedPacka
  * a lockfile over the versions a project file asks for. Nothing is left out silently: every manifest that
  * cannot be read, and every package whose version cannot be determined, is a note.
  */
-export async function scanManifests(baseDir: string, exclude: string[]): Promise<ManifestScan> {
+/**
+ * Folders whose manifests are not the project's dependencies: test fixtures, examples, samples and documentation.
+ * Their lockfiles describe what a test or an example installs, not what the project ships.
+ */
+export const DEFAULT_SKIPPED_MANIFEST_PATHS = [
+  "**/test/**",
+  "**/tests/**",
+  "**/__tests__/**",
+  "**/fixtures/**",
+  "**/__fixtures__/**",
+  "**/testdata/**",
+  "**/example/**",
+  "**/examples/**",
+  "**/sample/**",
+  "**/samples/**",
+  "**/docs/**",
+];
+
+export async function scanManifests(baseDir: string, exclude: string[], skipPaths: string[] = DEFAULT_SKIPPED_MANIFEST_PATHS): Promise<ManifestScan> {
   const found = (
     await fg(MANIFEST_PATTERNS, {
       cwd: baseDir,
@@ -362,6 +382,20 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
     .sort(compareStrings);
   const notes: ManifestScan["notes"] = [];
   const manifests: ManifestRead[] = [];
+  if (skipPaths.length > 0) {
+    const skipped = picomatch(skipPaths, { dot: true });
+    const kept = found.filter((f) => !skipped(f));
+    const left = found.filter((f) => skipped(f) && path.posix.basename(f) !== "package.json");
+    if (left.length > 0) {
+      notes.push({
+        level: "info",
+        message:
+          `${left.length} manifest(s) in test, fixture, example or documentation folders are not the project's dependencies and were not checked: ` +
+          `${left.slice(0, 5).join(", ")}${left.length > 5 ? ", …" : ""} (dependencies.skipPaths)`,
+      });
+    }
+    found.splice(0, found.length, ...kept);
+  }
   // A manifest that is a link to a file outside the project is not read (untrusted repositories).
   const realBase = await realpath(baseDir);
   const inside: string[] = [];
@@ -395,10 +429,28 @@ export async function scanManifests(baseDir: string, exclude: string[]): Promise
     else if (names.has("package.json")) {
       const pkg = rel("package.json");
       try {
-        const json = JSON.parse(await read(pkg)) as { dependencies?: object; devDependencies?: object; optionalDependencies?: object };
+        const text = await read(pkg);
+        const json = JSON.parse(text) as PackageJson;
         const count = Object.keys({ ...json.dependencies, ...json.devDependencies, ...json.optionalDependencies }).length;
-        if (count > 0 && !hasAncestorLock(dir, byDir)) {
-          notes.push({ level: "warning", message: `${pkg} declares ${count} dependencies but has no lockfile (package-lock.json, pnpm-lock.yaml or yarn.lock): their versions are not known, so they are not checked for vulnerabilities`, path: pkg });
+        if (count > 0 && !(await coveredByAncestorLock(dir, byDir, read))) {
+          // A workspace member: the lockfile is in the workspace root, above the project.
+          const workspace = findWorkspaceLock(path.join(baseDir, dir));
+          const lockName = workspace ? toPosix(path.relative(baseDir, workspace.file)) : "";
+          let members: MemberPackage[] | null = null;
+          if (workspace) {
+            try {
+              members = memberPackages(workspace.file, (await readFile(workspace.file, "utf8")).replace(/^\uFEFF/, ""), workspace.member, json);
+              if (!members) notes.push({ level: "warning", message: `${pkg}: the workspace lockfile ${lockName} does not list this folder (${workspace.member}) as a workspace member, so its dependencies are not checked; run the package manager's install in the workspace root`, path: pkg });
+            } catch (error) {
+              notes.push({ level: "warning", message: `Cannot read the workspace lockfile ${lockName} of ${pkg}, its dependencies are not checked: ${(error as Error).message}`, path: pkg });
+            }
+          }
+          if (members) {
+            manifests.push({ path: pkg, ecosystem: "npm", kind: `workspace lockfile ${lockName}`, packages: toLockedPackages(members, pkg, text, workspace!.file) });
+            notes.push({ level: "info", message: `${pkg}: versions read from the workspace lockfile ${lockName} (${members.length} packages used by this project)`, path: pkg });
+          } else if (!workspace) {
+            notes.push({ level: "warning", message: `${pkg} declares ${count} dependencies but has no lockfile (package-lock.json, pnpm-lock.yaml or yarn.lock), here or in its workspace root: their versions are not known, so they are not checked for vulnerabilities`, path: pkg });
+          }
         }
       } catch {
         // not a package manifest of ours to judge
@@ -524,13 +576,26 @@ async function markPrivateRegistries(manifests: ManifestRead[], read: (rel: stri
   }
 }
 
-/** True when a parent folder (inside the project) has a lockfile: a workspace member of a monorepo. */
-function hasAncestorLock(dir: string, byDir: Map<string, Set<string>>): boolean {
+/**
+ * True when the lockfile of a parent folder (inside the project) locks this folder too: it names the folder as a
+ * workspace member (pnpm importers, npm `packages` keys, yarn `workspace:` entries). A parent lockfile that does
+ * not name it does not lock its dependencies, so its package.json is reported like one without a lockfile.
+ */
+async function coveredByAncestorLock(dir: string, byDir: Map<string, Set<string>>, read: (rel: string) => Promise<string>): Promise<boolean> {
   let d = dir;
   while (d !== "." && d !== "/" && d !== "") {
     d = path.posix.dirname(d);
     const names = byDir.get(d);
-    if (names && ["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock"].some((n) => names.has(n))) return true;
+    const lock = names && ["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock"].find((n) => names.has(n));
+    if (!lock) continue;
+    const member = d === "." ? dir : dir.slice(d.length + 1);
+    try {
+      const text = await read(d === "." ? lock : `${d}/${lock}`);
+      const quoted = (q: string) => text.includes(`${q}${member}${q}`);
+      if (quoted('"') || quoted("'") || new RegExp(`^\\s+${member.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:\\s*$`, "m").test(text) || text.includes(`workspace:${member}`)) return true;
+    } catch {
+      return true; // an unreadable lockfile is reported where it is read
+    }
   }
   return false;
 }

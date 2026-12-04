@@ -3,7 +3,7 @@ import path from "node:path";
 import fg from "fast-glob";
 import picomatch from "picomatch";
 import type { GateCondition, IssueType, NoDataPolicy, PluginReference, QualisConfig, RuleSetting } from "@qualis/schema";
-import { ALL_SOURCES, defaultCacheDir, type DependencyOptions } from "./dependencies/index.js";
+import { ALL_SOURCES, DEFAULT_SKIPPED_MANIFEST_PATHS, defaultCacheDir, type DependencyOptions } from "./dependencies/index.js";
 import { validate } from "./validation.js";
 
 export const CONFIG_FILE_NAMES = ["qualis.config.json", ".qualis.json"] as const;
@@ -76,7 +76,8 @@ export const DEFAULT_COVERAGE_EXCLUDES = ["**/*.d.ts", "**/*.config.{js,cjs,mjs,
 /**
  * Default quality gate. Conditions on new code focus the gate on what the
  * current change introduces; the overall conditions stop releases with
- * blocker issues or failing tests.
+ * blocker issues, critical vulnerabilities (code or dependencies), failing
+ * tests or files that could not be analysed.
  */
 export const DEFAULT_QUALITY_GATE: { name: string; conditions: GateCondition[] } = {
   name: "Qualis default",
@@ -87,7 +88,12 @@ export const DEFAULT_QUALITY_GATE: { name: string; conditions: GateCondition[] }
     { metric: "coverage", scope: "new", operator: "lt", threshold: 80 },
     { metric: "duplicatedLinesDensity", scope: "new", operator: "gt", threshold: 3 },
     { metric: "blockerIssues", scope: "overall", operator: "gt", threshold: 0 },
+    // A critical (D) or blocker (E) vulnerability anywhere, in the code or in a dependency, also on the default
+    // branch where there is no new code: a known critical CVE must not pass the gate.
+    { metric: "securityRating", scope: "overall", operator: "gt", threshold: "C" },
     { metric: "testFailures", scope: "overall", operator: "gt", threshold: 0 },
+    // Files the analysis could not read are missing from every measure: the result is not the project's.
+    { metric: "failedFiles", scope: "overall", operator: "gt", threshold: 0 },
   ],
 };
 
@@ -113,7 +119,8 @@ export interface ResolvedConfig {
   duplication: { enabled: boolean; minTokens: number; minLines: number; exclude: string[] };
   dependencies: DependencyOptions;
   newCodeReference: string | null;
-  qualityGate: { name: string; conditions: GateCondition[]; onNoData: NoDataPolicy };
+  /** `onNoData` is undefined when the configuration does not set it: `warn`, or `fail` in CI (see AnalyzeOptions). */
+  qualityGate: { name: string; conditions: GateCondition[]; onNoData?: NoDataPolicy };
   ratings: { developmentCostMinutesPerLine: number; maintainabilityThresholds: [number, number, number, number] };
   output: { dir: string; formats: ("json" | "sarif")[]; includeSources: boolean; history: number };
 }
@@ -204,12 +211,13 @@ export function resolveConfig(
       exclude: config.dependencies?.exclude ?? [],
       ignore: config.dependencies?.ignore ?? [],
       privatePackages: config.dependencies?.privatePackages ?? "skip",
+      skipPaths: config.dependencies?.skipPaths ?? DEFAULT_SKIPPED_MANIFEST_PATHS,
     },
     newCodeReference: config.newCode?.reference === undefined ? "auto" : config.newCode.reference,
     qualityGate: {
       name: config.qualityGate?.name ?? (config.qualityGate?.conditions ? "Custom" : DEFAULT_QUALITY_GATE.name),
       conditions: config.qualityGate?.conditions ?? DEFAULT_QUALITY_GATE.conditions,
-      onNoData: config.qualityGate?.onNoData ?? "warn",
+      ...(config.qualityGate?.onNoData && { onNoData: config.qualityGate.onNoData }),
     },
     ratings: {
       developmentCostMinutesPerLine: config.ratings?.developmentCostMinutesPerLine ?? 30,

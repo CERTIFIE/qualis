@@ -251,6 +251,51 @@
                   ]
                 }
               }
+            },
+            "dependencies": {
+              "type": "object",
+              "description": "Settings of the dependency check. Its findings also depend on the day of the query: the advisory databases change, so the same commit can get other findings later (see dependencies.sources for cached answers).",
+              "required": [
+                "sources",
+                "offline",
+                "privatePackages",
+                "skipPaths",
+                "ignored"
+              ],
+              "properties": {
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "osv",
+                      "github",
+                      "nvd"
+                    ]
+                  }
+                },
+                "offline": {
+                  "type": "boolean"
+                },
+                "privatePackages": {
+                  "enum": [
+                    "skip",
+                    "check"
+                  ]
+                },
+                "skipPaths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ignored": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Vulnerability ids accepted with dependencies.ignore."
+                }
+              }
             }
           }
         },
@@ -271,6 +316,18 @@
             },
             "message": {
               "type": "string"
+            }
+          }
+        },
+        "missingData": {
+          "description": "Set for each of measures.overall.tests and measures.overall.coverage that is null: why, and how to get the data.",
+          "type": "object",
+          "properties": {
+            "tests": {
+              "$ref": "#/$defs/missingData"
+            },
+            "coverage": {
+              "$ref": "#/$defs/missingData"
             }
           }
         }
@@ -1101,6 +1158,19 @@
               "minimum": 0
             }
           }
+        },
+        "failedFiles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Files that a plugin claimed but could not analyse (its analysis failed): they are missing from every other measure. Each one is an error in diagnostics, with its path."
+        },
+        "uncheckedDependencies": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Package versions that no advisory source could check (sources unreachable, offline without cache): their vulnerabilities are unknown. Null when the dependency check is disabled."
         }
       }
     },
@@ -1658,6 +1728,71 @@
               "type": "string"
             },
             "until": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "missingData": {
+      "type": "object",
+      "required": [
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "reason": {
+          "enum": [
+            "not-configured",
+            "no-match",
+            "not-trusted",
+            "command-failed",
+            "unmatched-files",
+            "no-test-code"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "string",
+          "description": "What to do to get the data."
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The report patterns that were searched."
+        },
+        "testFiles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Test source files found in the project."
+        },
+        "runner": {
+          "type": "object",
+          "description": "A test runner found in the project, and the command that makes it write a report Qualis reads.",
+          "required": [
+            "name",
+            "command",
+            "reports"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string",
+              "description": "Run in the project folder."
+            },
+            "reports": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
               "type": "string"
             }
           }
