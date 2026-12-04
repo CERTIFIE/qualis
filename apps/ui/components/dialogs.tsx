@@ -128,11 +128,14 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
     }
   }, [open]);
 
-  // A new folder: every project found below it is picked, the solution is named after the folder.
+  // A new folder: every project found below it is picked, the solution is named after the folder; a folder analysed
+  // as a solution picks its members and takes its name.
   useEffect(() => {
     if (!current) return;
-    setPicked(new Set(current.discovered.map((d) => d.path)));
-    setSolutionName(current.path.split(/[\\/]/).pop() ?? "");
+    const analysed = current.status?.solutionAnalysis;
+    const members = analysed ? new Set(analysed.members) : null;
+    setPicked(new Set(current.discovered.filter((d) => !members || members.has(d.rel)).map((d) => d.path)));
+    setSolutionName(analysed?.name ?? current.path.split(/[\\/]/).pop() ?? "");
   }, [current]);
 
   useEffect(() => {
@@ -180,7 +183,8 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   };
 
   const subProjects = shown && !error ? shown.discovered.filter((d) => d.rel !== "") : [];
-  const offerSolution = !!shown && !error && !failure && !shown.solution && !status?.imported && subProjects.length > 0;
+  // Also for a folder imported as one project and analysed since as a solution: its old project shows only the old report.
+  const offerSolution = !!shown && !error && !failure && !shown.solution && (!status?.imported || !!status?.solutionAnalysis) && subProjects.length > 0;
 
   const doImportSolution = async () => {
     if (!shown) return;
@@ -213,7 +217,17 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   else if (offerSolution)
     note = (
       <>
-        {status?.qualis && status.latest && (
+        {status?.solutionAnalysis ? (
+          <Banner ok>
+            <b>Analysed as a solution</b> · <b>{status.solutionAnalysis.name}</b>, {plural(status.solutionAnalysis.members.length, "project", "projects")}.
+            {status.imported && (
+              <>
+                {" "}
+                The project <b>{status.imported.name}</b> imported earlier from this folder only shows its analyses as one project: remove it from its menu once the solution is imported.
+              </>
+            )}
+          </Banner>
+        ) : status?.qualis && status.latest && (
           <Banner ok>
             <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest.name}</b>. The folder also contains other projects: import only this one, or all of them as a solution.
           </Banner>

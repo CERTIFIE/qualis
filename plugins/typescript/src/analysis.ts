@@ -515,3 +515,44 @@ export function analyzeStructure(
       functions.filter((f) => f.topLevel).reduce((s, f) => s + f.metrics.cognitiveComplexity, 0) + topLevelCognitive,
   };
 }
+
+/** True for a node that exists only for the type checker and is erased from the JavaScript output. */
+function isTypeOnly(node: ts.Node): boolean {
+  if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) return true;
+  if (ts.isImportDeclaration(node)) return node.importClause?.isTypeOnly === true;
+  if (ts.isImportEqualsDeclaration(node)) return node.isTypeOnly;
+  if (ts.isExportDeclaration(node)) return node.isTypeOnly;
+  if (ts.isImportSpecifier(node) || ts.isExportSpecifier(node)) return node.isTypeOnly;
+  const modifiers = ts.canHaveModifiers(node) ? ts.getModifiers(node) : undefined;
+  if (modifiers?.some((m) => m.kind === ts.SyntaxKind.DeclareKeyword)) return true;
+  // An abstract member has no body; an abstract class is a class.
+  if (modifiers?.some((m) => m.kind === ts.SyntaxKind.AbstractKeyword) && !ts.isClassDeclaration(node)) return true;
+  if ((ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node) || ts.isConstructorDeclaration(node)) && !node.body) return true;
+  if (ts.isTypeNode(node)) {
+    // `class A extends B<T>`: the heritage expression is evaluated at run time.
+    return !(ts.isExpressionWithTypeArguments(node) && ts.isHeritageClause(node.parent) && node.parent.token === ts.SyntaxKind.ExtendsKeyword && ts.isClassLike(node.parent.parent));
+  }
+  return ts.isTypeParameterDeclaration(node) || ts.isIndexSignatureDeclaration(node);
+}
+
+/**
+ * Lines with code that runs: lines with at least one token outside type-only constructs (interfaces, type aliases,
+ * annotations, `declare`, overload signatures, type-only imports and exports). A file of declarations only has none,
+ * so it does not count as uncovered code when it is missing from the coverage reports.
+ */
+export function executableLines(sf: ts.SourceFile, leaves: ts.Node[], lines: LineIndex): number[] {
+  const typeOnly = new Map<ts.Node, boolean>();
+  const erased = (node: ts.Node): boolean => {
+    let cached = typeOnly.get(node);
+    if (cached === undefined) {
+      cached = node === sf || !node.parent ? false : isTypeOnly(node) || erased(node.parent);
+      typeOnly.set(node, cached);
+    }
+    return cached;
+  };
+  const out = new Set<number>();
+  for (const leaf of leaves) {
+    if (!erased(leaf)) out.add(lines.lineOf(leaf.getStart(sf)));
+  }
+  return [...out].sort((a, b) => a - b);
+}

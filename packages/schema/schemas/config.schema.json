@@ -331,6 +331,14 @@
           "items": {
             "$ref": "urn:qualis:schema:common:1#/$defs/GateCondition"
           }
+        },
+        "onNoData": {
+          "description": "Default for the conditions: what a condition without data does: ignore (no-data, silent), warn (no-data and a warning; default) or fail (fails the gate). Conditions that do not apply (no new code on the reference branch, new code disabled) are never failed.",
+          "enum": [
+            "ignore",
+            "warn",
+            "fail"
+          ]
         }
       }
     },

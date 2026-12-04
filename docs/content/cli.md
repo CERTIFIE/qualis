@@ -35,6 +35,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
 | `--issues` | Print every issue, one per line, before the summary. |
 | `--no-fail` | Exit with 0 even when the gate fails. |
+| `--strict` | Quality gate conditions without data fail the gate (`qualityGate.onNoData: "fail"` for every condition without its own setting). Use it in CI. |
 | `--strict-plugins` | Validate the results of in-process plugins against the schema (process plugins are always validated). |
 | `-q, --quiet` | Print nothing but errors. |
 | `-v, --verbose` | Print plugin logs and warnings. |

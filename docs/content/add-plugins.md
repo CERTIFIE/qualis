@@ -53,7 +53,7 @@ It lists the rules of the configured plugins and whether each one is enabled. Th
 | Plugin | Options |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`: path of the TypeScript configuration (default `tsconfig.json`). `typeCheck`: `false` disables the type-aware rules. |
-| `@qualis/plugin-eslint` | `typeChecked`: run the type-aware typescript-eslint rules (default: when `tsconfig.json` exists in the project root). |
+| `@qualis/plugin-eslint` | `typeChecked`: run the type-aware typescript-eslint rules (default: when `tsconfig.json` exists in the project root). `dependencyCheck`: `false` turns off the check for missing dependencies (see below). |
 | `@qualis/plugin-roslyn` | `solution` or `projects`: what to load (default: the `.slnx`/`.sln` in the root, otherwise every `.csproj`). `restore`: `false` skips the automatic `dotnet restore` of projects that were never restored. |
 
 ```json title="qualis.config.json"
@@ -64,6 +64,12 @@ It lists the rules of the configured plugins and whether each one is enabled. Th
   ]
 }
 ```
+
+## Install the dependencies first
+
+Type-aware rules need the types of the packages the code imports. Analyse a JavaScript or TypeScript project **after** installing its dependencies (`npm ci`, `pnpm install`): without them every imported value is typed `any`, and rules such as `ts-no-unsafe-call` or `ts-no-unsafe-member-access` would report clean code by the thousand.
+
+The ESLint plugin checks this before the analysis. When imported packages or the types the code needs (`@types/node` for Node.js code, the `types` of `tsconfig.json`) are missing, it writes one warning that names them, and skips the type-aware rules that report values typed `any` (`ts-no-unsafe-*`, `ts-no-redundant-type-constituents`, `ts-restrict-template-expressions` and a few more). The other rules run as usual. Install the dependencies and analyse again to get those rules back.
 
 ## Findings of other tools
 

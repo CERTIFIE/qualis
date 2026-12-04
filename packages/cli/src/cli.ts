@@ -78,6 +78,8 @@ Options for analyze:
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
       --issues               Print every issue
       --no-fail              Exit with 0 even when the quality gate fails
+      --strict               Quality gate conditions without data fail the gate
+                             (qualityGate.onNoData: "fail"), e.g. in CI
       --strict-plugins       Validate in-process plugin results against the schema
   -q, --quiet                Print nothing but errors
   -v, --verbose              Print progress and plugin logs
@@ -138,6 +140,7 @@ async function runAnalyze(args: string[]): Promise<number> {
       history: { type: "string" },
       issues: { type: "boolean" },
       "no-fail": { type: "boolean" },
+      strict: { type: "boolean" },
       "strict-plugins": { type: "boolean" },
       quiet: { type: "boolean", short: "q" },
       verbose: { type: "boolean", short: "v" },
@@ -166,6 +169,7 @@ async function runAnalyze(args: string[]): Promise<number> {
   else if (values["run-tests"]) overrides.testCommands = values["run-tests"];
   if (values.external) overrides.externalIssueReports = values.external;
   if (values["include-sources"]) overrides.includeSources = true;
+  if (values.strict) overrides.onNoData = "fail";
 
   // One folder, several projects: one report for the folder, or one per project (design/cli-parity.md, section 7).
   const layout = await decideLayout(baseDir, { ...(values.config && { configFile: values.config }), ...layoutFlags(values), interactive: canAsk() });

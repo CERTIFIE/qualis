@@ -1,6 +1,6 @@
 import { compareStrings, relativeTo, toPosix } from "./paths.js";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
 import {
@@ -10,6 +10,8 @@ import {
   type Diagnostic,
   type IssueType,
   type FileAnalysis,
+  type NewCodeStatus,
+  type NoDataPolicy,
   type FileReport,
   type FunctionReport,
   type Issue,
@@ -30,7 +32,7 @@ import { importExternalIssues, maxLevel, type ExternalLevel, type ExternalReport
 import { detectDuplications, type CpdInput } from "./duplication.js";
 import { discoverFiles, isInside, matcher } from "./files.js";
 import { checkConditions, evaluateGate } from "./gate.js";
-import { changedLines, resolveNewCodeBaseline, vcsInfo, type NewCodeBaseline } from "./git.js";
+import { changedLines, detectNewCode, vcsInfo, type NewCodeBaseline } from "./git.js";
 import {
   countIssues,
   functionReport,
@@ -67,6 +69,8 @@ export interface AnalyzeOptions {
     testCommands?: string[];
     externalIssueReports?: string[];
     includeSources?: boolean;
+    /** Policy for the quality gate conditions without data, over `qualityGate.onNoData` (e.g. `fail` for `--strict`). */
+    onNoData?: NoDataPolicy;
   };
   /** Extra trusted directories to resolve plugin packages from (e.g. where the CLI is installed). */
   resolvePluginsFrom?: string[];
@@ -216,12 +220,21 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   const vcs = await vcsInfo(baseDir);
   let baseline: NewCodeBaseline | null = null;
   let changed: Map<string, number[] | "all"> | null = null;
+  let newCodeStatus: NewCodeStatus | null = null;
   try {
-    baseline = await resolveNewCodeBaseline(baseDir, config.newCodeReference);
-    if (baseline) changed = await changedLines(baseDir, baseline.baseRevision);
+    const detection = await detectNewCode(baseDir, config.newCodeReference);
+    if (detection.status === "detected") {
+      baseline = detection.baseline;
+      changed = await changedLines(baseDir, baseline.baseRevision);
+    } else {
+      newCodeStatus = { status: detection.status, message: detection.message };
+      if (detection.status === "unavailable") diag("warning", "core", `New code cannot be determined: ${detection.message}`);
+      else diag("info", "core", `No new code: ${detection.message}`);
+    }
   } catch (error) {
     if (config.newCodeReference !== "auto") throw error;
-    diag("warning", "core", `New code detection disabled: ${(error as Error).message}`);
+    newCodeStatus = { status: "unavailable", message: (error as Error).message };
+    diag("warning", "core", `New code cannot be determined: ${(error as Error).message}`);
   }
 
   // Plugins.
@@ -515,7 +528,11 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     progress({ type: "phase", name: "coverage" });
     const projectFiles = new Set(analyzed.map((a) => a.file.path));
     const coverageFiles = await globReports(config.coverageReports, baseDir, outsideReport);
-    if (config.coverageReports.length > 0 && coverageFiles.length === 0) {
+    let noCoverage: string | null = null;
+    if (config.coverageReports.length === 0) noCoverage = "no coverage report is configured (coverage.reports)";
+    else if (coverageFiles.length === 0) {
+      noCoverage = `no file matches the coverage reports ${config.coverageReports.join(", ")}`;
+      if (o.coverageReports) throw new Error(`Coverage report ${config.coverageReports.join(", ")}: no such file`);
       diag("warning", "core", `No coverage report matches ${config.coverageReports.join(", ")}`);
     }
     await checkFreshness(coverageFiles, "coverage");
@@ -524,6 +541,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       const imported = await importCoverage(coverageFiles, baseDir, projectFiles);
       coverage = imported.data;
       for (const w of imported.warnings) diag("warning", "core", w);
+      if (coverage.size === 0) {
+        noCoverage = `the coverage reports (${coverageFiles.map(reportName).join(", ")}) name none of the analysed files`;
+        diag("warning", "core", `Coverage: ${noCoverage}; check the paths in the reports`);
+      }
     }
     const notInReports = new Set<string>();
     if (coverage.size > 0) {
@@ -550,7 +571,10 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     // Tests.
     progress({ type: "phase", name: "tests" });
     const testFiles = await globReports(config.testReports, baseDir, outsideReport);
+    let noTests: string | null = config.testReports.length === 0 ? "no test report is configured (tests.reports)" : null;
     if (config.testReports.length > 0 && testFiles.length === 0) {
+      noTests = `no file matches the test reports ${config.testReports.join(", ")}`;
+      if (o.testReports) throw new Error(`Test report ${config.testReports.join(", ")}: no such file`);
       diag("warning", "core", `No test report matches ${config.testReports.join(", ")}`);
     }
     await checkFreshness(testFiles, "test");
@@ -648,7 +672,24 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       };
     }
 
-    const qualityGate = evaluateGate(config.qualityGate, overall, newCode);
+    const qualityGate = evaluateGate(config.qualityGate, overall, newCode, {
+      ...(o.onNoData && { onNoData: o.onNoData }),
+      newCode: newCodeStatus,
+      coverage: noCoverage,
+      tests: noTests,
+    });
+    const unchecked = qualityGate.conditions.filter((c) => c.actual === null && c.onNoData !== "ignore");
+    if (unchecked.length > 0) {
+      const list = unchecked.map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`).join("; ");
+      const failing = unchecked.filter((c) => c.onNoData === "fail").length;
+      diag(
+        "warning",
+        "quality-gate",
+        failing > 0
+          ? `${failing} condition(s) without data fail the gate: ${list}`
+          : `${unchecked.length} condition(s) were not evaluated for lack of data and do not fail the gate: ${list}. Set qualityGate.onNoData to "fail" (or run with --strict) to fail it`,
+      );
+    }
 
     const files: FileReport[] = analyzed.map((a) => {
       const m = a.analysis.measures;
@@ -696,6 +737,12 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
         durationMs: finished.getTime() - started.getTime(),
         vcs,
         newCode: baseline ? { reference: baseline.reference, baseRevision: baseline.baseRevision } : null,
+        ...(newCodeStatus && { newCodeStatus }),
+        parameters: {
+          ratings: { ...config.ratings, maintainabilityThresholds: [...config.ratings.maintainabilityThresholds] },
+          duplication: { enabled: config.duplication.enabled, minTokens: config.duplication.minTokens, minLines: config.duplication.minLines },
+          coverage: { missingFiles: config.coverageMissingFiles },
+        },
       },
       qualityGate,
       measures: { overall, newCode },
@@ -837,6 +884,18 @@ function buildFile(
   };
 }
 
+/** Writes a file through a temporary file and a rename, so that readers (the UI polls report.json) never see half of it. */
+async function writeAtomic(file: string, content: string): Promise<void> {
+  const temp = `${file}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`;
+  try {
+    await writeFile(temp, content);
+    await rename(temp, file);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
+}
+
 /**
  * Writes the report (and SARIF if requested) to the output directory, and keeps
  * a copy in `history/` pruned to the newest `history` analyses. Returns the written paths.
@@ -851,14 +910,14 @@ export async function writeReport(
   const written: string[] = [];
   if (formats.includes("json")) {
     const file = path.join(outputDir, "report.json");
-    await writeFile(file, JSON.stringify(report, null, 2) + "\n");
+    await writeAtomic(file, JSON.stringify(report, null, 2) + "\n");
     written.push(file);
   }
   if (history > 0) {
     const dir = path.join(outputDir, "history");
     await mkdir(dir, { recursive: true });
     const file = path.join(dir, `${report.analysis.finishedAt.replace(/[-:.]/g, "")}.json`);
-    await writeFile(file, JSON.stringify(report) + "\n");
+    await writeAtomic(file, JSON.stringify(report) + "\n");
     written.push(file);
     // Timestamped names sort chronologically.
     const kept = (await readdir(dir)).filter((f) => /^\d{8}T\d{6,9}Z\.json$/.test(f)).sort();
@@ -866,7 +925,7 @@ export async function writeReport(
   }
   if (formats.includes("sarif")) {
     const file = path.join(outputDir, "report.sarif");
-    await writeFile(file, JSON.stringify(toSarif(report), null, 2) + "\n");
+    await writeAtomic(file, JSON.stringify(toSarif(report), null, 2) + "\n");
     written.push(file);
   }
   return written;

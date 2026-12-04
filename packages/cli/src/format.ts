@@ -26,7 +26,10 @@ function condition(c: QualityGateConditionResult): string {
   const mark = c.status === "failed" ? red("✗") : c.status === "passed" ? green("✓") : dim("–");
   const actual = c.actual === null ? "no data" : typeof c.actual === "number" ? String(Math.round(c.actual * 10) / 10) : c.actual;
   const scope = c.scope === "new" ? "new code" : "overall";
-  return `  ${mark} ${c.metric} (${scope}) = ${actual}  ${dim(`fails when ${OPERATOR[c.operator]} ${c.threshold}`)}`;
+  const line = `  ${mark} ${c.metric} (${scope}) = ${actual}  ${dim(`fails when ${OPERATOR[c.operator]} ${c.threshold}`)}`;
+  if (c.actual !== null || !c.reason) return line;
+  const why = c.onNoData === "fail" ? red(`no data: ${c.reason}`) : c.onNoData === "warn" ? yellow(`not evaluated: ${c.reason}`) : dim(c.reason);
+  return `${line}\n      ${why}`;
 }
 
 /** Human-readable summary of a report for the terminal. */
@@ -41,6 +44,10 @@ export function summary(report: Report, written: string[]): string {
   out.push("");
   out.push(`Quality gate "${report.qualityGate.name}": ${gate}`);
   for (const c of report.qualityGate.conditions) out.push(condition(c));
+  const unchecked = report.qualityGate.conditions.filter((c) => c.actual === null && c.onNoData === "warn").length;
+  if (unchecked > 0) {
+    out.push(yellow(`  ${unchecked} condition(s) not evaluated for lack of data: the gate cannot fail on them.`) + dim(" Use --strict or qualityGate.onNoData: \"fail\" in CI."));
+  }
   out.push("");
   out.push(bold("Overall code"));
   out.push(`  Security        ${rating(m.ratings.security)}  ${m.issues.vulnerabilities} vulnerabilities${m.issues.securityHotspots ? dim(`, ${m.issues.securityHotspots} security hotspots to review`) : ""}`);

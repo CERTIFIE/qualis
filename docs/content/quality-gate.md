@@ -20,7 +20,36 @@ The default gate concentrates on new code: an old project can adopt Qualis witho
 
 ## No data
 
-A condition whose metric is not available is reported as **no-data** and does not fail the gate. This happens when there is no coverage or test report, or no new code (for example on the default branch). The summary and the report show these conditions so that a missing report is noticed.
+A condition whose metric is not available has **no data**. The report gives the reason (`reason`) and the policy that applied (`onNoData`), and the summary prints both under the condition. Typical reasons:
+
+- no coverage or test report is configured, the configured pattern matches no file, or the reports name none of the analysed files (wrong paths);
+- new code cannot be determined: the project is not a git work tree, the clone is shallow, or the target branch of the pull request was not fetched (see [New code](new-code.html#ci-checkouts)).
+
+What such a condition does is set by `onNoData`, for the whole gate or per condition:
+
+| `onNoData` | Effect |
+|---|---|
+| `"warn"` (default) | The condition stays **no-data** and does not fail the gate; the summary and the diagnostics warn that it was not evaluated. |
+| `"fail"` | The condition **fails**, and with it the gate. Recommended in CI, where a missing report is a broken pipeline. |
+| `"ignore"` | The condition stays **no-data**, without a warning. |
+
+```json title="qualis.config.json"
+{
+  "qualityGate": {
+    "onNoData": "fail",
+    "conditions": [
+      { "metric": "coverage", "scope": "new", "operator": "lt", "threshold": 80 },
+      { "metric": "testFailures", "operator": "gt", "threshold": 0, "onNoData": "ignore" }
+    ]
+  }
+}
+```
+
+`qualis analyze --strict` applies `"fail"` to every condition without its own `onNoData`, without changing the configuration: use it in the pipeline and keep the default on developer machines.
+
+Some conditions do not apply to an analysis, and are never failed for lack of data: new-code conditions on the reference branch itself (there is no new code to judge) or with new-code detection disabled, and new-code coverage or duplication when the change adds no line of code.
+
+A coverage or test report given on the command line (`--coverage`, `--tests`) that matches no file stops the analysis with exit code 2: the pipeline asked for that file.
 
 ## Custom gate
 

@@ -74,3 +74,63 @@ describe("ESLint rule pack", () => {
     expect(untyped.issues.map((i) => i.ruleId)).not.toContain("eslint:ts-require-await");
   });
 });
+
+describe("missing dependencies", () => {
+  const app = [
+    'import { createHash } from "node:crypto";',
+    'import express from "express";',
+    "",
+    "export function hash(value: string): string {",
+    '  return createHash("sha256").update(value).digest("hex");',
+    "}",
+    "",
+    "export function start(): void {",
+    "  const app = express();",
+    '  app.get("/", (_req, res) => res.send(hash(process.env["X"] ?? "")));',
+    "}",
+    "",
+  ].join("\n");
+  const tsconfig = JSON.stringify({ compilerOptions: { strict: true, module: "nodenext" } });
+
+  async function run(files: Record<string, string>, options: Record<string, unknown> = {}) {
+    const root = mkdtempSync(path.join(tmpdir(), "qualis-deps-"));
+    roots.push(root);
+    for (const [name, content] of Object.entries(files)) {
+      mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+      writeFileSync(path.join(root, name), content);
+    }
+    const plugin = createPlugin();
+    const file = { path: "src/app.ts", absolutePath: path.join(root, "src/app.ts"), language: "typescript" };
+    const rules = plugin.rules.filter((r) => r.enabledByDefault).map((r) => ({ id: r.id, params: {} }));
+    const logs: string[] = [];
+    await plugin.prepare?.({ baseDir: root, files: [file], rules, options, log: { log: (level, message) => void logs.push(`${level}: ${message}`) } });
+    const result = await plugin.analyzeFile({ file, content: files["src/app.ts"]!, rules });
+    return { issues: result.issues.map((i) => i.ruleId), warnings: logs.filter((l) => l.startsWith("warning")) };
+  }
+
+  it("warns once and skips the rules that report any when imports cannot be resolved", async () => {
+    const { issues, warnings } = await run({ "tsconfig.json": tsconfig, "src/app.ts": app });
+    expect(issues.filter((i) => i.includes("no-unsafe"))).toEqual([]);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toMatch(/cannot find 2 package\(s\): express, @types\/node\. Install the project's dependencies/);
+    expect(warnings[0]).toMatch(/eslint:ts-no-unsafe-call/);
+  });
+
+  it("reports the unsafe uses when the check is disabled (what the warning prevents)", async () => {
+    const { issues, warnings } = await run({ "tsconfig.json": tsconfig, "src/app.ts": app }, { dependencyCheck: false });
+    expect(warnings).toEqual([]);
+    expect(issues.filter((i) => i.includes("no-unsafe")).length).toBeGreaterThan(5);
+  });
+
+  it("keeps every rule when the dependencies are installed", async () => {
+    const installed = {
+      "tsconfig.json": JSON.stringify({ compilerOptions: { strict: true, module: "nodenext", types: [] } }),
+      "node_modules/lib/package.json": JSON.stringify({ name: "lib", types: "index.d.ts" }),
+      "node_modules/lib/index.d.ts": "export declare function value(): number;\n",
+      "src/app.ts": 'import { value } from "lib";\n\nexport const doubled: number = value() * 2;\n',
+    };
+    const { issues, warnings } = await run(installed);
+    expect(warnings).toEqual([]);
+    expect(issues).toEqual([]);
+  });
+});
