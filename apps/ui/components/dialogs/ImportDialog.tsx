@@ -1,283 +1,15 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { Dialog } from "@/components/Dialog";
-import { Check, ChevronLeft, ChevronRight, Folder, Folders } from "@/components/icons";
-import type { ImportResult } from "@/lib/store";
-import { fDate } from "@/lib/format";
-import { plural } from "./read-types";
-import type { BrowseEntry, BrowseResponse } from "./read-types";
-import { Banner } from "./Banner";
-import { useDialogs } from "./context";
+import { FolderCrumbs } from "./import/FolderCrumbs";
+import { FolderList } from "./import/FolderList";
+import { ImportActions } from "./import/ImportActions";
+import { ImportNote } from "./import/ImportNote";
+import { useImportFolder } from "./import/useImportFolder";
 
 export function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () => void; onSwitch: () => void }) {
-  const router = useRouter();
-  const { notify } = useDialogs();
-  const [path, setPath] = useState<string>("");
-  const [data, setData] = useState<BrowseResponse | null>(null);
-  const [current, setCurrent] = useState<Extract<BrowseResponse, { entries: BrowseEntry[] }> | null>(null);
-  const [input, setInput] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<string | null>(null);
-  const [picked, setPicked] = useState<Set<string>>(new Set());
-  const [solutionName, setSolutionName] = useState("");
-
-  useEffect(() => {
-    if (open) {
-      setPath("");
-      setFailure(null);
-    }
-  }, [open]);
-
-  // A new folder: every project found below it is picked, the solution is named after the folder; a folder analysed
-  // as a solution picks its members and takes its name.
-  useEffect(() => {
-    if (!current) {
-      return;
-    }
-
-    const analysed = current.status?.solutionAnalysis;
-    const members = analysed ? new Set(analysed.members) : null;
-
-    setPicked(new Set(current.discovered.filter((d) => !members || members.has(d.rel)).map((d) => d.path)));
-    setSolutionName(analysed?.name ?? current.path.split(/[\\/]/).pop() ?? "");
-  }, [current]);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    let cancelled = false;
-
-    void fetch(`/api/browse?path=${encodeURIComponent(path)}`)
-      .then((r) => r.json() as Promise<BrowseResponse>)
-      .then((res) => {
-        if (cancelled) {
-          return;
-        }
-
-        setData(res);
-
-        if (!res.error) {
-          setCurrent(res);
-          setInput(res.path);
-        }
-      })
-      .catch(() => !cancelled && setFailure("The server could not list this folder."));
-
-    return () => {
-      cancelled = true;
-    };
-  }, [open, path]);
-
-  const go = (p: string) => {
-    setFailure(null);
-    setPath(p);
-  };
-  const shown = current;
-  const error = data?.error;
-  const status = shown?.status;
-  const name = shown ? shown.path.split(/[\\/]/).pop() : "";
-
-  const doImport = async () => {
-    if (!shown) {
-      return;
-    }
-
-    setBusy(true);
-    const res = await fetch("/api/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: shown.path }) });
-    const result = (await res.json()) as ImportResult | { status: string };
-
-    setBusy(false);
-
-    if ("key" in result && (result.status === "imported" || result.status === "linked" || result.status === "already")) {
-      onClose();
-      notify(result.status === "linked" ? `Linked ${shown.path} to ${result.name}.` : result.status === "already" ? `${result.name} is already imported.` : `Imported ${result.name}.`);
-      router.push(`/p/${encodeURIComponent(result.key)}`);
-      router.refresh();
-    } else {
-      setFailure(result.status === "no-qualis" ? "No .qualis folder here." : result.status === "conflict" ? "Another folder already uses this project key." : "The folder could not be imported.");
-    }
-  };
-
-  const subProjects = shown && !error ? shown.discovered.filter((d) => d.rel !== "") : [];
-  // Also for a folder imported as one project and analysed since as a solution: its old project shows only the old report.
-  const offerSolution = !!shown && !error && !failure && !shown.solution && (!status?.imported || !!status?.solutionAnalysis) && subProjects.length > 0;
-
-  const doImportSolution = async () => {
-    if (!shown) {
-      return;
-    }
-
-    setBusy(true);
-    const res = await fetch("/api/solutions/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: shown.path, name: solutionName, include: [...picked] }) });
-    const result = (await res.json()) as { status: string; id?: string; name?: string; projects?: number; skipped?: Array<{ path: string; reason: string }> };
-
-    setBusy(false);
-
-    if (result.id) {
-      onClose();
-      const skipped = result.skipped?.length ? ` ${plural(result.skipped.length, "folder was", "folders were")} skipped (${result.skipped.map((x) => x.reason).join("; ")}).` : "";
-
-      notify(`Imported ${result.name}: a solution with ${plural(result.projects ?? 0, "project", "projects")}.${skipped}`);
-      router.push(`/s/${encodeURIComponent(result.id)}`);
-      router.refresh();
-    } else {
-      setFailure(result.status === "root" ? "The browse root cannot be imported as a solution: choose a folder inside it." : "No project folders were found here.");
-    }
-  };
-
-  let note: ReactNode = null;
-
-  if (error === "outside") {
-    note = <Banner warn>Outside the browse root. Only folders under <code>{data?.root}</code> can be imported.</Banner>;
-  } else if (error === "not-found" || error === "not-a-folder") {
-    note = <Banner warn><b>Folder not found:</b> <code>{path}</code></Banner>;
-  } else if (error === "root-missing") {
-    note = <Banner warn>The browse root <code>{data?.root}</code> does not exist. Set <code>QUALIS_BROWSE_ROOT</code> or mount a folder there.</Banner>;
-  } else if (failure) {
-    note = <Banner warn>{failure}</Banner>;
-  } else if (shown?.solution) {
-    note = (
-      <Banner>
-        Already imported as the solution <b>{shown.solution.name}</b> ({plural(shown.solution.projects.length, "project", "projects")}). Use <b>Look for new projects</b> in its menu to add projects that appeared here.
-      </Banner>
-    );
-  } else if (offerSolution) {
-    note = (
-      <>
-        {status?.solutionAnalysis ? (
-          <Banner ok>
-            <b>Analysed as a solution</b> · <b>{status.solutionAnalysis.name}</b>, {plural(status.solutionAnalysis.members.length, "project", "projects")}.
-            {status.imported && (
-              <>
-                {" "}
-                The project <b>{status.imported.name}</b> imported earlier from this folder only shows its analyses as one project: remove it from its menu once the solution is imported.
-              </>
-            )}
-          </Banner>
-        ) : status?.qualis && status.latest && (
-          <Banner ok>
-            <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest.name}</b>. The folder also contains other projects: import only this one, or all of them as a solution.
-          </Banner>
-        )}
-        <div className="disc">
-          <div className="disc-hd">
-            <b>{plural(subProjects.length, "project", "projects")} in sub-folders</b>
-            <span className="text-faint">up to 4 levels · node_modules, bin, obj, .git skipped</span>
-          </div>
-          <label className="disc-name">
-            <span>Solution name</span>
-            <input className="fsearch" value={solutionName} onChange={(e) => setSolutionName(e.target.value)} spellCheck={false} autoComplete="off" />
-          </label>
-          <div className="flist" role="group" aria-label="Projects to import">
-            {shown!.discovered.map((d) => (
-              <label key={d.path} className="frow pick">
-                <input
-                  type="checkbox"
-                  checked={picked.has(d.path)}
-                  onChange={(e) => {
-                    const next = new Set(picked);
-
-                    if (e.target.checked) {
-                      next.add(d.path);
-                    } else {
-                      next.delete(d.path);
-                    }
-
-                    setPicked(next);
-                  }}
-                />
-                <Folder aria-hidden />
-                <span className="nm">{d.rel || "(this folder)"}</span>
-                {d.name && <span className="pick-name">{d.name}</span>}
-                {d.solution ? (
-                  <span className="badge" title="A project belongs to one solution">
-                    in {d.solution.name} · moves
-                  </span>
-                ) : d.imported ? (
-                  <span className="badge b-new">Imported</span>
-                ) : (
-                  <span className="badge b-ok">{plural(d.analyses, "analysis", "analyses")}</span>
-                )}
-              </label>
-            ))}
-          </div>
-        </div>
-      </>
-    );
-  } else if (status?.imported) {
-    note = <Banner>Already imported as <b>{status.imported.name}</b>. Qualis re-reads its <code>.qualis</code> folder on every visit.</Banner>;
-  } else if (status?.qualis && status.conflict) {
-    note = <Banner warn>A project with the key <code>{status.conflict.key}</code> already reads <code>{status.conflict.folder}</code>. Remove it first to import this folder.</Banner>;
-  } else if (status?.qualis && status.linkTo) {
-    note = (
-      <Banner ok>
-        <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest?.name ?? status.linkTo.name}</b> (<code>{status.linkTo.key}</code>). A project with this key already exists with{" "}
-        {plural(status.linkTo.uploads, "uploaded analysis", "uploaded analyses")}: the folder is linked to it and the history becomes the union, deduplicated by analysis id.
-      </Banner>
-    );
-  } else if (status?.qualis && status.latest) {
-    note = (
-      <Banner ok>
-        <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest.name}</b> (<code>{status.latest.key}</code>), latest {fDate(status.latest.finishedAt)}.
-      </Banner>
-    );
-  } else if (status?.qualis) {
-    note = (
-      <Banner>
-        <b>.qualis found, but without a valid report.</b> You can import the folder now; analyses appear as soon as <code>qualis analyze</code> writes <code>.qualis/report.json</code>.
-      </Banner>
-    );
-  } else if (shown) {
-    note = (
-      <Banner warn>
-        <b>No .qualis folder here.</b> Choose a project folder{shown.entries.length ? " below" : ""}, or run <code>qualis analyze</code> in this folder first.
-      </Banner>
-    );
-  }
-
-  const canImport = !!shown && !error && !failure && !!status?.qualis && !status.imported && !status.conflict;
-  const primary = shown?.solution ? (
-    <button
-      type="button"
-      className="btn primary"
-      onClick={() => {
-        onClose();
-        router.push(`/s/${encodeURIComponent(shown.solution!.id)}`);
-      }}
-    >
-      Open solution
-    </button>
-  ) : offerSolution ? (
-    <>
-      {canImport && (
-        <button type="button" className="btn" disabled={busy} onClick={() => void doImport()}>
-          Import only this project
-        </button>
-      )}
-      <button type="button" className="btn primary" disabled={busy || !picked.size} onClick={() => void doImportSolution()}>
-        {busy ? "Importing…" : `Import as solution (${plural(picked.size, "project", "projects")})`}
-      </button>
-    </>
-  ) : status?.imported ? (
-    <button
-      type="button"
-      className="btn primary"
-      onClick={() => {
-        onClose();
-        router.push(`/p/${encodeURIComponent(status.imported!.key)}`);
-      }}
-    >
-      Open project
-    </button>
-  ) : (
-    <button type="button" className="btn primary" disabled={!canImport || busy} onClick={() => void doImport()}>
-      {busy ? "Importing…" : status?.linkTo ? `Link folder to ${status.linkTo.name}` : `Import ${name || "folder"}`}
-    </button>
-  );
+  const state = useImportFolder(open, onClose);
+  const { shown, input, setInput, go } = state;
 
   return (
     <Dialog
@@ -297,13 +29,13 @@ export function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClo
           <button type="button" className="btn" onClick={onClose}>
             Cancel
           </button>
-          {primary}
+          <ImportActions state={state} onClose={onClose} />
         </>
       }
     >
       <div className="imp">
         <div className="text-[12.5px] text-faint">
-          The server reads its own disk, starting from <code className="mono">{data?.root ?? "…"}</code> (<code className="mono">QUALIS_BROWSE_ROOT</code>). In Docker, mount your projects there, e.g.{" "}
+          The server reads its own disk, starting from <code className="mono">{state.data?.root ?? "…"}</code> (<code className="mono">QUALIS_BROWSE_ROOT</code>). In Docker, mount your projects there, e.g.{" "}
           <code className="mono">-v ~/workspace:/workspace:ro</code>.
         </div>
         <form
@@ -318,67 +50,9 @@ export function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClo
             Go
           </button>
         </form>
-        {shown && (
-          <nav className="crumbs" aria-label="Folder">
-            {shown.crumbs.map((c, i) =>
-              i === shown.crumbs.length - 1 ? (
-                <b key={c.path} className="font-medium text-fg">
-                  {c.name}
-                </b>
-              ) : (
-                <span key={c.path} className="contents">
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(c.path);
-                    }}
-                  >
-                    {c.name}
-                  </a>
-                  <span className="sep">/</span>
-                </span>
-              ),
-            )}
-          </nav>
-        )}
-        <div className="flist" role="list">
-          {shown?.parent && (
-            <button type="button" className="frow up" onClick={() => go(shown.parent!)}>
-              <ChevronLeft aria-hidden />
-              <span className="nm">..</span>
-            </button>
-          )}
-          {shown?.entries.map((e) => (
-            <button key={e.path} type="button" className="frow" onClick={() => go(e.path)}>
-              <Folder aria-hidden />
-              <span className="nm">{e.name}</span>
-              {e.solution ? (
-                <span className="badge b-new">
-                  <Folders aria-hidden />
-                  Solution
-                </span>
-              ) : e.imported ? (
-                <span className="badge b-new">Imported</span>
-              ) : !e.qualis && e.inner > 0 ? (
-                <span className="badge">{plural(e.inner, "project", "projects")} inside</span>
-              ) : e.qualis ? (
-                e.qualis.analyses ? (
-                  <span className="badge b-ok">
-                    <Check aria-hidden />
-                    .qualis · {plural(e.qualis.analyses, "analysis", "analyses")}
-                  </span>
-                ) : (
-                  <span className="badge">.qualis · empty</span>
-                )
-              ) : null}
-              {e.hasChildren && <ChevronRight aria-hidden className="text-faint" />}
-            </button>
-          ))}
-          {shown && !shown.entries.length && <div className="p-3.5 text-center text-[13px] text-faint">No sub-folders</div>}
-          {!shown && <div className="p-3.5 text-center text-[13px] text-faint">Loading…</div>}
-        </div>
-        {note}
+        {shown && <FolderCrumbs shown={shown} go={go} />}
+        <FolderList shown={shown} go={go} />
+        <ImportNote state={state} />
         <div className="text-[12.5px] text-faint">
           Only have a report.json?{" "}
           <a
