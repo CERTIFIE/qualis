@@ -53,6 +53,7 @@ export interface DependencyOptions {
 /** Default cache folder: `$XDG_CACHE_HOME`, `%LOCALAPPDATA%` or `~/.cache`, then `qualis/advisories`. */
 export function defaultCacheDir(): string {
   const base = process.env["XDG_CACHE_HOME"] || (process.platform === "win32" && process.env["LOCALAPPDATA"]) || path.join(os.homedir(), ".cache");
+
   return path.join(base, "qualis", "advisories");
 }
 
@@ -97,32 +98,54 @@ export function groupAdvisories(advisories: Advisory[]): Advisory[][] {
   const parent = advisories.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i]!)));
   const owner = new Map<string, number>();
+
   for (const [i, a] of advisories.entries()) {
     for (const id of [a.id, ...a.aliases]) {
       const j = owner.get(id);
-      if (j === undefined) owner.set(id, i);
-      else parent[find(i)] = find(j);
+
+      if (j === undefined) {
+        owner.set(id, i);
+      } else {
+        parent[find(i)] = find(j);
+      }
     }
   }
+
   const groups = new Map<number, Advisory[]>();
-  for (const [i, a] of advisories.entries()) groups.set(find(i), [...(groups.get(find(i)) ?? []), a]);
+
+  for (const [i, a] of advisories.entries()) {
+    groups.set(find(i), [...(groups.get(find(i)) ?? []), a]);
+  }
+
   return [...groups.values()];
 }
 
 /** Merges the advisories of one vulnerability of one package into one entry. */
 export function mergeAdvisories(group: Advisory[], pkg: LockedPackage, nvd: Map<string, NvdRecord>): Omit<DependencyVulnerability, "locations"> {
   const ids = [...new Set(group.flatMap((a) => [a.id, ...a.aliases]))].filter((i) => ADVISORY_ID.test(i)).sort(compareStrings);
-  if (ids.length === 0) ids.push("unknown-advisory");
+
+  if (ids.length === 0) {
+    ids.push("unknown-advisory");
+  }
+
   const id = preferredId(ids);
   const github = group.find((a) => a.source === "github");
   const osv = group.find((a) => a.source === "osv");
   const record = ids.filter((i) => i.startsWith("CVE-")).map((i) => nvd.get(i)).find((r) => r !== undefined);
   const confirmed = record && record.status !== "Not in NVD";
   const sources = [...new Set(group.map((a) => a.source))];
-  if (confirmed) sources.push("nvd");
+
+  if (confirmed) {
+    sources.push("nvd");
+  }
 
   let severity: VulnerabilitySeverity = "unknown";
-  for (const s of [...group.map((a) => a.severity), record?.severity]) if (s && SEVERITY_RANK[s] > SEVERITY_RANK[severity]) severity = s;
+
+  for (const s of [...group.map((a) => a.severity), record?.severity]) {
+    if (s && SEVERITY_RANK[s] > SEVERITY_RANK[severity]) {
+      severity = s;
+    }
+  }
 
   const cvssOf = (source: DependencySourceId, c: Advisory["cvss"]) => (c ? { ...c, source } : undefined);
   const cvss =
@@ -144,6 +167,7 @@ export function mergeAdvisories(group: Advisory[], pkg: LockedPackage, nvd: Map<
   ];
   const cwes = [...new Set([...group.flatMap((a) => a.cwes ?? []), ...(record?.cwes ?? [])])].filter((c) => /^CWE-\d+$/.test(c)).sort(compareStrings);
   const published = [...group.map((a) => a.published), record?.published].filter((p): p is string => Boolean(p)).sort()[0];
+
   return {
     id,
     aliases: ids,
@@ -184,6 +208,7 @@ function message(v: DependencyVulnerability): string {
   const others = v.aliases.filter((a) => a !== v.id);
   const fix =
     v.fixedVersion === null ? " No fixed version is available: replace or remove the package." : v.fixedVersion ? ` Upgrade to ${v.fixedVersion} or later.` : " Check the advisory for a fixed version.";
+
   return `${v.package} ${v.version}${kind ? ` (${kind} dependency)` : ""} ${what}: ${v.id}${others.length ? ` (${others.join(", ")})` : ""} – ${v.summary.replace(/\s+/g, " ").trim()}.${fix}`;
 }
 
@@ -204,6 +229,7 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
   const fetchImpl = input.fetch ?? (globalThis.fetch as unknown as FetchLike);
   const notes: DependencyNote[] = [];
   const scan = await scanManifests(input.baseDir, input.exclude, options.skipPaths);
+
   notes.push(...scan.notes);
 
   // Distinct package versions; the manifests where each appears.
@@ -211,29 +237,45 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
   const byKey = new Map<string, { pkg: LockedPackage; locations: { path: string; line: number }[] }>();
   const excluded = new Set<string>();
   const privatePackages = new Map<string, Set<string>>();
+
   for (const m of scan.manifests) {
     for (const p of m.packages) {
       if (isExcluded(p.name)) {
         excluded.add(p.name);
         continue;
       }
+
       if (p.registry && options.privatePackages !== "check") {
         privatePackages.set(p.registry, (privatePackages.get(p.registry) ?? new Set()).add(p.name));
         continue;
       }
+
       const key = packageKey(p);
       const entry = byKey.get(key);
-      if (!entry) byKey.set(key, { pkg: { ...p }, locations: [{ path: p.manifest, line: p.line }] });
-      else {
+
+      if (!entry) {
+        byKey.set(key, { pkg: { ...p }, locations: [{ path: p.manifest, line: p.line }] });
+      } else {
         entry.locations.push({ path: p.manifest, line: p.line });
-        if (p.direct) entry.pkg.direct = true;
-        if (p.dev === false) entry.pkg.dev = false;
+
+        if (p.direct) {
+          entry.pkg.direct = true;
+        }
+
+        if (p.dev === false) {
+          entry.pkg.dev = false;
+        }
       }
     }
   }
-  if (excluded.size > 0) notes.push({ level: "info", message: `${excluded.size} package(s) excluded by dependencies.exclude were not checked: ${[...excluded].sort(compareStrings).slice(0, 10).join(", ")}${excluded.size > 10 ? ", …" : ""}` });
+
+  if (excluded.size > 0) {
+    notes.push({ level: "info", message: `${excluded.size} package(s) excluded by dependencies.exclude were not checked: ${[...excluded].sort(compareStrings).slice(0, 10).join(", ")}${excluded.size > 10 ? ", …" : ""}` });
+  }
+
   for (const [host, names] of privatePackages) {
     const list = [...names].sort(compareStrings);
+
     notes.push({
       level: "info",
       message:
@@ -241,6 +283,7 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
         `${list.slice(0, 10).join(", ")}${list.length > 10 ? ", …" : ""}. Set dependencies.privatePackages to "check" to check them anyway`,
     });
   }
+
   const packages = [...byKey.values()].map((e) => e.pkg);
 
   const cache = new AdvisoryCache(options.cacheDir, options.cacheHours * 3_600_000);
@@ -262,48 +305,84 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
       ...(r.staleSince !== undefined && { staleSince: new Date(r.staleSince).toISOString() }),
       ...extra,
     };
-    if (r.error) s.message = r.error;
+
+    if (r.error) {
+      s.message = r.error;
+    }
+
     return s;
   };
 
   const [osv, github] = await Promise.all(
     (["osv", "github"] as const).map(async (id): Promise<SourceResult | null> => {
-      if (!enabled.has(id) || packages.length === 0) return null;
+      if (!enabled.has(id) || packages.length === 0) {
+        return null;
+      }
+
       return id === "osv" ? queryOsv(packages, common) : queryGithub(packages, { ...common, ...(githubToken && { token: githubToken }) });
     }),
   );
-  for (const r of [osv, github]) for (const n of r?.notices ?? []) notes.push({ level: "warning", message: n });
-  if (osv) sources.push(status("osv", packages.length, osv, osv.advisories.size));
-  if (github) sources.push(status("github", packages.length, github, github.advisories.size, { authenticated: Boolean(githubToken) && !github.notices.some((n) => n.includes("token")) }));
+
+  for (const r of [osv, github]) {
+    for (const n of r?.notices ?? []) {
+      notes.push({ level: "warning", message: n });
+    }
+  }
+
+  if (osv) {
+    sources.push(status("osv", packages.length, osv, osv.advisories.size));
+  }
+
+  if (github) {
+    sources.push(status("github", packages.length, github, github.advisories.size, { authenticated: Boolean(githubToken) && !github.notices.some((n) => n.includes("token")) }));
+  }
 
   // Group the advisories of each package by vulnerability.
   const perPackage = packages.map((pkg) => {
     const key = packageKey(pkg);
     const advisories = [...(osv?.advisories.get(key) ?? []), ...(github?.advisories.get(key) ?? [])];
+
     return { pkg, key, groups: groupAdvisories(advisories) };
   });
 
   // NVD: confirms the CVEs and adds the CVSS score.
   let nvd = new Map<string, NvdRecord>();
+
   if (enabled.has("nvd")) {
     const cves = [...new Set(perPackage.flatMap((p) => p.groups.flatMap((g) => g.flatMap((a) => [a.id, ...a.aliases]).filter((i) => i.startsWith("CVE-")))))].sort(compareStrings);
+
     if (cves.length > 0) {
       const result = await queryNvd(cves, { ...common, ...(nvdKey && { apiKey: nvdKey }) });
+
       nvd = result.records;
       const s = status("nvd", cves.length, result, result.records.size, { authenticated: Boolean(nvdKey) });
-      if (result.missing.length > 0) s.message = `${s.message ?? "not checked"}; CVEs not confirmed: ${result.missing.slice(0, 10).join(", ")}${result.missing.length > 10 ? ", …" : ""}${nvdKey || options.offline ? "" : " (set NVD_API_KEY for a 10× higher rate limit)"}`;
+
+      if (result.missing.length > 0) {
+        s.message = `${s.message ?? "not checked"}; CVEs not confirmed: ${result.missing.slice(0, 10).join(", ")}${result.missing.length > 10 ? ", …" : ""}${nvdKey || options.offline ? "" : " (set NVD_API_KEY for a 10× higher rate limit)"}`;
+      }
+
       sources.push(s);
     } else {
       sources.push({ id: "nvd", name: SOURCE_NAMES.nvd, status: "ok", checked: 0, total: 0, fromCache: 0, authenticated: Boolean(nvdKey), message: "no CVE to confirm" });
     }
   }
+
   for (const id of ALL_SOURCES) {
-    if (enabled.has(id) || sources.some((s) => s.id === id)) continue;
+    if (enabled.has(id) || sources.some((s) => s.id === id)) {
+      continue;
+    }
+
     sources.push({ id, name: SOURCE_NAMES[id], status: "disabled", checked: 0, total: 0, fromCache: 0, message: "disabled in dependencies.sources" });
   }
+
   if (packages.length === 0) {
-    for (const id of ["osv", "github"] as const) if (enabled.has(id)) sources.push({ id, name: SOURCE_NAMES[id], status: "ok", checked: 0, total: 0, fromCache: 0, message: "no package to check" });
+    for (const id of ["osv", "github"] as const) {
+      if (enabled.has(id)) {
+        sources.push({ id, name: SOURCE_NAMES[id], status: "ok", checked: 0, total: 0, fromCache: 0, message: "no package to check" });
+      }
+    }
   }
+
   sources.sort((a, b) => ALL_SOURCES.indexOf(a.id) - ALL_SOURCES.indexOf(b.id));
 
   // Every source that did not answer for everything is a warning.
@@ -312,41 +391,53 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
       notes.push({ level: "info", message: `${s.name} was not consulted: disabled in dependencies.sources` });
       continue;
     }
+
     const what = s.id === "nvd" ? "CVEs" : "packages";
+
     if (s.status !== "ok") {
       notes.push({
         level: "warning",
         message: `${s.name}: ${s.status === "failed" ? `no ${what} checked` : `only ${s.checked} of ${s.total} ${what} checked`}${s.message ? ` (${s.message})` : ""}. Vulnerabilities this source knows about may be missing from the report.`,
       });
     }
+
     if (s.staleSince) {
       notes.push({ level: "warning", message: `${s.name}: could not be reached, cached answers from ${s.staleSince.slice(0, 10)} were used for some ${what}${s.message ? ` (${s.message})` : ""}` });
     }
   }
+
   const unchecked = perPackage.filter((p) => !osv?.advisories.has(p.key) && !github?.advisories.has(p.key));
   // With OSV and GitHub both disabled nothing is searched: the person chose it, and the note above says so.
   const searched = Boolean(osv || github);
+
   if (unchecked.length > 0 && searched) {
     notes.push({
       level: "warning",
       message: `${unchecked.length} package version(s) were not checked by any source: ${unchecked.slice(0, 10).map((p) => `${p.pkg.name}@${p.pkg.version}`).join(", ")}${unchecked.length > 10 ? ", …" : ""}`,
     });
   }
-  if (cache.writeError) notes.push({ level: "warning", message: `The advisory cache ${options.cacheDir} cannot be written: ${cache.writeError}` });
+
+  if (cache.writeError) {
+    notes.push({ level: "warning", message: `The advisory cache ${options.cacheDir} cannot be written: ${cache.writeError}` });
+  }
 
   // Vulnerabilities and issues.
   const now = input.now ?? new Date();
   const vulnerabilities: DependencyVulnerability[] = [];
   const issues: DependencyIssue[] = [];
   const usedIgnores = new Set<number>();
+
   for (const { pkg, key, groups } of perPackage) {
     const locations = byKey.get(key)!.locations;
+
     for (const group of groups) {
       const v: DependencyVulnerability = { ...mergeAdvisories(group, pkg, nvd), locations };
       const ruleIndex = options.ignore.findIndex((r) => v.aliases.includes(r.id) && (!r.package || r.package.toLowerCase() === v.package.toLowerCase()));
       const rule = options.ignore[ruleIndex];
+
       if (rule) {
         usedIgnores.add(ruleIndex);
+
         if (rule.until && new Date(rule.until) < now) {
           notes.push({ level: "warning", message: `dependencies.ignore of ${rule.id} expired on ${rule.until}: ${v.package} ${v.version} is reported again` });
         } else {
@@ -354,8 +445,13 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
           notes.push({ level: "info", message: `${v.id} on ${v.package} ${v.version} is accepted (dependencies.ignore): ${rule.reason}` });
         }
       }
+
       vulnerabilities.push(v);
-      if (v.ignored) continue;
+
+      if (v.ignored) {
+        continue;
+      }
+
       for (const loc of locations) {
         issues.push({
           path: loc.path,
@@ -368,10 +464,15 @@ export async function checkDependencies(input: CheckDependenciesOptions): Promis
       }
     }
   }
+
   for (const [i, r] of options.ignore.entries()) {
-    if (!usedIgnores.has(i)) notes.push({ level: "info", message: `dependencies.ignore of ${r.id} matches no vulnerability found: it can be removed` });
+    if (!usedIgnores.has(i)) {
+      notes.push({ level: "info", message: `dependencies.ignore of ${r.id} matches no vulnerability found: it can be removed` });
+    }
   }
+
   vulnerabilities.sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] || compareStrings(a.package, b.package) || compareVersions(a.version, b.version) || compareStrings(a.id, b.id));
+
   return {
     report: {
       manifests: scan.manifests.map((m) => ({ path: m.path, ecosystem: m.ecosystem, kind: m.kind, packages: m.packages.length })),

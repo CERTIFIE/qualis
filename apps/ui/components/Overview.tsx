@@ -19,30 +19,60 @@ export interface OverviewLinks {
 }
 
 function fmtMetric(v: number | string | null, kind: MetricKind): string {
-  if (v === null) return "—";
-  if (typeof v === "string") return v;
-  if (kind === "pct") return fPct(v);
-  if (kind === "debt") return fDebt(v);
+  if (v === null) {
+    return "—";
+  }
+
+  if (typeof v === "string") {
+    return v;
+  }
+
+  if (kind === "pct") {
+    return fPct(v);
+  }
+
+  if (kind === "debt") {
+    return fDebt(v);
+  }
+
   return fInt(v);
 }
 
 function thresholdText(c: QualityGateConditionResult): string {
   const kind = METRIC[c.metric as GateMetric].kind;
-  if (kind === "rating") return `worse than ${c.threshold}`;
+
+  if (kind === "rating") {
+    return `worse than ${c.threshold}`;
+  }
+
   return c.operator === "gt" ? `fails above ${fmtMetric(c.threshold, kind)}` : `fails below ${fmtMetric(c.threshold, kind)}`;
 }
 
 function noDataReason(c: QualityGateConditionResult): string {
-  if (c.reason) return c.onNoData === "warn" ? `not evaluated: ${c.reason}` : c.reason;
-  if (c.scope === "new") return "no new code in this analysis";
-  if (c.metric.startsWith("test")) return "no test reports";
-  if (["coverage", "lineCoverage", "branchCoverage"].includes(c.metric)) return "no coverage report";
+  if (c.reason) {
+    return c.onNoData === "warn" ? `not evaluated: ${c.reason}` : c.reason;
+  }
+
+  if (c.scope === "new") {
+    return "no new code in this analysis";
+  }
+
+  if (c.metric.startsWith("test")) {
+    return "no test reports";
+  }
+
+  if (["coverage", "lineCoverage", "branchCoverage"].includes(c.metric)) {
+    return "no coverage report";
+  }
+
   return "no data";
 }
 
 const HOTSPOT_TABS = { complexity: "Cyclomatic", cognitiveComplexity: "Cognitive", maintainabilityIndex: "Lowest MI" } as const;
+
 type HotspotTab = keyof typeof HOTSPOT_TABS;
 const HISTORY_TABS = { issues: "Issues", coverage: "Coverage", debt: "Technical debt", loc: "Lines of code" } as const;
+
 export type HistoryMetric = keyof typeof HISTORY_TABS;
 
 export function Overview({
@@ -67,7 +97,11 @@ export function Overview({
   const isNew = scope === "new";
   const gate = report.qualityGate;
   const counts = { passed: 0, failed: 0, "no-data": 0 };
-  for (const c of gate.conditions) counts[c.status]++;
+
+  for (const c of gate.conditions) {
+    counts[c.status]++;
+  }
+
   const newIssues = report.issues.filter((i) => i.isNew);
   const scoped = isNew ? newIssues : report.issues;
   const nq = isNew ? "&new=1" : "";
@@ -109,6 +143,7 @@ export function Overview({
       <div>
         {gate.conditions.map((c, i) => {
           const meta = METRIC[c.metric as GateMetric];
+
           return (
             <div key={i} className={cx("cond", c.status)}>
               <div>
@@ -224,6 +259,7 @@ export function Overview({
   const mai = m.ratings.maintainability;
   const maybeLink = (q: string, text: string) => {
     const href = issuesLink(q);
+
     return href ? (
       <Link className="link" href={href}>
         {text}
@@ -326,19 +362,19 @@ export function Overview({
           The configuration sets <code>duplication.enabled</code> to false, so this analysis did not look for duplicated blocks. Remove it to measure them.
         </Empty>
       ) : (
-      <div className="card-bd grid justify-items-center gap-3 text-center">
-        <Ring pct={dupDensity} size={108} stroke={7} color="var(--dup)" center={<><b>{dupDensity.toFixed(1)}%</b><small>duplicated</small></>} label={`Duplicated lines ${dupDensity}%`} />
-        <div className="text-[13px] text-muted">
-          {fInt(dupLines)} lines{!isNew && ` · ${fInt(o.duplication.duplicatedBlocks)} blocks · ${fInt(o.duplication.duplicatedFiles)} files`}
+        <div className="card-bd grid justify-items-center gap-3 text-center">
+          <Ring pct={dupDensity} size={108} stroke={7} color="var(--dup)" center={<><b>{dupDensity.toFixed(1)}%</b><small>duplicated</small></>} label={`Duplicated lines ${dupDensity}%`} />
+          <div className="text-[13px] text-muted">
+            {fInt(dupLines)} lines{!isNew && ` · ${fInt(o.duplication.duplicatedBlocks)} blocks · ${fInt(o.duplication.duplicatedFiles)} files`}
+          </div>
+          {dupLines === 0 ? <StatusBadge status="passed" label="No duplicated blocks" /> : null}
+          {dupLines === 0 && !isNew && dupParams ? (
+            <p className="text-[12.5px] text-faint">
+              No block of at least {fInt(dupParams.minTokens)} tokens and {fInt(dupParams.minLines)} lines repeats in the {fInt(o.files)} source {o.files === 1 ? "file" : "files"} ({fInt(o.ncloc)} lines of code)
+              {testFiles > 0 ? `; the ${fInt(testFiles)} test ${testFiles === 1 ? "file is" : "files are"} not compared` : ""}. Smaller blocks count with a lower <code>duplication.minTokens</code>.
+            </p>
+          ) : null}
         </div>
-        {dupLines === 0 ? <StatusBadge status="passed" label="No duplicated blocks" /> : null}
-        {dupLines === 0 && !isNew && dupParams ? (
-          <p className="text-[12.5px] text-faint">
-            No block of at least {fInt(dupParams.minTokens)} tokens and {fInt(dupParams.minLines)} lines repeats in the {fInt(o.files)} source {o.files === 1 ? "file" : "files"} ({fInt(o.ncloc)} lines of code)
-            {testFiles > 0 ? `; the ${fInt(testFiles)} test ${testFiles === 1 ? "file is" : "files are"} not compared` : ""}. Smaller blocks count with a lower <code>duplication.minTokens</code>.
-          </p>
-        ) : null}
-      </div>
       )}
     </div>
   );
@@ -420,6 +456,7 @@ export function Overview({
             total={m.issues.total}
             rows={ISSUE_TYPES.map((t) => {
               const Icon = TYPE_ICON[t];
+
               return { key: t, label: <><Icon aria-hidden strokeWidth={1.75} className={`ty-${t}`} />{TYPE_LABEL[t].plural}</>, text: TYPE_LABEL[t].plural, value: m.issues[TYPE_COUNT_KEY[t]], color: TYPE_COLOR[t] };
             })}
           />
@@ -431,6 +468,7 @@ export function Overview({
             total={m.issues.total}
             rows={SEVERITIES.map((s) => {
               const Icon = SEVERITY_ICON[s];
+
               return { key: s, label: <><Icon aria-hidden strokeWidth={1.75} className={`sev-${s}`} />{SEVERITY_LABEL[s]}</>, text: SEVERITY_LABEL[s], value: m.issues[s], color: SEVERITY_COLOR[s] };
             })}
           />
@@ -527,6 +565,7 @@ export function Overview({
                 </div>
               </>
             );
+
             return <li key={`${h.path}:${h.startLine}:${i}`}>{links.file ? <Link href={links.file(h.path, h.startLine)}>{body}</Link> : <a>{body}</a>}</li>;
           })}
         </ul>
@@ -567,13 +606,20 @@ export function Overview({
   );
 
   const langs = new Map<string, { ncloc: number; files: number }>();
+
   for (const f of report.files) {
-    if (f.test) continue; // test code is shown on its own line
+    if (f.test) {
+      // test code is shown on its own line
+      continue;
+    }
+
     const l = langs.get(f.language) ?? { ncloc: 0, files: 0 };
+
     l.ncloc += f.measures.ncloc;
     l.files++;
     langs.set(f.language, l);
   }
+
   const diags = report.diagnostics;
   const infoCard = (
     <div className="card">
@@ -720,6 +766,7 @@ function CoverageBar({ label, pct, detail }: { label: string; pct: number | null
 
 function DebtBands({ ratio }: { ratio: number }) {
   const pos = debtBandPosition(ratio);
+
   return (
     <div className="relative mt-3.5" role="img" aria-label={`Debt ratio ${ratio}% on the A to E bands`}>
       <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-[3px]">
@@ -750,16 +797,23 @@ const MISSING_TITLE: Record<MissingData["reason"], { tests: string; coverage: st
 };
 
 function missingTitle(kind: "tests" | "coverage", data: MissingData | undefined): string {
-  if (data) return MISSING_TITLE[data.reason][kind];
+  if (data) {
+    return MISSING_TITLE[data.reason][kind];
+  }
+
   return kind === "tests" ? "No test reports in this analysis" : "No coverage report";
 }
 
 /** Why a measure has no data and how to get it, from the report; `children` for reports written before it said so. */
 function MissingDataHint({ data, children }: { data: MissingData | undefined; children: ReactNode }) {
-  if (!data) return <>{children}</>;
+  if (!data) {
+    return <>{children}</>;
+  }
+
   const command = data.runner?.command;
   const fix = data.fix ?? "";
   const at = command ? fix.indexOf(command) : -1;
+
   return (
     <>
       {data.message}

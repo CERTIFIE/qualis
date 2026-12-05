@@ -20,7 +20,11 @@ const DialogsContext = createContext<DialogsApi | null>(null);
 
 export function useDialogs(): DialogsApi {
   const api = useContext(DialogsContext);
-  if (!api) throw new Error("useDialogs outside DialogsProvider");
+
+  if (!api) {
+    throw new Error("useDialogs outside DialogsProvider");
+  }
+
   return api;
 }
 
@@ -34,6 +38,7 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
     timer.current = setTimeout(() => setToast(null), 3200);
   }, []);
   const api = useMemo<DialogsApi>(() => ({ openImport: () => setOpen("import"), openRead: () => setOpen("read"), notify }), [notify]);
+
   return (
     <DialogsContext.Provider value={api}>
       {children}
@@ -50,6 +55,7 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
 
 export function ImportButton({ primary }: { primary?: boolean }) {
   const { openImport } = useDialogs();
+
   return (
     <button type="button" className={`btn${primary ? " primary" : ""}`} onClick={openImport} aria-haspopup="dialog" aria-label="Import project">
       <Folder aria-hidden />
@@ -60,6 +66,7 @@ export function ImportButton({ primary }: { primary?: boolean }) {
 
 export function ReadButton({ primary }: { primary?: boolean }) {
   const { openRead } = useDialogs();
+
   return (
     <button type="button" className={`btn${primary ? " primary" : ""}`} onClick={openRead} aria-haspopup="dialog" aria-label="Read analysis">
       <FileUpload aria-hidden />
@@ -95,16 +102,16 @@ interface Discovered {
 
 type BrowseResponse =
   | {
-      root: string;
-      path: string;
-      parent: string | null;
-      crumbs: Array<{ name: string; path: string }>;
-      entries: BrowseEntry[];
-      status: FolderStatus;
-      solution: { id: string; name: string; projects: string[] } | null;
-      discovered: Discovered[];
-      error?: undefined;
-    }
+    root: string;
+    path: string;
+    parent: string | null;
+    crumbs: Array<{ name: string; path: string }>;
+    entries: BrowseEntry[];
+    status: FolderStatus;
+    solution: { id: string; name: string; projects: string[] } | null;
+    discovered: Discovered[];
+    error?: undefined;
+  }
   | { root: string; error: "outside" | "not-found" | "not-a-folder" | "root-missing" };
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -131,27 +138,40 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   // A new folder: every project found below it is picked, the solution is named after the folder; a folder analysed
   // as a solution picks its members and takes its name.
   useEffect(() => {
-    if (!current) return;
+    if (!current) {
+      return;
+    }
+
     const analysed = current.status?.solutionAnalysis;
     const members = analysed ? new Set(analysed.members) : null;
+
     setPicked(new Set(current.discovered.filter((d) => !members || members.has(d.rel)).map((d) => d.path)));
     setSolutionName(analysed?.name ?? current.path.split(/[\\/]/).pop() ?? "");
   }, [current]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
+
     let cancelled = false;
+
     void fetch(`/api/browse?path=${encodeURIComponent(path)}`)
       .then((r) => r.json() as Promise<BrowseResponse>)
       .then((res) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
+
         setData(res);
+
         if (!res.error) {
           setCurrent(res);
           setInput(res.path);
         }
       })
       .catch(() => !cancelled && setFailure("The server could not list this folder."));
+
     return () => {
       cancelled = true;
     };
@@ -167,11 +187,16 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   const name = shown ? shown.path.split(/[\\/]/).pop() : "";
 
   const doImport = async () => {
-    if (!shown) return;
+    if (!shown) {
+      return;
+    }
+
     setBusy(true);
     const res = await fetch("/api/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: shown.path }) });
     const result = (await res.json()) as ImportResult | { status: string };
+
     setBusy(false);
+
     if ("key" in result && (result.status === "imported" || result.status === "linked" || result.status === "already")) {
       onClose();
       notify(result.status === "linked" ? `Linked ${shown.path} to ${result.name}.` : result.status === "already" ? `${result.name} is already imported.` : `Imported ${result.name}.`);
@@ -187,14 +212,20 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   const offerSolution = !!shown && !error && !failure && !shown.solution && (!status?.imported || !!status?.solutionAnalysis) && subProjects.length > 0;
 
   const doImportSolution = async () => {
-    if (!shown) return;
+    if (!shown) {
+      return;
+    }
+
     setBusy(true);
     const res = await fetch("/api/solutions/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: shown.path, name: solutionName, include: [...picked] }) });
     const result = (await res.json()) as { status: string; id?: string; name?: string; projects?: number; skipped?: Array<{ path: string; reason: string }> };
+
     setBusy(false);
+
     if (result.id) {
       onClose();
       const skipped = result.skipped?.length ? ` ${plural(result.skipped.length, "folder was", "folders were")} skipped (${result.skipped.map((x) => x.reason).join("; ")}).` : "";
+
       notify(`Imported ${result.name}: a solution with ${plural(result.projects ?? 0, "project", "projects")}.${skipped}`);
       router.push(`/s/${encodeURIComponent(result.id)}`);
       router.refresh();
@@ -204,17 +235,22 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
   };
 
   let note: ReactNode = null;
-  if (error === "outside") note = <Banner warn>Outside the browse root. Only folders under <code>{data?.root}</code> can be imported.</Banner>;
-  else if (error === "not-found" || error === "not-a-folder") note = <Banner warn><b>Folder not found:</b> <code>{path}</code></Banner>;
-  else if (error === "root-missing") note = <Banner warn>The browse root <code>{data?.root}</code> does not exist. Set <code>QUALIS_BROWSE_ROOT</code> or mount a folder there.</Banner>;
-  else if (failure) note = <Banner warn>{failure}</Banner>;
-  else if (shown?.solution)
+
+  if (error === "outside") {
+    note = <Banner warn>Outside the browse root. Only folders under <code>{data?.root}</code> can be imported.</Banner>;
+  } else if (error === "not-found" || error === "not-a-folder") {
+    note = <Banner warn><b>Folder not found:</b> <code>{path}</code></Banner>;
+  } else if (error === "root-missing") {
+    note = <Banner warn>The browse root <code>{data?.root}</code> does not exist. Set <code>QUALIS_BROWSE_ROOT</code> or mount a folder there.</Banner>;
+  } else if (failure) {
+    note = <Banner warn>{failure}</Banner>;
+  } else if (shown?.solution) {
     note = (
       <Banner>
         Already imported as the solution <b>{shown.solution.name}</b> ({plural(shown.solution.projects.length, "project", "projects")}). Use <b>Look for new projects</b> in its menu to add projects that appeared here.
       </Banner>
     );
-  else if (offerSolution)
+  } else if (offerSolution) {
     note = (
       <>
         {status?.solutionAnalysis ? (
@@ -249,8 +285,13 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
                   checked={picked.has(d.path)}
                   onChange={(e) => {
                     const next = new Set(picked);
-                    if (e.target.checked) next.add(d.path);
-                    else next.delete(d.path);
+
+                    if (e.target.checked) {
+                      next.add(d.path);
+                    } else {
+                      next.delete(d.path);
+                    }
+
                     setPicked(next);
                   }}
                 />
@@ -272,33 +313,36 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
         </div>
       </>
     );
-  else if (status?.imported) note = <Banner>Already imported as <b>{status.imported.name}</b>. Qualis re-reads its <code>.qualis</code> folder on every visit.</Banner>;
-  else if (status?.qualis && status.conflict) note = <Banner warn>A project with the key <code>{status.conflict.key}</code> already reads <code>{status.conflict.folder}</code>. Remove it first to import this folder.</Banner>;
-  else if (status?.qualis && status.linkTo)
+  } else if (status?.imported) {
+    note = <Banner>Already imported as <b>{status.imported.name}</b>. Qualis re-reads its <code>.qualis</code> folder on every visit.</Banner>;
+  } else if (status?.qualis && status.conflict) {
+    note = <Banner warn>A project with the key <code>{status.conflict.key}</code> already reads <code>{status.conflict.folder}</code>. Remove it first to import this folder.</Banner>;
+  } else if (status?.qualis && status.linkTo) {
     note = (
       <Banner ok>
         <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest?.name ?? status.linkTo.name}</b> (<code>{status.linkTo.key}</code>). A project with this key already exists with{" "}
         {plural(status.linkTo.uploads, "uploaded analysis", "uploaded analyses")}: the folder is linked to it and the history becomes the union, deduplicated by analysis id.
       </Banner>
     );
-  else if (status?.qualis && status.latest)
+  } else if (status?.qualis && status.latest) {
     note = (
       <Banner ok>
         <b>.qualis found</b> · {plural(status.qualis.analyses, "analysis", "analyses")} of <b>{status.latest.name}</b> (<code>{status.latest.key}</code>), latest {fDate(status.latest.finishedAt)}.
       </Banner>
     );
-  else if (status?.qualis)
+  } else if (status?.qualis) {
     note = (
       <Banner>
         <b>.qualis found, but without a valid report.</b> You can import the folder now; analyses appear as soon as <code>qualis analyze</code> writes <code>.qualis/report.json</code>.
       </Banner>
     );
-  else if (shown)
+  } else if (shown) {
     note = (
       <Banner warn>
         <b>No .qualis folder here.</b> Choose a project folder{shown.entries.length ? " below" : ""}, or run <code>qualis analyze</code> in this folder first.
       </Banner>
     );
+  }
 
   const canImport = !!shown && !error && !failure && !!status?.qualis && !status.imported && !status.conflict;
   const primary = shown?.solution ? (
@@ -461,6 +505,7 @@ function ImportDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () 
 
 function Banner({ children, warn, ok }: { children: ReactNode; warn?: boolean; ok?: boolean }) {
   const Icon = warn ? TriangleAlert : ok ? Check : Info;
+
   return (
     <div className={`note${warn ? " warn" : ""}`} role={warn ? "alert" : undefined}>
       <Icon aria-hidden />
@@ -489,23 +534,33 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
   }, [open]);
 
   const check = async (f: File | undefined) => {
-    if (!f) return;
+    if (!f) {
+      return;
+    }
+
     setFile(f);
     setStep("checking");
+
     try {
       const res = await fetch("/api/uploads?dryRun=1", { method: "POST", headers: { "Content-Type": "application/json" }, body: f });
+
       setPreview((await res.json()) as UploadPreview);
     } catch {
       setPreview({ status: "invalid", errors: ["The server could not read the file."] });
     }
+
     setStep("result");
   };
 
   const save = async () => {
-    if (!file) return;
+    if (!file) {
+      return;
+    }
+
     setStep("saving");
     const res = await fetch("/api/uploads", { method: "POST", headers: { "Content-Type": "application/json" }, body: file });
     const result = (await res.json()) as UploadPreview;
+
     if (result.status === "adds" || result.status === "creates") {
       onClose();
       notify(result.status === "creates" ? `Created ${result.name} with 1 uploaded analysis.` : `Added the analysis to ${result.name}.`);
@@ -573,6 +628,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
       </button>
     </>
   );
+
   if (step === "checking" || step === "saving") {
     body = (
       <div className="empty">
@@ -628,6 +684,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
             </div>
           </div>
         );
+
       body = (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3.5">
           <Banner ok>

@@ -9,12 +9,17 @@ type Params = { params: Promise<{ slug?: string[] }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const page = await docsPage((await params).slug);
+
   return page ? { title: page.title, description: page.description } : { title: "Documentation" };
 }
 
 export default async function DocsRoute({ params }: Params) {
   const page = await docsPage((await params).slug);
-  if (!page) notFound();
+
+  if (!page) {
+    notFound();
+  }
+
   return (
     // Keyed by page: each page enters with the same short fade (globals.css, .docs-page).
     <div key={page.slug} className={`docs-page${page.wide ? " wide" : ""}${page.toc.length ? "" : " no-toc"}`}>

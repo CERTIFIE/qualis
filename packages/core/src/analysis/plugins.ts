@@ -32,28 +32,39 @@ export const inScope = (rule: ActiveRule, test: boolean) => rule.scope === "all"
 /** Assigns each discovered file to the language plugin of its extension (the longest that matches). */
 function assignFiles(ctx: RunContext, languagePlugins: PluginHandle[], files: DiscoveredFile[]): Map<PluginHandle, PluginFile[]> {
   const byExtension = new Map<string, { plugin: PluginHandle; language: string }>();
+
   for (const plugin of languagePlugins) {
     for (const language of plugin.manifest.languages) {
       for (const ext of language.extensions) {
         const existing = byExtension.get(ext);
+
         if (existing) {
           ctx.diag("warning", "core", `Extension ${ext} is claimed by ${existing.plugin.manifest.id} and ${plugin.manifest.id}; using ${existing.plugin.manifest.id}`);
           continue;
         }
+
         byExtension.set(ext, { plugin, language: language.id });
       }
     }
   }
+
   const assigned = new Map<PluginHandle, PluginFile[]>();
+
   for (const f of files) {
     const lower = f.path.toLowerCase();
     const ext = [...byExtension.keys()].filter((e) => lower.endsWith(e)).sort((a, b) => b.length - a.length)[0];
-    if (!ext) continue;
+
+    if (!ext) {
+      continue;
+    }
+
     const target = byExtension.get(ext)!;
     const list = assigned.get(target.plugin) ?? [];
+
     list.push({ path: f.path, absolutePath: f.absolutePath, language: target.language });
     assigned.set(target.plugin, list);
   }
+
   return assigned;
 }
 
@@ -68,9 +79,13 @@ async function prepareRulePacks(
   enabledRulesOf: (pluginId: string) => { id: string; params: ActiveRule["paramValues"] }[],
 ): Promise<Set<PluginHandle>> {
   const prepared = new Set<PluginHandle>();
+
   await Promise.all(
     [...packFiles].map(async ([pack, files]) => {
-      if (files.length === 0) return;
+      if (files.length === 0) {
+        return;
+      }
+
       try {
         await pack.prepare(ctx.baseDir, files, enabledRulesOf(pack.manifest.id), ctx.pluginLog(pack.manifest.id));
         prepared.add(pack);
@@ -80,21 +95,37 @@ async function prepareRulePacks(
     }),
   );
   const superseded = new Map<string, string>();
+
   for (const rule of rules.active.values()) {
     const pack = [...packFiles.keys()].find((p) => p.manifest.id === rule.plugin);
-    if (!pack || !prepared.has(pack)) continue;
+
+    if (!pack || !prepared.has(pack)) {
+      continue;
+    }
+
     for (const id of rule.supersedes ?? []) {
       // An explicit setting in the configuration keeps the rule.
-      if (rules.active.has(id) && ctx.config.rules[id] === undefined) superseded.set(id, rule.id);
+      if (rules.active.has(id) && ctx.config.rules[id] === undefined) {
+        superseded.set(id, rule.id);
+      }
     }
   }
+
   for (const [id, by] of superseded) {
     rules.active.delete(id);
     ctx.diag("info", "core", `Rule ${id} is superseded by ${by}`);
   }
+
   for (const pack of packFiles.keys()) {
-    if (!prepared.has(pack)) for (const r of [...rules.active.values()]) if (r.plugin === pack.manifest.id) rules.active.delete(r.id);
+    if (!prepared.has(pack)) {
+      for (const r of [...rules.active.values()]) {
+        if (r.plugin === pack.manifest.id) {
+          rules.active.delete(r.id);
+        }
+      }
+    }
   }
+
   return prepared;
 }
 
@@ -105,23 +136,34 @@ export async function runPlugins(ctx: RunContext, plugins: PluginHandle[]): Prom
   const rulePacks = plugins.filter((p) => kindOf(p.manifest) === "rule-pack");
 
   const rules = resolveRules(plugins.map((p) => p.manifest), config.rules);
-  for (const warning of rules.warnings) diag("warning", "core", warning);
+
+  for (const warning of rules.warnings) {
+    diag("warning", "core", warning);
+  }
+
   const ruleExcluded = new Map([...rules.excludes].map(([id, patterns]) => [id, matcher(patterns)]));
 
   const discovered = await discoverFiles(baseDir, config);
+
   for (const s of discovered.skipped) {
-    if (s.outside) diag("warning", "security", `Not analysed: ${s.reason}. Its content is kept out of the report; check why the repository links there.`, s.path);
-    else diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    if (s.outside) {
+      diag("warning", "security", `Not analysed: ${s.reason}. Its content is kept out of the report; check why the repository links there.`, s.path);
+    } else {
+      diag("info", "core", `Skipped: ${s.reason}`, s.path);
+    }
   }
+
   const assigned = assignFiles(ctx, languagePlugins, discovered.files);
   const allFiles = [...assigned.values()].flat();
   const packFiles = new Map(
     rulePacks.map((pack) => {
       const languages = new Set(pack.manifest.languages.map((l) => l.id));
+
       return [pack, allFiles.filter((f) => languages.has(f.language))] as const;
     }),
   );
   const total = allFiles.length + [...packFiles.values()].reduce((s, l) => s + l.length, 0);
+
   ctx.progress({ type: "files-discovered", total });
 
   const enabledRulesOf = (pluginId: string) =>
@@ -129,7 +171,11 @@ export async function runPlugins(ctx: RunContext, plugins: PluginHandle[]): Prom
   const contents = new Map<string, Promise<string>>();
   const contentOf = (file: PluginFile) => {
     let content = contents.get(file.path);
-    if (!content) contents.set(file.path, (content = readFile(file.absolutePath, "utf8").then(stripBom)));
+
+    if (!content) {
+      contents.set(file.path, (content = readFile(file.absolutePath, "utf8").then(stripBom)));
+    }
+
     return content;
   };
   let done = 0;
@@ -142,16 +188,23 @@ export async function runPlugins(ctx: RunContext, plugins: PluginHandle[]): Prom
   const packWork = [...packFiles].filter(([pack]) => preparedPacks.has(pack)).map(async ([pack, files]) => {
     const pluginId = pack.manifest.id;
     const enabled = enabledRulesOf(pluginId);
+
     for (const file of files) {
       try {
         const result = await pack.analyzeFile({ file, content: await contentOf(file), rules: enabled });
-        for (const d of result.diagnostics ?? []) diag(d.level, pluginId, d.message, file.path);
+
+        for (const d of result.diagnostics ?? []) {
+          diag(d.level, pluginId, d.message, file.path);
+        }
+
         const list = packIssues.get(file.path) ?? [];
+
         list.push({ plugin: pluginId, issues: result.issues });
         packIssues.set(file.path, list);
       } catch (error) {
         diag("error", pluginId, `analysis failed: ${(error as Error).message}`, file.path);
       }
+
       analysed(file);
     }
   });
@@ -162,27 +215,40 @@ export async function runPlugins(ctx: RunContext, plugins: PluginHandle[]): Prom
   const languageWork = [...assigned].map(async ([plugin, files]) => {
     const pluginId = plugin.manifest.id;
     const enabled = enabledRulesOf(pluginId);
+
     try {
       await plugin.prepare(baseDir, files, enabled, ctx.pluginLog(pluginId));
     } catch (error) {
       // Every file of the plugin is then missing from the analysis: each one is named, none disappears silently.
       diag("error", pluginId, `prepare failed, ${files.length} file(s) not analysed: ${(error as Error).message}`);
-      for (const file of files) failed.add(file.path);
+
+      for (const file of files) {
+        failed.add(file.path);
+      }
+
       return;
     }
+
     for (const file of files) {
       try {
         const content = await contentOf(file);
         const analysis = (await plugin.analyzeFile({ file, content, rules: enabled })) as FileAnalysis;
-        for (const d of analysis.diagnostics ?? []) diag(d.level, pluginId, d.message, file.path);
+
+        for (const d of analysis.diagnostics ?? []) {
+          diag(d.level, pluginId, d.message, file.path);
+        }
+
         results.push({ file, plugin: pluginId, content, analysis });
       } catch (error) {
         diag("error", pluginId, `analysis failed, the file is missing from the measures: ${(error as Error).message}`, file.path);
         failed.add(file.path);
       }
+
       analysed(file);
     }
   });
+
   await Promise.all([...languageWork, ...packWork]);
+
   return { rules, ruleExcluded, discovered: discovered.files, results, packIssues, failed };
 }

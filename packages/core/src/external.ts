@@ -62,7 +62,11 @@ export function maxLevel(a: ExternalLevel, b: ExternalLevel): ExternalLevel {
 
 /** Short lowercase name of a tool, used in rule ids. */
 export function toolSlug(tool: string): string {
-  if (/visual (c#|basic)|roslyn/i.test(tool)) return "roslyn"; // the name is localised: "Compilatore Microsoft (R) Visual C#"
+  if (/visual (c#|basic)|roslyn/i.test(tool)) {
+    // the name is localised: "Compilatore Microsoft (R) Visual C#"
+    return "roslyn";
+  }
+
   return tool.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z0-9]+|-+$/g, "") || "tool";
 }
 
@@ -77,22 +81,32 @@ function normalizeRange(startLine: unknown, startColumn: unknown, endLine: unkno
   const sc = int(startColumn, 1);
   const el = Math.max(int(endLine, sl), sl);
   let ec = int(endColumn, sc + 1);
-  if (el === sl && ec <= sc) ec = sc + 1;
+
+  if (el === sl && ec <= sc) {
+    ec = sc + 1;
+  }
+
   return { startLine: sl, startColumn: sc, endLine: el, endColumn: ec };
 }
 
 /** Resolves a path or URI of a report to a project-relative path; null when outside the project. */
 function projectPath(location: string, baseDir: string, roots: string[]): string | null {
   let absolute: string;
+
   try {
     absolute = location.startsWith("file:") ? fileURLToPath(location) : path.resolve(baseDir, decodeURIComponent(location));
   } catch {
     return null;
   }
+
   for (const root of roots) {
     const rel = relativeTo(root, absolute);
-    if (rel !== null) return rel;
+
+    if (rel !== null) {
+      return rel;
+    }
   }
+
   try {
     return relativeTo(roots[roots.length - 1]!, realpathSync(absolute));
   } catch {
@@ -103,36 +117,56 @@ function projectPath(location: string, baseDir: string, roots: string[]): string
 type Json = Record<string, any>;
 
 function eslintHelpUri(ruleId: string): string | undefined {
-  if (!ruleId.includes("/")) return `https://eslint.org/docs/latest/rules/${ruleId}`;
-  if (ruleId.startsWith("@typescript-eslint/")) return `https://typescript-eslint.io/rules/${ruleId.slice("@typescript-eslint/".length)}`;
+  if (!ruleId.includes("/")) {
+    return `https://eslint.org/docs/latest/rules/${ruleId}`;
+  }
+
+  if (ruleId.startsWith("@typescript-eslint/")) {
+    return `https://typescript-eslint.io/rules/${ruleId.slice("@typescript-eslint/".length)}`;
+  }
+
   return undefined;
 }
 
 function importEslint(data: Json[], report: string, baseDir: string, roots: string[], out: ExternalImport): void {
   let parseErrors = 0;
   const missing = new Set<string>();
+
   for (const file of data) {
-    if (typeof file?.filePath !== "string" || !Array.isArray(file.messages)) continue;
+    if (typeof file?.filePath !== "string" || !Array.isArray(file.messages)) {
+      continue;
+    }
+
     const rel = projectPath(file.filePath, baseDir, roots);
+
     for (const m of file.messages as Json[]) {
       if (!m.ruleId) {
-        if (m.fatal) parseErrors++;
+        if (m.fatal) {
+          parseErrors++;
+        }
+
         continue;
       }
+
       // An eslint-disable comment naming a rule the configuration does not load: a configuration problem, not an issue.
       if (/^Definition for rule '.+' was not found/.test(String(m.message))) {
         missing.add(m.ruleId);
         continue;
       }
+
       if (rel === null) {
         out.outside++;
         continue;
       }
+
       const id = externalRuleId("ESLint", m.ruleId);
+
       if (!out.rules.has(id)) {
         const helpUri = eslintHelpUri(m.ruleId);
+
         out.rules.set(id, { id, tool: "ESLint", ruleId: m.ruleId, name: m.ruleId, ...(helpUri && { helpUri }), security: /(^|\/)security\//.test(m.ruleId) });
       }
+
       out.findings.push({
         id,
         path: rel,
@@ -142,16 +176,27 @@ function importEslint(data: Json[], report: string, baseDir: string, roots: stri
       });
     }
   }
-  if (missing.size > 0) out.warnings.push(`${report}: comments name ESLint rules the configuration does not define (${[...missing].sort().join(", ")}); ignored`);
-  if (parseErrors > 0) out.warnings.push(`${report}: ESLint could not parse ${parseErrors} file(s); their issues are missing`);
+
+  if (missing.size > 0) {
+    out.warnings.push(`${report}: comments name ESLint rules the configuration does not define (${[...missing].sort().join(", ")}); ignored`);
+  }
+
+  if (parseErrors > 0) {
+    out.warnings.push(`${report}: ESLint could not parse ${parseErrors} file(s); their issues are missing`);
+  }
 }
 
 function sarifText(message: Json | undefined, rule: Json | undefined): string | undefined {
-  if (!message) return undefined;
+  if (!message) {
+    return undefined;
+  }
+
   let text: string | undefined = message.text ?? (message.id ? rule?.messageStrings?.[message.id]?.text : undefined);
+
   if (text && Array.isArray(message.arguments)) {
     text = text.replace(/\{(\d+)\}/g, (all, i) => (message.arguments[Number(i)] !== undefined ? String(message.arguments[Number(i)]) : all));
   }
+
   return text;
 }
 
@@ -169,6 +214,7 @@ function sarifV1Run(run: Json): Json {
     defaultConfiguration: r?.defaultLevel ? { level: r.defaultLevel } : undefined,
     properties: r?.properties,
   }));
+
   return {
     tool: { driver: { name: run.tool?.name, rules } },
     results: ((run.results ?? []) as Json[]).map((r) => ({
@@ -191,50 +237,96 @@ export function isCompiler(tool: string): boolean {
 
 function importSarif(data: Json, input: ExternalReportInput, baseDir: string, roots: string[], out: ExternalImport): void {
   const v1 = typeof data.version === "string" && data.version.startsWith("1.");
+
   for (const original of (data.runs ?? []) as Json[]) {
     const run = v1 ? sarifV1Run(original) : original;
     const driver: Json = run.tool?.driver ?? {};
     const tool = String(driver.name ?? "SARIF");
-    if (input.compilerOnly && !isCompiler(tool)) continue;
+
+    if (input.compilerOnly && !isCompiler(tool)) {
+      continue;
+    }
+
     const components: Json[] = [driver, ...((run.tool?.extensions ?? []) as Json[])];
     const byId = new Map<string, Json>();
-    for (const c of components) for (const r of (c.rules ?? []) as Json[]) if (r?.id && !byId.has(r.id)) byId.set(r.id, r);
+
+    for (const c of components) {
+      for (const r of (c.rules ?? []) as Json[]) {
+        if (r?.id && !byId.has(r.id)) {
+          byId.set(r.id, r);
+        }
+      }
+    }
+
     const bases = new Map<string, string>();
-    for (const [key, value] of Object.entries((run.originalUriBaseIds ?? {}) as Json)) if (typeof value?.uri === "string") bases.set(key, value.uri);
+
+    for (const [key, value] of Object.entries((run.originalUriBaseIds ?? {}) as Json)) {
+      if (typeof value?.uri === "string") {
+        bases.set(key, value.uri);
+      }
+    }
 
     for (const result of (run.results ?? []) as Json[]) {
-      if (result.kind && result.kind !== "fail" && result.kind !== "review" && result.kind !== "open") continue;
-      if (result.baselineState === "absent") continue;
-      if (Array.isArray(result.suppressions) && result.suppressions.some((s: Json) => !s.status || s.status === "accepted")) continue;
+      if (result.kind && result.kind !== "fail" && result.kind !== "review" && result.kind !== "open") {
+        continue;
+      }
+
+      if (result.baselineState === "absent") {
+        continue;
+      }
+
+      if (Array.isArray(result.suppressions) && result.suppressions.some((s: Json) => !s.status || s.status === "accepted")) {
+        continue;
+      }
+
       const component = components[result.rule?.toolComponent?.index ?? 0] ?? driver;
       const index = result.ruleIndex ?? result.rule?.index;
       const rule: Json | undefined =
         (typeof index === "number" ? component.rules?.[index] : undefined) ?? byId.get(result.ruleId ?? result.rule?.id);
       const ruleId: string | undefined = result.ruleId ?? result.rule?.id ?? rule?.id;
-      if (!ruleId) continue;
+
+      if (!ruleId) {
+        continue;
+      }
 
       const physical: Json | undefined = result.locations?.[0]?.physicalLocation;
       let artifact: Json | undefined = physical?.artifactLocation;
-      if (artifact && artifact.uri === undefined && typeof artifact.index === "number") artifact = run.artifacts?.[artifact.index]?.location;
-      if (typeof artifact?.uri !== "string") continue; // project-level finding: no file to attach it to
+
+      if (artifact && artifact.uri === undefined && typeof artifact.index === "number") {
+        artifact = run.artifacts?.[artifact.index]?.location;
+      }
+
+      if (typeof artifact?.uri !== "string") {
+        // project-level finding: no file to attach it to
+        continue;
+      }
+
       let uri: string = artifact.uri;
       const base = artifact.uriBaseId ? bases.get(artifact.uriBaseId) : undefined;
-      if (base && !/^[a-z]+:/i.test(uri)) uri = new URL(uri, base.endsWith("/") ? base : base + "/").href;
+
+      if (base && !/^[a-z]+:/i.test(uri)) {
+        uri = new URL(uri, base.endsWith("/") ? base : base + "/").href;
+      }
+
       const rel = projectPath(uri, baseDir, roots);
+
       if (rel === null) {
         out.outside++;
         continue;
       }
+
       if (input.accept && !input.accept(rel)) {
         out.otherProject++;
         continue;
       }
 
       const id = externalRuleId(tool, ruleId);
+
       if (!out.rules.has(id)) {
         const tags: unknown[] = Array.isArray(rule?.properties?.tags) ? rule.properties.tags : [];
         const helpUri: string | undefined = rule?.helpUri ?? rule?.help?.uri;
         const description = rule?.fullDescription?.text ?? rule?.shortDescription?.text;
+
         out.rules.set(id, {
           id,
           tool,
@@ -245,8 +337,10 @@ function importSarif(data: Json, input: ExternalReportInput, baseDir: string, ro
           security: tags.some((t) => String(t).toLowerCase() === "security") || rule?.properties?.["security-severity"] !== undefined,
         });
       }
+
       const region: Json = physical?.region ?? {};
       const level: ExternalLevel = result.level ?? rule?.defaultConfiguration?.level ?? "warning";
+
       out.findings.push({
         id,
         path: rel,
@@ -262,26 +356,38 @@ function importSarif(data: Json, input: ExternalReportInput, baseDir: string, ro
 export async function importExternalIssues(reports: (string | ExternalReportInput)[], baseDir: string): Promise<ExternalImport> {
   const out: ExternalImport = { findings: [], rules: new Map(), outside: 0, otherProject: 0, warnings: [] };
   const roots = [baseDir];
+
   try {
     const real = realpathSync(baseDir);
-    if (real !== baseDir) roots.push(real);
+
+    if (real !== baseDir) {
+      roots.push(real);
+    }
   } catch {
     // baseDir exists: it was analysed
   }
+
   for (const report of reports) {
     const input = typeof report === "string" ? { file: report } : report;
     const file = input.file;
     const name = relativeTo(baseDir, file) ?? file;
     let data: unknown;
+
     try {
       data = JSON.parse((await readFile(file, "utf8")).replace(/^﻿/, ""));
     } catch (error) {
       out.warnings.push(`${name}: not a JSON report (${(error as Error).message})`);
       continue;
     }
-    if (Array.isArray(data)) importEslint(data as Json[], name, baseDir, roots, out);
-    else if (data && typeof data === "object" && Array.isArray((data as Json).runs)) importSarif(data as Json, input, baseDir, roots, out);
-    else out.warnings.push(`${name}: neither a SARIF nor an ESLint JSON report`);
+
+    if (Array.isArray(data)) {
+      importEslint(data as Json[], name, baseDir, roots, out);
+    } else if (data && typeof data === "object" && Array.isArray((data as Json).runs)) {
+      importSarif(data as Json, input, baseDir, roots, out);
+    } else {
+      out.warnings.push(`${name}: neither a SARIF nor an ESLint JSON report`);
+    }
   }
+
   return out;
 }

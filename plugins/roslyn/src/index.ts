@@ -24,11 +24,22 @@ const VERSION: string = (JSON.parse(readFileSync(new URL("../package.json", impo
 
 /** Why the helper cannot run here, or undefined when it can. */
 export function unavailableReason(): string | undefined {
-  if (!existsSync(HELPER)) return "the .NET helper is not built (run `pnpm --filter @qualis/plugin-roslyn build:dotnet`)";
+  if (!existsSync(HELPER)) {
+    return "the .NET helper is not built (run `pnpm --filter @qualis/plugin-roslyn build:dotnet`)";
+  }
+
   const runtimes = spawnSync("dotnet", ["--list-runtimes"], { encoding: "utf8", cwd: HELPER_DIR });
-  if (runtimes.status !== 0) return "the `dotnet` command was not found";
+
+  if (runtimes.status !== 0) {
+    return "the `dotnet` command was not found";
+  }
+
   const majors = [...runtimes.stdout.matchAll(/^Microsoft\.NETCore\.App (\d+)\./gm)].map((m) => Number(m[1]));
-  if (!majors.some((m) => m >= DOTNET_MAJOR)) return `the .NET runtime ${DOTNET_MAJOR} or later is required (found ${majors.join(", ") || "none"})`;
+
+  if (!majors.some((m) => m >= DOTNET_MAJOR)) {
+    return `the .NET runtime ${DOTNET_MAJOR} or later is required (found ${majors.join(", ") || "none"})`;
+  }
+
   return undefined;
 }
 
@@ -39,8 +50,12 @@ export function unavailableReason(): string | undefined {
  */
 export default function createPlugin(context?: PluginFactoryContext): ProcessPluginDescriptor | RulePackPlugin {
   // A host that says nothing about trust (an older one) gets the safe answer.
-  if (!context?.trustProject) return unavailablePack(UNTRUSTED_REASON);
+  if (!context?.trustProject) {
+    return unavailablePack(UNTRUSTED_REASON);
+  }
+
   const reason = unavailableReason();
+
   return reason ? unavailablePack(reason) : { command: "dotnet", args: [HELPER], cwd: HELPER_DIR };
 }
 

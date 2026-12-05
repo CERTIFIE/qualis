@@ -16,8 +16,13 @@ const UNSAFE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 /** `host[:port]` → host name, lowercase, IPv6 kept in brackets. */
 export function hostName(host: string): string {
   const h = host.trim().toLowerCase();
-  if (h.startsWith("[")) return h.slice(0, h.indexOf("]") + 1);
+
+  if (h.startsWith("[")) {
+    return h.slice(0, h.indexOf("]") + 1);
+  }
+
   const colon = h.indexOf(":");
+
   return colon === -1 ? h : h.slice(0, colon);
 }
 
@@ -30,13 +35,21 @@ const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
  * checks it).
  */
 export function hostAllowed(host: string | null, allowedHosts: string | undefined): boolean {
-  if (!host) return false;
+  if (!host) {
+    return false;
+  }
+
   const name = hostName(host);
-  if (LOOPBACK_NAMES.has(name) || IPV4.test(name) || name.startsWith("[")) return true;
+
+  if (LOOPBACK_NAMES.has(name) || IPV4.test(name) || name.startsWith("[")) {
+    return true;
+  }
+
   const extra = (allowedHosts ?? "")
     .split(",")
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
+
   return extra.includes("*") || extra.includes(name) || extra.some((h) => hostName(h) === name);
 }
 
@@ -55,14 +68,17 @@ export function checkRequest(request: GuardRequest, allowedHosts: string | undef
       message: `Host "${request.host ?? ""}" is not allowed. To serve the Qualis UI under this name, set QUALIS_ALLOWED_HOSTS=${hostName(request.host ?? "") || "<name>"}.`,
     };
   }
+
   if (UNSAFE_METHODS.has(request.method.toUpperCase())) {
     if (request.origin !== null) {
       let originHost: string | null = null;
+
       try {
         originHost = new URL(request.origin).host.toLowerCase();
       } catch {
         // "null" (sandboxed frames, file: pages) and malformed origins are cross-site.
       }
+
       if (originHost !== request.host?.trim().toLowerCase()) {
         return { status: 403, message: "Cross-site request refused: changes come only from the Qualis UI itself." };
       }
@@ -70,5 +86,6 @@ export function checkRequest(request: GuardRequest, allowedHosts: string | undef
       return { status: 403, message: "Cross-site request refused: changes come only from the Qualis UI itself." };
     }
   }
+
   return null;
 }

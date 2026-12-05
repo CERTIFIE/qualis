@@ -36,20 +36,24 @@ the UI forgets everything when it stops, so the next start shows the project as 
 `;
 
 const [command, ...rest] = process.argv.slice(2);
+
 if (command === "--version" || command === "-V") {
   console.log(version);
   process.exit(0);
 }
+
 if (command === undefined || command === "help" || command === "--help" || command === "-h") {
   process.stdout.write(HELP);
   process.exit(0);
 }
+
 if (command !== "start") {
   process.stderr.write(`Unknown command "${command}".\n\n${HELP}`);
   process.exit(2);
 }
 
 let options;
+
 try {
   options = parseArgs({
     args: rest,
@@ -67,6 +71,7 @@ try {
   process.stderr.write(`${error.message}\n\n${HELP}`);
   process.exit(2);
 }
+
 const { values, positionals } = options;
 
 // Installed in a project (npm install --save-dev, then npx qualis-ui start): the UI shows that project as it is now.
@@ -75,25 +80,42 @@ const { values, positionals } = options;
 // imported projects in ~/.qualis-ui and browses the home folder. --data and --browse-root override both.
 const project = projectOf(root);
 const folder = path.resolve(positionals[0] ?? project ?? ".");
-if (!existsSync(folder)) fail(`${folder} does not exist.`);
+
+if (!existsSync(folder)) {
+  fail(`${folder} does not exist.`);
+}
+
 const home = os.homedir();
 const persistent = Boolean(values.data ?? process.env.QUALIS_DATA_DIR) || !project;
 const dataDir = persistent
   ? path.resolve(values.data ?? process.env.QUALIS_DATA_DIR ?? path.join(home, ".qualis-ui"))
   : mkdtempSync(path.join(os.tmpdir(), "qualis-ui-"));
+
 if (!persistent) {
   const cleanup = () => rmSync(dataDir, { recursive: true, force: true });
+
   process.on("exit", cleanup);
-  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => process.exit(0));
+
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+    process.on(signal, () => process.exit(0));
+  }
 }
+
 // The UI imports only folders inside the browse root, and never the root itself as a solution: the home folder, or
 // the folder's parent when it is outside it.
 const browseRoot = path.resolve(values["browse-root"] ?? process.env.QUALIS_BROWSE_ROOT ?? (inside(home, folder) && folder !== home ? home : path.dirname(folder)));
 const host = values.host ?? "127.0.0.1";
 const requested = values.port ?? process.env.PORT;
-if (requested !== undefined && !/^\d+$/.test(requested)) fail(`--port must be a number, not "${requested}".`);
+
+if (requested !== undefined && !/^\d+$/.test(requested)) {
+  fail(`--port must be a number, not "${requested}".`);
+}
+
 const port = requested !== undefined ? Number(requested) : await freePort(host, 3000, 20);
-if (requested !== undefined && !(await isFree(host, port))) fail(`Port ${port} is already in use: choose another with --port.`);
+
+if (requested !== undefined && !(await isFree(host, port))) {
+  fail(`Port ${port} is already in use: choose another with --port.`);
+}
 
 mkdirSync(dataDir, { recursive: true });
 Object.assign(process.env, {
@@ -111,14 +133,22 @@ Object.assign(process.env, {
 await import(pathToFileURL(path.join(root, "server", "server.js")).href);
 
 const local = `http://${host === "0.0.0.0" || host === "::" ? "localhost" : host.includes(":") ? `[${host}]` : host}:${port}`;
+
 await waitForServer(local);
 let page = "/";
-if (!values["no-import"]) page = await importFolder(local, folder);
+
+if (!values["no-import"]) {
+  page = await importFolder(local, folder);
+}
+
 console.log(`\nQualis UI ${version}: ${local}${page === "/" ? "" : page}`);
 console.log(`  data: ${persistent ? dataDir : "temporary (installed in this project: nothing is kept after Ctrl+C)"}`);
 console.log(`  import from: ${browseRoot}`);
 console.log("  stop: Ctrl+C\n");
-if (values.open) openBrowser(`${local}${page}`);
+
+if (values.open) {
+  openBrowser(`${local}${page}`);
+}
 
 /**
  * Imports the folder as it was last analysed: as a project, or as a solution when its .qualis/solution.json is newer
@@ -127,33 +157,53 @@ if (values.open) openBrowser(`${local}${page}`);
 async function importFolder(base, dir) {
   if (dir === home && browseRoot === home) {
     console.log(`\n${dir} is the home folder: nothing imported. Use "Import project" in the UI.`);
+
     return "/";
   }
+
   const post = async (url, body) => {
     const response = await fetch(`${base}${url}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+
     return response.json().catch(() => ({}));
   };
+
   try {
     const isSolution = analysedAsSolution(dir);
     const project = isSolution ? { status: "solution" } : await post("/api/projects", { path: dir });
+
     if (project.status === "imported" || project.status === "linked" || project.status === "already") {
-      if (project.status !== "already") console.log(`\nImported project ${project.name} from ${dir}`);
+      if (project.status !== "already") {
+        console.log(`\nImported project ${project.name} from ${dir}`);
+      }
+
       return `/p/${encodeURIComponent(project.key)}`;
     }
+
     if (project.status === "conflict") {
       console.log(`\n${dir} has the analyses of project ${project.key}, already imported from ${project.folder}.`);
+
       return "/";
     }
+
     const solution = await post("/api/solutions/import", { path: dir });
+
     if (solution.status === "imported" || solution.status === "updated") {
-      if (solution.status === "imported") console.log(`\nImported ${solution.projects} project(s) of ${dir} as solution ${solution.name}`);
-      if (isSolution) await forgetRootProject(base, dir);
+      if (solution.status === "imported") {
+        console.log(`\nImported ${solution.projects} project(s) of ${dir} as solution ${solution.name}`);
+      }
+
+      if (isSolution) {
+        await forgetRootProject(base, dir);
+      }
+
       return `/s/${encodeURIComponent(solution.id)}`;
     }
+
     console.log(`\nNo analyses in ${dir}: run "qualis analyze" there, or import a project from the UI.`);
   } catch (error) {
     console.warn(`\n${dir} could not be imported: ${error.message}`);
   }
+
   return "/";
 }
 
@@ -168,6 +218,7 @@ function analysedAsSolution(dir) {
   };
   const solution = time("solution.json");
   const report = time("report.json");
+
   return solution !== null && (report === null || solution >= report);
 }
 
@@ -180,12 +231,17 @@ async function forgetRootProject(base, dir) {
   try {
     const projects = await (await fetch(`${base}/api/projects`)).json();
     const real = realpathSync(dir);
+
     for (const p of projects) {
-      if (!p.folder || p.solution || realpathSync(p.folder) !== real) continue;
+      if (!p.folder || p.solution || realpathSync(p.folder) !== real) {
+        continue;
+      }
+
       if (p.uploads > 0) {
         console.log(`Project ${p.name} was imported from this folder before it became a solution: remove it from its menu once you no longer need its analyses.`);
         continue;
       }
+
       await fetch(`${base}/api/projects/${encodeURIComponent(p.key)}`, { method: "DELETE" });
       console.log(`Removed project ${p.name} from the UI: this folder is now analysed as a solution.`);
     }
@@ -199,36 +255,54 @@ function projectOf(packageRoot) {
   const real = realpathSync(packageRoot);
   // The first node_modules: pnpm keeps the real files in <project>/node_modules/.pnpm/.../node_modules.
   const at = real.indexOf(`${path.sep}node_modules${path.sep}`);
-  if (at < 0) return null;
+
+  if (at < 0) {
+    return null;
+  }
+
   const owner = real.slice(0, at);
+
   // Not a project: the npx and pnpm dlx caches, the global folders of pnpm (global/<n>) and yarn (yarn/global), and a
   // global npm install (<prefix>/lib, which has no package.json).
-  if (/[\\/](_npx|dlx)[\\/]/.test(real) || /[\\/]global[\\/]\d+$/.test(owner) || /[\\/]yarn[\\/]global$/.test(owner)) return null;
+  if (/[\\/](_npx|dlx)[\\/]/.test(real) || /[\\/]global[\\/]\d+$/.test(owner) || /[\\/]yarn[\\/]global$/.test(owner)) {
+    return null;
+  }
+
   return existsSync(path.join(owner, "package.json")) ? owner : null;
 }
 
 async function waitForServer(base) {
   for (let i = 0; i < 300; i++) {
     try {
-      if ((await fetch(`${base}/api/health`)).ok) return;
+      if ((await fetch(`${base}/api/health`)).ok) {
+        return;
+      }
     } catch {
       // not listening yet
     }
+
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
+
   fail(`The server did not answer on ${base}.`);
 }
 
 function isFree(hostname, candidate) {
   return new Promise((resolve) => {
     const server = net.createServer();
+
     server.once("error", () => resolve(false));
     server.listen(candidate, hostname, () => server.close(() => resolve(true)));
   });
 }
 
 async function freePort(hostname, first, tries) {
-  for (let candidate = first; candidate < first + tries; candidate++) if (await isFree(hostname, candidate)) return candidate;
+  for (let candidate = first; candidate < first + tries; candidate++) {
+    if (await isFree(hostname, candidate)) {
+      return candidate;
+    }
+  }
+
   fail(`Ports ${first}-${first + tries - 1} are in use: choose one with --port.`);
 }
 
@@ -241,12 +315,14 @@ function inside(parent, child) {
     }
   };
   const relative = path.relative(real(parent), real(child));
+
   return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
 }
 
 function openBrowser(url) {
   const [cmd, args] =
     process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["cmd", ["/c", "start", "", url]] : ["xdg-open", [url]];
+
   spawn(cmd, args, { stdio: "ignore", detached: true }).on("error", () => {}).unref();
 }
 

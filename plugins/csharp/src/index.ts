@@ -24,6 +24,7 @@ let languagePromise: Promise<Language> | undefined;
 /** The grammar shipped in grammar/ (published package), or the one of the dev dependency. */
 function grammarPath(): string {
   const bundled = fileURLToPath(new URL("../grammar/tree-sitter-c_sharp.wasm", import.meta.url));
+
   return existsSync(bundled) ? bundled : require.resolve("tree-sitter-c-sharp/tree-sitter-c_sharp.wasm");
 }
 
@@ -31,19 +32,26 @@ function grammarPath(): string {
 function loadLanguage(): Promise<Language> {
   languagePromise ??= (async () => {
     await Parser.init();
+
     return Language.load(grammarPath());
   })();
+
   return languagePromise;
 }
 
 async function createPlugin(): Promise<LanguagePlugin> {
   const language = await loadLanguage();
   const parser = new Parser();
+
   parser.setLanguage(language);
 
   const analyzeFile = (request: AnalyzeFileRequest): FileAnalysis => {
     const tree = parser.parse(request.content);
-    if (!tree) throw new Error("tree-sitter could not parse the file");
+
+    if (!tree) {
+      throw new Error("tree-sitter could not parse the file");
+    }
+
     try {
       const lines = new LineIndex(request.content);
       const tokens = collectTokens(tree);
@@ -61,11 +69,19 @@ async function createPlugin(): Promise<LanguagePlugin> {
       };
 
       const diagnostics: NonNullable<FileAnalysis["diagnostics"]> = [];
+
       if (tree.rootNode.hasError) {
         let first: number | undefined;
+
         walk(tree.rootNode, (n) => {
-          if (first !== undefined) return false;
-          if (n.type === "ERROR" || n.isMissing) first = n.startPosition.row + 1;
+          if (first !== undefined) {
+            return false;
+          }
+
+          if (n.type === "ERROR" || n.isMissing) {
+            first = n.startPosition.row + 1;
+          }
+
           return n.hasError;
         });
         diagnostics.push({ level: "warning", message: `Syntax error near line ${first ?? "?"}; results for this file may be incomplete.` });
@@ -77,8 +93,10 @@ async function createPlugin(): Promise<LanguagePlugin> {
       const issues: PluginIssue[] = [];
       const constants = collectConstants(tree.rootNode);
       const contexts = new Map<Rule, RuleContext>();
+
       for (const rule of active) {
         const id = rule.definition.id;
+
         contexts.set(rule, {
           params: enabled.get(id) ?? {},
           constants,
@@ -89,13 +107,22 @@ async function createPlugin(): Promise<LanguagePlugin> {
           parser,
           report(target, message, options) {
             const range = "startLine" in target ? target : rangeOf(target);
-            if (suppressions.isSuppressed(id, range.startLine)) return;
+
+            if (suppressions.isSuppressed(id, range.startLine)) {
+              return;
+            }
+
             const issue: PluginIssue = { ruleId: id, message, range };
-            if (options?.effortMinutes !== undefined) issue.effortMinutes = options.effortMinutes;
+
+            if (options?.effortMinutes !== undefined) {
+              issue.effortMinutes = options.effortMinutes;
+            }
+
             issues.push(issue);
           },
         });
       }
+
       const run = (rule: Rule, fn: () => void) => {
         try {
           fn();
@@ -104,15 +131,27 @@ async function createPlugin(): Promise<LanguagePlugin> {
         }
       };
       const visitors = active.filter((r) => r.visit);
+
       if (visitors.length > 0) {
         walk(tree.rootNode, (node) => {
-          if (node.type === "comment") return false;
-          for (const rule of visitors) run(rule, () => rule.visit!(node, contexts.get(rule)!));
+          if (node.type === "comment") {
+            return false;
+          }
+
+          for (const rule of visitors) {
+            run(rule, () => rule.visit!(node, contexts.get(rule)!));
+          }
+
           return true;
         });
       }
+
       // Rule checks may re-parse snippets with the shared parser: run them last.
-      for (const rule of active) if (rule.check) run(rule, () => rule.check!(contexts.get(rule)!));
+      for (const rule of active) {
+        if (rule.check) {
+          run(rule, () => rule.check!(contexts.get(rule)!));
+        }
+      }
 
       return {
         issues,

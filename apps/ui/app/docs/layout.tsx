@@ -7,6 +7,7 @@ import { docsNav } from "@/lib/docs";
 /** The documentation inside the app: its sidebar next to the page (and the page's index). */
 export default async function DocsLayout({ children }: { children: ReactNode }) {
   const nav = await docsNav();
+
   if (!nav) {
     return (
       <div className="wrap pt-10">
@@ -18,6 +19,7 @@ export default async function DocsLayout({ children }: { children: ReactNode }) 
       </div>
     );
   }
+
   return (
     <div className="wrap docs">
       <DocsSidebar nav={nav} />

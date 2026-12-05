@@ -12,27 +12,37 @@ import { searchDocs, type DocsHit } from "@/lib/docs-search";
  */
 export function SiteHeader({ children }: { children: ReactNode }) {
   const [floating, setFloating] = useState(false);
+
   useEffect(() => {
     let on = false;
     let frame = 0;
     const update = () => {
       frame = 0;
       const next = on ? window.scrollY > 8 : window.scrollY > 24;
+
       if (next !== on) {
         on = next;
         setFloating(next);
       }
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
     };
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
+
+      if (frame) {
+        cancelAnimationFrame(frame);
+      }
     };
   }, []);
+
   return (
     <header className="hdr" data-floating={floating || undefined}>
       {children}
@@ -42,6 +52,7 @@ export function SiteHeader({ children }: { children: ReactNode }) {
 
 export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);
+
   return (
     <button
       type="button"
@@ -62,6 +73,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 function useProjectSlug(): string | null {
   const pathname = usePathname();
   const m = /^\/p\/([^/]+)/.exec(pathname);
+
   return m ? decodeURIComponent(m[1]!) : null;
 }
 
@@ -73,10 +85,13 @@ export function HeaderNav() {
   const nav = useRef<HTMLElement>(null);
   // The underline of the current tab slides to the next one instead of jumping.
   const [bar, setBar] = useState<{ left: number; width: number } | null>(null);
+
   useLayoutEffect(() => {
     const el = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+
     setBar(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
   }, [pathname, slug]);
+
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <Link href="/" aria-current={!onRules && !onDocs ? "page" : undefined}>
@@ -109,15 +124,19 @@ export function HeaderSearch() {
   const [index, setIndex] = useState<DocsHit[] | null>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = /input|textarea|select/i.test((document.activeElement as HTMLElement | null)?.tagName ?? "");
+
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         ref.current?.focus();
       }
     };
+
     window.addEventListener("keydown", onKey);
+
     return () => window.removeEventListener("keydown", onKey);
   }, []);
   useEffect(() => {
@@ -125,7 +144,10 @@ export function HeaderSearch() {
     setQuery("");
   }, [pathname]);
   const loadIndex = () => {
-    if (!onDocs || index) return;
+    if (!onDocs || index) {
+      return;
+    }
+
     fetch("/api/docs/search")
       .then((r) => (r.ok ? (r.json() as Promise<DocsHit[]>) : []))
       .then(setIndex)
@@ -137,6 +159,7 @@ export function HeaderSearch() {
     router.push(url);
   };
   const label = onDocs ? "Search docs" : slug ? "Search files" : "Search projects";
+
   return (
     <form
       className="search"
@@ -144,10 +167,15 @@ export function HeaderSearch() {
       onSubmit={(e) => {
         e.preventDefault();
         const q = query.trim();
+
         if (onDocs) {
-          if (hits[active]) go(hits[active].url);
+          if (hits[active]) {
+            go(hits[active].url);
+          }
+
           return;
         }
+
         router.push(slug ? `/p/${encodeURIComponent(slug)}/code?view=files&q=${encodeURIComponent(q)}` : `/?q=${encodeURIComponent(q)}`);
       }}
     >
@@ -173,7 +201,10 @@ export function HeaderSearch() {
           setOpen(true);
         }}
         onKeyDown={(e) => {
-          if (!onDocs || !hits.length) return;
+          if (!onDocs || !hits.length) {
+            return;
+          }
+
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
             setActive((a) => (a + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length);
@@ -206,7 +237,9 @@ export function ParamInput({ name, placeholder, className, reset = [] }: { name:
   const params = useSearchParams();
   const [value, setValue] = useState(params.get(name) ?? "");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   useEffect(() => setValue(params.get(name) ?? ""), [params, name]);
+
   return (
     <input
       className={className}
@@ -216,14 +249,24 @@ export function ParamInput({ name, placeholder, className, reset = [] }: { name:
       aria-label={placeholder}
       onChange={(e) => {
         const v = e.target.value;
+
         setValue(v);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => {
           const next = new URLSearchParams(params.toString());
-          if (v) next.set(name, v);
-          else next.delete(name);
-          for (const r of reset) next.delete(r);
+
+          if (v) {
+            next.set(name, v);
+          } else {
+            next.delete(name);
+          }
+
+          for (const r of reset) {
+            next.delete(r);
+          }
+
           const qs = next.toString();
+
           router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
         }, 200);
       }}
@@ -236,6 +279,7 @@ export function AnalysisSelect({ options, current }: { options: Array<{ id: stri
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+
   return (
     <label className="hidden gap-1 sm:grid">
       <span className="label text-[10px]">Analysis</span>
@@ -244,9 +288,15 @@ export function AnalysisSelect({ options, current }: { options: Array<{ id: stri
         className="h-9 w-full rounded-md border border-line bg-bg px-2.5 text-[13px] text-fg"
         onChange={(e) => {
           const next = new URLSearchParams(params.toString());
-          if (e.target.value === options[0]?.id) next.delete("a");
-          else next.set("a", e.target.value);
+
+          if (e.target.value === options[0]?.id) {
+            next.delete("a");
+          } else {
+            next.set("a", e.target.value);
+          }
+
           const qs = next.toString();
+
           router.push(qs ? `${pathname}?${qs}` : pathname);
         }}
       >
@@ -265,6 +315,7 @@ export function CodeFrame({ toolbar, legend, children, notes }: { toolbar: { iss
   const [cov, setCov] = useState(true);
   const [dup, setDup] = useState(true);
   const [iss, setIss] = useState(true);
+
   return (
     <div className="card">
       <div className="code-tools">
@@ -294,18 +345,26 @@ export function CodeFrame({ toolbar, legend, children, notes }: { toolbar: { iss
 export function ScrollToLine({ line }: { line: number }) {
   useEffect(() => {
     const el = document.getElementById(`L${line}`);
-    if (!el) return;
+
+    if (!el) {
+      return;
+    }
+
     const r = el.getBoundingClientRect();
+
     window.scrollTo({ top: window.scrollY + r.top - window.innerHeight / 3 });
   }, [line]);
+
   return null;
 }
 
 export function DrawerToggle({ count }: { count: number }) {
   const [open, setOpen] = useState(false);
+
   useEffect(() => {
     document.getElementById("facets")?.classList.toggle("open", open);
   }, [open]);
+
   return (
     <button type="button" className="btn drawer-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="facets">
       Filters{count ? <span className="count">{count}</span> : null}

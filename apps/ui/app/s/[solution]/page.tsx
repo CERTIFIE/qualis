@@ -16,6 +16,7 @@ type Props = { params: Promise<{ solution: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const solution = await store().solution(decodeURIComponent((await params).solution));
+
   return { title: solution?.name ?? "Solution" };
 }
 
@@ -24,8 +25,12 @@ const RATING_LABEL = { reliability: "Reliability", security: "Security", maintai
 
 /** Coverage weighted by lines to cover, with a red tick at the project with the lowest coverage. */
 function CoverageBar({ m }: { m: SolutionMetrics }) {
-  if (m.coverage === null) return null;
+  if (m.coverage === null) {
+    return null;
+  }
+
   const low = m.lowestCoverage;
+
   return (
     <div className="meter" role="img" aria-label={`Coverage ${fPct(m.coverage)} weighted by lines to cover${low ? `; lowest ${low.name} ${fPct(low.coverage)}` : ""}.`}>
       <div className="m-track">
@@ -43,8 +48,13 @@ function CoverageBar({ m }: { m: SolutionMetrics }) {
 /** Lines of code per project, largest first. */
 function ShareBar({ m }: { m: SolutionMetrics }) {
   const top = m.shares[0];
-  if (!top || !m.ncloc) return null;
+
+  if (!top || !m.ncloc) {
+    return null;
+  }
+
   const opacity = [1, 0.72, 0.52, 0.38, 0.28, 0.2];
+
   return (
     <div className="meter" role="img" aria-label={`Lines of code by project: ${m.shares.map((s) => `${s.name} ${fInt(s.ncloc)}`).join(", ")}.`}>
       <div className="m-track share">
@@ -65,7 +75,11 @@ export default async function SolutionPage({ params }: Props) {
   const s = store();
   const snapshot = await s.scan();
   const solution = snapshot.solutions.find((x) => x.id === id);
-  if (!solution) notFound();
+
+  if (!solution) {
+    notFound();
+  }
+
   const projects = snapshot.projects.filter((p) => solution.projects.includes(p.key));
   const m = aggregateSolution(projects.map(memberOf));
   const failing = m.gate.failed;

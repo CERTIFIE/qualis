@@ -20,6 +20,7 @@ const SOURCE_SHORT: Record<string, string> = { osv: "OSV", github: "GitHub", nvd
 
 function sourceBadge(s: DependencySourceStatus) {
   const what = s.id === "nvd" ? "CVEs confirmed" : "packages checked";
+
   if (s.status === "disabled") {
     return (
       <Badge className="b-nd" title={s.message}>
@@ -27,6 +28,7 @@ function sourceBadge(s: DependencySourceStatus) {
       </Badge>
     );
   }
+
   if (s.status === "ok") {
     return (
       <Badge className="b-ok" title={s.message}>
@@ -34,6 +36,7 @@ function sourceBadge(s: DependencySourceStatus) {
       </Badge>
     );
   }
+
   return (
     <Badge className={s.status === "failed" ? "b-fail" : "b-warn"} title={s.message}>
       {s.status === "failed" ? <CircleX aria-hidden strokeWidth={1.75} /> : <TriangleAlert aria-hidden strokeWidth={1.75} />}
@@ -48,7 +51,11 @@ export default async function DependenciesPage({ params, searchParams }: Props) 
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const deps = report.dependencies;
   const onlyPath = param(sp, "path");

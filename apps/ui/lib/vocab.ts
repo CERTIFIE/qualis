@@ -79,5 +79,6 @@ const EXTENSION_MARK: Record<string, string> = { ts: "TS", tsx: "TSX", mts: "TS"
 
 export function fileMark(path: string): string {
   const ext = path.split(".").pop()?.toLowerCase() ?? "";
+
   return EXTENSION_MARK[ext] ?? (ext.slice(0, 3).toUpperCase() || "•");
 }

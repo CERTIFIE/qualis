@@ -23,7 +23,10 @@ export interface SkippedFile {
 export const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 export function matcher(patterns: string[]): (file: string) => boolean {
-  if (patterns.length === 0) return () => false;
+  if (patterns.length === 0) {
+    return () => false;
+  }
+
   return picomatch(patterns, { dot: true });
 }
 
@@ -42,6 +45,7 @@ export async function discoverFiles(
   const isIncluded = matcher(options.include);
   const isExcluded = matcher(options.exclude);
   let candidates: string[];
+
   if (options.respectGitignore && (await isGitWorkTree(baseDir))) {
     candidates = await listGitFiles(baseDir);
   } else {
@@ -58,35 +62,49 @@ export async function discoverFiles(
       })
     ).filter((entry) => !entry.endsWith("/"));
   }
+
   const files: DiscoveredFile[] = [];
   const skipped: SkippedFile[] = [];
   const realBase = await realpath(baseDir);
+
   for (const rel of candidates.sort()) {
-    if (!isIncluded(rel) || isExcluded(rel)) continue;
+    if (!isIncluded(rel) || isExcluded(rel)) {
+      continue;
+    }
+
     const absolutePath = path.join(baseDir, rel);
     let info;
+
     try {
       await lstat(absolutePath);
     } catch {
       continue; // deleted from the work tree but still tracked
     }
+
     // A link (the file itself or one of its folders) must lead to a file inside the project.
     if (!(await isInside(realBase, absolutePath))) {
       skipped.push({ path: rel, reason: "symbolic link to a path outside the project", outside: true });
       continue;
     }
+
     try {
       info = await stat(absolutePath);
     } catch {
       continue;
     }
-    if (!info.isFile()) continue;
+
+    if (!info.isFile()) {
+      continue;
+    }
+
     if (info.size > MAX_FILE_SIZE) {
       skipped.push({ path: rel, reason: `larger than ${MAX_FILE_SIZE / 1024 / 1024} MB` });
       continue;
     }
+
     files.push({ path: rel, absolutePath, size: info.size });
   }
+
   return { files, skipped };
 }
 

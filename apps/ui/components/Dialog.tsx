@@ -32,28 +32,44 @@ export function Dialog({
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
+
   close.current = onClose;
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
+
     const returnTo = document.activeElement as HTMLElement | null;
     const y = window.scrollY;
     const html = document.documentElement;
+
     html.classList.add("modal-open");
     document.body.style.top = `-${y}px`;
     const first = panel.current?.querySelector<HTMLElement>("[data-autofocus]") ?? panel.current?.querySelector<HTMLElement>(`.modal-bd ${FOCUSABLE}`) ?? panel.current?.querySelector<HTMLElement>(FOCUSABLE);
+
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
         close.current();
+
         return;
       }
-      if (e.key !== "Tab" || !panel.current) return;
+
+      if (e.key !== "Tab" || !panel.current) {
+        return;
+      }
+
       const items = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
-      if (!items.length) return;
+
+      if (!items.length) {
+        return;
+      }
+
       const firstItem = items[0]!;
       const lastItem = items[items.length - 1]!;
+
       if (e.shiftKey && (document.activeElement === firstItem || !panel.current.contains(document.activeElement))) {
         e.preventDefault();
         lastItem.focus();
@@ -62,7 +78,9 @@ export function Dialog({
         firstItem.focus();
       }
     };
+
     document.addEventListener("keydown", onKey);
+
     return () => {
       document.removeEventListener("keydown", onKey);
       html.classList.remove("modal-open");
@@ -72,12 +90,17 @@ export function Dialog({
     };
   }, [open]);
 
-  if (!open || typeof document === "undefined") return null;
+  if (!open || typeof document === "undefined") {
+    return null;
+  }
+
   return createPortal(
     <div
       className="modal-bg"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
       }}
     >
       <div ref={panel} className={`card modal${wide ? " wide" : ""}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">

@@ -11,7 +11,11 @@ const EQUALITY = new Set<ts.SyntaxKind>([
 
 const isNaNReference = (node: ts.Expression): boolean => {
   const n = skipParens(node);
-  if (ts.isIdentifier(n)) return n.text === "NaN";
+
+  if (ts.isIdentifier(n)) {
+    return n.text === "NaN";
+  }
+
   return ts.isPropertyAccessExpression(n) && n.name.text === "NaN" && ts.isIdentifier(n.expression) && n.expression.text === "Number";
 };
 
@@ -59,14 +63,19 @@ export const validTypeof: Rule = {
     references: [REF.mdnTypeof, REF.cwe570],
   },
   visit(node, ctx) {
-    if (!ts.isBinaryExpression(node) || !EQUALITY.has(node.operatorToken.kind)) return;
+    if (!ts.isBinaryExpression(node) || !EQUALITY.has(node.operatorToken.kind)) {
+      return;
+    }
+
     const pairs: [ts.Expression, ts.Expression][] = [
       [node.left, node.right],
       [node.right, node.left],
     ];
+
     for (const [a, b] of pairs) {
       if (ts.isTypeOfExpression(skipParens(a))) {
         const text = stringValue(skipParens(b));
+
         if (text !== undefined && !TYPEOF_RESULTS.has(text)) {
           ctx.report(b, `"${text}" is not a possible result of typeof.`);
         }
@@ -78,8 +87,15 @@ export const validTypeof: Rule = {
 /** Operands without side effects whose identical text means identical value. */
 const isPureReference = (node: ts.Expression): boolean => {
   const n = skipParens(node);
-  if (ts.isIdentifier(n) || n.kind === ts.SyntaxKind.ThisKeyword) return true;
-  if (ts.isPropertyAccessExpression(n)) return isPureReference(n.expression);
+
+  if (ts.isIdentifier(n) || n.kind === ts.SyntaxKind.ThisKeyword) {
+    return true;
+  }
+
+  if (ts.isPropertyAccessExpression(n)) {
+    return isPureReference(n.expression);
+  }
+
   return false;
 };
 
@@ -122,15 +138,22 @@ export const noSelfCompare: Rule = {
 
 /** True when `node` is inside `finally` and the jump leaves the finally block. */
 function escapesFinally(jump: ts.Node, finallyBlock: ts.Block): boolean {
-  if (ts.isReturnStatement(jump) || ts.isThrowStatement(jump)) return true;
+  if (ts.isReturnStatement(jump) || ts.isThrowStatement(jump)) {
+    return true;
+  }
+
   const label = (jump as ts.BreakOrContinueStatement).label?.text;
+
   for (let n: ts.Node = jump.parent; n !== finallyBlock; n = n.parent) {
     if (label) {
-      if (ts.isLabeledStatement(n) && n.label.text === label) return false;
+      if (ts.isLabeledStatement(n) && n.label.text === label) {
+        return false;
+      }
     } else if (ts.isIterationStatement(n, false) || (ts.isBreakStatement(jump) && ts.isSwitchStatement(n))) {
       return false;
     }
   }
+
   return true;
 }
 
@@ -152,11 +175,20 @@ export const noUnsafeFinally: Rule = {
     references: [REF.mdnFinally, REF.cwe584],
   },
   visit(node, ctx) {
-    if (!ts.isReturnStatement(node) && !ts.isThrowStatement(node) && !ts.isBreakStatement(node) && !ts.isContinueStatement(node)) return;
+    if (!ts.isReturnStatement(node) && !ts.isThrowStatement(node) && !ts.isBreakStatement(node) && !ts.isContinueStatement(node)) {
+      return;
+    }
+
     for (let n: ts.Node = node.parent; n && !ts.isSourceFile(n); n = n.parent) {
-      if (ts.isFunctionLike(n) || ts.isClassLike(n)) return;
+      if (ts.isFunctionLike(n) || ts.isClassLike(n)) {
+        return;
+      }
+
       if (ts.isBlock(n) && ts.isTryStatement(n.parent) && n.parent.finallyBlock === n) {
-        if (escapesFinally(node, n)) ctx.report(node, "Do not leave a finally block with a control-flow statement; it discards the outcome of try/catch.");
+        if (escapesFinally(node, n)) {
+          ctx.report(node, "Do not leave a finally block with a control-flow statement; it discards the outcome of try/catch.");
+        }
+
         return;
       }
     }
@@ -165,18 +197,28 @@ export const noUnsafeFinally: Rule = {
 
 /** True when executing `statement` can never continue to the next statement. */
 function alwaysJumps(statement: ts.Statement): boolean {
-  if (ts.isReturnStatement(statement) || ts.isThrowStatement(statement) || ts.isBreakStatement(statement) || ts.isContinueStatement(statement)) return true;
+  if (ts.isReturnStatement(statement) || ts.isThrowStatement(statement) || ts.isBreakStatement(statement) || ts.isContinueStatement(statement)) {
+    return true;
+  }
+
   if (ts.isBlock(statement)) {
     const last = statement.statements[statement.statements.length - 1];
+
     return last !== undefined && alwaysJumps(last);
   }
+
   if (ts.isIfStatement(statement)) {
     return statement.elseStatement !== undefined && alwaysJumps(statement.thenStatement) && alwaysJumps(statement.elseStatement);
   }
+
   if (ts.isTryStatement(statement)) {
-    if (statement.finallyBlock && alwaysJumps(statement.finallyBlock)) return true;
+    if (statement.finallyBlock && alwaysJumps(statement.finallyBlock)) {
+      return true;
+    }
+
     return alwaysJumps(statement.tryBlock) && (!statement.catchClause || alwaysJumps(statement.catchClause.block));
   }
+
   return false;
 }
 
@@ -202,15 +244,26 @@ export const noFallthrough: Rule = {
     references: [REF.mdnSwitch, REF.tsNoFallthrough, REF.cwe484],
   },
   visit(node, ctx) {
-    if (!ts.isCaseBlock(node)) return;
+    if (!ts.isCaseBlock(node)) {
+      return;
+    }
+
     const clauses = node.clauses;
+
     for (let i = 0; i < clauses.length - 1; i++) {
       const clause = clauses[i]!;
       const last = clause.statements[clause.statements.length - 1];
-      if (!last || alwaysJumps(last)) continue;
+
+      if (!last || alwaysJumps(last)) {
+        continue;
+      }
+
       const next = clauses[i + 1]!;
       const between = ctx.comments.some((c) => c.pos >= last.end && c.end <= next.getStart(ctx.sf) && FALLTHROUGH_COMMENT.test(c.text));
-      if (!between) ctx.report(clause.getChildAt(0, ctx.sf), "End this case with break, return or throw, or document the fall-through.");
+
+      if (!between) {
+        ctx.report(clause.getChildAt(0, ctx.sf), "End this case with break, return or throw, or document the fall-through.");
+      }
     }
   },
 };
@@ -233,13 +286,24 @@ export const noDuplicateCase: Rule = {
     references: [REF.mdnSwitch, REF.cwe561],
   },
   visit(node, ctx) {
-    if (!ts.isCaseBlock(node)) return;
+    if (!ts.isCaseBlock(node)) {
+      return;
+    }
+
     const seen = new Map<string, ts.CaseClause>();
+
     for (const clause of node.clauses) {
-      if (!ts.isCaseClause(clause)) continue;
+      if (!ts.isCaseClause(clause)) {
+        continue;
+      }
+
       const key = skipParens(clause.expression).getText(ctx.sf).replace(/\s+/g, "");
-      if (seen.has(key)) ctx.report(clause.expression, `Duplicate case label; the clause at line ${ctx.lines.lineOf(seen.get(key)!.getStart(ctx.sf))} already handles it.`);
-      else seen.set(key, clause);
+
+      if (seen.has(key)) {
+        ctx.report(clause.expression, `Duplicate case label; the clause at line ${ctx.lines.lineOf(seen.get(key)!.getStart(ctx.sf))} already handles it.`);
+      } else {
+        seen.set(key, clause);
+      }
     }
   },
 };
@@ -262,20 +326,35 @@ export const noDupeKeys: Rule = {
     references: [REF.mdnDuplicateKeys, REF.cwe563],
   },
   visit(node, ctx) {
-    if (!ts.isObjectLiteralExpression(node)) return;
+    if (!ts.isObjectLiteralExpression(node)) {
+      return;
+    }
+
     const seen = new Map<string, "value" | "get" | "set" | "accessor">();
+
     for (const prop of node.properties) {
       if (ts.isSpreadAssignment(prop) || !prop.name) {
-        if (ts.isSpreadAssignment(prop)) seen.clear(); // a spread may redefine anything
+        if (ts.isSpreadAssignment(prop)) {
+          // a spread may redefine anything
+          seen.clear();
+        }
+
         continue;
       }
+
       const name = propertyNameText(prop.name);
-      if (name === undefined) continue;
+
+      if (name === undefined) {
+        continue;
+      }
+
       const kind = ts.isGetAccessorDeclaration(prop) ? "get" : ts.isSetAccessorDeclaration(prop) ? "set" : "value";
       const previous = seen.get(name);
+
       if (previous && !((previous === "get" && kind === "set") || (previous === "set" && kind === "get"))) {
         ctx.report(prop.name, `Duplicate key "${name}"; the earlier value is overwritten.`);
       }
+
       seen.set(name, previous && previous !== kind && kind !== "value" ? "accessor" : kind);
     }
   },
@@ -305,13 +384,24 @@ export const noUnreachable: Rule = {
       : ts.isCaseClause(node) || ts.isDefaultClause(node)
         ? node.statements
         : undefined;
-    if (!statements) return;
+
+    if (!statements) {
+      return;
+    }
+
     for (let i = 0; i < statements.length - 1; i++) {
-      if (!alwaysJumps(statements[i]!)) continue;
+      if (!alwaysJumps(statements[i]!)) {
+        continue;
+      }
+
       const unreachable = statements
         .slice(i + 1)
         .find((s) => !ts.isFunctionDeclaration(s) && !ts.isInterfaceDeclaration(s) && !ts.isTypeAliasDeclaration(s) && !ts.isEmptyStatement(s));
-      if (unreachable) ctx.report(unreachable, "This code is unreachable.");
+
+      if (unreachable) {
+        ctx.report(unreachable, "This code is unreachable.");
+      }
+
       return;
     }
   },
@@ -341,10 +431,18 @@ export const noCondAssign: Rule = {
   },
   visit(node, ctx) {
     let condition: ts.Expression | undefined;
-    if (ts.isIfStatement(node) || ts.isWhileStatement(node) || ts.isDoStatement(node)) condition = node.expression;
-    else if (ts.isForStatement(node)) condition = node.condition;
-    else if (ts.isConditionalExpression(node)) condition = node.condition;
-    if (condition && isAssignment(condition)) ctx.report(condition, "Did you mean to compare instead of assign? Wrap in extra parentheses if intended.");
+
+    if (ts.isIfStatement(node) || ts.isWhileStatement(node) || ts.isDoStatement(node)) {
+      condition = node.expression;
+    } else if (ts.isForStatement(node)) {
+      condition = node.condition;
+    } else if (ts.isConditionalExpression(node)) {
+      condition = node.condition;
+    }
+
+    if (condition && isAssignment(condition)) {
+      ctx.report(condition, "Did you mean to compare instead of assign? Wrap in extra parentheses if intended.");
+    }
   },
 };
 
@@ -367,20 +465,32 @@ export const noEmptyCatch: Rule = {
     references: [REF.cwe1069, REF.cwe390],
   },
   visit(node, ctx) {
-    if (!ts.isCatchClause(node) || node.block.statements.length > 0) return;
+    if (!ts.isCatchClause(node) || node.block.statements.length > 0) {
+      return;
+    }
+
     const block = node.block;
     const hasComment = ctx.comments.some((c) => c.pos > block.getStart(ctx.sf) && c.end < block.end);
-    if (!hasComment) ctx.report(node.getChildAt(0, ctx.sf), "Handle this exception or explain in a comment why it is ignored.");
+
+    if (!hasComment) {
+      ctx.report(node.getChildAt(0, ctx.sf), "Handle this exception or explain in a comment why it is ignored.");
+    }
   },
 };
 
 function isPromiseLike(checker: ts.TypeChecker, node: ts.Expression): boolean {
   const type = checker.getTypeAtLocation(node);
   const types = type.isUnion() ? type.types : [type];
+
   return types.some((t) => {
     const then = t.getProperty("then");
-    if (!then) return false;
+
+    if (!then) {
+      return false;
+    }
+
     const thenType = checker.getTypeOfSymbolAtLocation(then, node);
+
     return thenType.getCallSignatures().length > 0;
   });
 }
@@ -388,13 +498,24 @@ function isPromiseLike(checker: ts.TypeChecker, node: ts.Expression): boolean {
 /** True when a promise expression is handled: `.catch()`, `.then(a, b)` or awaited/voided by the caller. */
 function isHandledChain(expr: ts.Expression): boolean {
   const e = skipParens(expr);
+
   if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression)) {
     const method = e.expression.name.text;
-    if (method === "catch") return true;
-    if (method === "then" && e.arguments.length >= 2) return true;
+
+    if (method === "catch") {
+      return true;
+    }
+
+    if (method === "then" && e.arguments.length >= 2) {
+      return true;
+    }
+
     // `.finally()` passes the outcome through: the chain is handled when its receiver is.
-    if (method === "finally") return isHandledChain(e.expression.expression);
+    if (method === "finally") {
+      return isHandledChain(e.expression.expression);
+    }
   }
+
   return false;
 }
 
@@ -403,11 +524,20 @@ const NODE_TEST_FUNCTIONS = new Set(["test", "it", "describe", "suite"]);
 
 function isNodeTestDefinition(call: ts.CallExpression, imports: Map<string, ImportBinding>): boolean {
   let callee = call.expression;
+
   // test.skip(...), describe.only(...), test.todo(...)
-  if (ts.isPropertyAccessExpression(callee) && ["skip", "only", "todo"].includes(callee.name.text)) callee = callee.expression;
+  if (ts.isPropertyAccessExpression(callee) && ["skip", "only", "todo"].includes(callee.name.text)) {
+    callee = callee.expression;
+  }
+
   const binding = ts.isIdentifier(callee) ? imports.get(callee.text) : undefined;
-  if (binding?.module === "test" && NODE_TEST_FUNCTIONS.has(binding.member)) return true;
+
+  if (binding?.module === "test" && NODE_TEST_FUNCTIONS.has(binding.member)) {
+    return true;
+  }
+
   const member = resolveImportedCallee(callee, imports);
+
   return member?.module === "test" && NODE_TEST_FUNCTIONS.has(member.member);
 }
 
@@ -432,14 +562,35 @@ export const noFloatingPromises: Rule = {
     references: [REF.mdnPromises, REF.nodeUnhandledRejections, REF.nodeTest, REF.cwe755],
   },
   visit(node, ctx) {
-    if (!ctx.checker || !ts.isExpressionStatement(node)) return;
+    if (!ctx.checker || !ts.isExpressionStatement(node)) {
+      return;
+    }
+
     const expr = skipParens(node.expression);
-    if (ts.isVoidExpression(expr) || ts.isAwaitExpression(expr)) return;
-    if (ts.isBinaryExpression(expr) && expr.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && expr.operatorToken.kind <= ts.SyntaxKind.LastAssignment) return;
-    if (!ts.isCallExpression(expr) && !ts.isNewExpression(expr)) return;
-    if (isHandledChain(expr)) return;
-    if (ts.isCallExpression(expr) && isNodeTestDefinition(expr, ctx.imports)) return;
-    if (isPromiseLike(ctx.checker, expr)) ctx.report(expr, "Await this promise or handle its rejection with .catch().");
+
+    if (ts.isVoidExpression(expr) || ts.isAwaitExpression(expr)) {
+      return;
+    }
+
+    if (ts.isBinaryExpression(expr) && expr.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && expr.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
+      return;
+    }
+
+    if (!ts.isCallExpression(expr) && !ts.isNewExpression(expr)) {
+      return;
+    }
+
+    if (isHandledChain(expr)) {
+      return;
+    }
+
+    if (ts.isCallExpression(expr) && isNodeTestDefinition(expr, ctx.imports)) {
+      return;
+    }
+
+    if (isPromiseLike(ctx.checker, expr)) {
+      ctx.report(expr, "Await this promise or handle its rejection with .catch().");
+    }
   },
 };
 

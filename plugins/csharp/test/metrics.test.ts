@@ -3,7 +3,11 @@ import { analyzeSnippet } from "./helpers.js";
 
 const fn = (analysis: Awaited<ReturnType<typeof analyzeSnippet>>, name: string) => {
   const found = analysis.functions?.find((f) => f.name === name);
-  if (!found) throw new Error(`function ${name} not found in ${analysis.functions?.map((f) => f.name).join(", ")}`);
+
+  if (!found) {
+    throw new Error(`function ${name} not found in ${analysis.functions?.map((f) => f.name).join(", ")}`);
+  }
+
   return found;
 };
 
@@ -19,6 +23,7 @@ class A {
   }
   bool Pat(object o) => o is int and > 0 or < -5;
 }`);
+
     // Sw: 1 + 2 cases + 2 guards; Cat: 1 + catch + filter; Pat: 1 + and + or.
     expect(fn(result, "A.Sw").complexity).toBe(5);
     expect(fn(result, "A.Cat").complexity).toBe(3);
@@ -54,6 +59,7 @@ class Primes {
     }
   }
 }`);
+
     expect(fn(result, "Primes.SumOfPrimes").cognitiveComplexity).toBe(7);
     expect(fn(result, "Primes.GetWords").cognitiveComplexity).toBe(1);
     expect(fn(result, "Primes.SumOfPrimes").complexity).toBe(4);
@@ -70,6 +76,7 @@ class A {
   }
 }`);
     const g = fn(result, "A.G");
+
     // if +1, else if +1, else +1, "&& && ||" sequence +2
     expect(g.cognitiveComplexity).toBe(5);
     // 1 + if + else-if + && + && + || + ??
@@ -102,6 +109,7 @@ public class Store
     }
 }
 `);
+
     expect(result.measures.lines).toBe(22);
     expect(result.measures.commentLines).toBe(2);
     expect(result.measures.ncloc).toBe(15);
@@ -133,13 +141,16 @@ public class Notary : INotary
     }
 }
 `);
+
     expect(result.executableLines).toEqual([8, 10, 12, 15, 16, 18, 20, 21]);
     const iface = await analyzeSnippet("public interface I\n{\n    void M();\n    int P { get; }\n}\n");
+
     expect(iface.executableLines).toEqual([]);
   });
 
   it("excludes using directives from duplication tokens", async () => {
     const result = await analyzeSnippet("using System;\nusing System.Linq;\nclass A { }\n");
+
     expect(result.cpdTokens?.[0]?.image).toBe("class");
   });
 });

@@ -27,6 +27,7 @@ const COLUMNS = [
   ["issues", "Issues", "num"],
   ["debt", "Debt", "num"],
 ] as const;
+
 type SortKey = (typeof COLUMNS)[number][0];
 /** Columns where a low value is the interesting one: they sort ascending by default. */
 const ASCENDING_FIRST = new Set<SortKey>(["name", "mi", "coverage"]);
@@ -55,9 +56,16 @@ function sortValue(r: TreeRow, key: SortKey): number | string {
 }
 
 function CoverageCell({ pct, notInReports, excluded }: { pct: number | null; notInReports?: boolean; excluded?: boolean }) {
-  if (excluded) return <span className="text-faint" title="Excluded from coverage (coverage.exclude)">—</span>;
-  if (pct === null) return <span className="text-faint">—</span>;
+  if (excluded) {
+    return <span className="text-faint" title="Excluded from coverage (coverage.exclude)">—</span>;
+  }
+
+  if (pct === null) {
+    return <span className="text-faint">—</span>;
+  }
+
   const color = pct >= 80 ? "var(--cov-ok)" : pct >= 50 ? "var(--cov-part)" : "var(--cov-no)";
+
   return (
     <>
       <span className="tabular">{fPct(pct)}</span>
@@ -73,7 +81,11 @@ export default async function CodePage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const dir = param(sp, "dir") ?? "";
   const view = param(sp, "view") === "files" ? "files" : "tree";
@@ -88,11 +100,16 @@ export default async function CodePage({ params, searchParams }: Props) {
     view === "tree"
       ? treeRows(report.files, dir)
       : inDir.filter((f) => !text || f.path.toLowerCase().includes(text)).map((f) => ({ name: f.path, path: f.path, dir: false, file: f, agg: aggregate([f]) }));
+
   rows = rows.sort((a, b) => {
-    if (view === "tree" && a.dir !== b.dir) return a.dir ? -1 : 1;
+    if (view === "tree" && a.dir !== b.dir) {
+      return a.dir ? -1 : 1;
+    }
+
     const x = sortValue(a, sortKey);
     const y = sortValue(b, sortKey);
     const r = typeof x === "string" ? x.localeCompare(y as string) : x - (y as number);
+
     return ascending ? r : -r;
   });
 
@@ -150,6 +167,7 @@ export default async function CodePage({ params, searchParams }: Props) {
                     {COLUMNS.map(([key, label, cls]) => {
                       const active = key === sortKey;
                       const Arrow = ascending ? ArrowUp : ArrowDown;
+
                       return (
                         <th key={key} className={`${cls}${key === "name" ? " sticky-col" : ""}`} aria-sort={active ? (ascending ? "ascending" : "descending") : undefined}>
                           <Link href={href({ sort: key, flip: active && !flipped ? "1" : null })} scroll={false}>
@@ -165,6 +183,7 @@ export default async function CodePage({ params, searchParams }: Props) {
                   {rows.map((r) => {
                     const target = r.dir ? href({ dir: r.path }) : projectHref(slug, "file", { a: analysisParam, path: r.path });
                     const mi = r.agg.minMaintainability;
+
                     return (
                       <tr key={r.path}>
                         <td className="sticky-col">

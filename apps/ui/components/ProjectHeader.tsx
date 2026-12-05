@@ -43,7 +43,11 @@ export function SourceChips({ project }: { project: ProjectView }) {
  */
 async function StaleStrip({ folder, analysis }: { folder: string | null; analysis: AnalysisSummary }) {
   const s = await staleness(folder, analysis.branch, analysis.revision);
-  if (!s || s.state === "current") return null;
+
+  if (!s || s.state === "current") {
+    return null;
+  }
+
   return (
     <div className="stale-strip" role="status">
       <i className="stale-dot" aria-hidden />
@@ -86,15 +90,16 @@ export function ProjectHeader({
   const ap = { a: analysisParam };
   const tabs: Array<[ProjectTab, string, string, number | null]> = report
     ? [
-        ["overview", "Overview", projectHref(project.key, "", ap), null],
-        ["issues", "Issues", projectHref(project.key, "issues", ap), report.issues.length],
-        ["code", "Code", projectHref(project.key, "code", ap), report.files.length],
-        ["rules", "Rules", projectHref(project.key, "rules", ap), report.rules.length],
-        ...(report.dependencies
-          ? [["dependencies", "Dependencies", projectHref(project.key, "dependencies", ap), report.dependencies.vulnerabilities.filter((v) => !v.ignored).length] as [ProjectTab, string, string, number]]
-          : []),
-      ]
+      ["overview", "Overview", projectHref(project.key, "", ap), null],
+      ["issues", "Issues", projectHref(project.key, "issues", ap), report.issues.length],
+      ["code", "Code", projectHref(project.key, "code", ap), report.files.length],
+      ["rules", "Rules", projectHref(project.key, "rules", ap), report.rules.length],
+      ...(report.dependencies
+        ? [["dependencies", "Dependencies", projectHref(project.key, "dependencies", ap), report.dependencies.vulnerabilities.filter((v) => !v.ignored).length] as [ProjectTab, string, string, number]]
+        : []),
+    ]
     : [];
+
   return (
     <section className="band">
       <div className="wrap">

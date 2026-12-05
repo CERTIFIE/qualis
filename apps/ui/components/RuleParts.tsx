@@ -13,6 +13,7 @@ export function CodeExamples({ rule, stacked }: { rule: Pick<RuleDefinition, "no
       <pre>{code}</pre>
     </div>
   );
+
   return (
     <div className={cx("grid gap-3", !stacked && "md:grid-cols-2")}>
       {rule.noncompliantExample && block("Noncompliant", "bad", rule.noncompliantExample)}

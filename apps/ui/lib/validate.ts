@@ -15,10 +15,12 @@ let validator: ValidateFunction | undefined;
 function reportValidator(): ValidateFunction {
   if (!validator) {
     const ajv = new Ajv2020({ allErrors: false, strict: false });
+
     addFormats(ajv);
     ajv.addSchema(commonSchema as Record<string, unknown>);
     validator = ajv.compile(reportSchema as Record<string, unknown>);
   }
+
   return validator;
 }
 
@@ -31,17 +33,23 @@ function formatErrors(errors: ErrorObject[] | null | undefined): string[] {
 /** Checks parsed JSON against the published report schema. */
 export function checkReport(data: unknown): ReportCheck {
   const fn = reportValidator();
-  if (fn(data)) return { ok: true, report: data as Report };
+
+  if (fn(data)) {
+    return { ok: true, report: data as Report };
+  }
+
   return { ok: false, errors: formatErrors(fn.errors) };
 }
 
 /** Parses and checks the text of a report.json file. */
 export function parseReport(text: string): ReportCheck {
   let data: unknown;
+
   try {
     data = JSON.parse(text);
   } catch (error) {
     return { ok: false, errors: [`Not valid JSON: ${(error as Error).message}`] };
   }
+
   return checkReport(data);
 }

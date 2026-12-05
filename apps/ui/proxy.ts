@@ -13,7 +13,11 @@ export function proxy(request: NextRequest) {
     },
     process.env.QUALIS_ALLOWED_HOSTS,
   );
-  if (refused) return new NextResponse(refused.message, { status: refused.status, headers: { "content-type": "text/plain; charset=utf-8" } });
+
+  if (refused) {
+    return new NextResponse(refused.message, { status: refused.status, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+
   return NextResponse.next();
 }
 

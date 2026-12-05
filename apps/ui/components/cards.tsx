@@ -13,6 +13,7 @@ import { memberOf, type ProjectView, type SolutionView } from "@/lib/store";
 
 export function initials(name: string): string {
   const words = name.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+|(?=[A-Z][a-z])/).filter(Boolean);
+
   return (words.length > 1 ? words.slice(0, 2).map((w) => w[0]) : [name.slice(0, 2)]).join("").toUpperCase();
 }
 
@@ -21,14 +22,22 @@ export const solutionHref = (id: string) => `/s/${encodeURIComponent(id)}`;
 /** The newest commit of a stale analysis, for a tooltip: "<branch> is now at 3a2b1c0 (2 hours ago)". */
 function staleTitle(s: Exclude<Staleness, { state: "current" }>, revision: string | null): string {
   const now = `${s.branch} is now at ${s.last.revision.slice(0, 7)} (${fAgo(s.last.date)})`;
+
   return s.state === "behind" ? `Analysed at ${revision?.slice(0, 7) ?? "?"}; ${now}` : `The analysed commit is no longer on ${s.branch}; ${now}`;
 }
 
 /** Whether a project's latest analysis is behind its branch (git, in the project folder); nothing when unknown. */
 async function StaleChip({ folder, branch, revision }: { folder: string | null; branch: string | null; revision: string | null }) {
   const s = await staleness(folder, branch, revision);
-  if (!s) return null;
-  if (s.state === "current") return <span className="fresh">Up to date</span>;
+
+  if (!s) {
+    return null;
+  }
+
+  if (s.state === "current") {
+    return <span className="fresh">Up to date</span>;
+  }
+
   return (
     <span className="stale" title={staleTitle(s, revision)}>
       <i className="stale-dot" aria-hidden />
@@ -42,9 +51,17 @@ async function SolutionStaleChip({ members }: { members: ProjectView[] }) {
   const known = (
     await Promise.all(members.map(async (p) => ({ p, s: p.analyses[0] ? await staleness(p.folder, p.analyses[0].branch, p.analyses[0].revision) : null })))
   ).filter((x): x is { p: ProjectView; s: Staleness } => x.s !== null);
-  if (!known.length) return null;
+
+  if (!known.length) {
+    return null;
+  }
+
   const stale = known.filter((x): x is { p: ProjectView; s: Exclude<Staleness, { state: "current" }> } => x.s.state !== "current");
-  if (!stale.length) return known.length === members.length ? <span className="fresh">Up to date</span> : null;
+
+  if (!stale.length) {
+    return known.length === members.length ? <span className="fresh">Up to date</span> : null;
+  }
+
   return (
     <span className="stale" title={stale.map((x) => `${x.p.name}: ${staleLabel(x.s)}`).join(" · ")}>
       <i className="stale-dot" aria-hidden />
@@ -141,6 +158,7 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
       in {inSolution.name}
     </Link>
   ) : null;
+
   if (!a) {
     return (
       <div className="card pcard ghost">
@@ -180,7 +198,9 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
       </div>
     );
   }
+
   const trend = [...p.analyses].reverse().map((x) => ({ date: x.finishedAt, value: x.issues, failed: x.gate === "failed" }));
+
   return (
     <div className="card pcard">
       <Link href={href} className="pcard-main">
@@ -233,20 +253,24 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
 }
 
 export function GateSummaryBadge({ gate }: { gate: GateSummary }) {
-  if (gate.status === "none")
+  if (gate.status === "none") {
     return (
       <Badge className="b-nd">
         <CircleMinus aria-hidden />
         No analysis
       </Badge>
     );
-  if (gate.status === "failed")
+  }
+
+  if (gate.status === "failed") {
     return (
       <Badge className="b-fail">
         <CircleX aria-hidden />
         {gate.failed.length} of {gate.analysed} failing
       </Badge>
     );
+  }
+
   return (
     <Badge className="b-ok">
       <CircleCheck aria-hidden />
@@ -269,6 +293,7 @@ export function SolutionCard({ solution, projects }: { solution: SolutionView; p
   const m = aggregateSolution(members.map(memberOf));
   const status = (p: ProjectView) => (!p.analyses[0] ? "nd" : p.analyses[0].gate === "failed" ? "fail" : "ok");
   const chips = [...members].sort((a, b) => Number(status(b) === "fail") - Number(status(a) === "fail"));
+
   return (
     // Two sheets behind the card: a solution is a pile of projects.
     <div className="sol-stack">

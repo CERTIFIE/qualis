@@ -33,6 +33,7 @@ describe("aggregateSolution", () => {
       member("c", latest({ coverage: null, linesToCover: null, issues: 1, ncloc: 0, lines: 0 })),
       member("d", null),
     ]);
+
     expect(m.projects).toBe(4);
     expect(m.analysed).toBe(3);
     expect(m.issues).toBe(13);
@@ -47,6 +48,7 @@ describe("aggregateSolution", () => {
   it("takes the worst rating of each kind and names who has it", () => {
     const r = (reliability: Rating, security: Rating, maintainability: Rating) => latest({ ratings: { reliability, security, maintainability } });
     const m = aggregateSolution([member("a", r("A", "C", "B")), member("b", r("C", "A", "B")), member("c", r("B", "A", "A"))]);
+
     expect(m.ratings).toEqual({ reliability: "C", security: "C", maintainability: "B" });
     expect(m.worstBy).toEqual({ reliability: ["B"], security: ["A"], maintainability: ["A", "B"] });
     expect(aggregateSolution([member("x", null)]).ratings).toBeNull();
@@ -70,6 +72,7 @@ describe("aggregateSolution", () => {
         ["2026-10-15", 12],
       ]),
     ]);
+
     expect(trend).toEqual([
       { date: "2026-10-05", value: 110, failed: false },
       { date: "2026-10-10", value: 100, failed: false },
@@ -113,6 +116,7 @@ describe("favorites", () => {
 
   it("shows a favorite solution whole and a favorite project of another solution flat", () => {
     const favs = { solutions: ["chain"], projects: ["web", "node", "solo"] };
+
     expect(projectsPageItems("favorites", solutions, projects, favs)).toEqual([
       { kind: "project", key: "web", inSolution: "acs" },
       { kind: "project", key: "solo", inSolution: null },
@@ -130,6 +134,7 @@ describe("favorites", () => {
     expect(parseFavorites("{ broken")).toEqual(NO_FAVORITES);
     expect(parseFavorites('{"projects":["a","a",3],"solutions":"x"}')).toEqual({ projects: ["a"], solutions: [] });
     const on = toggleFavorite(NO_FAVORITES, "solutions", "acs");
+
     expect(on).toEqual({ projects: [], solutions: ["acs"] });
     expect(toggleFavorite(on, "solutions", "acs")).toEqual(NO_FAVORITES);
   });

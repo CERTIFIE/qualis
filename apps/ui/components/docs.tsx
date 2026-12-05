@@ -11,7 +11,10 @@ const GROUP_ICONS: Record<string, Icon> = { rocket: Rocket, "chart-dots": ChartD
 
 /** The item of the sidebar a path belongs to: itself, or the page above it (a rule belongs to its plugin's list). */
 function isActive(href: string, pathname: string): boolean {
-  if (href === pathname || (href === "/docs" && pathname === "/docs/index")) return true;
+  if (href === pathname || (href === "/docs" && pathname === "/docs/index")) {
+    return true;
+  }
+
   return href !== "/docs" && href !== "/docs/rules/index" && pathname.startsWith(`${href}/`);
 }
 
@@ -21,10 +24,13 @@ function isActive(href: string, pathname: string): boolean {
  */
 function useIndicator(list: React.RefObject<HTMLElement | null>, selector: string, deps: unknown[]) {
   const [box, setBox] = useState<{ top: number; height: number } | null>(null);
+
   useLayoutEffect(() => {
     const el = list.current?.querySelector<HTMLElement>(selector);
+
     setBox(el ? { top: el.offsetTop, height: el.offsetHeight } : null);
   }, deps);
+
   return box;
 }
 
@@ -33,7 +39,9 @@ export function DocsSidebar({ nav }: { nav: DocsNav }) {
   const list = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const box = useIndicator(list, '[aria-current="page"]', [pathname]);
+
   useEffect(() => setOpen(false), [pathname]);
+
   return (
     <aside className="dside" data-open={open || undefined}>
       <button type="button" className="dside-toggle" aria-expanded={open} aria-controls="docs-nav" onClick={() => setOpen((v) => !v)}>
@@ -46,6 +54,7 @@ export function DocsSidebar({ nav }: { nav: DocsNav }) {
           <div className="label dside-ver">Version {nav.version}</div>
           {nav.groups.map((g) => {
             const GroupIcon = GROUP_ICONS[g.icon] ?? BookOpen;
+
             return (
               <div key={g.title} className="dside-grp">
                 <div className="dside-gt">
@@ -71,20 +80,34 @@ export function DocsToc({ toc }: { toc: DocsPage["toc"] }) {
   const [active, setActive] = useState(toc[0]?.id);
   const list = useRef<HTMLDivElement>(null);
   const box = useIndicator(list, ".active", [active]);
+
   useEffect(() => {
     const headings = toc.map((t) => document.getElementById(t.id)).filter((h): h is HTMLElement => h !== null);
-    if (!headings.length) return;
+
+    if (!headings.length) {
+      return;
+    }
+
     // The last heading above the upper third of the window is the section being read.
     const update = () => {
       const line = window.innerHeight / 3;
       let current = headings[0]!.id;
-      for (const h of headings) if (h.getBoundingClientRect().top <= line) current = h.id;
+
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= line) {
+          current = h.id;
+        }
+      }
+
       setActive(current);
     };
+
     update();
     window.addEventListener("scroll", update, { passive: true });
+
     return () => window.removeEventListener("scroll", update);
   }, [toc]);
+
   return (
     <nav className="dtoc" aria-label="On this page">
       <div className="label dtoc-t">On this page</div>
@@ -107,33 +130,56 @@ export function DocsToc({ toc }: { toc: DocsPage["toc"] }) {
 export function DocsBody({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+
+    if (!root) {
+      return;
+    }
+
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const copy = target.closest<HTMLButtonElement>("[data-copy-code]");
+
       if (copy) {
         const block = copy.closest(".doc-code");
         const pre = block?.querySelector<HTMLElement>("pre:not([hidden])");
+
         if (pre) {
           void navigator.clipboard?.writeText(pre.innerText).then(() => {
             const label = copy.querySelector(".copy-label");
-            if (!label) return;
+
+            if (!label) {
+              return;
+            }
+
             label.textContent = "Copied";
             setTimeout(() => (label.textContent = "Copy"), 1500);
           });
         }
+
         return;
       }
+
       const tab = target.closest<HTMLButtonElement>(".tab-btn");
+
       if (tab) {
         const block = tab.closest("[data-tabs]");
-        for (const b of block?.querySelectorAll<HTMLButtonElement>(".tab-btn") ?? []) b.setAttribute("aria-selected", String(b === tab));
-        for (const p of block?.querySelectorAll<HTMLElement>("[data-panel]") ?? []) p.hidden = p.dataset.panel !== tab.dataset.tab;
+
+        for (const b of block?.querySelectorAll<HTMLButtonElement>(".tab-btn") ?? []) {
+          b.setAttribute("aria-selected", String(b === tab));
+        }
+
+        for (const p of block?.querySelectorAll<HTMLElement>("[data-panel]") ?? []) {
+          p.hidden = p.dataset.panel !== tab.dataset.tab;
+        }
+
         return;
       }
+
       const link = target.closest<HTMLAnchorElement>("a[href^='/']");
+
       if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
         e.preventDefault();
         router.push(link.getAttribute("href")!);
@@ -148,23 +194,40 @@ export function DocsBody({ html }: { html: string }) {
       const words = value("text").split(/\s+/).filter(Boolean);
       const [plugin, type, severity] = [value("plugin"), value("type"), value("severity")];
       let shown = 0;
+
       for (const row of rows) {
         const ok =
           words.every((w) => row.dataset.search?.includes(w)) &&
           (!plugin || row.dataset.plugin === plugin) &&
           (!type || row.dataset.type === type) &&
           (!severity || row.dataset.severity === severity);
+
         row.hidden = !ok;
-        if (ok) shown++;
+
+        if (ok) {
+          shown++;
+        }
       }
-      if (count) count.textContent = String(shown);
+
+      if (count) {
+        count.textContent = String(shown);
+      }
     };
+
     root.addEventListener("click", onClick);
-    for (const f of filters) f.addEventListener("input", filter);
+
+    for (const f of filters) {
+      f.addEventListener("input", filter);
+    }
+
     return () => {
       root.removeEventListener("click", onClick);
-      for (const f of filters) f.removeEventListener("input", filter);
+
+      for (const f of filters) {
+        f.removeEventListener("input", filter);
+      }
     };
   }, [html, router]);
+
   return <div ref={ref} className="doc-prose" dangerouslySetInnerHTML={{ __html: html }} />;
 }

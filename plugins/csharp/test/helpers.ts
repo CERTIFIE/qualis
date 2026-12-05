@@ -14,5 +14,6 @@ export async function analyzeSnippet(
     params: { ...Object.fromEntries((r.params ?? []).map((p) => [p.name, p.default])), ...options.params?.[r.id] },
   }));
   const file = { path: "Snippet.cs", absolutePath: "/virtual/Snippet.cs", language: "csharp" };
+
   return plugin.analyzeFile({ file, content: code, rules });
 }

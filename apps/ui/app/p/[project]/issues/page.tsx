@@ -25,7 +25,11 @@ export default async function IssuesPage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
 
   const hasNewCode = report.measures.newCode !== null;
@@ -42,14 +46,23 @@ export default async function IssuesPage({ params, searchParams }: Props) {
   const sort: IssueSort = sortParam === "severity" || sortParam === "effort" ? sortParam : "file";
   const shown = Math.max(PAGE, Number(param(sp, "n")) || PAGE);
   const current: Record<string, string | undefined> = Object.fromEntries(KEEP.map((k) => [k, param(sp, k)]));
-  if (analysisParam) current.a = analysisParam;
+
+  if (analysisParam) {
+    current.a = analysisParam;
+  }
+
   const href = (patch: Record<string, string | null>) => {
     const next: Record<string, string | null | undefined> = { ...current, ...patch };
-    if (!("n" in patch)) delete next.n;
+
+    if (!("n" in patch)) {
+      delete next.n;
+    }
+
     return projectHref(slug, "issues", next);
   };
   const toggle = (key: FacetKey, value: string) => {
     const values = f[key].includes(value) ? f[key].filter((v) => v !== value) : [...f[key], value];
+
     return href({ [key]: values.length ? values.join(",") : null });
   };
 
@@ -67,7 +80,13 @@ export default async function IssuesPage({ params, searchParams }: Props) {
     const t = filter.toLowerCase();
     const entries = [...m.entries()].filter(([k]) => !t || k.toLowerCase().includes(t) || (name?.(k) ?? "").toLowerCase().includes(t)).sort((a, b) => b[1] - a[1]);
     const keys = entries.slice(0, n).map(([k]) => k);
-    for (const s of selected) if (!keys.includes(s)) keys.push(s);
+
+    for (const s of selected) {
+      if (!keys.includes(s)) {
+        keys.push(s);
+      }
+    }
+
     return { keys, more: Math.max(0, entries.length - n) };
   };
   const rules = top(counts.rule, f.rule, param(sp, "rq") ?? "", 8, (k) => ruleName.get(k) ?? "");
@@ -76,6 +95,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
   const option = (key: FacetKey, value: string, label: React.ReactNode, title?: string) => {
     const n = counts[key].get(value) ?? 0;
     const on = f[key].includes(value);
+
     return (
       <Link key={value} href={toggle(key, value)} className={cx("fopt", !n && !on && "zero")} aria-current={on ? "true" : undefined} title={title} scroll={false}>
         <span className="lbl">{label}</span>
@@ -91,14 +111,22 @@ export default async function IssuesPage({ params, searchParams }: Props) {
     ) : null;
 
   const chips: Array<{ label: string; href: string }> = [];
+
   for (const key of ["type", "severity", "rule", "dir", "file"] as FacetKey[]) {
     for (const v of f[key]) {
       const label = key === "type" ? TYPE_LABEL[v as IssueType]?.label ?? v : key === "severity" ? SEVERITY_LABEL[v as Severity] ?? v : key === "file" ? v.split("/").pop()! : v;
+
       chips.push({ label, href: toggle(key, v) });
     }
   }
-  if (f.onlyNew) chips.push({ label: "New code", href: href({ new: null }) });
-  if (f.text) chips.push({ label: `“${f.text}”`, href: href({ q: null }) });
+
+  if (f.onlyNew) {
+    chips.push({ label: "New code", href: href({ new: null }) });
+  }
+
+  if (f.text) {
+    chips.push({ label: `“${f.text}”`, href: href({ q: null }) });
+  }
 
   const sorted = sortIssues(filtered, sort);
   const page = sorted.slice(0, shown);
@@ -107,6 +135,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
 
   const row = (i: Issue, withPath: boolean) => {
     const Icon = TYPE_ICON[i.type];
+
     return (
       <div key={i.id} className="iss">
         <span className={`ic ty-${i.type}`} title={TYPE_LABEL[i.type].label}>
@@ -137,6 +166,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
   };
 
   let listView: React.ReactNode;
+
   if (!filtered.length) {
     listView = (
       <div className="card">
@@ -154,12 +184,19 @@ export default async function IssuesPage({ params, searchParams }: Props) {
     );
   } else if (sort === "file") {
     const groups: Array<{ path: string; items: Issue[] }> = [];
+
     for (const i of page) {
       const g = groups[groups.length - 1];
-      if (g && g.path === i.path) g.items.push(i);
-      else groups.push({ path: i.path, items: [i] });
+
+      if (g && g.path === i.path) {
+        g.items.push(i);
+      } else {
+        groups.push({ path: i.path, items: [i] });
+      }
     }
+
     const perFile = facetCounts(filtered, { ...f, file: [] }, "file");
+
     listView = groups.map((g) => (
       <div key={g.path} className="card igroup">
         <div className="igroup-hd">
@@ -217,6 +254,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
               <h3>Severity {clear("severity")}</h3>
               {SEVERITIES.map((s) => {
                 const Icon = SEVERITY_ICON[s];
+
                 return option(
                   "severity",
                   s,
@@ -255,6 +293,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
             <div className="cards g4 mb-5">
               {ISSUE_TYPES.map((t) => {
                 const on = f.type.includes(t);
+
                 return (
                   <Link key={t} href={toggle("type", t)} className="tile" aria-pressed={on} style={on ? { background: "var(--soft)", boxShadow: "inset 0 0 0 1px var(--fg)" } : undefined} scroll={false}>
                     <div className="tile-top">

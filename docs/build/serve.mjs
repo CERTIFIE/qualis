@@ -23,18 +23,26 @@ if (!existsSync(path.join(SITE, "index.html"))) {
 const server = createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
   let file = path.join(SITE, decodeURIComponent(url.pathname));
+
   // Stay inside the site folder.
   if (!file.startsWith(SITE)) {
     res.writeHead(403).end();
+
     return;
   }
+
   try {
-    if (statSync(file).isDirectory()) file = path.join(file, "index.html");
+    if (statSync(file).isDirectory()) {
+      file = path.join(file, "index.html");
+    }
+
     statSync(file);
   } catch {
     res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
+
     return;
   }
+
   res.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-cache" });
   createReadStream(file).pipe(res);
 });

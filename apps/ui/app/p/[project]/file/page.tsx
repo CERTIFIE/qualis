@@ -19,6 +19,7 @@ type Props = { params: Promise<{ project: string }>; searchParams: Promise<Searc
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const path = param(await searchParams, "path") ?? "File";
+
   return { title: path.split("/").pop() };
 }
 
@@ -38,15 +39,26 @@ function SourceTable({ file, text: source, issues, selected, target, issueHref, 
   const tokens = tokenize(lines);
   const coverage = new Map<number, "ok" | "no" | "part">();
   const partial = new Map<number, { covered: number; total: number }>();
-  for (const l of file.coverage?.coveredLines ?? []) coverage.set(l, "ok");
-  for (const l of file.coverage?.uncoveredLines ?? []) coverage.set(l, "no");
+
+  for (const l of file.coverage?.coveredLines ?? []) {
+    coverage.set(l, "ok");
+  }
+
+  for (const l of file.coverage?.uncoveredLines ?? []) {
+    coverage.set(l, "no");
+  }
+
   for (const p of file.coverage?.partialLines ?? []) {
     coverage.set(p.line, "part");
     partial.set(p.line, p);
   }
+
   const newLines = new Set(file.newLines ?? []);
   const byEnd = new Map<number, Issue[]>();
-  for (const i of issues) byEnd.set(i.range.endLine, [...(byEnd.get(i.range.endLine) ?? []), i]);
+
+  for (const i of issues) {
+    byEnd.set(i.range.endLine, [...(byEnd.get(i.range.endLine) ?? []), i]);
+  }
 
   return (
     <table>
@@ -58,6 +70,7 @@ function SourceTable({ file, text: source, issues, selected, target, issueHref, 
           const p = partial.get(ln);
           const title = cv === "ok" ? "Covered" : cv === "no" ? "Not covered" : cv === "part" && p ? `Partially covered: ${p.covered} of ${p.total} conditions` : undefined;
           const dup = duplicated(ln);
+
           return [
             <tr key={ln} id={`L${ln}`} className={cx(cv && `c-${cv}`, dup && "dup", newLines.has(ln) && "new", ln === target && "hl", marks.length > 0 && "issue-line")}>
               <td className="ln">
@@ -74,6 +87,7 @@ function SourceTable({ file, text: source, issues, selected, target, issueHref, 
               <td className="src">
                 {markRanges(tokens[k]!, marks).map((piece, j) => {
                   const inner = piece.kind ? <span className={`tk-${piece.kind}`}>{piece.text}</span> : piece.text;
+
                   return piece.mark !== undefined ? (
                     <span key={j} className={cx("rng", piece.mark)}>
                       {inner}
@@ -87,6 +101,7 @@ function SourceTable({ file, text: source, issues, selected, target, issueHref, 
             </tr>,
             ...(byEnd.get(ln) ?? []).map((i) => {
               const Icon = TYPE_ICON[i.type];
+
               return (
                 <tr key={`i-${i.id}`} className="ibox">
                   <td className="ln" />
@@ -123,15 +138,23 @@ export default async function FilePage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const path = param(sp, "path");
   const file = report.files.find((f) => f.path === path);
+
   // Vulnerable dependencies are issues on lockfiles and project files, which are not analysed source files.
   if (path && !file && report.dependencies?.vulnerabilities.some((v) => v.locations.some((l) => l.path === path))) {
     redirect(projectHref(slug, "dependencies", { a: analysisParam, path }));
   }
-  if (!path || !file) notFound();
+
+  if (!path || !file) {
+    notFound();
+  }
 
   const fromIssues = param(sp, "from") === "issues";
   const fileIssues = report.issues.filter((i) => i.path === path).sort((a, b) => a.range.startLine - b.range.startLine || a.range.startColumn - b.range.startColumn);
@@ -315,6 +338,7 @@ export default async function FilePage({ params, searchParams }: Props) {
       {fileIssues.length ? (
         fileIssues.map((i) => {
           const Icon = TYPE_ICON[i.type];
+
           return (
             <div key={i.id} className="iss">
               <span className={`ic ty-${i.type}`}>

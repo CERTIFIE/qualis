@@ -8,7 +8,11 @@ export function toPosix(p: string): string {
 /** Path of `absolute` relative to `baseDir`, with forward slashes; null when outside baseDir. */
 export function relativeTo(baseDir: string, absolute: string): string | null {
   const rel = path.relative(baseDir, absolute);
-  if (rel === "" || rel.startsWith("..") || path.isAbsolute(rel)) return null;
+
+  if (rel === "" || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return null;
+  }
+
   return toPosix(rel);
 }
 
@@ -25,12 +29,17 @@ export async function realLocation(target: string): Promise<string> {
   const { realpath } = await import("node:fs/promises");
   let existing = path.resolve(target);
   const rest: string[] = [];
+
   for (;;) {
     try {
       return path.join(await realpath(existing), ...rest);
     } catch {
       const parent = path.dirname(existing);
-      if (parent === existing) return path.join(existing, ...rest);
+
+      if (parent === existing) {
+        return path.join(existing, ...rest);
+      }
+
       rest.unshift(path.basename(existing));
       existing = parent;
     }
@@ -46,6 +55,7 @@ export class OutsideProjectError extends Error {}
  */
 export async function assertInsideProject(root: string, target: string, what: string): Promise<void> {
   const [realRoot, realTarget] = await Promise.all([realLocation(root), realLocation(target)]);
+
   if (realTarget !== realRoot && relativeTo(realRoot, realTarget) === null) {
     throw new OutsideProjectError(
       `${what} ${path.relative(root, target) || "."} leads outside the analysed project (to ${realTarget}), which is not trusted: ` +

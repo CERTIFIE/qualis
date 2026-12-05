@@ -862,14 +862,14 @@ export type RuleSetting =
   | "on"
   | Severity
   | {
-      enabled?: boolean;
-      severity?: Severity;
-      params?: Record<string, number | string | boolean>;
-      /** Glob patterns of files where the rule does not apply (e.g. test fixtures). */
-      exclude?: string[];
-      /** Code the rule applies to; overrides the rule's default. */
-      scope?: RuleScope;
-    };
+    enabled?: boolean;
+    severity?: Severity;
+    params?: Record<string, number | string | boolean>;
+    /** Glob patterns of files where the rule does not apply (e.g. test fixtures). */
+    exclude?: string[];
+    /** Code the rule applies to; overrides the rule's default. */
+    scope?: RuleScope;
+  };
 
 export interface QualisConfig {
   $schema?: string;

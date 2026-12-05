@@ -129,7 +129,14 @@ export function manifestOf(plugin: QualisPlugin): PluginManifest {
     languages: plugin.languages.map((l: LanguageDescriptor) => ({ ...l })),
     rules: plugin.rules,
   };
-  if (plugin.description !== undefined) manifest.description = plugin.description;
-  if (plugin.homepage !== undefined) manifest.homepage = plugin.homepage;
+
+  if (plugin.description !== undefined) {
+    manifest.description = plugin.description;
+  }
+
+  if (plugin.homepage !== undefined) {
+    manifest.homepage = plugin.homepage;
+  }
+
   return manifest;
 }

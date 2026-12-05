@@ -26,6 +26,7 @@ const META: Record<Metric, { label: string; format: ChartFormat; better: "lower"
 export function HistoryChart({ points, metric }: { points: HistoryPoint[]; metric: Metric }) {
   const m = META[metric];
   const value = (p: HistoryPoint) => (metric === "coverage" ? p.coverage : p[metric]) ?? 0;
+
   return (
     <div>
       <TrendChart big label={m.label} format={m.format} better={m.better} points={points.map((p) => ({ date: p.finishedAt, value: value(p), failed: p.gate === "failed" }))} />

@@ -42,6 +42,8 @@ export default defineConfig(
       curly: ["error", "all"],
       // The opening brace stays on the line of the statement, the body goes on its own lines.
       "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
+      // Two spaces of indentation.
+      "@stylistic/indent": ["error", 2],
       // Vertical space: a blank line around blocks, after declarations and before return.
       "@stylistic/padding-line-between-statements": [
         "error",

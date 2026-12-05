@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 /** Liveness and a summary of the registered projects, for container health checks. */
 export async function GET() {
   const snapshot = await store().scan();
+
   return NextResponse.json({
     status: "ok",
     dataDir: snapshot.dataDir,

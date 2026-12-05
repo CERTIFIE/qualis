@@ -37,8 +37,13 @@ export function overallMeasures(ctx: RunContext, input: MeasureInputs): OverallM
   const allFunctions = main.flatMap((a) => a.functions.map((fn) => ({ path: a.file.path, fn })));
   const halstead = main.filter((a) => a.analysis.halstead).map((a) => halsteadMeasures(a.analysis.halstead!));
   let duplicatedLines = 0;
-  for (const set of duplication.duplicatedLines.values()) duplicatedLines += set.size;
+
+  for (const set of duplication.duplicatedLines.values()) {
+    duplicatedLines += set.size;
+  }
+
   const rated = ratings(input.issues, ncloc, ctx.config.ratings);
+
   return {
     files: main.length,
     lines,
@@ -56,10 +61,10 @@ export function overallMeasures(ctx: RunContext, input: MeasureInputs): OverallM
       halstead.length === 0
         ? null
         : {
-            volume: round(halstead.reduce((s, m) => s + m.volume, 0), 2),
-            effort: round(halstead.reduce((s, m) => s + m.effort, 0), 2),
-            deliveredBugs: round(halstead.reduce((s, m) => s + m.deliveredBugs, 0), 4),
-          },
+          volume: round(halstead.reduce((s, m) => s + m.volume, 0), 2),
+          effort: round(halstead.reduce((s, m) => s + m.effort, 0), 2),
+          deliveredBugs: round(halstead.reduce((s, m) => s + m.deliveredBugs, 0), 4),
+        },
     hotspots: {
       complexity: hotspots(allFunctions, (f) => f.complexity, "desc"),
       cognitiveComplexity: hotspots(allFunctions, (f) => f.cognitiveComplexity, "desc"),
@@ -89,21 +94,39 @@ export function overallMeasures(ctx: RunContext, input: MeasureInputs): OverallM
 
 /** The measures of the lines changed since the new code reference; null when new code is unknown. */
 export function newCodeMeasures(ctx: RunContext, input: MeasureInputs, newCode: NewCode): NewCodeMeasures | null {
-  if (!newCode.changed) return null;
+  if (!newCode.changed) {
+    return null;
+  }
+
   const newLinesByFile = new Map<string, Set<number>>();
-  for (const a of input.analyzed) if (a.newLines && a.newLines.size > 0) newLinesByFile.set(a.file.path, a.newLines);
+
+  for (const a of input.analyzed) {
+    if (a.newLines && a.newLines.size > 0) {
+      newLinesByFile.set(a.file.path, a.newLines);
+    }
+  }
+
   const newIssues = input.issues.filter((i) => i.isNew);
   let lines = 0;
   let ncloc = 0;
   let duplicated = 0;
+
   for (const a of input.analyzed) {
-    if (a.test || !a.newLines) continue;
+    if (a.test || !a.newLines) {
+      continue;
+    }
+
     lines += a.newLines.size;
     ncloc += intersectSize(a.newLines, a.codeLines);
     const dup = input.duplication.duplicatedLines.get(a.file.path);
-    if (dup) duplicated += intersectSize(a.newLines, dup);
+
+    if (dup) {
+      duplicated += intersectSize(a.newLines, dup);
+    }
   }
+
   const r = ratings(newIssues, ncloc, ctx.config.ratings);
+
   return {
     lines,
     ncloc,
@@ -142,9 +165,11 @@ export function qualityGate(
         : null,
   });
   const unchecked = result.conditions.filter((c) => c.reason !== undefined && c.onNoData !== "ignore");
+
   if (unchecked.length > 0) {
     const list = unchecked.map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`).join("; ");
     const failing = unchecked.filter((c) => c.onNoData === "fail").length;
+
     ctx.diag(
       "warning",
       "quality-gate",
@@ -153,6 +178,7 @@ export function qualityGate(
         : `${unchecked.length} condition(s) were not evaluated for lack of data and do not fail the gate: ${list}. Set qualityGate.onNoData to "fail" (or run with --strict) to fail it`,
     );
   }
+
   return result;
 }
 
@@ -185,9 +211,19 @@ export function fileReports(ctx: RunContext, analyzed: AnalyzedFile[], duplicati
       functions: a.functions,
       sha256: createHash("sha256").update(a.content, "utf8").digest("hex"),
     };
-    if (a.newLines) report.newLines = [...a.newLines].sort((x, y) => x - y);
-    if (lineCoverage) report.coverage = { ...(coverage.notInReports.has(a.file.path) && { notInReports: true }), ...fileCoverage(lineCoverage) };
-    if (ctx.config.output.includeSources) report.source = a.content;
+
+    if (a.newLines) {
+      report.newLines = [...a.newLines].sort((x, y) => x - y);
+    }
+
+    if (lineCoverage) {
+      report.coverage = { ...(coverage.notInReports.has(a.file.path) && { notInReports: true }), ...fileCoverage(lineCoverage) };
+    }
+
+    if (ctx.config.output.includeSources) {
+      report.source = a.content;
+    }
+
     return report;
   });
 }

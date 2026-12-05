@@ -11,6 +11,7 @@ import { NO_FAVORITES, parseFavorites, projectsPageItems, toggleFavorite, type F
 
 const FAVORITES_KEY = "qualis:favorites";
 const VIEW_KEY = "qualis:projects-view";
+
 export const FAVORITES_TIP = "Favorites are saved in this browser only: Qualis has no user accounts.";
 
 function read(key: string): string | null {
@@ -27,6 +28,7 @@ function write(key: string, value: string): void {
   } catch {
     // Storage unavailable: the change lasts until the page is reloaded.
   }
+
   memory.set(key, value);
   listeners.forEach((l) => l());
 }
@@ -38,9 +40,13 @@ const listeners = new Set<() => void>();
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === FAVORITES_KEY || e.key === VIEW_KEY) listener();
+    if (e.key === FAVORITES_KEY || e.key === VIEW_KEY) {
+      listener();
+    }
   };
+
   window.addEventListener("storage", onStorage);
+
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
@@ -52,10 +58,12 @@ let cachedFavorites: Favorites = NO_FAVORITES;
 
 function favoritesSnapshot(): Favorites {
   const text = read(FAVORITES_KEY) ?? memory.get(FAVORITES_KEY) ?? null;
+
   if (text !== cachedText) {
     cachedText = text;
     cachedFavorites = parseFavorites(text);
   }
+
   return cachedFavorites;
 }
 
@@ -76,6 +84,7 @@ export function FavButton({ kind, id, name, inline }: { kind: keyof Favorites; i
   const favs = useFavorites();
   const on = favs[kind].includes(id);
   const Icon = on ? BookmarkFilled : Bookmark;
+
   return (
     <button
       type="button"
@@ -97,7 +106,11 @@ export function FavButton({ kind, id, name, inline }: { kind: keyof Favorites; i
 /** Small filled bookmark on a project chip of a solution card when that project is a favorite. */
 export function FavMark({ projectKey }: { projectKey: string }) {
   const favs = useFavorites();
-  if (!favs.projects.includes(projectKey)) return null;
+
+  if (!favs.projects.includes(projectKey)) {
+    return null;
+  }
+
   return (
     <span className="mfav" title="Favorite">
       <BookmarkFilled aria-hidden />
@@ -129,6 +142,7 @@ export function ProjectsBrowser({
   const favorites = projectsPageItems("favorites", solutions, projects, favs);
   const items = view === "favorites" ? favorites : all;
   const setView = (v: ProjectsView) => write(VIEW_KEY, v);
+
   return (
     <>
       <div className="section-title">

@@ -21,7 +21,11 @@ export default async function RulePage({ params, searchParams }: Props) {
   const id = decodeURIComponent(rawRule);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const rule = report.rules.find((r) => r.id === id);
   const ruleHref = (rid: string) => projectHref(slug, "rules/" + encodeURIComponent(rid), { a: analysisParam });
@@ -172,6 +176,7 @@ export default async function RulePage({ params, searchParams }: Props) {
                     <tbody>
                       {params_.map((p) => {
                         const value = rule.paramValues[p.name] ?? p.default;
+
                         return (
                           <tr key={p.name}>
                             <td className="mono text-fg">{p.name}</td>

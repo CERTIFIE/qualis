@@ -77,17 +77,23 @@ export function worstRating(ratings: Rating[]): Rating | null {
 export function weightedMean(pairs: Array<[value: number | null, weight: number | null]>): number | null {
   let sum = 0;
   let weight = 0;
+
   for (const [v, w] of pairs) {
-    if (v === null || w === null || !(w > 0)) continue;
+    if (v === null || w === null || !(w > 0)) {
+      continue;
+    }
+
     sum += v * w;
     weight += w;
   }
+
   return weight > 0 ? sum / weight : null;
 }
 
 export function gateSummary(members: Member[]): GateSummary {
   const analysed = members.filter((m) => m.latest);
   const failed = analysed.filter((m) => m.latest!.gate === "failed").map((m) => ({ key: m.key, name: m.name }));
+
   return { analysed: analysed.length, passed: analysed.length - failed.length, failed, status: !analysed.length ? "none" : failed.length ? "failed" : "passed" };
 }
 
@@ -96,22 +102,39 @@ export function gateSummary(members: Member[]): GateSummary {
  * analysis. Null when a project has no analysis or fewer than two points remain.
  */
 export function combinedTrend(members: Member[]): SolutionMetrics["trend"] {
-  if (!members.length || members.some((m) => !m.history.length)) return null;
+  if (!members.length || members.some((m) => !m.history.length)) {
+    return null;
+  }
+
   const start = members.map((m) => m.history[0]!.date).sort().pop()!;
   const dates = [...new Set(members.flatMap((m) => m.history.map((h) => h.date)))].filter((d) => d >= start).sort();
-  if (dates.length < 2) return null;
+
+  if (dates.length < 2) {
+    return null;
+  }
+
   return dates.map((date) => {
     let value = 0;
     let failed = false;
+
     for (const m of members) {
       let current = m.history[0]!;
+
       for (const h of m.history) {
-        if (h.date > date) break;
+        if (h.date > date) {
+          break;
+        }
+
         current = h;
       }
+
       value += current.issues;
-      if (m.history.some((h) => h.date === date && h.failed)) failed = true;
+
+      if (m.history.some((h) => h.date === date && h.failed)) {
+        failed = true;
+      }
     }
+
     return { date, value, failed };
   });
 }
@@ -121,18 +144,25 @@ export function aggregateSolution(members: Member[]): SolutionMetrics {
   const sum = (f: (l: MemberLatest) => number) => analysed.reduce((s, m) => s + f(m.latest), 0);
   const worstBy = {} as Record<RatingKey, string[]>;
   let ratings: Ratings | null = null;
+
   if (analysed.length) {
     const r = {} as Ratings;
+
     for (const k of RATING_KEYS) {
       r[k] = worstRating(analysed.map((m) => m.latest.ratings[k]))!;
       worstBy[k] = analysed.filter((m) => m.latest.ratings[k] === r[k]).map((m) => m.name);
     }
+
     ratings = r;
   } else {
-    for (const k of RATING_KEYS) worstBy[k] = [];
+    for (const k of RATING_KEYS) {
+      worstBy[k] = [];
+    }
   }
+
   const covered = analysed.filter((m) => m.latest.coverage !== null);
   const lowest = covered.sort((a, b) => a.latest.coverage! - b.latest.coverage!)[0];
+
   return {
     projects: members.length,
     analysed: analysed.length,

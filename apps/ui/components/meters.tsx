@@ -15,6 +15,7 @@ export function DebtMeter({ ratio, rating, thresholds = [5, 10, 20, 50] }: { rat
   const edges = [0, ...thresholds, 100];
   const bands = LETTERS.map((l, i) => ({ l, from: scale(edges[i]!), to: scale(edges[i + 1]!) }));
   const label = `Debt ratio ${fPct(ratio, 2)}, rating ${rating}. Bands: ${LETTERS.map((l, i) => (i < thresholds.length ? `${l} up to ${thresholds[i]}%` : `${l} above ${thresholds[thresholds.length - 1]}%`)).join(", ")}.`;
+
   return (
     <div className="meter" role="img" aria-label={label}>
       <div className="m-track bands">
@@ -37,6 +38,7 @@ export function DebtMeter({ ratio, rating, thresholds = [5, 10, 20, 50] }: { rat
 /** Coverage as a progress bar, with a tick at the quality-gate target when the gate has a coverage condition. */
 export function CoverageMeter({ coverage, line, branch, target }: { coverage: number; line: number | null; branch: number | null; target: number | null }) {
   const label = `Coverage ${fPct(coverage)}${target !== null ? `, quality-gate target ${target}%` : ""}.`;
+
   return (
     <div className="meter" role="img" aria-label={label}>
       <div className="m-track">

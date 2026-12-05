@@ -23,14 +23,22 @@ export default async function RulesPage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const plugin = param(sp, "plugin") ?? "";
   const type = (param(sp, "type") ?? "") as IssueType | "";
   const withIssues = param(sp, "with") === "1";
   const text = (param(sp, "q") ?? "").toLowerCase();
   const issuesByRule = new Map<string, number>();
-  for (const i of report.issues) issuesByRule.set(i.ruleId, (issuesByRule.get(i.ruleId) ?? 0) + 1);
+
+  for (const i of report.issues) {
+    issuesByRule.set(i.ruleId, (issuesByRule.get(i.ruleId) ?? 0) + 1);
+  }
+
   const plugins = [...new Set(report.rules.map((r) => r.plugin))];
   const rules = report.rules
     .filter((r) => (!plugin || r.plugin === plugin) && (!type || r.type === type) && (!withIssues || issuesByRule.has(r.id)) && (!text || r.id.toLowerCase().includes(text) || r.name.toLowerCase().includes(text)))

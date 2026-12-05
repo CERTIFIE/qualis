@@ -27,11 +27,13 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 async function json<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init ? { ...init, headers: { "Content-Type": "application/json" } } : undefined);
+
   return (await res.json()) as T;
 }
 
 export function NewSolutionButton() {
   const [open, setOpen] = useState(false);
+
   return (
     <>
       <button type="button" className="btn" onClick={() => setOpen(true)} aria-haspopup="dialog">
@@ -54,7 +56,10 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
+
     setPicked(new Set());
     setName("");
     setError(null);
@@ -67,23 +72,32 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
   const submit = async () => {
     if (!target && !name.trim()) {
       setError("Give the solution a name.");
+
       return;
     }
+
     setBusy(true);
+
     if (target) {
       await json(`/api/solutions/${encodeURIComponent(target.id)}`, { method: "PATCH", body: JSON.stringify({ add: [...picked] }) });
       setBusy(false);
       onClose();
       notify(`Added ${plural(k, "project", "projects")} to ${target.name}.`);
       router.refresh();
+
       return;
     }
+
     const created = await json<{ id?: string; name?: string }>("/api/solutions", { method: "POST", body: JSON.stringify({ name, projects: [...picked] }) });
+
     setBusy(false);
+
     if (!created.id) {
       setError("The solution could not be created.");
+
       return;
     }
+
     onClose();
     notify(`Created ${created.name}${k ? ` with ${plural(k, "project", "projects")}` : ""}.`);
     router.push(`/s/${encodeURIComponent(created.id)}`);
@@ -143,8 +157,13 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
                 checked={picked.has(p.key)}
                 onChange={(e) => {
                   const next = new Set(picked);
-                  if (e.target.checked) next.add(p.key);
-                  else next.delete(p.key);
+
+                  if (e.target.checked) {
+                    next.add(p.key);
+                  } else {
+                    next.delete(p.key);
+                  }
+
                   setPicked(next);
                 }}
               />
@@ -175,22 +194,30 @@ export function MoveToSolutionDialog({ open, onClose, projectKey, name, current 
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
+
     setChoice(null);
     setNewName("");
     void json<SolutionItem[]>("/api/solutions").then(setSolutions);
   }, [open]);
 
   const submit = async () => {
-    if (!choice || (choice === "__new" && !newName.trim())) return;
+    if (!choice || (choice === "__new" && !newName.trim())) {
+      return;
+    }
+
     setBusy(true);
     const result = await json<{ status: string; id?: string | null }>(`/api/projects/${encodeURIComponent(projectKey)}/solution`, {
       method: "PUT",
       body: JSON.stringify(choice === "__new" ? { newName } : { id: choice }),
     });
+
     setBusy(false);
     onClose();
     const target = choice === "__new" ? newName.trim() : solutions?.find((s) => s.id === choice)?.name;
+
     notify(result.status === "ok" ? `${name} moved to ${target}.` : `${name} could not be moved.`);
     router.refresh();
   };
@@ -254,11 +281,15 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
 
   const rescan = async () => {
     const result = await json<{ status: string; added?: number }>(url, { method: "POST" });
+
     notify(result.status === "ok" ? (result.added ? `Found ${plural(result.added, "new project", "new projects")} in ${folder}.` : `No new projects in ${folder}.`) : `The folder ${folder} is not reachable.`);
     router.refresh();
   };
   const rename = async () => {
-    if (!newName.trim()) return;
+    if (!newName.trim()) {
+      return;
+    }
+
     setBusy(true);
     await json(url, { method: "PATCH", body: JSON.stringify({ name: newName }) });
     setBusy(false);
@@ -388,6 +419,7 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
 
 export function AddProjectsButton({ id, name, primary }: { id: string; name: string; primary?: boolean }) {
   const [open, setOpen] = useState(false);
+
   return (
     <>
       <button type="button" className={`btn sm${primary ? " primary" : ""}`} onClick={() => setOpen(true)} aria-haspopup="dialog">

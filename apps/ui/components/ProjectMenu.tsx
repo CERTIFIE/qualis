@@ -20,6 +20,7 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
   const reread = async () => {
     const res = await fetch(`/api/projects/${encodeURIComponent(projectKey)}`, { method: "POST" });
     const body = (await res.json()) as { analyses?: number };
+
     notify(folder ? `Re-read ${folder}/.qualis · ${body.analyses ?? 0} analyses.` : `Reloaded · ${body.analyses ?? 0} analyses.`);
     router.refresh();
   };

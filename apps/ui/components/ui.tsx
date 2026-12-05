@@ -47,11 +47,13 @@ export function TypeBadge({ type }: { type: IssueType }) {
 
 export function TypeIcon({ type, className }: { type: IssueType; className?: string }) {
   const Icon = TYPE_ICON[type];
+
   return <Icon className={cx(`ty-${type}`, className)} aria-hidden strokeWidth={1.75} />;
 }
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
   const Icon = SEVERITY_ICON[severity];
+
   return (
     <span className={`sev sev-${severity}`}>
       <Icon aria-hidden strokeWidth={1.75} />
@@ -72,6 +74,7 @@ const STATUS: Record<Status, { cls: string; icon: Icon; label: string }> = {
 export function StatusBadge({ status, label }: { status: Status; label?: string }) {
   const s = STATUS[status];
   const Icon = s.icon;
+
   return (
     <span className={`badge ${s.cls}`}>
       <Icon aria-hidden strokeWidth={1.75} />
@@ -107,6 +110,7 @@ export function GatePill({ status, href }: { status: "passed" | "failed" | null;
       {status === "passed" ? "Passed" : status === "failed" ? "Failed" : "No analysis"}
     </>
   );
+
   return (
     <HeaderField label="Quality gate">
       {href ? (
@@ -121,7 +125,10 @@ export function GatePill({ status, href }: { status: "passed" | "failed" | null;
 }
 
 export function RatingBadge({ rating, size, label }: { rating: Rating | null | undefined; size?: "md" | "lg"; label?: string }) {
-  if (!rating) return <span className={cx("rt rt-none", size)} role="img" aria-label={label ? `${label}: no rating` : "No rating"}>–</span>;
+  if (!rating) {
+    return <span className={cx("rt rt-none", size)} role="img" aria-label={label ? `${label}: no rating` : "No rating"}>–</span>;
+  }
+
   return (
     <span className={cx(`rt rt-${rating}`, size)} role="img" aria-label={label ? `${label} rating ${rating}` : `Rating ${rating}`}>
       {rating}
@@ -132,6 +139,7 @@ export function RatingBadge({ rating, size, label }: { rating: Rating | null | u
 /** Position on the A..E scale, a second encoding next to the letter. */
 export function RatingScale({ rating }: { rating: Rating }) {
   const letters = ["A", "B", "C", "D", "E"] as const;
+
   return (
     <span aria-hidden>
       <span className="scale">
@@ -266,6 +274,7 @@ export function Tile({
       {sub && <div className="tile-s">{sub}</div>}
     </>
   );
+
   if (withTrend) {
     return (
       <div className="tile has-spark">
@@ -274,6 +283,7 @@ export function Tile({
       </div>
     );
   }
+
   return href ? (
     <Link href={href} className="tile">
       {head}
@@ -287,6 +297,7 @@ export function Ring({ pct, size = 124, stroke = 8, color = "var(--accent)", cen
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const p = pct === null ? 0 : Math.max(0, Math.min(100, pct));
+
   return (
     <div className={cx("donut", small && "donut-sm")} style={{ width: size, height: size }} role="img" aria-label={label}>
       <svg width={size} height={size}>
@@ -335,7 +346,10 @@ export function Stack({ rows, total, label }: { rows: StackRow[]; total: number;
 
 /** Plain text with `inline code` in backticks, paragraphs separated by blank lines (report format convention). */
 export function RichText({ text }: { text: string | undefined }) {
-  if (!text) return null;
+  if (!text) {
+    return null;
+  }
+
   return (
     <>
       {text.split(/\n\s*\n/).map((para, i) => (

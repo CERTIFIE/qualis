@@ -24,20 +24,40 @@ type Json = Record<string, unknown>;
  */
 function strict(schema: Json, openDefs: Set<string>): Json {
   const visit = (node: unknown, inAllOf: boolean, defName?: string): unknown => {
-    if (Array.isArray(node)) return node.map((n) => visit(n, inAllOf));
-    if (!node || typeof node !== "object") return node;
-    const out: Json = {};
-    for (const [key, value] of Object.entries(node as Json)) {
-      if (key === "allOf") out[key] = (value as unknown[]).map((v) => visit(v, true));
-      else if (key === "if" || key === "not") out[key] = value; // conditions test a few properties of an object: never closed
-      else if (key === "$defs") out[key] = Object.fromEntries(Object.entries(value as Json).map(([k, v]) => [k, visit(v, false, k)]));
-      else if (key === "properties") out[key] = Object.fromEntries(Object.entries(value as Json).map(([k, v]) => [k, visit(v, false)]));
-      else out[key] = visit(value, false);
+    if (Array.isArray(node)) {
+      return node.map((n) => visit(n, inAllOf));
     }
+
+    if (!node || typeof node !== "object") {
+      return node;
+    }
+
+    const out: Json = {};
+
+    for (const [key, value] of Object.entries(node as Json)) {
+      if (key === "allOf") {
+        out[key] = (value as unknown[]).map((v) => visit(v, true));
+      } else if (key === "if" || key === "not") {
+        // conditions test a few properties of an object: never closed
+        out[key] = value;
+      } else if (key === "$defs") {
+        out[key] = Object.fromEntries(Object.entries(value as Json).map(([k, v]) => [k, visit(v, false, k)]));
+      } else if (key === "properties") {
+        out[key] = Object.fromEntries(Object.entries(value as Json).map(([k, v]) => [k, visit(v, false)]));
+      } else {
+        out[key] = visit(value, false);
+      }
+    }
+
     const closable = ("properties" in out || "allOf" in out) && !("additionalProperties" in out) && !("unevaluatedProperties" in out);
-    if (closable && !inAllOf && !(defName && openDefs.has(defName))) out["unevaluatedProperties"] = false;
+
+    if (closable && !inAllOf && !(defName && openDefs.has(defName))) {
+      out["unevaluatedProperties"] = false;
+    }
+
     return out;
   };
+
   return visit(schema, false) as Json;
 }
 
@@ -45,14 +65,29 @@ function strict(schema: Json, openDefs: Set<string>): Json {
 function composedDefs(schemas: Json[]): Set<string> {
   const names = new Set<string>();
   const visit = (node: unknown) => {
-    if (Array.isArray(node)) return node.forEach(visit);
-    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      return node.forEach(visit);
+    }
+
+    if (!node || typeof node !== "object") {
+      return;
+    }
+
     for (const [key, value] of Object.entries(node as Json)) {
-      if (key === "allOf") for (const item of value as Json[]) if (typeof item["$ref"] === "string") names.add(item["$ref"].split("/").pop()!);
+      if (key === "allOf") {
+        for (const item of value as Json[]) {
+          if (typeof item["$ref"] === "string") {
+            names.add(item["$ref"].split("/").pop()!);
+          }
+        }
+      }
+
       visit(value);
     }
   };
+
   schemas.forEach(visit);
+
   return names;
 }
 
@@ -60,10 +95,16 @@ function strictValidator() {
   const schemas = SCHEMA_NAMES.map((n) => loadSchema(n) as Json);
   const open = composedDefs(schemas);
   const ajv = new Ajv2020({ allErrors: true, strict: false });
+
   addFormats(ajv);
-  for (const s of schemas) ajv.addSchema(strict(s, open));
+
+  for (const s of schemas) {
+    ajv.addSchema(strict(s, open));
+  }
+
   return (data: unknown) => {
     const fn = ajv.getSchema(SCHEMA_IDS.report)!;
+
     return fn(data) ? [] : (fn.errors ?? []).map((e) => `${e.instancePath} ${e.message} ${JSON.stringify(e.params)}`);
   };
 }
@@ -78,6 +119,7 @@ describe("report contract (strict schema)", () => {
       mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
       writeFileSync(path.join(root, file), content);
     };
+
     git(root, "init", "-q", "-b", "main");
     write("src/a.ts", "export function a(x: number) {\n  if (x > 1) return x;\n  return 0;\n}\n");
     write("src/Svc.cs", "public class Svc\n{\n    public int Twice(int x) => x * 2;\n}\n");
@@ -114,17 +156,20 @@ describe("report contract (strict schema)", () => {
 
   it("describes the fields written without new code and with conditions lacking data", async () => {
     const detached = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], overrides: { testCommands: [], newCodeReference: null, coverageReports: [] } });
+
     expect(detached.analysis.newCodeStatus).toBeDefined();
     expect(strictValidator()(detached)).toEqual([]);
   }, 60_000);
 
   it("catches a field the schema does not describe", () => {
     const drifted = { ...report, measures: { ...report.measures, overall: { ...report.measures.overall, undocumented: 1 } } };
+
     expect(strictValidator()(drifted).join("\n")).toMatch(/\/measures\/overall must NOT have unevaluated properties/);
   });
 
   it("produces SARIF with one result per issue", () => {
     const sarif = toSarif(report) as { runs: { results: unknown[] }[] };
+
     expect(sarif.runs[0]!.results).toHaveLength(report.issues.length);
   });
 });

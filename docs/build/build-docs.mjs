@@ -45,11 +45,14 @@ const treeUrl = (dir) => `${REPO_URL}/tree/${SOURCE_REF}/${dir}`;
 /** The Roslyn rule pack runs as a .NET process: read its manifest through the host. */
 async function roslynManifest() {
   const handle = await loadPlugin("@qualis/plugin-roslyn", { baseDir: DOCS, resolveFrom: [DOCS], log: { log: () => undefined } });
+
   try {
     if (handle.manifest.rules.length === 0) {
       console.warn("Roslyn rule pack unavailable (.NET 10 or the helper build is missing): its rules are not documented.");
+
       return undefined;
     }
+
     return handle.manifest;
   } finally {
     await handle.dispose();
@@ -155,8 +158,10 @@ const slugify = (s) =>
     .replace(/^-|-$/g, "");
 
 const icons = {};
+
 for (const file of await readdir(path.join(DOCS, "src/icons"))) {
   const svg = await readFile(path.join(DOCS, "src/icons", file), "utf8");
+
   icons[file.replace(/\.svg$/, "")] = svg
     .replace(/\s*class="[^"]*"/, "")
     .replace(/<path stroke="none" d="M0 0h24v24H0z" fill="none"\s*\/>/, "")
@@ -164,17 +169,24 @@ for (const file of await readdir(path.join(DOCS, "src/icons"))) {
     .replace(/width="24" height="24"/, "")
     .trim();
 }
+
 const icon = (name, cls = "icon") => (icons[name] ?? "").replace("<svg", `<svg class="${cls}" aria-hidden="true"`);
 
 function frontmatter(source) {
   const match = /^---\n([\s\S]*?)\n---\n/.exec(source);
-  if (!match) return { data: {}, body: source };
+
+  if (!match) {
+    return { data: {}, body: source };
+  }
+
   const data = Object.fromEntries(
     match[1].split("\n").map((line) => {
       const i = line.indexOf(":");
+
       return [line.slice(0, i).trim(), line.slice(i + 1).trim()];
     }),
   );
+
   return { data, body: source.slice(match[0].length) };
 }
 
@@ -182,23 +194,34 @@ function frontmatter(source) {
 function renderMarkdown(markdown) {
   const toc = [];
   const marked = new Marked({ gfm: true });
+
   marked.use({
     renderer: {
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
-        if (depth === 1) return `<h1>${html}</h1>`;
+
+        if (depth === 1) {
+          return `<h1>${html}</h1>`;
+        }
+
         const id = slugify(html);
-        if (depth <= 3) toc.push({ id, depth, text: html.replace(/<[^>]+>/g, "") });
+
+        if (depth <= 3) {
+          toc.push({ id, depth, text: html.replace(/<[^>]+>/g, "") });
+        }
+
         return `<h${depth} id="${id}">${html}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${depth}>`;
       },
       code({ text, lang }) {
         const [language = "", ...rest] = (lang ?? "").split(/\s+/);
         const title = /title="([^"]+)"/.exec(rest.join(" "))?.[1] ?? language;
+
         return codeBlock([{ label: title, code: text }]);
       },
       table(token) {
         const header = token.header.map((cell) => `<th>${this.parser.parseInline(cell.tokens)}</th>`).join("");
         const rows = token.rows.map((row) => `<tr>${row.map((cell) => `<td>${this.parser.parseInline(cell.tokens)}</td>`).join("")}</tr>`).join("");
+
         return `<div class="table-wrap"><table><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div>`;
       },
     },
@@ -206,45 +229,63 @@ function renderMarkdown(markdown) {
   // Consecutive fences with `tab=NAME` become one tabbed block.
   const tokens = marked.lexer(markdown);
   const merged = [];
+
   for (const token of tokens) {
     const tab = token.type === "code" ? /tab=(\S+)/.exec(token.lang ?? "")?.[1] : undefined;
     const previous = merged[merged.length - 1];
+
     if (tab) {
-      if (previous?.type === "tabs") previous.items.push({ label: tab, code: token.text });
-      else merged.push({ type: "tabs", items: [{ label: tab, code: token.text }] });
+      if (previous?.type === "tabs") {
+        previous.items.push({ label: tab, code: token.text });
+      } else {
+        merged.push({ type: "tabs", items: [{ label: tab, code: token.text }] });
+      }
     } else if (token.type === "space" && previous?.type === "tabs") {
       continue;
     } else {
       merged.push(token);
     }
   }
+
   const prepared = merged.map((t) => {
-    if (t.type !== "tabs") return t;
+    if (t.type !== "tabs") {
+      return t;
+    }
+
     const html = codeBlock(t.items);
+
     return { type: "html", raw: html, text: html, block: true, pre: false };
   });
+
   prepared.links = tokens.links;
   let html = marked.parser(prepared);
+
   // Callouts: > [!NOTE] / [!TIP] / [!WARNING]
   html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|WARNING)\]\s*([\s\S]*?)<\/blockquote>/g, (_, kind, inner) => {
     const kinds = { NOTE: ["note", "info-circle"], TIP: ["tip", "bulb"], WARNING: ["warning", "alert-triangle"] };
     const [cls, ic] = kinds[kind];
+
     return `<div class="callout callout-${cls}">${icon(ic, "icon mt-1 text-faint")}<div class="space-y-2"><p>${inner}</div></div>`;
   });
+
   return { html, toc };
 }
 
 function codeBlock(items) {
   const copyButton = `<button type="button" class="copy-btn" data-copy-code aria-label="Copy code">${icon("copy", "size-3.5")}<span class="copy-label">Copy</span></button>`;
+
   if (items.length === 1) {
     const [item] = items;
     const tone = item.label === "Noncompliant" ? " text-danger" : item.label === "Compliant" ? " text-success" : "";
+
     return `<div class="code not-prose">${item.label ? `<div class="code-head"><span class="code-title${tone}">${esc(item.label)}</span>${copyButton}</div>` : `<div class="code-head"><span class="code-title">&nbsp;</span>${copyButton}</div>`}<pre><code>${esc(item.code)}</code></pre></div>`;
   }
+
   const buttons = items
     .map((item, i) => `<button type="button" class="tab-btn" role="tab" data-tab="${esc(item.label)}" aria-selected="${i === 0}">${esc(item.label)}</button>`)
     .join("");
   const panels = items.map((item, i) => `<pre data-panel="${esc(item.label)}"${i === 0 ? "" : " hidden"}><code>${esc(item.code)}</code></pre>`).join("");
+
   return `<div class="code not-prose" data-tabs><div class="code-head" role="tablist">${buttons}${copyButton}</div>${panels}</div>`;
 }
 
@@ -272,14 +313,15 @@ function layout({ slug, title, description, body, toc = [], markdown = "", wide 
 
   const topNav = TOP_NAV.map(([s, t, groups]) => {
     const active = s === slug || groups.includes(group) || (s === "report-format" && slug === s) || (s === "plugins" && slug === s);
+
     return `<a href="${href(s)}" class="label py-1 ${active ? "border-b border-fg text-fg" : "text-faint hover:text-fg"}">${t}</a>`;
   }).join("");
 
   const tocHtml = toc.filter((t) => t.depth >= 2).length
     ? `<div class="label mb-3 text-faint">On this page</div>${toc
-        .filter((t) => t.depth >= 2)
-        .map((t) => `<a class="toc-link ${t.depth === 3 ? "pl-3" : ""}" href="#${t.id}">${esc(t.text)}</a>`)
-        .join("")}`
+      .filter((t) => t.depth >= 2)
+      .map((t) => `<a class="toc-link ${t.depth === 3 ? "pl-3" : ""}" href="#${t.id}">${esc(t.text)}</a>`)
+      .join("")}`
     : "";
 
   const pager =
@@ -363,6 +405,7 @@ function ruleTable(rules, from) {
   const rows = rules
     .sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) || a.id.localeCompare(b.id, "en"))
     .map((r) => `| ${ruleLink(r, from)} | ${r.name} | ${r.severity} | ${r.enabledByDefault ? "yes" : "no"} |`);
+
   return `| Rule | Name | Severity | Default |\n|---|---|---|---|\n${rows.join("\n")}`;
 }
 
@@ -373,33 +416,48 @@ function pluginRulesMarkdown(plugin) {
   const kind = plugin.kind === "rule-pack" ? "Rule pack" : "Language plugin";
   const enabled = rules.filter((r) => r.enabledByDefault).length;
   let md = `${plugin.description}\n\n${kind} \`${plugin.id}\`, version ${plugin.version}. Languages: ${languages}. ${rules.length} rules, ${enabled} enabled by default.\n`;
+
   for (const type of TYPE_ORDER) {
     const group = rules.filter((r) => r.type === type);
-    if (group.length) md += `\n## ${TYPE_GROUP[type]}\n\n${ruleTable(group, from)}\n`;
+
+    if (group.length) {
+      md += `\n## ${TYPE_GROUP[type]}\n\n${ruleTable(group, from)}\n`;
+    }
   }
+
   return md;
 }
 
 function sourcesMarkdown() {
   const byUrl = new Map();
+
   for (const rule of allRules) {
     for (const ref of rule.references) {
       const key = ref.url;
       const entry = byUrl.get(key) ?? { ...ref, rules: [] };
+
       entry.rules.push(rule);
       byUrl.set(key, entry);
     }
   }
+
   const publishers = [...new Set([...byUrl.values()].map((r) => r.publisher))].sort();
   let md = `## Sources of the rules\n\n${byUrl.size} distinct pages are cited by the ${allRules.length} rules.\n`;
+
   for (const publisher of publishers) {
     md += `\n### ${publisher}\n\n| Source | Cited by |\n|---|---|\n`;
+
     for (const ref of [...byUrl.values()].filter((r) => r.publisher === publisher).sort((a, b) => (a.id ?? a.title).localeCompare(b.id ?? b.title, "en", { numeric: true }))) {
       md += `| [${ref.id ? `${ref.id}: ` : ""}${ref.title}](${ref.url}) | ${ref.rules.map((r) => ruleLink(r, "sources")).join(" ")} |\n`;
     }
   }
+
   md += `\n## Sources of the metrics and formats\n\n| Topic | Source |\n|---|---|\n`;
-  for (const s of METHOD_SOURCES) md += `| ${s.topic} | [${s.id ? `${s.id}: ` : ""}${s.title}](${s.url}) (${s.publisher}) |\n`;
+
+  for (const s of METHOD_SOURCES) {
+    md += `| ${s.topic} | [${s.id ? `${s.id}: ` : ""}${s.title}](${s.url}) (${s.publisher}) |\n`;
+  }
+
   return md;
 }
 
@@ -408,27 +466,58 @@ function ruleMarkdown(rule) {
   const up = "../".repeat(from.split("/").length - 1);
   const [, key] = rule.id.split(":");
   let md = "";
+
   md += `<div class="not-prose flex flex-wrap gap-1.5"><span class="badge text-fg">${esc(rule.id)}</span><span class="badge ${TYPE_COLOR[rule.type]}">${TYPE_LABEL[rule.type]}</span><span class="badge">${rule.severity}</span><span class="badge">${rule.effortMinutes} min</span><span class="badge">${rule.enabledByDefault ? "On by default" : "Off by default"}</span><span class="badge">${SCOPE_LABEL[rule.scope ?? (rule.type === "bug" ? "all" : "main")]}</span>${rule.tags.filter((t) => /^cwe-/.test(t)).map((t) => `<span class="badge">${t.toUpperCase()}</span>`).join("")}</div>\n\n`;
   md += `## What it detects\n\n${rule.description}\n\n## Why it matters\n\n${rule.rationale}\n\n`;
+
   if (rule.noncompliantExample || rule.compliantExample) {
     md += `## Examples\n\n`;
     const lang = rule.plugin.id === "csharp" ? "csharp" : "ts";
-    if (rule.noncompliantExample) md += `\`\`\`${lang} title="Noncompliant"\n${rule.noncompliantExample}\n\`\`\`\n\n`;
-    if (rule.compliantExample) md += `\`\`\`${lang} title="Compliant"\n${rule.compliantExample}\n\`\`\`\n\n`;
+
+    if (rule.noncompliantExample) {
+      md += `\`\`\`${lang} title="Noncompliant"\n${rule.noncompliantExample}\n\`\`\`\n\n`;
+    }
+
+    if (rule.compliantExample) {
+      md += `\`\`\`${lang} title="Compliant"\n${rule.compliantExample}\n\`\`\`\n\n`;
+    }
+
     md += `Both examples are executed by the test suite: the first must raise this rule, the second must not.\n\n`;
   }
+
   if (rule.params?.length) {
     md += `## Parameters\n\n| Name | Type | Default | Description |\n|---|---|---|---|\n`;
-    for (const p of rule.params) md += `| \`${p.name}\` | ${p.type} | \`${p.default}\` | ${p.description} |\n`;
+
+    for (const p of rule.params) {
+      md += `| \`${p.name}\` | ${p.type} | \`${p.default}\` | ${p.description} |\n`;
+    }
+
     md += "\n";
   }
-  if (rule.exceptions) md += `## Exceptions and limitations\n\n${rule.exceptions}\n\n`;
+
+  if (rule.exceptions) {
+    md += `## Exceptions and limitations\n\n${rule.exceptions}\n\n`;
+  }
+
   const example = rule.params?.length ? `{ "params": { "${rule.params[0].name}": ${JSON.stringify(rule.params[0].default)} } }` : `"off"`;
+
   md += `## Configuration\n\n\`\`\`json title="qualis.config.json"\n{\n  "rules": {\n    "${rule.id}": ${example}\n  }\n}\n\`\`\`\n\nSee [Configuration](${up}configuration.html#rules) for severities, file exclusions and suppression comments.\n\n`;
   md += `## Sources\n\n| Publisher | Source |\n|---|---|\n`;
-  for (const ref of rule.references) md += `| ${ref.publisher} | [${ref.id ? `${ref.id}: ` : ""}${ref.title}](${ref.url}) |\n`;
-  if (rule.supersedes?.length) md += `\nWhen enabled, this rule replaces ${rule.supersedes.map((id) => { const target = allRules.find((r) => r.id === id); return target ? ruleLink(target, from) : `\`${id}\``; }).join(", ")} (see [rule packs](${up}plugins.html#language-plugins-and-rule-packs)).\n`;
+
+  for (const ref of rule.references) {
+    md += `| ${ref.publisher} | [${ref.id ? `${ref.id}: ` : ""}${ref.title}](${ref.url}) |\n`;
+  }
+
+  if (rule.supersedes?.length) {
+    md += `\nWhen enabled, this rule replaces ${rule.supersedes.map((id) => {
+      const target = allRules.find((r) => r.id === id);
+
+      return target ? ruleLink(target, from) : `\`${id}\``; 
+    }).join(", ")} (see [rule packs](${up}plugins.html#language-plugins-and-rule-packs)).\n`;
+  }
+
   md += `\nImplemented by the ${rule.plugin.name} plugin (\`${rule.plugin.id}\` ${rule.plugin.version}, [source code](${treeUrl(`plugins/${rule.plugin.id}`)})), rule key \`${key}\`.\n`;
+
   return md;
 }
 
@@ -445,6 +534,7 @@ function catalogHtml() {
     .join("");
   const select = (name, label, options) =>
     `<label class="flex flex-col gap-1"><span class="label text-faint">${label}</span><select data-filter="${name}" class="h-9 border border-line bg-bg px-2 text-[13px] text-fg"><option value="">All</option>${options.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select></label>`;
+
   return `<div class="not-prose">
   <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
     <label class="flex flex-col gap-1"><span class="label text-faint">Search</span><input data-filter="text" class="h-9 border border-line bg-bg px-3 text-[13px] text-fg outline-none placeholder:text-faint focus:border-line-strong" placeholder="sql, cwe-89, complexity…"></label>
@@ -462,12 +552,14 @@ function downloadsMarkdown() {
   if (CHANNEL === "dev") {
     return `This documentation was built from a local checkout: the downloads are on the [releases page](${RELEASE_URL}).\n`;
   }
+
   const files = [
     [`qualis-${VERSION}.tar.gz`, "The `qualis` command with all its dependencies (macOS, Linux)."],
     [`qualis-${VERSION}.zip`, "The same, as a zip archive (Windows)."],
     [`qualis-docs-${VERSION}.zip`, "This documentation, as a static site."],
     ["SHA256SUMS.txt", "SHA-256 checksums of every file of the release."],
   ];
+
   return `| File | Content |\n|---|---|\n${files.map(([f, d]) => `| [${f}](${DOWNLOAD_URL}/${f}) | ${d} |`).join("\n")}\n\nAll the files, the npm packages and the release notes are on the [release ${RELEASE_TAG} page](${RELEASE_URL}).\n`;
 }
 
@@ -506,18 +598,23 @@ const APP_CLASSES = new Set(["code", "code-head", "code-title", "badge"]);
  */
 function appHtml(html, slug) {
   const classes = html.replace(/class="([^"]*)"/g, (_, list) => `class="${list.split(" ").map((c) => (APP_CLASSES.has(c) ? `doc-${c}` : c)).join(" ")}"`);
+
   return classes.replace(/href="(?![a-z]+:|\/|#)([^"#]*?)\.html(#[^"]*)?"/g, (_, target, hash = "") => {
     const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(slug), target));
+
     return `href="/docs${resolved === "index" ? "" : `/${resolved}`}${hash}"`;
   });
 }
+
 const appUrl = (url) => {
   const slug = url.replace(/\.html$/, "");
+
   return slug === "index" ? "/docs" : `/docs/${slug}`;
 };
 
 async function emit(slug, page) {
   const file = path.join(OUT, `${slug}.html`);
+
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, layout({ slug, ...page }));
   const position = ORDER.findIndex((o) => o.slug === slug);
@@ -534,6 +631,7 @@ async function emit(slug, page) {
     next: position >= 0 ? neighbour(ORDER[position + 1]) : null,
   };
   const json = path.join(APP, "pages", `${slug}.json`);
+
   await mkdir(path.dirname(json), { recursive: true });
   await writeFile(json, JSON.stringify(data));
 }
@@ -543,10 +641,14 @@ for (const file of (await readdir(CONTENT)).filter((f) => f.endsWith(".md"))) {
   const slug = file.replace(/\.md$/, "");
   const { data, body } = frontmatter(await readFile(path.join(CONTENT, file), "utf8"));
   const markdown = body.replace(/\{\{([a-z-]+)\}\}/g, (_, name) => {
-    if (!PLACEHOLDERS[name]) throw new Error(`${file}: unknown placeholder {{${name}}}`);
+    if (!PLACEHOLDERS[name]) {
+      throw new Error(`${file}: unknown placeholder {{${name}}}`);
+    }
+
     return PLACEHOLDERS[name]();
   });
   const { html, toc } = renderMarkdown(markdown);
+
   await emit(slug, { title: data.title, description: data.description, body: html, toc, markdown: `# ${data.title}\n\n${markdown}`, source: sourceUrl(`docs/content/${file}`) });
   search.push({ kind: "page", section: groupOf(slug), title: data.title, url: `${slug}.html`, text: `${data.description ?? ""} ${toc.map((t) => t.text).join(" · ")}` });
 }
@@ -556,6 +658,7 @@ for (const rule of allRules) {
   const slug = ruleUrl(rule).replace(/\.html$/, "");
   const markdown = ruleMarkdown(rule);
   const { html, toc } = renderMarkdown(markdown);
+
   await emit(slug, { title: rule.name, description: `${TYPE_LABEL[rule.type]} rule of the ${rule.plugin.name} plugin.`, body: html, toc, markdown: `# ${rule.name}\n\n${markdown}`, source: treeUrl(`plugins/${rule.plugin.id}`) });
   search.push({ kind: "rule", section: "Rule", title: rule.name, url: `${slug}.html`, text: `${rule.id} ${rule.tags.join(" ")} ${rule.description}` });
 }
@@ -564,9 +667,11 @@ for (const rule of allRules) {
 for (const plugin of plugins) {
   const markdown = pluginRulesMarkdown(plugin);
   const { html, toc } = renderMarkdown(markdown);
+
   await emit(`rules/${plugin.id}`, { title: `${plugin.name} rules`, description: `Every rule of the ${plugin.name} plugin, grouped by quality characteristic.`, body: html, toc, markdown });
   search.push({ kind: "page", section: "Rules", title: `${plugin.name} rules`, url: `rules/${plugin.id}.html`, text: plugin.description });
 }
+
 await emit("rules/index", {
   title: "All rules",
   description: `${allRules.length} rules. Each one is derived from official documentation and lists its sources.`,
@@ -585,9 +690,13 @@ await writeFile(
 await copyFile(path.join(DOCS, "src/app.js"), path.join(OUT, "assets/app.js"));
 await writeFile(path.join(OUT, "assets/logo.svg"), icons["shield-check"].replace("<svg", '<svg style="color:#378ADD"'));
 await mkdir(path.join(OUT, "schemas"), { recursive: true });
-for (const name of SCHEMA_NAMES) await copyFile(schemaPath(name), path.join(OUT, "schemas", `${name}.schema.json`));
+
+for (const name of SCHEMA_NAMES) {
+  await copyFile(schemaPath(name), path.join(OUT, "schemas", `${name}.schema.json`));
+}
 
 execFileSync(path.join(DOCS, "node_modules/.bin/tailwindcss"), ["-i", path.join(DOCS, "src/styles.css"), "-o", path.join(OUT, "assets/styles.css"), "--minify"], { stdio: "inherit" });
 
 const pageCount = search.length;
+
 console.log(`Documentation written to ${path.relative(process.cwd(), OUT) || "."} (${pageCount} pages, ${allRules.length} rules).`);

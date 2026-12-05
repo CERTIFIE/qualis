@@ -17,6 +17,7 @@ const git = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd,
 
 function write(root: string, file: string, content: string) {
   const full = path.join(root, file);
+
   mkdirSync(path.dirname(full), { recursive: true });
   writeFileSync(full, content);
 }
@@ -67,6 +68,7 @@ describe("analyze (end to end)", () => {
 
   it("produces a report valid against the published schema", () => {
     const result = validate("report", report);
+
     expect(result.errors).toEqual([]);
     expect(report.diagnostics.filter((d) => d.level === "error")).toEqual([]);
   });
@@ -78,8 +80,10 @@ describe("analyze (end to end)", () => {
 
   it("marks issues on new code and computes new-code measures", () => {
     const evalIssue = report.issues.find((i) => i.ruleId === "typescript:no-eval")!;
+
     expect(evalIssue).toMatchObject({ path: "src/run.ts", type: "vulnerability", characteristic: "security", severity: "critical", isNew: true });
     const ini = report.issues.find((i) => i.ruleId === "ini:empty-value")!;
+
     expect(ini).toMatchObject({ path: "config/app.ini", isNew: true, range: { startLine: 2 } });
     expect(report.analysis.newCode?.reference).toBe("main");
     expect(report.files.find((f) => f.path === "config/app.ini")!.newLines).toEqual([2]);
@@ -107,17 +111,21 @@ describe("analyze (end to end)", () => {
     const base = JSON.parse(readFileSync(path.join(root, "qualis.config.json"), "utf8"));
     const write = (name: string, coverage: object) => {
       writeFileSync(path.join(root, name), JSON.stringify({ ...base, coverage: { reports: ["coverage/lcov.info"], ...coverage } }));
+
       return path.join(root, name);
     };
     const ignored = await analyze({ baseDir: root, configFile: write("ignore.json", { missingFiles: "ignore" }), resolvePluginsFrom: [CLI_DIR], trustProject: true });
+
     expect(ignored.measures.overall.coverage).toMatchObject({ linesToCover: 2, coveredLines: 1, lineCoverage: 50 });
     const excluded = await analyze({ baseDir: root, configFile: write("exclude.json", { exclude: ["src/copy.ts"] }), resolvePluginsFrom: [CLI_DIR], trustProject: true });
+
     expect(excluded.measures.overall.coverage).toMatchObject({ linesToCover: 20, coveredLines: 1 });
     expect(excluded.files.find((f) => f.path === "src/copy.ts")!.coverage).toBeUndefined();
   }, 120_000);
 
   it("computes function statistics and hotspots", () => {
     const stats = report.measures.overall.functionStats;
+
     expect(stats.count).toBe(4);
     expect(stats.averageMaintainabilityIndex).not.toBeNull();
     expect(report.measures.overall.hotspots.complexity[0]).toMatchObject({ value: 1 });
@@ -126,19 +134,23 @@ describe("analyze (end to end)", () => {
   it("evaluates the default quality gate", () => {
     expect(report.qualityGate.status).toBe("failed");
     const failed = report.qualityGate.conditions.filter((c) => c.status === "failed").map((c) => `${c.scope}:${c.metric}`);
+
     expect(failed).toEqual(expect.arrayContaining(["new:securityRating", "new:reliabilityRating", "new:coverage", "new:duplicatedLinesDensity", "overall:testFailures"]));
   });
 
   it("produces stable issue fingerprints", async () => {
     const again = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], trustProject: true });
+
     expect(again.issues.map((i) => i.id)).toEqual(report.issues.map((i) => i.id));
   }, 60_000);
 
   it("writes JSON and SARIF output", async () => {
     const out = path.join(root, ".qualis");
     const written = await writeReport(report, out, ["json", "sarif"]);
+
     expect(written.map((w) => path.basename(w))).toEqual(["report.json", "report.sarif"]);
     const sarif = JSON.parse(readFileSync(path.join(out, "report.sarif"), "utf8")) as ReturnType<typeof toSarif> & { runs: { results: unknown[] }[] };
+
     expect(sarif.runs[0]!.results.length).toBe(report.issues.length);
     expect(readdirSync(out).filter((f) => f.endsWith(".tmp"))).toEqual([]);
   });
@@ -153,12 +165,18 @@ describe("analyze (end to end)", () => {
     };
     const sarif = toSarif(report) as Sarif;
     const run = sarif.runs[0]!;
+
     expect(Object.keys(run.originalUriBaseIds)).toEqual(["%SRCROOT%"]);
     const evalRule = run.tool.driver.rules.find((r) => r.id === "typescript:no-eval")!;
+
     expect(evalRule.properties["security-severity"]).toBe("9.0");
     expect(evalRule.properties.tags).toContain("security");
     const smell = run.tool.driver.rules.find((r) => !r.properties.tags.includes("security"));
-    if (smell) expect(smell.properties["security-severity"]).toBeUndefined();
+
+    if (smell) {
+      expect(smell.properties["security-severity"]).toBeUndefined();
+    }
+
     expect(report.analysis.vcs?.projectPath).toBe("");
     expect(report.analysis.parameters).toEqual({
       ratings: { developmentCostMinutesPerLine: 30, maintainabilityThresholds: [5, 10, 20, 50] },
@@ -172,6 +190,7 @@ describe("analyze (end to end)", () => {
     expect(run.results.find((r) => r.ruleId === "typescript:no-eval")!.locations[0]!.physicalLocation.artifactLocation).toEqual({ uri: "src/run.ts", uriBaseId: "%SRCROOT%" });
     // A project in a subfolder of the repository: paths from the repository root.
     const nested = toSarif({ ...report, analysis: { ...report.analysis, vcs: { ...report.analysis.vcs!, projectPath: "apps/web" } } }) as Sarif;
+
     expect(nested.runs[0]!.results[0]!.locations[0]!.physicalLocation.artifactLocation.uri).toMatch(/^apps\/web\/(src|config)\//);
   });
 });
@@ -180,6 +199,7 @@ describe("test code", () => {
   let root: string;
   const run = (config: object) => {
     writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, ...config }));
+
     return analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
   };
 
@@ -194,6 +214,7 @@ describe("test code", () => {
 
   it("leaves test files out of the measures and applies only bug rules to them by default", async () => {
     const report = await run({ coverage: { reports: ["coverage/lcov.info"] }, tests: { sources: ["**/*.test.*", "**/testing/**"] } });
+
     expect(validate("report", report).errors).toEqual([]);
     expect(report.files.filter((f) => f.test).map((f) => f.path)).toEqual(["src/app.test.ts", "src/testing/support.ts"]);
     expect(report.measures.overall.files).toBe(1);
@@ -203,6 +224,7 @@ describe("test code", () => {
     // Test files are not counted as uncovered.
     expect(report.measures.overall.coverage).toMatchObject({ linesToCover: 2, coveredLines: 2 });
     const issues = report.issues.map((i) => `${i.path}:${i.ruleId}`);
+
     expect(issues).toContain("src/app.ts:typescript:no-eval");
     expect(issues).toContain("src/app.test.ts:typescript:no-compare-nan");
     expect(issues.filter((i) => i.includes("no-eval"))).toEqual(["src/app.ts:typescript:no-eval"]);
@@ -212,11 +234,14 @@ describe("test code", () => {
 
   it("follows the configured test sources and rule scopes", async () => {
     const scoped = await run({ rules: { "typescript:no-eval": { scope: "all" } }, tests: { sources: ["**/*.test.*", "**/testing/**"] } });
+
     expect(scoped.issues.filter((i) => i.ruleId === "typescript:no-eval").map((i) => i.path)).toEqual(["src/app.test.ts", "src/app.ts", "src/testing/support.ts"]);
     const onlyTests = await run({ rules: { "typescript:no-eval": { scope: "test" } }, tests: { sources: ["**/*.test.ts"] } });
+
     expect(onlyTests.files.filter((f) => f.test).map((f) => f.path)).toEqual(["src/app.test.ts"]);
     expect(onlyTests.issues.filter((i) => i.ruleId === "typescript:no-eval").map((i) => i.path)).toEqual(["src/app.test.ts"]);
     const none = await run({ tests: { sources: [] } });
+
     expect(none.files.some((f) => f.test)).toBe(false);
     expect(none.measures.overall.testCode).toEqual({ files: 0, lines: 0, ncloc: 0 });
   }, 60_000);
@@ -224,12 +249,14 @@ describe("test code", () => {
 
 describe("external issues", () => {
   let root: string;
+
   beforeAll(() => {
     root = mkdtempSync(path.join(tmpdir(), "qualis-external-"));
     write(root, "src/app.ts", "export function run(code: string) {\n  return eval(code);\n}\n");
     write(root, "src/app.test.ts", "export const value = 1;\n");
     write(root, "src/tool.py", "print(1)\n");
     const abs = (file: string) => path.join(root, file);
+
     write(root, "reports/eslint.json", JSON.stringify([
       {
         filePath: abs("src/app.ts"),
@@ -263,6 +290,7 @@ describe("external issues", () => {
 
   const run = (config: object) => {
     writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, ...config }));
+
     return analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
   };
 
@@ -271,9 +299,11 @@ describe("external issues", () => {
       externalIssues: { reports: ["reports/*"], types: { "external:eslint:no-con*": "bug" } },
       rules: { "external:eslint:react-hooks/exhaustive-deps": "critical" },
     });
+
     expect(validate("report", report).errors).toEqual([]);
     expect(report.externalIssueReports).toEqual(["reports/eslint.json", "reports/semgrep.sarif"]);
     const external = report.issues.filter((i) => i.ruleId.startsWith("external:")).map((i) => `${i.path}:${i.range.startLine}:${i.ruleId}:${i.type}:${i.severity}`);
+
     expect(external).toEqual([
       "src/app.test.ts:1:external:eslint:no-console:bug:major",
       "src/app.ts:1:external:eslint:react-hooks/exhaustive-deps:code-smell:critical",
@@ -284,10 +314,12 @@ describe("external issues", () => {
     expect(report.issues.filter((i) => i.path === "src/app.ts" && i.range.startLine === 2).map((i) => i.ruleId)).toContain("typescript:no-eval");
     expect(report.issues.find((i) => i.ruleId.endsWith("js.eval-injection"))!.message).toBe("Input code reaches eval");
     const semgrep = report.rules.find((r) => r.id === "external:semgrep-oss:js.eval-injection")!;
+
     expect(semgrep).toMatchObject({ plugin: "external", name: "Eval with user input", languages: ["typescript"], external: { tool: "Semgrep OSS", ruleId: "js.eval-injection" } });
     expect(semgrep.references[0]!.url).toBe("https://semgrep.dev/r/js.eval-injection");
     expect(report.rules.find((r) => r.id === "external:eslint:no-console")!.scope).toBe("all");
     const messages = report.diagnostics.map((d) => d.message).join("\n");
+
     expect(messages).toContain("ESLint could not parse 1 file(s)");
     expect(messages).toContain("ESLint rules the configuration does not define (@next/next/no-img-element)");
     expect(messages).toContain("Imported 4 external issue(s) from 2 report(s); left out: 1 already reported by Qualis");
@@ -301,12 +333,15 @@ describe("external issues", () => {
       externalIssues: { reports: ["reports/eslint.json"], effortMinutes: 2 },
       rules: { "external:eslint:react-hooks/exhaustive-deps": "off", "external:eslint:no-console": { exclude: ["src/app.ts"], scope: "all" } },
     });
+
     expect(report.diagnostics.some((d) => d.message.includes("Unknown rule"))).toBe(false);
     const external = report.issues.filter((i) => i.ruleId.startsWith("external:"));
+
     expect(external.map((i) => `${i.path}:${i.ruleId}:${i.effortMinutes}`)).toEqual(["src/app.test.ts:external:eslint:no-console:2"]);
     expect(report.rules.some((r) => r.id === "external:eslint:react-hooks/exhaustive-deps")).toBe(false);
     // By default code smells of external tools, like those of Qualis, skip test code.
     const defaults = await run({ externalIssues: { reports: ["reports/eslint.json"] } });
+
     expect(defaults.issues.filter((i) => i.ruleId === "external:eslint:no-console").map((i) => i.path)).toEqual(["src/app.ts"]);
   }, 60_000);
 });
@@ -320,6 +355,7 @@ describe(".NET build error logs", () => {
     message: `${id} in ${path.basename(file)}`,
     locations: [{ resultFile: { uri: pathToFileURL(path.join(root, file)).href, region: { startLine: line, startColumn: 5, endLine: line, endColumn: 15 } } }],
   });
+
   beforeAll(() => {
     root = mkdtempSync(path.join(tmpdir(), "qualis-dotnet-"));
     write(root, "src/A/A.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\" />\n");
@@ -346,23 +382,28 @@ describe(".NET build error logs", () => {
       ],
     }));
     const old = new Date(Date.now() - 3_600_000);
+
     utimesSync(path.join(root, "src/A/build.sarif"), old, old);
   });
   afterAll(() => rmSync(root, { recursive: true, force: true }));
 
   const run = (config: object) => {
     writeFileSync(path.join(root, "qualis.config.json"), JSON.stringify({ plugins: ["@qualis/plugin-csharp"], newCode: { reference: null }, ...config }));
+
     return analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR] });
   };
 
   it("imports each project's error log for the files of that project only", async () => {
     const report = await run({});
+
     expect(validate("report", report).errors).toEqual([]);
     expect(report.externalIssueReports).toEqual(["src/A/build.sarif", "artifacts/B.sarif"]);
     const external = report.issues.filter((i) => i.ruleId.startsWith("external:")).map((i) => `${i.path}:${i.range.startLine}:${i.ruleId}`);
+
     expect(external).toEqual(["src/A/Foo.cs:4:external:roslyn:CA1822", "src/B/Bar.cs:4:external:roslyn:CS0219"]);
     expect(report.rules.find((r) => r.id === "external:roslyn:CA1822")).toMatchObject({ name: "Mark members as static", external: { tool: "Compilatore Microsoft (R) Visual C#" } });
     const messages = report.diagnostics.map((d) => d.message).join("\n");
+
     expect(messages).toContain("Build error log of src/B/B.csproj: artifacts/B.sarif");
     expect(messages).toContain("2 issue(s) of build error logs on files of other projects were ignored");
     expect(messages).toContain("src/A/build.sarif is older than 1 source file(s) of src/A/A.csproj");
@@ -371,8 +412,10 @@ describe(".NET build error logs", () => {
 
   it("can be turned off, and does not import a configured error log twice", async () => {
     const off = await run({ externalIssues: { dotnetErrorLogs: false } });
+
     expect(off.issues.filter((i) => i.ruleId.startsWith("external:"))).toEqual([]);
     const both = await run({ externalIssues: { reports: ["**/*.sarif"] } });
+
     expect(both.issues.filter((i) => i.ruleId.startsWith("external:")).map((i) => i.path)).toEqual(["src/A/Foo.cs", "src/B/Bar.cs"]);
   }, 60_000);
 });
@@ -382,13 +425,16 @@ const hasPython = spawnSync("python3", ["--version"]).status === 0;
 describe.runIf(hasPython)("example Python plugin (stdio protocol, another language)", () => {
   it("analyses Python files through the open connector", async () => {
     const root = mkdtempSync(path.join(tmpdir(), "qualis-py-"));
+
     try {
       write(root, "app.py", "# app\n\ndef load(path, retries=3):\n    try:\n        return open(path).read()\n    except:\n        return None if retries else ''\n");
       write(root, "qualis.config.json", JSON.stringify({ plugins: [{ command: "python3", args: [path.join(repoRoot, "examples/python-plugin/qualis_python.py")] }], newCode: { reference: null } }));
       const report = await analyze({ baseDir: root, trustProject: true });
+
       expect(validate("report", report).errors).toEqual([]);
       expect(report.issues.map((i) => `${i.ruleId}@${i.range.startLine}`)).toEqual(["python:bare-except@6"]);
       const load = report.files[0]!.functions[0]!;
+
       expect(load).toMatchObject({ name: "load", parameters: 2, complexity: 3 });
       expect(report.files[0]!.measures).toMatchObject({ lines: 7, ncloc: 5, commentLines: 1 });
     } finally {
@@ -426,12 +472,15 @@ describe("tests.run commands", () => {
     write(root, "qualis.config.json", JSON.stringify({ plugins: ["@qualis/plugin-typescript"], newCode: { reference: null }, tests }));
     let output = "";
     const report = await analyze({ baseDir: root, resolvePluginsFrom: [CLI_DIR], trustProject: true, overrides, onCommandOutput: (chunk) => (output += chunk) });
+
     expect(validate("report", report).errors).toEqual([]);
+
     return { report, output, messages: report.diagnostics.filter((d) => d.source === "tests.run").map((d) => `${d.level}: ${d.message}`) };
   };
 
   it("runs the commands in the project folder before reading the reports", async () => {
     const { report, output, messages } = await run({ run: makeReport(0), reports: ["reports/*.xml"] });
+
     expect(output).toContain(`wrote 0 failure(s) in ${realpathSync(root)}`);
     expect(report.measures.overall.tests).toMatchObject({ total: 1, passed: 1, failed: 0 });
     expect(messages).toHaveLength(1);
@@ -440,6 +489,7 @@ describe("tests.run commands", () => {
 
   it("goes on after a failing command, runs the next ones and reports the failure as a warning", async () => {
     const { report, messages } = await run({ run: [makeReport(2, 3), `${node} -e "console.error('second ran')" && exit 0`], reports: ["reports/*.xml"] });
+
     expect(report.measures.overall.tests).toMatchObject({ total: 3, failed: 2 });
     expect(messages[0]).toMatch(/^warning: ".*" exited with code 3 after \d+\.\d s; the analysis goes on .*Last output:\nwrote 2 failure\(s\)/s);
     expect(messages[1]).toMatch(/^info: .*second ran.* succeeded/);
@@ -449,19 +499,23 @@ describe("tests.run commands", () => {
   it("warns about reports the commands did not rewrite", async () => {
     utimesSync(path.join(root, "reports/junit.xml"), new Date(2020, 0, 1), new Date(2020, 0, 1));
     const { report } = await run({ run: "echo nothing to do", reports: ["reports/*.xml"] });
+
     expect(report.diagnostics.map((d) => d.message)).toContain("1 test report(s) were not rewritten by tests.run and may be stale: reports/junit.xml");
   }, 60_000);
 
   it("can be replaced or turned off by the caller", async () => {
     const off = await run({ run: makeReport(5), reports: ["reports/*.xml"] }, { testCommands: [] });
+
     expect(off.output).toBe("");
     expect(off.messages).toEqual([]);
     const replaced = await run({ run: makeReport(5), reports: ["reports/*.xml"] }, { testCommands: [makeReport(1)] });
+
     expect(replaced.report.measures.overall.tests).toMatchObject({ total: 2, failed: 1 });
   }, 60_000);
 
   it("reports a missing program as a failed command", async () => {
     const { messages } = await run({ run: "qualis-no-such-command-xyz" });
+
     // The shell starts but cannot find the program: it exits with 127 (sh) or 1 (cmd.exe).
     expect(messages[0]).toMatch(/^warning: "qualis-no-such-command-xyz" exited with code \d+/);
   }, 60_000);
@@ -476,6 +530,7 @@ describe("tests.run commands", () => {
 describe("files a plugin cannot analyse", () => {
   it("are counted, named and fail the default gate: none disappears from the report silently", async () => {
     const root = mkdtempSync(path.join(tmpdir(), "qualis-failed-"));
+
     try {
       write(
         root,
@@ -493,6 +548,7 @@ describe("files a plugin cannot analyse", () => {
       write(root, "bad.fl", "boom\n");
       write(root, "qualis.config.json", JSON.stringify({ plugins: [{ module: "./plugin.mjs" }], newCode: { reference: null }, dependencies: { enabled: false } }));
       const report = await analyze({ baseDir: root, trustProject: true });
+
       expect(report.files.map((f) => f.path)).toEqual(["good.fl"]);
       expect(report.measures.overall.failedFiles).toBe(1);
       expect(report.diagnostics).toContainEqual(expect.objectContaining({ level: "error", source: "flaky", path: "bad.fl" }));

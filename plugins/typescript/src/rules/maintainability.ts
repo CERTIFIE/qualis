@@ -22,10 +22,13 @@ export const functionComplexity: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 10);
+
     for (const fn of ctx.functions) {
       const c = fn.metrics.complexity;
+
       if (c > max) {
         const target = fn.node.name ?? fn.node.getChildAt(0, ctx.sf);
+
         ctx.report(target, `Cyclomatic complexity of "${fn.metrics.name}" is ${c} (max ${max}). Split it into smaller functions.`, {
           effortMinutes: 10 + (c - max),
         });
@@ -54,9 +57,11 @@ export const tooManyParameters: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 7);
+
     for (const fn of ctx.functions) {
       if (fn.metrics.parameters > max) {
         const target = fn.node.name ?? fn.node.getChildAt(0, ctx.sf);
+
         ctx.report(target, `"${fn.metrics.name}" has ${fn.metrics.parameters} parameters (max ${max}).`);
       }
     }
@@ -81,6 +86,7 @@ export const fileTooLong: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 1000);
+
     if (ctx.measures.ncloc > max) {
       ctx.report({ startLine: 1, startColumn: 1, endLine: 1, endColumn: Math.max(2, ctx.lines.lineText(1).length + 1) }, `This file has ${ctx.measures.ncloc} lines of code (max ${max}). Split it.`);
     }
@@ -107,8 +113,13 @@ export const todoComment: Rule = {
   check(ctx) {
     for (const comment of ctx.comments) {
       const match = TASK_MARKER.exec(comment.text);
-      if (!match) continue;
+
+      if (!match) {
+        continue;
+      }
+
       const offset = comment.pos + match.index;
+
       ctx.report(ctx.lines.range(offset, offset + match[0].length), `Complete the task associated with this "${match[0]}" comment.`);
     }
   },
@@ -117,15 +128,22 @@ export const todoComment: Rule = {
 /** Groups adjacent single-line comments into blocks. */
 function commentBlocks(ctx: Parameters<NonNullable<Rule["check"]>>[0]) {
   const blocks: { pos: number; end: number; text: string; single: boolean }[] = [];
+
   for (const c of ctx.comments) {
     if (c.kind === ts.SyntaxKind.MultiLineCommentTrivia) {
-      if (c.text.startsWith("/**")) continue; // documentation
+      if (c.text.startsWith("/**")) {
+        // documentation
+        continue;
+      }
+
       blocks.push({ pos: c.pos, end: c.end, text: c.text.slice(2, -2).replace(/^\s*\*/gm, ""), single: false });
       continue;
     }
+
     const body = c.text.slice(2);
     const last = blocks[blocks.length - 1];
     const adjacent = last?.single && ctx.lines.lineOf(last.end) === c.startLine - 1 && ctx.sf.text.slice(last.end, c.pos).trim() === "";
+
     if (last && adjacent) {
       last.end = c.end;
       last.text += "\n" + body;
@@ -133,6 +151,7 @@ function commentBlocks(ctx: Parameters<NonNullable<Rule["check"]>>[0]) {
       blocks.push({ pos: c.pos, end: c.end, text: body, single: true });
     }
   }
+
   return blocks;
 }
 
@@ -141,15 +160,30 @@ const CODE_HINT = /[;{}]|=>|\b(const|let|var|return|if|for|while|function|import
 /** True when the text parses as TypeScript statements that are more than bare words. */
 function looksLikeCode(text: string): boolean {
   const trimmed = text.trim();
-  if (trimmed.length < 3 || !CODE_HINT.test(trimmed)) return false;
-  if (/^(eslint|prettier|istanbul|@ts-|tslint|jshint|global |qualis-)/.test(trimmed)) return false;
+
+  if (trimmed.length < 3 || !CODE_HINT.test(trimmed)) {
+    return false;
+  }
+
+  if (/^(eslint|prettier|istanbul|@ts-|tslint|jshint|global |qualis-)/.test(trimmed)) {
+    return false;
+  }
+
   const sf = ts.createSourceFile("comment.ts", trimmed, ts.ScriptTarget.Latest, false, ts.ScriptKind.TSX);
   const diagnostics = (sf as unknown as { parseDiagnostics?: readonly ts.Diagnostic[] }).parseDiagnostics ?? [];
-  if (diagnostics.length > 0 || sf.statements.length === 0) return false;
+
+  if (diagnostics.length > 0 || sf.statements.length === 0) {
+    return false;
+  }
+
   // Prose such as "see foo" parses as expression statements of identifiers: require real code.
   return sf.statements.some((s) => {
-    if (!ts.isExpressionStatement(s)) return true;
+    if (!ts.isExpressionStatement(s)) {
+      return true;
+    }
+
     const e = skipParens(s.expression);
+
     return ts.isCallExpression(e) || ts.isBinaryExpression(e) || ts.isAwaitExpression(e) || (ts.isPropertyAccessExpression(e) && /;\s*$/.test(trimmed));
   });
 }
@@ -173,7 +207,9 @@ export const commentedOutCode: Rule = {
   },
   check(ctx) {
     for (const block of commentBlocks(ctx)) {
-      if (looksLikeCode(block.text)) ctx.report(ctx.lines.range(block.pos, block.end), "Remove this commented-out code.");
+      if (looksLikeCode(block.text)) {
+        ctx.report(ctx.lines.range(block.pos, block.end), "Remove this commented-out code.");
+      }
     }
   },
 };
@@ -202,7 +238,10 @@ export const unusedDeclaration: Rule = {
   },
   check(ctx) {
     for (const d of ctx.semanticDiagnostics) {
-      if (!UNUSED_CODES.has(d.code) || d.start === undefined || d.length === undefined) continue;
+      if (!UNUSED_CODES.has(d.code) || d.start === undefined || d.length === undefined) {
+        continue;
+      }
+
       ctx.report(ctx.lines.range(d.start, d.start + d.length), ts.flattenDiagnosticMessageText(d.messageText, " "));
     }
   },
@@ -234,18 +273,34 @@ const DECLARATION_KINDS = new Set<ts.SyntaxKind>([
 
 function deprecationOf(checker: ts.TypeChecker, node: ts.Identifier): string | undefined {
   let symbol = checker.getSymbolAtLocation(node);
-  if (!symbol) return undefined;
-  if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+
+  if (!symbol) {
+    return undefined;
+  }
+
+  if (symbol.flags & ts.SymbolFlags.Alias) {
+    symbol = checker.getAliasedSymbol(symbol);
+  }
+
   // Overloaded calls: look at the resolved signature.
   const parent = node.parent;
   const call = ts.isCallExpression(parent) || ts.isNewExpression(parent) ? parent : ts.isPropertyAccessExpression(parent) && parent.name === node && (ts.isCallExpression(parent.parent) || ts.isNewExpression(parent.parent)) ? parent.parent : undefined;
+
   if (call && (ts.isCallExpression(call) || ts.isNewExpression(call)) && (call.expression === node || call.expression === parent)) {
     const signature = checker.getResolvedSignature(call);
     const tag = signature?.getJsDocTags().find((t) => t.name === "deprecated");
-    if (tag) return ts.displayPartsToString(tag.text) || "";
-    if (symbol.declarations && symbol.declarations.length > 1) return undefined;
+
+    if (tag) {
+      return ts.displayPartsToString(tag.text) || "";
+    }
+
+    if (symbol.declarations && symbol.declarations.length > 1) {
+      return undefined;
+    }
   }
+
   const tag = symbol.getJsDocTags(checker).find((t) => t.name === "deprecated");
+
   return tag ? ts.displayPartsToString(tag.text) || "" : undefined;
 }
 
@@ -268,13 +323,26 @@ export const deprecatedApi: Rule = {
     references: [REF.tsDeprecated],
   },
   visit(node, ctx) {
-    if (!ctx.checker || !ts.isIdentifier(node)) return;
+    if (!ctx.checker || !ts.isIdentifier(node)) {
+      return;
+    }
+
     const parent = node.parent;
-    if (!parent) return;
+
+    if (!parent) {
+      return;
+    }
+
     // Skip declarations and import specifiers.
-    if ((DECLARATION_KINDS.has(parent.kind) && (parent as ts.NamedDeclaration).name === node) || ts.isImportSpecifier(parent) || ts.isImportClause(parent) || ts.isNamespaceImport(parent) || ts.isExportSpecifier(parent)) return;
+    if ((DECLARATION_KINDS.has(parent.kind) && (parent as ts.NamedDeclaration).name === node) || ts.isImportSpecifier(parent) || ts.isImportClause(parent) || ts.isNamespaceImport(parent) || ts.isExportSpecifier(parent)) {
+      return;
+    }
+
     const reason = deprecationOf(ctx.checker, node);
-    if (reason !== undefined) ctx.report(node, `"${node.text}" is deprecated${reason ? `: ${reason}` : "."}`);
+
+    if (reason !== undefined) {
+      ctx.report(node, `"${node.text}" is deprecated${reason ? `: ${reason}` : "."}`);
+    }
   },
 };
 
@@ -299,10 +367,18 @@ export const strictEquality: Rule = {
     references: [REF.mdnEquality],
   },
   visit(node, ctx) {
-    if (!ts.isBinaryExpression(node) || !LOOSE_EQUALITY.has(node.operatorToken.kind)) return;
+    if (!ts.isBinaryExpression(node) || !LOOSE_EQUALITY.has(node.operatorToken.kind)) {
+      return;
+    }
+
     const isNull = (e: ts.Expression) => skipParens(e).kind === ts.SyntaxKind.NullKeyword;
-    if (isNull(node.left) || isNull(node.right)) return;
+
+    if (isNull(node.left) || isNull(node.right)) {
+      return;
+    }
+
     const strict = node.operatorToken.kind === ts.SyntaxKind.EqualsEqualsToken ? "===" : "!==";
+
     ctx.report(node.operatorToken, `Use "${strict}" instead of "${node.operatorToken.getText(ctx.sf)}".`);
   },
 };

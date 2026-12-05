@@ -36,7 +36,10 @@ export interface Rule {
 
 /** Last simple name of a (possibly qualified or generic) type or member expression. */
 function simpleName(node: Node | null | undefined): string | undefined {
-  if (!node) return undefined;
+  if (!node) {
+    return undefined;
+  }
+
   switch (node.type) {
     case "identifier":
       return node.text;
@@ -56,12 +59,17 @@ function simpleName(node: Node | null | undefined): string | undefined {
 /** `{receiver, name}` of an invocation such as `MD5.Create()` or `db.Database.ExecuteSqlRaw(...)`. */
 function invocation(node: Node): { receiver: Node | null; name: string | undefined } {
   const fn = node.childForFieldName("function");
-  if (fn?.type === "member_access_expression") return { receiver: fn.childForFieldName("expression"), name: simpleName(fn.childForFieldName("name")) };
+
+  if (fn?.type === "member_access_expression") {
+    return { receiver: fn.childForFieldName("expression"), name: simpleName(fn.childForFieldName("name")) };
+  }
+
   return { receiver: null, name: simpleName(fn) };
 }
 
 function args(node: Node): Node[] {
   const list = node.childForFieldName("arguments");
+
   return (list?.namedChildren ?? []).filter((a): a is Node => a?.type === "argument").map((a) => a.namedChildren[a.namedChildren.length - 1]!).filter(Boolean);
 }
 
@@ -71,13 +79,21 @@ function literalText(node: Node): string | undefined {
   if (node.type === "string_literal" || node.type === "raw_string_literal") {
     return node.namedChildren.filter((c) => c?.type === "string_literal_content" || c?.type === "escape_sequence").map((c) => c!.text).join("");
   }
-  if (node.type === "verbatim_string_literal") return node.text.replace(/^@"/, "").replace(/"$/, "").replace(/""/g, "\"");
+
+  if (node.type === "verbatim_string_literal") {
+    return node.text.replace(/^@"/, "").replace(/"$/, "").replace(/""/g, "\"");
+  }
+
   return undefined;
 }
 
 function unwrap(node: Node): Node {
   let n = node;
-  while (n.type === "parenthesized_expression" && n.namedChildren[0]) n = n.namedChildren[0];
+
+  while (n.type === "parenthesized_expression" && n.namedChildren[0]) {
+    n = n.namedChildren[0];
+  }
+
   return n;
 }
 
@@ -86,15 +102,21 @@ const NO_CONSTANTS: ReadonlySet<string> = new Set();
 /** Names of `const` fields and local constants declared in a file. */
 export function collectConstants(root: Node): Set<string> {
   const names = new Set<string>();
+
   walk(root, (node) => {
     if ((node.type === "field_declaration" || node.type === "local_declaration_statement") && node.children.some((c) => c?.type === "modifier" && c.text === "const")) {
       const declaration = node.namedChildren.find((c) => c?.type === "variable_declaration");
+
       for (const d of declaration?.namedChildren ?? []) {
         const name = d?.type === "variable_declarator" ? d.childForFieldName("name")?.text : undefined;
-        if (name) names.add(name);
+
+        if (name) {
+          names.add(name);
+        }
       }
     }
   });
+
   return names;
 }
 
@@ -104,31 +126,53 @@ export function collectConstants(root: Node): Set<string> {
  */
 function isConstantValue(node: Node, constants: ReadonlySet<string> = NO_CONSTANTS): boolean {
   const n = unwrap(node);
-  if (STRING_LITERALS.has(n.type) || n.type === "integer_literal" || n.type === "real_literal" || n.type === "boolean_literal") return true;
-  if (n.type === "interpolated_string_expression") return isConstantString(n, constants);
-  if (n.type === "invocation_expression") return invocation(n).name === "nameof";
-  if (n.type === "identifier") return constants.has(n.text);
+
+  if (STRING_LITERALS.has(n.type) || n.type === "integer_literal" || n.type === "real_literal" || n.type === "boolean_literal") {
+    return true;
+  }
+
+  if (n.type === "interpolated_string_expression") {
+    return isConstantString(n, constants);
+  }
+
+  if (n.type === "invocation_expression") {
+    return invocation(n).name === "nameof";
+  }
+
+  if (n.type === "identifier") {
+    return constants.has(n.text);
+  }
+
   if (n.type === "member_access_expression") {
     const owner = n.childForFieldName("expression");
+
     return owner?.type === "identifier" && /^[A-Z]/.test(owner.text) && constants.has(simpleName(n) ?? "");
   }
+
   if (n.type === "conditional_expression") {
     return isConstantValue(n.childForFieldName("consequence")!, constants) && isConstantValue(n.childForFieldName("alternative")!, constants);
   }
+
   return false;
 }
 
 function isConstantString(node: Node, constants: ReadonlySet<string> = NO_CONSTANTS): boolean {
   const n = unwrap(node);
-  if (STRING_LITERALS.has(n.type)) return true;
+
+  if (STRING_LITERALS.has(n.type)) {
+    return true;
+  }
+
   if (n.type === "interpolated_string_expression") {
     return n.namedChildren
       .filter((c): c is Node => c?.type === "interpolation")
       .every((i) => i.namedChildren.filter((c) => c && c.type !== "interpolation_brace" && c.type !== "interpolation_alignment_clause" && c.type !== "interpolation_format_clause").every((c) => isConstantValue(c!, constants)));
   }
+
   if (n.type === "binary_expression" && n.childForFieldName("operator")?.type === "+") {
     return isConstantString(n.childForFieldName("left")!, constants) && isConstantString(n.childForFieldName("right")!, constants);
   }
+
   return false;
 }
 
@@ -137,21 +181,34 @@ type Piece = { text: string } | { inserted: Node };
 
 function pieces(node: Node, constants: ReadonlySet<string>, out: Piece[] = []): Piece[] {
   const n = unwrap(node);
-  if (STRING_LITERALS.has(n.type)) out.push({ text: literalText(n) ?? "" });
-  else if (n.type === "interpolated_string_expression") {
+
+  if (STRING_LITERALS.has(n.type)) {
+    out.push({ text: literalText(n) ?? "" });
+  } else if (n.type === "interpolated_string_expression") {
     for (const c of n.namedChildren) {
-      if (!c) continue;
-      if (c.type === "string_content" || c.type === "escape_sequence") out.push({ text: c.text });
-      else if (c.type === "interpolation") {
+      if (!c) {
+        continue;
+      }
+
+      if (c.type === "string_content" || c.type === "escape_sequence") {
+        out.push({ text: c.text });
+      } else if (c.type === "interpolation") {
         const expr = c.namedChildren.find((x) => x && x.type !== "interpolation_brace" && x.type !== "interpolation_alignment_clause" && x.type !== "interpolation_format_clause");
-        if (expr) out.push(isConstantValue(expr, constants) ? { text: "?" } : { inserted: expr });
+
+        if (expr) {
+          out.push(isConstantValue(expr, constants) ? { text: "?" } : { inserted: expr });
+        }
       }
     }
   } else if (n.type === "binary_expression" && n.childForFieldName("operator")?.type === "+") {
     pieces(n.childForFieldName("left")!, constants, out);
     pieces(n.childForFieldName("right")!, constants, out);
-  } else if (isConstantValue(n, constants)) out.push({ text: "?" });
-  else out.push({ inserted: n });
+  } else if (isConstantValue(n, constants)) {
+    out.push({ text: "?" });
+  } else {
+    out.push({ inserted: n });
+  }
+
   return out;
 }
 
@@ -169,29 +226,44 @@ export type SqlKind = "value" | "structure";
  */
 export function classifySql(node: Node, constants: ReadonlySet<string> = NO_CONSTANTS): SqlKind | undefined {
   const n = unwrap(node);
-  if (n.type !== "interpolated_string_expression" && !(n.type === "binary_expression" && n.childForFieldName("operator")?.type === "+")) return undefined;
+
+  if (n.type !== "interpolated_string_expression" && !(n.type === "binary_expression" && n.childForFieldName("operator")?.type === "+")) {
+    return undefined;
+  }
+
   let before = "";
   let kind: SqlKind | undefined;
+
   for (const piece of pieces(n, constants)) {
     if ("text" in piece) {
       before += piece.text;
       continue;
     }
+
     const insideQuotes = (before.match(/'/g)?.length ?? 0) % 2 === 1;
-    if (insideQuotes || VALUE_CONTEXT.test(before)) return "value";
+
+    if (insideQuotes || VALUE_CONTEXT.test(before)) {
+      return "value";
+    }
+
     kind = "structure";
     before += "x";
   }
+
   return kind;
 }
 
 function leadingText(node: Node): string {
   const first = pieces(node, NO_CONSTANTS)[0];
+
   return first && "text" in first ? first.text : "";
 }
 
 function memberAssigned(node: Node): string | undefined {
-  if (node.type !== "assignment_expression") return undefined;
+  if (node.type !== "assignment_expression") {
+    return undefined;
+  }
+
   return simpleName(node.childForFieldName("left"));
 }
 
@@ -219,9 +291,15 @@ const noInsecureDeserializer: Rule = {
     references: [REF.binaryFormatter, REF.cwe502],
   },
   visit(node, ctx) {
-    if (node.type !== "object_creation_expression") return;
+    if (node.type !== "object_creation_expression") {
+      return;
+    }
+
     const name = simpleName(node.childForFieldName("type"));
-    if (name && INSECURE_SERIALIZERS.has(name)) ctx.report(node.childForFieldName("type")!, `${name} is insecure; use System.Text.Json or another safe serializer.`);
+
+    if (name && INSECURE_SERIALIZERS.has(name)) {
+      ctx.report(node.childForFieldName("type")!, `${name} is insecure; use System.Text.Json or another safe serializer.`);
+    }
   },
 };
 
@@ -251,10 +329,16 @@ const noWeakHash: Rule = {
     if (node.type === "invocation_expression") {
       const { receiver, name } = invocation(node);
       const type = simpleName(receiver);
-      if (type && WEAK_HASH_TYPES.has(type) && name && HASH_FACTORIES.has(name)) ctx.report(node, `${type} is a weak hash algorithm; use SHA-256 or stronger.`);
+
+      if (type && WEAK_HASH_TYPES.has(type) && name && HASH_FACTORIES.has(name)) {
+        ctx.report(node, `${type} is a weak hash algorithm; use SHA-256 or stronger.`);
+      }
     } else if (node.type === "object_creation_expression") {
       const name = simpleName(node.childForFieldName("type"));
-      if (name && WEAK_HASH_CLASSES.has(name)) ctx.report(node, `${name} is a weak hash algorithm; use SHA-256 or stronger.`);
+
+      if (name && WEAK_HASH_CLASSES.has(name)) {
+        ctx.report(node, `${name} is a weak hash algorithm; use SHA-256 or stronger.`);
+      }
     }
   },
 };
@@ -284,14 +368,23 @@ const noWeakCipher: Rule = {
     if (node.type === "invocation_expression") {
       const { receiver, name } = invocation(node);
       const type = simpleName(receiver);
-      if (type && WEAK_CIPHER_TYPES.has(type) && name === "Create") ctx.report(node, `${type} is a broken or weak cipher; use AES-GCM.`);
+
+      if (type && WEAK_CIPHER_TYPES.has(type) && name === "Create") {
+        ctx.report(node, `${type} is a broken or weak cipher; use AES-GCM.`);
+      }
     } else if (node.type === "object_creation_expression") {
       const name = simpleName(node.childForFieldName("type"));
-      if (name && WEAK_CIPHER_CLASSES.has(name)) ctx.report(node, `${name} is a broken or weak cipher; use AES-GCM.`);
+
+      if (name && WEAK_CIPHER_CLASSES.has(name)) {
+        ctx.report(node, `${name} is a broken or weak cipher; use AES-GCM.`);
+      }
     } else if (node.type === "member_access_expression") {
       const owner = simpleName(node.childForFieldName("expression"));
       const mode = simpleName(node.childForFieldName("name"));
-      if (owner === "CipherMode" && mode && UNSAFE_MODES.has(mode)) ctx.report(node, `CipherMode.${mode} is unsafe; use an authenticated mode such as AES-GCM.`);
+
+      if (owner === "CipherMode" && mode && UNSAFE_MODES.has(mode)) {
+        ctx.report(node, `CipherMode.${mode} is unsafe; use an authenticated mode such as AES-GCM.`);
+      }
     }
   },
 };
@@ -301,14 +394,24 @@ const VALIDATION_CALLBACKS = new Set(["ServerCertificateCustomValidationCallback
 /** True when a lambda or anonymous method returns the literal `true` unconditionally. */
 function alwaysTrue(node: Node): boolean {
   const n = unwrap(node);
-  if (n.type !== "lambda_expression" && n.type !== "anonymous_method_expression") return false;
+
+  if (n.type !== "lambda_expression" && n.type !== "anonymous_method_expression") {
+    return false;
+  }
+
   const body = n.childForFieldName("body") ?? n.namedChildren.find((c) => c?.type === "block") ?? null;
-  if (!body) return false;
+
+  if (!body) {
+    return false;
+  }
+
   if (body.type === "block") {
     const statements = body.namedChildren.filter((c) => c && c.type !== "comment");
     const first = statements[0];
+
     return statements.length === 1 && first?.type === "return_statement" && first.namedChildren[0]?.text === "true";
   }
+
   return unwrap(body).text === "true";
 }
 
@@ -334,7 +437,10 @@ const noCertificateValidationBypass: Rule = {
     if (node.type === "assignment_expression") {
       const name = memberAssigned(node);
       const right = node.childForFieldName("right");
-      if (name && VALIDATION_CALLBACKS.has(name) && right && alwaysTrue(right)) ctx.report(node, "This callback accepts every certificate; do not disable certificate validation.");
+
+      if (name && VALIDATION_CALLBACKS.has(name) && right && alwaysTrue(right)) {
+        ctx.report(node, "This callback accepts every certificate; do not disable certificate validation.");
+      }
     } else if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "DangerousAcceptAnyServerCertificateValidator") {
       ctx.report(node, "DangerousAcceptAnyServerCertificateValidator disables certificate validation.");
     }
@@ -349,18 +455,31 @@ const DAPPER_METHODS = new Set(["Query", "QueryAsync", "QueryFirst", "QueryFirst
 function sqlText(node: Node): Node | undefined {
   if (node.type === "object_creation_expression") {
     const name = simpleName(node.childForFieldName("type"));
+
     return name && COMMAND_TYPES.has(name) ? args(node)[0] : undefined;
   }
+
   if (node.type === "assignment_expression") {
     return memberAssigned(node) === "CommandText" ? (node.childForFieldName("right") ?? undefined) : undefined;
   }
+
   if (node.type === "invocation_expression") {
     const { name } = invocation(node);
     const first = args(node)[0];
-    if (!name || !first) return undefined;
-    if (RAW_SQL_METHODS.has(name)) return first;
-    if (DAPPER_METHODS.has(name) && SQL_START.test(leadingText(first))) return first;
+
+    if (!name || !first) {
+      return undefined;
+    }
+
+    if (RAW_SQL_METHODS.has(name)) {
+      return first;
+    }
+
+    if (DAPPER_METHODS.has(name) && SQL_START.test(leadingText(first))) {
+      return first;
+    }
   }
+
   return undefined;
 }
 
@@ -388,7 +507,10 @@ const noSqlInjection: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql, ctx.constants) === "value") ctx.report(sql, "Pass this value as a query parameter instead of inserting it into the SQL text.");
+
+    if (sql && classifySql(sql, ctx.constants) === "value") {
+      ctx.report(sql, "Pass this value as a query parameter instead of inserting it into the SQL text.");
+    }
   },
 };
 
@@ -413,7 +535,10 @@ const dynamicSqlReview: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql, ctx.constants) === "structure") ctx.report(sql, "Review this dynamic SQL: make sure the inserted identifiers or fragments cannot be influenced by users.");
+
+    if (sql && classifySql(sql, ctx.constants) === "structure") {
+      ctx.report(sql, "Review this dynamic SQL: make sure the inserted identifiers or fragments cannot be influenced by users.");
+    }
   },
 };
 
@@ -425,13 +550,20 @@ const PLACEHOLDER = /^([.*xX#_<>{}[\]$%-]+|<[^>]*>|\$\{[^}]*\}|\{[^}]*\})$/;
 
 /** True for values that look like a secret rather than a key name, label or placeholder. */
 function looksLikeSecret(name: string, text: string): boolean {
-  if (text.length < 4 || /\s/.test(text) || PLACEHOLDER.test(text)) return false;
+  if (text.length < 4 || /\s/.test(text) || PLACEHOLDER.test(text)) {
+    return false;
+  }
+
   return normalize(text) !== normalize(name);
 }
 
 function credentialValue(name: string | undefined, value: Node | null | undefined): boolean {
-  if (!name || !value || !CREDENTIAL_NAME.test(name)) return false;
+  if (!name || !value || !CREDENTIAL_NAME.test(name)) {
+    return false;
+  }
+
   const text = literalText(unwrap(value));
+
   return text !== undefined && looksLikeSecret(name, text);
 }
 
@@ -458,6 +590,7 @@ const noHardcodedCredentials: Rule = {
   visit(node, ctx) {
     let name: string | undefined;
     let value: Node | null | undefined;
+
     if (node.type === "variable_declarator") {
       name = node.childForFieldName("name")?.text;
       value = node.namedChildren.find((c) => c && c.type !== "identifier" && c.type !== "bracketed_argument_list" && c.type !== "tuple_pattern");
@@ -471,14 +604,20 @@ const noHardcodedCredentials: Rule = {
       name = node.childForFieldName("name")?.text;
       value = node.namedChildren[node.namedChildren.length - 1];
     }
+
     if (credentialValue(name, value)) {
       ctx.report(value!, `Do not hard-code the value of "${name}"; read it from configuration or a secret store.`);
+
       return;
     }
+
     if (STRING_LITERALS.has(node.type)) {
       const match = CONNECTION_PASSWORD.exec(literalText(node) ?? "");
       const secret = match?.[2]?.trim() ?? "";
-      if (match && looksLikeSecret(match[1]!, secret)) ctx.report(node, "Do not hard-code passwords in connection strings.");
+
+      if (match && looksLikeSecret(match[1]!, secret)) {
+        ctx.report(node, "Do not hard-code passwords in connection strings.");
+      }
     }
   },
 };
@@ -502,14 +641,26 @@ const noInsecureXmlDtd: Rule = {
     references: [REF.ca3075, REF.cwe611],
   },
   visit(node, ctx) {
-    if (node.type !== "assignment_expression") return;
+    if (node.type !== "assignment_expression") {
+      return;
+    }
+
     const name = memberAssigned(node);
     const right = node.childForFieldName("right");
-    if (!right) return;
+
+    if (!right) {
+      return;
+    }
+
     const value = unwrap(right);
-    if (name === "DtdProcessing" && /(^|\.)Parse$/.test(value.text)) ctx.report(node, "Do not enable DTD processing; use DtdProcessing.Prohibit or Ignore.");
-    else if (name === "XmlResolver" && value.type === "object_creation_expression" && simpleName(value.childForFieldName("type")) === "XmlUrlResolver") ctx.report(node, "Do not resolve external XML entities; set XmlResolver to null.");
-    else if (name === "ProhibitDtd" && value.text === "false") ctx.report(node, "Do not allow DTDs in XML documents.");
+
+    if (name === "DtdProcessing" && /(^|\.)Parse$/.test(value.text)) {
+      ctx.report(node, "Do not enable DTD processing; use DtdProcessing.Prohibit or Ignore.");
+    } else if (name === "XmlResolver" && value.type === "object_creation_expression" && simpleName(value.childForFieldName("type")) === "XmlUrlResolver") {
+      ctx.report(node, "Do not resolve external XML entities; set XmlResolver to null.");
+    } else if (name === "ProhibitDtd" && value.text === "false") {
+      ctx.report(node, "Do not allow DTDs in XML documents.");
+    }
   },
 };
 
@@ -521,6 +672,7 @@ const hasModifier = (node: Node, modifier: string) => node.children.some((c) => 
 
 function isEventHandler(node: Node): boolean {
   const params = node.childForFieldName("parameters")?.namedChildren.filter((c) => c?.type === "parameter") ?? [];
+
   return params.length === 2 && /EventArgs(<.*>)?$/.test(params[1]!.childForFieldName("type")?.text ?? "");
 }
 
@@ -542,8 +694,12 @@ const noAsyncVoid: Rule = {
     references: [REF.asyncBestPractices],
   },
   visit(node, ctx) {
-    if (node.type !== "method_declaration" && node.type !== "local_function_statement") return;
+    if (node.type !== "method_declaration" && node.type !== "local_function_statement") {
+      return;
+    }
+
     const returns = node.childForFieldName(node.type === "method_declaration" ? "returns" : "type");
+
     if (returns?.text === "void" && hasModifier(node, "async") && !isEventHandler(node)) {
       ctx.report(node.childForFieldName("name")!, "Return Task instead of void from this async method.");
     }
@@ -551,7 +707,10 @@ const noAsyncVoid: Rule = {
 };
 
 const isAsyncCall = (node: Node | null | undefined): boolean => {
-  if (!node || node.type !== "invocation_expression") return false;
+  if (!node || node.type !== "invocation_expression") {
+    return false;
+  }
+
   return /Async$/.test(invocation(node).name ?? "");
 };
 
@@ -567,28 +726,46 @@ function declarationOf(name: string, from: Node): { type: Node | null; initializ
   for (let node: Node | null = from.parent; node; node = node.parent) {
     if (FUNCTION_TYPES.has(node.type)) {
       const parameters = node.childForFieldName("parameters");
+
       for (const p of parameters?.namedChildren ?? []) {
-        if (p?.type === "parameter" && p.childForFieldName("name")?.text === name) return { type: p.childForFieldName("type"), initializer: null };
+        if (p?.type === "parameter" && p.childForFieldName("name")?.text === name) {
+          return { type: p.childForFieldName("type"), initializer: null };
+        }
       }
     }
+
     const statements = node.type === "block" ? node.namedChildren : node.type === "declaration_list" ? node.namedChildren : [];
+
     for (const statement of statements) {
-      if (!statement || (node.type === "block" && statement.startIndex > from.startIndex)) continue;
+      if (!statement || (node.type === "block" && statement.startIndex > from.startIndex)) {
+        continue;
+      }
+
       const declaration =
         statement.type === "local_declaration_statement" || statement.type === "field_declaration"
           ? statement.namedChildren.find((c) => c?.type === "variable_declaration")
           : undefined;
+
       if (statement.type === "property_declaration" && statement.childForFieldName("name")?.text === name) {
         return { type: statement.childForFieldName("type"), initializer: null };
       }
-      if (!declaration) continue;
+
+      if (!declaration) {
+        continue;
+      }
+
       for (const declarator of declaration.namedChildren) {
-        if (declarator?.type !== "variable_declarator" || declarator.childForFieldName("name")?.text !== name) continue;
+        if (declarator?.type !== "variable_declarator" || declarator.childForFieldName("name")?.text !== name) {
+          continue;
+        }
+
         const value = declarator.namedChildren.filter((c) => c && c !== declarator.childForFieldName("name")).at(-1) ?? null;
+
         return { type: declaration.childForFieldName("type"), initializer: value?.type === "equals_value_clause" ? value.namedChildren[0] ?? null : value };
       }
     }
   }
+
   return undefined;
 }
 
@@ -599,40 +776,86 @@ function declarationOf(name: string, from: Node): { type: Node | null; initializ
  * not considered.
  */
 function isTask(node: Node | null | undefined, depth = 0): boolean {
-  if (!node || depth > 4) return false;
-  if (node.type === "parenthesized_expression") return isTask(node.namedChildren[0], depth + 1);
-  if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "CompletedTask") return simpleName(node.childForFieldName("expression")) === "Task";
+  if (!node || depth > 4) {
+    return false;
+  }
+
+  if (node.type === "parenthesized_expression") {
+    return isTask(node.namedChildren[0], depth + 1);
+  }
+
+  if (node.type === "member_access_expression" && simpleName(node.childForFieldName("name")) === "CompletedTask") {
+    return simpleName(node.childForFieldName("expression")) === "Task";
+  }
+
   if (node.type === "invocation_expression") {
-    if (isAsyncCall(node)) return true;
+    if (isAsyncCall(node)) {
+      return true;
+    }
+
     const { receiver, name } = invocation(node);
-    if (name !== undefined && TASK_FACTORIES.has(name) && ["Task", "Factory", "ValueTask"].includes(simpleName(receiver) ?? "")) return true;
+
+    if (name !== undefined && TASK_FACTORIES.has(name) && ["Task", "Factory", "ValueTask"].includes(simpleName(receiver) ?? "")) {
+      return true;
+    }
+
     // A method or local function of the file whose declared return type is a task, whatever its name.
     const own = !receiver || receiver.text === "this";
+
     return own && name !== undefined && methodReturnsTask(name, node);
   }
+
   let name: string | undefined;
-  if (node.type === "identifier") name = node.text;
-  else if (node.type === "member_access_expression" && node.childForFieldName("expression")?.text === "this") name = simpleName(node.childForFieldName("name"));
-  if (!name) return false;
+
+  if (node.type === "identifier") {
+    name = node.text;
+  } else if (node.type === "member_access_expression" && node.childForFieldName("expression")?.text === "this") {
+    name = simpleName(node.childForFieldName("name"));
+  }
+
+  if (!name) {
+    return false;
+  }
+
   const declaration = declarationOf(name, node);
-  if (!declaration) return false;
-  if (declaration.type && declaration.type.type !== "implicit_type") return TASK_TYPE.test(declaration.type.text);
+
+  if (!declaration) {
+    return false;
+  }
+
+  if (declaration.type && declaration.type.type !== "implicit_type") {
+    return TASK_TYPE.test(declaration.type.text);
+  }
+
   return isTask(declaration.initializer, depth + 1);
 }
 
 /** True when a method or local function named `name`, declared in the file, returns Task, Task<T>, ValueTask or ValueTask<T>. */
 function methodReturnsTask(name: string, from: Node): boolean {
   let root: Node = from;
-  while (root.parent) root = root.parent;
+
+  while (root.parent) {
+    root = root.parent;
+  }
+
   let found = false;
+
   walk(root, (n) => {
-    if (found) return false;
+    if (found) {
+      return false;
+    }
+
     if ((n.type === "method_declaration" || n.type === "local_function_statement") && n.childForFieldName("name")?.text === name) {
       const returns = n.childForFieldName(n.type === "method_declaration" ? "returns" : "type");
-      if (returns && TASK_TYPE.test(returns.text)) found = true;
+
+      if (returns && TASK_TYPE.test(returns.text)) {
+        found = true;
+      }
     }
+
     return !found;
   });
+
   return found;
 }
 
@@ -657,17 +880,35 @@ const CONDITIONAL = new Set([
 
 /** True when `awaited` is the task itself, or `Task.WhenAll(…)` with the task among its arguments. */
 function awaitsTask(awaited: Node | null | undefined, name: string): boolean {
-  if (!awaited) return false;
-  if (awaited.type === "parenthesized_expression") return awaitsTask(awaited.namedChildren[0], name);
-  if (awaited.type === "identifier") return awaited.text === name;
+  if (!awaited) {
+    return false;
+  }
+
+  if (awaited.type === "parenthesized_expression") {
+    return awaitsTask(awaited.namedChildren[0], name);
+  }
+
+  if (awaited.type === "identifier") {
+    return awaited.text === name;
+  }
+
   if (awaited.type === "invocation_expression") {
     const { receiver, name: method } = invocation(awaited);
-    if (method === "ConfigureAwait") return awaitsTask(receiver, name);
-    if (method !== "WhenAll" || simpleName(receiver) !== "Task") return false;
+
+    if (method === "ConfigureAwait") {
+      return awaitsTask(receiver, name);
+    }
+
+    if (method !== "WhenAll" || simpleName(receiver) !== "Task") {
+      return false;
+    }
+
     const direct = args(awaited).map(unwrap);
+
     // WhenAll(a, b) or WhenAll(new[] { a, b })
     return direct.some((a) => (a.type === "identifier" && a.text === name) || (a.type.endsWith("array_creation_expression") && a.descendantsOfType("identifier").some((i) => i?.text === name)));
   }
+
   return false;
 }
 
@@ -677,27 +918,50 @@ function awaitsTask(awaited: Node | null | undefined, name: string): boolean {
  * lambda or try. A must-analysis on the syntax tree: an await in one branch only does not count.
  */
 function awaitedBefore(task: Node): boolean {
-  if (task.type !== "identifier") return false;
+  if (task.type !== "identifier") {
+    return false;
+  }
+
   let body: Node | null = task.parent;
-  while (body && !FUNCTION_TYPES.has(body.type)) body = body.parent;
-  if (!body) return false;
+
+  while (body && !FUNCTION_TYPES.has(body.type)) {
+    body = body.parent;
+  }
+
+  if (!body) {
+    return false;
+  }
+
   const ancestors = new Set<number>();
-  for (let n: Node | null = task.parent; n && n !== body; n = n.parent) ancestors.add(n.id);
+
+  for (let n: Node | null = task.parent; n && n !== body; n = n.parent) {
+    ancestors.add(n.id);
+  }
+
   let found = false;
+
   walk(body, (n) => {
-    if (found || n.startIndex >= task.startIndex) return false;
+    if (found || n.startIndex >= task.startIndex) {
+      return false;
+    }
+
     if (n.type === "await_expression" && n.endIndex <= task.startIndex && awaitsTask(n.namedChildren[0], task.text)) {
       // Climb to the statement whose block also holds the use, through unconditional nodes only.
       for (let p: Node | null = n.parent; p && p !== body; p = p.parent) {
-        if (CONDITIONAL.has(p.type) && !ancestors.has(p.id)) break;
+        if (CONDITIONAL.has(p.type) && !ancestors.has(p.id)) {
+          break;
+        }
+
         if (p.parent && p.parent.type === "block" && ancestors.has(p.parent.id)) {
           found = true;
           break;
         }
       }
     }
+
     return !found;
   });
+
   return found;
 }
 
@@ -727,11 +991,17 @@ const noBlockingAsync: Rule = {
       ctx.report(node, "Do not block on an asynchronous call with .Result; await it.");
     } else if (node.type === "invocation_expression") {
       const { receiver, name } = invocation(node);
-      if (name === "Wait" && blocks(receiver)) ctx.report(node, "Do not block on an asynchronous call with .Wait(); await it.");
-      else if (name && TASK_BLOCKERS.has(name) && simpleName(receiver) === "Task") ctx.report(node, `Do not block on tasks with Task.${name}(); await Task.${name === "WaitAll" ? "WhenAll" : "WhenAny"}(…) instead.`);
-      else if (name === "GetResult" && args(node).length === 0 && receiver?.type === "invocation_expression") {
+
+      if (name === "Wait" && blocks(receiver)) {
+        ctx.report(node, "Do not block on an asynchronous call with .Wait(); await it.");
+      } else if (name && TASK_BLOCKERS.has(name) && simpleName(receiver) === "Task") {
+        ctx.report(node, `Do not block on tasks with Task.${name}(); await Task.${name === "WaitAll" ? "WhenAll" : "WhenAny"}(…) instead.`);
+      } else if (name === "GetResult" && args(node).length === 0 && receiver?.type === "invocation_expression") {
         const inner = invocation(receiver);
-        if (inner.name === "GetAwaiter" && blocks(inner.receiver)) ctx.report(node, "Do not block on an asynchronous call with .GetAwaiter().GetResult(); await it.");
+
+        if (inner.name === "GetAwaiter" && blocks(inner.receiver)) {
+          ctx.report(node, "Do not block on an asynchronous call with .GetAwaiter().GetResult(); await it.");
+        }
       }
     }
   },
@@ -755,14 +1025,28 @@ const preserveStackOnRethrow: Rule = {
     references: [REF.ca2200],
   },
   visit(node, ctx) {
-    if (node.type !== "throw_statement") return;
+    if (node.type !== "throw_statement") {
+      return;
+    }
+
     const thrown = node.namedChildren[0];
-    if (!thrown || thrown.type !== "identifier") return;
+
+    if (!thrown || thrown.type !== "identifier") {
+      return;
+    }
+
     for (let p = node.parent; p; p = p.parent) {
-      if (p.type === "lambda_expression" || p.type === "anonymous_method_expression" || p.type === "local_function_statement") return;
+      if (p.type === "lambda_expression" || p.type === "anonymous_method_expression" || p.type === "local_function_statement") {
+        return;
+      }
+
       if (p.type === "catch_clause") {
         const declared = p.namedChildren.find((c) => c?.type === "catch_declaration")?.childForFieldName("name")?.text;
-        if (declared === thrown.text) ctx.report(node, `Use "throw;" to rethrow "${declared}" without losing its stack trace.`);
+
+        if (declared === thrown.text) {
+          ctx.report(node, `Use "throw;" to rethrow "${declared}" without losing its stack trace.`);
+        }
+
         return;
       }
     }
@@ -789,12 +1073,22 @@ const noCompareNaN: Rule = {
     references: [REF.ca2242, REF.doubleNaN, REF.cwe570, REF.cwe571],
   },
   visit(node, ctx) {
-    if (node.type !== "binary_expression") return;
+    if (node.type !== "binary_expression") {
+      return;
+    }
+
     const op = node.childForFieldName("operator")?.type;
-    if (op !== "==" && op !== "!=") return;
+
+    if (op !== "==" && op !== "!=") {
+      return;
+    }
+
     const left = node.childForFieldName("left");
     const right = node.childForFieldName("right");
-    if ([left, right].some((s) => s && NAN_REFERENCE.test(unwrap(s).text))) ctx.report(node, "Use double.IsNaN() / float.IsNaN(); comparisons with NaN are never true.");
+
+    if ([left, right].some((s) => s && NAN_REFERENCE.test(unwrap(s).text))) {
+      ctx.report(node, "Use double.IsNaN() / float.IsNaN(); comparisons with NaN are never true.");
+    }
   },
 };
 
@@ -817,9 +1111,15 @@ const noEmptyCatch: Rule = {
     references: [REF.cwe1069, REF.cwe390],
   },
   visit(node, ctx) {
-    if (node.type !== "catch_clause") return;
+    if (node.type !== "catch_clause") {
+      return;
+    }
+
     const body = node.childForFieldName("body");
-    if (body && body.namedChildren.length === 0) ctx.report(node.children[0]!, "Handle this exception or explain in a comment why it is ignored.");
+
+    if (body && body.namedChildren.length === 0) {
+      ctx.report(node.children[0]!, "Handle this exception or explain in a comment why it is ignored.");
+    }
   },
 };
 
@@ -841,14 +1141,26 @@ const noUnsafeLockTarget: Rule = {
     references: [REF.lockStatement, REF.cwe412],
   },
   visit(node, ctx) {
-    if (node.type !== "lock_statement") return;
+    if (node.type !== "lock_statement") {
+      return;
+    }
+
     const open = node.children.findIndex((c) => c?.type === "(");
     const target = open >= 0 ? node.children[open + 1] : null;
-    if (!target) return;
+
+    if (!target) {
+      return;
+    }
+
     const t = unwrap(target);
-    if (t.type === "this" || t.text === "this") ctx.report(t, "Do not lock on \"this\"; lock on a private readonly object.");
-    else if (t.type === "typeof_expression") ctx.report(t, "Do not lock on a Type instance; lock on a private readonly object.");
-    else if (STRING_LITERALS.has(t.type)) ctx.report(t, "Do not lock on a string; lock on a private readonly object.");
+
+    if (t.type === "this" || t.text === "this") {
+      ctx.report(t, "Do not lock on \"this\"; lock on a private readonly object.");
+    } else if (t.type === "typeof_expression") {
+      ctx.report(t, "Do not lock on a Type instance; lock on a private readonly object.");
+    } else if (STRING_LITERALS.has(t.type)) {
+      ctx.report(t, "Do not lock on a string; lock on a private readonly object.");
+    }
   },
 };
 
@@ -879,9 +1191,13 @@ const functionComplexity: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 10);
+
     for (const fn of ctx.functions) {
       const c = fn.metrics.complexity;
-      if (c > max) ctx.report(nameNode(fn.node), `Cyclomatic complexity of "${fn.metrics.name}" is ${c} (max ${max}). Split it into smaller methods.`, { effortMinutes: 10 + (c - max) });
+
+      if (c > max) {
+        ctx.report(nameNode(fn.node), `Cyclomatic complexity of "${fn.metrics.name}" is ${c} (max ${max}). Split it into smaller methods.`, { effortMinutes: 10 + (c - max) });
+      }
     }
   },
 };
@@ -904,8 +1220,11 @@ const tooManyParameters: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 7);
+
     for (const fn of ctx.functions) {
-      if (fn.metrics.parameters > max) ctx.report(nameNode(fn.node), `"${fn.metrics.name}" has ${fn.metrics.parameters} parameters (max ${max}).`);
+      if (fn.metrics.parameters > max) {
+        ctx.report(nameNode(fn.node), `"${fn.metrics.name}" has ${fn.metrics.parameters} parameters (max ${max}).`);
+      }
     }
   },
 };
@@ -928,6 +1247,7 @@ const fileTooLong: Rule = {
   },
   check(ctx) {
     const max = Number(ctx.params["max"] ?? 1000);
+
     if (ctx.measures.ncloc > max) {
       ctx.report({ startLine: 1, startColumn: 1, endLine: 1, endColumn: Math.max(2, ctx.lines.lineText(1).length + 1) }, `This file has ${ctx.measures.ncloc} lines of code (max ${max}). Split it.`);
     }
@@ -952,10 +1272,15 @@ const todoComment: Rule = {
   check(ctx) {
     for (const comment of ctx.comments) {
       const match = TASK_MARKER.exec(comment.text);
-      if (!match) continue;
+
+      if (!match) {
+        continue;
+      }
+
       const before = comment.text.slice(0, match.index);
       const line = comment.startLine + (before.match(/\n/g)?.length ?? 0);
       const column = (line === comment.startLine ? comment.node.startPosition.column : 0) + (before.length - before.lastIndexOf("\n") - 1) + 1;
+
       ctx.report({ startLine: line, startColumn: column, endLine: line, endColumn: column + match[0].length }, `Complete the task associated with this "${match[0]}" comment.`);
     }
   },
@@ -982,23 +1307,45 @@ const CODE_NODES = new Set([
 
 function parsesAsCode(parser: Parser, text: string): boolean {
   const trimmed = text.trim();
-  if (trimmed.length < 3 || !CODE_HINT.test(trimmed)) return false;
+
+  if (trimmed.length < 3 || !CODE_HINT.test(trimmed)) {
+    return false;
+  }
+
   for (const wrapped of [`class __Q { void __M() { ${trimmed}\n} }`, `class __Q { ${trimmed}\n}`]) {
     const tree = parser.parse(wrapped);
-    if (!tree) continue;
+
+    if (!tree) {
+      continue;
+    }
+
     try {
-      if (tree.rootNode.hasError) continue;
+      if (tree.rootNode.hasError) {
+        continue;
+      }
+
       let found = false;
+
       walk(tree.rootNode, (n) => {
-        if (found) return false;
-        if (CODE_NODES.has(n.type) && !(n.type === "method_declaration" && n.childForFieldName("name")?.text === "__M")) found = true;
+        if (found) {
+          return false;
+        }
+
+        if (CODE_NODES.has(n.type) && !(n.type === "method_declaration" && n.childForFieldName("name")?.text === "__M")) {
+          found = true;
+        }
+
         return !found;
       });
-      if (found) return true;
+
+      if (found) {
+        return true;
+      }
     } finally {
       tree.delete();
     }
   }
+
   return false;
 }
 
@@ -1021,13 +1368,19 @@ const commentedOutCode: Rule = {
   },
   check(ctx) {
     const blocks: { first: Comment; last: Comment; text: string }[] = [];
+
     for (const c of ctx.comments) {
-      if (c.text.startsWith("///")) continue;
+      if (c.text.startsWith("///")) {
+        continue;
+      }
+
       if (c.text.startsWith("/*")) {
         blocks.push({ first: c, last: c, text: c.text.slice(2, -2).replace(/^\s*\*/gm, "") });
         continue;
       }
+
       const prev = blocks[blocks.length - 1];
+
       if (prev && prev.last.text.startsWith("//") && prev.last.endLine === c.startLine - 1) {
         prev.last = c;
         prev.text += "\n" + c.text.slice(2);
@@ -1035,10 +1388,12 @@ const commentedOutCode: Rule = {
         blocks.push({ first: c, last: c, text: c.text.slice(2) });
       }
     }
+
     for (const block of blocks) {
       if (parsesAsCode(ctx.parser, block.text)) {
         const start = rangeOf(block.first.node);
         const end = rangeOf(block.last.node);
+
         ctx.report({ startLine: start.startLine, startColumn: start.startColumn, endLine: end.endLine, endColumn: end.endColumn }, "Remove this commented-out code.");
       }
     }

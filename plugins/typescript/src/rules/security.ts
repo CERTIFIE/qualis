@@ -16,10 +16,14 @@ import {
 import { bindingOf, definitionsOf, isConst, mentions, pushedInto } from "./dataflow.js";
 
 const isGlobalEval = (callee: ts.Expression): boolean => {
-  if (ts.isIdentifier(callee)) return callee.text === "eval";
+  if (ts.isIdentifier(callee)) {
+    return callee.text === "eval";
+  }
+
   if (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression)) {
     return callee.name.text === "eval" && ["window", "globalThis", "self", "global"].includes(callee.expression.text);
   }
+
   return false;
 };
 
@@ -68,8 +72,10 @@ export const noImpliedEval: Rule = {
   visit(node, ctx) {
     if ((ts.isNewExpression(node) || ts.isCallExpression(node)) && ts.isIdentifier(node.expression) && node.expression.text === "Function") {
       ctx.report(node, "Do not create functions from strings.");
+
       return;
     }
+
     if (ts.isCallExpression(node)) {
       const name = ts.isIdentifier(node.expression)
         ? node.expression.text
@@ -78,13 +84,17 @@ export const noImpliedEval: Rule = {
             ["window", "globalThis", "self", "global"].includes(node.expression.expression.text)
           ? node.expression.name.text
           : undefined;
+
       if ((name === "setTimeout" || name === "setInterval") && node.arguments.length > 0) {
         const first = skipParens(node.arguments[0]!);
         const isString =
           ts.isStringLiteralLike(first) ||
           ts.isTemplateExpression(first) ||
           (ts.isBinaryExpression(first) && first.operatorToken.kind === ts.SyntaxKind.PlusToken && (ts.isStringLiteralLike(first.left) || ts.isStringLiteralLike(first.right)));
-        if (isString) ctx.report(first, `Pass a function to ${name}() instead of a string.`);
+
+        if (isString) {
+          ctx.report(first, `Pass a function to ${name}() instead of a string.`);
+        }
       }
     }
   },
@@ -99,12 +109,25 @@ const SPAWN_COMMANDS = new Set(["spawn", "spawnSync", "execFile", "execFileSync"
  */
 function resolveCallee(callee: ts.Expression, ctx: RuleContext, depth = 0): ReturnType<typeof resolveImportedCallee> {
   const direct = resolveImportedCallee(callee, ctx.imports);
-  if (direct || depth > 4) return direct;
+
+  if (direct || depth > 4) {
+    return direct;
+  }
+
   const e = skipParens(callee);
-  if (!ts.isIdentifier(e)) return undefined;
+
+  if (!ts.isIdentifier(e)) {
+    return undefined;
+  }
+
   const declaration = bindingOf(e, ctx);
-  if (!declaration || !ts.isVariableDeclaration(declaration) || !isConst(declaration) || !declaration.initializer) return undefined;
+
+  if (!declaration || !ts.isVariableDeclaration(declaration) || !isConst(declaration) || !declaration.initializer) {
+    return undefined;
+  }
+
   const init = skipParens(declaration.initializer);
+
   return ts.isIdentifier(init) || ts.isPropertyAccessExpression(init) ? resolveCallee(init, ctx, depth + 1) : undefined;
 }
 
@@ -144,11 +167,22 @@ export const noOsCommandInjection: Rule = {
     references: [REF.nodeExec, REF.owaspCommandInjection, REF.cwe78],
   },
   visit(node, ctx) {
-    if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
+    if (!ts.isCallExpression(node) || node.arguments.length === 0) {
+      return;
+    }
+
     const target = resolveCallee(node.expression, ctx);
-    if (!target || target.module !== "child_process") return;
+
+    if (!target || target.module !== "child_process") {
+      return;
+    }
+
     const command = node.arguments[0]!;
-    if (isConstantString(command) || knownString(command, ctx) !== undefined) return;
+
+    if (isConstantString(command) || knownString(command, ctx) !== undefined) {
+      return;
+    }
+
     if (SHELL_COMMANDS.has(target.member)) {
       ctx.report(command, `Do not build the command of ${target.member}() from variable data; use execFile() with an argument array.`);
     } else if (SPAWN_COMMANDS.has(target.member) && hasShellOption(node.arguments.slice(1))) {
@@ -178,8 +212,10 @@ export const noTlsVerificationDisabled: Rule = {
   visit(node, ctx) {
     if (ts.isPropertyAssignment(node) && propertyNameText(node.name) === "rejectUnauthorized" && node.initializer.kind === ts.SyntaxKind.FalseKeyword) {
       ctx.report(node, "Do not disable TLS certificate verification.");
+
       return;
     }
+
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
       const left = node.left;
       const isEnvVar =
@@ -187,7 +223,10 @@ export const noTlsVerificationDisabled: Rule = {
         (ts.isElementAccessExpression(left) && stringValue(left.argumentExpression) === "NODE_TLS_REJECT_UNAUTHORIZED");
       const right = skipParens(node.right);
       const value = stringValue(right) ?? (ts.isNumericLiteral(right) ? right.text : undefined);
-      if (isEnvVar && value === "0") ctx.report(node, "Do not disable TLS certificate verification for the whole process.");
+
+      if (isEnvVar && value === "0") {
+        ctx.report(node, "Do not disable TLS certificate verification for the whole process.");
+      }
     }
   },
 };
@@ -214,12 +253,22 @@ export const noWeakHash: Rule = {
     references: [REF.nodeCreateHash, REF.rfc6151, REF.nist800131a, REF.nistHashPolicy, REF.cwe328],
   },
   visit(node, ctx) {
-    if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
+    if (!ts.isCallExpression(node) || node.arguments.length === 0) {
+      return;
+    }
+
     const target = resolveCallee(node.expression, ctx);
     const isCreateHash = target ? target.module === "crypto" && target.member === "createHash" : calleeName(node.expression) === "createHash" && ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && node.expression.expression.text === "crypto";
-    if (!isCreateHash) return;
+
+    if (!isCreateHash) {
+      return;
+    }
+
     const algorithm = knownString(node.arguments[0], ctx);
-    if (algorithm && WEAK_HASH.test(algorithm)) ctx.report(node.arguments[0]!, `Use a stronger hash algorithm than ${algorithm.toUpperCase()} (e.g. SHA-256).`);
+
+    if (algorithm && WEAK_HASH.test(algorithm)) {
+      ctx.report(node.arguments[0]!, `Use a stronger hash algorithm than ${algorithm.toUpperCase()} (e.g. SHA-256).`);
+    }
   },
 };
 
@@ -245,11 +294,21 @@ export const noWeakCipher: Rule = {
     references: [REF.nodeCreateCipheriv, REF.nist800131a, REF.rfc7465, REF.owaspCryptoStorage, REF.cwe327],
   },
   visit(node, ctx) {
-    if (!ts.isCallExpression(node) || node.arguments.length === 0) return;
+    if (!ts.isCallExpression(node) || node.arguments.length === 0) {
+      return;
+    }
+
     const name = resolveCallee(node.expression, ctx)?.member ?? calleeName(node.expression);
-    if (!name || !/^create(De)?[Cc]ipher(iv)?$/.test(name)) return;
+
+    if (!name || !/^create(De)?[Cc]ipher(iv)?$/.test(name)) {
+      return;
+    }
+
     const algorithm = knownString(node.arguments[0], ctx);
-    if (algorithm && WEAK_CIPHER.test(algorithm)) ctx.report(node.arguments[0]!, `"${algorithm}" is a broken or risky cipher; use AES-GCM or ChaCha20-Poly1305.`);
+
+    if (algorithm && WEAK_CIPHER.test(algorithm)) {
+      ctx.report(node.arguments[0]!, `"${algorithm}" is a broken or risky cipher; use AES-GCM or ChaCha20-Poly1305.`);
+    }
   },
 };
 
@@ -259,9 +318,16 @@ const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const PLACEHOLDER = /^([.*xX#_<>{}[\]$%-]+|<[^>]*>|\$\{[^}]*\}|\{[^}]*\})$/;
 
 function credentialLiteral(name: string | undefined, value: ts.Expression | undefined): boolean {
-  if (!name || !value || !CREDENTIAL_NAME.test(name)) return false;
+  if (!name || !value || !CREDENTIAL_NAME.test(name)) {
+    return false;
+  }
+
   const text = stringValue(skipParens(value));
-  if (text === undefined || text.length < 4 || PLACEHOLDER.test(text)) return false;
+
+  if (text === undefined || text.length < 4 || PLACEHOLDER.test(text)) {
+    return false;
+  }
+
   // Labels, messages and key names (e.g. "temporary_password") are not credentials.
   return !/\s/.test(text) && normalize(text) !== normalize(name);
 }
@@ -289,6 +355,7 @@ export const noHardcodedCredentials: Rule = {
   visit(node, ctx) {
     let name: string | undefined;
     let value: ts.Expression | undefined;
+
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
       name = node.name.text;
       value = node.initializer;
@@ -303,10 +370,14 @@ export const noHardcodedCredentials: Rule = {
       value = node.initializer;
     } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
       const left = node.left;
+
       name = ts.isIdentifier(left) ? left.text : ts.isPropertyAccessExpression(left) ? left.name.text : undefined;
       value = node.right;
     }
-    if (credentialLiteral(name, value)) ctx.report(value!, `Do not hard-code the value of "${name}"; load it from the environment or a secret store.`);
+
+    if (credentialLiteral(name, value)) {
+      ctx.report(value!, `Do not hard-code the value of "${name}"; load it from the environment or a secret store.`);
+    }
   },
 };
 
@@ -321,11 +392,26 @@ const SAFE_TYPE_KEYWORDS = new Set([ts.SyntaxKind.NumberKeyword, ts.SyntaxKind.B
 
 /** True for an annotation made of `number`, `bigint`, `boolean` and their literal types (`1 | 2`). */
 function isSafeTypeNode(type: ts.TypeNode | undefined): boolean {
-  if (!type) return false;
-  if (SAFE_TYPE_KEYWORDS.has(type.kind)) return true;
-  if (ts.isLiteralTypeNode(type)) return ts.isNumericLiteral(type.literal) || type.literal.kind === ts.SyntaxKind.TrueKeyword || type.literal.kind === ts.SyntaxKind.FalseKeyword;
-  if (ts.isUnionTypeNode(type)) return type.types.every(isSafeTypeNode);
-  if (ts.isParenthesizedTypeNode(type)) return isSafeTypeNode(type.type);
+  if (!type) {
+    return false;
+  }
+
+  if (SAFE_TYPE_KEYWORDS.has(type.kind)) {
+    return true;
+  }
+
+  if (ts.isLiteralTypeNode(type)) {
+    return ts.isNumericLiteral(type.literal) || type.literal.kind === ts.SyntaxKind.TrueKeyword || type.literal.kind === ts.SyntaxKind.FalseKeyword;
+  }
+
+  if (ts.isUnionTypeNode(type)) {
+    return type.types.every(isSafeTypeNode);
+  }
+
+  if (ts.isParenthesizedTypeNode(type)) {
+    return isSafeTypeNode(type.type);
+  }
+
   return false;
 }
 
@@ -337,27 +423,53 @@ function isSafeTypeNode(type: ts.TypeNode | undefined): boolean {
  */
 function isNumericValue(expr: ts.Expression, scope: ConstantScope | undefined): boolean {
   const e = skipParens(expr);
-  if (ts.isNumericLiteral(e) || ts.isBigIntLiteral(e) || e.kind === ts.SyntaxKind.TrueKeyword || e.kind === ts.SyntaxKind.FalseKeyword) return true;
-  if (ts.isPrefixUnaryExpression(e) && (e.operator === ts.SyntaxKind.PlusToken || e.operator === ts.SyntaxKind.MinusToken)) return true;
-  if (ts.isCallExpression(e) && ts.isIdentifier(e.expression) && ["Number", "parseInt", "parseFloat", "BigInt"].includes(e.expression.text)) return true;
+
+  if (ts.isNumericLiteral(e) || ts.isBigIntLiteral(e) || e.kind === ts.SyntaxKind.TrueKeyword || e.kind === ts.SyntaxKind.FalseKeyword) {
+    return true;
+  }
+
+  if (ts.isPrefixUnaryExpression(e) && (e.operator === ts.SyntaxKind.PlusToken || e.operator === ts.SyntaxKind.MinusToken)) {
+    return true;
+  }
+
+  if (ts.isCallExpression(e) && ts.isIdentifier(e.expression) && ["Number", "parseInt", "parseFloat", "BigInt"].includes(e.expression.text)) {
+    return true;
+  }
+
   if (scope?.checker) {
     const type = scope.checker.getTypeAtLocation(e);
     const safe = ts.TypeFlags.NumberLike | ts.TypeFlags.BigIntLike | ts.TypeFlags.BooleanLike;
-    if (type.flags & ts.TypeFlags.Any || type.flags & ts.TypeFlags.Unknown) return false;
+
+    if (type.flags & ts.TypeFlags.Any || type.flags & ts.TypeFlags.Unknown) {
+      return false;
+    }
+
     return type.isUnion() ? type.types.every((t) => (t.flags & safe) !== 0) : (type.flags & safe) !== 0;
   }
+
   if (ts.isIdentifier(e)) {
     const declaration = bindingOf(e, { checker: undefined });
-    if (declaration && (ts.isParameter(declaration) || ts.isVariableDeclaration(declaration))) return isSafeTypeNode(declaration.type);
+
+    if (declaration && (ts.isParameter(declaration) || ts.isVariableDeclaration(declaration))) {
+      return isSafeTypeNode(declaration.type);
+    }
   }
+
   return false;
 }
 
 /** Inserted expression as SQL text: its value when constant (a `const` column list stays readable SQL), "?" for numbers. */
 function constantPiece(e: ts.Expression, scope: ConstantScope | undefined): Piece | undefined {
-  if (isNumericValue(e, scope)) return { text: "?" };
-  if (isConstantString(e)) return { text: "?" };
+  if (isNumericValue(e, scope)) {
+    return { text: "?" };
+  }
+
+  if (isConstantString(e)) {
+    return { text: "?" };
+  }
+
   const value = scope ? constantStringValue(e, scope) : undefined;
+
   return value === undefined ? undefined : { text: value };
 }
 
@@ -369,11 +481,21 @@ const MAX_DEPTH = 6;
 /** Every way of concatenating one candidate of each part, in order. */
 function concat(parts: Piece[][][]): Piece[][] {
   let out: Piece[][] = [[]];
+
   for (const options of parts) {
     const next: Piece[][] = [];
-    for (const prefix of out) for (const option of options) if (next.length < MAX_CANDIDATES) next.push([...prefix, ...option]);
+
+    for (const prefix of out) {
+      for (const option of options) {
+        if (next.length < MAX_CANDIDATES) {
+          next.push([...prefix, ...option]);
+        }
+      }
+    }
+
     out = next;
   }
+
   return out;
 }
 
@@ -391,12 +513,20 @@ function variableCandidates(declaration: ts.VariableDeclaration, w: Walk): Piece
   const inner: Walk = { ...w, depth: w.depth + 1, visiting: new Set([...w.visiting, declaration]) };
   const bases: Piece[][] = [];
   const appends: Piece[][][] = [];
+
   for (const d of defs) {
     // `sql = sql + "…"` appends to the previous value, like `sql += "…"`.
-    if (d.kind === "append" || (d.kind === "assign" && mentions(d.value, declaration, scope))) appends.push(candidates(d.value, inner));
-    else bases.push(...candidates(d.value, inner));
+    if (d.kind === "append" || (d.kind === "assign" && mentions(d.value, declaration, scope))) {
+      appends.push(candidates(d.value, inner));
+    } else {
+      bases.push(...candidates(d.value, inner));
+    }
   }
-  if (bases.length === 0) bases.push([]);
+
+  if (bases.length === 0) {
+    bases.push([]);
+  }
+
   return concat([bases.slice(0, MAX_CANDIDATES), ...appends]);
 }
 
@@ -404,20 +534,32 @@ function variableCandidates(declaration: ts.VariableDeclaration, w: Walk): Piece
 function joinCandidates(target: ts.Expression, separator: string | undefined, w: Walk): Piece[][] | undefined {
   const t = skipParens(target);
   let elements: ts.Expression[] | undefined;
-  if (ts.isArrayLiteralExpression(t)) elements = [...t.elements];
-  else if (ts.isIdentifier(t)) {
+
+  if (ts.isArrayLiteralExpression(t)) {
+    elements = [...t.elements];
+  } else if (ts.isIdentifier(t)) {
     const declaration = bindingOf(t, w.scope ?? { checker: undefined });
+
     if (declaration && ts.isVariableDeclaration(declaration) && declaration.initializer && ts.isArrayLiteralExpression(skipParens(declaration.initializer))) {
       elements = [...(skipParens(declaration.initializer) as ts.ArrayLiteralExpression).elements, ...pushedInto(declaration, w.scope ?? { checker: undefined })];
     }
   }
-  if (!elements) return undefined;
+
+  if (!elements) {
+    return undefined;
+  }
+
   const inner: Walk = { ...w, depth: w.depth + 1 };
   const parts: Piece[][][] = [];
+
   for (const [i, element] of elements.entries()) {
-    if (i > 0) parts.push([[{ text: separator ?? "" }]]);
+    if (i > 0) {
+      parts.push([[{ text: separator ?? "" }]]);
+    }
+
     parts.push(ts.isSpreadElement(element) ? [[{ inserted: element.expression }]] : candidates(element, inner));
   }
+
   return concat(parts);
 }
 
@@ -428,57 +570,93 @@ function joinCandidates(target: ts.Expression, separator: string | undefined, w:
  */
 function candidates(expr: ts.Expression, w: Walk): Piece[][] {
   const e = skipParens(expr);
-  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return [[{ text: e.text }]];
+
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) {
+    return [[{ text: e.text }]];
+  }
+
   if (ts.isTemplateExpression(e)) {
     const parts: Piece[][][] = [[[{ text: e.head.text }]]];
+
     for (const span of e.templateSpans) {
       parts.push(candidates(span.expression, w));
       parts.push([[{ text: span.literal.text }]]);
     }
+
     return concat(parts);
   }
-  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) return concat([candidates(e.left, w), candidates(e.right, w)]);
+
+  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    return concat([candidates(e.left, w), candidates(e.right, w)]);
+  }
+
   const constant = constantPiece(e, w.scope);
-  if (constant) return [[constant]];
+
+  if (constant) {
+    return [[constant]];
+  }
+
   if (w.depth < MAX_DEPTH) {
     const scope = w.scope ?? { checker: undefined };
+
     if (ts.isIdentifier(e)) {
       const declaration = bindingOf(e, scope);
-      if (declaration && w.visiting.has(declaration)) return [[]];
+
+      if (declaration && w.visiting.has(declaration)) {
+        return [[]];
+      }
+
       if (declaration && ts.isVariableDeclaration(declaration) && ts.isIdentifier(declaration.name) && (declaration.initializer !== undefined || !isConst(declaration))) {
         return variableCandidates(declaration, w);
       }
     } else if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === "join" && e.arguments.length <= 1) {
       const separator = e.arguments[0] ? (w.scope ? constantStringValue(e.arguments[0], w.scope) : stringValue(e.arguments[0])) : ",";
       const joined = joinCandidates(e.expression.expression, separator, w);
-      if (joined) return joined;
+
+      if (joined) {
+        return joined;
+      }
     } else if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression)) {
       const declaration = bindingOf(e.expression, scope);
       const init = declaration && ts.isVariableDeclaration(declaration) && isConst(declaration) && declaration.initializer ? skipParens(declaration.initializer) : undefined;
       const property = init && ts.isObjectLiteralExpression(init)
         ? init.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && propertyNameText(p.name) === e.name.text)
         : undefined;
-      if (property) return candidates(property.initializer, { ...w, depth: w.depth + 1 });
+
+      if (property) {
+        return candidates(property.initializer, { ...w, depth: w.depth + 1 });
+      }
     }
   }
+
   return [[{ inserted: e }]];
 }
 
 /** Classifies one way of building a statement (see {@link classifySql}). */
 function classifyPieces(parts: Piece[]): "value" | "structure" | undefined {
   const first = parts.find((p) => !("text" in p) || p.text.trim() !== "");
-  if (!first || !("text" in first) || !SQL_START.test(first.text)) return undefined;
+
+  if (!first || !("text" in first) || !SQL_START.test(first.text)) {
+    return undefined;
+  }
+
   let before = "";
   let kind: "structure" | undefined;
+
   for (const part of parts) {
     if ("text" in part) {
       before += part.text;
       continue;
     }
-    if ((before.match(/'/g)?.length ?? 0) % 2 === 1 || VALUE_CONTEXT.test(before)) return "value";
+
+    if ((before.match(/'/g)?.length ?? 0) % 2 === 1 || VALUE_CONTEXT.test(before)) {
+      return "value";
+    }
+
     kind = "structure";
     before += "x";
   }
+
   return kind;
 }
 
@@ -490,28 +668,49 @@ function classifyPieces(parts: Piece[]): "value" | "structure" | undefined {
  */
 export function classifySql(expr: ts.Expression, scope?: ConstantScope): "value" | "structure" | undefined {
   let result: "structure" | undefined;
+
   for (const parts of candidates(expr, { scope, depth: 0, visiting: new Set() })) {
     const kind = classifyPieces(parts);
-    if (kind === "value") return "value";
+
+    if (kind === "value") {
+      return "value";
+    }
+
     result ??= kind;
   }
+
   return result;
 }
 
 /** The SQL argument of a database call. */
 function sqlText(node: ts.Node): ts.Expression | undefined {
-  if (!ts.isCallExpression(node) || node.arguments.length === 0) return undefined;
+  if (!ts.isCallExpression(node) || node.arguments.length === 0) {
+    return undefined;
+  }
+
   const name = calleeName(node.expression);
-  if (!name || !SQL_METHODS.has(name)) return undefined;
+
+  if (!name || !SQL_METHODS.has(name)) {
+    return undefined;
+  }
+
   return node.arguments[0]!;
 }
 
 /** Where the SQL passed as a variable was built, for the message. */
 function builtAt(arg: ts.Expression, ctx: RuleContext): string {
   const e = skipParens(arg);
-  if (!ts.isIdentifier(e)) return "";
+
+  if (!ts.isIdentifier(e)) {
+    return "";
+  }
+
   const declaration = bindingOf(e, ctx);
-  if (!declaration || !ts.isVariableDeclaration(declaration) || declaration.getSourceFile() !== ctx.sf) return "";
+
+  if (!declaration || !ts.isVariableDeclaration(declaration) || declaration.getSourceFile() !== ctx.sf) {
+    return "";
+  }
+
   return ` (the SQL is built from line ${ctx.lines.lineOf(declaration.getStart(ctx.sf))})`;
 }
 
@@ -538,7 +737,10 @@ export const noSqlInjection: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
-    if (sql && classifySql(sql, ctx) === "value") ctx.report(sql, `Pass this value as a query parameter instead of inserting it into the SQL text${builtAt(sql, ctx)}.`);
+
+    if (sql && classifySql(sql, ctx) === "value") {
+      ctx.report(sql, `Pass this value as a query parameter instead of inserting it into the SQL text${builtAt(sql, ctx)}.`);
+    }
   },
 };
 
@@ -562,6 +764,7 @@ export const dynamicSqlReview: Rule = {
   },
   visit(node, ctx) {
     const sql = sqlText(node);
+
     if (sql && classifySql(sql, ctx) === "structure") {
       ctx.report(sql, `Review this dynamic SQL${builtAt(sql, ctx)}: make sure the inserted identifiers or fragments cannot be influenced by users.`);
     }
@@ -589,19 +792,26 @@ export const noUnsafeHtmlSink: Rule = {
   visit(node, ctx) {
     if (ts.isBinaryExpression(node) && (node.operatorToken.kind === ts.SyntaxKind.EqualsToken || node.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken)) {
       const left = node.left;
+
       if (ts.isPropertyAccessExpression(left) && (left.name.text === "innerHTML" || left.name.text === "outerHTML") && !isConstantString(node.right)) {
         ctx.report(node, `Do not assign variable data to ${left.name.text}; use textContent or sanitize the HTML.`);
       }
+
       return;
     }
+
     if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
       const name = node.expression.name.text;
       const object = node.expression.expression;
+
       if ((name === "write" || name === "writeln") && ts.isIdentifier(object) && object.text === "document") {
-        if (node.arguments.some((a) => !isConstantString(a))) ctx.report(node, `Do not pass variable data to document.${name}().`);
+        if (node.arguments.some((a) => !isConstantString(a))) {
+          ctx.report(node, `Do not pass variable data to document.${name}().`);
+        }
       } else if (name === "insertAdjacentHTML" && node.arguments.length >= 2 && !isConstantString(node.arguments[1]!)) {
         ctx.report(node, "Do not pass variable data to insertAdjacentHTML(); use insertAdjacentText() or sanitize the HTML.");
       }
+
       return;
     }
   },
@@ -610,12 +820,23 @@ export const noUnsafeHtmlSink: Rule = {
 /** The `__html` value of a `dangerouslySetInnerHTML={{ __html: ... }}` attribute, when written inline. */
 function innerHtmlValue(attribute: ts.JsxAttribute): ts.Expression | undefined {
   const init = attribute.initializer;
-  if (!init || !ts.isJsxExpression(init) || !init.expression) return undefined;
-  const object = skipParens(init.expression);
-  if (!ts.isObjectLiteralExpression(object)) return undefined;
-  for (const property of object.properties) {
-    if (ts.isPropertyAssignment(property) && propertyNameText(property.name) === "__html") return property.initializer;
+
+  if (!init || !ts.isJsxExpression(init) || !init.expression) {
+    return undefined;
   }
+
+  const object = skipParens(init.expression);
+
+  if (!ts.isObjectLiteralExpression(object)) {
+    return undefined;
+  }
+
+  for (const property of object.properties) {
+    if (ts.isPropertyAssignment(property) && propertyNameText(property.name) === "__html") {
+      return property.initializer;
+    }
+  }
+
   return undefined;
 }
 
@@ -639,9 +860,16 @@ export const dangerousHtmlReview: Rule = {
     references: [REF.owaspXss, REF.cwe79],
   },
   visit(node, ctx) {
-    if (!ts.isJsxAttribute(node) || node.name.getText(ctx.sf) !== "dangerouslySetInnerHTML") return;
+    if (!ts.isJsxAttribute(node) || node.name.getText(ctx.sf) !== "dangerouslySetInnerHTML") {
+      return;
+    }
+
     const value = innerHtmlValue(node);
-    if (value && constantStringValue(value, ctx) !== undefined) return;
+
+    if (value && constantStringValue(value, ctx) !== undefined) {
+      return;
+    }
+
     ctx.report(node, "Review this dangerouslySetInnerHTML: make sure the HTML is trusted or sanitized.");
   },
 };
@@ -664,7 +892,9 @@ export const noDebugger: Rule = {
     references: [REF.mdnDebugger, REF.cwe489],
   },
   visit(node, ctx) {
-    if (node.kind === ts.SyntaxKind.DebuggerStatement) ctx.report(node, "Remove this debugger statement.");
+    if (node.kind === ts.SyntaxKind.DebuggerStatement) {
+      ctx.report(node, "Remove this debugger statement.");
+    }
   },
 };
 

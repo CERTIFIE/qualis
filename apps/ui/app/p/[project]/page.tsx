@@ -14,9 +14,14 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
   const keep = { a: analysisParam, scope: param(sp, "scope"), hs: param(sp, "hs"), hm: param(sp, "hm") };
+
   return (
     <>
       <ProjectHeader project={project} analysis={analysis} report={report} active="overview" analysisParam={analysisParam} />

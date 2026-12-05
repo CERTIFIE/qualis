@@ -17,10 +17,17 @@ export function fCompact(n: number): string {
 
 /** Remediation effort in minutes, as `45min`, `3h` or `50h 7min`. */
 export function fDebt(minutes: number | null | undefined): string {
-  if (minutes === null || minutes === undefined) return "—";
-  if (minutes < 60) return `${minutes}min`;
+  if (minutes === null || minutes === undefined) {
+    return "—";
+  }
+
+  if (minutes < 60) {
+    return `${minutes}min`;
+  }
+
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
+
   return m ? `${h}h ${m}min` : `${h}h`;
 }
 
@@ -35,10 +42,21 @@ export function fDay(iso: string): string {
 /** "5 min ago", "3 h ago", "2 days ago". */
 export function fAgo(iso: string, now = Date.now()): string {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins} min ago`;
-  if (mins < 1440) return `${Math.round(mins / 60)} h ago`;
+
+  if (mins < 1) {
+    return "just now";
+  }
+
+  if (mins < 60) {
+    return `${mins} min ago`;
+  }
+
+  if (mins < 1440) {
+    return `${Math.round(mins / 60)} h ago`;
+  }
+
   const days = Math.round(mins / 1440);
+
   return days === 1 ? "1 day ago" : `${days} days ago`;
 }
 

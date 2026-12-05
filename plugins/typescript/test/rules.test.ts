@@ -11,7 +11,11 @@ describe("rule examples", () => {
   it("every rule has authoritative references and documentation", () => {
     for (const rule of RULES.map((r) => r.definition)) {
       expect(rule.references.length, rule.id).toBeGreaterThan(0);
-      for (const ref of rule.references) expect(ref.url, rule.id).toMatch(/^https:\/\//);
+
+      for (const ref of rule.references) {
+        expect(ref.url, rule.id).toMatch(/^https:\/\//);
+      }
+
       expect(rule.description.length, rule.id).toBeGreaterThan(20);
       expect(rule.rationale.length, rule.id).toBeGreaterThan(40);
     }
@@ -21,12 +25,15 @@ describe("rule examples", () => {
     if (rule.noncompliantExample) {
       it("reports the noncompliant example", async () => {
         const result = await analyzeSnippet(rule.noncompliantExample!, { ext: rule.noncompliantExample!.includes("<") && rule.id.includes("html") ? ".tsx" : ".ts" });
+
         expect(ruleIds(result)).toContain(rule.id);
       });
     }
+
     if (rule.compliantExample) {
       it("accepts the compliant example", async () => {
         const result = await analyzeSnippet(rule.compliantExample!);
+
         expect(ruleIds(result)).not.toContain(rule.id);
       });
     }
@@ -37,20 +44,24 @@ describe("specific rule behaviour", () => {
   it("function-complexity uses the max parameter", async () => {
     const code = "export function f(a: number) {\n  if (a > 1) return 1;\n  if (a > 2) return 2;\n  return a > 3 ? 3 : 0;\n}\n";
     const strict = await analyzeSnippet(code, { params: { "typescript:function-complexity": { max: 3 } } });
+
     expect(strict.issues.find((i) => i.ruleId === "typescript:function-complexity")?.message).toContain("is 4 (max 3)");
     const relaxed = await analyzeSnippet(code);
+
     expect(ruleIds(relaxed)).not.toContain("typescript:function-complexity");
   });
 
   it("file-too-long counts lines of code only", async () => {
     const code = Array.from({ length: 12 }, (_, i) => `export const v${i} = ${i}; // comment`).join("\n");
     const result = await analyzeSnippet(code, { params: { "typescript:file-too-long": { max: 10 } } });
+
     expect(ruleIds(result)).toContain("typescript:file-too-long");
   });
 
   it("does not flag tagged SQL templates or parameterized calls", async () => {
     const code = "declare const sql: any, db: any, table: string, id: string;\nawait sql`SELECT * FROM t WHERE id = ${id}`;\nawait db.query(`SELECT * FROM t WHERE id = $1`, [id]);\n";
     const result = await analyzeSnippet(code);
+
     expect(ruleIds(result)).not.toContain("typescript:no-sql-injection");
     expect(ruleIds(result)).not.toContain("typescript:dynamic-sql-review");
   });
@@ -68,6 +79,7 @@ describe("specific rule behaviour", () => {
       { ext: ".tsx" },
     );
     const byLine = result.issues.map((i) => `${i.range.startLine}:${i.ruleId}`);
+
     expect(byLine.filter((l) => l.includes("dangerous-html-review"))).toEqual(["5:typescript:dangerous-html-review"]);
     expect(ruleIds(result)).not.toContain("typescript:no-unsafe-html-sink");
     expect(RULES.find((r) => r.definition.id === "typescript:dangerous-html-review")?.definition.type).toBe("security-hotspot");
@@ -91,6 +103,7 @@ describe("specific rule behaviour", () => {
       ].join("\n"),
     );
     const byLine = result.issues.filter((i) => i.ruleId.includes("sql")).map((i) => `${i.range.startLine}:${i.ruleId}`);
+
     expect(byLine).toEqual(["9:typescript:dynamic-sql-review"]);
   });
 
@@ -99,6 +112,7 @@ describe("specific rule behaviour", () => {
       "declare const db: any, table: string, name: string;\ndb.query(`SELECT * FROM ${table}`);\ndb.query(`SELECT * FROM t WHERE name = '${name}'`);\ndb.query(\"DELETE FROM t WHERE id IN (\" + name + \")\");\n",
     );
     const byLine = result.issues.map((i) => `${i.range.startLine}:${i.ruleId}`);
+
     expect(byLine).toContain("2:typescript:dynamic-sql-review");
     expect(byLine).toContain("3:typescript:no-sql-injection");
     expect(byLine).toContain("4:typescript:no-sql-injection");
@@ -125,6 +139,7 @@ describe("specific rule behaviour", () => {
         "}",
         "",
       ].join("\n");
+
       expect(await sqlIssues(code)).toEqual(["4:typescript:no-sql-injection", "8:typescript:dynamic-sql-review"]);
     });
 
@@ -171,6 +186,7 @@ describe("specific rule behaviour", () => {
         "}",
         "",
       ].join("\n");
+
       expect(await sqlIssues(code)).toEqual([
         "5:typescript:no-sql-injection",
         "10:typescript:no-sql-injection",
@@ -202,6 +218,7 @@ describe("specific rule behaviour", () => {
         "const QUERY = \"SELECT * FROM users WHERE name = '\";",
         "",
       ].join("\n");
+
       expect(await sqlIssues(code)).toEqual(["13:typescript:no-sql-injection"]);
     });
 
@@ -215,6 +232,7 @@ describe("specific rule behaviour", () => {
         "}",
         "",
       ].join("\n");
+
       expect(await sqlIssues(code)).toEqual(["5:typescript:no-sql-injection"]);
     });
   });
@@ -237,6 +255,7 @@ describe("specific rule behaviour", () => {
       "",
     ].join("\n");
     const byLine = (await analyzeSnippet(code)).issues.map((i) => `${i.range.startLine}:${i.ruleId}`);
+
     expect(byLine).toContain("5:typescript:no-os-command-injection");
     expect(byLine).toContain("7:typescript:no-weak-hash");
     expect(byLine).not.toContain("9:typescript:no-os-command-injection");
@@ -244,36 +263,43 @@ describe("specific rule behaviour", () => {
 
   it("only reports child_process functions resolved from the module", async () => {
     const result = await analyzeSnippet("const exec = (s: string) => s;\ndeclare const cmd: string;\nexec(cmd);\n");
+
     expect(ruleIds(result)).not.toContain("typescript:no-os-command-injection");
     const required = await analyzeSnippet("const cp = require(\"child_process\");\ndeclare const cmd: string;\ncp.execSync(\"ls \" + cmd);\n", { ext: ".js" });
+
     expect(ruleIds(required)).toContain("typescript:no-os-command-injection");
   });
 
   it("ignores key names and placeholders in credential rules", async () => {
     const result = await analyzeSnippet('const resetPassword = "reset-password";\nconst apiKey = "...";\nconst label = { password: "Your password" };\n');
+
     expect(ruleIds(result)).not.toContain("typescript:no-hardcoded-credentials");
   });
 
   it("accepts documented fall-through and terminating if/else", async () => {
     const code = "declare const x: number;\ndeclare function a(): void;\nswitch (x) {\n  case 1:\n    a();\n    // falls through\n  case 2:\n    if (x) { return; } else { throw new Error(); }\n  case 3:\n    break;\n}\n";
     const result = await analyzeSnippet(code);
+
     expect(ruleIds(result)).not.toContain("typescript:no-fallthrough");
   });
 
   it("does not treat prose comments as commented-out code", async () => {
     const result = await analyzeSnippet("// This function returns the total amount, see the spec.\n// eslint-disable-next-line no-console\nexport const total = 1;\n");
+
     expect(ruleIds(result)).not.toContain("typescript:commented-out-code");
   });
 
   it("honours suppression comments", async () => {
     const code = "// qualis-ignore-next-line typescript:no-eval -- reviewed\neval(\"1\");\neval(\"2\"); // qualis-ignore-line\neval(\"3\");\n";
     const result = await analyzeSnippet(code);
+
     expect(result.issues.filter((i) => i.ruleId === "typescript:no-eval").map((i) => i.range.startLine)).toEqual([4]);
   });
 
   it("reports precise 1-based ranges", async () => {
     const result = await analyzeSnippet("const a = 1;\nif (a == 2) {}\n");
     const issue = result.issues.find((i) => i.ruleId === "typescript:strict-equality")!;
+
     expect(issue.range).toEqual({ startLine: 2, startColumn: 7, endLine: 2, endColumn: 9 });
   });
 });
@@ -294,6 +320,7 @@ test("top", async (t) => {
 `;
     const result = await analyzeSnippet(code);
     const lines = result.issues.filter((i) => i.ruleId === "typescript:no-floating-promises").map((i) => i.range.startLine);
+
     expect(lines).toEqual([10]);
   });
 });
@@ -305,6 +332,7 @@ main().catch(() => undefined).finally(() => undefined);
 main().then(() => undefined).finally(() => undefined);
 `;
     const result = await analyzeSnippet(code);
+
     expect(result.issues.filter((i) => i.ruleId === "typescript:no-floating-promises").map((i) => i.range.startLine)).toEqual([3]);
   });
 });
