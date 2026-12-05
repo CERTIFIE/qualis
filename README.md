@@ -144,7 +144,7 @@ Open http://localhost:3000. The UI only reads your folders; in Docker it keeps i
 
 No folder to share, for example when the analysis runs in CI? Choose **Read analysis** and upload the `report.json`. Several repositories of one product can be grouped in a **solution**. More: [Use Qualis UI](https://certifie.github.io/qualis/web-ui.html)
 
-To share one Qualis UI with a team, run it in **server mode**: set `QUALIS_AUTH` (OpenID Connect such as Entra ID, Google Workspace, Okta or Keycloak; GitHub; or passwords) and people sign in, see only the projects they have a role on, and the CI sends its analyses with `qualis upload` and a token. Without that setting the UI stays a local tool without login. More: [Server mode](https://certifie.github.io/qualis/server-mode.html)
+To share one Qualis UI with a team, give people access with `qualis-ui add you@example.com` and start it on the network (`qualis-ui start -a 0.0.0.0 -p 3030`): once anybody has access, everyone signs in with a link sent to their e-mail (or single sign-on: Entra ID, Google Workspace, Okta, Keycloak, GitHub), sees only the projects they have a role on, and the CI sends its analyses with `qualis upload` and a token. With nobody added the UI stays a local tool without login. More: [Server mode](https://certifie.github.io/qualis/server-mode.html)
 
 ## 6. Write a plugin
 

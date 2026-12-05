@@ -4,30 +4,53 @@ import { notFound, redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import { cache } from "react";
 import { DATA_DIR } from "../data";
-import { readAuthConfig, type AuthConfig } from "./config";
+import { timingSafeEqual } from "node:crypto";
+import { AuthConfigError, loginRequired, readAuthConfig, type AuthConfig, type ServerConfig } from "./config";
 import { canUpload, canUploadSomewhere, canView, isAdmin, visible, type Principal } from "./roles";
 import { createQualisAuth, type QualisAuth } from "./server";
 
-// Who is asking, for pages (getAccess) and API routes (apiAccess). In local mode the answer is always "this
-// computer", with every permission, as the UI always worked. In server mode it is the signed-in person (or, for
-// uploads, a CI token), and every page and route checks what that person may see and change.
+// Who is asking, for pages (getAccess) and API routes (apiAccess). Without people (and without QUALIS_AUTH) the answer
+// is always "this computer", with every permission, as the UI always worked. Once someone has an account it is the
+// signed-in person (or, for uploads, a CI token), and every page and route checks what that person may see and change.
 
-const globalAuth = globalThis as unknown as { __qualisAuthConfig?: AuthConfig; __qualisAuth?: Promise<QualisAuth> };
+const globalAuth = globalThis as unknown as { __qualisAuthConfig?: AuthConfig | AuthConfigError; __qualisAuth?: Promise<QualisAuth> };
 
-/** The configuration, read once; a wrong server-mode configuration throws on every request (fail closed). */
+/** The configuration, read once; a wrong one throws on every request that needs it (fail closed). */
 export function authConfig(): AuthConfig {
-  globalAuth.__qualisAuthConfig ??= readAuthConfig(process.env, DATA_DIR);
+  if (!globalAuth.__qualisAuthConfig) {
+    try {
+      globalAuth.__qualisAuthConfig = readAuthConfig(process.env, DATA_DIR);
+    } catch (error) {
+      if (!(error instanceof AuthConfigError)) throw error;
+      globalAuth.__qualisAuthConfig = error;
+    }
+  }
+  if (globalAuth.__qualisAuthConfig instanceof AuthConfigError) throw globalAuth.__qualisAuthConfig;
   return globalAuth.__qualisAuthConfig;
 }
 
-export function serverMode(): boolean {
-  return authConfig().mode === "server";
+/** The sign-in settings (also when nobody has an account yet: `qualis-ui add` uses them). */
+export function signInConfig(): ServerConfig {
+  const config = authConfig();
+  if (config.mode !== "server") throw new Error("Sign-in is off (QUALIS_AUTH=off).");
+  return config;
 }
 
-/** The server-mode back end, created (and its database migrated) on first use. */
+/** Whether a sign-in is needed: someone has an account (or QUALIS_AUTH forces it). */
+export function serverMode(): boolean {
+  return loginRequired(process.env, DATA_DIR);
+}
+
+/** The key `qualis-ui` gave the server it started (QUALIS_CLI_KEY): requests with it act for whoever runs the server. */
+export function cliKeyValid(request: Request): boolean {
+  const key = process.env.QUALIS_CLI_KEY ?? "";
+  const given = request.headers.get("x-qualis-cli-key") ?? "";
+  return key.length >= 32 && given.length === key.length && timingSafeEqual(Buffer.from(given), Buffer.from(key));
+}
+
+/** The sign-in back end, created (and its database migrated) on first use. */
 export function qualisAuth(): Promise<QualisAuth> {
-  const config = authConfig();
-  if (config.mode !== "server") throw new Error("Qualis runs in local mode: there is no sign-in.");
+  const config = signInConfig();
   globalAuth.__qualisAuth ??= createQualisAuth(config).catch((error) => {
     globalAuth.__qualisAuth = undefined;
     throw error;
@@ -75,8 +98,8 @@ async function sessionPrincipal(h: Headers): Promise<Principal | null> {
 
 /** For pages and layouts: the access of this request; null in server mode when nobody is signed in. */
 export const getAccess = cache(async (): Promise<Access | null> => {
-  const config = authConfig();
-  if (config.mode === "local") return LOCAL;
+  if (!serverMode()) return LOCAL;
+  const config = signInConfig();
   const principal = await sessionPrincipal(await headers());
   return principal ? accessOf(principal, config.localFolders) : null;
 });
@@ -101,8 +124,8 @@ export async function adminPageAccess(next: string): Promise<Access> {
  * `tokens`, an `Authorization: Bearer qls_…` CI token is accepted too).
  */
 export async function apiAccess(request: Request, options: { tokens?: boolean } = {}): Promise<Access | NextResponse> {
-  const config = authConfig();
-  if (config.mode === "local") return LOCAL;
+  if (!serverMode() || cliKeyValid(request)) return LOCAL;
+  const config = signInConfig();
   const bearer = request.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
   if (bearer) {
     if (!options.tokens) return NextResponse.json({ status: "unauthorized", message: "This route does not accept tokens." }, { status: 401 });

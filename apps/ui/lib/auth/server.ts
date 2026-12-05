@@ -1,4 +1,4 @@
-// The server-mode back end: Better Auth (sessions, OpenID Connect, GitHub, e-mail and password) on a SQLite file,
+// The sign-in back end: Better Auth (sessions, sign-in links by e-mail, OpenID Connect, GitHub) on a SQLite file,
 // plus Qualis' own tables in the same database: project roles, CI tokens and the audit log. Used only in server mode,
 // and created once per process (see access.ts); tests create their own on a temporary file.
 
@@ -8,8 +8,9 @@ import path from "node:path";
 import { APIError, betterAuth, type BetterAuthOptions, type BetterAuthPlugin } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { getMigrations } from "better-auth/db/migration";
-import { genericOAuth } from "better-auth/plugins";
-import { emailAllowed, PROJECT_ROLES, type ProjectRole, type ServerConfig } from "./config";
+import { genericOAuth, magicLink } from "better-auth/plugins";
+import { emailAllowed, PROJECT_ROLES, writePeopleCount, type ProjectRole, type ServerConfig } from "./config";
+import { sendSignInMail, type SignInMail } from "./mail";
 import type { Grant, Principal } from "./roles";
 
 export const COOKIE_PREFIX = "qualis";
@@ -81,15 +82,47 @@ export interface UserInfo {
   admin: boolean;
   createdAt: Date;
   grants: Grant[];
-  /** How the person signs in: "credential" (password), "oidc", "github". */
+  /** The single sign-on accounts linked to the person: "oidc", "github" (e-mail links need none). */
   providers: string[];
 }
 
 export const TOKEN_PREFIX = "qls_";
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
-function buildOptions(config: ServerConfig, database: unknown, audit: (entry: Omit<AuditEntry, "id" | "at">) => Promise<void>): BetterAuthOptions {
+interface Hooks {
+  audit: (entry: Omit<AuditEntry, "id" | "at">) => Promise<void>;
+  /** Whether someone with this address has an account (only they get a sign-in link). */
+  known: (email: string) => Promise<boolean>;
+  send: (mail: SignInMail) => Promise<void>;
+  changed: () => Promise<void>;
+}
+
+function buildOptions(config: ServerConfig, database: unknown, hooks: Hooks): BetterAuthOptions {
+  const { audit } = hooks;
   const plugins: BetterAuthPlugin[] = [qualisTables];
+  if (config.methods.includes("magic-link")) {
+    plugins.push(
+      magicLink({
+        // Only people an administrator added get a link; the answer is the same for anyone else.
+        disableSignUp: true,
+        expiresIn: 15 * 60,
+        sendMagicLink: async ({ email, url }) => {
+          const address = email.toLowerCase();
+          if (!(await hooks.known(address))) {
+            await audit({ actor: address, action: "sign-in.refused", target: null, detail: "no account", ip: null });
+            return;
+          }
+          try {
+            await hooks.send({ to: address, url, site: new URL(config.publicUrl).host });
+            await audit({ actor: address, action: "sign-in.link", target: null, detail: config.mail ? "sent by e-mail" : "printed in the server's terminal", ip: null });
+          } catch (error) {
+            await audit({ actor: address, action: "sign-in.link-failed", target: null, detail: (error as Error).message.slice(0, 200), ip: null });
+            throw new APIError("INTERNAL_SERVER_ERROR", { message: "The sign-in e-mail could not be sent: check the mail settings of the server." });
+          }
+        },
+      }) as BetterAuthPlugin,
+    );
+  }
   if (config.oidc) {
     plugins.push(
       genericOAuth({
@@ -115,12 +148,11 @@ function buildOptions(config: ServerConfig, database: unknown, audit: (entry: Om
     database: database as BetterAuthOptions["database"],
     trustedOrigins: [config.publicUrl],
     telemetry: { enabled: false },
-    emailAndPassword: { enabled: config.methods.includes("password"), disableSignUp: true, minPasswordLength: 12 },
     ...(config.github && { socialProviders: { github: { clientId: config.github.clientId, clientSecret: config.github.clientSecret } } }),
     user: { additionalFields: { role: { type: "string", required: false, defaultValue: "user", input: false } } },
     account: { accountLinking: { enabled: true, trustedProviders: config.oidc ? ["oidc"] : [] } },
     advanced: { cookiePrefix: COOKIE_PREFIX },
-    rateLimit: { enabled: true, window: 60, max: 100, customRules: { "/sign-in/email": { window: 60, max: 10 } } },
+    rateLimit: { enabled: true, window: 60, max: 100, customRules: { "/sign-in/magic-link": { window: 60, max: 5 }, "/magic-link/verify": { window: 60, max: 20 } } },
     plugins,
     databaseHooks: {
       user: {
@@ -134,7 +166,9 @@ function buildOptions(config: ServerConfig, database: unknown, audit: (entry: Om
             }
             return { data: { ...user, email, role: config.admins.includes(email) ? ADMIN : "user" } };
           },
+          after: async () => hooks.changed(),
         },
+        delete: { after: async () => hooks.changed() },
       },
       session: {
         create: {
@@ -146,9 +180,8 @@ function buildOptions(config: ServerConfig, database: unknown, audit: (entry: Om
     },
     hooks: {
       after: createAuthMiddleware(async (ctx) => {
-        if (ctx.path === "/sign-in/email" && ctx.context.returned instanceof APIError) {
-          const email = typeof ctx.body?.email === "string" ? ctx.body.email.toLowerCase().slice(0, 200) : "";
-          await audit({ actor: email || "unknown", action: "sign-in.failed", target: null, detail: "wrong e-mail or password", ip: ctx.request?.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null });
+        if (ctx.path === "/magic-link/verify" && ctx.context.returned instanceof APIError) {
+          await audit({ actor: "unknown", action: "sign-in.failed", target: null, detail: "invalid or expired sign-in link", ip: ctx.request?.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null });
         }
         if (ctx.path === "/sign-out") {
           const s = ctx.context.session;
@@ -160,7 +193,7 @@ function buildOptions(config: ServerConfig, database: unknown, audit: (entry: Om
 }
 
 /** Creates the Better Auth instance and Qualis' tables, migrating the database. */
-export async function createQualisAuth(config: ServerConfig) {
+export async function createQualisAuth(config: ServerConfig, options: { send?: (mail: SignInMail) => Promise<void> } = {}) {
   if (config.database !== ":memory:") mkdirSync(path.dirname(config.database), { recursive: true });
   // Built into Node.js 22.13 and later: no native module to compile.
   const { DatabaseSync } = await import("node:sqlite");
@@ -169,10 +202,17 @@ export async function createQualisAuth(config: ServerConfig) {
 
   // The audit hook needs the adapter, which exists only once the instance does.
   let record: (entry: Omit<AuditEntry, "id" | "at">) => Promise<void> = async () => {};
-  const options = buildOptions(config, db, (e) => record(e));
-  const { runMigrations } = await getMigrations(options);
+  let changed: () => Promise<void> = async () => {};
+  let known: (email: string) => Promise<boolean> = async () => false;
+  const authOptions = buildOptions(config, db, {
+    audit: (e) => record(e),
+    known: (e) => known(e),
+    send: options.send ?? ((m) => sendSignInMail(config.mail, m)),
+    changed: () => changed(),
+  });
+  const { runMigrations } = await getMigrations(authOptions);
   await runMigrations();
-  const auth = betterAuth(options);
+  const auth = betterAuth(authOptions);
   const ctx = await auth.$context;
   const adapter = ctx.adapter;
 
@@ -182,6 +222,10 @@ export async function createQualisAuth(config: ServerConfig) {
     const user = await adapter.findOne<{ email: string }>({ model: "user", where: [{ field: "id", value: id }] });
     return user?.email ?? id;
   };
+
+  known = async (email) => Boolean(await adapter.findOne({ model: "user", where: [{ field: "email", value: email }] }));
+  // The proxy reads the number of people from a file: with none, the UI needs no login.
+  changed = async () => writePeopleCount(config.dataDir, await adapter.count({ model: "user" }));
 
   record = async (entry) => {
     try {
@@ -234,23 +278,55 @@ export async function createQualisAuth(config: ServerConfig) {
     },
 
     /**
-     * Adds a person before they first sign in, so that their roles can be set: with a password (e-mail and password
-     * sign-in), or without one (they sign in with the identity provider, and the account is linked by e-mail).
+     * Adds a person: they sign in with a link sent to their address, or with single sign-on (linked by e-mail).
      */
-    async createUser(input: { email: string; name?: string; password?: string; admin?: boolean }): Promise<{ id: string }> {
+    async createUser(input: { email: string; name?: string; admin?: boolean }): Promise<{ id: string }> {
       const email = input.email.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new APIError("BAD_REQUEST", { message: "Not an e-mail address." });
       if (await ctx.internalAdapter.findUserByEmail(email)) throw new APIError("CONFLICT", { message: `${email} already has an account.` });
-      if (input.password !== undefined) {
-        if (!config.methods.includes("password")) throw new APIError("BAD_REQUEST", { message: "Password sign-in is not enabled (QUALIS_AUTH=password)." });
-        if (input.password.length < 12) throw new APIError("BAD_REQUEST", { message: "The password must be at least 12 characters." });
-      }
-      const user = await ctx.internalAdapter.createUser({ email, name: input.name?.trim() || email.split("@")[0]!, emailVerified: input.password === undefined }, { method: "admin" });
+      const user = await ctx.internalAdapter.createUser({ email, name: input.name?.trim() || email.split("@")[0]!, emailVerified: true }, { method: "admin" });
       if (input.admin) await adapter.update({ model: "user", where: [{ field: "id", value: user.id }], update: { role: ADMIN } });
-      if (input.password !== undefined) {
-        await ctx.internalAdapter.linkAccount({ userId: user.id, providerId: "credential", accountId: user.id, password: await ctx.password.hash(input.password) });
-      }
       return { id: user.id };
+    },
+
+    /**
+     * `qualis-ui add`: adds a person, or updates one that exists (administrator, one more role). The first person
+     * on a server without administrators becomes one.
+     */
+    async addFromCli(input: { email: string; name?: string; admin?: boolean; grant?: Grant | null }): Promise<{ status: "created" | "updated"; email: string; admin: boolean; grants: Grant[] }> {
+      const email = input.email.trim().toLowerCase();
+      const users = await this.users();
+      const admin = Boolean(input.admin) || (!config.admins.length && !users.some((u) => u.admin));
+      const existing = users.find((u) => u.email === email);
+      let id: string;
+      if (!existing) ({ id } = await this.createUser({ email, ...(input.name && { name: input.name }), admin }));
+      else {
+        id = existing.id;
+        if (admin && !existing.admin) await this.setAdmin(id, true);
+      }
+      if (input.grant) {
+        const current = await this.grantsOf(id);
+        await this.setGrants(id, [...current.filter((g) => g.project !== input.grant!.project), input.grant]);
+      }
+      const after = (await this.users()).find((u) => u.id === id)!;
+      await record({ actor: "qualis-ui add", action: existing ? "user.update" : "user.create", target: email, detail: [after.admin ? "admin" : null, ...after.grants.map((g) => `${g.project}:${g.role}`)].filter(Boolean).join(", ") || null, ip: null });
+      return { status: existing ? "updated" : "created", email, admin: after.admin, grants: after.grants };
+    },
+
+    /**
+     * `qualis-ui remove`: refuses to remove the last person (that turns the login off) or the last administrator,
+     * unless `force`.
+     */
+    async removeFromCli(emailInput: string, force = false): Promise<{ status: "removed" | "not-found" | "last-person" | "last-admin"; left: number }> {
+      const email = emailInput.trim().toLowerCase();
+      const users = await this.users();
+      const user = users.find((u) => u.email === email);
+      if (!user) return { status: "not-found", left: users.length };
+      if (!force && users.length === 1) return { status: "last-person", left: 1 };
+      if (!force && user.admin && !config.admins.includes(email) && users.filter((u) => u.admin).length === 1) return { status: "last-admin", left: users.length };
+      await this.deleteUser(user.id);
+      await record({ actor: "qualis-ui remove", action: "user.delete", target: email, detail: force ? "--force" : null, ip: null });
+      return { status: "removed", left: users.length - 1 };
     },
 
     async setAdmin(userId: string, admin: boolean): Promise<boolean> {
@@ -308,21 +384,12 @@ export async function createQualisAuth(config: ServerConfig) {
       return { kind: "token", id: row.id, name: row.name, project: row.project };
     },
 
-    /** The first administrator's password account, from QUALIS_ADMIN_PASSWORD, when it does not exist yet. */
-    async bootstrap(): Promise<void> {
-      if (!config.adminPassword) return;
-      const email = config.admins[0]!;
-      const found = await ctx.internalAdapter.findUserByEmail(email, { includeAccounts: true });
-      if (found?.accounts.some((a) => a.providerId === "credential")) return;
-      if (found) {
-        await ctx.internalAdapter.linkAccount({ userId: found.user.id, providerId: "credential", accountId: found.user.id, password: await ctx.password.hash(config.adminPassword) });
-      } else {
-        await this.createUser({ email, password: config.adminPassword, admin: true });
-      }
-      await record({ actor: "system", action: "user.bootstrap", target: email, detail: "QUALIS_ADMIN_PASSWORD", ip: null });
-    },
   };
-  await api.bootstrap();
+  // QUALIS_ADMINS have access from the start (a server without a terminal, such as a container, has no `qualis-ui add`).
+  for (const email of config.admins) {
+    if (!(await ctx.internalAdapter.findUserByEmail(email))) await api.createUser({ email, admin: true });
+  }
+  await changed();
   await api.pruneAudit();
   return api;
 }

@@ -45,6 +45,7 @@ export {
   IconKey as Key,
   IconListCheck as ListCheck,
   IconLogout as Logout,
+  IconMail as Mail,
   IconLock as Lock,
   IconPackage as Package,
   IconPencil as Pencil,

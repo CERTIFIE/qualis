@@ -37,7 +37,7 @@ export default async function AdminPage() {
       <div className="wrap">
         <AdminPanel
           me={access.user?.email ?? ""}
-          password={q.config.methods.includes("password")}
+          magicLink={q.config.methods.includes("magic-link")}
           envAdmins={q.config.admins}
           projects={snapshot.projects.map((p) => ({ key: p.key, name: p.name }))}
           users={users.map((u) => ({ ...u, createdAt: iso(u.createdAt)! }))}

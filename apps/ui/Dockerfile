@@ -6,8 +6,9 @@
 #   pnpm docs:build          (the documentation shown under /docs, from docs/site/app)
 #   docker build -f apps/ui/Dockerfile -t qualis-ui .
 #   docker run --rm -p 3000:3000 -v ~/workspace:/workspace:ro -v qualis-data:/data qualis-ui
-# Server mode (sign-in, project roles, CI uploads): set QUALIS_AUTH, QUALIS_PUBLIC_URL, QUALIS_AUTH_SECRET,
-# QUALIS_ADMINS and the provider's variables (docs: Server mode). Accounts live in /data/qualis-auth.sqlite.
+# Sign-in (project roles, CI uploads): set QUALIS_PUBLIC_URL, QUALIS_ADMINS (they get access at the first start) and
+# QUALIS_SMTP_URL or QUALIS_RESEND_API_KEY for the e-mail links, or the OIDC variables (docs: Server mode).
+# Accounts live in /data/qualis-auth.sqlite.
 
 FROM node:22-alpine AS build
 ENV NEXT_TELEMETRY_DISABLED=1

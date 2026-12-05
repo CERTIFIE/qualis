@@ -2,6 +2,7 @@
 //                                     (both by default: local mode on :3000, server mode with login on :3001)
 // pnpm docker:down                    stops and removes them (the data volumes stay; add --volumes to remove them)
 // pnpm docker:test                    runs the test suite in a container
+// pnpm docker:link                    prints the last sign-in link of the server (it sends no e-mail)
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -34,7 +35,7 @@ if (command === "up") {
   if (status === 0) {
     if (names.includes("frontend")) console.log("\nLocal mode (no login):   http://localhost:3000");
     if (names.includes("backend")) {
-      console.log("Server mode (login):     http://localhost:3001   admin@example.com / admin-password-123, or Test SSO (any name)");
+      console.log("Server mode (login):     http://localhost:3001   admin@example.com (then pnpm docker:link for the link), or Test SSO (any name)");
       console.log("Test identity provider:  http://localhost:3200");
     }
     console.log("Stop: pnpm docker:down\n");
@@ -44,7 +45,16 @@ if (command === "up") {
   process.exit(compose(["frontend", "backend", "test"], ["down", "--remove-orphans", ...flags]));
 } else if (command === "test") {
   process.exit(compose(["test"], ["run", "--rm", "--build", "test", ...flags]));
+} else if (command === "link") {
+  // The server has no mail settings, so it writes the sign-in links to its log.
+  const logs = spawnSync("docker", ["compose", "-f", path.join(".docker", FILES.backend), "logs", "--no-log-prefix", "server"], { cwd: root, encoding: "utf8" });
+  const links = `${logs.stdout ?? ""}`.match(/https?:\/\/\S+\/magic-link\/verify\S+/g);
+  if (!links) {
+    console.error("No sign-in link yet: ask for one on http://localhost:3001 (admin@example.com), then run this again.");
+    process.exit(1);
+  }
+  console.log(links.at(-1));
 } else {
-  console.error(`Unknown command "${command}": use up, down or test.`);
+  console.error(`Unknown command "${command}": use up, down, test or link.`);
   process.exit(2);
 }

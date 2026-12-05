@@ -1,8 +1,9 @@
 # Qualis UI in server mode: sign-in, project roles, CI tokens and the audit log.
-#   http://localhost:3001      Qualis (sign in as admin@example.com / admin-password-123, or with "Test SSO")
+#   http://localhost:3001      Qualis (sign in as admin@example.com with an e-mail link, or with "Test SSO")
+#                              No mail server here: the link appears in the log (docker logs qualis-server-1)
 #   http://localhost:3200      the test identity provider (OpenID Connect): any user name, any password,
 #                              e-mail <name>@example.com
-# Only for testing: the secret, the password and the identity provider are public. See docs "Server mode".
+# Only for testing: the secret and the identity provider are public. See docs "Server mode".
 name: qualis
 
 services:
@@ -17,11 +18,10 @@ services:
       # reach it as localhost:3200.
       - "3200:3200"
     environment:
-      QUALIS_AUTH: oidc,password
+      QUALIS_AUTH: magic-link,oidc
       QUALIS_PUBLIC_URL: http://localhost:${QUALIS_SERVER_PORT:-3001}
       QUALIS_AUTH_SECRET: docker-test-secret-not-for-production-0123456789
       QUALIS_ADMINS: admin@example.com
-      QUALIS_ADMIN_PASSWORD: admin-password-123
       QUALIS_ALLOWED_EMAIL_DOMAINS: example.com
       QUALIS_OIDC_ISSUER: http://localhost:3200
       QUALIS_OIDC_CLIENT_ID: qualis

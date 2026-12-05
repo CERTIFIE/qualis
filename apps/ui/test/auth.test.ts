@@ -2,57 +2,75 @@ import { mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { AuthConfigError, emailAllowed, readAuthConfig, safeNext, type ServerConfig } from "../lib/auth/config";
+import { AuthConfigError, emailAllowed, loginRequired, peopleCount, readAuthConfig, safeNext, writePeopleCount, type ServerConfig } from "../lib/auth/config";
 import { canUpload, canUploadSomewhere, canView, roleOn, visible, type Principal } from "../lib/auth/roles";
 import { createQualisAuth, type QualisAuth } from "../lib/auth/server";
 
 const SECRET = "s".repeat(16) + "3cr3t-f0r-t3sts-0nly-!!";
 const base = {
-  QUALIS_AUTH: "password",
   QUALIS_PUBLIC_URL: "https://qualis.example.com/",
   QUALIS_AUTH_SECRET: SECRET,
   QUALIS_ADMINS: "Admin@Example.com",
 };
 
-describe("server mode configuration", () => {
-  it("is local mode without QUALIS_AUTH, as before", () => {
-    expect(readAuthConfig({})).toEqual({ mode: "local" });
-    expect(readAuthConfig({ QUALIS_AUTH: "none" })).toEqual({ mode: "local" });
+describe("sign-in configuration", () => {
+  let dir: string;
+  beforeAll(() => {
+    dir = mkdtempSync(path.join(os.tmpdir(), "qualis-config-"));
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  it("needs a login only once someone has an account, or when QUALIS_AUTH asks for it", () => {
+    expect(loginRequired({ QUALIS_DATA_DIR: dir })).toBe(false);
+    writePeopleCount(dir, 1);
+    expect(loginRequired({ QUALIS_DATA_DIR: dir })).toBe(true);
+    expect(loginRequired({ QUALIS_DATA_DIR: dir, QUALIS_AUTH: "off" })).toBe(false);
+    writePeopleCount(dir, 0);
+    expect(loginRequired({ QUALIS_DATA_DIR: dir })).toBe(false);
+    expect(loginRequired({ QUALIS_DATA_DIR: dir, QUALIS_AUTH: "oidc" })).toBe(true);
   });
 
-  it("reads a complete configuration", () => {
-    const c = readAuthConfig({ ...base, QUALIS_AUTH: "oidc,password", QUALIS_OIDC_ISSUER: "https://login.example.com/tenant/v2.0/", QUALIS_OIDC_CLIENT_ID: "id", QUALIS_OIDC_CLIENT_SECRET: "x", QUALIS_DEFAULT_ROLE: "viewer" }, "/data") as ServerConfig;
-    expect(c.mode).toBe("server");
+  it("signs in with e-mail links by default, and makes and keeps its own secret", () => {
+    const c = readAuthConfig({}, dir) as ServerConfig;
+    expect(c).toMatchObject({ mode: "server", forced: false, methods: ["magic-link"], publicUrl: "http://localhost:3000", mail: null, admins: [] });
+    expect(c.secret.length).toBeGreaterThanOrEqual(32);
+    expect((readAuthConfig({}, dir) as ServerConfig).secret).toBe(c.secret);
+    expect(readAuthConfig({ QUALIS_AUTH: "off" }, dir)).toEqual({ mode: "off" });
+  });
+
+  it("reads single sign-on and mail settings", () => {
+    const c = readAuthConfig({ ...base, QUALIS_OIDC_ISSUER: "https://login.example.com/tenant/v2.0/", QUALIS_OIDC_CLIENT_ID: "id", QUALIS_OIDC_CLIENT_SECRET: "x", QUALIS_DEFAULT_ROLE: "viewer", QUALIS_SMTP_URL: "smtp://u:p@mail.example.com:587" }, "/data") as ServerConfig;
     expect(c.publicUrl).toBe("https://qualis.example.com");
-    expect(c.methods).toEqual(["oidc", "password"]);
+    expect(c.methods).toEqual(["magic-link", "oidc"]);
     expect(c.oidc).toMatchObject({ issuer: "https://login.example.com/tenant/v2.0", scopes: ["openid", "email", "profile"], name: "Single sign-on" });
+    expect(c.mail).toEqual({ smtpUrl: "smtp://u:p@mail.example.com:587", resendKey: null, from: "Qualis <qualis@qualis.example.com>" });
     expect(c.admins).toEqual(["admin@example.com"]);
     expect(c.defaultRole).toBe("viewer");
-    expect(c.localFolders).toBe(false);
     expect(c.database).toBe(path.resolve("/data/qualis-auth.sqlite"));
   });
 
   it("lists every problem instead of starting without login", () => {
     let error: unknown;
     try {
-      readAuthConfig({ QUALIS_AUTH: "oidc,saml", QUALIS_PUBLIC_URL: "http://qualis.example.com", QUALIS_AUTH_SECRET: "short" });
+      readAuthConfig({ QUALIS_AUTH: "oidc,saml", QUALIS_PUBLIC_URL: "http://qualis.example.com", QUALIS_AUTH_SECRET: "short", QUALIS_SMTP_URL: "mail.example.com" }, dir);
     } catch (e) {
       error = e;
     }
     expect(error).toBeInstanceOf(AuthConfigError);
     const problems = (error as AuthConfigError).problems.join("\n");
-    for (const word of ["saml", "https", "QUALIS_AUTH_SECRET", "QUALIS_OIDC_ISSUER", "QUALIS_OIDC_CLIENT_ID", "QUALIS_ADMINS"]) expect(problems).toContain(word);
+    for (const word of ["saml", "https", "QUALIS_AUTH_SECRET", "QUALIS_OIDC_ISSUER", "QUALIS_OIDC_CLIENT_ID", "QUALIS_SMTP_URL"]) expect(problems).toContain(word);
   });
 
   it("refuses a multi-tenant Entra issuer, whose users could claim any e-mail address", () => {
-    expect(() => readAuthConfig({ ...base, QUALIS_AUTH: "oidc", QUALIS_OIDC_ISSUER: "https://login.microsoftonline.com/common/v2.0", QUALIS_OIDC_CLIENT_ID: "a", QUALIS_OIDC_CLIENT_SECRET: "b" })).toThrow(/tenant/);
+    expect(() => readAuthConfig({ ...base, QUALIS_AUTH: "oidc", QUALIS_OIDC_ISSUER: "https://login.microsoftonline.com/common/v2.0", QUALIS_OIDC_CLIENT_ID: "a", QUALIS_OIDC_CLIENT_SECRET: "b" }, dir)).toThrow(/tenant/);
   });
 
-  it("allows http only for localhost", () => {
-    expect(readAuthConfig({ ...base, QUALIS_PUBLIC_URL: "http://localhost:3000" }).mode).toBe("server");
+  it("allows http only for localhost, or on a trusted network with QUALIS_ALLOW_HTTP", () => {
+    expect(() => readAuthConfig({ ...base, QUALIS_PUBLIC_URL: "http://192.168.1.10:3030" }, dir)).toThrow(/https/);
+    expect(readAuthConfig({ ...base, QUALIS_PUBLIC_URL: "http://192.168.1.10:3030", QUALIS_ALLOW_HTTP: "1" }, dir).mode).toBe("server");
   });
 
-  it("restricts sign-in to the allowed e-mail domains, administrators always", () => {
+  it("restricts single sign-on to the allowed e-mail domains, administrators always", () => {
     const c = { admins: ["boss@other.org"], allowedDomains: ["example.com"] };
     expect(emailAllowed(c, "dev@Example.com")).toBe(true);
     expect(emailAllowed(c, "dev@evil.com")).toBe(false);
@@ -113,57 +131,90 @@ describe("roles", () => {
   });
 });
 
-describe("server mode back end", () => {
+describe("QUALIS_ADMINS", () => {
+  it("gives the listed administrators access from the start, so a container needs no qualis-ui add", async () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "qualis-admins-"));
+    try {
+      const config = readAuthConfig({ ...base, QUALIS_ADMINS: "boss@example.com", QUALIS_AUTH_DB: path.join(dir, "auth.sqlite") }, dir) as ServerConfig;
+      const q = await createQualisAuth(config, { send: async () => {} });
+      expect(await q.users()).toMatchObject([{ email: "boss@example.com", admin: true }]);
+      expect(peopleCount(dir)).toBe(1);
+      await createQualisAuth(config, { send: async () => {} });
+      expect(await q.users()).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("sign-in back end", () => {
   let dir: string;
   let q: QualisAuth;
+  const sent: Array<{ to: string; url: string }> = [];
   const url = "https://qualis.example.com";
   const post = (p: string, body: unknown, headers: Record<string, string> = {}) =>
     q.auth.handler(new Request(`${url}/api/auth${p}`, { method: "POST", headers: { "content-type": "application/json", origin: url, ...headers }, body: JSON.stringify(body) }));
+  const cookieOf = (res: Response) => res.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+
+  /** Asks for a link and follows it, as a browser would; returns the session cookie. */
+  async function signIn(email: string): Promise<string> {
+    sent.length = 0;
+    expect((await post("/sign-in/magic-link", { email, callbackURL: "/" })).status).toBe(200);
+    expect(sent).toHaveLength(1);
+    const res = await q.auth.handler(new Request(sent[0]!.url, { headers: { origin: url } }));
+    expect(res.status).toBe(302);
+    return cookieOf(res);
+  }
 
   beforeAll(async () => {
     dir = mkdtempSync(path.join(os.tmpdir(), "qualis-auth-"));
-    const config = readAuthConfig(
-      { ...base, QUALIS_ADMIN_PASSWORD: "first-admin-password", QUALIS_ALLOWED_EMAIL_DOMAINS: "example.com", QUALIS_AUTH_DB: path.join(dir, "auth.sqlite") },
-      dir,
-    ) as ServerConfig;
-    q = await createQualisAuth(config);
+    const config = readAuthConfig({ ...base, QUALIS_ADMINS: "", QUALIS_ALLOWED_EMAIL_DOMAINS: "example.com", QUALIS_AUTH_DB: path.join(dir, "auth.sqlite") }, dir) as ServerConfig;
+    q = await createQualisAuth(config, { send: async (m) => void sent.push(m) });
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-  it("creates the first administrator from QUALIS_ADMIN_PASSWORD, and signs in", async () => {
-    const res = await post("/sign-in/email", { email: "admin@example.com", password: "first-admin-password" });
-    expect(res.status).toBe(200);
-    const cookie = res.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+  it("makes the first person added an administrator, and turns the login on", async () => {
+    expect(peopleCount(dir)).toBe(0);
+    const added = await q.addFromCli({ email: "Admin@Example.com" });
+    expect(added).toMatchObject({ status: "created", email: "admin@example.com", admin: true });
+    expect(peopleCount(dir)).toBe(1);
+    const second = await q.addFromCli({ email: "dev@example.com", grant: { project: "app", role: "viewer" } });
+    expect(second).toMatchObject({ admin: false, grants: [{ project: "app", role: "viewer" }] });
+    expect(peopleCount(dir)).toBe(2);
+  });
+
+  it("signs in with a link sent by e-mail, only for people who have an account", async () => {
+    const cookie = await signIn("admin@example.com");
     expect(cookie).toContain("qualis.session_token");
     const session = await q.auth.api.getSession({ headers: new Headers({ cookie }) });
-    const principal = await q.principalOf(session!.user as unknown as { id: string; email: string; name: string; role: string });
-    expect(principal).toMatchObject({ kind: "user", email: "admin@example.com", admin: true });
-  });
-
-  it("refuses self sign-up and wrong passwords, and logs both sign-ins", async () => {
-    expect((await post("/sign-up/email", { email: "dev@example.com", password: "a-long-password", name: "dev" })).status).toBe(400);
-    expect((await post("/sign-in/email", { email: "admin@example.com", password: "wrong-password!" })).status).toBe(401);
+    expect(await q.principalOf(session!.user as unknown as { id: string; email: string; name: string; role: string })).toMatchObject({ kind: "user", email: "admin@example.com", admin: true });
+    sent.length = 0;
+    // Same answer for an unknown address, but no e-mail and no account.
+    expect((await post("/sign-in/magic-link", { email: "stranger@example.com", callbackURL: "/" })).status).toBe(200);
+    expect(sent).toHaveLength(0);
+    expect((await q.users()).some((u) => u.email === "stranger@example.com")).toBe(false);
     const log = await q.auditLog();
-    expect(log.map((e) => e.action)).toEqual(expect.arrayContaining(["sign-in", "sign-in.failed", "user.bootstrap"]));
-    expect(log.find((e) => e.action === "sign-in")?.actor).toBe("admin@example.com");
+    expect(log.map((e) => e.action)).toEqual(expect.arrayContaining(["sign-in", "sign-in.link", "sign-in.refused", "user.create"]));
   });
 
-  it("adds people with project roles, only from the allowed domains", async () => {
-    await expect(q.createUser({ email: "dev@evil.com", password: "a-long-password" })).rejects.toThrow(/cannot sign in/);
-    const { id } = await q.createUser({ email: "Dev@Example.com", password: "a-long-password" });
-    await q.setGrants(id, [{ project: "app", role: "maintainer" }]);
-    const users = await q.users();
-    const dev = users.find((u) => u.id === id)!;
-    expect(dev).toMatchObject({ email: "dev@example.com", admin: false, grants: [{ project: "app", role: "maintainer" }], providers: ["credential"] });
-    const res = await post("/sign-in/email", { email: "dev@example.com", password: "a-long-password" });
-    expect(res.status).toBe(200);
-    // Nobody makes themselves administrator through Better Auth's own routes.
-    const cookie = res.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+  it("does not let anyone make themselves administrator", async () => {
+    const cookie = await signIn("dev@example.com");
     expect((await post("/update-user", { name: "Dev", role: "admin" }, { cookie })).status).toBe(400);
     expect((await post("/update-user", { name: "Dev" }, { cookie })).status).toBe(200);
-    expect((await q.users()).find((u) => u.id === id)).toMatchObject({ name: "Dev", admin: false });
-    await q.deleteUser(id);
-    expect((await q.users()).some((u) => u.id === id)).toBe(false);
+    expect((await q.users()).find((u) => u.email === "dev@example.com")).toMatchObject({ name: "Dev", admin: false });
+  });
+
+  it("adds people only from the allowed domains", async () => {
+    await expect(q.createUser({ email: "dev@evil.com" })).rejects.toThrow(/cannot sign in/);
+  });
+
+  it("keeps the last administrator and the last person unless forced", async () => {
+    expect(await q.removeFromCli("admin@example.com")).toMatchObject({ status: "last-admin" });
+    expect(await q.removeFromCli("dev@example.com")).toMatchObject({ status: "removed", left: 1 });
+    expect(await q.removeFromCli("admin@example.com")).toMatchObject({ status: "last-person" });
+    expect(await q.removeFromCli("nobody@example.com")).toMatchObject({ status: "not-found" });
+    expect(await q.removeFromCli("admin@example.com", true)).toMatchObject({ status: "removed", left: 0 });
+    expect(peopleCount(dir)).toBe(0);
   });
 
   it("verifies CI tokens by their hash, per project, until they expire", async () => {

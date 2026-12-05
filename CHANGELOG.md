@@ -8,16 +8,18 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Server mode for Qualis UI: with `QUALIS_AUTH` set (`oidc`, `github`,
-  `password`), people sign in with any OpenID Connect provider (Entra ID,
-  Google Workspace, Okta, Keycloak, …), GitHub or e-mail and password
-  (Better Auth). Projects are visible only to people with a role on them
-  (viewer, maintainer, administrator; `*` for every project), the **Access**
-  page manages people, roles and CI tokens and shows an audit log of
-  sign-ins, uploads and changes. The folder browser and Import project are
-  off (administrators only with `QUALIS_LOCAL_FOLDERS=admin`). A
-  misconfigured server answers 503 instead of serving without login. Without
-  `QUALIS_AUTH` nothing changes: the UI is a local tool without login.
+- Sign-in for Qualis UI: `qualis-ui add <email>` gives someone access, and
+  once anybody has access the UI asks everyone to sign in, with a link sent
+  to their e-mail (SMTP or Resend; without mail settings the link appears in
+  the terminal) or single sign-on (any OpenID Connect provider: Entra ID,
+  Google Workspace, Okta, Keycloak, …; or GitHub), with Better Auth. Projects
+  are visible only to people with a role on them (viewer, maintainer,
+  administrator; `*` for every project), the **Access** page manages people,
+  roles and CI tokens and shows an audit log of sign-ins, uploads and
+  changes. `qualis-ui users` and `qualis-ui remove` list and remove people;
+  `qualis-ui start -a 0.0.0.0` refuses to listen on the network while nobody
+  has access (unless `--insecure`), and `--url` gives the public address.
+  With nobody added nothing changes: the UI is a local tool without login.
 - `qualis upload`: sends the latest analysis (every project's, at a solution
   root) to a Qualis server with a CI token (`QUALIS_TOKEN`), adding the CI
   branch when the report has none.

@@ -46,13 +46,13 @@ async function call(url: string, method: string, body?: unknown): Promise<{ ok: 
   return { ok: res.ok, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
 }
 
-const PROVIDER: Record<string, string> = { credential: "password", oidc: "single sign-on", github: "GitHub" };
+const PROVIDER: Record<string, string> = { oidc: "single sign-on", github: "GitHub" };
 const grantsText = (g: Grant[]) => (g.length ? g.map((x) => `${x.project === "*" ? "all projects" : x.project}: ${x.role}`).join(" · ") : "no roles");
 
 /** The administration page: people and roles, CI tokens, audit log. */
 export function AdminPanel(props: {
   me: string;
-  password: boolean;
+  magicLink: boolean;
   envAdmins: string[];
   projects: Array<{ key: string; name: string }>;
   users: UserRow[];
@@ -118,7 +118,7 @@ export function AdminPanel(props: {
                       <b>{u.email}</b>
                       {u.name && u.name !== u.email.split("@")[0] && <span className="ml-2 text-faint">{u.name}</span>}
                     </td>
-                    <td>{u.providers.map((p) => PROVIDER[p] ?? p).join(", ") || "not signed in yet"}</td>
+                    <td>{u.providers.map((p) => PROVIDER[p] ?? p).join(", ") || "e-mail link"}</td>
                     <td className="whitespace-normal">{u.admin ? "every project" : grantsText(u.grants)}</td>
                     <td>
                       <label className="inline-flex items-center gap-1.5" title={byEnv ? "Set by QUALIS_ADMINS" : undefined}>
@@ -203,7 +203,7 @@ export function AdminPanel(props: {
         </div>
       </section>
 
-      <AddPersonDialog open={adding} onClose={() => setAdding(false)} password={props.password} projects={props.projects} run={run} />
+      <AddPersonDialog open={adding} onClose={() => setAdding(false)} magicLink={props.magicLink} projects={props.projects} run={run} />
       {editing && <RolesDialog user={editing} projects={props.projects} onClose={() => setEditing(null)} run={run} />}
       <Dialog
         open={newToken !== null}
@@ -308,16 +308,14 @@ function RolesDialog({ user, projects, onClose, run }: { user: UserRow; projects
   );
 }
 
-function AddPersonDialog({ open, onClose, password, projects, run }: { open: boolean; onClose: () => void; password: boolean; projects: Array<{ key: string; name: string }>; run: Run }) {
+function AddPersonDialog({ open, onClose, magicLink, projects, run }: { open: boolean; onClose: () => void; magicLink: boolean; projects: Array<{ key: string; name: string }>; run: Run }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
-  const [secret, setSecret] = useState("");
   const [admin, setAdmin] = useState(false);
   const [grants, setGrants] = useState<Grant[]>([]);
   const reset = () => {
     setEmail("");
     setName("");
-    setSecret("");
     setAdmin(false);
     setGrants([]);
     onClose();
@@ -328,7 +326,7 @@ function AddPersonDialog({ open, onClose, password, projects, run }: { open: boo
       onClose={reset}
       eyebrow="People"
       title="Add a person"
-      description={password ? "With a password they sign in with e-mail and password; without one, with the identity provider (the account is linked by e-mail)." : "They sign in with the identity provider; the account is linked by e-mail."}
+      description={magicLink ? "They sign in with a link sent to this address, or with single sign-on when it is set up (linked by e-mail)." : "They sign in with the identity provider; the account is linked by e-mail."}
       footer={
         <>
           <button type="button" className="btn" onClick={reset}>
@@ -339,7 +337,7 @@ function AddPersonDialog({ open, onClose, password, projects, run }: { open: boo
             className="btn primary"
             disabled={!email}
             onClick={async () => {
-              if (await run("/api/admin/users", "POST", { email, name, ...(secret && { password: secret }), admin, grants }, `Added ${email}.`)) reset();
+              if (await run("/api/admin/users", "POST", { email, name, admin, grants }, `Added ${email}.`)) reset();
             }}
           >
             Add
@@ -356,12 +354,6 @@ function AddPersonDialog({ open, onClose, password, projects, run }: { open: boo
           <span>Name (optional)</span>
           <input className="fsearch" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
-        {password && (
-          <label className="disc-name">
-            <span>Password (optional, at least 12 characters)</span>
-            <input className="fsearch" type="password" autoComplete="new-password" value={secret} onChange={(e) => setSecret(e.target.value)} />
-          </label>
-        )}
         <label className="inline-flex items-center gap-2 text-[13px]">
           <input type="checkbox" checked={admin} onChange={(e) => setAdmin(e.target.checked)} /> Administrator
         </label>

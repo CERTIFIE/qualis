@@ -21,8 +21,9 @@ then import it. **Read analysis** uploads any `report.json`.
 
 http://localhost:3001, with sign-in, project roles, CI tokens and the audit log.
 
-- **Administrator**: `admin@example.com` / `admin-password-123`. **Access** (menu at the top right) manages people,
-  roles and CI tokens and shows the audit log.
+- **Administrator**: `admin@example.com` (`QUALIS_ADMINS`). Ask for a sign-in link on the login page: this server
+  sends no e-mail, so the link goes to its log; `pnpm docker:link` prints the last one. **Access** (menu at the top
+  right) manages people, roles and CI tokens and shows the audit log.
 - **Test SSO**: an OpenID Connect provider on http://localhost:3200. Any user name and any password sign in, as
   `<name>@example.com`. A new person sees nothing until the administrator gives them a role.
 - **CI upload**: create a token under Access, then from the repository:
@@ -34,7 +35,7 @@ http://localhost:3001, with sign-in, project roles, CI tokens and the audit log.
 
 - Administrators can also import folders of this repository (`QUALIS_LOCAL_FOLDERS=admin`).
 
-These settings are for testing only: the secret, the password and the identity provider are public. For a real
+These settings are for testing only: the secret and the identity provider are public. For a real
 server see the [Server mode](../docs/content/server-mode.md) documentation.
 
 Ports: `QUALIS_UI_PORT` (3000) and `QUALIS_SERVER_PORT` (3001); the identity provider always uses 3200.
