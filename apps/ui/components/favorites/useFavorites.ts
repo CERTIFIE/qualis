@@ -11,8 +11,6 @@ export const FAVORITES_KEY = "qualis:favorites";
 
 export const VIEW_KEY = "qualis:projects-view";
 
-export const FAVORITES_TIP = "Favorites are saved in this browser only: Qualis has no user accounts.";
-
 function read(key: string): string | null {
   try {
     return window.localStorage.getItem(key);

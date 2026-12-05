@@ -1,0 +1,53 @@
+{
+  "rules": "Regole",
+  "docs": "Documentazione di questa regola",
+  "defaultSeverity": "(predefinita {severity})",
+  "issuesInProject": "{count} problemi in questo progetto",
+  "issues": "Problemi di questa regola",
+  "all": "Tutti e {count}",
+  "description": "Descrizione",
+  "rationale": "Perché è importante",
+  "exceptions": "Eccezioni e limiti",
+  "examples": "Esempi",
+  "noExamples": "Questa regola non pubblica esempi.",
+  "seeReferences": "I riferimenti la descrivono in dettaglio.",
+  "references": "Riferimenti",
+  "details": {
+    "title": "Dettagli",
+    "source": "Origine",
+    "imported": "report importato",
+    "toolRule": "Regola dello strumento",
+    "plugin": "Plugin",
+    "type": "Tipo",
+    "severity": "Gravità",
+    "overrides": "sostituisce {severity}",
+    "default": "predefinita",
+    "effort": "Sforzo",
+    "perIssue": "{effort} per problema",
+    "enabledByDefault": "Attiva per impostazione predefinita",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "notActive": {
+    "title": "Regola non attiva in questa analisi",
+    "body": "<code>{id}</code> non è stata eseguita in questa analisi: può essere disattivata o sostituita da una regola di un altro plugin.",
+    "supersededBy": "È sostituita da"
+  },
+  "parameters": {
+    "title": "Parametri",
+    "setIn": "Si impostano in <code>rules[\"{id}\"].params</code>",
+    "name": "Nome",
+    "description": "Descrizione",
+    "type": "Tipo",
+    "default": "Predefinito",
+    "effective": "Effettivo",
+    "changed": "modificato",
+    "noneTitle": "Nessun parametro",
+    "none": "Questa regola non ha niente da configurare oltre a gravità, esclusioni e attivazione."
+  },
+  "supersession": {
+    "title": "Sostituzioni",
+    "supersedes": "Sostituisce · queste regole non vengono eseguite mentre questa è attiva",
+    "supersededBy": "Sostituita da"
+  }
+}

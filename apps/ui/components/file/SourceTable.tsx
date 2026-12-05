@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Clock } from "@/components/icons";
 import type { FileReport, Issue } from "@qualis/schema";
@@ -7,10 +8,11 @@ import { TypeBadge } from "@/components/common/TypeBadge";
 import { InlineCode } from "@/components/common/InlineCode";
 import { markRanges, tokenize } from "@/lib/highlight";
 import { fDebt } from "@/lib/format";
-import { SEVERITY_LABEL } from "@/lib/vocab";
 import { rangesOn } from "@/components/file/ranges";
 
 export function SourceTable({ file, text: source, issues, selected, target, issueHref, lineHref, duplicated }: { file: FileReport; text: string; issues: Issue[]; selected: Issue | undefined; target: number; issueHref: (i: Issue) => string; lineHref: (line: number) => string; duplicated: (line: number) => boolean }) {
+  const t = useTranslations("file.source");
+  const ts = useTranslations("vocab.severity");
   const text = source.endsWith("\n") ? source.slice(0, -1) : source;
   const lines = text.split("\n");
   const tokens = tokenize(lines);
@@ -45,7 +47,7 @@ export function SourceTable({ file, text: source, issues, selected, target, issu
           const cv = coverage.get(ln);
           const marks = rangesOn(ln, issues);
           const p = partial.get(ln);
-          const title = cv === "ok" ? "Covered" : cv === "no" ? "Not covered" : cv === "part" && p ? `Partially covered: ${p.covered} of ${p.total} conditions` : undefined;
+          const title = cv === "ok" ? t("covered") : cv === "no" ? t("notCovered") : cv === "part" && p ? t("partial", { covered: p.covered, total: p.total }) : undefined;
           const dup = duplicated(ln);
 
           return [
@@ -58,7 +60,7 @@ export function SourceTable({ file, text: source, issues, selected, target, issu
               <td className="gut cov" title={title}>
                 <i />
               </td>
-              <td className="gut dupg" title={dup ? "Duplicated block" : undefined}>
+              <td className="gut dupg" title={dup ? t("duplicated") : undefined}>
                 <i />
               </td>
               <td className="src">
@@ -86,11 +88,11 @@ export function SourceTable({ file, text: source, issues, selected, target, issu
                   <td className="gut" />
                   <td className="src">
                     <Link href={issueHref(i)} className={cx("ibx", i.type, selected === i && "sel")} scroll={false}>
-                      <span className={`sev sev-${i.severity}`} title={SEVERITY_LABEL[i.severity]}>
+                      <span className={`sev sev-${i.severity}`} title={ts(i.severity)}>
                         <Icon aria-hidden strokeWidth={1.75} className={`ty-${i.type}`} />
                       </span>
                       <span className="text-fg"><InlineCode text={i.message} /></span>
-                      {i.isNew ? <span className="badge b-new">New</span> : <span />}
+                      {i.isNew ? <span className="badge b-new">{t("new")}</span> : <span />}
                       <span className="x">
                         <TypeBadge type={i.type} />
                         <SeverityBadge severity={i.severity} />

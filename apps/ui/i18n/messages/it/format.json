@@ -1,0 +1,6 @@
+{
+  "justNow": "adesso",
+  "minutesAgo": "{count} min fa",
+  "hoursAgo": "{count} h fa",
+  "daysAgo": "{count, plural, one {# giorno fa} other {# giorni fa}}"
+}

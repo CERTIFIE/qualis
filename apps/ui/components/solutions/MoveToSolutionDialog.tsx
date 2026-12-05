@@ -1,15 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog } from "@/components/Dialog";
 import { useDialogs } from "@/components/dialogs/context";
 import { Folders, Plus } from "@/components/icons";
-import { plural, json } from "./api";
+import { json } from "./api";
 import type { SolutionItem } from "./api";
 
 /** Move to solution: an existing solution or a new one. */
 export function MoveToSolutionDialog({ open, onClose, projectKey, name, current }: { open: boolean; onClose: () => void; projectKey: string; name: string; current: string | null }) {
+  const t = useTranslations("solutions.move");
   const router = useRouter();
   const { notify } = useDialogs();
   const [solutions, setSolutions] = useState<SolutionItem[] | null>(null);
@@ -42,7 +44,7 @@ export function MoveToSolutionDialog({ open, onClose, projectKey, name, current 
     onClose();
     const target = choice === "__new" ? newName.trim() : solutions?.find((s) => s.id === choice)?.name;
 
-    notify(result.status === "ok" ? `${name} moved to ${target}.` : `${name} could not be moved.`);
+    notify(result.status === "ok" ? t("moved", { name, target: target ?? "" }) : t("failed", { name }));
     router.refresh();
   };
 
@@ -50,42 +52,42 @@ export function MoveToSolutionDialog({ open, onClose, projectKey, name, current 
     <Dialog
       open={open}
       onClose={onClose}
-      eyebrow="Project"
-      title={`Move ${name} to a solution`}
-      description="A project belongs to at most one solution. Its analyses and folder do not change."
+      eyebrow={t("eyebrow")}
+      title={t("title", { name })}
+      description={t("description")}
       footer={
         <>
           <button type="button" className="btn" onClick={onClose}>
-            Cancel
+            {t("cancel")}
           </button>
           <button type="button" className="btn primary" disabled={busy || !choice || (choice === "__new" && !newName.trim())} onClick={() => void submit()}>
-            Move
+            {t("confirm")}
           </button>
         </>
       }
     >
-      <div className="flist" role="radiogroup" aria-label="Solution">
-        {solutions === null && <div className="p-3.5 text-center text-[13px] text-faint">Loading…</div>}
+      <div className="flist" role="radiogroup" aria-label={t("label")}>
+        {solutions === null && <div className="p-3.5 text-center text-[13px] text-faint">{t("loading")}</div>}
         {solutions?.map((s) => (
           <label key={s.id} className="frow pick">
             <input type="radio" name="move-to" checked={choice === s.id} disabled={s.id === current} onChange={() => setChoice(s.id)} />
             <Folders aria-hidden />
             <span className="nm sans">{s.name}</span>
-            <span className="pick-name">{plural(s.projects.length, "project", "projects")}</span>
-            {s.id === current && <span className="badge b-new">Current</span>}
+            <span className="pick-name">{t("projects", { count: s.projects.length })}</span>
+            {s.id === current && <span className="badge b-new">{t("current")}</span>}
           </label>
         ))}
         <label className="frow pick">
           <input type="radio" name="move-to" checked={choice === "__new"} onChange={() => setChoice("__new")} />
           <Plus aria-hidden />
-          <span className="nm sans">New solution</span>
+          <span className="nm sans">{t("new")}</span>
           <input
             className="fsearch m-0 max-w-[220px]"
-            placeholder="Name"
+            placeholder={t("name")}
             value={newName}
             disabled={choice !== "__new"}
             onChange={(e) => setNewName(e.target.value)}
-            aria-label="Name of the new solution"
+            aria-label={t("newName")}
           />
         </label>
       </div>

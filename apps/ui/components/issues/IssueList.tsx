@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { Issue } from "@qualis/schema";
 import { Search } from "@/components/icons";
@@ -27,18 +28,19 @@ function groupByFile(page: Issue[]): Array<{ path: string; items: Issue[] }> {
 
 /** The issues shown: grouped by file, or one list when sorted by severity or effort. */
 export function IssueList({ view }: { view: IssuesView }) {
+  const t = useTranslations("issues");
   const { all, filtered, page, slug, analysisParam } = view;
 
   if (!filtered.length) {
     return (
       <div className="card">
-        <Empty icon={Search} title={all.length ? "No issues match these filters" : "No issues"}>
-          {all.length ? "Remove a filter or clear the search. The count next to each filter shows how many issues remain when you pick it." : "This analysis found no issues."}
+        <Empty icon={Search} title={all.length ? t("noMatchTitle") : t("noneTitle")}>
+          {all.length ? t("noMatch") : t("none")}
         </Empty>
         {all.length > 0 && (
           <div className="pb-5 text-center">
             <Link className="btn" href={projectHref(slug, "issues", { a: analysisParam })}>
-              Clear all filters
+              {t("clearAllFilters")}
             </Link>
           </div>
         )}
@@ -65,7 +67,7 @@ export function IssueList({ view }: { view: IssuesView }) {
         <Link href={projectHref(slug, "file", { a: analysisParam, path: g.path, from: "issues" })} title={g.path}>
           {g.path}
         </Link>
-        <span className="ml-auto whitespace-nowrap text-xs text-faint">{fInt(perFile.get(g.path) ?? g.items.length)} issues</span>
+        <span className="ml-auto whitespace-nowrap text-xs text-faint">{t("count", { count: fInt(perFile.get(g.path) ?? g.items.length) })}</span>
       </div>
       {g.items.map((i) => (
         <IssueRow key={i.id} issue={i} withPath={false} view={view} />

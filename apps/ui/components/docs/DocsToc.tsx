@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { DocsPage } from "@/lib/docs";
 import { useIndicator } from "@/components/docs/nav";
 
 /** "On this page": follows the section in view. */
 export function DocsToc({ toc }: { toc: DocsPage["toc"] }) {
+  const tr = useTranslations("docs");
   const [active, setActive] = useState(toc[0]?.id);
   const list = useRef<HTMLDivElement>(null);
   const box = useIndicator(list, ".active", [active]);
@@ -38,8 +40,8 @@ export function DocsToc({ toc }: { toc: DocsPage["toc"] }) {
   }, [toc]);
 
   return (
-    <nav className="dtoc" aria-label="On this page">
-      <div className="label dtoc-t">On this page</div>
+    <nav className="dtoc" aria-label={tr("onThisPage")}>
+      <div className="label dtoc-t">{tr("onThisPage")}</div>
       <div className="dtoc-in" ref={list}>
         {box && <span className="dtoc-ind" style={{ transform: `translateY(${box.top}px)`, height: box.height }} aria-hidden />}
         {toc.map((t) => (

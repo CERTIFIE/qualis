@@ -1,9 +1,12 @@
+import { useTranslations } from "next-intl";
 import { TriangleAlert } from "@/components/icons";
 import { fPct } from "@/lib/format";
 
 export function CoverageCell({ pct, notInReports, excluded }: { pct: number | null; notInReports?: boolean; excluded?: boolean }) {
+  const t = useTranslations("code.coverageCell");
+
   if (excluded) {
-    return <span className="text-faint" title="Excluded from coverage (coverage.exclude)">—</span>;
+    return <span className="text-faint" title={t("excluded")}>—</span>;
   }
 
   if (pct === null) {
@@ -15,7 +18,7 @@ export function CoverageCell({ pct, notInReports, excluded }: { pct: number | nu
   return (
     <>
       <span className="tabular">{fPct(pct)}</span>
-      {notInReports && <TriangleAlert aria-label="Not in any coverage report: counted as not covered" className="ml-1 inline size-3 text-warning" strokeWidth={1.75} />}
+      {notInReports && <TriangleAlert aria-label={t("notInReports")} className="ml-1 inline size-3 text-warning" strokeWidth={1.75} />}
       <span className="minibar">
         <i style={{ width: `${pct}%`, background: color }} />
       </span>

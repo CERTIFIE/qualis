@@ -1,6 +1,5 @@
-
-
-import { METRIC } from "@/lib/vocab";
+import { useTranslations } from "next-intl";
+import { METRIC_KIND } from "@/lib/vocab";
 import type { GateMetric } from "@qualis/schema";
 import { cx } from "@/components/ui";
 import { CardHeader } from "@/components/common/CardHeader";
@@ -10,6 +9,8 @@ import { fmtMetric, noDataReason, thresholdText, type OverviewCardProps } from "
 
 /** Quality gate card: status and every condition with its threshold and actual value. */
 export function GateCard({ report }: { report: OverviewCardProps["report"] }) {
+  const t = useTranslations("overview");
+  const tm = useTranslations("vocab.metric");
   const gate = report.qualityGate;
   const counts = { passed: 0, failed: 0, "no-data": 0 };
 
@@ -19,29 +20,30 @@ export function GateCard({ report }: { report: OverviewCardProps["report"] }) {
 
   return (
     <div className="card">
-      <CardHeader title={`Quality gate · ${gate.name}`} docs={{ href: "/docs/quality-gate", label: "How the quality gate works" }} subtitle="Fails when at least one condition fails; conditions without data fail it only with onNoData: fail (or --strict)." action={<StatusBadge status={gate.status} />} />
+      <CardHeader title={t("gate.title", { name: gate.name })} docs={{ href: "/docs/quality-gate", label: t("gate.docs") }} subtitle={t("gate.subtitle")} action={<StatusBadge status={gate.status} />} />
       <div className="gate-sum">
-        {counts.passed > 0 && <StatusBadge status="passed" label={`${counts.passed} passed`} />}
-        {counts.failed > 0 && <StatusBadge status="failed" label={`${counts.failed} failed`} />}
-        {counts["no-data"] > 0 && <StatusBadge status="no-data" label={`${counts["no-data"]} no data`} />}
+        {counts.passed > 0 && <StatusBadge status="passed" label={t("gate.passed", { count: counts.passed })} />}
+        {counts.failed > 0 && <StatusBadge status="failed" label={t("gate.failed", { count: counts.failed })} />}
+        {counts["no-data"] > 0 && <StatusBadge status="no-data" label={t("gate.noDataCount", { count: counts["no-data"] })} />}
       </div>
       <div>
         {gate.conditions.map((c, i) => {
-          const meta = METRIC[c.metric as GateMetric];
+          const metric = c.metric as GateMetric;
+          const kind = METRIC_KIND[metric];
 
           return (
             <div key={i} className={cx("cond", c.status)}>
               <div>
                 <div className="nm">
-                  {meta.label}
-                  <span className={cx("scope-tag", c.scope === "new" && "new")}>{c.scope === "new" ? "New code" : "Overall"}</span>
+                  {tm(metric)}
+                  <span className={cx("scope-tag", c.scope === "new" && "new")}>{c.scope === "new" ? t("scope.newShort") : t("scope.overallShort")}</span>
                 </div>
                 <div className="th">
-                  {thresholdText(c)}
-                  {(c.actual === null || c.reason) && <i> · {noDataReason(c)}</i>}
+                  {thresholdText(c, t)}
+                  {(c.actual === null || c.reason) && <i> · {noDataReason(c, t)}</i>}
                 </div>
               </div>
-              <div className="act">{c.actual === null ? <span className="muted">—</span> : meta.kind === "rating" ? <RatingBadge rating={c.actual as "A"} size="md" /> : fmtMetric(c.actual, meta.kind)}</div>
+              <div className="act">{c.actual === null ? <span className="muted">—</span> : kind === "rating" ? <RatingBadge rating={c.actual as "A"} size="md" /> : fmtMetric(c.actual, kind)}</div>
               <div className="st">
                 <StatusBadge status={c.status} />
               </div>

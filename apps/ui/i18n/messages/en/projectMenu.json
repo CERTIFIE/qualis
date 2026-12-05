@@ -1,0 +1,23 @@
+{
+  "button": "Project",
+  "reread": "Re-read {folder}/.qualis · {count} analyses.",
+  "reloaded": "Reloaded · {count} analyses.",
+  "left": "Removed {name} from {solution}: it is a standalone project now.",
+  "removed": "{name} removed from Qualis.",
+  "rereadNow": "Re-read .qualis now",
+  "copied": "Copied {folder}",
+  "copyPath": "Copy folder path",
+  "link": "Link a project folder…",
+  "read": "Read analysis into this project…",
+  "move": "Move to solution…",
+  "leave": "Remove from {name}",
+  "remove": {
+    "menu": "Remove from Qualis",
+    "eyebrow": "Project",
+    "title": "Remove {name} from Qualis?",
+    "cancel": "Cancel",
+    "confirm": "Remove",
+    "folder": "Qualis forgets <b>{name}</b>{uploads, plural, =0 {} one { and deletes its # uploaded analysis} other { and deletes its # uploaded analyses}}. The folder <mono>{folder}</mono> and its <mono>.qualis</mono> files are <b>not touched</b>: import it again at any time.",
+    "uploaded": "Qualis forgets <b>{name}</b> and deletes its {uploads, plural, one {# uploaded analysis} other {# uploaded analyses}} from its data folder. The original report files you uploaded are not affected."
+  }
+}

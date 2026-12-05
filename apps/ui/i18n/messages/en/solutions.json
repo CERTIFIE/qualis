@@ -1,0 +1,42 @@
+{
+  "move": {
+    "eyebrow": "Project",
+    "title": "Move {name} to a solution",
+    "description": "A project belongs to at most one solution. Its analyses and folder do not change.",
+    "moved": "{name} moved to {target}.",
+    "failed": "{name} could not be moved.",
+    "cancel": "Cancel",
+    "confirm": "Move",
+    "label": "Solution",
+    "loading": "Loading…",
+    "projects": "{count, plural, one {# project} other {# projects}}",
+    "current": "Current",
+    "new": "New solution",
+    "name": "Name",
+    "newName": "Name of the new solution"
+  },
+  "pick": {
+    "nameRequired": "Give the solution a name.",
+    "added": "Added {count, plural, one {# project} other {# projects}} to {name}.",
+    "failed": "The solution could not be created.",
+    "created": "Created {name}{count, plural, =0 {} one { with # project} other { with # projects}}.",
+    "eyebrowAdd": "Solution",
+    "eyebrowNew": "New solution",
+    "titleAdd": "Add projects to {name}",
+    "titleNew": "Group projects in a solution",
+    "description": "A solution shows the combined metrics of its projects. To create one from a folder with several projects, use Import project.",
+    "cancel": "Cancel",
+    "add": "Add {count, plural, one {# project} other {# projects}}",
+    "create": "Create solution",
+    "createWith": "Create solution ({count, plural, one {# project} other {# projects}})",
+    "name": "Solution name",
+    "namePlaceholder": "e.g. ACS Academy",
+    "label": "Projects",
+    "loading": "Loading…",
+    "allIn": "Every project is already in this solution.",
+    "noProjects": "No projects yet: import one first.",
+    "oneSolution": "A project belongs to one solution",
+    "moves": "in {name} · moves",
+    "note": "A project belongs to at most one solution: picking one from another solution moves it here. Nothing on disk changes."
+  }
+}

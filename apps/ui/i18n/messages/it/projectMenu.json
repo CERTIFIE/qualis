@@ -1,0 +1,23 @@
+{
+  "button": "Progetto",
+  "reread": "Riletta {folder}/.qualis · {count} analisi.",
+  "reloaded": "Ricaricato · {count} analisi.",
+  "left": "{name} rimosso da {solution}: ora è un progetto a sé.",
+  "removed": "{name} rimosso da Qualis.",
+  "rereadNow": "Rileggi .qualis adesso",
+  "copied": "Copiato {folder}",
+  "copyPath": "Copia il percorso della cartella",
+  "link": "Collega una cartella di progetto…",
+  "read": "Leggi un’analisi in questo progetto…",
+  "move": "Sposta in una soluzione…",
+  "leave": "Rimuovi da {name}",
+  "remove": {
+    "menu": "Rimuovi da Qualis",
+    "eyebrow": "Progetto",
+    "title": "Rimuovere {name} da Qualis?",
+    "cancel": "Annulla",
+    "confirm": "Rimuovi",
+    "folder": "Qualis dimentica <b>{name}</b>{uploads, plural, =0 {} one { ed elimina la sua analisi caricata} other { ed elimina le sue # analisi caricate}}. La cartella <mono>{folder}</mono> e i suoi file <mono>.qualis</mono> <b>non vengono toccati</b>: puoi importarla di nuovo in qualsiasi momento.",
+    "uploaded": "Qualis dimentica <b>{name}</b> ed elimina {uploads, plural, one {la sua analisi caricata} other {le sue # analisi caricate}} dalla propria cartella dei dati. I file di report originali che hai caricato non vengono toccati."
+  }
+}

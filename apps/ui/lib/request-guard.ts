@@ -8,6 +8,8 @@
 //   no preflight. The browser sends an `Origin` (or `Sec-Fetch-Site: cross-site`), so requests that change data
 //   must come from the UI's own origin.
 
+import { serverMessage, type ServerMessage } from "../i18n/server-message";
+
 /** Host names served without configuration: this computer. IP addresses are served too (see hostAllowed). */
 const LOOPBACK_NAMES = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
@@ -61,11 +63,11 @@ export interface GuardRequest {
 }
 
 /** null when the request may go on, otherwise the status and the reason to answer with. */
-export function checkRequest(request: GuardRequest, allowedHosts: string | undefined): { status: number; message: string } | null {
+export function checkRequest(request: GuardRequest, allowedHosts: string | undefined): { status: number; message: ServerMessage } | null {
   if (!hostAllowed(request.host, allowedHosts)) {
     return {
       status: 403,
-      message: `Host "${request.host ?? ""}" is not allowed. To serve the Qualis UI under this name, set QUALIS_ALLOWED_HOSTS=${hostName(request.host ?? "") || "<name>"}.`,
+      message: serverMessage("hostNotAllowed", { host: request.host ?? "", name: hostName(request.host ?? "") || "none" }),
     };
   }
 
@@ -80,10 +82,10 @@ export function checkRequest(request: GuardRequest, allowedHosts: string | undef
       }
 
       if (originHost !== request.host?.trim().toLowerCase()) {
-        return { status: 403, message: "Cross-site request refused: changes come only from the Qualis UI itself." };
+        return { status: 403, message: serverMessage("crossSite") };
       }
     } else if (request.secFetchSite === "cross-site" || request.secFetchSite === "same-site") {
-      return { status: 403, message: "Cross-site request refused: changes come only from the Qualis UI itself." };
+      return { status: 403, message: serverMessage("crossSite") };
     }
   }
 

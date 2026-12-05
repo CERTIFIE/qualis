@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { ActiveRule, Issue } from "@qualis/schema";
 import { TYPE_ICON } from "@/components/ui";
@@ -9,6 +10,7 @@ import { projectHref } from "@/lib/project";
 
 /** The first issues of a rule in this analysis. */
 export function RuleIssues({ rule, issues, slug, analysisParam, issuesHref }: { rule: ActiveRule; issues: Issue[]; slug: string; analysisParam: string | undefined; issuesHref: string }) {
+  const t = useTranslations("rule");
   const Icon = TYPE_ICON[rule.type];
 
   if (!(issues.length > 0)) {
@@ -18,10 +20,10 @@ export function RuleIssues({ rule, issues, slug, analysisParam, issuesHref }: { 
   return (
     <div className="card">
       <CardHeader
-        title="Issues of this rule"
+        title={t("issues")}
         action={
           <Link className="btn sm" href={issuesHref}>
-            All {fInt(issues.length)}
+            {t("all", { count: fInt(issues.length) })}
           </Link>
         }
       />

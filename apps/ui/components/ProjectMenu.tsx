@@ -1,15 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Dialog } from "./Dialog";
 import { useDialogs } from "@/components/dialogs/context";
 import { Copy, Dots, FileUpload, Folders, Link2, Refresh, Trash, X } from "./icons";
 import { useMenu } from "./menu";
+import { RemoveProjectDialog } from "./RemoveProjectDialog";
 import { MoveToSolutionDialog } from "@/components/solutions/MoveToSolutionDialog";
 
 /** The project's actions: re-read, copy or link the folder, read an analysis into it, move it between solutions, remove it. */
 export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { projectKey: string; name: string; folder: string | null; uploads: number; solution: { id: string; name: string } | null }) {
+  const t = useTranslations("projectMenu");
   const router = useRouter();
   const { openImport, openRead, notify } = useDialogs();
   const { open, setOpen, wrap, button, run } = useMenu();
@@ -21,12 +23,12 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
     const res = await fetch(`/api/projects/${encodeURIComponent(projectKey)}`, { method: "POST" });
     const body = (await res.json()) as { analyses?: number };
 
-    notify(folder ? `Re-read ${folder}/.qualis · ${body.analyses ?? 0} analyses.` : `Reloaded · ${body.analyses ?? 0} analyses.`);
+    notify(folder ? t("reread", { folder, count: body.analyses ?? 0 }) : t("reloaded", { count: body.analyses ?? 0 }));
     router.refresh();
   };
   const leave = async () => {
     await fetch(`/api/projects/${encodeURIComponent(projectKey)}/solution`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: null }) });
-    notify(`Removed ${name} from ${solution?.name}: it is a standalone project now.`);
+    notify(t("left", { name, solution: solution?.name ?? "" }));
     router.refresh();
   };
   const remove = async () => {
@@ -34,7 +36,7 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
     await fetch(`/api/projects/${encodeURIComponent(projectKey)}`, { method: "DELETE" });
     setBusy(false);
     setConfirm(false);
-    notify(`${name} removed from Qualis.`);
+    notify(t("removed", { name }));
     router.push("/");
     router.refresh();
   };
@@ -43,7 +45,7 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
     <div className="menu-wrap" ref={wrap}>
       <button ref={button} type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <Dots aria-hidden />
-        Project
+        {t("button")}
       </button>
       {open && (
         <div className="menu" role="menu">
@@ -51,80 +53,50 @@ export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { p
             <>
               <button type="button" role="menuitem" onClick={run(reread)}>
                 <Refresh aria-hidden />
-                Re-read .qualis now
+                {t("rereadNow")}
               </button>
               <button
                 type="button"
                 role="menuitem"
                 onClick={run(async () => {
                   await navigator.clipboard?.writeText(folder);
-                  notify(`Copied ${folder}`);
+                  notify(t("copied", { folder }));
                 })}
               >
                 <Copy aria-hidden />
-                Copy folder path
+                {t("copyPath")}
               </button>
             </>
           ) : (
             <button type="button" role="menuitem" onClick={run(openImport)}>
               <Link2 aria-hidden />
-              Link a project folder…
+              {t("link")}
             </button>
           )}
           <button type="button" role="menuitem" onClick={run(openRead)}>
             <FileUpload aria-hidden />
-            Read analysis into this project…
+            {t("read")}
           </button>
           <hr />
           <button type="button" role="menuitem" onClick={run(() => setMove(true))}>
             <Folders aria-hidden />
-            Move to solution…
+            {t("move")}
           </button>
           {solution && (
             <button type="button" role="menuitem" onClick={run(leave)}>
               <X aria-hidden />
-              Remove from {solution.name}
+              {t("leave", { name: solution.name })}
             </button>
           )}
           <hr />
           <button type="button" role="menuitem" className="danger" onClick={run(() => setConfirm(true))}>
             <Trash aria-hidden />
-            Remove from Qualis
+            {t("remove.menu")}
           </button>
         </div>
       )}
       <MoveToSolutionDialog open={move} onClose={() => setMove(false)} projectKey={projectKey} name={name} current={solution?.id ?? null} />
-      <Dialog
-        open={confirm}
-        onClose={() => setConfirm(false)}
-        eyebrow="Project"
-        title={`Remove ${name} from Qualis?`}
-        footer={
-          <>
-            <button type="button" className="btn" onClick={() => setConfirm(false)} data-autofocus>
-              Cancel
-            </button>
-            <button type="button" className="btn primary danger" disabled={busy} onClick={() => void remove()}>
-              <Trash aria-hidden />
-              Remove
-            </button>
-          </>
-        }
-      >
-        <p className="t2 m-0">
-          {folder ? (
-            <>
-              Qualis forgets <b>{name}</b>
-              {uploads > 0 && ` and deletes its ${uploads} uploaded ${uploads === 1 ? "analysis" : "analyses"}`}. The folder <code className="mono">{folder}</code> and its <code className="mono">.qualis</code> files are{" "}
-              <b>not touched</b>: import it again at any time.
-            </>
-          ) : (
-            <>
-              Qualis forgets <b>{name}</b> and deletes its {uploads} uploaded {uploads === 1 ? "analysis" : "analyses"} from its data folder. The original report files you uploaded are not affected.
-            </>
-          )}
-        </p>
-      </Dialog>
+      <RemoveProjectDialog open={confirm} onClose={() => setConfirm(false)} onRemove={() => void remove()} busy={busy} name={name} folder={folder} uploads={uploads} />
     </div>
   );
 }

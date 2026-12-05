@@ -1,0 +1,92 @@
+{
+  "title": "File",
+  "changed": "Modificato",
+  "backToIssues": "Torna ai problemi",
+  "backToCode": "Torna al codice",
+  "legend": {
+    "covered": "Coperta",
+    "notCovered": "Non coperta",
+    "partial": "Parziale",
+    "duplicated": "Duplicata",
+    "newCode": "Codice nuovo"
+  },
+  "details": {
+    "label": "Dettagli del file",
+    "file": "File",
+    "language": "Linguaggio",
+    "plugin": "plugin {plugin}",
+    "functions": "Funzioni",
+    "functionsClasses": "{functions} funzioni · {classes} classi",
+    "comments": "Commenti",
+    "lines": "{count} righe",
+    "statements": "Istruzioni",
+    "issues": "Problemi",
+    "selectIssue": "Seleziona un problema nel codice per vederne la regola, la spiegazione e i riferimenti.",
+    "firstIssue": "Vai al primo problema (riga {line})",
+    "complexFunctions": "Funzioni più complesse",
+    "ccTitle": "Ciclomatica / cognitiva",
+    "miTitle": "Indice di manutenibilità",
+    "duplications": "Duplicazioni",
+    "duplicatedIn": "Righe {start}–{end} · {tokens} token, anche in:",
+    "notReadable": "Il file non è leggibile nella cartella del progetto.",
+    "linkFolder": "Collega la cartella del progetto dal menu Progetto per vedere qui il codice.",
+    "ccValue": "CC {cc} · cogn {cognitive}",
+    "miValue": "MI {mi}"
+  },
+  "measures": {
+    "linesOfCode": "Righe di codice",
+    "issues": "Problemi",
+    "debt": "Debito tecnico",
+    "coverage": "Copertura",
+    "notInReports": "Non presente in alcun report di copertura",
+    "complexity": "Complessità",
+    "cognitive": "cogn. {value}",
+    "minMaintainability": "Manutenibilità min.",
+    "duplicatedLines": "Righe duplicate"
+  },
+  "issue": {
+    "label": "Dettagli del problema",
+    "previous": "Problema precedente",
+    "next": "Problema successivo",
+    "new": "Nuovo",
+    "effort": "{effort} di sforzo",
+    "idTitle": "Impronta stabile: resiste allo spostamento delle righe",
+    "position": "id {id} · {index} di {total} nel file",
+    "rule": "Regola",
+    "why": "Perché è un problema?",
+    "exceptions": "Eccezioni",
+    "fix": "Come correggerlo",
+    "references": "Riferimenti",
+    "noRule": "La regola {rule} non è descritta in questo report."
+  },
+  "noSource": {
+    "title": "Sorgente non disponibile",
+    "noFolder": "Questo progetto non ha una cartella da cui leggere il file e il report non include il sorgente. Collega la cartella del progetto (menu Progetto) o analizza con <code>--include-sources</code>.",
+    "tooLarge": "<code>{path}</code> supera i 2 MB. Problemi e copertura sono elencati per riga qui sotto.",
+    "binary": "<code>{path}</code> non è un file di testo. Problemi e copertura sono elencati per riga qui sotto.",
+    "gone": "<code>{path}</code> non è più nella cartella del progetto e il report non include il sorgente. Problemi e copertura sono elencati per riga qui sotto.",
+    "issues": "Problemi in questo file",
+    "line": "Riga {line}",
+    "column": "col {column}",
+    "noIssuesTitle": "Nessun problema",
+    "noIssues": "Questo file non ha problemi.",
+    "coverage": "Copertura",
+    "coverageLines": "{covered} coperte · {uncovered} non coperte · {partial} righe coperte in parte",
+    "notInReports": "non presente in alcun report di copertura"
+  },
+  "notes": {
+    "disk": "Letto da <code>{path}</code> · invariato dall’analisi (lo sha256 corrisponde al report).",
+    "unverified": "Letto da <code>{path}</code>. Il report non ha un checksum per questo file, quindi non si possono rilevare modifiche successive all’analisi.",
+    "changed": "<b>Questo file è cambiato dopo l’analisi.</b> Viene mostrata la versione attuale di <code>{path}</code>: il suo sha256 è diverso da quello del report, quindi righe, problemi e copertura potrebbero non corrispondere.",
+    "embedded": "Sorgente incluso nel report (<code>--include-sources</code>).",
+    "notInReports": "Nessun report di copertura cita questo file, quindi le sue {lines} righe eseguibili contano come <b>non coperte</b> (<code>coverage.missingFiles: \"uncovered\"</code>).",
+    "excluded": "Questo file è escluso dalla copertura (<code>coverage.exclude</code>)."
+  },
+  "source": {
+    "covered": "Coperta",
+    "notCovered": "Non coperta",
+    "partial": "Coperta in parte: {covered} di {total} condizioni",
+    "duplicated": "Blocco duplicato",
+    "new": "Nuovo"
+  }
+}

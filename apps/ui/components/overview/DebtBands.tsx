@@ -1,10 +1,12 @@
+import { useTranslations } from "next-intl";
 import { debtBandPosition } from "@/lib/derive";
 
 export function DebtBands({ ratio }: { ratio: number }) {
+  const t = useTranslations("overview.debt");
   const pos = debtBandPosition(ratio);
 
   return (
-    <div className="relative mt-3.5" role="img" aria-label={`Debt ratio ${ratio}% on the A to E bands`}>
+    <div className="relative mt-3.5" role="img" aria-label={t("bands", { ratio })}>
       <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-[3px]">
         {(["a", "b", "c", "d", "e"] as const).map((l) => (
           <i key={l} className="flex-1" style={{ background: `var(--r-${l})`, opacity: 0.85 }} />

@@ -1,0 +1,238 @@
+{
+  "scope": {
+    "label": "Scope",
+    "new": "New code",
+    "overall": "Overall code",
+    "newShort": "New code",
+    "overallShort": "Overall",
+    "changed": "{lines} lines changed since <code>{reference}</code> · merge base <code>{base}</code>",
+    "noNewCode": "No new code: {message}.",
+    "noReference": "No new-code reference: this analysis ran without one (for example on the default branch)."
+  },
+  "gate": {
+    "title": "Quality gate · {name}",
+    "docs": "How the quality gate works",
+    "subtitle": "Fails when at least one condition fails; conditions without data fail it only with onNoData: fail (or --strict).",
+    "passed": "{count} passed",
+    "failed": "{count} failed",
+    "noDataCount": "{count} no data",
+    "worseThan": "worse than {threshold}",
+    "failsAbove": "fails above {threshold}",
+    "failsBelow": "fails below {threshold}",
+    "notEvaluated": "not evaluated: {reason}",
+    "noNewCode": "no new code in this analysis",
+    "noTestReports": "no test reports",
+    "noCoverageReport": "no coverage report",
+    "noData": "no data"
+  },
+  "missing": {
+    "not-configured": {
+      "tests": "No test report configured",
+      "coverage": "No coverage report configured"
+    },
+    "no-match": {
+      "tests": "No test report found",
+      "coverage": "No coverage report found"
+    },
+    "not-trusted": {
+      "tests": "Tests not run: the project is not trusted",
+      "coverage": "Tests not run: the project is not trusted"
+    },
+    "command-failed": {
+      "tests": "tests.run wrote no test report",
+      "coverage": "tests.run wrote no coverage report"
+    },
+    "unmatched-files": {
+      "tests": "The test reports name no analysed file",
+      "coverage": "The coverage reports name no analysed file"
+    },
+    "no-test-code": {
+      "tests": "No tests in this project",
+      "coverage": "No tests in this project"
+    },
+    "noTestReports": "No test reports in this analysis",
+    "noCoverageReport": "No coverage report"
+  },
+  "tiles": {
+    "noCoverage": "no coverage report",
+    "target": "target {target}%",
+    "lineBranch": "line {line} · branch {branch}",
+    "points": "{value} pt",
+    "newIssues": "New issues",
+    "issues": "Issues",
+    "bugsAndVulnerabilities": "{count} bugs and vulnerabilities",
+    "debt": "Technical debt",
+    "debtRatio": "{ratio} debt ratio",
+    "newCoverage": "Coverage on new code",
+    "coverage": "Coverage",
+    "newLines": "New lines",
+    "linesOfCodeCount": "{count} lines of code",
+    "linesOfCode": "Lines of code",
+    "filesFunctions": "{files} files · {functions} functions"
+  },
+  "ratings": {
+    "title": "Ratings",
+    "subtitle": "A is best, E is worst",
+    "docs": "How the ratings are computed",
+    "reliability": "Reliability",
+    "security": "Security",
+    "maintainability": "Maintainability",
+    "bugs": "{count} bugs",
+    "worst": "worst {severity}",
+    "none": "none",
+    "vulnerabilities": "{count} vulnerabilities",
+    "hotspots": "{count} hotspots",
+    "toReview": "to review",
+    "codeSmells": "{count} code smells",
+    "debtRatio": "debt ratio {ratio}",
+    "hotspotNote": "Security hotspots need a manual review; they are counted but do not lower the security rating."
+  },
+  "coverage": {
+    "docs": "How coverage is measured",
+    "newSubtitle": "New lines the coverage reports know about",
+    "reports": "{count, plural, one {# coverage report} other {# coverage reports}}",
+    "combined": "combined",
+    "ring": "Coverage {value}%",
+    "line": "Line coverage",
+    "lineDetail": "{covered} of {total} lines · {uncovered} uncovered",
+    "branch": "Branch coverage",
+    "branchDetail": "{covered} of {total} conditions",
+    "noBranchData": "no branch data",
+    "notInReports": "<b>{count} files</b> are not in any coverage report and count as not covered (<code>coverage.missingFiles</code>).",
+    "noNewCoverage": "No coverage on new code",
+    "noNewLines": "The coverage reports name none of the new lines.",
+    "howTo": "Add <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go) or <code>--coverage</code> to the analysis."
+  },
+  "duplications": {
+    "title": "Duplications",
+    "docs": "How duplications are detected",
+    "newSubtitle": "New lines in duplicated blocks",
+    "subtitle": "Duplicated lines over all lines",
+    "offTitle": "Duplication detection is off",
+    "off": "The configuration sets <code>duplication.enabled</code> to false, so this analysis did not look for duplicated blocks. Remove it to measure them.",
+    "duplicated": "duplicated",
+    "ring": "Duplicated lines {value}%",
+    "lines": "{count} lines",
+    "blocksFiles": "{blocks} blocks · {files} files",
+    "none": "No duplicated blocks",
+    "noneDetail": "No block of at least {tokens} tokens and {lines} lines repeats in the {filesText} source {files, plural, one {file} other {files}} ({ncloc} lines of code)",
+    "testFilesSkipped": "; the {countText} test {count, plural, one {file is} other {files are}} not compared",
+    "smaller": "Smaller blocks count with a lower <code>duplication.minTokens</code>."
+  },
+  "debt": {
+    "title": "Technical debt",
+    "subtitle": "Remediation effort of the code smells",
+    "docs": "How technical debt is estimated",
+    "minutes": "{minutes} min over {ncloc} lines of code",
+    "ratio": "Debt ratio",
+    "bands": "Debt ratio {ratio}% on the A to E bands"
+  },
+  "tests": {
+    "title": "Tests",
+    "subtitle": "JUnit XML or TRX reports",
+    "docs": "How test reports are read",
+    "failing": "{count} failing",
+    "allPassing": "All passing",
+    "success": "Success",
+    "passedCount": "{count} passed",
+    "skippedCount": "{count} skipped",
+    "byResult": "Tests by result",
+    "passed": "Passed",
+    "failed": "Failed",
+    "errors": "Errors",
+    "skipped": "Skipped",
+    "howTo": "Qualis reads the reports your test runner produces. Add <code>tests.reports</code> or <code>--tests \"**/junit.xml\"</code> to see totals, failures and durations.",
+    "untilThen": "<i>Test failures</i> reports no data until then."
+  },
+  "issues": {
+    "newTitle": "Issues on new code",
+    "title": "Issues",
+    "subtitle": "{count} issues · {effort} estimated effort",
+    "open": "Open issues",
+    "byType": "By type",
+    "byTypeLabel": "Issues by type",
+    "bySeverity": "By severity",
+    "bySeverityLabel": "Issues by severity"
+  },
+  "complexity": {
+    "title": "Size and complexity",
+    "docs": "How the metrics are computed",
+    "overallCode": "Overall code",
+    "subtitle": "{files} files · {functions} functions · {classes} classes",
+    "linesOfCode": "Lines of code",
+    "comments": "{pct} comments",
+    "cyclomatic": "Cyclomatic",
+    "density": "{density} / 1k LOC · avg {average}",
+    "cognitive": "Cognitive",
+    "maxCognitive": "max {max} in one function",
+    "byComplexity": "Functions by complexity",
+    "byComplexityLabel": "Functions by cyclomatic complexity",
+    "low": "Low",
+    "moderate": "Moderate",
+    "high": "High",
+    "veryHigh": "Very high",
+    "maintainability": "Maintainability index",
+    "average": "avg {value}",
+    "byMaintainabilityLabel": "Functions by maintainability index",
+    "noHalsteadTitle": "No Halstead data",
+    "noHalstead": "No plugin provided Halstead counts."
+  },
+  "hotspots": {
+    "title": "Hotspots",
+    "docs": "How hotspots are ranked",
+    "subtitle": "Functions to look at first",
+    "metric": "Hotspot metric",
+    "tabs": {
+      "complexity": "Cyclomatic",
+      "cognitiveComplexity": "Cognitive",
+      "maintainabilityIndex": "Lowest MI"
+    },
+    "noDataTitle": "No function data",
+    "noData": "No plugin reported per-function measures."
+  },
+  "history": {
+    "title": "Activity",
+    "last": "Last {count} analyses; the dot marks this one",
+    "subtitle": "Analyses of this project over time",
+    "metric": "History metric",
+    "tabs": {
+      "issues": "Issues",
+      "coverage": "Coverage",
+      "debt": "Technical debt",
+      "loc": "Lines of code"
+    },
+    "oneTitle": "One analysis so far",
+    "one": "The history chart appears with the second report of this project. Every <code>report.json</code> in the project folder is one point.",
+    "thisAnalysis": "This analysis",
+    "gateFailed": "Quality gate failed",
+    "asTable": "View as table",
+    "rowFailed": "gate failed",
+    "rowPassed": "gate passed"
+  },
+  "analysis": {
+    "title": "Analysis",
+    "languages": "Languages · lines of code",
+    "languagesLabel": "Lines of code by language",
+    "files": "{count} files",
+    "testCode": "Test code",
+    "testCodeSize": "{ncloc} lines of code · {files} files",
+    "notInMeasures": "not in the measures above",
+    "plugins": "Plugins",
+    "started": "Started",
+    "schema": "Report schema",
+    "diagnostics": "Diagnostics",
+    "messages": "{count, plural, one {# message} other {# messages}}",
+    "from": "from {sources}",
+    "more": "…and {count} more",
+    "none": "None"
+  },
+  "security": {
+    "warnings": "{count, plural, one {# security warning} other {# security warnings}} about this repository",
+    "model": "(security model)"
+  },
+  "noNewCode": {
+    "title": "No new code to measure",
+    "body": "This analysis has no new-code reference, so there is nothing to compare with. New code is measured on branches and pull requests, against <code>origin/HEAD</code> or <code>newCode.reference</code>; the new-code conditions of the gate report <i>no data</i>.",
+    "showOverall": "Show overall code"
+  }
+}

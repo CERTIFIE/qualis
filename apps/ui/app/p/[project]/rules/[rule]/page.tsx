@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { EmptyProject } from "@/components/EmptyProject";
 import { ProjectHeader } from "@/components/ProjectHeader";
 import { RuleDetails } from "@/components/rule/RuleDetails";
@@ -47,6 +48,7 @@ export default async function RulePage({ params, searchParams }: Props) {
     );
   }
 
+  const t = await getTranslations("rule");
   const issues = report.issues.filter((i) => i.ruleId === rule.id);
   const issuesHref = `${projectHref(slug, "issues", { a: analysisParam })}${analysisParam ? "&" : "?"}rule=${encodeURIComponent(rule.id)}`;
 
@@ -59,32 +61,32 @@ export default async function RulePage({ params, searchParams }: Props) {
         <div className="cards mt lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="grid min-w-0 content-start gap-3.5">
             <div className="card">
-              <CardHeader title="Description" />
+              <CardHeader title={t("description")} />
               <div className="card-bd prose">
                 <RichText text={rule.description} />
               </div>
             </div>
             <div className="card">
-              <CardHeader title="Why it matters" />
+              <CardHeader title={t("rationale")} />
               <div className="card-bd prose">
                 <RichText text={rule.rationale} />
               </div>
             </div>
             {rule.exceptions && (
               <div className="card">
-                <CardHeader title="Exceptions and limitations" />
+                <CardHeader title={t("exceptions")} />
                 <div className="card-bd prose">
                   <RichText text={rule.exceptions} />
                 </div>
               </div>
             )}
             <div className="card">
-              <CardHeader title="Examples" />
+              <CardHeader title={t("examples")} />
               <div className="card-bd">
                 {rule.noncompliantExample || rule.compliantExample ? (
                   <CodeExamples rule={rule} />
                 ) : (
-                  <div className="text-[13px] text-faint">This rule publishes no examples.{rule.references.length > 0 && " The references describe it in detail."}</div>
+                  <div className="text-[13px] text-faint">{t("noExamples")}{rule.references.length > 0 && ` ${t("seeReferences")}`}</div>
                 )}
               </div>
             </div>
@@ -95,7 +97,7 @@ export default async function RulePage({ params, searchParams }: Props) {
             <RuleDetails rule={rule} />
             <RuleSupersession rule={rule} supersededBy={supersededBy} ruleHref={ruleHref} />
             <div className="card">
-              <CardHeader title="References" action={<span className="text-xs text-faint">{rule.references.length}</span>} />
+              <CardHeader title={t("references")} action={<span className="text-xs text-faint">{rule.references.length}</span>} />
               <div className="card-bd">
                 <References references={rule.references} />
               </div>

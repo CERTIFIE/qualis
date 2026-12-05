@@ -1,6 +1,8 @@
 import type { IssueType } from "@qualis/schema";
-import { TYPE_LABEL } from "@/lib/vocab";
+import { useTranslations } from "next-intl";
 
 export function TypeBadge({ type }: { type: IssueType }) {
-  return <span className={`tb tb-${type}`}>{TYPE_LABEL[type].badge}</span>;
+  const t = useTranslations("vocab.type");
+
+  return <span className={`tb tb-${type}`}>{t(`${type}.badge`)}</span>;
 }

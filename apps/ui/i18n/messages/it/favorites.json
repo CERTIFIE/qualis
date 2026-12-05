@@ -1,0 +1,18 @@
+{
+  "favorites": "Preferiti",
+  "allProjects": "Tutti i progetti",
+  "show": "Mostra",
+  "all": "Tutti",
+  "tip": "I preferiti sono salvati solo in questo browser: Qualis non ha account utente.",
+  "sorted": "Ordinati per ultima analisi",
+  "note": "Salvati solo in questo browser. Una soluzione preferita compare per intero; un progetto preferito di un’altra soluzione compare da solo.",
+  "emptyTitle": "Ancora nessun preferito",
+  "empty": "Usa il segnalibro sulla scheda di un progetto o di una soluzione per tenerla qui. I preferiti sono salvati <b>solo in questo browser</b>: Qualis non ha account utente, quindi altri browser e altre persone hanno i propri.",
+  "showAll": "Mostra tutti i progetti",
+  "removeNamed": "Rimuovi {name} dai preferiti",
+  "addNamed": "Aggiungi {name} ai preferiti",
+  "removeTitle": "Rimuovi dai preferiti · salvati in questo browser",
+  "addTitle": "Aggiungi ai preferiti · salvati in questo browser",
+  "favorite": "Preferito",
+  "favoriteLower": "preferito"
+}

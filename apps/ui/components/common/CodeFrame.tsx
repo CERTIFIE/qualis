@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 /** Wraps the source table and toggles coverage, duplication and issue marks without a round trip. */
 export function CodeFrame({ toolbar, legend, children, notes }: { toolbar: { issues: number; duplications: number }; legend: ReactNode; children: ReactNode; notes?: ReactNode }) {
+  const t = useTranslations("code.frame");
   const [cov, setCov] = useState(true);
   const [dup, setDup] = useState(true);
   const [iss, setIss] = useState(true);
@@ -14,15 +16,15 @@ export function CodeFrame({ toolbar, legend, children, notes }: { toolbar: { iss
         <div className="flex flex-wrap gap-1.5">
           <label className="chk">
             <input type="checkbox" checked={cov} onChange={(e) => setCov(e.target.checked)} />
-            Coverage
+            {t("coverage")}
           </label>
           <label className="chk">
             <input type="checkbox" checked={dup} onChange={(e) => setDup(e.target.checked)} />
-            Duplications{toolbar.duplications ? "" : <span className="muted"> (none)</span>}
+            {t("duplications")}{toolbar.duplications ? "" : <span className="muted"> {t("none")}</span>}
           </label>
           <label className="chk">
             <input type="checkbox" checked={iss} onChange={(e) => setIss(e.target.checked)} />
-            Issues <span className="muted tabular">{toolbar.issues}</span>
+            {t("issues")} <span className="muted tabular">{toolbar.issues}</span>
           </label>
         </div>
         {legend}

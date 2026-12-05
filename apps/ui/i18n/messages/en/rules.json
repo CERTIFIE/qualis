@@ -1,0 +1,22 @@
+{
+  "plugin": "Plugin",
+  "all": "All",
+  "type": "Type",
+  "allTypes": "All types",
+  "withIssues": "With issues only",
+  "search": "Search rules",
+  "active": "{count} active rules",
+  "subtitle": "Rules that ran in this analysis, with their effective severity",
+  "col": {
+    "rule": "Rule",
+    "type": "Type",
+    "severity": "Severity",
+    "plugin": "Plugin",
+    "effort": "Effort",
+    "issues": "Issues"
+  },
+  "supersedes": "supersedes {count}",
+  "noMatchTitle": "No rules match",
+  "noMatch": "Change the plugin, the type or the search.",
+  "limited": "Showing {limit} of {total} · refine the search"
+}

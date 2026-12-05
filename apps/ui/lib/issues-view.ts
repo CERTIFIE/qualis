@@ -2,7 +2,8 @@
 import type { Issue, IssueType, Report, Severity } from "@qualis/schema";
 import { facetCounts, matches, sortIssues, type FacetKey, type IssueFilters, type IssueSort } from "@/lib/derive";
 import { list, param, projectHref, type SearchParams } from "@/lib/project";
-import { SEVERITY_LABEL, TYPE_LABEL } from "@/lib/vocab";
+import type { Translator } from "@/i18n/translator";
+import { ISSUE_TYPES, SEVERITIES } from "@/lib/vocab";
 
 export const ISSUES_PAGE = 40;
 
@@ -65,19 +66,30 @@ function filtersOf(sp: SearchParams, hasNewCode: boolean): IssueFilters {
   };
 }
 
-function chipsOf(f: IssueFilters, href: IssuesView["href"], toggle: IssuesView["toggle"]): IssuesView["chips"] {
+/** The label of a filter value: the name of a type or severity, the name of a file, else the value itself. */
+function chipLabel(key: FacetKey, v: string, t: Translator): string {
+  if (key === "type" && ISSUE_TYPES.includes(v as IssueType)) {
+    return t(`vocab.type.${v as IssueType}.label`);
+  }
+
+  if (key === "severity" && SEVERITIES.includes(v as Severity)) {
+    return t(`vocab.severity.${v as Severity}`);
+  }
+
+  return key === "file" ? v.split("/").pop()! : v;
+}
+
+function chipsOf(f: IssueFilters, href: IssuesView["href"], toggle: IssuesView["toggle"], t: Translator): IssuesView["chips"] {
   const chips: IssuesView["chips"] = [];
 
   for (const key of ["type", "severity", "rule", "dir", "file"] as FacetKey[]) {
     for (const v of f[key]) {
-      const label = key === "type" ? TYPE_LABEL[v as IssueType]?.label ?? v : key === "severity" ? SEVERITY_LABEL[v as Severity] ?? v : key === "file" ? v.split("/").pop()! : v;
-
-      chips.push({ label, href: toggle(key, v) });
+      chips.push({ label: chipLabel(key, v, t), href: toggle(key, v) });
     }
   }
 
   if (f.onlyNew) {
-    chips.push({ label: "New code", href: href({ new: null }) });
+    chips.push({ label: t("issues.newCode"), href: href({ new: null }) });
   }
 
   if (f.text) {
@@ -87,7 +99,7 @@ function chipsOf(f: IssueFilters, href: IssuesView["href"], toggle: IssuesView["
   return chips;
 }
 
-export function issuesView(slug: string, sp: SearchParams, report: Report, analysisParam: string | undefined): IssuesView {
+export function issuesView(slug: string, sp: SearchParams, report: Report, analysisParam: string | undefined, t: Translator): IssuesView {
   const hasNewCode = report.measures.newCode !== null;
   const f = filtersOf(sp, hasNewCode);
   const sortParam = param(sp, "sort");
@@ -142,7 +154,7 @@ export function issuesView(slug: string, sp: SearchParams, report: Report, analy
     ruleName,
     rules: top(counts.rule, f.rule, param(sp, "rq") ?? "", 8, (k) => ruleName.get(k) ?? ""),
     files: top(counts.file, f.file, param(sp, "fq") ?? "", 6),
-    chips: chipsOf(f, href, toggle),
+    chips: chipsOf(f, href, toggle, t),
     href,
     toggle,
     fileHref: (i: Issue) => projectHref(slug, "file", { a: analysisParam, path: i.path, issue: i.id, from: "issues" }),

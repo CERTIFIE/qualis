@@ -5,12 +5,13 @@ import path from "node:path";
 import type { Report } from "@qualis/schema";
 import { parseReport } from "../validate";
 import type { AnalysisSummary } from "./types";
+import { serverMessage, type ServerMessage } from "../../i18n/server-message";
 
 export interface CachedFile {
   mtimeMs: number;
   size: number;
   summary?: Omit<AnalysisSummary, "origin">;
-  error?: string;
+  error?: ServerMessage;
 }
 
 /** Reads report files. The store depends on this interface, so a test or another storage can replace it. */
@@ -163,19 +164,19 @@ export class ReportFiles implements ReportSource {
     }
   }
 
-  private async readReport(file: string): Promise<{ ok: true; report: Report } | { ok: false; error: string }> {
+  private async readReport(file: string): Promise<{ ok: true; report: Report } | { ok: false; error: ServerMessage }> {
     let text: string;
 
     try {
       text = await readFile(file, "utf8");
     } catch (error) {
-      return { ok: false, error: `Cannot read the file: ${(error as Error).message}` };
+      return { ok: false, error: serverMessage("unreadableFile", { detail: (error as Error).message }) };
     }
 
     this.parseCount++;
     const check = parseReport(text);
 
-    return check.ok ? { ok: true, report: check.report } : { ok: false, error: `Not a valid Qualis report: ${check.errors.join("; ")}` };
+    return check.ok ? { ok: true, report: check.report } : { ok: false, error: serverMessage("invalidReport", undefined, check.errors) };
   }
 }
 

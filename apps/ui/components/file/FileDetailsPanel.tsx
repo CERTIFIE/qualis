@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Info } from "@/components/icons";
 import { Note } from "@/components/common/Note";
@@ -6,57 +7,58 @@ import { projectHref } from "@/lib/project";
 
 /** Side panel of the file when no issue is selected: details, functions and duplications. */
 export function FileDetailsPanel({ view }: { view: FileView }) {
+  const t = useTranslations("file.details");
   const { slug, analysisParam, project, file, path, fileIssues, issueHref, lineHref, dups, hasSource, lang, functions } = view;
 
   return (
-    <aside className="card panel" aria-label="File details">
+    <aside className="card panel" aria-label={t("label")}>
       <div className="panel-sec">
-        <h3>File</h3>
+        <h3>{t("file")}</h3>
         <dl className="kv narrow">
           <div>
-            <dt>Language</dt>
+            <dt>{t("language")}</dt>
             <dd>
-              {lang} <span className="text-faint">· {file.plugin} plugin</span>
+              {lang} <span className="text-faint">· {t("plugin", { plugin: file.plugin })}</span>
             </dd>
           </div>
           <div>
-            <dt>Functions</dt>
+            <dt>{t("functions")}</dt>
             <dd className="tabular">
-              {file.measures.functions} functions · {file.measures.classes} classes
+              {t("functionsClasses", { functions: file.measures.functions, classes: file.measures.classes })}
             </dd>
           </div>
           <div>
-            <dt>Comments</dt>
-            <dd className="tabular">{file.measures.commentLines} lines</dd>
+            <dt>{t("comments")}</dt>
+            <dd className="tabular">{t("lines", { count: file.measures.commentLines })}</dd>
           </div>
           <div>
-            <dt>Statements</dt>
+            <dt>{t("statements")}</dt>
             <dd className="tabular">{file.measures.statements}</dd>
           </div>
         </dl>
       </div>
       {fileIssues.length > 0 && (
         <div className="panel-sec">
-          <h3>Issues</h3>
-          <div className="prose mb-2">Select an issue in the code to see its rule, the explanation and the references.</div>
+          <h3>{t("issues")}</h3>
+          <div className="prose mb-2">{t("selectIssue")}</div>
           <Link className="btn sm" href={issueHref(fileIssues[0]!)} scroll={false}>
-            Go to the first issue (line {fileIssues[0]!.range.startLine})
+            {t("firstIssue", { line: fileIssues[0]!.range.startLine })}
           </Link>
         </div>
       )}
       {functions.length > 0 && (
         <div className="panel-sec">
-          <h3>Most complex functions</h3>
+          <h3>{t("complexFunctions")}</h3>
           <ul className="fnlist">
             {functions.map((fn) => (
               <li key={`${fn.name}:${fn.range.startLine}`}>
                 <Link href={lineHref(fn.range.startLine)} scroll={false}>
                   <span className="mono">{fn.name}</span>
-                  <span className="tabular text-faint" title="Cyclomatic / cognitive">
-                    CC {fn.complexity} · cog {fn.cognitiveComplexity}
+                  <span className="tabular text-faint" title={t("ccTitle")}>
+                    {t("ccValue", { cc: fn.complexity, cognitive: fn.cognitiveComplexity })}
                   </span>
-                  <span className="tabular" title="Maintainability index">
-                    MI {fn.maintainabilityIndex ?? "—"}
+                  <span className="tabular" title={t("miTitle")}>
+                    {t("miValue", { mi: fn.maintainabilityIndex ?? "—" })}
                   </span>
                 </Link>
               </li>
@@ -66,11 +68,11 @@ export function FileDetailsPanel({ view }: { view: FileView }) {
       )}
       {dups.length > 0 && (
         <div className="panel-sec">
-          <h3>Duplications</h3>
+          <h3>{t("duplications")}</h3>
           {dups.map((d) => (
             <div key={`${d.group.id}:${d.startLine}`} className="mb-2 text-xs">
               <div className="text-faint">
-                Lines {d.startLine}–{d.endLine} · {d.group.tokens} tokens, also in:
+                {t("duplicatedIn", { start: d.startLine, end: d.endLine, tokens: d.group.tokens })}
               </div>
               {d.group.occurrences
                 .filter((o) => o.path !== path || o.startLine !== d.startLine)
@@ -85,7 +87,7 @@ export function FileDetailsPanel({ view }: { view: FileView }) {
       )}
       {!hasSource && (
         <div className="panel-sec">
-          <Note icon={Info}>{project.folder ? "The file is not readable in the project folder." : "Link the project folder from the Project menu to see the code here."}</Note>
+          <Note icon={Info}>{project.folder ? t("notReadable") : t("linkFolder")}</Note>
         </div>
       )}
     </aside>

@@ -3,6 +3,7 @@ import addFormatsModule from "ajv-formats";
 import type { Report } from "@qualis/schema";
 import commonSchema from "@qualis/schema/schemas/common.schema.json";
 import reportSchema from "@qualis/schema/schemas/report.schema.json";
+import { serverMessage, type ServerMessage } from "../i18n/server-message";
 
 // Isomorphic: the server validates the files it reads, the browser validates a report.json opened with "Read analysis".
 // The schemas are imported as JSON so that no file system access is needed in either environment.
@@ -24,10 +25,15 @@ function reportValidator(): ValidateFunction {
   return validator;
 }
 
-export type ReportCheck = { ok: true; report: Report } | { ok: false; errors: string[] };
+export type ReportCheck = { ok: true; report: Report } | { ok: false; errors: ServerMessage[] };
 
-function formatErrors(errors: ErrorObject[] | null | undefined): string[] {
-  return (errors ?? []).slice(0, 10).map((e) => `${e.instancePath || "/"} ${e.message ?? "is invalid"}`);
+// The detail comes from the schema validator, which writes it in English.
+function formatErrors(errors: ErrorObject[] | null | undefined): ServerMessage[] {
+  return (errors ?? []).slice(0, 10).map((e) => {
+    const path = e.instancePath || "/";
+
+    return e.message ? serverMessage("schemaError", { path, detail: e.message }) : serverMessage("schemaInvalid", { path });
+  });
 }
 
 /** Checks parsed JSON against the published report schema. */
@@ -48,7 +54,7 @@ export function parseReport(text: string): ReportCheck {
   try {
     data = JSON.parse(text);
   } catch (error) {
-    return { ok: false, errors: [`Not valid JSON: ${(error as Error).message}`] };
+    return { ok: false, errors: [serverMessage("invalidJson", { detail: (error as Error).message })] };
   }
 
   return checkReport(data);

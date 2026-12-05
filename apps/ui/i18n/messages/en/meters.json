@@ -1,0 +1,14 @@
+{
+  "coverage": {
+    "label": "Coverage {coverage}.",
+    "labelTarget": "Coverage {coverage}, quality-gate target {target}%.",
+    "lines": "lines {value}",
+    "gate": "gate {target}%",
+    "branch": "branch {value}"
+  },
+  "debt": {
+    "label": "Debt ratio {ratio}, rating {rating}. Bands: {bands}.",
+    "upTo": "{letter} up to {value}%",
+    "above": "{letter} above {value}%"
+  }
+}

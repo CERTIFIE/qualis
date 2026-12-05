@@ -1,0 +1,69 @@
+{
+  "uploads": "{count, plural, one {{value} uploaded analysis} other {{value} uploaded analyses}}",
+  "gate": {
+    "none": "No analysis",
+    "failing": "{failed} of {total} failing",
+    "passed": "Passed",
+    "allPassed": "All {count} passed"
+  },
+  "metrics": {
+    "coverage": "coverage",
+    "noCoverage": "No coverage data",
+    "issues": "Issues",
+    "duplications": "Duplications",
+    "linesOfCode": "Lines of code",
+    "ratings": "Ratings"
+  },
+  "ratings": {
+    "title": "{name} rating {rating}",
+    "reliability": {
+      "long": "Reliability",
+      "short": "Rel"
+    },
+    "security": {
+      "long": "Security",
+      "short": "Sec"
+    },
+    "maintainability": {
+      "long": "Maintainability",
+      "short": "Maint"
+    }
+  },
+  "project": {
+    "openSolution": "Open the solution",
+    "inSolution": "in {name}",
+    "noAnalysis": "No analysis",
+    "unreachableTitle": "Folder not reachable",
+    "unreachable": "<code>{folder}</code> was moved, deleted or is not mounted.",
+    "noAnalysesTitle": "No analyses yet",
+    "noAnalysesFolder": "<code>{folder}/.qualis</code> has no report.json yet. Run <code>qualis analyze</code> in the project.",
+    "noAnalysesUpload": "Add an analysis with Read analysis.",
+    "reread": "Re-read on every visit",
+    "analyses": "{count, plural, one {{value} analysis} other {{value} analyses}}",
+    "uploaded": "Uploaded",
+    "coverage": "Coverage {value}%",
+    "trendLatest": "Issues · latest 30 analyses",
+    "trend": "Issues · {count} analyses",
+    "trendLabel": "{name} issues"
+  },
+  "solution": {
+    "tag": "Solution",
+    "projects": "{count, plural, one {# project} other {# projects}}",
+    "notAnalysed": "{count} not analysed",
+    "analyses": "{count, plural, one {{value} analysis} other {{value} analyses}}",
+    "failing": "Failing:",
+    "coverage": "Coverage {value}%, weighted by lines to cover",
+    "ratingsNote": "Ratings: worst of {count, plural, one {# project} other {# projects}} · coverage and duplications weighted by size",
+    "members": "Projects in {name}",
+    "member": {
+      "nd": "no analysis",
+      "fail": "quality gate failed",
+      "ok": "quality gate passed"
+    },
+    "noProjects": "No projects yet",
+    "trend": "Issues · all projects",
+    "trendLabel": "{name} issues, all projects",
+    "manual": "Manual solution · no folder",
+    "never": "Never analysed"
+  }
+}

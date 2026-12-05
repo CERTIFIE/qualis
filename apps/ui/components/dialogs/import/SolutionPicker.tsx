@@ -1,24 +1,25 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Folder } from "@/components/icons";
-import { plural } from "../read-types";
 import type { ImportState } from "./useImportFolder";
 
 /** The projects found in the sub-folders, to pick for a solution, and the solution's name. */
 export function SolutionPicker({ state }: { state: ImportState }) {
+  const t = useTranslations("dialogs.import.picker");
   const { shown, subProjects, solutionName, setSolutionName, picked, setPicked } = state;
 
   return (
     <div className="disc">
       <div className="disc-hd">
-        <b>{plural(subProjects.length, "project", "projects")} in sub-folders</b>
-        <span className="text-faint">up to 4 levels · node_modules, bin, obj, .git skipped</span>
+        <b>{t("found", { count: subProjects.length })}</b>
+        <span className="text-faint">{t("depth")}</span>
       </div>
       <label className="disc-name">
-        <span>Solution name</span>
+        <span>{t("name")}</span>
         <input className="fsearch" value={solutionName} onChange={(e) => setSolutionName(e.target.value)} spellCheck={false} autoComplete="off" />
       </label>
-      <div className="flist" role="group" aria-label="Projects to import">
+      <div className="flist" role="group" aria-label={t("label")}>
         {shown!.discovered.map((d) => (
           <label key={d.path} className="frow pick">
             <input
@@ -37,16 +38,16 @@ export function SolutionPicker({ state }: { state: ImportState }) {
               }}
             />
             <Folder aria-hidden />
-            <span className="nm">{d.rel || "(this folder)"}</span>
+            <span className="nm">{d.rel || t("thisFolder")}</span>
             {d.name && <span className="pick-name">{d.name}</span>}
             {d.solution ? (
-              <span className="badge" title="A project belongs to one solution">
-                in {d.solution.name} · moves
+              <span className="badge" title={t("oneSolution")}>
+                {t("moves", { name: d.solution.name })}
               </span>
             ) : d.imported ? (
-              <span className="badge b-new">Imported</span>
+              <span className="badge b-new">{t("imported")}</span>
             ) : (
-              <span className="badge b-ok">{plural(d.analyses, "analysis", "analyses")}</span>
+              <span className="badge b-ok">{t("analyses", { count: d.analyses })}</span>
             )}
           </label>
         ))}

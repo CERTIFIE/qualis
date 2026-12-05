@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Copy } from "@/components/icons";
 
-export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export function CopyButton({ text, label }: { text: string; label?: string }) {
+  const t = useTranslations("common.copy");
   const [done, setDone] = useState(false);
 
   return (
@@ -17,7 +19,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       }}
     >
       <Copy aria-hidden strokeWidth={1.75} />
-      {done ? "Copied" : label}
+      {done ? t("done") : (label ?? t("label"))}
     </button>
   );
 }

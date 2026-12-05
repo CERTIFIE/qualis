@@ -1,0 +1,238 @@
+{
+  "scope": {
+    "label": "Ambito",
+    "new": "Codice nuovo",
+    "overall": "Tutto il codice",
+    "newShort": "Codice nuovo",
+    "overallShort": "Tutto",
+    "changed": "{lines} righe cambiate da <code>{reference}</code> · merge base <code>{base}</code>",
+    "noNewCode": "Nessun codice nuovo: {message}.",
+    "noReference": "Nessun riferimento per il codice nuovo: questa analisi è stata eseguita senza (per esempio sul branch principale)."
+  },
+  "gate": {
+    "title": "Quality gate · {name}",
+    "docs": "Come funziona il quality gate",
+    "subtitle": "Non è superato quando almeno una condizione fallisce; le condizioni senza dati lo fanno fallire solo con onNoData: fail (o --strict).",
+    "passed": "{count, plural, one {# superata} other {# superate}}",
+    "failed": "{count, plural, one {# fallita} other {# fallite}}",
+    "noDataCount": "{count} senza dati",
+    "worseThan": "peggiore di {threshold}",
+    "failsAbove": "fallisce sopra {threshold}",
+    "failsBelow": "fallisce sotto {threshold}",
+    "notEvaluated": "non valutata: {reason}",
+    "noNewCode": "nessun codice nuovo in questa analisi",
+    "noTestReports": "nessun report dei test",
+    "noCoverageReport": "nessun report di copertura",
+    "noData": "nessun dato"
+  },
+  "missing": {
+    "not-configured": {
+      "tests": "Nessun report dei test configurato",
+      "coverage": "Nessun report di copertura configurato"
+    },
+    "no-match": {
+      "tests": "Nessun report dei test trovato",
+      "coverage": "Nessun report di copertura trovato"
+    },
+    "not-trusted": {
+      "tests": "Test non eseguiti: il progetto non è attendibile",
+      "coverage": "Test non eseguiti: il progetto non è attendibile"
+    },
+    "command-failed": {
+      "tests": "tests.run non ha scritto alcun report dei test",
+      "coverage": "tests.run non ha scritto alcun report di copertura"
+    },
+    "unmatched-files": {
+      "tests": "I report dei test non nominano alcun file analizzato",
+      "coverage": "I report di copertura non nominano alcun file analizzato"
+    },
+    "no-test-code": {
+      "tests": "Nessun test in questo progetto",
+      "coverage": "Nessun test in questo progetto"
+    },
+    "noTestReports": "Nessun report dei test in questa analisi",
+    "noCoverageReport": "Nessun report di copertura"
+  },
+  "tiles": {
+    "noCoverage": "nessun report di copertura",
+    "target": "obiettivo {target}%",
+    "lineBranch": "righe {line} · rami {branch}",
+    "points": "{value} pt",
+    "newIssues": "Nuovi problemi",
+    "issues": "Problemi",
+    "bugsAndVulnerabilities": "{count} bug e vulnerabilità",
+    "debt": "Debito tecnico",
+    "debtRatio": "{ratio} rapporto di debito",
+    "newCoverage": "Copertura del codice nuovo",
+    "coverage": "Copertura",
+    "newLines": "Righe nuove",
+    "linesOfCodeCount": "{count} righe di codice",
+    "linesOfCode": "Righe di codice",
+    "filesFunctions": "{files} file · {functions} funzioni"
+  },
+  "ratings": {
+    "title": "Valutazioni",
+    "subtitle": "A è la migliore, E la peggiore",
+    "docs": "Come sono calcolate le valutazioni",
+    "reliability": "Affidabilità",
+    "security": "Sicurezza",
+    "maintainability": "Manutenibilità",
+    "bugs": "{count} bug",
+    "worst": "la peggiore {severity}",
+    "none": "nessuna",
+    "vulnerabilities": "{count} vulnerabilità",
+    "hotspots": "{count} hotspot",
+    "toReview": "da rivedere",
+    "codeSmells": "{count} code smell",
+    "debtRatio": "rapporto di debito {ratio}",
+    "hotspotNote": "I punti critici di sicurezza vanno rivisti a mano: sono contati ma non abbassano la valutazione di sicurezza."
+  },
+  "coverage": {
+    "docs": "Come si misura la copertura",
+    "newSubtitle": "Righe nuove note ai report di copertura",
+    "reports": "{count, plural, one {# report di copertura} other {# report di copertura}}",
+    "combined": "combinata",
+    "ring": "Copertura {value}%",
+    "line": "Copertura delle righe",
+    "lineDetail": "{covered} di {total} righe · {uncovered} non coperte",
+    "branch": "Copertura dei rami",
+    "branchDetail": "{covered} di {total} condizioni",
+    "noBranchData": "nessun dato sui rami",
+    "notInReports": "<b>{count, plural, one {# file} other {# file}}</b> non {count, plural, one {è} other {sono}} in alcun report di copertura e {count, plural, one {conta} other {contano}} come non coperti (<code>coverage.missingFiles</code>).",
+    "noNewCoverage": "Nessuna copertura sul codice nuovo",
+    "noNewLines": "I report di copertura non nominano nessuna delle righe nuove.",
+    "howTo": "Aggiungi all’analisi <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover o Go) o <code>--coverage</code>."
+  },
+  "duplications": {
+    "title": "Duplicazioni",
+    "docs": "Come si rilevano le duplicazioni",
+    "newSubtitle": "Righe nuove in blocchi duplicati",
+    "subtitle": "Righe duplicate su tutte le righe",
+    "offTitle": "Il rilevamento delle duplicazioni è disattivato",
+    "off": "La configurazione imposta <code>duplication.enabled</code> a false, quindi questa analisi non ha cercato blocchi duplicati. Rimuovilo per misurarli.",
+    "duplicated": "duplicate",
+    "ring": "Righe duplicate {value}%",
+    "lines": "{count} righe",
+    "blocksFiles": "{blocks} blocchi · {files} file",
+    "none": "Nessun blocco duplicato",
+    "noneDetail": "Nessun blocco di almeno {tokens} token e {lines} righe si ripete {files, plural, one {nell’unico file sorgente} other {nei {filesText} file sorgente}} ({ncloc} righe di codice)",
+    "testFilesSkipped": "; {count, plural, one {il file di test non è confrontato} other {i {countText} file di test non sono confrontati}}",
+    "smaller": "I blocchi più piccoli contano con un <code>duplication.minTokens</code> più basso."
+  },
+  "debt": {
+    "title": "Debito tecnico",
+    "subtitle": "Sforzo per correggere i code smell",
+    "docs": "Come si stima il debito tecnico",
+    "minutes": "{minutes} min su {ncloc} righe di codice",
+    "ratio": "Rapporto di debito",
+    "bands": "Rapporto di debito {ratio}% sulle fasce da A a E"
+  },
+  "tests": {
+    "title": "Test",
+    "subtitle": "Report JUnit XML o TRX",
+    "docs": "Come si leggono i report dei test",
+    "failing": "{count, plural, one {# fallito} other {# falliti}}",
+    "allPassing": "Tutti superati",
+    "success": "Successo",
+    "passedCount": "{count} superati",
+    "skippedCount": "{count} saltati",
+    "byResult": "Test per esito",
+    "passed": "Superati",
+    "failed": "Falliti",
+    "errors": "Errori",
+    "skipped": "Saltati",
+    "howTo": "Qualis legge i report prodotti dal tuo test runner. Aggiungi <code>tests.reports</code> o <code>--tests \"**/junit.xml\"</code> per vedere totali, fallimenti e durate.",
+    "untilThen": "Fino ad allora <i>Test falliti</i> non riporta dati."
+  },
+  "issues": {
+    "newTitle": "Problemi nel codice nuovo",
+    "title": "Problemi",
+    "subtitle": "{count} problemi · {effort} di sforzo stimato",
+    "open": "Apri i problemi",
+    "byType": "Per tipo",
+    "byTypeLabel": "Problemi per tipo",
+    "bySeverity": "Per gravità",
+    "bySeverityLabel": "Problemi per gravità"
+  },
+  "complexity": {
+    "title": "Dimensione e complessità",
+    "docs": "Come sono calcolate le metriche",
+    "overallCode": "Tutto il codice",
+    "subtitle": "{files} file · {functions} funzioni · {classes} classi",
+    "linesOfCode": "Righe di codice",
+    "comments": "{pct} commenti",
+    "cyclomatic": "Ciclomatica",
+    "density": "{density} / 1k righe · media {average}",
+    "cognitive": "Cognitiva",
+    "maxCognitive": "max {max} in una funzione",
+    "byComplexity": "Funzioni per complessità",
+    "byComplexityLabel": "Funzioni per complessità ciclomatica",
+    "low": "Bassa",
+    "moderate": "Moderata",
+    "high": "Alta",
+    "veryHigh": "Molto alta",
+    "maintainability": "Indice di manutenibilità",
+    "average": "media {value}",
+    "byMaintainabilityLabel": "Funzioni per indice di manutenibilità",
+    "noHalsteadTitle": "Nessun dato di Halstead",
+    "noHalstead": "Nessun plugin ha fornito i conteggi di Halstead."
+  },
+  "hotspots": {
+    "title": "Hotspot",
+    "docs": "Come si ordinano gli hotspot",
+    "subtitle": "Le funzioni da guardare per prime",
+    "metric": "Metrica degli hotspot",
+    "tabs": {
+      "complexity": "Ciclomatica",
+      "cognitiveComplexity": "Cognitiva",
+      "maintainabilityIndex": "MI più basso"
+    },
+    "noDataTitle": "Nessun dato sulle funzioni",
+    "noData": "Nessun plugin ha riportato misure per funzione."
+  },
+  "history": {
+    "title": "Attività",
+    "last": "Ultime {count} analisi; il punto segna questa",
+    "subtitle": "Le analisi di questo progetto nel tempo",
+    "metric": "Metrica della cronologia",
+    "tabs": {
+      "issues": "Problemi",
+      "coverage": "Copertura",
+      "debt": "Debito tecnico",
+      "loc": "Righe di codice"
+    },
+    "oneTitle": "Finora una sola analisi",
+    "one": "Il grafico della cronologia compare con il secondo report di questo progetto. Ogni <code>report.json</code> nella cartella del progetto è un punto.",
+    "thisAnalysis": "Questa analisi",
+    "gateFailed": "Quality gate non superato",
+    "asTable": "Mostra come tabella",
+    "rowFailed": "gate non superato",
+    "rowPassed": "gate superato"
+  },
+  "analysis": {
+    "title": "Analisi",
+    "languages": "Linguaggi · righe di codice",
+    "languagesLabel": "Righe di codice per linguaggio",
+    "files": "{count} file",
+    "testCode": "Codice di test",
+    "testCodeSize": "{ncloc} righe di codice · {files} file",
+    "notInMeasures": "non incluso nelle misure qui sopra",
+    "plugins": "Plugin",
+    "started": "Avviata",
+    "schema": "Schema del report",
+    "diagnostics": "Diagnostica",
+    "messages": "{count, plural, one {# messaggio} other {# messaggi}}",
+    "from": "da {sources}",
+    "more": "…e altri {count}",
+    "none": "Nessuno"
+  },
+  "security": {
+    "warnings": "{count, plural, one {# avviso di sicurezza} other {# avvisi di sicurezza}} su questo repository",
+    "model": "(modello di sicurezza)"
+  },
+  "noNewCode": {
+    "title": "Nessun codice nuovo da misurare",
+    "body": "Questa analisi non ha un riferimento per il codice nuovo, quindi non c’è niente con cui confrontarla. Il codice nuovo si misura su branch e pull request, rispetto a <code>origin/HEAD</code> o <code>newCode.reference</code>; le condizioni del gate sul codice nuovo riportano <i>nessun dato</i>.",
+    "showOverall": "Mostra tutto il codice"
+  }
+}

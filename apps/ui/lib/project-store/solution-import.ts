@@ -4,6 +4,7 @@ import path from "node:path";
 import { discoverProjects, membersOf, readSolutionIndex } from "../browse";
 import type { Registry } from "../registry";
 import type { ImportResult, SolutionImportResult } from "./types";
+import { serverMessage, type ServerMessage } from "../../i18n/server-message";
 
 /** What the solution operations need from the store. */
 export interface SolutionImportContext {
@@ -43,7 +44,7 @@ export async function importSolution(ctx: SolutionImportContext, root: string, i
   const wanted = include ? new Set(await Promise.all(include.map((p) => realpath(p).catch(() => p)))) : null;
   const chosen = wanted ? found.filter((d) => wanted.has(d.path)) : found;
   const keys: string[] = [];
-  const skipped: Array<{ path: string; reason: string }> = [];
+  const skipped: Array<{ path: string; reason: ServerMessage }> = [];
 
   for (const d of chosen) {
     const result = await ctx.importFolder(d.path);
@@ -51,7 +52,7 @@ export async function importSolution(ctx: SolutionImportContext, root: string, i
     if (result.status === "imported" || result.status === "linked" || result.status === "already") {
       keys.push(result.key);
     } else {
-      skipped.push({ path: d.path, reason: result.status === "conflict" ? `the key ${result.key} is used by ${result.folder}` : "no .qualis folder" });
+      skipped.push({ path: d.path, reason: result.status === "conflict" ? serverMessage("keyInUse", { key: result.key, folder: result.folder }) : serverMessage("noQualisFolder") });
     }
   }
 

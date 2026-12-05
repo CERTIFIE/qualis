@@ -1,10 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { type ReactNode } from "react";
 import { Bookmark } from "@/components/icons";
 import { Empty } from "@/components/common/Empty";
+import { rich } from "@/i18n/rich";
 import { projectsPageItems, type PageProject, type PageSolution, type ProjectsView } from "@/lib/favorites";
-import { useFavorites, useView, write, VIEW_KEY, FAVORITES_TIP } from "@/components/favorites/useFavorites";
+import { useFavorites, useView, write, VIEW_KEY } from "@/components/favorites/useFavorites";
 
 /**
  * The cards of the Projects page with the All / Favorites switch. Cards are rendered on the server and picked here:
@@ -23,6 +25,7 @@ export function ProjectsBrowser({
   projectCards: Record<string, ReactNode>;
   flatCards: Record<string, ReactNode>;
 }) {
+  const t = useTranslations("favorites");
   const favs = useFavorites();
   const view = useView();
   const all = projectsPageItems("all", solutions, projects, favs);
@@ -33,24 +36,24 @@ export function ProjectsBrowser({
   return (
     <>
       <div className="section-title">
-        <h2>{view === "favorites" ? "Favorites" : "All projects"}</h2>
+        <h2>{view === "favorites" ? t("favorites") : t("allProjects")}</h2>
         <div className="st-tools">
-          <div className="seg pview" role="group" aria-label="Show">
+          <div className="seg pview" role="group" aria-label={t("show")}>
             <button type="button" aria-pressed={view === "all"} onClick={() => setView("all")}>
-              All<span className="count">{all.length}</span>
+              {t("all")}<span className="count">{all.length}</span>
             </button>
-            <button type="button" aria-pressed={view === "favorites"} onClick={() => setView("favorites")} title={FAVORITES_TIP}>
+            <button type="button" aria-pressed={view === "favorites"} onClick={() => setView("favorites")} title={t("tip")}>
               <Bookmark aria-hidden />
-              Favorites<span className="count">{favorites.length}</span>
+              {t("favorites")}<span className="count">{favorites.length}</span>
             </button>
           </div>
-          <span className="eyebrow m-0 hide-sm">Sorted by latest analysis</span>
+          <span className="eyebrow m-0 hide-sm">{t("sorted")}</span>
         </div>
       </div>
       {view === "favorites" && items.length > 0 && (
         <div className="fav-note">
           <Bookmark aria-hidden />
-          <span>Saved in this browser only. A favorite solution shows as a whole; a favorite project of another solution shows on its own.</span>
+          <span>{t("note")}</span>
         </div>
       )}
       {items.length ? (
@@ -69,12 +72,12 @@ export function ProjectsBrowser({
         </div>
       ) : (
         <div className="card">
-          <Empty icon={Bookmark} title="No favorites yet">
-            Use the bookmark on a project or solution card to keep it here. Favorites are saved in <b>this browser only</b>: Qualis has no user accounts, so other browsers and people keep their own.
+          <Empty icon={Bookmark} title={t("emptyTitle")}>
+            {t.rich("empty", rich)}
           </Empty>
           <div className="flex justify-center px-5 pb-6">
             <button type="button" className="btn" onClick={() => setView("all")}>
-              Show all projects
+              {t("showAll")}
             </button>
           </div>
         </div>

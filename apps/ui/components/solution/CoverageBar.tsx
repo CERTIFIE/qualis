@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { fPct } from "@/lib/format";
 import { type SolutionMetrics } from "@/lib/solutions";
 
@@ -8,16 +9,17 @@ export function CoverageBar({ m }: { m: SolutionMetrics }) {
   }
 
   const low = m.lowestCoverage;
+  const t = useTranslations("solution.coverageBar");
 
   return (
-    <div className="meter" role="img" aria-label={`Coverage ${fPct(m.coverage)} weighted by lines to cover${low ? `; lowest ${low.name} ${fPct(low.coverage)}` : ""}.`}>
+    <div className="meter" role="img" aria-label={low ? t("labelLowest", { coverage: fPct(m.coverage), name: low.name, lowest: fPct(low.coverage) }) : t("label", { coverage: fPct(m.coverage) })}>
       <div className="m-track">
         <i className="m-fill" style={{ width: `${Math.min(100, m.coverage)}%` }} />
-        {low && <span className="m-mark lo" style={{ left: `${Math.min(100, low.coverage)}%` }} title={`Lowest: ${low.name}`} />}
+        {low && <span className="m-mark lo" style={{ left: `${Math.min(100, low.coverage)}%` }} title={t("lowestTitle", { name: low.name })} />}
       </div>
       <div className="m-ends">
-        <span>weighted</span>
-        {low && <span>lowest {fPct(low.coverage)}</span>}
+        <span>{t("weighted")}</span>
+        {low && <span>{t("lowest", { value: fPct(low.coverage) })}</span>}
       </div>
     </div>
   );

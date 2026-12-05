@@ -8,6 +8,7 @@ import { latestInFolder, ReportFiles, type ReportSource } from "./project-store/
 import { buildSnapshot } from "./project-store/snapshot";
 import { importSolution, rescanSolution } from "./project-store/solution-import";
 import type { AnalysisSummary, FolderStatus, ImportResult, ProjectView, Snapshot, SolutionImportResult, SolutionView, UploadPreview } from "./project-store/types";
+import { serverMessage } from "../i18n/server-message";
 
 export type * from "./project-store/types";
 
@@ -129,7 +130,7 @@ export class ProjectStore {
     const key = r.project.key;
 
     if (!isSafeKey(key)) {
-      return { status: "invalid", errors: [`/project/key "${key}" cannot be used as a project key (letters, digits, ".", "-" and "_")`] };
+      return { status: "invalid", errors: [serverMessage("unusableKey", { key })] };
     }
 
     const meta = { finishedAt: r.analysis.finishedAt, branch: r.analysis.vcs?.branch ?? null, gate: r.qualityGate.status };

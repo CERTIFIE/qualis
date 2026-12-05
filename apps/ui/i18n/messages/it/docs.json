@@ -1,0 +1,13 @@
+{
+  "title": "Documentazione",
+  "notBuiltTitle": "La documentazione non è stata generata",
+  "notBuilt": "Esegui <code>pnpm docs:build</code> nel repository di Qualis, poi ricarica questa pagina.",
+  "notFoundTitle": "Pagina non trovata",
+  "notFound": "Questa pagina non è nella documentazione. <link>Torna all’introduzione</link>.",
+  "pagination": "Paginazione",
+  "previous": "Precedente",
+  "next": "Successiva",
+  "menu": "Menu della documentazione",
+  "version": "Versione {version}",
+  "onThisPage": "In questa pagina"
+}

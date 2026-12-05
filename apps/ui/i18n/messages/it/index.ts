@@ -1,0 +1,32 @@
+import analyzeSnippet from "./analyzeSnippet.json";
+import cards from "./cards.json";
+import code from "./code.json";
+import common from "./common.json";
+import dependencies from "./dependencies.json";
+import dialogs from "./dialogs.json";
+import docs from "./docs.json";
+import emptyProject from "./emptyProject.json";
+import favorites from "./favorites.json";
+import file from "./file.json";
+import format from "./format.json";
+import home from "./home.json";
+import issues from "./issues.json";
+import layout from "./layout.json";
+import locale from "./locale.json";
+import meters from "./meters.json";
+import overview from "./overview.json";
+import pages from "./pages.json";
+import project from "./project.json";
+import projectMenu from "./projectMenu.json";
+import rule from "./rule.json";
+import rules from "./rules.json";
+import server from "./server.json";
+import solution from "./solution.json";
+import solutionMenu from "./solutionMenu.json";
+import solutions from "./solutions.json";
+import stale from "./stale.json";
+import trend from "./trend.json";
+import vocab from "./vocab.json";
+
+// The Italian dictionary, one file per part of the UI.
+export const it = { analyzeSnippet, cards, code, common, dependencies, dialogs, docs, emptyProject, favorites, file, format, home, issues, layout, locale, meters, overview, pages, project, projectMenu, rule, rules, server, solution, solutionMenu, solutions, stale, trend, vocab };

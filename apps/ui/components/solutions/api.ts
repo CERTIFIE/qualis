@@ -14,8 +14,6 @@ export interface SolutionItem {
   projects: string[];
 }
 
-export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 export async function json<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init ? { ...init, headers: { "Content-Type": "application/json" } } : undefined);
 

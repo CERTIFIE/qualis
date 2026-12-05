@@ -1,15 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog } from "@/components/Dialog";
 import { useDialogs } from "@/components/dialogs/context";
 import { Layers } from "@/components/icons";
-import { plural, json } from "./api";
+import { json } from "./api";
 import type { ProjectItem } from "./api";
 
 /** New solution (`target` null) or Add projects to an existing solution: pick registered projects. */
 export function PickProjectsDialog({ open, onClose, target }: { open: boolean; onClose: () => void; target: { id: string; name: string } | null }) {
+  const t = useTranslations("solutions.pick");
   const router = useRouter();
   const { notify } = useDialogs();
   const [projects, setProjects] = useState<ProjectItem[] | null>(null);
@@ -34,7 +36,7 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
   const k = picked.size;
   const submit = async () => {
     if (!target && !name.trim()) {
-      setError("Give the solution a name.");
+      setError(t("nameRequired"));
 
       return;
     }
@@ -45,7 +47,7 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
       await json(`/api/solutions/${encodeURIComponent(target.id)}`, { method: "PATCH", body: JSON.stringify({ add: [...picked] }) });
       setBusy(false);
       onClose();
-      notify(`Added ${plural(k, "project", "projects")} to ${target.name}.`);
+      notify(t("added", { count: k, name: target.name }));
       router.refresh();
 
       return;
@@ -56,13 +58,13 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
     setBusy(false);
 
     if (!created.id) {
-      setError("The solution could not be created.");
+      setError(t("failed"));
 
       return;
     }
 
     onClose();
-    notify(`Created ${created.name}${k ? ` with ${plural(k, "project", "projects")}` : ""}.`);
+    notify(t("created", { name: created.name ?? "", count: k }));
     router.push(`/s/${encodeURIComponent(created.id)}`);
     router.refresh();
   };
@@ -72,16 +74,16 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
       open={open}
       onClose={onClose}
       wide
-      eyebrow={target ? "Solution" : "New solution"}
-      title={target ? `Add projects to ${target.name}` : "Group projects in a solution"}
-      {...(target ? {} : { description: "A solution shows the combined metrics of its projects. To create one from a folder with several projects, use Import project." })}
+      eyebrow={target ? t("eyebrowAdd") : t("eyebrowNew")}
+      title={target ? t("titleAdd", { name: target.name }) : t("titleNew")}
+      {...(target ? {} : { description: t("description") })}
       footer={
         <>
           <button type="button" className="btn" onClick={onClose}>
-            Cancel
+            {t("cancel")}
           </button>
           <button type="button" className="btn primary" disabled={busy || (!!target && !k)} onClick={() => void submit()}>
-            {target ? `Add ${plural(k, "project", "projects")}` : `Create solution${k ? ` (${plural(k, "project", "projects")})` : ""}`}
+            {target ? t("add", { count: k }) : k ? t("createWith", { count: k }) : t("create")}
           </button>
         </>
       }
@@ -89,7 +91,7 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
         {!target && (
           <label className="disc-name">
-            <span>Solution name</span>
+            <span>{t("name")}</span>
             <input
               className="fsearch"
               value={name}
@@ -97,7 +99,7 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
                 setName(e.target.value);
                 setError(null);
               }}
-              placeholder="e.g. ACS Academy"
+              placeholder={t("namePlaceholder")}
               spellCheck={false}
               autoComplete="off"
               data-autofocus
@@ -110,9 +112,9 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
             <span>{error}</span>
           </div>
         )}
-        <div className="flist" role="group" aria-label="Projects">
-          {projects === null && <div className="p-3.5 text-center text-[13px] text-faint">Loading…</div>}
-          {projects !== null && !rows.length && <div className="p-3.5 text-center text-[13px] text-faint">{target ? "Every project is already in this solution." : "No projects yet: import one first."}</div>}
+        <div className="flist" role="group" aria-label={t("label")}>
+          {projects === null && <div className="p-3.5 text-center text-[13px] text-faint">{t("loading")}</div>}
+          {projects !== null && !rows.length && <div className="p-3.5 text-center text-[13px] text-faint">{target ? t("allIn") : t("noProjects")}</div>}
           {rows.map((p) => (
             <label key={p.key} className="frow pick">
               <input
@@ -134,14 +136,14 @@ export function PickProjectsDialog({ open, onClose, target }: { open: boolean; o
               <span className="nm sans">{p.name}</span>
               <span className="pick-name mono">{p.key}</span>
               {p.solution && (
-                <span className="badge" title="A project belongs to one solution">
-                  in {p.solution.name} · moves
+                <span className="badge" title={t("oneSolution")}>
+                  {t("moves", { name: p.solution.name })}
                 </span>
               )}
             </label>
           ))}
         </div>
-        <div className="text-[12.5px] text-faint">A project belongs to at most one solution: picking one from another solution moves it here. Nothing on disk changes.</div>
+        <div className="text-[12.5px] text-faint">{t("note")}</div>
       </div>
     </Dialog>
   );

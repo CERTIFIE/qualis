@@ -1,0 +1,13 @@
+{
+  "behind": "{count, plural, one {# commit behind} other {# commits behind}}",
+  "moved": "Branch moved",
+  "upToDate": "Up to date",
+  "membersBehind": "{stale} of {total} behind",
+  "nowAt": "{branch} is now at {revision} ({ago})",
+  "analysedAt": "Analysed at {revision}; {now}",
+  "noLongerOn": "The analysed commit is no longer on {branch}; {now}",
+  "stripBehind": "This analysis is <b>{count, plural, one {# commit} other {# commits}} behind {branch}</b>",
+  "stripMoved": "<b>{branch} has moved</b>: the analysed commit is no longer on it",
+  "latestCommit": "latest commit {ago} (<code>{revision}</code>)",
+  "copyCommand": "Copy qualis analyze"
+}

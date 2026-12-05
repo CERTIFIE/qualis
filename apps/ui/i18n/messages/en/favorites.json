@@ -1,0 +1,18 @@
+{
+  "favorites": "Favorites",
+  "allProjects": "All projects",
+  "show": "Show",
+  "all": "All",
+  "tip": "Favorites are saved in this browser only: Qualis has no user accounts.",
+  "sorted": "Sorted by latest analysis",
+  "note": "Saved in this browser only. A favorite solution shows as a whole; a favorite project of another solution shows on its own.",
+  "emptyTitle": "No favorites yet",
+  "empty": "Use the bookmark on a project or solution card to keep it here. Favorites are saved in <b>this browser only</b>: Qualis has no user accounts, so other browsers and people keep their own.",
+  "showAll": "Show all projects",
+  "removeNamed": "Remove {name} from favorites",
+  "addNamed": "Add {name} to favorites",
+  "removeTitle": "Remove from favorites · saved in this browser",
+  "addTitle": "Add to favorites · saved in this browser",
+  "favorite": "Favorite",
+  "favoriteLower": "favorite"
+}

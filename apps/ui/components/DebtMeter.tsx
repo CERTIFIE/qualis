@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { fPct } from "@/lib/format";
 
 // The compact visuals of the Technical debt and Coverage tiles.
@@ -12,9 +13,11 @@ const scale = (ratio: number) => Math.sqrt(Math.min(100, Math.max(0, ratio)) / 1
  * thresholds on a square-root scale, a dark marker shows the current ratio, letters below name the bands.
  */
 export function DebtMeter({ ratio, rating, thresholds = [5, 10, 20, 50] }: { ratio: number; rating: string; thresholds?: readonly number[] }) {
+  const t = useTranslations("meters.debt");
   const edges = [0, ...thresholds, 100];
   const bands = LETTERS.map((l, i) => ({ l, from: scale(edges[i]!), to: scale(edges[i + 1]!) }));
-  const label = `Debt ratio ${fPct(ratio, 2)}, rating ${rating}. Bands: ${LETTERS.map((l, i) => (i < thresholds.length ? `${l} up to ${thresholds[i]}%` : `${l} above ${thresholds[thresholds.length - 1]}%`)).join(", ")}.`;
+  const bandText = LETTERS.map((l, i) => (i < thresholds.length ? t("upTo", { letter: l, value: thresholds[i]! }) : t("above", { letter: l, value: thresholds[thresholds.length - 1]! }))).join(", ");
+  const label = t("label", { ratio: fPct(ratio, 2), rating, bands: bandText });
 
   return (
     <div className="meter" role="img" aria-label={label}>

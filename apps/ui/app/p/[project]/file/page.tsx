@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronLeft } from "@/components/icons";
@@ -18,7 +19,8 @@ import { fileView } from "@/lib/file-view";
 type Props = { params: Promise<{ project: string }>; searchParams: Promise<SearchParams> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const path = param(await searchParams, "path") ?? "File";
+  const t = await getTranslations("file");
+  const path = param(await searchParams, "path") ?? t("title");
 
   return { title: path.split("/").pop() };
 }
@@ -45,6 +47,7 @@ export default async function FilePage({ params, searchParams }: Props) {
     notFound();
   }
 
+  const t = await getTranslations("file");
   const view = await fileView(slug, sp, loaded, file, path);
   const { fromIssues, segs, target, hasSource } = view;
 
@@ -58,12 +61,12 @@ export default async function FilePage({ params, searchParams }: Props) {
             <div className="file-title">
               <FileMark path={path} />
               <h2>{segs[segs.length - 1]}</h2>
-              {(file.newLines?.length ?? 0) > 0 && <span className="badge b-new">Changed</span>}
+              {(file.newLines?.length ?? 0) > 0 && <span className="badge b-new">{t("changed")}</span>}
             </div>
           </div>
           <Link className="btn sm" href={fromIssues ? projectHref(slug, "issues", { a: analysisParam }) : projectHref(slug, "code", { a: analysisParam, dir: segs.slice(0, -1).join("/") })}>
             <ChevronLeft aria-hidden />
-            Back to {fromIssues ? "issues" : "code"}
+            {fromIssues ? t("backToIssues") : t("backToCode")}
           </Link>
         </div>
         <FileMeasures view={view} />

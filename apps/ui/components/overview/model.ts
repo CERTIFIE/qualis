@@ -1,7 +1,11 @@
 // Shared types and helpers of the project overview cards.
 import type { GateMetric, MissingData, OverallMeasures, NewCodeMeasures, QualityGateConditionResult, Report } from "@qualis/schema";
 import { fDebt, fInt, fPct } from "@/lib/format";
-import { METRIC, type MetricKind } from "@/lib/vocab";
+import type { ScopedTranslator } from "@/i18n/translator";
+import { METRIC_KIND, type MetricKind } from "@/lib/vocab";
+
+/** The overview part of the dictionary. */
+export type OverviewT = ScopedTranslator<"overview">;
 
 export interface OverviewLinks {
   /** Same page with other search params. */
@@ -18,13 +22,15 @@ export interface OverviewCardProps {
   links: OverviewLinks;
 }
 
-export const HOTSPOT_TABS = { complexity: "Cyclomatic", cognitiveComplexity: "Cognitive", maintainabilityIndex: "Lowest MI" } as const;
+/** The hotspot tabs; their labels are overview.hotspots.tabs.<tab>. */
+export const HOTSPOT_TABS = ["complexity", "cognitiveComplexity", "maintainabilityIndex"] as const;
 
-export type HotspotTab = keyof typeof HOTSPOT_TABS;
+export type HotspotTab = (typeof HOTSPOT_TABS)[number];
 
-export const HISTORY_TABS = { issues: "Issues", coverage: "Coverage", debt: "Technical debt", loc: "Lines of code" } as const;
+/** The history tabs; their labels are overview.history.tabs.<tab>. */
+export const HISTORY_TABS = ["issues", "coverage", "debt", "loc"] as const;
 
-export type HistoryMetric = keyof typeof HISTORY_TABS;
+export type HistoryMetric = (typeof HISTORY_TABS)[number];
 
 /** The measures of the scope shown: new code when there is some and it is selected, overall code otherwise. */
 export function scopeMeasures(report: Report, isNew: boolean): OverallMeasures | NewCodeMeasures {
@@ -56,49 +62,42 @@ export function fmtMetric(v: number | string | null, kind: MetricKind): string {
   return fInt(v);
 }
 
-export function thresholdText(c: QualityGateConditionResult): string {
-  const kind = METRIC[c.metric as GateMetric].kind;
+export function thresholdText(c: QualityGateConditionResult, t: OverviewT): string {
+  const kind = METRIC_KIND[c.metric as GateMetric];
 
   if (kind === "rating") {
-    return `worse than ${c.threshold}`;
+    return t("gate.worseThan", { threshold: String(c.threshold) });
   }
 
-  return c.operator === "gt" ? `fails above ${fmtMetric(c.threshold, kind)}` : `fails below ${fmtMetric(c.threshold, kind)}`;
+  const threshold = fmtMetric(c.threshold, kind);
+
+  return c.operator === "gt" ? t("gate.failsAbove", { threshold }) : t("gate.failsBelow", { threshold });
 }
 
-export function noDataReason(c: QualityGateConditionResult): string {
+export function noDataReason(c: QualityGateConditionResult, t: OverviewT): string {
   if (c.reason) {
-    return c.onNoData === "warn" ? `not evaluated: ${c.reason}` : c.reason;
+    return c.onNoData === "warn" ? t("gate.notEvaluated", { reason: c.reason }) : c.reason;
   }
 
   if (c.scope === "new") {
-    return "no new code in this analysis";
+    return t("gate.noNewCode");
   }
 
   if (c.metric.startsWith("test")) {
-    return "no test reports";
+    return t("gate.noTestReports");
   }
 
   if (["coverage", "lineCoverage", "branchCoverage"].includes(c.metric)) {
-    return "no coverage report";
+    return t("gate.noCoverageReport");
   }
 
-  return "no data";
+  return t("gate.noData");
 }
 
-const MISSING_TITLE: Record<MissingData["reason"], { tests: string; coverage: string }> = {
-  "not-configured": { tests: "No test report configured", coverage: "No coverage report configured" },
-  "no-match": { tests: "No test report found", coverage: "No coverage report found" },
-  "not-trusted": { tests: "Tests not run: the project is not trusted", coverage: "Tests not run: the project is not trusted" },
-  "command-failed": { tests: "tests.run wrote no test report", coverage: "tests.run wrote no coverage report" },
-  "unmatched-files": { tests: "The test reports name no analysed file", coverage: "The coverage reports name no analysed file" },
-  "no-test-code": { tests: "No tests in this project", coverage: "No tests in this project" },
-};
-
-export function missingTitle(kind: "tests" | "coverage", data: MissingData | undefined): string {
+export function missingTitle(kind: "tests" | "coverage", data: MissingData | undefined, t: OverviewT): string {
   if (data) {
-    return MISSING_TITLE[data.reason][kind];
+    return t(`missing.${data.reason}.${kind}`);
   }
 
-  return kind === "tests" ? "No test reports in this analysis" : "No coverage report";
+  return kind === "tests" ? t("missing.noTestReports") : t("missing.noCoverageReport");
 }

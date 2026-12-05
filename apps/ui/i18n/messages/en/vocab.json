@@ -1,0 +1,38 @@
+{
+  "type": {
+    "bug": { "label": "Bug", "plural": "Bugs", "badge": "Bug", "characteristic": "Reliability" },
+    "vulnerability": { "label": "Vulnerability", "plural": "Vulnerabilities", "badge": "Vulnerability", "characteristic": "Security" },
+    "security-hotspot": { "label": "Security hotspot", "plural": "Security hotspots", "badge": "Hotspot", "characteristic": "Security" },
+    "code-smell": { "label": "Code smell", "plural": "Code smells", "badge": "Code smell", "characteristic": "Maintainability" }
+  },
+  "severity": {
+    "blocker": "Blocker",
+    "critical": "Critical",
+    "major": "Major",
+    "minor": "Minor",
+    "info": "Info"
+  },
+  "metric": {
+    "reliabilityRating": "Reliability rating",
+    "securityRating": "Security rating",
+    "maintainabilityRating": "Maintainability rating",
+    "issues": "Issues",
+    "blockerIssues": "Blocker issues",
+    "criticalIssues": "Critical issues",
+    "majorIssues": "Major issues",
+    "bugs": "Bugs",
+    "vulnerabilities": "Vulnerabilities",
+    "securityHotspots": "Security hotspots",
+    "codeSmells": "Code smells",
+    "technicalDebtMinutes": "Technical debt",
+    "debtRatio": "Debt ratio",
+    "coverage": "Coverage",
+    "lineCoverage": "Line coverage",
+    "branchCoverage": "Branch coverage",
+    "duplicatedLinesDensity": "Duplicated lines",
+    "testFailures": "Test failures",
+    "testSuccessDensity": "Test success",
+    "failedFiles": "Files not analysed",
+    "uncheckedDependencies": "Dependencies not checked"
+  }
+}

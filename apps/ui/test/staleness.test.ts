@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { createTranslator } from "next-intl";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { messages } from "../i18n/messages";
 import { staleLabel, staleness } from "../lib/staleness";
 
 // A repository with two projects (api/ and web/), as in a solution.
@@ -36,7 +38,10 @@ describe("staleness", () => {
     const s = await staleness(path.join(repo, "api"), "main", analysed.slice(0, 10));
 
     expect(s).toMatchObject({ state: "behind", branch: "main", commits: 2, last: { revision: last } });
-    expect(staleLabel(s as Exclude<typeof s, null | { state: "current" }>)).toBe("2 commits behind");
+    const behind = s as Exclude<typeof s, null | { state: "current" }>;
+
+    expect(staleLabel(behind, createTranslator({ locale: "en", messages: messages.en, namespace: "stale" }))).toBe("2 commits behind");
+    expect(staleLabel(behind, createTranslator({ locale: "it", messages: messages.it, namespace: "stale" }))).toBe("2 commit indietro");
   });
 
   it("reports a branch that no longer contains the analysed commit", async () => {

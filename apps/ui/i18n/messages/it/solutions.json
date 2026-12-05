@@ -1,0 +1,42 @@
+{
+  "move": {
+    "eyebrow": "Progetto",
+    "title": "Sposta {name} in una soluzione",
+    "description": "Un progetto appartiene al massimo a una soluzione. Le sue analisi e la sua cartella non cambiano.",
+    "moved": "{name} spostato in {target}.",
+    "failed": "Non è stato possibile spostare {name}.",
+    "cancel": "Annulla",
+    "confirm": "Sposta",
+    "label": "Soluzione",
+    "loading": "Caricamento…",
+    "projects": "{count, plural, one {# progetto} other {# progetti}}",
+    "current": "Attuale",
+    "new": "Nuova soluzione",
+    "name": "Nome",
+    "newName": "Nome della nuova soluzione"
+  },
+  "pick": {
+    "nameRequired": "Dai un nome alla soluzione.",
+    "added": "{count, plural, one {Aggiunto # progetto} other {Aggiunti # progetti}} a {name}.",
+    "failed": "Non è stato possibile creare la soluzione.",
+    "created": "Creata {name}{count, plural, =0 {} one { con # progetto} other { con # progetti}}.",
+    "eyebrowAdd": "Soluzione",
+    "eyebrowNew": "Nuova soluzione",
+    "titleAdd": "Aggiungi progetti a {name}",
+    "titleNew": "Raggruppa i progetti in una soluzione",
+    "description": "Una soluzione mostra le metriche combinate dei suoi progetti. Per crearne una da una cartella con più progetti usa Importa progetto.",
+    "cancel": "Annulla",
+    "add": "Aggiungi {count, plural, one {# progetto} other {# progetti}}",
+    "create": "Crea la soluzione",
+    "createWith": "Crea la soluzione ({count, plural, one {# progetto} other {# progetti}})",
+    "name": "Nome della soluzione",
+    "namePlaceholder": "es. ACS Academy",
+    "label": "Progetti",
+    "loading": "Caricamento…",
+    "allIn": "Tutti i progetti sono già in questa soluzione.",
+    "noProjects": "Ancora nessun progetto: importane prima uno.",
+    "oneSolution": "Un progetto appartiene a una sola soluzione",
+    "moves": "in {name} · viene spostato",
+    "note": "Un progetto appartiene al massimo a una soluzione: sceglierne uno di un’altra soluzione lo sposta qui. Sul disco non cambia niente."
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Gauge } from "@/components/icons";
 import { CardHeader } from "@/components/common/CardHeader";
@@ -6,22 +7,23 @@ import { HOTSPOT_TABS, type HotspotTab, type OverviewCardProps } from "./model";
 
 /** Hotspots card: the functions to look at first, by the selected metric. */
 export function HotspotsCard({ report, links, hotspot }: Omit<OverviewCardProps, "isNew"> & { hotspot?: string | undefined }) {
+  const t = useTranslations("overview.hotspots");
   const o = report.measures.overall;
-  const hsTab: HotspotTab = hotspot && hotspot in HOTSPOT_TABS ? (hotspot as HotspotTab) : "complexity";
+  const hsTab: HotspotTab = hotspot && HOTSPOT_TABS.includes(hotspot as HotspotTab) ? (hotspot as HotspotTab) : "complexity";
   const hsList = o.hotspots[hsTab];
   const hsMax = Math.max(1, ...hsList.map((h) => h.value));
 
   return (
     <div className="card">
       <CardHeader
-        title="Hotspots"
-        docs={{ href: "/docs/metrics#hotspots", label: "How hotspots are ranked" }}
-        subtitle="Functions to look at first"
+        title={t("title")}
+        docs={{ href: "/docs/metrics#hotspots", label: t("docs") }}
+        subtitle={t("subtitle")}
         action={
-          <div className="seg" role="group" aria-label="Hotspot metric">
-            {(Object.keys(HOTSPOT_TABS) as HotspotTab[]).map((k) => (
+          <div className="seg" role="group" aria-label={t("metric")}>
+            {HOTSPOT_TABS.map((k) => (
               <Link key={k} href={links.self({ hs: k })} aria-current={k === hsTab ? "true" : undefined} scroll={false}>
-                {HOTSPOT_TABS[k]}
+                {t(`tabs.${k}`)}
               </Link>
             ))}
           </div>
@@ -54,7 +56,7 @@ export function HotspotsCard({ report, links, hotspot }: Omit<OverviewCardProps,
           })}
         </ul>
       ) : (
-        <Empty icon={Gauge} title="No function data">No plugin reported per-function measures.</Empty>
+        <Empty icon={Gauge} title={t("noDataTitle")}>{t("noData")}</Empty>
       )}
     </div>
   );

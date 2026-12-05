@@ -2,6 +2,7 @@
 import type { Ratings } from "@qualis/schema";
 import type { QualisFolder } from "../browse";
 import type { RegisteredSolution } from "../registry";
+import type { ServerMessage } from "../../i18n/server-message";
 
 export type Origin = "folder" | "upload";
 
@@ -33,7 +34,7 @@ export interface AnalysisSummary {
 
 export interface StoreDiagnostic {
   file: string;
-  message: string;
+  message: ServerMessage;
 }
 
 export type FolderState = "ok" | "missing" | "no-qualis";
@@ -69,7 +70,7 @@ export interface Snapshot {
 }
 
 export type UploadPreview =
-  | { status: "invalid"; errors: string[] }
+  | { status: "invalid"; errors: ServerMessage[] }
   | { status: "duplicate"; key: string; name: string; finishedAt: string; branch: string | null; gate: "passed" | "failed" }
   | { status: "adds"; key: string; name: string; analyses: number; finishedAt: string; branch: string | null; gate: "passed" | "failed" }
   | { status: "creates"; key: string; name: string; finishedAt: string; branch: string | null; gate: "passed" | "failed" };
@@ -80,7 +81,7 @@ export type ImportResult =
   | { status: "conflict"; key: string; folder: string };
 
 export type SolutionImportResult =
-  | { status: "imported" | "updated"; id: string; name: string; projects: number; skipped: Array<{ path: string; reason: string }> }
+  | { status: "imported" | "updated"; id: string; name: string; projects: number; skipped: Array<{ path: string; reason: ServerMessage }> }
   | { status: "none" | "root" };
 
 export interface FolderStatus {

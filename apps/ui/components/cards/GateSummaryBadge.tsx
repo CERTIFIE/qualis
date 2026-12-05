@@ -1,13 +1,16 @@
+import { useTranslations } from "next-intl";
 import { CircleCheck, CircleMinus, CircleX } from "@/components/icons";
 import { Badge } from "@/components/common/Badge";
 import { type GateSummary } from "@/lib/solutions";
 
 export function GateSummaryBadge({ gate }: { gate: GateSummary }) {
+  const t = useTranslations("cards.gate");
+
   if (gate.status === "none") {
     return (
       <Badge className="b-nd">
         <CircleMinus aria-hidden />
-        No analysis
+        {t("none")}
       </Badge>
     );
   }
@@ -16,7 +19,7 @@ export function GateSummaryBadge({ gate }: { gate: GateSummary }) {
     return (
       <Badge className="b-fail">
         <CircleX aria-hidden />
-        {gate.failed.length} of {gate.analysed} failing
+        {t("failing", { failed: gate.failed.length, total: gate.analysed })}
       </Badge>
     );
   }
@@ -24,7 +27,7 @@ export function GateSummaryBadge({ gate }: { gate: GateSummary }) {
   return (
     <Badge className="b-ok">
       <CircleCheck aria-hidden />
-      {gate.analysed === 1 ? "Passed" : `All ${gate.analysed} passed`}
+      {gate.analysed === 1 ? t("passed") : t("allPassed", { count: gate.analysed })}
     </Badge>
   );
 }

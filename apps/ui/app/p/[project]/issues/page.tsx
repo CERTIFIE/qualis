@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { EmptyProject } from "@/components/EmptyProject";
 import { IssueFacets } from "@/components/issues/IssueFacets";
 import { IssueList } from "@/components/issues/IssueList";
@@ -13,7 +14,9 @@ import { loadProject, type SearchParams } from "@/lib/project";
 type Props = { params: Promise<{ project: string }>; searchParams: Promise<SearchParams> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: `Issues · ${decodeURIComponent((await params).project)}` };
+  const t = await getTranslations("pages");
+
+  return { title: t("issues", { project: decodeURIComponent((await params).project) }) };
 }
 
 export default async function IssuesPage({ params, searchParams }: Props) {
@@ -26,7 +29,7 @@ export default async function IssuesPage({ params, searchParams }: Props) {
   }
 
   const { project, analysis, report, analysisParam } = loaded;
-  const view = issuesView(slug, sp, report, analysisParam);
+  const view = issuesView(slug, sp, report, analysisParam, await getTranslations());
 
   return (
     <>

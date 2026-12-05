@@ -1,4 +1,10 @@
-// Number, duration and date formatting shared by every screen (English, en-US digits, en-GB dates).
+import type { Locale } from "@/i18n/locales";
+import type { ScopedTranslator } from "@/i18n/translator";
+
+// Number, duration and date formatting shared by every screen: en-US digits, dates in the language of the page.
+
+/** The date format of each language: English pages keep the day-month-year order of en-GB. */
+const DATE_LOCALE: Record<Locale, string> = { en: "en-GB", it: "it-IT" };
 
 const integer = new Intl.NumberFormat("en-US");
 const compactFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
@@ -31,33 +37,33 @@ export function fDebt(minutes: number | null | undefined): string {
   return m ? `${h}h ${m}min` : `${h}h`;
 }
 
-export function fDate(iso: string): string {
-  return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+export function fDate(iso: string, locale: Locale): string {
+  return new Date(iso).toLocaleString(DATE_LOCALE[locale], { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 }
 
-export function fDay(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+export function fDay(iso: string, locale: Locale): string {
+  return new Date(iso).toLocaleDateString(DATE_LOCALE[locale], { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
 /** "5 min ago", "3 h ago", "2 days ago". */
-export function fAgo(iso: string, now = Date.now()): string {
+export function fAgo(iso: string, t: ScopedTranslator<"format">, now = Date.now()): string {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
 
   if (mins < 1) {
-    return "just now";
+    return t("justNow");
   }
 
   if (mins < 60) {
-    return `${mins} min ago`;
+    return t("minutesAgo", { count: mins });
   }
 
   if (mins < 1440) {
-    return `${Math.round(mins / 60)} h ago`;
+    return t("hoursAgo", { count: Math.round(mins / 60) });
   }
 
   const days = Math.round(mins / 1440);
 
-  return days === 1 ? "1 day ago" : `${days} days ago`;
+  return t("daysAgo", { count: days });
 }
 
 export function fSeconds(ms: number): string {

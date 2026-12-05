@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function DrawerToggle({ count }: { count: number }) {
+  const t = useTranslations("issues");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -11,7 +13,7 @@ export function DrawerToggle({ count }: { count: number }) {
 
   return (
     <button type="button" className="btn drawer-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="facets">
-      Filters{count ? <span className="count">{count}</span> : null}
+      {t("filters")}{count ? <span className="count">{count}</span> : null}
     </button>
   );
 }

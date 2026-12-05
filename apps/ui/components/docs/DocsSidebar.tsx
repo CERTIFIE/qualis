@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,6 +9,7 @@ import type { DocsNav } from "@/lib/docs";
 import { useIndicator, GROUP_ICONS, isActive } from "@/components/docs/nav";
 
 export function DocsSidebar({ nav }: { nav: DocsNav }) {
+  const t = useTranslations("docs");
   const pathname = usePathname();
   const list = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -18,13 +20,13 @@ export function DocsSidebar({ nav }: { nav: DocsNav }) {
   return (
     <aside className="dside" data-open={open || undefined}>
       <button type="button" className="dside-toggle" aria-expanded={open} aria-controls="docs-nav" onClick={() => setOpen((v) => !v)}>
-        Documentation menu
+        {t("menu")}
         <ChevronDown aria-hidden />
       </button>
       <div className="dside-fold">
         <div className="dside-in" id="docs-nav" ref={list}>
           {box && <span className="dside-ind" style={{ transform: `translateY(${box.top}px)`, height: box.height }} aria-hidden />}
-          <div className="label dside-ver">Version {nav.version}</div>
+          <div className="label dside-ver">{t("version", { version: nav.version })}</div>
           {nav.groups.map((g) => {
             const GroupIcon = GROUP_ICONS[g.icon] ?? BookOpen;
 

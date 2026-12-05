@@ -1,0 +1,30 @@
+{
+  "button": "Solution",
+  "found": "Found {count, plural, one {# new project} other {# new projects}} in {folder}.",
+  "noneFound": "No new projects in {folder}.",
+  "unreachable": "The folder {folder} is not reachable.",
+  "renamed": "Renamed to {name}.",
+  "removed": "Removed {name}; its projects are standalone now.",
+  "add": "Add projects…",
+  "rescan": "Look for new projects",
+  "copied": "Copied {folder}",
+  "copyPath": "Copy folder path",
+  "rename": {
+    "menu": "Rename…",
+    "eyebrow": "Solution",
+    "title": "Rename {name}",
+    "cancel": "Cancel",
+    "confirm": "Rename",
+    "name": "Solution name"
+  },
+  "remove": {
+    "menu": "Remove solution",
+    "eyebrow": "Solution",
+    "title": "Remove the solution {name}?",
+    "cancel": "Cancel",
+    "confirm": "Remove solution",
+    "projects": "{count, plural, =0 {It has no projects.} one {Its project stays in Qualis as a standalone project, with all its analyses.} other {Its # projects stay in Qualis as standalone projects, with all their analyses.}}",
+    "untouched": "No folder or file is touched.",
+    "untouchedFolder": "No folder or file is touched (<mono>{folder}</mono> included)."
+  }
+}

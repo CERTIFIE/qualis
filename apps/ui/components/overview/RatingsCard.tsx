@@ -1,6 +1,6 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SEVERITY_LABEL } from "@/lib/vocab";
 import { CardHeader } from "@/components/common/CardHeader";
 import { Note } from "@/components/common/Note";
 import { RatingBadge } from "@/components/common/RatingBadge";
@@ -11,6 +11,8 @@ import { newQuery, scopeMeasures, type OverviewCardProps } from "./model";
 
 /** Ratings card: reliability, security and maintainability with links to their issues. */
 export function RatingsCard({ report, isNew, links }: OverviewCardProps) {
+  const t = useTranslations("overview.ratings");
+  const ts = useTranslations("vocab.severity");
   const m = scopeMeasures(report, isNew);
   const nq = newQuery(isNew);
   const scoped = isNew ? report.issues.filter((i) => i.isNew) : report.issues;
@@ -43,30 +45,30 @@ export function RatingsCard({ report, isNew, links }: OverviewCardProps) {
 
   return (
     <div className="card">
-      <CardHeader title="Ratings" subtitle="A is best, E is worst" docs={{ href: "/docs/ratings", label: "How the ratings are computed" }} />
+      <CardHeader title={t("title")} subtitle={t("subtitle")} docs={{ href: "/docs/ratings", label: t("docs") }} />
       {ratingRow(
-        "Reliability",
+        t("reliability"),
         rel,
         <>
-          {maybeLink(`type=bug${nq}`, `${fInt(m.issues.bugs)} bugs`)} · worst {worstBug ? SEVERITY_LABEL[worstBug].toLowerCase() : "none"}
+          {maybeLink(`type=bug${nq}`, t("bugs", { count: fInt(m.issues.bugs) }))} · {t("worst", { severity: worstBug ? ts(worstBug).toLowerCase() : t("none") })}
         </>,
       )}
       {ratingRow(
-        "Security",
+        t("security"),
         sec,
         <>
-          {maybeLink(`type=vulnerability${nq}`, `${fInt(m.issues.vulnerabilities)} vulnerabilities`)} · {maybeLink(`type=security-hotspot${nq}`, `${fInt(m.issues.securityHotspots)} hotspots`)} to review
+          {maybeLink(`type=vulnerability${nq}`, t("vulnerabilities", { count: fInt(m.issues.vulnerabilities) }))} · {maybeLink(`type=security-hotspot${nq}`, t("hotspots", { count: fInt(m.issues.securityHotspots) }))} {t("toReview")}
         </>,
       )}
       {ratingRow(
-        "Maintainability",
+        t("maintainability"),
         mai,
         <>
-          {maybeLink(`type=code-smell${nq}`, `${fInt(m.issues.codeSmells)} code smells`)} · debt ratio {fPct(m.debtRatio, 2)}
+          {maybeLink(`type=code-smell${nq}`, t("codeSmells", { count: fInt(m.issues.codeSmells) }))} · {t("debtRatio", { ratio: fPct(m.debtRatio, 2) })}
         </>,
       )}
       <div className="p-4">
-        <Note>Security hotspots need a manual review; they are counted but do not lower the security rating.</Note>
+        <Note>{t("hotspotNote")}</Note>
       </div>
     </div>
   );

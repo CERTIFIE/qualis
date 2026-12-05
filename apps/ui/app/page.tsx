@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { CircleX, Clock, Folder, History, Layers, TriangleAlert } from "@/components/icons";
 import { AnalyzeSnippet } from "@/components/AnalyzeSnippet";
 import { ProjectCard } from "@/components/cards/ProjectCard";
@@ -10,12 +11,17 @@ import { Badge } from "@/components/common/Badge";
 import { Empty } from "@/components/common/Empty";
 import { Note } from "@/components/common/Note";
 import { Tile } from "@/components/common/Tile";
+import { rich } from "@/i18n/rich";
 import { store } from "@/lib/data";
 import { fDay, fInt } from "@/lib/format";
 import { analysesOverTime } from "@/lib/trend";
+import { translateMessage } from "@/i18n/server-message";
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
+  const t = await getTranslations("home");
+  const ts = await getTranslations("server");
+  const locale = await getLocale();
   const snapshot = await store().scan();
   const text = (q ?? "").toLowerCase();
   const all = snapshot.projects;
@@ -46,11 +52,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             <div className="eyebrow">Qualis</div>
             <div className="title-row">
               <div>
-                <h1 className="title">Projects</h1>
+                <h1 className="title">{t("title")}</h1>
                 <div className="sub">
-                  {all.length
-                    ? "Imported folders are re-read on every visit, so new analyses in .qualis appear by themselves. Group related projects in a solution."
-                    : "No projects yet."}
+                  {all.length ? t("subtitle") : t("empty")}
                 </div>
               </div>
               {actions}
@@ -61,8 +65,8 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       <div className="wrap">
         {all.length === 0 ? (
           <div className="card">
-            <Empty icon={Folder} title="Add your first project">
-              Import a project folder that contains a <code>.qualis</code> folder, or read a single <code>report.json</code>. Qualis keeps the project and shows every new analysis by itself.
+            <Empty icon={Folder} title={t("firstTitle")}>
+              {t.rich("first", rich)}
             </Empty>
             <div className="flex justify-center gap-2 px-5 pb-5">{actions}</div>
             <div className="mx-auto max-w-[640px] px-5 pb-6">
@@ -72,24 +76,24 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         ) : (
           <>
             <div className="cards g4">
-              <Tile icon={Layers} label="Projects" value={fInt(all.length)} sub={`${snapshot.solutions.length} ${snapshot.solutions.length === 1 ? "solution" : "solutions"} · ${all.filter((p) => p.folder).length} folders · ${all.filter((p) => !p.folder).length} uploaded`} />
-              <Tile icon={CircleX} label="Failing quality gate" value={fInt(failing.length)} sub={failing.map((p) => p.name).join(", ") || "none"} />
-              <Tile icon={History} label="Analyses" value={fInt(totalAnalyses)} sub=".qualis history and uploads" trend={analysesTrend} trendFormat="count" />
-              <Tile icon={Clock} label="Latest analysis" value={latest ? fDay(latest.a.finishedAt) : "—"} sub={latest ? `${latest.p.name}${latest.a.branch ? ` · ${latest.a.branch}` : ""}` : "none yet"} />
+              <Tile icon={Layers} label={t("projects")} value={fInt(all.length)} sub={t("projectsSub", { solutions: snapshot.solutions.length, folders: all.filter((p) => p.folder).length, uploaded: all.filter((p) => !p.folder).length })} />
+              <Tile icon={CircleX} label={t("failing")} value={fInt(failing.length)} sub={failing.map((p) => p.name).join(", ") || t("none")} />
+              <Tile icon={History} label={t("analyses")} value={fInt(totalAnalyses)} sub={t("analysesSub")} trend={analysesTrend} trendFormat="count" />
+              <Tile icon={Clock} label={t("latest")} value={latest ? fDay(latest.a.finishedAt, locale) : "—"} sub={latest ? `${latest.p.name}${latest.a.branch ? ` · ${latest.a.branch}` : ""}` : t("noneYet")} />
             </div>
             {diagnostics.length > 0 && (
               <details className="mt">
                 <summary className="inline-flex cursor-pointer items-center gap-2">
                   <Badge className="b-warn">
                     <TriangleAlert aria-hidden />
-                    {diagnostics.length} {diagnostics.length === 1 ? "problem" : "problems"}
+                    {t("problems", { count: diagnostics.length })}
                   </Badge>
-                  <span className="text-xs text-faint">unreadable files or folders</span>
+                  <span className="text-xs text-faint">{t("unreadable")}</span>
                 </summary>
                 <ul className="mt-2 grid gap-1 text-xs text-muted">
                   {diagnostics.map((d) => (
                     <li key={d.file}>
-                      <b className="font-medium text-fg">{d.project}</b> · <code className="mono">{d.file}</code> — {d.message}
+                      <b className="font-medium text-fg">{d.project}</b> · <code className="mono">{d.file}</code> — {translateMessage(ts, d.message)}
                     </li>
                   ))}
                 </ul>
@@ -97,7 +101,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             )}
             {projects.length || solutions.length ? (
               <>
-                {text && <div className="mt-6 text-xs text-faint">{`${projects.length} ${projects.length === 1 ? "project" : "projects"} matching “${q}”`}</div>}
+                {text && <div className="mt-6 text-xs text-faint">{t("matching", { count: projects.length, query: q ?? "" })}</div>}
                 <ProjectsBrowser
                   solutions={solutions.map((s) => ({ id: s.id, projects: s.projects, latest: s.latest }))}
                   projects={projects.map((p) => ({ key: p.key, latest: p.analyses[0]?.finishedAt ?? null }))}
@@ -108,7 +112,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
               </>
             ) : (
               <div className="card mt-8">
-                <Note>No project matches “{q}”.</Note>
+                <Note>{t("noMatch", { query: q ?? "" })}</Note>
               </div>
             )}
           </>

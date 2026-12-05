@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Search } from "@/components/icons";
 import { searchDocs, type DocsHit } from "@/lib/docs-search";
 import { useProjectSlug } from "./useProjectSlug";
@@ -11,6 +12,7 @@ import { useProjectSlug } from "./useProjectSlug";
  * suggestions while typing) on /docs pages. ⌘K / Ctrl+K and / focus it.
  */
 export function HeaderSearch() {
+  const t = useTranslations("layout.search");
   const router = useRouter();
   const pathname = usePathname();
   const slug = useProjectSlug();
@@ -54,7 +56,7 @@ export function HeaderSearch() {
     setOpen(false);
     router.push(url);
   };
-  const label = onDocs ? "Search docs" : slug ? "Search files" : "Search projects";
+  const label = onDocs ? t("docs") : slug ? t("files") : t("projects");
 
   return (
     <form

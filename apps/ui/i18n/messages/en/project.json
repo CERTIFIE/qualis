@@ -1,0 +1,22 @@
+{
+  "label": "Project",
+  "projects": "Projects",
+  "tabs": {
+    "overview": "Overview",
+    "issues": "Issues",
+    "code": "Code",
+    "rules": "Rules",
+    "dependencies": "Dependencies"
+  },
+  "analyses": "{count, plural, one {{value} analysis} other {{value} analyses}}",
+  "latest": "latest",
+  "uploaded": "uploaded",
+  "history": "history",
+  "folderMissing": "The folder {folder} is not reachable (moved, deleted or not mounted); only uploaded analyses are shown.",
+  "gateFailed": "{failed} of {total} conditions failed on <b>{name}</b>",
+  "sources": {
+    "readFrom": "Analyses read from {folder}/.qualis",
+    "uploaded": "Uploaded · {count, plural, one {{value} analysis} other {{value} analyses}}",
+    "plusUploaded": "+{value} uploaded"
+  }
+}

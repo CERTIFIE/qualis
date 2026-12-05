@@ -1,4 +1,4 @@
-
+import { useTranslations } from "next-intl";
 import type { ActiveRule } from "@qualis/schema";
 import { SlidersHorizontal } from "@/components/icons";
 import { CardHeader } from "@/components/common/CardHeader";
@@ -6,16 +6,15 @@ import { Empty } from "@/components/common/Empty";
 
 /** Parameters of a rule with their default and effective values. */
 export function RuleParameters({ rule }: { rule: ActiveRule }) {
+  const t = useTranslations("rule.parameters");
   const params_ = rule.params ?? [];
 
   return (
     <div className="card">
       <CardHeader
-        title="Parameters"
+        title={t("title")}
         subtitle={
-          <>
-            Set in <code className="mono">rules[&quot;{rule.id}&quot;].params</code>
-          </>
+          <>{t.rich("setIn", { id: rule.id, code: (chunks) => <code className="mono">{chunks}</code> })}</>
         }
       />
       {params_.length ? (
@@ -23,11 +22,11 @@ export function RuleParameters({ rule }: { rule: ActiveRule }) {
           <table className="tbl">
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Type</th>
-                <th className="num">Default</th>
-                <th className="num">Effective</th>
+                <th>{t("name")}</th>
+                <th>{t("description")}</th>
+                <th>{t("type")}</th>
+                <th className="num">{t("default")}</th>
+                <th className="num">{t("effective")}</th>
               </tr>
             </thead>
             <tbody>
@@ -44,7 +43,7 @@ export function RuleParameters({ rule }: { rule: ActiveRule }) {
                     <td className="num tabular">{String(p.default)}</td>
                     <td className="num tabular">
                       <b>{String(value)}</b>
-                      {value !== p.default && <span className="badge b-new ml-1.5">changed</span>}
+                      {value !== p.default && <span className="badge b-new ml-1.5">{t("changed")}</span>}
                     </td>
                   </tr>
                 );
@@ -53,7 +52,7 @@ export function RuleParameters({ rule }: { rule: ActiveRule }) {
           </table>
         </div>
       ) : (
-        <Empty icon={SlidersHorizontal} title="No parameters">This rule has nothing to configure besides severity, exclusions and on/off.</Empty>
+        <Empty icon={SlidersHorizontal} title={t("noneTitle")}>{t("none")}</Empty>
       )}
     </div>
   );

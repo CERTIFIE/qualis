@@ -1,0 +1,92 @@
+{
+  "title": "File",
+  "changed": "Changed",
+  "backToIssues": "Back to issues",
+  "backToCode": "Back to code",
+  "legend": {
+    "covered": "Covered",
+    "notCovered": "Not covered",
+    "partial": "Partial",
+    "duplicated": "Duplicated",
+    "newCode": "New code"
+  },
+  "details": {
+    "label": "File details",
+    "file": "File",
+    "language": "Language",
+    "plugin": "{plugin} plugin",
+    "functions": "Functions",
+    "functionsClasses": "{functions} functions · {classes} classes",
+    "comments": "Comments",
+    "lines": "{count} lines",
+    "statements": "Statements",
+    "issues": "Issues",
+    "selectIssue": "Select an issue in the code to see its rule, the explanation and the references.",
+    "firstIssue": "Go to the first issue (line {line})",
+    "complexFunctions": "Most complex functions",
+    "ccTitle": "Cyclomatic / cognitive",
+    "miTitle": "Maintainability index",
+    "duplications": "Duplications",
+    "duplicatedIn": "Lines {start}–{end} · {tokens} tokens, also in:",
+    "notReadable": "The file is not readable in the project folder.",
+    "linkFolder": "Link the project folder from the Project menu to see the code here.",
+    "ccValue": "CC {cc} · cog {cognitive}",
+    "miValue": "MI {mi}"
+  },
+  "measures": {
+    "linesOfCode": "Lines of code",
+    "issues": "Issues",
+    "debt": "Technical debt",
+    "coverage": "Coverage",
+    "notInReports": "Not in any coverage report",
+    "complexity": "Complexity",
+    "cognitive": "cog. {value}",
+    "minMaintainability": "Min. maintainability",
+    "duplicatedLines": "Duplicated lines"
+  },
+  "issue": {
+    "label": "Issue details",
+    "previous": "Previous issue",
+    "next": "Next issue",
+    "new": "New",
+    "effort": "{effort} effort",
+    "idTitle": "Stable fingerprint: survives line shifts",
+    "position": "id {id} · {index} of {total} in file",
+    "rule": "Rule",
+    "why": "Why is this an issue?",
+    "exceptions": "Exceptions",
+    "fix": "How to fix it",
+    "references": "References",
+    "noRule": "The rule {rule} is not described in this report."
+  },
+  "noSource": {
+    "title": "Source not available",
+    "noFolder": "This project has no folder to read the file from and the report does not embed the source. Link the project folder (Project menu) or analyse with <code>--include-sources</code>.",
+    "tooLarge": "<code>{path}</code> is larger than 2 MB. Issues and coverage are listed by line below.",
+    "binary": "<code>{path}</code> is not a text file. Issues and coverage are listed by line below.",
+    "gone": "<code>{path}</code> is not in the project folder any more, and the report does not embed the source. Issues and coverage are listed by line below.",
+    "issues": "Issues in this file",
+    "line": "Line {line}",
+    "column": "col {column}",
+    "noIssuesTitle": "No issues",
+    "noIssues": "This file has no issues.",
+    "coverage": "Coverage",
+    "coverageLines": "{covered} covered · {uncovered} not covered · {partial} partially covered lines",
+    "notInReports": "not in any coverage report"
+  },
+  "notes": {
+    "disk": "Read from <code>{path}</code> · unchanged since the analysis (sha256 matches the report).",
+    "unverified": "Read from <code>{path}</code>. The report has no checksum for this file, so changes since the analysis cannot be detected.",
+    "changed": "<b>This file changed since the analysis.</b> Showing the current version from <code>{path}</code>: its sha256 differs from the report, so lines, issues and coverage may not line up.",
+    "embedded": "Source embedded in the report (<code>--include-sources</code>).",
+    "notInReports": "No coverage report mentions this file, so its {lines} executable lines count as <b>not covered</b> (<code>coverage.missingFiles: \"uncovered\"</code>).",
+    "excluded": "This file is excluded from coverage (<code>coverage.exclude</code>)."
+  },
+  "source": {
+    "covered": "Covered",
+    "notCovered": "Not covered",
+    "partial": "Partially covered: {covered} of {total} conditions",
+    "duplicated": "Duplicated block",
+    "new": "New"
+  }
+}

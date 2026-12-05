@@ -1,0 +1,22 @@
+{
+  "invalidProjectKey": "Invalid project key: {key}",
+  "solutionNameRequired": "A solution needs a name",
+  "projectKeyTaken": "A project with the key {key} already exists",
+  "unknownProject": "Unknown project {key}",
+  "hostNotAllowed": "Host \"{host}\" is not allowed. To serve the Qualis UI under this name, set QUALIS_ALLOWED_HOSTS={name, select, none {NAME} other {{name}}}.",
+  "crossSite": "Cross-site request refused: changes come only from the Qualis UI itself.",
+  "unusableKey": "/project/key \"{key}\" cannot be used as a project key (letters, digits, \".\", \"-\" and \"_\")",
+  "invalidJson": "Not valid JSON: {detail}",
+  "schemaError": "{path} {detail}",
+  "schemaInvalid": "{path} is invalid",
+  "unreadableFile": "Cannot read the file: {detail}",
+  "invalidReport": "Not a valid Qualis report",
+  "folderUnreachable": "The project folder is not reachable (moved, deleted or not mounted).",
+  "unreadable": "Unreadable file",
+  "keyInUse": "the key {key} is used by {folder}",
+  "noQualisFolder": "no .qualis folder",
+  "tooLarge": "The file is larger than {mb} MB.",
+  "nameRequired": "name is required",
+  "pathRequired": "path is required",
+  "uploadFailed": "The server could not read the file."
+}

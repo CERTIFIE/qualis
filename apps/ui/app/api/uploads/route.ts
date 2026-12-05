@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { MAX_UPLOAD_BYTES, store } from "@/lib/data";
+import { serverMessage } from "@/i18n/server-message";
 
 export const dynamic = "force-dynamic";
 
@@ -29,5 +30,5 @@ export async function POST(request: NextRequest) {
 }
 
 function tooLarge() {
-  return NextResponse.json({ status: "invalid", errors: [`The file is larger than ${Math.round(MAX_UPLOAD_BYTES / 1024 / 1024)} MB.`] }, { status: 413 });
+  return NextResponse.json({ status: "invalid", errors: [serverMessage("tooLarge", { mb: Math.round(MAX_UPLOAD_BYTES / 1024 / 1024) })] }, { status: 413 });
 }

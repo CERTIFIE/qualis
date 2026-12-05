@@ -4,6 +4,7 @@ import { inspectQualis } from "../browse";
 import type { RegisteredProject, Registry } from "../registry";
 import type { ReportSource } from "./report-files";
 import type { AnalysisSummary, Origin, ProjectView, Snapshot, SolutionView } from "./types";
+import { serverMessage } from "../../i18n/server-message";
 
 const byNewest = (a: AnalysisSummary, b: AnalysisSummary) => b.finishedAt.localeCompare(a.finishedAt) || a.fileName.localeCompare(b.fileName);
 
@@ -22,7 +23,7 @@ async function projectView(p: RegisteredProject, seen: Set<string>, files: Repor
   if (p.folder) {
     if (!(await isDirectory(p.folder))) {
       view.folderState = "missing";
-      view.diagnostics.push({ file: p.folder, message: "The project folder is not reachable (moved, deleted or not mounted)." });
+      view.diagnostics.push({ file: p.folder, message: serverMessage("folderUnreachable") });
     } else {
       const folderFiles = await files.folderFiles(p.folder);
 
@@ -47,7 +48,7 @@ async function projectView(p: RegisteredProject, seen: Set<string>, files: Repor
     }
 
     if (!entry.summary) {
-      view.diagnostics.push({ file: s.file, message: entry.error ?? "Unreadable file" });
+      view.diagnostics.push({ file: s.file, message: entry.error ?? serverMessage("unreadable") });
       continue;
     }
 

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { FavButton } from "@/components/favorites/FavButton";
 import { FavMark } from "@/components/favorites/FavMark";
@@ -15,6 +16,8 @@ import { solutionHref } from "@/lib/cards";
 
 /** A solution: combined metrics of its projects, the count of their gates, its projects as chips. */
 export function SolutionCard({ solution, projects }: { solution: SolutionView; projects: ProjectView[] }) {
+  const t = useTranslations("cards.solution");
+  const tf = useTranslations("format");
   const members = projects.filter((p) => solution.projects.includes(p.key));
   const m = aggregateSolution(members.map(memberOf));
   const status = (p: ProjectView) => (!p.analyses[0] ? "nd" : p.analyses[0].gate === "failed" ? "fail" : "ok");
@@ -33,10 +36,10 @@ export function SolutionCard({ solution, projects }: { solution: SolutionView; p
               <div className="nm">{solution.name}</div>
               <div className="key">
                 <span>
-                  <span className="sol-tag">Solution</span>
-                  {` · ${m.projects} ${m.projects === 1 ? "project" : "projects"}`}
-                  {m.analysed < m.projects && ` · ${m.projects - m.analysed} not analysed`}
-                  {` · ${fInt(m.analyses)} ${m.analyses === 1 ? "analysis" : "analyses"}`}
+                  <span className="sol-tag">{t("tag")}</span>
+                  {` · ${t("projects", { count: m.projects })}`}
+                  {m.analysed < m.projects && ` · ${t("notAnalysed", { count: m.projects - m.analysed })}`}
+                  {` · ${t("analyses", { count: m.analyses, value: fInt(m.analyses) })}`}
                 </span>
               </div>
             </div>
@@ -48,7 +51,7 @@ export function SolutionCard({ solution, projects }: { solution: SolutionView; p
             <div className="sol-fail">
               <CircleX aria-hidden />
               <span>
-                Failing:{" "}
+                {t("failing")}{" "}
                 {m.gate.failed.map((f, i) => (
                   <span key={f.key}>
                     {i > 0 && ", "}
@@ -60,34 +63,34 @@ export function SolutionCard({ solution, projects }: { solution: SolutionView; p
           )}
           {m.ratings && (
             <>
-              <Metrics coverage={m.coverage} issues={m.issues} duplication={m.duplication} ncloc={m.ncloc} ratings={m.ratings} coverageLabel={`Coverage ${m.coverage?.toFixed(1)}%, weighted by lines to cover`} />
+              <Metrics coverage={m.coverage} issues={m.issues} duplication={m.duplication} ncloc={m.ncloc} ratings={m.ratings} coverageLabel={t("coverage", { value: m.coverage?.toFixed(1) ?? "" })} />
               <div className="pcard-note">
                 <Info aria-hidden />
                 <span>
-                  Ratings: worst of {m.analysed} {m.analysed === 1 ? "project" : "projects"} · coverage and duplications weighted by size
+                  {t("ratingsNote", { count: m.analysed })}
                 </span>
               </div>
             </>
           )}
-          <div className="members" aria-label={`Projects in ${solution.name}`}>
+          <div className="members" aria-label={t("members", { name: solution.name })}>
             {chips.length ? (
               chips.map((p) => (
-                <span key={p.key} className="mchip" title={`${p.name} · ${status(p) === "nd" ? "no analysis" : status(p) === "fail" ? "quality gate failed" : "quality gate passed"}`}>
+                <span key={p.key} className="mchip" title={`${p.name} · ${t(`member.${status(p)}`)}`}>
                   <i className={`dot ${status(p)}`} aria-hidden />
                   {p.name}
                   <FavMark projectKey={p.key} />
                 </span>
               ))
             ) : (
-              <span className="text-xs text-faint">No projects yet</span>
+              <span className="text-xs text-faint">{t("noProjects")}</span>
             )}
           </div>
         </Link>
         <FavButton kind="solutions" id={solution.id} name={solution.name} />
         {m.trend && (
           <div className="pcard-trend">
-            <div className="label">Issues · all projects</div>
-            <TrendChart points={m.trend} format="int" label={`${solution.name} issues, all projects`} better="lower" />
+            <div className="label">{t("trend")}</div>
+            <TrendChart points={m.trend} format="int" label={t("trendLabel", { name: solution.name })} better="lower" />
           </div>
         )}
         <div className="pcard-ft">
@@ -96,13 +99,13 @@ export function SolutionCard({ solution, projects }: { solution: SolutionView; p
           ) : (
             <span>
               <Folders aria-hidden />
-              Manual solution · no folder
+              {t("manual")}
             </span>
           )}
           <SolutionStaleChip members={members} />
           <span className="shrink-0 whitespace-nowrap" title={m.latest ?? undefined}>
             <Clock aria-hidden />
-            {m.latest ? fAgo(m.latest) : "Never analysed"}
+            {m.latest ? fAgo(m.latest, tf) : t("never")}
           </span>
         </div>
       </div>

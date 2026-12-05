@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+import { rich } from "@/i18n/rich";
 import Link from "next/link";
 import { CircleCheck, EyeOff } from "@/components/icons";
 import { TYPE_ICON } from "@/components/ui";
@@ -10,31 +12,24 @@ import type { FileView } from "@/lib/file-view";
 
 /** Shown when the source is not available: why, then the issues and coverage by line. */
 export function NoSourceCard({ view }: { view: FileView }) {
+  const t = useTranslations("file.noSource");
   const { file, path, fileIssues, issueHref, cov, src } = view;
 
   return (
     <div className="card">
-      <Empty icon={EyeOff} title="Source not available">
+      <Empty icon={EyeOff} title={t("title")}>
         {src.mode === "no-folder" ? (
-          <>
-            This project has no folder to read the file from and the report does not embed the source. Link the project folder (Project menu) or analyse with <code>--include-sources</code>.
-          </>
+          t.rich("noFolder", rich)
         ) : src.mode === "missing" && src.reason === "too-large" ? (
-          <>
-            <code>{src.path}</code> is larger than 2 MB. Issues and coverage are listed by line below.
-          </>
+          t.rich("tooLarge", { path: src.path, ...rich })
         ) : src.mode === "missing" && src.reason === "binary" ? (
-          <>
-            <code>{src.path}</code> is not a text file. Issues and coverage are listed by line below.
-          </>
+          t.rich("binary", { path: src.path, ...rich })
         ) : (
-          <>
-            <code>{src.mode === "missing" ? src.path : path}</code> is not in the project folder any more, and the report does not embed the source. Issues and coverage are listed by line below.
-          </>
+          t.rich("gone", { path: src.mode === "missing" ? src.path : path, ...rich })
         )}
       </Empty>
       <div className="card-hd border-t border-line">
-        <h2>Issues in this file</h2>
+        <h2>{t("issues")}</h2>
         <span className="text-faint">{fileIssues.length}</span>
       </div>
       {fileIssues.length ? (
@@ -55,8 +50,8 @@ export function NoSourceCard({ view }: { view: FileView }) {
               <div className="meta">
                 <TypeBadge type={i.type} />
                 <span className="mono">
-                  Line {i.range.startLine}
-                  {i.range.endLine !== i.range.startLine && `–${i.range.endLine}`}, col {i.range.startColumn}
+                  {t("line", { line: i.range.startLine })}
+                  {i.range.endLine !== i.range.startLine && `–${i.range.endLine}`}, {t("column", { column: i.range.startColumn })}
                 </span>
                 <span className="mono">{i.ruleId}</span>
                 <span>{fDebt(i.effortMinutes)}</span>
@@ -65,17 +60,17 @@ export function NoSourceCard({ view }: { view: FileView }) {
           );
         })
       ) : (
-        <Empty icon={CircleCheck} title="No issues">This file has no issues.</Empty>
+        <Empty icon={CircleCheck} title={t("noIssuesTitle")}>{t("noIssues")}</Empty>
       )}
       {file.coverage && (
         <>
           <div className="card-hd border-t border-line">
-            <h2>Coverage</h2>
+            <h2>{t("coverage")}</h2>
             <span className="tabular">{fPct(cov)}</span>
           </div>
           <div className="card-bd text-[13px] text-muted">
-            {fInt(file.coverage.coveredLines.length)} covered · {fInt(file.coverage.uncoveredLines.length)} not covered · {fInt(file.coverage.partialLines.length)} partially covered lines
-            {file.coverage.notInReports && " · not in any coverage report"}.
+            {t("coverageLines", { covered: fInt(file.coverage.coveredLines.length), uncovered: fInt(file.coverage.uncoveredLines.length), partial: fInt(file.coverage.partialLines.length) })}
+            {file.coverage.notInReports && ` · ${t("notInReports")}`}.
           </div>
         </>
       )}

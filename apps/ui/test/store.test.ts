@@ -69,7 +69,7 @@ describe("validation", () => {
     expect(bad.ok).toBe(false);
 
     if (!bad.ok) {
-      expect(bad.errors[0]).toMatch(/Not valid JSON/);
+      expect(bad.errors[0]?.key).toBe("invalidJson");
     }
 
     expect(parseReport(JSON.stringify({ schemaVersion: "1.0.0" })).ok).toBe(false);
@@ -82,8 +82,8 @@ describe("Registry", () => {
 
     await reg.add({ key: "alpha", name: "Alpha", folder: "/work/alpha" });
     await reg.add({ key: "beta", name: "Beta", folder: null });
-    await expect(reg.add({ key: "alpha", name: "Again", folder: null })).rejects.toThrow(/already exists/);
-    await expect(reg.add({ key: "../evil", name: "Evil", folder: null })).rejects.toThrow(/Invalid project key/);
+    await expect(reg.add({ key: "alpha", name: "Again", folder: null })).rejects.toThrow("projectKeyTaken");
+    await expect(reg.add({ key: "../evil", name: "Evil", folder: null })).rejects.toThrow("invalidProjectKey");
 
     const again = new Registry(dataDir);
 

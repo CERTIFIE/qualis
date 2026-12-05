@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 import { X } from "./icons";
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -31,6 +32,7 @@ export function Dialog({
   children: ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  const t = useTranslations("dialogs");
   const close = useRef(onClose);
 
   close.current = onClose;
@@ -110,7 +112,7 @@ export function Dialog({
             <h2 id="dialog-title">{title}</h2>
             {description && <p>{description}</p>}
           </div>
-          <button type="button" className="icon-btn" style={{ display: "grid", flex: "none" }} onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" style={{ display: "grid", flex: "none" }} onClick={onClose} aria-label={t("close")}>
             <X aria-hidden />
           </button>
         </div>

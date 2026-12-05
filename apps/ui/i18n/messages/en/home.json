@@ -1,0 +1,19 @@
+{
+  "title": "Projects",
+  "subtitle": "Imported folders are re-read on every visit, so new analyses in .qualis appear by themselves. Group related projects in a solution.",
+  "empty": "No projects yet.",
+  "firstTitle": "Add your first project",
+  "first": "Import a project folder that contains a <code>.qualis</code> folder, or read a single <code>report.json</code>. Qualis keeps the project and shows every new analysis by itself.",
+  "projects": "Projects",
+  "projectsSub": "{solutions, plural, one {# solution} other {# solutions}} · {folders} folders · {uploaded} uploaded",
+  "failing": "Failing quality gate",
+  "none": "none",
+  "analyses": "Analyses",
+  "analysesSub": ".qualis history and uploads",
+  "latest": "Latest analysis",
+  "noneYet": "none yet",
+  "problems": "{count, plural, one {# problem} other {# problems}}",
+  "unreadable": "unreadable files or folders",
+  "matching": "{count, plural, one {# project} other {# projects}} matching “{query}”",
+  "noMatch": "No project matches “{query}”."
+}

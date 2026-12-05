@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { FavButton } from "@/components/favorites/FavButton";
 import { Clock, FileUpload, FolderOpen, Folders, GitBranch, TriangleAlert } from "@/components/icons";
@@ -5,6 +6,7 @@ import { TrendChart } from "@/components/TrendChart";
 import { Badge } from "@/components/common/Badge";
 import { Empty } from "@/components/common/Empty";
 import { StatusBadge } from "@/components/common/StatusBadge";
+import { rich } from "@/i18n/rich";
 import { fAgo, fInt } from "@/lib/format";
 import { type ProjectView } from "@/lib/store";
 import { StaleChip } from "./StaleChip";
@@ -14,12 +16,14 @@ import { solutionHref, initials } from "@/lib/cards";
 
 /** A project; `inSolution` adds the "in <solution>" hint (a favorite shown on its own). */
 export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { id: string; name: string } | null }) {
+  const t = useTranslations("cards.project");
+  const tf = useTranslations("format");
   const a = p.analyses[0];
   const href = `/p/${encodeURIComponent(p.key)}`;
   const hint = inSolution ? (
-    <Link className="in-sol" href={solutionHref(inSolution.id)} title="Open the solution">
+    <Link className="in-sol" href={solutionHref(inSolution.id)} title={t("openSolution")}>
       <Folders aria-hidden />
-      in {inSolution.name}
+      {t("inSolution", { name: inSolution.name })}
     </Link>
   ) : null;
 
@@ -34,22 +38,16 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
               <div className="key">{p.key}</div>
             </div>
             <span className="flex flex-col items-end gap-1">
-              <StatusBadge status="no-data" label="No analysis" />
+              <StatusBadge status="no-data" label={t("noAnalysis")} />
             </span>
           </div>
           {p.folderState === "missing" ? (
-            <Empty icon={TriangleAlert} title="Folder not reachable">
-              <code>{p.folder}</code> was moved, deleted or is not mounted.
+            <Empty icon={TriangleAlert} title={t("unreachableTitle")}>
+              {t.rich("unreachable", { folder: p.folder ?? "", ...rich })}
             </Empty>
           ) : (
-            <Empty icon={FolderOpen} title="No analyses yet">
-              {p.folder ? (
-                <>
-                  <code>{p.folder}/.qualis</code> has no report.json yet. Run <code>qualis analyze</code> in the project.
-                </>
-              ) : (
-                "Add an analysis with Read analysis."
-              )}
+            <Empty icon={FolderOpen} title={t("noAnalysesTitle")}>
+              {p.folder ? t.rich("noAnalysesFolder", { folder: p.folder, ...rich }) : t("noAnalysesUpload")}
             </Empty>
           )}
         </Link>
@@ -57,7 +55,7 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
         <FavButton kind="projects" id={p.key} name={p.name} />
         <div className="pcard-ft">
           <SourceFoot p={p} />
-          {p.folder && <span>Re-read on every visit</span>}
+          {p.folder && <span>{t("reread")}</span>}
         </div>
       </div>
     );
@@ -81,7 +79,7 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
                   {a.branch}
                 </>
               )}
-              {` · ${fInt(p.analyses.length)} ${p.analyses.length === 1 ? "analysis" : "analyses"}`}
+              {` · ${t("analyses", { count: p.analyses.length, value: fInt(p.analyses.length) })}`}
             </div>
           </div>
           <span className="flex flex-col items-end gap-1">
@@ -89,19 +87,19 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
             {!p.folder && (
               <Badge>
                 <FileUpload aria-hidden />
-                Uploaded
+                {t("uploaded")}
               </Badge>
             )}
           </span>
         </div>
-        <Metrics coverage={a.coverage} issues={a.issues} duplication={a.duplication} ncloc={a.ncloc} ratings={a.ratings} coverageLabel={`Coverage ${a.coverage}%`} />
+        <Metrics coverage={a.coverage} issues={a.issues} duplication={a.duplication} ncloc={a.ncloc} ratings={a.ratings} coverageLabel={t("coverage", { value: String(a.coverage) })} />
       </Link>
       {hint && <div className="-mt-2 px-5 pb-3">{hint}</div>}
       <FavButton kind="projects" id={p.key} name={p.name} />
       {trend.length > 1 && (
         <div className="pcard-trend">
-          <div className="label">Issues · {trend.length > 30 ? "latest 30" : `${trend.length}`} analyses</div>
-          <TrendChart points={trend} format="int" label={`${p.name} issues`} better="lower" />
+          <div className="label">{trend.length > 30 ? t("trendLatest") : t("trend", { count: trend.length })}</div>
+          <TrendChart points={trend} format="int" label={t("trendLabel", { name: p.name })} better="lower" />
         </div>
       )}
       <div className="pcard-ft">
@@ -109,7 +107,7 @@ export function ProjectCard({ p, inSolution }: { p: ProjectView; inSolution?: { 
         <StaleChip folder={p.folder} branch={a.branch} revision={a.revision} />
         <span className="shrink-0 whitespace-nowrap" title={a.finishedAt}>
           <Clock aria-hidden />
-          {fAgo(a.finishedAt)}
+          {fAgo(a.finishedAt, tf)}
         </span>
       </div>
     </div>

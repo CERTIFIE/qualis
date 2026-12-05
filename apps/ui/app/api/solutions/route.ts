@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { store } from "@/lib/data";
+import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,9 @@ export async function POST(request: NextRequest) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
 
   if (!name) {
-    return NextResponse.json({ status: "error", message: "name is required" }, { status: 400 });
+    const t = await getTranslations("server");
+
+    return NextResponse.json({ status: "error", message: t("nameRequired") }, { status: 400 });
   }
 
   const projects = Array.isArray(body.projects) ? body.projects.filter((k): k is string => typeof k === "string") : [];

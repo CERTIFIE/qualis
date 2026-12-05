@@ -1,16 +1,17 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { smoothPath } from "./smooth";
 import { fDate, fDay, fDebt, fInt, fPct } from "@/lib/format";
 import { VH, trendGeometry } from "@/lib/trend";
 
 export type ChartFormat = "int" | "pct" | "debt" | "count";
-const FORMAT: Record<ChartFormat, (v: number) => string> = {
+/** Formats of the values; "count" is a number of analyses, worded by the dictionary. */
+const FORMAT: Record<Exclude<ChartFormat, "count">, (v: number) => string> = {
   int: fInt,
   pct: (v) => fPct(v),
   debt: fDebt,
-  count: (v) => `${fInt(v)} ${v === 1 ? "analysis" : "analyses"}`,
 };
 
 export interface TrendPoint {
@@ -47,6 +48,8 @@ export function labelIndices(n: number, max: number): number[] {
  * `better` is null). Arrow keys, Home and End move between analyses; the values are also listed for screen readers.
  */
 export function AreaTrend({ points: all, format, label, better = null, big = false }: { points: TrendPoint[]; format: ChartFormat; label: string; better?: "lower" | "higher" | null; big?: boolean }) {
+  const t = useTranslations("trend");
+  const locale = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const plot = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<number | null>(null);
@@ -58,7 +61,8 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
     return null;
   }
 
-  const fmt = FORMAT[format];
+  const fmt = format === "count" ? (v: number) => t("analyses", { count: v, value: fInt(v) }) : FORMAT[format];
+  const day = (iso: string) => fDay(iso, locale);
   const values = points.map((p) => p.value);
   const { pts, flat } = trendGeometry(values);
   const x = (i: number) => pts[i]![0];
@@ -67,10 +71,10 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
   const last = n - 1;
   const summary =
     n > 1 && flat
-      ? `${label}: ${fmt(values[0]!)} in all ${n} analyses, from ${fDay(points[0]!.date)} to ${fDay(points[last]!.date)}. Arrow keys read each analysis.`
+      ? t("summaryFlat", { label, value: fmt(values[0]!), count: n, from: day(points[0]!.date), to: day(points[last]!.date) })
       : n === 1
-        ? `${label}: one analysis, ${fmt(values[0]!)} on ${fDay(points[0]!.date)}.`
-        : `${label}: ${n} analyses, from ${fmt(values[0]!)} on ${fDay(points[0]!.date)} to ${fmt(values[last]!)} on ${fDay(points[last]!.date)}. Arrow keys read each analysis.`;
+        ? t("summaryOne", { label, value: fmt(values[0]!), date: day(points[0]!.date) })
+        : t("summary", { label, count: n, first: fmt(values[0]!), from: day(points[0]!.date), last: fmt(values[last]!), to: day(points[last]!.date) });
   const show = (i: number) => {
     setPin(null);
     setIndex(Math.max(0, Math.min(n - 1, i)));
@@ -83,7 +87,7 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
     const p = points[at]!;
     const d = at > 0 ? p.value - values[at - 1]! : null;
     const tone = !d || !better ? "flat" : (d < 0) === (better === "lower") ? "good" : "bad";
-    const deltaText = d === null ? "first analysis shown" : d === 0 ? "±0 vs previous" : `${d > 0 ? "▲ +" : "▼ −"}${fmt(Math.abs(Math.round(d * 10) / 10))} vs previous`;
+    const deltaText = d === null ? t("first") : d === 0 ? t("unchanged") : t("delta", { delta: `${d > 0 ? "▲ +" : "▼ −"}${fmt(Math.abs(Math.round(d * 10) / 10))}` });
     const px = pts[at]![0];
     const style = pin === "left" ? { left: 0 } : pin === "right" ? { right: 0 } : px <= 50 ? { left: `calc(${px}% + 10px)` } : { right: `calc(${100 - px}% + 10px)` };
 
@@ -99,10 +103,10 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
         style={style}
       >
         <b className="tabular">{fmt(p.value)}</b>
-        <span>{fDate(p.date)}</span>
+        <span>{fDate(p.date, locale)}</span>
         <span className={`dl ${tone}`}>
           {deltaText}
-          {p.failed ? " · gate failed" : ""}
+          {p.failed ? ` · ${t("gateFailed")}` : ""}
         </span>
       </div>
     );
@@ -154,7 +158,7 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
             </>
           )}
         </svg>
-        {points.map((p, i) => (p.failed ? <i key={`f${i}`} className="a-fail" style={pos(i)} title="Quality gate failed" /> : null))}
+        {points.map((p, i) => (p.failed ? <i key={`f${i}`} className="a-fail" style={pos(i)} title={t("gateFailedTitle")} /> : null))}
         {at === null ? <i className="a-dot" style={pos(last)} /> : null}
         {at !== null && (
           <>
@@ -171,15 +175,15 @@ export function AreaTrend({ points: all, format, label, better = null, big = fal
 
             return (
               <span key={i} className={align} style={align === "l" ? { left: 0 } : align === "r" ? { right: 0 } : { left: `${x(i)}%` }}>
-                {fDay(points[i]!.date)}
+                {day(points[i]!.date)}
               </span>
             );
           })}
         </div>
       )}
-      {n === 1 && <div className="a-hint">Only one analysis so far: the next ones appear here.</div>}
-      {n > 1 && flat && <div className="a-hint">No change in {n} analyses</div>}
-      <span className="sr-only">{points.map((p) => `${fDay(p.date)}: ${fmt(p.value)}`).join("; ")}</span>
+      {n === 1 && <div className="a-hint">{t("onlyOne")}</div>}
+      {n > 1 && flat && <div className="a-hint">{t("noChange", { count: n })}</div>}
+      <span className="sr-only">{points.map((p) => `${day(p.date)}: ${fmt(p.value)}`).join("; ")}</span>
     </div>
   );
 }

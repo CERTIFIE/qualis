@@ -3,9 +3,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useProjectSlug } from "./useProjectSlug";
 
 export function HeaderNav() {
+  const t = useTranslations("layout.nav");
   const pathname = usePathname();
   const slug = useProjectSlug();
   const onRules = /^\/p\/[^/]+\/rules/.test(pathname);
@@ -21,17 +23,17 @@ export function HeaderNav() {
   }, [pathname, slug]);
 
   return (
-    <nav className="nav" aria-label="Main" ref={nav}>
+    <nav className="nav" aria-label={t("label")} ref={nav}>
       <Link href="/" aria-current={!onRules && !onDocs ? "page" : undefined}>
-        Projects
+        {t("projects")}
       </Link>
       {slug && (
         <Link href={`/p/${encodeURIComponent(slug)}/rules`} aria-current={onRules ? "page" : undefined}>
-          Rules
+          {t("rules")}
         </Link>
       )}
       <Link href="/docs" aria-current={onDocs ? "page" : undefined}>
-        Docs
+        {t("docs")}
       </Link>
       {bar && <span className="nav-bar" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} aria-hidden />}
     </nav>

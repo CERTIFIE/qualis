@@ -1,16 +1,19 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ImportResult } from "@/lib/store";
-import { plural } from "../read-types";
 import type { BrowseEntry, BrowseResponse } from "../read-types";
 import { useDialogs } from "../context";
+import { translateMessage, type ServerMessage } from "@/i18n/server-message";
 
 export type ImportState = ReturnType<typeof useImportFolder>;
 
 /** State of the import dialog: the folder browsed, what it contains, the projects picked and the import actions. */
 export function useImportFolder(open: boolean, onClose: () => void) {
+  const t = useTranslations("dialogs.import");
+  const ts = useTranslations("server");
   const router = useRouter();
   const { notify } = useDialogs();
   const [path, setPath] = useState<string>("");
@@ -64,7 +67,7 @@ export function useImportFolder(open: boolean, onClose: () => void) {
           setInput(res.path);
         }
       })
-      .catch(() => !cancelled && setFailure("The server could not list this folder."));
+      .catch(() => !cancelled && setFailure(t("unlistable")));
 
     return () => {
       cancelled = true;
@@ -93,11 +96,11 @@ export function useImportFolder(open: boolean, onClose: () => void) {
 
     if ("key" in result && (result.status === "imported" || result.status === "linked" || result.status === "already")) {
       onClose();
-      notify(result.status === "linked" ? `Linked ${shown.path} to ${result.name}.` : result.status === "already" ? `${result.name} is already imported.` : `Imported ${result.name}.`);
+      notify(result.status === "linked" ? t("linked", { path: shown.path, name: result.name }) : result.status === "already" ? t("already", { name: result.name }) : t("imported", { name: result.name }));
       router.push(`/p/${encodeURIComponent(result.key)}`);
       router.refresh();
     } else {
-      setFailure(result.status === "no-qualis" ? "No .qualis folder here." : result.status === "conflict" ? "Another folder already uses this project key." : "The folder could not be imported.");
+      setFailure(result.status === "no-qualis" ? t("noQualis") : result.status === "conflict" ? t("conflict") : t("failed"));
     }
   };
 
@@ -112,19 +115,19 @@ export function useImportFolder(open: boolean, onClose: () => void) {
 
     setBusy(true);
     const res = await fetch("/api/solutions/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: shown.path, name: solutionName, include: [...picked] }) });
-    const result = (await res.json()) as { status: string; id?: string; name?: string; projects?: number; skipped?: Array<{ path: string; reason: string }> };
+    const result = (await res.json()) as { status: string; id?: string; name?: string; projects?: number; skipped?: Array<{ path: string; reason: ServerMessage }> };
 
     setBusy(false);
 
     if (result.id) {
       onClose();
-      const skipped = result.skipped?.length ? ` ${plural(result.skipped.length, "folder was", "folders were")} skipped (${result.skipped.map((x) => x.reason).join("; ")}).` : "";
+      const skipped = result.skipped?.length ? ` ${t("skipped", { count: result.skipped.length, reasons: result.skipped.map((x) => translateMessage(ts, x.reason)).join("; ") })}` : "";
 
-      notify(`Imported ${result.name}: a solution with ${plural(result.projects ?? 0, "project", "projects")}.${skipped}`);
+      notify(`${t("importedSolution", { name: result.name ?? "", count: result.projects ?? 0 })}${skipped}`);
       router.push(`/s/${encodeURIComponent(result.id)}`);
       router.refresh();
     } else {
-      setFailure(result.status === "root" ? "The browse root cannot be imported as a solution: choose a folder inside it." : "No project folders were found here.");
+      setFailure(result.status === "root" ? t("rootSolution") : t("noProjects"));
     }
   };
   const canImport = !!shown && !error && !failure && !!status?.qualis && !status.imported && !status.conflict;

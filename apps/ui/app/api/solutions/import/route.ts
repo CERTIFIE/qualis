@@ -2,6 +2,7 @@ import { realpath } from "node:fs/promises";
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveInRoot } from "@/lib/browse";
 import { BROWSE_ROOT, store } from "@/lib/data";
+import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,9 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as { path?: unknown; name?: unknown; include?: unknown };
 
   if (typeof body.path !== "string") {
-    return NextResponse.json({ status: "error", message: "path is required" }, { status: 400 });
+    const t = await getTranslations("server");
+
+    return NextResponse.json({ status: "error", message: t("pathRequired") }, { status: 400 });
   }
 
   const root = await realpath(BROWSE_ROOT);

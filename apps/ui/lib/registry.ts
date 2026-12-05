@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Report } from "@qualis/schema";
+import { AppError } from "../i18n/server-message";
 
 // The projects the UI knows about, persisted in QUALIS_DATA_DIR:
 //   projects.json                 registered projects (key, name, folder, dates) and solutions (groups of projects)
@@ -120,7 +121,7 @@ export class Registry {
 
   uploadsDir(key: string): string {
     if (!isSafeKey(key)) {
-      throw new Error(`Invalid project key: ${key}`);
+      throw new AppError("invalidProjectKey", { key });
     }
 
     return path.join(this.dataDir, "uploads", key);
@@ -177,7 +178,7 @@ export class Registry {
     const name = input.name.trim();
 
     if (!name) {
-      throw new Error("A solution needs a name");
+      throw new AppError("solutionNameRequired");
     }
 
     const data = await this.load();
@@ -267,13 +268,13 @@ export class Registry {
 
   async add(project: { key: string; name: string; folder: string | null }): Promise<RegisteredProject> {
     if (!isSafeKey(project.key)) {
-      throw new Error(`Invalid project key: ${project.key}`);
+      throw new AppError("invalidProjectKey", { key: project.key });
     }
 
     const data = await this.load();
 
     if (data.projects.some((p) => p.key === project.key)) {
-      throw new Error(`A project with the key ${project.key} already exists`);
+      throw new AppError("projectKeyTaken", { key: project.key });
     }
 
     const now = new Date().toISOString();
@@ -289,7 +290,7 @@ export class Registry {
     const current = data.projects.find((p) => p.key === key);
 
     if (!current) {
-      throw new Error(`Unknown project ${key}`);
+      throw new AppError("unknownProject", { key });
     }
 
     const updated = { ...current, folder, linkedAt: new Date().toISOString() };

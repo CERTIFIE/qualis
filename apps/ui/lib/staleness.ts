@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import type { ScopedTranslator } from "@/i18n/translator";
 
 // Is an analysis behind its branch? The report records the commit and branch it analysed (analysis.vcs); the project
 // folder's git repository knows where that branch is now. Only commits that touch the project folder count, so the
@@ -101,6 +102,6 @@ export function staleness(folder: string | null, branch: string | null, revision
 }
 
 /** "5 commits behind" / "Branch moved": the short label of a stale analysis. */
-export function staleLabel(s: Exclude<Staleness, { state: "current" }>): string {
-  return s.state === "behind" ? `${s.commits} commit${s.commits === 1 ? "" : "s"} behind` : "Branch moved";
+export function staleLabel(s: Exclude<Staleness, { state: "current" }>, t: ScopedTranslator<"stale">): string {
+  return s.state === "behind" ? t("behind", { count: s.commits }) : t("moved");
 }

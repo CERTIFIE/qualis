@@ -1,0 +1,22 @@
+{
+  "plugin": "Plugin",
+  "all": "Tutti",
+  "type": "Tipo",
+  "allTypes": "Tutti i tipi",
+  "withIssues": "Solo con problemi",
+  "search": "Cerca regole",
+  "active": "{count} regole attive",
+  "subtitle": "Le regole eseguite in questa analisi, con la loro gravità effettiva",
+  "col": {
+    "rule": "Regola",
+    "type": "Tipo",
+    "severity": "Gravità",
+    "plugin": "Plugin",
+    "effort": "Sforzo",
+    "issues": "Problemi"
+  },
+  "supersedes": "ne sostituisce {count}",
+  "noMatchTitle": "Nessuna regola corrisponde",
+  "noMatch": "Cambia il plugin, il tipo o la ricerca.",
+  "limited": "Mostrate {limit} di {total} · affina la ricerca"
+}

@@ -1,16 +1,9 @@
 import type { GateMetric, IssueType, Severity } from "@qualis/schema";
 
-// Labels and colours of the report vocabulary.
+// Colours and kinds of the report vocabulary; the labels are under vocab in the dictionary.
 
 export const ISSUE_TYPES: readonly IssueType[] = ["bug", "vulnerability", "security-hotspot", "code-smell"];
 export const SEVERITIES: readonly Severity[] = ["blocker", "critical", "major", "minor", "info"];
-
-export const TYPE_LABEL: Record<IssueType, { label: string; plural: string; badge: string; characteristic: string }> = {
-  bug: { label: "Bug", plural: "Bugs", badge: "Bug", characteristic: "Reliability" },
-  vulnerability: { label: "Vulnerability", plural: "Vulnerabilities", badge: "Vulnerability", characteristic: "Security" },
-  "security-hotspot": { label: "Security hotspot", plural: "Security hotspots", badge: "Hotspot", characteristic: "Security" },
-  "code-smell": { label: "Code smell", plural: "Code smells", badge: "Code smell", characteristic: "Maintainability" },
-};
 
 export const TYPE_COUNT_KEY = {
   bug: "bugs",
@@ -18,14 +11,6 @@ export const TYPE_COUNT_KEY = {
   "security-hotspot": "securityHotspots",
   "code-smell": "codeSmells",
 } as const satisfies Record<IssueType, string>;
-
-export const SEVERITY_LABEL: Record<Severity, string> = {
-  blocker: "Blocker",
-  critical: "Critical",
-  major: "Major",
-  minor: "Minor",
-  info: "Info",
-};
 
 /** Muted, flat colours of the stacked bars. */
 export const TYPE_COLOR: Record<IssueType, string> = {
@@ -45,28 +30,29 @@ export const SEVERITY_COLOR: Record<Severity, string> = {
 
 export type MetricKind = "rating" | "int" | "pct" | "debt";
 
-export const METRIC: Record<GateMetric, { label: string; kind: MetricKind }> = {
-  reliabilityRating: { label: "Reliability rating", kind: "rating" },
-  securityRating: { label: "Security rating", kind: "rating" },
-  maintainabilityRating: { label: "Maintainability rating", kind: "rating" },
-  issues: { label: "Issues", kind: "int" },
-  blockerIssues: { label: "Blocker issues", kind: "int" },
-  criticalIssues: { label: "Critical issues", kind: "int" },
-  majorIssues: { label: "Major issues", kind: "int" },
-  bugs: { label: "Bugs", kind: "int" },
-  vulnerabilities: { label: "Vulnerabilities", kind: "int" },
-  securityHotspots: { label: "Security hotspots", kind: "int" },
-  codeSmells: { label: "Code smells", kind: "int" },
-  technicalDebtMinutes: { label: "Technical debt", kind: "debt" },
-  debtRatio: { label: "Debt ratio", kind: "pct" },
-  coverage: { label: "Coverage", kind: "pct" },
-  lineCoverage: { label: "Line coverage", kind: "pct" },
-  branchCoverage: { label: "Branch coverage", kind: "pct" },
-  duplicatedLinesDensity: { label: "Duplicated lines", kind: "pct" },
-  testFailures: { label: "Test failures", kind: "int" },
-  testSuccessDensity: { label: "Test success", kind: "pct" },
-  failedFiles: { label: "Files not analysed", kind: "int" },
-  uncheckedDependencies: { label: "Dependencies not checked", kind: "int" },
+/** How each gate metric is formatted; its label is vocab.metric.<metric> in the dictionary. */
+export const METRIC_KIND: Record<GateMetric, MetricKind> = {
+  reliabilityRating: "rating",
+  securityRating: "rating",
+  maintainabilityRating: "rating",
+  issues: "int",
+  blockerIssues: "int",
+  criticalIssues: "int",
+  majorIssues: "int",
+  bugs: "int",
+  vulnerabilities: "int",
+  securityHotspots: "int",
+  codeSmells: "int",
+  technicalDebtMinutes: "debt",
+  debtRatio: "pct",
+  coverage: "pct",
+  lineCoverage: "pct",
+  branchCoverage: "pct",
+  duplicatedLinesDensity: "pct",
+  testFailures: "int",
+  testSuccessDensity: "pct",
+  failedFiles: "int",
+  uncheckedDependencies: "int",
 };
 
 export const LANGUAGE: Record<string, { name: string; color: string }> = {

@@ -1,14 +1,15 @@
 import type { Severity } from "@qualis/schema";
-import { SEVERITY_LABEL } from "@/lib/vocab";
+import { useTranslations } from "next-intl";
 import { SEVERITY_ICON } from "@/components/ui";
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
+  const t = useTranslations("vocab.severity");
   const Icon = SEVERITY_ICON[severity];
 
   return (
     <span className={`sev sev-${severity}`}>
       <Icon aria-hidden strokeWidth={1.75} />
-      {SEVERITY_LABEL[severity]}
+      {t(severity)}
     </span>
   );
 }
