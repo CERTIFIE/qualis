@@ -1,0 +1,46 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { Search } from "@/components/icons";
+import { DrawerToggle } from "@/components/common/DrawerToggle";
+import { ParamInput } from "@/components/common/ParamInput";
+import { fDebt, fInt } from "@/lib/format";
+import { type IssuesView } from "@/lib/issues-view";
+
+/** Bar above the list: count, effort, message search and sort. */
+export function IssuesToolbar({ view }: { view: IssuesView }) {
+  const { chips, filtered, effort, sort, href } = view;
+
+  return (
+    <div className="list-bar">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <Suspense>
+          <DrawerToggle count={chips.length} />
+        </Suspense>
+        <div>
+          <b className="tabular text-base font-medium">{fInt(filtered.length)}</b> <span className="text-faint">issues · {fDebt(effort)} effort</span>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="search block max-w-[240px]">
+          <Search aria-hidden strokeWidth={1.75} />
+          <Suspense>
+            <ParamInput name="q" placeholder="Search messages" />
+          </Suspense>
+        </div>
+        <div className="seg" role="group" aria-label="Sort">
+          {(
+            [
+              ["file", "By file"],
+              ["severity", "Severity"],
+              ["effort", "Effort"],
+            ] as const
+          ).map(([k, l]) => (
+            <Link key={k} href={href({ sort: k === "file" ? null : k })} aria-current={sort === k ? "true" : undefined} scroll={false}>
+              {l}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
