@@ -20,13 +20,20 @@
     "docs:serve": "node docs/build/serve.mjs",
     "ui:dev": "node scripts/ui.mjs --dev",
     "ui:build": "tsc -b packages/schema && pnpm --filter @qualis/ui build",
-    "ui": "node scripts/ui.mjs"
+    "ui": "node scripts/ui.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
   }
 }
