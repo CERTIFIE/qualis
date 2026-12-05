@@ -1,0 +1,46 @@
+# Qualis UI in server mode: sign-in, project roles, CI tokens and the audit log.
+#   http://localhost:3001      Qualis (sign in as admin@example.com / admin-password-123, or with "Test SSO")
+#   http://localhost:3200      the test identity provider (OpenID Connect): any user name, any password,
+#                              e-mail <name>@example.com
+# Only for testing: the secret, the password and the identity provider are public. See docs "Server mode".
+name: qualis
+
+services:
+  server:
+    image: qualis-ui:local
+    build:
+      context: ..
+      dockerfile: apps/ui/Dockerfile
+    ports:
+      - "${QUALIS_SERVER_PORT:-3001}:3000"
+      # The identity provider shares this container's network (see oidc), so that the browser and Qualis both
+      # reach it as localhost:3200.
+      - "3200:3200"
+    environment:
+      QUALIS_AUTH: oidc,password
+      QUALIS_PUBLIC_URL: http://localhost:${QUALIS_SERVER_PORT:-3001}
+      QUALIS_AUTH_SECRET: docker-test-secret-not-for-production-0123456789
+      QUALIS_ADMINS: admin@example.com
+      QUALIS_ADMIN_PASSWORD: admin-password-123
+      QUALIS_ALLOWED_EMAIL_DOMAINS: example.com
+      QUALIS_OIDC_ISSUER: http://localhost:3200
+      QUALIS_OIDC_CLIENT_ID: qualis
+      QUALIS_OIDC_CLIENT_SECRET: qualis-test-secret
+      QUALIS_OIDC_NAME: Test SSO
+      # Folders of the server: administrators can import this repository (mounted under /workspace).
+      QUALIS_LOCAL_FOLDERS: admin
+    volumes:
+      - ${QUALIS_WORKSPACE:-..}:/workspace:ro
+      - server-data:/data
+
+  oidc:
+    image: qualis-oidc:local
+    build: ./oidc
+    network_mode: service:server
+    environment:
+      QUALIS_PUBLIC_URL: http://localhost:${QUALIS_SERVER_PORT:-3001}
+    depends_on:
+      - server
+
+volumes:
+  server-data:

@@ -29,6 +29,8 @@ Put it behind a reverse proxy that terminates HTTPS (`QUALIS_PUBLIC_URL` must be
 
 Server mode needs **Node.js 22.13** or later (the Docker image has it): accounts, roles, tokens and the audit log are kept in a SQLite file with Node.js's built-in driver, `qualis-auth.sqlite` in the data folder.
 
+To try it first, a checkout of the repository runs it in containers with a test identity provider: `pnpm docker:up backend`, then open http://localhost:3001 (see `.docker/README.md`).
+
 ## Ways to sign in
 
 `QUALIS_AUTH` lists them, comma-separated: `oidc`, `github`, `password`.
