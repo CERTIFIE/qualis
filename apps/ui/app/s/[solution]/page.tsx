@@ -7,6 +7,7 @@ import { ChevronRight, CircleCheck, CircleMinus, CircleX, Clock, Code, Folder, F
 import { DebtMeter } from "@/components/meters";
 import { AddProjectsButton, SolutionMenu } from "@/components/solution-dialogs";
 import { CardHeader, Empty, HeaderField, Note, RatingBadge, RatingScale, StatusBadge, Tile } from "@/components/ui";
+import { pageAccess } from "@/lib/auth/access";
 import { store } from "@/lib/data";
 import { fDate, fDebt, fInt, fPct } from "@/lib/format";
 import { aggregateSolution, ratingOfDebtRatio, RATING_KEYS, type SolutionMetrics } from "@/lib/solutions";
@@ -15,7 +16,10 @@ import { memberOf } from "@/lib/store";
 type Props = { params: Promise<{ solution: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const solution = await store().solution(decodeURIComponent((await params).solution));
+  const id = decodeURIComponent((await params).solution);
+  const access = await pageAccess(`/s/${encodeURIComponent(id)}`);
+  const snapshot = await store().scan();
+  const solution = access.visible(snapshot.projects, snapshot.solutions).solutions.find((s) => s.id === id);
   return { title: solution?.name ?? "Solution" };
 }
 
@@ -62,8 +66,10 @@ function ShareBar({ m }: { m: SolutionMetrics }) {
 
 export default async function SolutionPage({ params }: Props) {
   const id = decodeURIComponent((await params).solution);
-  const s = store();
-  const snapshot = await s.scan();
+  const access = await pageAccess(`/s/${encodeURIComponent(id)}`);
+  const scanned = await store().scan();
+  // Server mode: the solution only if the person may view one of its projects, and only those projects.
+  const snapshot = access.visible(scanned.projects, scanned.solutions);
   const solution = snapshot.solutions.find((x) => x.id === id);
   if (!solution) notFound();
   const projects = snapshot.projects.filter((p) => solution.projects.includes(p.key));

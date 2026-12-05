@@ -25,11 +25,25 @@ What the UI remembers depends on where it is installed:
 |---|---|
 | `[dir]` | Folder to import (default: the project it is installed in, otherwise the current folder). |
 | `-p, --port <n>` | Port (default: 3000, or the next free one). |
-| `--host <address>` | Address to listen on (default `127.0.0.1`: only this computer). `0.0.0.0` makes it reachable from other computers, which then see the folders you import. |
-| `--data <dir>` | Where the list of projects and uploaded analyses are kept (default `~/.qualis-ui` when installed globally, nothing kept when installed in a project). |
+| `-a, --address <address>` | Address to listen on (default `127.0.0.1`: only this computer; also `--host`). `0.0.0.0` makes it reachable from other computers: it then needs at least one person with access (below), or `--insecure`. |
+| `--url <url>` | The address people open, e.g. `https://qualis.example.com` behind an HTTPS proxy; sign-in links point to it (default `http://<this computer>:<port>`). |
+| `--insecure` | Listen on the network although nobody has access, so without sign-in. |
+| `--data <dir>` | Where the list of projects, uploaded analyses and the people with access are kept (default `~/.qualis-ui` when installed globally, nothing kept when installed in a project). |
 | `--browse-root <dir>` | Folder Import project can browse (default: your home folder, or the parent of `dir` when it is outside it). |
 | `--no-import` | Start without importing a folder. |
 | `--open` | Open the browser. |
+
+### Share it with sign-in
+
+Without anybody added, the UI has no login, as above. Add people by e-mail and it asks everyone to sign in:
+
+```bash
+qualis-ui add you@example.com                 # the first person added is an administrator
+qualis-ui add dev@example.com --role viewer   # sees every project; --role maintainer also adds analyses
+qualis-ui start -a 0.0.0.0 -p 3030
+```
+
+People sign in with a link sent to their address, valid once for 15 minutes. Set `QUALIS_SMTP_URL` (`smtp://user:password@host:587`) or `QUALIS_RESEND_API_KEY`, and `QUALIS_MAIL_FROM`, to e-mail it; without them the link appears in the terminal of `qualis-ui start`, for you to pass on. `qualis-ui users` lists the people, `qualis-ui remove <email>` takes access away; removing the last person turns the login off again (it asks for `--force`). The commands work while the UI runs, and take `--data` like `start`. Sign-in needs **Node.js 22.13** or later. Roles, CI tokens and single sign-on: [Server mode](server-mode.html).
 
 To update it, run the same `npm install` again.
 
@@ -84,5 +98,7 @@ docker build -f apps/ui/Dockerfile -t qualis-ui .
 | `PORT` | `3000` | HTTP port (`--port` with `qualis-ui start`). |
 | `QUALIS_HOST` | `127.0.0.1` with `pnpm ui` | Address `pnpm ui` listens on (`--host` with `qualis-ui start`). |
 | `QUALIS_ALLOWED_HOSTS` | none | Host names the UI answers besides `localhost` and IP addresses, comma-separated (`*`: any). Set it when the UI is reached under a name of its own, e.g. behind a reverse proxy. See [Security model](security.html#the-web-ui). |
+
+To share one UI with a team, with sign-in and project roles, see [Server mode](server-mode.html).
 
 Next: [Use Qualis UI](web-ui.html).

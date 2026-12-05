@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsBody, DocsToc } from "@/components/docs";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
+import { pageAccess } from "@/lib/auth/access";
 import { docsPage } from "@/lib/docs";
 
 type Params = { params: Promise<{ slug?: string[] }> };
@@ -13,6 +14,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function DocsRoute({ params }: Params) {
+  // Server mode: behind sign-in like every page (the proxy checks only that a session cookie is there).
+  await pageAccess("/docs");
   const page = await docsPage((await params).slug);
   if (!page) notFound();
   return (

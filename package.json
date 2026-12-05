@@ -20,7 +20,11 @@
     "docs:serve": "node docs/build/serve.mjs",
     "ui:dev": "node scripts/ui.mjs --dev",
     "ui:build": "tsc -b packages/schema && pnpm --filter @qualis/ui build",
-    "ui": "node scripts/ui.mjs"
+    "ui": "node scripts/ui.mjs",
+    "docker:up": "node scripts/docker.mjs up",
+    "docker:down": "node scripts/docker.mjs down",
+    "docker:test": "node scripts/docker.mjs test",
+    "docker:link": "node scripts/docker.mjs link"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

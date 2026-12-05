@@ -1,0 +1,11 @@
+# The test suite of the repository (CLI, plugins, UI, server mode), in a clean Node.js 22 container.
+#   pnpm docker:test
+name: qualis
+
+services:
+  test:
+    image: qualis-test:local
+    build:
+      context: ..
+      dockerfile: .docker/test.Dockerfile
+    profiles: ["test"]

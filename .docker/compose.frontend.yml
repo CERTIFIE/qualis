@@ -1,0 +1,20 @@
+# Qualis UI in local mode, as on a developer's computer: no login, everything allowed.
+#   http://localhost:3000
+# "Import project" browses this repository (mounted read-only under /workspace): analyse a folder with
+# `qualis analyze` and import it, or upload a report.json with "Read analysis".
+name: qualis
+
+services:
+  ui:
+    image: qualis-ui:local
+    build:
+      context: ..
+      dockerfile: apps/ui/Dockerfile
+    ports:
+      - "${QUALIS_UI_PORT:-3000}:3000"
+    volumes:
+      - ${QUALIS_WORKSPACE:-..}:/workspace:ro
+      - local-data:/data
+
+volumes:
+  local-data:

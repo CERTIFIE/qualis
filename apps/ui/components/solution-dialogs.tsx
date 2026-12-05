@@ -6,6 +6,7 @@ import { Dialog } from "./Dialog";
 import { useDialogs } from "./dialogs";
 import { Copy, Dots, Folders, Layers, Pencil, Plus, Refresh, Trash } from "./icons";
 import { useMenu } from "./menu";
+import { usePermissions } from "./permissions";
 
 // Solutions: New solution, Add projects, Move to solution, Rename, Remove solution and the solution menu.
 // A project belongs to at most one solution; picking one that is in another solution moves it. Nothing on disk changes.
@@ -251,6 +252,7 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
   const [newName, setNewName] = useState(name);
   const [busy, setBusy] = useState(false);
   const url = `/api/solutions/${encodeURIComponent(id)}`;
+  const can = usePermissions();
 
   const rescan = async () => {
     const result = await json<{ status: string; added?: number }>(url, { method: "POST" });
@@ -276,6 +278,8 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
     router.refresh();
   };
 
+  // Server mode: solutions are organised by administrators.
+  if (!can.admin) return null;
   return (
     <div className="menu-wrap" ref={wrap}>
       <button ref={button} type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -301,10 +305,12 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
           </button>
           {folder && (
             <>
-              <button type="button" role="menuitem" onClick={run(rescan)}>
-                <Refresh aria-hidden />
-                Look for new projects
-              </button>
+              {can.localFolders && (
+                <button type="button" role="menuitem" onClick={run(rescan)}>
+                  <Refresh aria-hidden />
+                  Look for new projects
+                </button>
+              )}
               <button
                 type="button"
                 role="menuitem"
@@ -388,6 +394,7 @@ export function SolutionMenu({ id, name, folder, projects }: { id: string; name:
 
 export function AddProjectsButton({ id, name, primary }: { id: string; name: string; primary?: boolean }) {
   const [open, setOpen] = useState(false);
+  if (!usePermissions().admin) return null;
   return (
     <>
       <button type="button" className={`btn sm${primary ? " primary" : ""}`} onClick={() => setOpen(true)} aria-haspopup="dialog">

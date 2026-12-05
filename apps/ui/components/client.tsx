@@ -232,13 +232,13 @@ export function ParamInput({ name, placeholder, className, reset = [] }: { name:
 }
 
 /** Select of the analysis to show (history), as ?a=<id>. */
-export function AnalysisSelect({ options, current }: { options: Array<{ id: string; label: string }>; current: string }) {
+export function AnalysisSelect({ options, current, label = "Analysis" }: { options: Array<{ id: string; label: string }>; current: string; label?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   return (
     <label className="hidden gap-1 sm:grid">
-      <span className="label text-[10px]">Analysis</span>
+      <span className="label text-[10px]">{label}</span>
       <select
         value={current}
         className="h-9 w-full rounded-md border border-line bg-bg px-2.5 text-[13px] text-fg"

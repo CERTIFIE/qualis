@@ -113,6 +113,23 @@ qualis ui [dir] [options]
 
 Starts [Qualis UI](ui-install.html#with-npm) and imports `dir` (default: the current folder). It runs `qualis-ui start` of the `{{npm-scope}}/qualis-ui` package, which is installed separately: `npm install --global {{npm-scope}}/qualis-ui`. The options are those of `qualis-ui start`.
 
+## qualis upload
+
+```bash
+qualis upload [report.json | folder] --url <server> [options]
+```
+
+Sends the latest analysis to a Qualis UI in [server mode](server-mode.html#analyses-from-the-ci), with a CI token read from `QUALIS_TOKEN`. It finds the report like `qualis validate`; on a solution root it sends every project's report.
+
+| Option | Meaning |
+|---|---|
+| `--url <url>` | Address of the server (default: `QUALIS_URL`). |
+| `--branch <name>` | Branch of the analysis when the report has none (default: from the CI variables). |
+| `--dry-run` | Check the report and the token without saving. |
+| `-c, --config <file>` | Configuration file of the folder. |
+
+It exits with `0` when every report was saved (or was already there), `2` otherwise.
+
 ## Exit codes
 
 `0` the gate passed (or `--no-fail`), `1` the gate failed, `2` an error occurred. For a solution: `1` when any project's gate failed, `2` when a project could not be analysed, or when the folder contains several projects and nothing says how to analyse it.

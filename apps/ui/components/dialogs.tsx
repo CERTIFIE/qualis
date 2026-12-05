@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useRouter } from "next/navigation";
 import { Dialog } from "./Dialog";
 import { Check, ChevronLeft, ChevronRight, FileUpload, Folder, Folders, GitBranch, Info, TriangleAlert } from "./icons";
+import { usePermissions } from "./permissions";
 import type { FolderStatus, ImportResult, UploadPreview } from "@/lib/store";
 import { fDate } from "@/lib/format";
 
@@ -471,8 +472,16 @@ function Banner({ children, warn, ok }: { children: ReactNode; warn?: boolean; o
 
 // ------------------------------------------------------------------------------------------- Read analysis
 
+/** The answer of /api/uploads; a refusal (sign-in expired, no maintainer role) is shown like a validation error. */
+async function asPreview(res: Response): Promise<UploadPreview> {
+  const body = (await res.json().catch(() => ({}))) as UploadPreview | { status: string; message?: string };
+  if (res.status === 401 || res.status === 403) return { status: "invalid", errors: ["message" in body && body.message ? body.message : "Not allowed."] };
+  return body as UploadPreview;
+}
+
 function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () => void; onSwitch: () => void }) {
   const router = useRouter();
+  const { localFolders } = usePermissions();
   const { notify } = useDialogs();
   const input = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -494,7 +503,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
     setStep("checking");
     try {
       const res = await fetch("/api/uploads?dryRun=1", { method: "POST", headers: { "Content-Type": "application/json" }, body: f });
-      setPreview((await res.json()) as UploadPreview);
+      setPreview(await asPreview(res));
     } catch {
       setPreview({ status: "invalid", errors: ["The server could not read the file."] });
     }
@@ -505,7 +514,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
     if (!file) return;
     setStep("saving");
     const res = await fetch("/api/uploads", { method: "POST", headers: { "Content-Type": "application/json" }, body: file });
-    const result = (await res.json()) as UploadPreview;
+    const result = await asPreview(res);
     if (result.status === "adds" || result.status === "creates") {
       onClose();
       notify(result.status === "creates" ? `Created ${result.name} with 1 uploaded analysis.` : `Added the analysis to ${result.name}.`);
@@ -545,6 +554,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
       <Banner>
         The analysis is stored by Qualis (<code>QUALIS_DATA_DIR/uploads/&lt;project&gt;/</code>) and added to the project with the same <code>project.key</code>, or to a new project. Your file is not changed.
       </Banner>
+      {localFolders && (
       <div className="text-[12.5px] text-faint">
         Working on a project folder?{" "}
         <a
@@ -559,6 +569,7 @@ function ReadDialog({ open, onClose, onSwitch }: { open: boolean; onClose: () =>
         </a>{" "}
         instead: Qualis then follows its <code>.qualis</code> folder by itself.
       </div>
+      )}
     </div>
   );
 

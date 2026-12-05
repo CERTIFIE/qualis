@@ -1,6 +1,7 @@
 import path from "node:path";
 import { realpath } from "node:fs/promises";
 import { NextResponse, type NextRequest } from "next/server";
+import { apiAccess, forbidden } from "@/lib/auth/access";
 import { discoverProjects, listFolder, resolveInRoot } from "@/lib/browse";
 import { BROWSE_ROOT, store } from "@/lib/data";
 
@@ -8,6 +9,9 @@ export const dynamic = "force-dynamic";
 
 /** Folder browser of "Import project": directories below QUALIS_BROWSE_ROOT only. */
 export async function GET(request: NextRequest) {
+  const access = await apiAccess(request);
+  if (access instanceof NextResponse) return access;
+  if (!access.localFolders) return forbidden("Importing folders of the server is turned off (QUALIS_LOCAL_FOLDERS).");
   let root: string;
   try {
     root = await realpath(BROWSE_ROOT);

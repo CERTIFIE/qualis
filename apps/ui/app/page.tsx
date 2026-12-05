@@ -5,13 +5,17 @@ import { ImportButton, ReadButton } from "@/components/dialogs";
 import { ProjectsBrowser } from "@/components/favorites";
 import { NewSolutionButton } from "@/components/solution-dialogs";
 import { Badge, Empty, Note, Tile } from "@/components/ui";
+import { pageAccess } from "@/lib/auth/access";
 import { store } from "@/lib/data";
 import { fDay, fInt } from "@/lib/format";
 import { analysesOverTime } from "@/lib/trend";
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
-  const snapshot = await store().scan();
+  const access = await pageAccess("/");
+  const scanned = await store().scan();
+  // Server mode: only the projects (and solutions) the person may view.
+  const snapshot = { ...scanned, ...access.visible(scanned.projects, scanned.solutions) };
   const text = (q ?? "").toLowerCase();
   const all = snapshot.projects;
   const matches = (p: { name: string; key: string }) => !text || p.name.toLowerCase().includes(text) || p.key.toLowerCase().includes(text);
@@ -27,9 +31,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const diagnostics = all.flatMap((p) => p.diagnostics.map((d) => ({ ...d, project: p.name })));
   const actions = (
     <div className="flex flex-wrap gap-1.5">
-      <ImportButton primary />
-      <ReadButton primary />
-      <NewSolutionButton />
+      {access.localFolders && <ImportButton primary />}
+      {access.upload && <ReadButton primary />}
+      {access.admin && <NewSolutionButton />}
     </div>
   );
 
@@ -56,13 +60,25 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       <div className="wrap">
         {all.length === 0 ? (
           <div className="card">
-            <Empty icon={Folder} title="Add your first project">
-              Import a project folder that contains a <code>.qualis</code> folder, or read a single <code>report.json</code>. Qualis keeps the project and shows every new analysis by itself.
-            </Empty>
+            {access.mode === "server" && !access.upload ? (
+              <Empty icon={Folder} title="No projects for you yet">
+                Ask an administrator of this Qualis server for the viewer or maintainer role of your projects.
+              </Empty>
+            ) : access.mode === "server" ? (
+              <Empty icon={Folder} title="Add your first project">
+                Read a <code>report.json</code>, or send the analyses from CI with <code>qualis upload</code> and a token an administrator creates under Access. Qualis keeps the project and shows every new analysis.
+              </Empty>
+            ) : (
+              <Empty icon={Folder} title="Add your first project">
+                Import a project folder that contains a <code>.qualis</code> folder, or read a single <code>report.json</code>. Qualis keeps the project and shows every new analysis by itself.
+              </Empty>
+            )}
             <div className="flex justify-center gap-2 px-5 pb-5">{actions}</div>
-            <div className="mx-auto max-w-[640px] px-5 pb-6">
-              <AnalyzeSnippet />
-            </div>
+            {access.upload && (
+              <div className="mx-auto max-w-[640px] px-5 pb-6">
+                <AnalyzeSnippet />
+              </div>
+            )}
           </div>
         ) : (
           <>

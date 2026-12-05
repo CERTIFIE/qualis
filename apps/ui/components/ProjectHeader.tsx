@@ -8,7 +8,7 @@ import { ProjectMenu } from "./ProjectMenu";
 import { GatePill } from "./ui";
 import { fAgo, fDate, fDay, fInt } from "@/lib/format";
 import { staleness } from "@/lib/staleness";
-import { projectHref } from "@/lib/project";
+import { branches, projectHref } from "@/lib/project";
 import type { AnalysisSummary, ProjectView } from "@/lib/store";
 
 export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies";
@@ -84,6 +84,8 @@ export function ProjectHeader({
   const gate = report?.qualityGate;
   const failed = gate?.conditions.filter((c) => c.status === "failed").length ?? 0;
   const ap = { a: analysisParam };
+  // Analyses of several branches (CI uploads): a select per branch, and each branch has its own history.
+  const branchList = branches(project);
   const tabs: Array<[ProjectTab, string, string, number | null]> = report
     ? [
         ["overview", "Overview", projectHref(project.key, "", ap), null],
@@ -146,6 +148,18 @@ export function ProjectHeader({
             </div>
             <div className="hd-actions">
               <div className="hd-pair">
+                {analysis && branchList.length > 1 && (
+                  <Suspense>
+                    <AnalysisSelect
+                      label="Branch"
+                      current={branchList.find((b) => b.branch === analysis.branch)?.latest.id ?? ""}
+                      options={[
+                        ...branchList.map((b) => ({ id: b.latest.id, label: `${b.branch} · ${b.analyses} ${b.analyses === 1 ? "analysis" : "analyses"}` })),
+                        ...(analysis.branch ? [] : [{ id: "", label: "no branch" }]),
+                      ]}
+                    />
+                  </Suspense>
+                )}
                 {analysis && project.analyses.length > 1 && (
                   <Suspense>
                     <AnalysisSelect
