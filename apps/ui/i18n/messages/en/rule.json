@@ -1,0 +1,53 @@
+{
+  "rules": "Rules",
+  "docs": "Documentation of this rule",
+  "defaultSeverity": "(default {severity})",
+  "issuesInProject": "{count} issues in this project",
+  "issues": "Issues of this rule",
+  "all": "All {count}",
+  "description": "Description",
+  "rationale": "Why it matters",
+  "exceptions": "Exceptions and limitations",
+  "examples": "Examples",
+  "noExamples": "This rule publishes no examples.",
+  "seeReferences": "The references describe it in detail.",
+  "references": "References",
+  "details": {
+    "title": "Details",
+    "source": "Source",
+    "imported": "imported report",
+    "toolRule": "Tool rule",
+    "plugin": "Plugin",
+    "type": "Type",
+    "severity": "Severity",
+    "overrides": "overrides {severity}",
+    "default": "default",
+    "effort": "Effort",
+    "perIssue": "{effort} per issue",
+    "enabledByDefault": "Enabled by default",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "notActive": {
+    "title": "Rule not active in this analysis",
+    "body": "<code>{id}</code> did not run in this analysis: it may be disabled, or superseded by a rule of another plugin.",
+    "supersededBy": "It is superseded by"
+  },
+  "parameters": {
+    "title": "Parameters",
+    "setIn": "Set in <code>rules[\"{id}\"].params</code>",
+    "name": "Name",
+    "description": "Description",
+    "type": "Type",
+    "default": "Default",
+    "effective": "Effective",
+    "changed": "changed",
+    "noneTitle": "No parameters",
+    "none": "This rule has nothing to configure besides severity, exclusions and on/off."
+  },
+  "supersession": {
+    "title": "Supersession",
+    "supersedes": "Supersedes · these rules do not run while this one is enabled",
+    "supersededBy": "Superseded by"
+  }
+}

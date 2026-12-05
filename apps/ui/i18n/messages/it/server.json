@@ -1,0 +1,22 @@
+{
+  "invalidProjectKey": "Chiave di progetto non valida: {key}",
+  "solutionNameRequired": "Una soluzione deve avere un nome",
+  "projectKeyTaken": "Esiste già un progetto con la chiave {key}",
+  "unknownProject": "Progetto sconosciuto: {key}",
+  "hostNotAllowed": "L’host \"{host}\" non è consentito. Per servire la UI di Qualis con questo nome, imposta QUALIS_ALLOWED_HOSTS={name, select, none {NOME} other {{name}}}.",
+  "crossSite": "Richiesta cross-site rifiutata: le modifiche possono arrivare solo dalla UI di Qualis.",
+  "unusableKey": "/project/key \"{key}\" non può essere usata come chiave di progetto (lettere, cifre, \".\", \"-\" e \"_\")",
+  "invalidJson": "JSON non valido: {detail}",
+  "schemaError": "{path} {detail}",
+  "schemaInvalid": "{path} non è valido",
+  "unreadableFile": "Impossibile leggere il file: {detail}",
+  "invalidReport": "Non è un report Qualis valido",
+  "folderUnreachable": "La cartella del progetto non è raggiungibile (spostata, eliminata o non montata).",
+  "unreadable": "File illeggibile",
+  "keyInUse": "la chiave {key} è usata da {folder}",
+  "noQualisFolder": "nessuna cartella .qualis",
+  "tooLarge": "Il file supera {mb} MB.",
+  "nameRequired": "il nome è obbligatorio",
+  "pathRequired": "il percorso è obbligatorio",
+  "uploadFailed": "Il server non è riuscito a leggere il file."
+}

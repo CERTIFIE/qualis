@@ -1,0 +1,177 @@
+// Reliability rules about comparisons and conditions: NaN, typeof, self comparison, assignment in conditions.
+import ts from "typescript";
+import { REF } from "../references.js";
+import { LANGUAGES, skipParens, stringValue, type Rule } from "./context.js";
+
+const EQUALITY = new Set<ts.SyntaxKind>([
+  ts.SyntaxKind.EqualsEqualsToken,
+  ts.SyntaxKind.EqualsEqualsEqualsToken,
+  ts.SyntaxKind.ExclamationEqualsToken,
+  ts.SyntaxKind.ExclamationEqualsEqualsToken,
+]);
+
+const isNaNReference = (node: ts.Expression): boolean => {
+  const n = skipParens(node);
+
+  if (ts.isIdentifier(n)) {
+    return n.text === "NaN";
+  }
+
+  return ts.isPropertyAccessExpression(n) && n.name.text === "NaN" && ts.isIdentifier(n.expression) && n.expression.text === "Number";
+};
+
+export const noCompareNaN: Rule = {
+  definition: {
+    id: "typescript:no-compare-nan",
+    name: "NaN should be tested with Number.isNaN()",
+    languages: LANGUAGES,
+    type: "bug",
+    severity: "major",
+    tags: ["cwe-570", "cwe-571"],
+    enabledByDefault: true,
+    effortMinutes: 5,
+    description: "Reports comparisons with `==`, `===`, `!=` or `!==` against `NaN` or `Number.NaN`.",
+    rationale:
+      "MDN explains that `NaN` compares unequal to every value, itself included, and that `Number.isNaN()` must be used to test for it. An equality test against `NaN` is therefore always false (CWE-570) and an inequality test always true (CWE-571).",
+    noncompliantExample: "if (value === NaN) { reset(); }",
+    compliantExample: "if (Number.isNaN(value)) { reset(); }",
+    references: [REF.mdnNaN, REF.cwe570, REF.cwe571],
+  },
+  visit(node, ctx) {
+    if (ts.isBinaryExpression(node) && EQUALITY.has(node.operatorToken.kind) && (isNaNReference(node.left) || isNaNReference(node.right))) {
+      ctx.report(node, "Use Number.isNaN() instead; comparisons with NaN are never true.");
+    }
+  },
+};
+
+const TYPEOF_RESULTS = new Set(["undefined", "object", "boolean", "number", "bigint", "string", "symbol", "function"]);
+
+export const validTypeof: Rule = {
+  definition: {
+    id: "typescript:valid-typeof",
+    name: "typeof should be compared with a valid type name",
+    languages: LANGUAGES,
+    type: "bug",
+    severity: "major",
+    tags: ["cwe-570"],
+    enabledByDefault: true,
+    effortMinutes: 5,
+    description: "Reports comparisons of a `typeof` expression with a string literal that `typeof` can never return.",
+    rationale:
+      "MDN lists the only strings `typeof` can produce: \"undefined\", \"object\", \"boolean\", \"number\", \"bigint\", \"string\", \"symbol\" and \"function\". Comparing with any other string (often a typo such as \"strnig\") gives a condition that is always false (CWE-570) or always true.",
+    noncompliantExample: "if (typeof name === \"strnig\") { greet(name); }",
+    compliantExample: "if (typeof name === \"string\") { greet(name); }",
+    references: [REF.mdnTypeof, REF.cwe570],
+  },
+  visit(node, ctx) {
+    if (!ts.isBinaryExpression(node) || !EQUALITY.has(node.operatorToken.kind)) {
+      return;
+    }
+
+    const pairs: [ts.Expression, ts.Expression][] = [
+      [node.left, node.right],
+      [node.right, node.left],
+    ];
+
+    for (const [a, b] of pairs) {
+      if (ts.isTypeOfExpression(skipParens(a))) {
+        const text = stringValue(skipParens(b));
+
+        if (text !== undefined && !TYPEOF_RESULTS.has(text)) {
+          ctx.report(b, `"${text}" is not a possible result of typeof.`);
+        }
+      }
+    }
+  },
+};
+
+/** Operands without side effects whose identical text means identical value. */
+const isPureReference = (node: ts.Expression): boolean => {
+  const n = skipParens(node);
+
+  if (ts.isIdentifier(n) || n.kind === ts.SyntaxKind.ThisKeyword) {
+    return true;
+  }
+
+  if (ts.isPropertyAccessExpression(n)) {
+    return isPureReference(n.expression);
+  }
+
+  return false;
+};
+
+const COMPARISON = new Set<ts.SyntaxKind>([
+  ...EQUALITY,
+  ts.SyntaxKind.LessThanToken,
+  ts.SyntaxKind.LessThanEqualsToken,
+  ts.SyntaxKind.GreaterThanToken,
+  ts.SyntaxKind.GreaterThanEqualsToken,
+]);
+
+export const noSelfCompare: Rule = {
+  definition: {
+    id: "typescript:no-self-compare",
+    name: "A value should not be compared with itself",
+    languages: LANGUAGES,
+    type: "bug",
+    severity: "major",
+    tags: ["cwe-570", "cwe-571"],
+    enabledByDefault: true,
+    effortMinutes: 5,
+    description: "Reports comparisons whose two operands are the same variable or property, such as `x === x` or `a.b < a.b`.",
+    rationale:
+      "Comparing a value with itself is always true or always false (CWE-570, CWE-571) except for `NaN`; it is usually a typo for another operand. When the intent is to detect `NaN`, MDN recommends `Number.isNaN()`, which states the intent explicitly.",
+    noncompliantExample: "if (order.total !== order.total) { return; }",
+    compliantExample: "if (Number.isNaN(order.total)) { return; }",
+    references: [REF.mdnNaN, REF.cwe570, REF.cwe571],
+  },
+  visit(node, ctx) {
+    if (
+      ts.isBinaryExpression(node) &&
+      COMPARISON.has(node.operatorToken.kind) &&
+      isPureReference(node.left) &&
+      skipParens(node.left).getText(ctx.sf) === skipParens(node.right).getText(ctx.sf)
+    ) {
+      ctx.report(node, "Both sides of this comparison are the same; the result is constant.");
+    }
+  },
+};
+
+const isAssignment = (node: ts.Expression): boolean =>
+  ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken;
+
+export const noCondAssign: Rule = {
+  definition: {
+    id: "typescript:no-cond-assign",
+    name: "Conditions should not contain assignments",
+    languages: LANGUAGES,
+    type: "bug",
+    severity: "major",
+    tags: ["cwe-481"],
+    enabledByDefault: true,
+    effortMinutes: 5,
+    description:
+      "Reports an assignment (`=`) used directly as the condition of `if`, `while`, `do...while`, `for` or a conditional expression.",
+    rationale:
+      "Writing `=` where `==` or `===` was meant makes the condition test the assigned value and silently changes the variable. MITRE lists this as Assigning instead of Comparing (CWE-481).",
+    exceptions: "An assignment wrapped in an extra pair of parentheses, e.g. `while ((match = re.exec(s)))`, is considered intentional.",
+    noncompliantExample: "if (user.role = \"admin\") { grant(); }",
+    compliantExample: "if (user.role === \"admin\") { grant(); }",
+    references: [REF.cwe481],
+  },
+  visit(node, ctx) {
+    let condition: ts.Expression | undefined;
+
+    if (ts.isIfStatement(node) || ts.isWhileStatement(node) || ts.isDoStatement(node)) {
+      condition = node.expression;
+    } else if (ts.isForStatement(node)) {
+      condition = node.condition;
+    } else if (ts.isConditionalExpression(node)) {
+      condition = node.condition;
+    }
+
+    if (condition && isAssignment(condition)) {
+      ctx.report(condition, "Did you mean to compare instead of assign? Wrap in extra parentheses if intended.");
+    }
+  },
+};

@@ -1,0 +1,49 @@
+{
+  "frame": {
+    "coverage": "Coverage",
+    "duplications": "Duplications",
+    "none": "(none)",
+    "issues": "Issues"
+  },
+  "filter": "Filter files",
+  "viewLabel": "View",
+  "tree": "Tree",
+  "allFiles": "All files",
+  "files": "{count} files",
+  "noMatchTitle": "No files match",
+  "noMatch": "Change the filter.",
+  "columns": {
+    "name": "Name",
+    "file": "File",
+    "ncloc": "Lines of code",
+    "complexity": "Complexity",
+    "cognitive": "Cognitive",
+    "mi": "Min. MI",
+    "coverage": "Coverage",
+    "dup": "Dup. lines",
+    "issues": "Issues",
+    "debt": "Debt"
+  },
+  "tiles": {
+    "linesOfCode": "Lines of code",
+    "files": "{count} files",
+    "filesIn": "{count} files in {dir}",
+    "complexity": "Complexity",
+    "cognitive": "{count} cognitive",
+    "coverage": "Coverage",
+    "notInReports": "{count} files not in any report",
+    "lineCoverage": "line coverage",
+    "noCoverage": "no coverage data",
+    "lowestMaintainability": "Lowest maintainability",
+    "lowestMaintainabilitySub": "maintainability index of the worst function"
+  },
+  "legend": {
+    "dash": "Coverage “—”: excluded by <mono>coverage.exclude</mono> or no coverage data",
+    "notInReports": "not in any report, counted as not covered",
+    "mi": "Min. MI: lowest maintainability index among the functions (0–100, below 20 flagged)"
+  },
+  "coverageCell": {
+    "excluded": "Excluded from coverage (coverage.exclude)",
+    "notInReports": "Not in any coverage report: counted as not covered"
+  }
+}

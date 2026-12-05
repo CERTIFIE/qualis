@@ -30,6 +30,7 @@ export function toSarif(report: Report): object {
   const describe = (rule: Report["rules"][number], severity: Severity, id = rule.id) => {
     const securitySeverity = SECURITY_SEVERITY[rule.type]?.[severity];
     const tags = securitySeverity && !rule.tags.includes("security") ? [...rule.tags, "security"] : rule.tags;
+
     return {
       id,
       name: rule.name,
@@ -55,13 +56,22 @@ export function toSarif(report: Report): object {
   const byId = new Map(report.rules.map((r) => [r.id, r]));
   const sarifRuleId = (issue: Report["issues"][number]) => {
     const rule = byId.get(issue.ruleId);
-    if (!rule || issue.severity === rule.severity || !SECURITY_SEVERITY[rule.type]) return issue.ruleId;
+
+    if (!rule || issue.severity === rule.severity || !SECURITY_SEVERITY[rule.type]) {
+      return issue.ruleId;
+    }
+
     const id = `${rule.id}/${issue.severity}`;
-    if (!rules.some((r) => r.id === id)) rules.push(describe(rule, issue.severity, id));
+
+    if (!rules.some((r) => r.id === id)) {
+      rules.push(describe(rule, issue.severity, id));
+    }
+
     return id;
   };
   const resultRules = report.issues.map(sarifRuleId);
   const ruleIndex = new Map(rules.map((r, i) => [r.id, i]));
+
   return {
     $schema: "https://json.schemastore.org/sarif-2.1.0.json",
     version: "2.1.0",

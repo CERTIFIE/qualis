@@ -1,0 +1,24 @@
+{
+  "analysis": "Analysis",
+  "gate": {
+    "label": "Quality gate",
+    "passed": "Passed",
+    "failed": "Failed",
+    "noAnalysis": "No analysis"
+  },
+  "rating": {
+    "none": "No rating",
+    "labelledNone": "{label}: no rating",
+    "labelled": "{label} rating {rating}",
+    "plain": "Rating {rating}"
+  },
+  "status": {
+    "passed": "Passed",
+    "failed": "Failed",
+    "no-data": "No data"
+  },
+  "copy": {
+    "label": "Copy",
+    "done": "Copied"
+  }
+}

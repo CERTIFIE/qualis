@@ -21,18 +21,21 @@ const list = (patterns: string[]) => patterns.join(", ");
 function suggestion(runner: TestRunnerHint, withCoverage = false): TestRunnerSuggestion {
   const command = withCoverage && runner.coverage ? `${runner.command} ${runner.coverage.args}` : runner.command;
   const reports = withCoverage && runner.coverage ? runner.coverage.reports : runner.reports;
+
   return { name: runner.runner, command, reports, ...(runner.note && { note: runner.note }) };
 }
 
 /** `reports` that none of `patterns` matches: what to add to the configuration. */
 function uncovered(reports: string[], patterns: string[]): string[] {
   const matches = matcher(patterns);
+
   return reports.filter((r) => !matches(r.replace(/\*/g, "x")));
 }
 
 function runFix(runner: TestRunnerHint, key: "tests.reports" | "coverage.reports", reports: string[], patterns: string[], withCoverage: boolean): string {
   const command = withCoverage && runner.coverage ? `${runner.command} ${runner.coverage.args}` : runner.command;
   const add = uncovered(reports, patterns);
+
   return (
     `Run the tests with a report before the analysis, in the project folder: ${command}` +
     (add.length > 0 ? `, and add ${list(add)} to ${key}` : "") +
@@ -45,6 +48,7 @@ function runFix(runner: TestRunnerHint, key: "tests.reports" | "coverage.reports
 export function missingTests(reason: "not-configured" | "no-match", patterns: string[], ctx: MissingDataContext): MissingData {
   const base = { ...(patterns.length > 0 && { patterns }), testFiles: ctx.testFiles, ...(ctx.runner && { runner: suggestion(ctx.runner) }) };
   const where = patterns.length > 0 ? `no file matches the test reports ${list(patterns)}` : "no test report is configured (tests.reports)";
+
   if (ctx.skippedCommands.length > 0) {
     return {
       ...base,
@@ -53,8 +57,10 @@ export function missingTests(reason: "not-configured" | "no-match", patterns: st
       fix: "Analyse with --trust (or QUALIS_TRUST=1) so that Qualis runs tests.run, or run the tests yourself before the analysis.",
     };
   }
+
   if (ctx.ranCommands.length > 0) {
     const failed = ctx.failedCommands.length > 0 ? ` (${quote(ctx.failedCommands)} failed)` : "";
+
     return {
       ...base,
       reason: "command-failed",
@@ -65,6 +71,7 @@ export function missingTests(reason: "not-configured" | "no-match", patterns: st
         : "Make tests.run write a JUnit XML or TRX report that tests.reports matches; the diagnostics of the analysis show the output of the command.",
     };
   }
+
   if (ctx.testFiles === 0 && !ctx.runner) {
     return {
       ...base,
@@ -73,7 +80,9 @@ export function missingTests(reason: "not-configured" | "no-match", patterns: st
       fix: "Add tests: Qualis then reads the JUnit XML or TRX report your test runner writes (tests.reports or --tests).",
     };
   }
+
   const files = ctx.testFiles > 0 ? `The project has ${ctx.testFiles} test file${ctx.testFiles === 1 ? "" : "s"}, but ${where}` : `${where[0]!.toUpperCase()}${where.slice(1)}`;
+
   return {
     ...base,
     reason,
@@ -94,9 +103,11 @@ export function missingCoverage(
   const runner = ctx.runner?.coverage ? ctx.runner : null;
   const base = { ...(patterns.length > 0 && { patterns }), testFiles: ctx.testFiles, ...(runner && { runner: suggestion(runner, true) }) };
   const sentence = `${message[0]!.toUpperCase()}${message.slice(1)}.`;
+
   if (reason === "unmatched-files") {
     return { ...base, reason, message: sentence, fix: "Check the file paths in the reports: they must lead to the analysed files, relative to the project folder or absolute." };
   }
+
   if (ctx.skippedCommands.length > 0) {
     return {
       ...base,
@@ -105,9 +116,11 @@ export function missingCoverage(
       fix: "Analyse with --trust (or QUALIS_TRUST=1) so that Qualis runs tests.run, or run the tests with coverage yourself before the analysis.",
     };
   }
+
   if (ctx.testFiles === 0 && !ctx.runner) {
     return { ...base, reason: "no-test-code", message: `${sentence} The project has no test code (tests.sources).`, fix: "Add tests and make them write a coverage report (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go)." };
   }
+
   return {
     ...base,
     reason: ctx.ranCommands.length > 0 ? "command-failed" : reason,

@@ -1,0 +1,6 @@
+{
+  "title": "Terminale · nella cartella del progetto",
+  "writes": "scrive .qualis/report.json e conserva i precedenti in .qualis/history/",
+  "script": "oppure come script del progetto",
+  "packageJson": "package.json → \"scripts\": '{' \"analyze\": \"qualis analyze\" '}'"
+}

@@ -17,6 +17,7 @@ import type {
 
 const round = (value: number, digits = 1): number => {
   const f = 10 ** digits;
+
   return Math.round(value * f) / f;
 };
 
@@ -30,6 +31,7 @@ export function halsteadMeasures(c: HalsteadCounts): HalsteadMeasures {
   const volume = vocabulary > 1 ? length * Math.log2(vocabulary) : 0;
   const difficulty = c.distinctOperands > 0 ? (c.distinctOperators / 2) * (c.totalOperands / c.distinctOperands) : 0;
   const effort = difficulty * volume;
+
   return {
     ...c,
     vocabulary,
@@ -48,12 +50,14 @@ export function halsteadMeasures(c: HalsteadCounts): HalsteadMeasures {
  */
 export function maintainabilityIndex(volume: number, complexity: number, loc: number): number {
   const raw = 171 - 5.2 * Math.log(Math.max(volume, 1)) - 0.23 * complexity - 16.2 * Math.log(Math.max(loc, 1));
+
   return Math.min(100, Math.max(0, Math.round((raw * 100) / 171)));
 }
 
 export function functionReport(fn: FunctionMetrics): FunctionReport {
   const { halstead, ...rest } = fn;
   const derived = halstead ? halsteadMeasures(halstead) : null;
+
   return {
     ...rest,
     halstead: derived,
@@ -63,16 +67,31 @@ export function functionReport(fn: FunctionMetrics): FunctionReport {
 
 /** Cyclomatic complexity bands (SEI, C4 Software Technology Reference Guide, 1997). */
 export function complexityBand(complexity: number): keyof ComplexityDistribution {
-  if (complexity <= 10) return "low";
-  if (complexity <= 20) return "moderate";
-  if (complexity <= 50) return "high";
+  if (complexity <= 10) {
+    return "low";
+  }
+
+  if (complexity <= 20) {
+    return "moderate";
+  }
+
+  if (complexity <= 50) {
+    return "high";
+  }
+
   return "veryHigh";
 }
 
 /** Maintainability index bands used by Visual Studio. */
 export function maintainabilityBand(index: number): keyof MaintainabilityDistribution {
-  if (index >= 20) return "high";
-  if (index >= 10) return "moderate";
+  if (index >= 20) {
+    return "high";
+  }
+
+  if (index >= 10) {
+    return "moderate";
+  }
+
   return "low";
 }
 
@@ -82,13 +101,22 @@ export function functionStatistics(functions: FunctionReport[]): FunctionStatist
     count === 0 ? 0 : round(functions.reduce((s, f) => s + pick(f), 0) / count, 2);
   const max = (pick: (f: FunctionReport) => number) => functions.reduce((m, f) => Math.max(m, pick(f)), 0);
   const complexityDistribution: ComplexityDistribution = { low: 0, moderate: 0, high: 0, veryHigh: 0 };
-  for (const f of functions) complexityDistribution[complexityBand(f.complexity)]++;
+
+  for (const f of functions) {
+    complexityDistribution[complexityBand(f.complexity)]++;
+  }
+
   const withIndex = functions.filter((f) => f.maintainabilityIndex !== null);
   let maintainabilityDistribution: MaintainabilityDistribution | null = null;
+
   if (withIndex.length > 0) {
     maintainabilityDistribution = { high: 0, moderate: 0, low: 0 };
-    for (const f of withIndex) maintainabilityDistribution[maintainabilityBand(f.maintainabilityIndex!)]++;
+
+    for (const f of withIndex) {
+      maintainabilityDistribution[maintainabilityBand(f.maintainabilityIndex!)]++;
+    }
   }
+
   return {
     count,
     averageComplexity: avg((f) => f.complexity),
@@ -136,13 +164,21 @@ export function countIssues(issues: Issue[]): IssueCounts {
     securityHotspots: 0,
     codeSmells: 0,
   };
+
   for (const issue of issues) {
     counts[issue.severity]++;
-    if (issue.type === "bug") counts.bugs++;
-    else if (issue.type === "vulnerability") counts.vulnerabilities++;
-    else if (issue.type === "security-hotspot") counts.securityHotspots++;
-    else counts.codeSmells++;
+
+    if (issue.type === "bug") {
+      counts.bugs++;
+    } else if (issue.type === "vulnerability") {
+      counts.vulnerabilities++;
+    } else if (issue.type === "security-hotspot") {
+      counts.securityHotspots++;
+    } else {
+      counts.codeSmells++;
+    }
   }
+
   return counts;
 }
 
@@ -157,10 +193,15 @@ const SEVERITY_RATING: Record<Severity, Rating> = {
 /** Rating driven by the worst severity among issues (A when there are none). Hotspots are not passed in. */
 export function severityRating(issues: Issue[]): Rating {
   let worst: Rating = "A";
+
   for (const issue of issues) {
     const r = SEVERITY_RATING[issue.severity];
-    if (r > worst) worst = r;
+
+    if (r > worst) {
+      worst = r;
+    }
   }
+
   return worst;
 }
 
@@ -171,15 +212,30 @@ export function technicalDebt(issues: Issue[]): number {
 
 /** Debt ratio in percent: remediation cost over the estimated development cost. */
 export function debtRatio(debtMinutes: number, ncloc: number, costPerLine: number): number {
-  if (ncloc === 0) return 0;
+  if (ncloc === 0) {
+    return 0;
+  }
+
   return round((debtMinutes / (ncloc * costPerLine)) * 100, 2);
 }
 
 export function maintainabilityRating(ratio: number, thresholds: [number, number, number, number]): Rating {
-  if (ratio <= thresholds[0]) return "A";
-  if (ratio <= thresholds[1]) return "B";
-  if (ratio <= thresholds[2]) return "C";
-  if (ratio <= thresholds[3]) return "D";
+  if (ratio <= thresholds[0]) {
+    return "A";
+  }
+
+  if (ratio <= thresholds[1]) {
+    return "B";
+  }
+
+  if (ratio <= thresholds[2]) {
+    return "C";
+  }
+
+  if (ratio <= thresholds[3]) {
+    return "D";
+  }
+
   return "E";
 }
 
@@ -190,6 +246,7 @@ export function ratings(
 ): { ratings: Ratings; technicalDebtMinutes: number; debtRatio: number } {
   const debt = technicalDebt(issues);
   const ratio = debtRatio(debt, ncloc, options.developmentCostMinutesPerLine);
+
   return {
     ratings: {
       reliability: severityRating(issues.filter((i) => i.type === "bug")),

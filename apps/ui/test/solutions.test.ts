@@ -11,9 +11,11 @@ const fixture = JSON.parse(await readFile(new URL("./fixtures/report.json", impo
 
 function variant(id: string, finishedAt: string, key: string, name: string): Report {
   const copy = structuredClone(fixture);
+
   copy.analysis.id = id;
   copy.analysis.finishedAt = finishedAt;
   copy.project = { key, name };
+
   return copy;
 }
 
@@ -29,7 +31,9 @@ async function put(file: string, content: unknown): Promise<void> {
 /** A project folder below the root with one analysis in .qualis/. */
 async function project(rel: string, key: string): Promise<string> {
   const folder = path.join(root, rel);
+
   await put(path.join(folder, ".qualis", "report.json"), variant(`${key}-1`, "2026-11-01T10:00:00Z", key, key.toUpperCase()));
+
   return folder;
 }
 
@@ -48,10 +52,12 @@ describe("registry solutions", () => {
   it("migrates a version 1 projects.json without solutions", async () => {
     await put(path.join(dataDir, "projects.json"), { version: 1, projects: [{ key: "alpha", name: "Alpha", folder: null, createdAt: "2026-01-01T00:00:00Z" }] });
     const reg = new Registry(dataDir);
+
     expect(await reg.solutions()).toEqual([]);
     expect((await reg.list()).map((p) => p.key)).toEqual(["alpha"]);
     await reg.addSolution({ name: "Group", folder: null, projects: ["alpha"] });
     const saved = JSON.parse(await readFile(path.join(dataDir, "projects.json"), "utf8")) as { version: number; solutions: unknown[] };
+
     expect(saved.version).toBe(2);
     expect(saved.solutions).toHaveLength(1);
   });
@@ -68,6 +74,7 @@ describe("registry solutions", () => {
         { id: "../bad", name: "Bad", projects: [] },
       ],
     });
+
     expect(data.solutions.map((s) => [s.id, s.projects])).toEqual([
       ["one", ["a"]],
       ["two", ["b"]],
@@ -76,9 +83,14 @@ describe("registry solutions", () => {
 
   it("creates unique ids, moves projects between solutions and forgets removed projects", async () => {
     const reg = new Registry(dataDir);
-    for (const k of ["a", "b", "c"]) await reg.add({ key: k, name: k, folder: null });
+
+    for (const k of ["a", "b", "c"]) {
+      await reg.add({ key: k, name: k, folder: null });
+    }
+
     const one = await reg.addSolution({ name: "ACS Academy", folder: null, projects: ["a", "b"] });
     const two = await reg.addSolution({ name: "ACS Academy", folder: null, projects: ["b", "c"] });
+
     expect([one.id, two.id]).toEqual(["acs-academy", "acs-academy-2"]);
     expect((await reg.solution("acs-academy"))?.projects).toEqual(["a"]);
     await reg.setProjectSolution("a", "acs-academy-2");
@@ -102,6 +114,7 @@ describe("discovery", () => {
     await project("suite/bin/out", "bin");
     await project("suite/.git/x", "hidden");
     const found = await discoverProjects(root, path.join(root, "suite"));
+
     expect(found.map((f) => f.rel)).toEqual(["a/b/c/d", "services/orders", "web"]);
     expect(await discoverProjects(root, path.join(root, "suite"), { maxDepth: 1 })).toHaveLength(1);
   });
@@ -110,9 +123,11 @@ describe("discovery", () => {
     await project("mono", "mono");
     await project("mono/packages/sdk", "sdk");
     const outside = path.join(tmp, "outside");
+
     await project("../outside/escaped", "escaped");
     await symlink(outside, path.join(root, "mono", "link-out"));
     const found = await discoverProjects(root, path.join(root, "mono"));
+
     expect(found.map((f) => f.rel)).toEqual(["", "packages/sdk"]);
     expect(await discoverProjects(root, root)).toEqual([]);
     expect(await discoverProjects(root, outside)).toEqual([]);
@@ -123,11 +138,14 @@ describe("ProjectStore solutions", () => {
   it("imports a folder as a solution with the chosen projects, then finds new ones", async () => {
     const web = await project("shop/web", "web");
     const api = await project("shop/api", "api");
+
     await project("shop/docs", "docs");
     const s = new ProjectStore({ dataDir, ttlMs: 0 });
     const result = await s.importSolution(root, path.join(root, "shop"), "Shop", [web, api, "/etc"]);
+
     expect(result).toMatchObject({ status: "imported", id: "shop", name: "Shop", projects: 2 });
     const snap = await s.scan(true);
+
     expect(snap.solutions.map((x) => [x.id, x.folder, [...x.projects].sort()])).toEqual([["shop", await realFolder("shop"), ["api", "web"]]]);
     expect(snap.projects.find((p) => p.key === "web")?.solution).toEqual({ id: "shop", name: "Shop" });
 
@@ -138,11 +156,14 @@ describe("ProjectStore solutions", () => {
 
   it("moves projects, and removing a solution keeps its projects and their folders", async () => {
     const a = await project("a", "a");
+
     await project("b", "b");
     const s = new ProjectStore({ dataDir, ttlMs: 0 });
+
     await s.importFolder(a);
     await s.importFolder(path.join(root, "b"));
     const sol = await s.createSolution("Pair", ["a", "b"]);
+
     expect(await s.moveProject("a", { newName: "Solo" })).toEqual({ status: "ok", id: "solo" });
     expect((await s.solution(sol.id))?.projects).toEqual(["b"]);
     expect(await s.moveProject("a", { id: null })).toEqual({ status: "ok", id: null });
@@ -156,6 +177,7 @@ describe("ProjectStore solutions", () => {
 
 async function realFolder(rel: string): Promise<string> {
   const { realpath } = await import("node:fs/promises");
+
   return realpath(path.join(root, rel));
 }
 
@@ -163,23 +185,29 @@ describe("folder analysed as a solution after being a project", () => {
   it("reports the solution analysis only when solution.json is newer than the folder's own report", async () => {
     const { utimes } = await import("node:fs/promises");
     const mono = await project("mono", "mono");
+
     await project("mono/a", "a");
     await project("mono/b", "b");
     const store = new ProjectStore({ dataDir, ttlMs: 0 });
+
     await store.importFolder(mono);
     expect((await store.folderStatus(mono)).solutionAnalysis).toBeUndefined();
 
     const index = path.join(mono, ".qualis", "solution.json");
+
     await put(index, { schemaVersion: "1.0.0", name: "Mono", members: [{ path: "a", key: "a", name: "A" }, { path: "b", key: "b", name: "B" }] });
     const later = new Date(Date.now() + 60_000);
+
     await utimes(index, later, later);
     const status = await store.folderStatus(mono);
+
     expect(status.imported?.key).toBe("mono");
     expect(status.solutionAnalysis).toEqual({ name: "Mono", members: ["a", "b"] });
 
     // Analysed again as one project: the report is the newer file.
     const report = path.join(mono, ".qualis", "report.json");
     const latest = new Date(Date.now() + 120_000);
+
     await utimes(report, latest, latest);
     expect((await store.folderStatus(mono)).solutionAnalysis).toBeUndefined();
   });

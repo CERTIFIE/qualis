@@ -1,0 +1,5 @@
+{
+  "label": "Language",
+  "choose": "Language: {language}. Choose another",
+  "name": { "en": "English", "it": "Italiano" }
+}

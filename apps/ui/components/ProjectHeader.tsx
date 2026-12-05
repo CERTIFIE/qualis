@@ -1,71 +1,19 @@
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Report } from "@qualis/schema";
-import { AnalysisSelect, CopyButton } from "./client";
-import { ChevronRight, CircleX, Clock, FileUpload, Folder, GitBranch, GitCommit, History, TriangleAlert } from "./icons";
-import { FavButton } from "./favorites";
+import { AnalysisSelect } from "@/components/common/AnalysisSelect";
+import { ChevronRight, CircleX, Clock, GitBranch, GitCommit, History, TriangleAlert } from "./icons";
+import { FavButton } from "@/components/favorites/FavButton";
 import { ProjectMenu } from "./ProjectMenu";
-import { GatePill } from "./ui";
-import { fAgo, fDate, fDay, fInt } from "@/lib/format";
-import { staleness } from "@/lib/staleness";
+import { GatePill } from "@/components/common/GatePill";
+import { fDate, fDay, fInt } from "@/lib/format";
 import { projectHref } from "@/lib/project";
 import type { AnalysisSummary, ProjectView } from "@/lib/store";
+import { SourceChips } from "./SourceChips";
+import { StaleStrip } from "./StaleStrip";
 
 export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies";
-
-/** Where a project's analyses come from: its folder's .qualis, uploads, or both. */
-export function SourceChips({ project }: { project: ProjectView }) {
-  return (
-    <>
-      {project.folder ? (
-        <span className="chip" title={`Analyses read from ${project.folder}/.qualis`}>
-          <Folder aria-hidden />
-          <code>{project.folder}</code>
-        </span>
-      ) : (
-        <span className="chip">
-          <FileUpload aria-hidden />
-          Uploaded · {fInt(project.uploads)} {project.uploads === 1 ? "analysis" : "analyses"}
-        </span>
-      )}
-      {project.folder && project.uploads > 0 && (
-        <span className="chip">
-          <FileUpload aria-hidden />+{fInt(project.uploads)} uploaded
-        </span>
-      )}
-    </>
-  );
-}
-
-/**
- * A thin strip under the header when the analysis shown is behind its branch in the project folder: how many commits,
- * the newest one, and the command that brings the project up to date.
- */
-async function StaleStrip({ folder, analysis }: { folder: string | null; analysis: AnalysisSummary }) {
-  const s = await staleness(folder, analysis.branch, analysis.revision);
-  if (!s || s.state === "current") return null;
-  return (
-    <div className="stale-strip" role="status">
-      <i className="stale-dot" aria-hidden />
-      <span>
-        {s.state === "behind" ? (
-          <>
-            This analysis is{" "}
-            <b>
-              {s.commits} commit{s.commits === 1 ? "" : "s"} behind {s.branch}
-            </b>
-          </>
-        ) : (
-          <>
-            <b>{s.branch} has moved</b>: the analysed commit is no longer on it
-          </>
-        )}{" "}
-        · latest commit {fAgo(s.last.date)} (<code>{s.last.revision.slice(0, 7)}</code>)
-      </span>
-      <CopyButton text={`qualis analyze "${folder}"`} label="Copy qualis analyze" />
-    </div>
-  );
-}
 
 export function ProjectHeader({
   project,
@@ -80,27 +28,30 @@ export function ProjectHeader({
   active: ProjectTab;
   analysisParam?: string | undefined;
 }) {
+  const t = useTranslations("project");
+  const locale = useLocale();
   const a = report?.analysis;
   const gate = report?.qualityGate;
   const failed = gate?.conditions.filter((c) => c.status === "failed").length ?? 0;
   const ap = { a: analysisParam };
   const tabs: Array<[ProjectTab, string, string, number | null]> = report
     ? [
-        ["overview", "Overview", projectHref(project.key, "", ap), null],
-        ["issues", "Issues", projectHref(project.key, "issues", ap), report.issues.length],
-        ["code", "Code", projectHref(project.key, "code", ap), report.files.length],
-        ["rules", "Rules", projectHref(project.key, "rules", ap), report.rules.length],
-        ...(report.dependencies
-          ? [["dependencies", "Dependencies", projectHref(project.key, "dependencies", ap), report.dependencies.vulnerabilities.filter((v) => !v.ignored).length] as [ProjectTab, string, string, number]]
-          : []),
-      ]
+      ["overview", t("tabs.overview"), projectHref(project.key, "", ap), null],
+      ["issues", t("tabs.issues"), projectHref(project.key, "issues", ap), report.issues.length],
+      ["code", t("tabs.code"), projectHref(project.key, "code", ap), report.files.length],
+      ["rules", t("tabs.rules"), projectHref(project.key, "rules", ap), report.rules.length],
+      ...(report.dependencies
+        ? [["dependencies", t("tabs.dependencies"), projectHref(project.key, "dependencies", ap), report.dependencies.vulnerabilities.filter((v) => !v.ignored).length] as [ProjectTab, string, string, number]]
+        : []),
+    ]
     : [];
+
   return (
     <section className="band">
       <div className="wrap">
         <div className="page-hd">
           <div className="eyebrow">
-            <Link href="/">Projects</Link>
+            <Link href="/">{t("projects")}</Link>
             <ChevronRight aria-hidden className="size-3" />
             {project.solution && (
               <>
@@ -122,7 +73,7 @@ export function ProjectHeader({
                 <SourceChips project={project} />
                 <span className="chip">
                   <History aria-hidden />
-                  {fInt(project.analyses.length)} {project.analyses.length === 1 ? "analysis" : "analyses"}
+                  {t("analyses", { count: project.analyses.length, value: fInt(project.analyses.length) })}
                 </span>
                 {a?.vcs?.branch && (
                   <span className="chip">
@@ -139,7 +90,7 @@ export function ProjectHeader({
                 {a && (
                   <span className="chip">
                     <Clock aria-hidden />
-                    {fDate(a.finishedAt)}
+                    {fDate(a.finishedAt, locale)}
                   </span>
                 )}
               </div>
@@ -152,7 +103,7 @@ export function ProjectHeader({
                       current={analysis.id}
                       options={project.analyses.map((x, i) => ({
                         id: x.id,
-                        label: `${fDay(x.finishedAt)}${x.branch ? ` · ${x.branch}` : ""} · ${i === 0 ? "latest" : x.origin === "upload" ? "uploaded" : "history"}`,
+                        label: `${fDay(x.finishedAt, locale)}${x.branch ? ` · ${x.branch}` : ""} · ${i === 0 ? t("latest") : x.origin === "upload" ? t("uploaded") : t("history")}`,
                       }))}
                     />
                   </Suspense>
@@ -166,18 +117,18 @@ export function ProjectHeader({
           {project.folderState === "missing" && (
             <div className="sub flex items-center gap-1.5 text-warning">
               <TriangleAlert aria-hidden className="size-3.5" />
-              The folder {project.folder} is not reachable (moved, deleted or not mounted); only uploaded analyses are shown.
+              {t("folderMissing", { folder: project.folder ?? "" })}
             </div>
           )}
           {gate?.status === "failed" && (
             <div className="sub flex items-center gap-1.5 text-danger">
               <CircleX aria-hidden className="size-3.5" />
-              {failed} of {gate.conditions.length} conditions failed on <b className="font-medium">{gate.name}</b>
+              {t.rich("gateFailed", { failed, total: gate.conditions.length, name: gate.name, b: (chunks) => <b className="font-medium">{chunks}</b> })}
             </div>
           )}
         </div>
         {tabs.length > 0 && (
-          <nav className="tabs" aria-label="Project">
+          <nav className="tabs" aria-label={t("label")}>
             {tabs.map(([key, label, href, count]) => (
               <Link key={key} href={href} aria-current={key === active ? "page" : undefined}>
                 {label}

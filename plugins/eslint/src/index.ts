@@ -52,6 +52,7 @@ function buildConfig(baseDir: string, enabledNames: Set<string>, typed: boolean)
     sourceType: "module" as const,
     globals: { ...globals.browser, ...globals.node, ...globals.es2025 },
   };
+
   return [
     { files: JS_FILES, languageOptions: { ...shared, parserOptions: { ecmaFeatures: { jsx: true } } }, rules: core as Linter.RulesRecord },
     {
@@ -74,22 +75,27 @@ function createPlugin(): RulePackPlugin {
 
   const prepare = ({ baseDir, files, rules, options, log }: PrepareContext) => {
     const opts = options as EslintPackOptions;
+
     typedReady = opts.typeChecked ?? existsSync(path.join(baseDir, "tsconfig.json"));
     const make = (withTypes: boolean, names: Set<string>) =>
       new ESLint({ cwd: baseDir, overrideConfigFile: true, overrideConfig: buildConfig(baseDir, names, withTypes), warnIgnored: false, errorOnUnmatchedPattern: false });
     // The rule set is known only per file request; build lazily with all rules and filter messages.
     const all = new Set(RULES.map((r) => r.eslintName));
+
     untyped = make(false, all);
     let typedNames = all;
+
     if (typedReady && opts.dependencyCheck !== false) {
       const tsFiles = files.filter((f) => /\.(ts|tsx|mts|cts)$/i.test(f.path)).map((f) => f.absolutePath);
       const missing = findMissingDependencies(baseDir, tsFiles, projectCompilerOptions(baseDir));
       const names = [...missing.packages, ...missing.types];
+
       if (names.length > 0) {
         const wanted = new Set((rules ?? []).map((r) => r.id));
         const sensitive = RULES.filter((r) => r.requiresTypeChecking && ANY_SENSITIVE_RULES.test(r.eslintName));
         const skipped = sensitive.filter((r) => wanted.has(r.definition.id)).map((r) => r.definition.id);
         const off = new Set(sensitive.map((r) => r.eslintName));
+
         typedNames = new Set([...all].filter((n) => !off.has(n)));
         log.log(
           "warning",
@@ -99,8 +105,12 @@ function createPlugin(): RulePackPlugin {
         );
       }
     }
+
     typed = typedReady ? make(true, typedNames) : undefined;
-    if (!typedReady) log.log("info", "No tsconfig.json found: type-aware ESLint rules are skipped.");
+
+    if (!typedReady) {
+      log.log("info", "No tsconfig.json found: type-aware ESLint rules are skipped.");
+    }
   };
 
   const analyzeFile = async (request: AnalyzeFileRequest): Promise<RulePackAnalysis> => {
@@ -109,29 +119,39 @@ function createPlugin(): RulePackPlugin {
     const isTs = /\.(ts|tsx|mts|cts)$/i.test(request.file.path);
     let results = await (isTs && typed ? typed : untyped!).lintText(request.content, { filePath: request.file.absolutePath, warnIgnored: false });
     const fatal = results[0]?.messages.find((m) => m.fatal);
+
     if (fatal && isTs && typed && /project service|parserOptions\.project|was not found by the project/i.test(fatal.message)) {
       // The file is outside every tsconfig: lint it without type information.
       results = await untyped!.lintText(request.content, { filePath: request.file.absolutePath, warnIgnored: false });
       diagnostics.push({ level: "info", message: "Not part of a TypeScript project: type-aware ESLint rules skipped." });
     }
+
     const issues: PluginIssue[] = [];
+
     for (const message of results[0]?.messages ?? []) {
       if (message.fatal || !message.ruleId) {
         diagnostics.push({ level: "warning", message: `ESLint: ${message.message} (line ${message.line})` });
         continue;
       }
+
       const rule = BY_ESLINT_NAME.get(message.ruleId);
-      if (!rule || !wanted.has(rule.definition.id)) continue;
+
+      if (!rule || !wanted.has(rule.definition.id)) {
+        continue;
+      }
+
       const startLine = message.line;
       const startColumn = message.column;
       const endLine = message.endLine ?? startLine;
       const endColumn = message.endColumn ?? startColumn + 1;
+
       issues.push({
         ruleId: rule.definition.id,
         message: message.message,
         range: endLine < startLine || (endLine === startLine && endColumn <= startColumn) ? { startLine, startColumn, endLine: startLine, endColumn: startColumn + 1 } : { startLine, startColumn, endLine, endColumn },
       });
     }
+
     return { issues, diagnostics };
   };
 

@@ -68,15 +68,47 @@ The documentation site is generated from `docs/content/*.md`, the rule metadata 
 2. Keep each pull request focused on one change, and explain in its description what it changes and why.
 3. Add or update tests. Every rule's noncompliant example must raise the rule and its compliant example must not; the tests run the examples shown in the documentation.
 4. Update the documentation (`README.md`, `docs/content/`) when behaviour, options or rules change.
-5. Run `pnpm test` and `pnpm typecheck` before pushing. The [pipeline](.github/workflows/pipeline.yml) runs the same tests on every pull request.
+5. Run `pnpm lint`, `pnpm test` and `pnpm typecheck` before pushing. The [pipeline](.github/workflows/pipeline.yml) runs the same tests on every pull request.
 
 A maintainer reviews the pull request, may ask for changes, and merges it when it is ready. Be patient and kind: reviews are done by volunteers.
 
-### Style
+### Code style
 
+The same rules apply to every repository of the project, so that anyone can read and change any part of the code. `pnpm lint` checks the TypeScript and JavaScript rules with ESLint ([eslint.config.mjs](eslint.config.mjs)), `pnpm lint:fix` applies the ones it can fix, and the pipeline fails when one is broken. [.editorconfig](.editorconfig) sets indentation and the C# brace style for the editors.
+
+**Every language**
+
+- **Braces always.** Every `if`, `else`, `for`, `while` and `do` has a block in braces, even around a single statement, and the body goes on its own lines.
+- **Vertical space.** Leave a blank line after a group of declarations, around `if`, `for`, `while`, `switch` and `try` blocks, and before `return` and `throw`, so that the code is not packed together.
+- **Short files.** No file has more than 256 lines of code (blank lines and comments are not counted). When a file grows past that, split it into modules, classes or components with one clear job each.
+- **Interfaces and dependency injection.** When a part may have more than one implementation (a store, a file system, a process runner, a clock), define an interface and pass the implementation in, instead of importing a concrete one, so that it is easy to replace and to fake in tests.
 - TypeScript in strict mode, ES modules, no `any` where a type can be written.
 - Prefer small functions and clear names to comments; comment the *why*, not the *what*.
-- Messages, documentation and code are written in English.
+- Documentation, comments and names in the code are written in English; the text people read goes through the language dictionaries (see Web UI).
+
+**TypeScript and JavaScript**: the opening brace stays on the line of the statement.
+
+```ts
+if (issues.length === 0) {
+  return "passed";
+}
+```
+
+**C#** (the Roslyn helper in `plugins/roslyn/dotnet`): the usual .NET conventions, with the opening brace on its own line.
+
+```csharp
+if (analyzers.IsEmpty)
+{
+    return;
+}
+```
+
+**Web UI** (`apps/ui`, Next.js, React and Tailwind CSS)
+
+- One component per file: a page or a component file does not declare other components; move each one to its own file in `components/` (ESLint checks it).
+- Style with Tailwind utility classes and the shared components in `components/`, and keep custom CSS classes in `globals.css` to a minimum.
+- **No text in the code.** Every message the UI shows, and every message the server sends or stores, is a key of the language dictionaries in `apps/ui/i18n/messages/<language>/<part>.json` (English and Italian today), read with [next-intl](https://next-intl.dev): `useTranslations` in components, `getTranslations` in server components and route handlers. The server returns a `ServerMessage` (a key of the `server` part and its values, see `i18n/server-message.ts`), and the page that shows it translates it. Add every new key to both languages; plurals use the ICU syntax (`{count, plural, one {# file} other {# files}}`). ESLint refuses text written in JSX (`local/no-literal-text`), TypeScript refuses a key that does not exist, and `test/i18n.test.ts` checks that the dictionaries have the same keys and that every message formats. Commands and paths inside `<code>` and `<pre>` are not translated.
+- **Languages.** The language comes from the flag switch in the header (cookie `QUALIS_LOCALE`), else from the browser. Adding one: a folder under `i18n/messages/`, its code in `i18n/locales.ts` and its flag in `components/locale/FlagIcon.tsx`.
 
 ## Writing a plugin
 

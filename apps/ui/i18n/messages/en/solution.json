@@ -1,0 +1,61 @@
+{
+  "title": "Solution",
+  "emptyTitle": "No projects in this solution yet",
+  "empty": "Add projects that are already in Qualis, or import a folder with several projects as a new solution.",
+  "howCombined": "Issues, debt and lines of code are sums. Coverage is weighted by lines to cover, duplications by lines and the debt ratio by lines of code. Ratings are the worst among the projects.",
+  "projects": "Projects in this solution",
+  "sorted": "Sorted by latest analysis",
+  "header": {
+    "projects": "Projects",
+    "foundUnder": "Projects found under {folder}",
+    "manual": "Manual solution",
+    "projectCount": "{count, plural, one {# project} other {# projects}}",
+    "analyses": "{count, plural, one {# analysis} other {# analyses}}",
+    "latest": "latest {date}",
+    "gates": "Quality gates",
+    "noAnalysis": "No analysis",
+    "failingCount": "{failed} of {total} failing",
+    "allPassed": "All {count} passed",
+    "failing": "Failing:"
+  },
+  "tiles": {
+    "issues": "Issues",
+    "sumOf": "sum of {count, plural, one {# project} other {# projects}}",
+    "debt": "Technical debt",
+    "noAnalysis": "no analysis",
+    "debtRatio": "{ratio} debt ratio · weighted",
+    "coverage": "Coverage",
+    "lowest": "lowest: {name}",
+    "noCoverage": "no coverage reports",
+    "linesOfCode": "Lines of code",
+    "projects": "{count, plural, one {# project} other {# projects}}"
+  },
+  "gates": {
+    "title": "Quality gates",
+    "docs": "How the quality gate works",
+    "subtitle": "Each project keeps its own gate; the solution only counts them.",
+    "noAnalysis": "No analysis"
+  },
+  "ratings": {
+    "title": "Ratings · worst of {count, plural, one {# project} other {# projects}}",
+    "docs": "How the ratings are computed",
+    "subtitle": "A solution is only as good as its weakest project.",
+    "reliability": "Reliability",
+    "security": "Security",
+    "maintainability": "Maintainability",
+    "worst": "worst: {projects}",
+    "none": "No project has an analysis yet."
+  },
+  "coverageBar": {
+    "label": "Coverage {coverage} weighted by lines to cover.",
+    "labelLowest": "Coverage {coverage} weighted by lines to cover; lowest {name} {lowest}.",
+    "lowestTitle": "Lowest: {name}",
+    "weighted": "weighted",
+    "lowest": "lowest {value}"
+  },
+  "shareBar": {
+    "label": "Lines of code by project: {shares}.",
+    "title": "{name}: {lines} lines",
+    "largest": "largest {name}"
+  }
+}

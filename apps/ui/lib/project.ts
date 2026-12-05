@@ -9,6 +9,7 @@ export type SearchParams = Record<string, string | string[] | undefined>;
 
 export function param(sp: SearchParams, name: string): string | undefined {
   const v = sp[name];
+
   return Array.isArray(v) ? v[0] : v;
 }
 
@@ -19,8 +20,15 @@ export function list(sp: SearchParams, name: string): string[] {
 /** URL of a project page; `a` (the analysis) is kept when it is not the latest. */
 export function projectHref(slug: string, sub = "", params: Record<string, string | number | null | undefined> = {}): string {
   const qs = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) if (v !== null && v !== undefined && v !== "") qs.set(k, String(v));
+
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== null && v !== undefined && v !== "") {
+      qs.set(k, String(v));
+    }
+  }
+
   const s = qs.toString();
+
   return `/p/${encodeURIComponent(slug)}${sub ? `/${sub}` : ""}${s ? `?${s}` : ""}`;
 }
 
@@ -35,11 +43,22 @@ export interface LoadedProject {
 export async function loadProject(slug: string, sp: SearchParams): Promise<LoadedProject | { project: ProjectView; empty: true }> {
   const s = store();
   const project = await s.project(slug);
-  if (!project) notFound();
-  if (!project.analyses.length) return { project, empty: true };
+
+  if (!project) {
+    notFound();
+  }
+
+  if (!project.analyses.length) {
+    return { project, empty: true };
+  }
+
   const requested = param(sp, "a");
   const loaded = await s.report(slug, requested && project.analyses.some((a) => a.id === requested) ? requested : undefined);
-  if (!loaded) notFound();
+
+  if (!loaded) {
+    notFound();
+  }
+
   return { ...loaded, analysisParam: loaded.analysis.id === project.analyses[0]!.id ? undefined : loaded.analysis.id };
 }
 

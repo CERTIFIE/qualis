@@ -1,0 +1,6 @@
+{
+  "folderTitle": "No analyses yet",
+  "folder": "Qualis reads <code>{folder}/.qualis</code> on every visit, and there is no valid <code>report.json</code> in it yet. Run <code>qualis analyze</code> in the project folder: this page shows the analysis as soon as it is written. You can also add a report.json with <b>Read analysis</b>.",
+  "uploadedTitle": "No analyses",
+  "uploaded": "This project has no uploaded analyses left. Add one with <b>Read analysis</b>, or link the project folder from the Project menu."
+}

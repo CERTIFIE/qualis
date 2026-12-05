@@ -51,7 +51,11 @@ export function toIssue(
 ): PluginIssue {
   const range = "kind" in target ? rangeOf(sf, lines, target) : target;
   const issue: PluginIssue = { ruleId, message, range };
-  if (effortMinutes !== undefined) issue.effortMinutes = effortMinutes;
+
+  if (effortMinutes !== undefined) {
+    issue.effortMinutes = effortMinutes;
+  }
+
   return issue;
 }
 
@@ -68,6 +72,7 @@ function requiredModule(node: ts.Expression | undefined): string | undefined {
   ) {
     return normalizeModule(node.arguments[0].text);
   }
+
   return undefined;
 }
 
@@ -78,9 +83,17 @@ export function collectImports(sf: ts.SourceFile): Map<string, ImportBinding> {
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && node.importClause) {
       const module = normalizeModule(node.moduleSpecifier.text);
       const clause = node.importClause;
-      if (clause.name) imports.set(clause.name.text, { module, member: "default" });
+
+      if (clause.name) {
+        imports.set(clause.name.text, { module, member: "default" });
+      }
+
       const bindings = clause.namedBindings;
-      if (bindings && ts.isNamespaceImport(bindings)) imports.set(bindings.name.text, { module, member: "*" });
+
+      if (bindings && ts.isNamespaceImport(bindings)) {
+        imports.set(bindings.name.text, { module, member: "*" });
+      }
+
       if (bindings && ts.isNamedImports(bindings)) {
         for (const el of bindings.elements) {
           imports.set(el.name.text, { module, member: (el.propertyName ?? el.name).getText(sf) });
@@ -88,24 +101,33 @@ export function collectImports(sf: ts.SourceFile): Map<string, ImportBinding> {
       }
     } else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) {
       const expr = node.moduleReference.expression;
-      if (ts.isStringLiteral(expr)) imports.set(node.name.text, { module: normalizeModule(expr.text), member: "*" });
+
+      if (ts.isStringLiteral(expr)) {
+        imports.set(node.name.text, { module: normalizeModule(expr.text), member: "*" });
+      }
     } else if (ts.isVariableDeclaration(node)) {
       const module = requiredModule(node.initializer);
+
       if (module) {
-        if (ts.isIdentifier(node.name)) imports.set(node.name.text, { module, member: "*" });
-        else if (ts.isObjectBindingPattern(node.name)) {
+        if (ts.isIdentifier(node.name)) {
+          imports.set(node.name.text, { module, member: "*" });
+        } else if (ts.isObjectBindingPattern(node.name)) {
           for (const el of node.name.elements) {
             if (ts.isIdentifier(el.name)) {
               const member = el.propertyName ? el.propertyName.getText(sf) : el.name.text;
+
               imports.set(el.name.text, { module, member });
             }
           }
         }
       }
     }
+
     ts.forEachChild(node, visit);
   };
+
   visit(sf);
+
   return imports;
 }
 
@@ -119,28 +141,46 @@ export function resolveImportedCallee(
 ): ImportBinding | undefined {
   if (ts.isIdentifier(callee)) {
     const binding = imports.get(callee.text);
+
     return binding && binding.member !== "*" && binding.member !== "default" ? binding : undefined;
   }
+
   if (ts.isPropertyAccessExpression(callee)) {
     const object = callee.expression;
     const member = callee.name.text;
+
     if (ts.isIdentifier(object)) {
       const binding = imports.get(object.text);
-      if (binding && (binding.member === "*" || binding.member === "default")) return { module: binding.module, member };
+
+      if (binding && (binding.member === "*" || binding.member === "default")) {
+        return { module: binding.module, member };
+      }
     }
+
     const required = requiredModule(object);
-    if (required) return { module: required, member };
+
+    if (required) {
+      return { module: required, member };
+    }
   }
+
   return undefined;
 }
 
 /** True when an expression is a compile-time constant string (no interpolation, no variables). */
 export function isConstantString(node: ts.Expression): boolean {
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return true;
-  if (ts.isParenthesizedExpression(node)) return isConstantString(node.expression);
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+    return true;
+  }
+
+  if (ts.isParenthesizedExpression(node)) {
+    return isConstantString(node.expression);
+  }
+
   if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
     return isConstantString(node.left) && isConstantString(node.right);
   }
+
   return false;
 }
 
@@ -152,15 +192,24 @@ export interface ConstantScope {
 
 function constDeclaration(id: ts.Identifier, scope: ConstantScope): ts.VariableDeclaration | undefined {
   let declaration: ts.Declaration | undefined;
+
   if (scope.checker) {
     let symbol = scope.checker.getSymbolAtLocation(id);
-    if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = scope.checker.getAliasedSymbol(symbol);
+
+    if (symbol && symbol.flags & ts.SymbolFlags.Alias) {
+      symbol = scope.checker.getAliasedSymbol(symbol);
+    }
+
     declaration = symbol?.valueDeclaration;
   } else {
     // By lexical scope: an inner binding (parameter, loop variable, catch) shadows an outer const.
     declaration = bindingOf(id, { checker: undefined });
   }
-  if (!declaration || !ts.isVariableDeclaration(declaration) || !declaration.initializer) return undefined;
+
+  if (!declaration || !ts.isVariableDeclaration(declaration) || !declaration.initializer) {
+    return undefined;
+  }
+
   return ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.Const ? declaration : undefined;
 }
 
@@ -170,58 +219,105 @@ function constDeclaration(id: ts.Identifier, scope: ConstantScope): ts.VariableD
  * imports when type information is available). Undefined when not constant.
  */
 export function constantStringValue(node: ts.Expression, scope: ConstantScope, depth = 0): string | undefined {
-  if (depth > 8) return undefined;
+  if (depth > 8) {
+    return undefined;
+  }
+
   const e = skipParens(node);
-  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
-  if (ts.isNumericLiteral(e)) return e.text;
+
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) {
+    return e.text;
+  }
+
+  if (ts.isNumericLiteral(e)) {
+    return e.text;
+  }
+
   if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
     const left = constantStringValue(e.left, scope, depth + 1);
     const right = left === undefined ? undefined : constantStringValue(e.right, scope, depth + 1);
+
     return right === undefined ? undefined : left! + right;
   }
+
   if (ts.isTemplateExpression(e)) {
     let text = e.head.text;
+
     for (const span of e.templateSpans) {
       const value = constantStringValue(span.expression, scope, depth + 1);
-      if (value === undefined) return undefined;
+
+      if (value === undefined) {
+        return undefined;
+      }
+
       text += value + span.literal.text;
     }
+
     return text;
   }
+
   if (ts.isIdentifier(e)) {
     const declaration = constDeclaration(e, scope);
+
     return declaration ? constantStringValue(declaration.initializer!, { sf: declaration.getSourceFile(), checker: scope.checker }, depth + 1) : undefined;
   }
+
   return undefined;
 }
 
 /** Literal text of a string expression, or undefined when not a literal. */
 export function stringValue(node: ts.Expression | undefined): string | undefined {
-  if (!node) return undefined;
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (!node) {
+    return undefined;
+  }
+
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+    return node.text;
+  }
+
   return undefined;
 }
 
 /** Name of a property access or identifier callee (`a.b.c(...)` → `c`). */
 export function calleeName(callee: ts.Expression): string | undefined {
-  if (ts.isIdentifier(callee)) return callee.text;
-  if (ts.isPropertyAccessExpression(callee)) return callee.name.text;
+  if (ts.isIdentifier(callee)) {
+    return callee.text;
+  }
+
+  if (ts.isPropertyAccessExpression(callee)) {
+    return callee.name.text;
+  }
+
   return undefined;
 }
 
 /** Text of a property name when static. */
 export function propertyNameText(name: ts.PropertyName): string | undefined {
-  if (ts.isIdentifier(name) || ts.isPrivateIdentifier(name)) return name.text;
-  if (ts.isStringLiteral(name) || ts.isNumericLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) return name.text;
+  if (ts.isIdentifier(name) || ts.isPrivateIdentifier(name)) {
+    return name.text;
+  }
+
+  if (ts.isStringLiteral(name) || ts.isNumericLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) {
+    return name.text;
+  }
+
   if (ts.isComputedPropertyName(name)) {
     const expr = name.expression;
-    if (ts.isStringLiteral(expr) || ts.isNumericLiteral(expr)) return expr.text;
+
+    if (ts.isStringLiteral(expr) || ts.isNumericLiteral(expr)) {
+      return expr.text;
+    }
   }
+
   return undefined;
 }
 
 export function skipParens(node: ts.Expression): ts.Expression {
   let n = node;
-  while (ts.isParenthesizedExpression(n)) n = n.expression;
+
+  while (ts.isParenthesizedExpression(n)) {
+    n = n.expression;
+  }
+
   return n;
 }

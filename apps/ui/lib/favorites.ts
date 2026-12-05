@@ -17,9 +17,13 @@ const strings = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.filt
 
 /** Reads the stored value; anything unexpected counts as no favorites. */
 export function parseFavorites(text: string | null | undefined): Favorites {
-  if (!text) return NO_FAVORITES;
+  if (!text) {
+    return NO_FAVORITES;
+  }
+
   try {
     const data = JSON.parse(text) as Partial<Favorites> | null;
+
     return { projects: strings(data?.projects), solutions: strings(data?.solutions) };
   } catch {
     return NO_FAVORITES;
@@ -28,6 +32,7 @@ export function parseFavorites(text: string | null | undefined): Favorites {
 
 export function toggleFavorite(favs: Favorites, kind: keyof Favorites, id: string): Favorites {
   const list = favs[kind];
+
   return { ...favs, [kind]: list.includes(id) ? list.filter((x) => x !== id) : [...list, id] };
 }
 
@@ -49,16 +54,34 @@ export type PageItem = { kind: "solution"; id: string } | { kind: "project"; key
 export function projectsPageItems(view: ProjectsView, solutions: PageSolution[], projects: PageProject[], favs: Favorites): PageItem[] {
   const solutionOf = new Map(solutions.flatMap((s) => s.projects.map((k) => [k, s.id] as const)));
   const items: Array<PageItem & { latest: string }> = [];
+
   if (view === "all") {
-    for (const s of solutions) items.push({ kind: "solution", id: s.id, latest: s.latest ?? "" });
-    for (const p of projects) if (!solutionOf.has(p.key)) items.push({ kind: "project", key: p.key, inSolution: null, latest: p.latest ?? "" });
+    for (const s of solutions) {
+      items.push({ kind: "solution", id: s.id, latest: s.latest ?? "" });
+    }
+
+    for (const p of projects) {
+      if (!solutionOf.has(p.key)) {
+        items.push({ kind: "project", key: p.key, inSolution: null, latest: p.latest ?? "" });
+      }
+    }
   } else {
     const favSolutions = new Set(solutions.filter((s) => favs.solutions.includes(s.id)).map((s) => s.id));
-    for (const s of solutions) if (favSolutions.has(s.id)) items.push({ kind: "solution", id: s.id, latest: s.latest ?? "" });
+
+    for (const s of solutions) {
+      if (favSolutions.has(s.id)) {
+        items.push({ kind: "solution", id: s.id, latest: s.latest ?? "" });
+      }
+    }
+
     for (const p of projects) {
       const sol = solutionOf.get(p.key) ?? null;
-      if (favs.projects.includes(p.key) && !(sol && favSolutions.has(sol))) items.push({ kind: "project", key: p.key, inSolution: sol, latest: p.latest ?? "" });
+
+      if (favs.projects.includes(p.key) && !(sol && favSolutions.has(sol))) {
+        items.push({ kind: "project", key: p.key, inSolution: sol, latest: p.latest ?? "" });
+      }
     }
   }
+
   return items.sort((a, b) => b.latest.localeCompare(a.latest)).map(({ latest: _latest, ...item }) => item as PageItem);
 }

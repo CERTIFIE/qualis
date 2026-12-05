@@ -20,7 +20,10 @@ SolutionAnalyzer? analyzer = null;
 void Send(JsonObject message)
 {
     message["jsonrpc"] = "2.0";
-    lock (output) output.WriteLine(message.ToJsonString());
+    lock (output)
+    {
+        output.WriteLine(message.ToJsonString());
+    }
 }
 
 void Log(string level, string message) =>
@@ -38,7 +41,11 @@ async Task<JsonNode?> HandleAsync(string method, JsonObject parameters)
     switch (method)
     {
         case "initialize":
-            if (parameters["apiVersion"]?.GetValue<int>() != 1) throw new ArgumentException("Unsupported plugin API version");
+            if (parameters["apiVersion"]?.GetValue<int>() != 1)
+            {
+                throw new ArgumentException("Unsupported plugin API version");
+            }
+
             catalog = RuleCatalog.Load();
             return new JsonObject
             {
@@ -67,6 +74,7 @@ async Task<JsonNode?> HandleAsync(string method, JsonObject parameters)
                 var issues = new JsonArray(analyzer?.IssuesFor(path, ruleIds).Select(i => (JsonNode)i.DeepClone()).ToArray() ?? []);
                 return new JsonObject { ["issues"] = issues };
             }
+
         case "shutdown":
             return null;
         default:
@@ -76,7 +84,11 @@ async Task<JsonNode?> HandleAsync(string method, JsonObject parameters)
 
 while (await input.ReadLineAsync() is { } line)
 {
-    if (string.IsNullOrWhiteSpace(line)) continue;
+    if (string.IsNullOrWhiteSpace(line))
+    {
+        continue;
+    }
+
     JsonObject message;
     try
     {
@@ -87,9 +99,18 @@ while (await input.ReadLineAsync() is { } line)
         Send(new JsonObject { ["id"] = null, ["error"] = new JsonObject { ["code"] = -32700, ["message"] = "Invalid JSON" } });
         continue;
     }
+
     var method = (string?)message["method"];
-    if (method == "exit") break;
-    if (message["id"] is not { } id) continue;
+    if (method == "exit")
+    {
+        break;
+    }
+
+    if (message["id"] is not { } id)
+    {
+        continue;
+    }
+
     var response = new JsonObject { ["id"] = id.DeepClone() };
     try
     {
@@ -103,5 +124,6 @@ while (await input.ReadLineAsync() is { } line)
     {
         response["error"] = new JsonObject { ["code"] = -32603, ["message"] = ex.Message };
     }
+
     Send(response);
 }

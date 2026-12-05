@@ -13,18 +13,28 @@ function instance(): Ajv2020 {
   if (!ajv) {
     ajv = new Ajv2020({ allErrors: true, strict: false });
     addFormats(ajv);
-    for (const name of SCHEMA_NAMES) ajv.addSchema(loadSchema(name));
+
+    for (const name of SCHEMA_NAMES) {
+      ajv.addSchema(loadSchema(name));
+    }
   }
+
   return ajv;
 }
 
 function validator(ref: string): ValidateFunction {
   let fn = validators.get(ref);
+
   if (!fn) {
     fn = instance().getSchema(ref);
-    if (!fn) throw new Error(`Unknown schema ${ref}`);
+
+    if (!fn) {
+      throw new Error(`Unknown schema ${ref}`);
+    }
+
     validators.set(ref, fn);
   }
+
   return fn;
 }
 
@@ -43,5 +53,6 @@ export function validate(schema: SchemaName | `${SchemaName}#/$defs/${string}`, 
   const ref = fragment ? `${SCHEMA_IDS[name]}#${fragment}` : SCHEMA_IDS[name];
   const fn = validator(ref);
   const valid = fn(data) as boolean;
+
   return { valid, errors: valid ? [] : formatErrors(fn.errors) };
 }

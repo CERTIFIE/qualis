@@ -45,9 +45,12 @@ export function resolveRules(manifests: PluginManifest[], settings: Record<strin
       let severity: Severity = rule.severity;
       let params: Record<string, unknown> = {};
       let scope: RuleScope = rule.scope ?? defaultScope(rule.type);
-      if (setting === "off") enabled = false;
-      else if (setting === "on") enabled = true;
-      else if (typeof setting === "string") {
+
+      if (setting === "off") {
+        enabled = false;
+      } else if (setting === "on") {
+        enabled = true;
+      } else if (typeof setting === "string") {
         enabled = true;
         severity = setting;
       } else if (setting) {
@@ -55,14 +58,25 @@ export function resolveRules(manifests: PluginManifest[], settings: Record<strin
         severity = setting.severity ?? severity;
         params = setting.params ?? {};
         scope = setting.scope ?? scope;
-        if (setting.exclude?.length) excludes.set(rule.id, setting.exclude);
+
+        if (setting.exclude?.length) {
+          excludes.set(rule.id, setting.exclude);
+        }
       }
-      if (!enabled) continue;
+
+      if (!enabled) {
+        continue;
+      }
 
       const paramValues: Record<string, ParamValue> = {};
-      for (const def of rule.params ?? []) paramValues[def.name] = def.default;
+
+      for (const def of rule.params ?? []) {
+        paramValues[def.name] = def.default;
+      }
+
       for (const [name, value] of Object.entries(params)) {
         const def = rule.params?.find((p) => p.name === name);
+
         if (!def) {
           warnings.push(`Rule ${rule.id} has no parameter "${name}"; ignored`);
         } else if (!checkParam(def.type, value)) {
@@ -71,11 +85,16 @@ export function resolveRules(manifests: PluginManifest[], settings: Record<strin
           paramValues[name] = value;
         }
       }
+
       active.set(rule.id, { ...rule, severity, plugin: manifest.id, defaultSeverity: rule.severity, paramValues, scope });
     }
   }
+
   for (const id of Object.keys(settings)) {
-    if (!known.has(id) && !id.startsWith("external:") && !id.startsWith("dependencies:")) warnings.push(`Unknown rule "${id}" in configuration`);
+    if (!known.has(id) && !id.startsWith("external:") && !id.startsWith("dependencies:")) {
+      warnings.push(`Unknown rule "${id}" in configuration`);
+    }
   }
+
   return { active, excludes, warnings };
 }

@@ -1,0 +1,6 @@
+{
+  "issues": "Issues · {project}",
+  "rules": "Rules · {project}",
+  "code": "Code · {project}",
+  "dependencies": "Dependencies · {project}"
+}

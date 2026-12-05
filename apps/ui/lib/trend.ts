@@ -16,14 +16,23 @@ export interface TrendGeometry {
  */
 export function trendGeometry(values: number[]): TrendGeometry {
   const n = values.length;
-  if (!n) return { pts: [], flat: true };
+
+  if (!n) {
+    return { pts: [], flat: true };
+  }
+
   const x = (i: number) => (n === 1 ? 50 : (i / (n - 1)) * 100);
   const lo0 = Math.min(...values);
   const hi0 = Math.max(...values);
-  if (hi0 === lo0) return { pts: values.map((_, i) => [x(i), VH / 2]), flat: true };
+
+  if (hi0 === lo0) {
+    return { pts: values.map((_, i) => [x(i), VH / 2]), flat: true };
+  }
+
   const pad = (hi0 - lo0) * 0.15;
   const lo = lo0 - pad;
   const hi = hi0 + pad;
+
   return { pts: values.map((v, i) => [x(i), 3 + (1 - (v - lo) / (hi - lo)) * (VH - 6)]), flat: false };
 }
 

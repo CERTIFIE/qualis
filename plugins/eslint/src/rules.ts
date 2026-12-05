@@ -10,6 +10,7 @@ const collect = (configs: readonly { rules?: object }[]): RuleMap =>
   Object.assign({}, ...configs.map((c) => (c.rules ?? {}) as RuleMap));
 const isOn = (entry: RuleEntry | undefined) => {
   const level = Array.isArray(entry) ? entry[0] : entry;
+
   return level !== undefined && level !== "off" && level !== 0;
 };
 
@@ -131,26 +132,43 @@ function wrap(eslintName: string, meta: RuleMeta, entry: RuleEntry, enabledByDef
     references: [{ publisher: project, title: `${eslintName}: ${description}`, url: meta.docs?.url ?? "https://eslint.org/docs/latest/rules/" }, ...(CWE[key] ?? [])],
     ...(canSupersede && { supersedes: [equivalent] }),
   };
+
   if (meta.docs?.requiresTypeChecking) {
     definition.exceptions = "Requires type information: it runs only when the project has a tsconfig.json (or `typeChecked` is enabled) and the file belongs to a TypeScript project.";
   }
+
   return { definition, eslintName, entry, typescriptOnly, requiresTypeChecking: Boolean(meta.docs?.requiresTypeChecking) };
 }
 
 function buildRules(): WrappedRule[] {
   const rules: WrappedRule[] = [];
+
   for (const [name, entry] of Object.entries(coreEnabled)) {
     const rule = builtinRules.get(name);
-    if (rule && isOn(entry)) rules.push(wrap(name, rule.meta as RuleMeta, entry, true));
+
+    if (rule && isOn(entry)) {
+      rules.push(wrap(name, rule.meta as RuleMeta, entry, true));
+    }
   }
+
   const tsRules = (tseslint.plugin as unknown as { rules: Record<string, { meta: RuleMeta }> }).rules;
+
   for (const [fullName, entry] of Object.entries(tsStrict)) {
-    if (!fullName.startsWith(TS_PREFIX) || !isOn(entry)) continue;
+    if (!fullName.startsWith(TS_PREFIX) || !isOn(entry)) {
+      continue;
+    }
+
     const rule = tsRules[fullName.slice(TS_PREFIX.length)];
-    if (!rule) continue;
+
+    if (!rule) {
+      continue;
+    }
+
     const recommended = isOn(tsRecommended[fullName]);
+
     rules.push(wrap(fullName, rule.meta, recommended ? tsRecommended[fullName]! : entry, recommended));
   }
+
   return rules.sort((a, b) => (a.definition.id < b.definition.id ? -1 : 1));
 }
 

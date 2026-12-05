@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const wasm = require.resolve("tree-sitter-c-sharp/tree-sitter-c_sharp.wasm");
 const target = path.join(root, "grammar");
+
 mkdirSync(target, { recursive: true });
 copyFileSync(wasm, path.join(target, "tree-sitter-c_sharp.wasm"));
 copyFileSync(path.join(path.dirname(wasm), "LICENSE"), path.join(target, "LICENSE"));

@@ -21,9 +21,11 @@ export async function importExternal(ctx: RunContext, run: PluginRun): Promise<E
   const { config, baseDir, diag } = ctx;
   const { rules, ruleExcluded, results } = run;
   const configuredReports = await globReports(config.externalIssues.reports, baseDir, ctx.outsideReport);
+
   if (config.externalIssues.reports.length > 0 && configuredReports.length === 0) {
     diag("warning", "core", `No external issue report matches ${config.externalIssues.reports.join(", ")}`);
   }
+
   const projects = config.externalIssues.dotnetErrorLogs ? run.discovered.map((f) => f.path).filter(isProjectFile) : [];
   const errorLogs = projects.length > 0 ? await findProjectErrorLogs(baseDir, projects) : [];
   const ownerOf = projectOwner(projects);
@@ -32,62 +34,117 @@ export async function importExternal(ctx: RunContext, run: PluginRun): Promise<E
     ...configuredReports.filter((f) => !errorLogFiles.has(f)).map((file) => ({ file })),
     ...errorLogs.map((l) => ({ file: l.file, compilerOnly: true, accept: (p: string) => ownerOf(p) === l.project })),
   ];
+
   for (const log of errorLogs) {
     const sources = results.filter((r) => ownerOf(r.file.path) === log.project).map((r) => r.file.absolutePath);
     const newer = await newerThan(log.file, sources);
+
     diag("info", "core", `Build error log of ${log.project}: ${ctx.reportName(log.file)}`);
-    if (newer > 0) diag("warning", "core", `${ctx.reportName(log.file)} is older than ${newer} source file(s) of ${log.project}: rebuild the project to refresh it`);
+
+    if (newer > 0) {
+      diag("warning", "core", `${ctx.reportName(log.file)} is older than ${newer} source file(s) of ${log.project}: rebuild the project to refresh it`);
+    }
   }
+
   const issues = new Map<string, PluginIssue[]>();
-  if (inputs.length === 0) return { issues, files: [] };
+
+  if (inputs.length === 0) {
+    return { issues, files: [] };
+  }
+
   const imported = await importExternalIssues(inputs, baseDir);
-  for (const w of imported.warnings) diag("warning", "core", w);
+
+  for (const w of imported.warnings) {
+    diag("warning", "core", w);
+  }
+
   const analyzedFiles = new Map(results.map((r) => [r.file.path, r]));
   const levels = new Map<string, ExternalLevel>();
   const languages = new Map<string, Set<string>>();
   let notAnalyzed = 0;
   let pastEnd = 0;
+
   for (const finding of imported.findings) {
     const target = analyzedFiles.get(finding.path);
+
     if (!target) {
       notAnalyzed++;
       continue;
     }
+
     if (finding.range.startLine > target.content.split("\n").length) {
       pastEnd++;
       continue;
     }
+
     levels.set(finding.id, maxLevel(levels.get(finding.id) ?? "none", finding.level));
     languages.set(finding.id, (languages.get(finding.id) ?? new Set()).add(target.file.language));
     const list = issues.get(finding.path) ?? [];
+
     list.push({ ruleId: finding.id, message: finding.message, range: finding.range });
     issues.set(finding.path, list);
   }
+
   for (const info of imported.rules.values()) {
     const level = levels.get(info.id);
-    if (level === undefined) continue;
+
+    if (level === undefined) {
+      continue;
+    }
+
     const rule = configuredRule(ctx, externalRule(info, level, [...languages.get(info.id)!].sort(), config.externalIssues), ruleExcluded);
-    if (rule) rules.active.set(info.id, rule);
+
+    if (rule) {
+      rules.active.set(info.id, rule);
+    }
   }
-  if (notAnalyzed > 0) diag("info", "core", `${notAnalyzed} external issue(s) on files that are not analysed were ignored`);
-  if (imported.otherProject > 0) diag("info", "core", `${imported.otherProject} issue(s) of build error logs on files of other projects were ignored`);
-  if (imported.outside > 0) diag("info", "core", `${imported.outside} external issue(s) on files outside the project were ignored`);
-  if (pastEnd > 0) diag("warning", "core", `${pastEnd} external issue(s) point past the end of their file (stale report?) and were ignored`);
+
+  if (notAnalyzed > 0) {
+    diag("info", "core", `${notAnalyzed} external issue(s) on files that are not analysed were ignored`);
+  }
+
+  if (imported.otherProject > 0) {
+    diag("info", "core", `${imported.otherProject} issue(s) of build error logs on files of other projects were ignored`);
+  }
+
+  if (imported.outside > 0) {
+    diag("info", "core", `${imported.outside} external issue(s) on files outside the project were ignored`);
+  }
+
+  if (pastEnd > 0) {
+    diag("warning", "core", `${pastEnd} external issue(s) point past the end of their file (stale report?) and were ignored`);
+  }
+
   return { issues, files: inputs.map((i) => i.file) };
 }
 
 /** The external rule with its `rules` setting applied (severity, scope, exclusions); null when the setting turns it off. */
 function configuredRule(ctx: RunContext, rule: ActiveRule, ruleExcluded: PluginRun["ruleExcluded"]): ActiveRule | null {
   const setting = ctx.config.rules[rule.id];
-  if (setting === "off") return null;
-  if (typeof setting === "string" && setting !== "on") rule.severity = setting;
-  else if (typeof setting === "object") {
-    if (setting.enabled === false) return null;
+
+  if (setting === "off") {
+    return null;
+  }
+
+  if (typeof setting === "string" && setting !== "on") {
+    rule.severity = setting;
+  } else if (typeof setting === "object") {
+    if (setting.enabled === false) {
+      return null;
+    }
+
     rule.severity = setting.severity ?? rule.severity;
     rule.scope = setting.scope ?? rule.scope;
-    if (setting.exclude?.length) ruleExcluded.set(rule.id, matcher(setting.exclude));
-    if (setting.params) ctx.diag("warning", "core", `Rule ${rule.id} is external and takes no parameters; ignored`);
+
+    if (setting.exclude?.length) {
+      ruleExcluded.set(rule.id, matcher(setting.exclude));
+    }
+
+    if (setting.params) {
+      ctx.diag("warning", "core", `Rule ${rule.id} is external and takes no parameters; ignored`);
+    }
   }
+
   return rule;
 }
 
@@ -109,6 +166,7 @@ function externalRule(
   const type: IssueType = configured ?? (info.security ? "security-hotspot" : "code-smell");
   const severity = SEVERITY_BY_LEVEL[level];
   const scope: RuleScope = defaultScope(type);
+
   return {
     id: info.id,
     name: info.name,
@@ -139,11 +197,21 @@ function ruleKey(name: string): string {
  * for the same rule (e.g. ESLint run by both the eslint rule pack and the project).
  */
 export function withoutDuplicates(external: PluginIssue[], native: { issues: PluginIssue[] }[], active: Map<string, ActiveRule>): PluginIssue[] {
-  if (external.length === 0) return external;
+  if (external.length === 0) {
+    return external;
+  }
+
   const seen = new Set<string>();
-  for (const { issues } of native) for (const i of issues) seen.add(`${i.range.startLine}\0${ruleKey(i.ruleId.slice(i.ruleId.indexOf(":") + 1))}`);
+
+  for (const { issues } of native) {
+    for (const i of issues) {
+      seen.add(`${i.range.startLine}\0${ruleKey(i.ruleId.slice(i.ruleId.indexOf(":") + 1))}`);
+    }
+  }
+
   return external.filter((i) => {
     const rule = active.get(i.ruleId);
+
     return !rule?.external || !seen.has(`${i.range.startLine}\0${ruleKey(rule.external.ruleId)}`);
   });
 }

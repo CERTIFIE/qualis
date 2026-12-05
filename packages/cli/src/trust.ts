@@ -40,6 +40,7 @@ export function trustRequest(
           : [reference.command, ...(reference.args ?? [])].map((a) => JSON.stringify(a)).join(" "),
     );
   const builds = projectBuilds(config);
+
   return commands.length > 0 || plugins.length > 0 || builds.length > 0 ? { project, commands, plugins, ...(builds.length > 0 && { builds }) } : null;
 }
 
@@ -51,21 +52,40 @@ export async function decideTrust(
   requests: TrustRequest[],
   options: { flag: boolean; interactive: boolean; prompt?: () => Prompt },
 ): Promise<boolean> {
-  if (options.flag || trustFromEnv()) return true;
-  if (requests.length === 0 || !options.interactive) return false;
+  if (options.flag || trustFromEnv()) {
+    return true;
+  }
+
+  if (requests.length === 0 || !options.interactive) {
+    return false;
+  }
+
   const prompt = (options.prompt ?? terminalPrompt)();
+
   try {
     const lines = [yellow(bold("The configuration of the analysed project asks to run its own code:"))];
+
     for (const r of requests) {
       // Exactly what would run: quoted, with control characters shown, so that the text cannot hide part of itself.
       const where = r.project ? `${safeText(r.project, true)}: ` : "";
-      for (const c of r.commands) lines.push(`  ${where}tests.run   ${safeText(JSON.stringify(c), true)}`);
-      for (const p of r.plugins) lines.push(`  ${where}plugin      ${safeText(p, true)}`);
-      for (const b of r.builds ?? []) lines.push(`  ${where}build       ${safeText(b, true)}`);
+
+      for (const c of r.commands) {
+        lines.push(`  ${where}tests.run   ${safeText(JSON.stringify(c), true)}`);
+      }
+
+      for (const p of r.plugins) {
+        lines.push(`  ${where}plugin      ${safeText(p, true)}`);
+      }
+
+      for (const b of r.builds ?? []) {
+        lines.push(`  ${where}build       ${safeText(b, true)}`);
+      }
     }
+
     lines.push(dim("It runs with your permissions. Allow it only for a repository you trust (--trust skips this question)."));
     prompt.write(lines.join("\n") + "\n");
     const answer = await prompt.ask("Run it? [y/N] ");
+
     return /^\s*y(es)?\s*$/i.test(answer);
   } finally {
     prompt.close();

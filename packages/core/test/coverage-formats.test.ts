@@ -10,8 +10,10 @@ const fixture = (name: string) => readFileSync(path.join(fixtures, name), "utf8"
 describe("JaCoCo XML", () => {
   it("reads lines and branches of every source file, inside groups too", () => {
     const files = parseJacoco(fixture("jacoco.xml"));
+
     expect([...files.keys()]).toEqual(["com/example/shop/Cart.java", "com/example/shop/util/Money.kt"]);
     const cart = files.get("com/example/shop/Cart.java")!;
+
     expect(cart.get(5)).toEqual({ hits: 1, conditions: 0, coveredConditions: 0 });
     expect(cart.get(6)).toEqual({ hits: 1, conditions: 2, coveredConditions: 1 });
     expect(cart.get(7)).toEqual({ hits: 0, conditions: 0, coveredConditions: 0 });
@@ -24,6 +26,7 @@ describe("Go coverage profile", () => {
   it("marks the lines of each block with its count and skips empty blocks", () => {
     const files = parseGoCover(fixture("coverage.out"));
     const cart = files.get("example.com/shop/api/internal/cart/cart.go")!;
+
     expect([...cart.keys()].sort((a, b) => a - b)).toEqual([5, 6, 7, 9, 10, 11, 12, 13]);
     expect(cart.get(6)?.hits).toBe(3);
     // Line 10 is shared by a block that ran and one that did not: it is covered.
@@ -41,6 +44,7 @@ describe("Clover XML", () => {
   it("reads OpenClover statements and true/false branches, ignoring method lines", () => {
     const files = parseClover(fixture("clover-openclover.xml"));
     const cart = files.get("/build/shop/src/main/java/com/example/shop/Cart.java")!;
+
     expect(cart.has(5)).toBe(false);
     expect(cart.get(6)).toEqual({ hits: 3, conditions: 2, coveredConditions: 2 });
     expect(cart.get(7)).toEqual({ hits: 0, conditions: 0, coveredConditions: 0 });
@@ -50,6 +54,7 @@ describe("Clover XML", () => {
   it("reads Istanbul cond lines as covered and uncovered branches", () => {
     const files = parseClover(fixture("clover-istanbul.xml"));
     const price = files.get("/home/ci/web/src/price.js")!;
+
     expect(price.has(1)).toBe(false);
     expect(price.get(2)).toEqual({ hits: 4, conditions: 3, coveredConditions: 2 });
     expect(price.get(4)?.hits).toBe(0);
@@ -70,6 +75,7 @@ describe("format detection", () => {
 
 describe("importCoverage with the new formats", () => {
   let root: string;
+
   afterEach(() => rmSync(root, { recursive: true, force: true }));
   const write = (rel: string, content: string) => {
     mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -89,11 +95,19 @@ describe("importCoverage with the new formats", () => {
       "services/web/cmd/main.go",
       "web/src/price.js",
     ]);
-    for (const file of projectFiles) write(file, "\n");
-    for (const name of ["jacoco.xml", "coverage.out", "clover-istanbul.xml"]) write(`reports/${name}`, fixture(name));
+
+    for (const file of projectFiles) {
+      write(file, "\n");
+    }
+
+    for (const name of ["jacoco.xml", "coverage.out", "clover-istanbul.xml"]) {
+      write(`reports/${name}`, fixture(name));
+    }
+
     const reports = ["jacoco.xml", "coverage.out", "clover-istanbul.xml"].map((n) => path.join(root, "reports", n));
 
     const { data, warnings } = await importCoverage(reports, root, projectFiles);
+
     expect(warnings).toEqual([]);
     expect([...data.keys()].sort()).toEqual([
       "java/src/main/java/com/example/shop/Cart.java",

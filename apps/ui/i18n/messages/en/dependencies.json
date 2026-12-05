@@ -1,0 +1,52 @@
+{
+  "notRunTitle": "Dependency check not run",
+  "notRun": "This analysis did not check the dependencies (disabled with <mono>dependencies.enabled: false</mono> or <mono>--no-dependencies</mono>).",
+  "source": {
+    "disabled": "disabled",
+    "unreachable": "not reachable",
+    "packagesAll": "{checked} packages checked",
+    "cvesAll": "{checked} CVEs confirmed",
+    "packagesPart": "{checked} of {total} packages checked",
+    "cvesPart": "{checked} of {total} CVEs confirmed"
+  },
+  "sources": {
+    "title": "Advisory sources",
+    "subtitle": "{packages} package versions from {manifests, plural, one {# manifest} other {# manifests}}",
+    "fromCache": "{count} from cache",
+    "staleSince": "cached answers from {date}",
+    "manifests": "Manifests",
+    "noManifests": "none found"
+  },
+  "row": {
+    "direct": "direct",
+    "transitive": "transitive",
+    "dev": "dev",
+    "accepted": "Accepted: {reason}",
+    "until": "(until {date})",
+    "malicious": "Malicious",
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "unknown": "Unknown severity"
+    },
+    "noFix": "no fix",
+    "unknown": "unknown",
+    "affected": "affected {versions}"
+  },
+  "vulnerabilities": {
+    "title": "{count, plural, one {{value} known vulnerability} other {{value} known vulnerabilities}}",
+    "inPath": "in <mono>{path}</mono> · <link>show all</link>",
+    "merged": "Merged across the sources by CVE, GHSA and OSV ids",
+    "package": "Package",
+    "vulnerability": "Vulnerability",
+    "severity": "Severity",
+    "fixedIn": "Fixed in",
+    "sources": "Sources",
+    "noneCheckedTitle": "No known vulnerabilities in what could be checked",
+    "noneTitle": "No known vulnerabilities",
+    "noneChecked": "Some sources could not be reached: see above.",
+    "none": "None of the {packages} package versions has a published vulnerability."
+  }
+}

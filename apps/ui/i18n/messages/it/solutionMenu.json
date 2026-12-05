@@ -1,0 +1,30 @@
+{
+  "button": "Soluzione",
+  "found": "{count, plural, one {Trovato # nuovo progetto} other {Trovati # nuovi progetti}} in {folder}.",
+  "noneFound": "Nessun nuovo progetto in {folder}.",
+  "unreachable": "La cartella {folder} non è raggiungibile.",
+  "renamed": "Rinominata in {name}.",
+  "removed": "{name} rimossa: i suoi progetti ora sono a sé.",
+  "add": "Aggiungi progetti…",
+  "rescan": "Cerca nuovi progetti",
+  "copied": "Copiato {folder}",
+  "copyPath": "Copia il percorso della cartella",
+  "rename": {
+    "menu": "Rinomina…",
+    "eyebrow": "Soluzione",
+    "title": "Rinomina {name}",
+    "cancel": "Annulla",
+    "confirm": "Rinomina",
+    "name": "Nome della soluzione"
+  },
+  "remove": {
+    "menu": "Rimuovi la soluzione",
+    "eyebrow": "Soluzione",
+    "title": "Rimuovere la soluzione {name}?",
+    "cancel": "Annulla",
+    "confirm": "Rimuovi la soluzione",
+    "projects": "{count, plural, =0 {Non ha progetti.} one {Il suo progetto resta in Qualis come progetto a sé, con tutte le sue analisi.} other {I suoi # progetti restano in Qualis come progetti a sé, con tutte le loro analisi.}}",
+    "untouched": "Nessuna cartella o file viene toccato.",
+    "untouchedFolder": "Nessuna cartella o file viene toccato (<mono>{folder}</mono> compresa)."
+  }
+}

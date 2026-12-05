@@ -33,17 +33,27 @@ export function runShellCommand(command: string, options: RunCommandOptions): Pr
   let partial = "";
   const collect = (chunk: Buffer) => {
     const text = chunk.toString("utf8");
+
     options.onOutput?.(text);
     const lines = (partial + text).split(/\r?\n/);
+
     partial = lines.pop() ?? "";
     tail = [...tail, ...lines].slice(-keep);
   };
+
   return new Promise((resolve) => {
     let settled = false;
     const finish = (exitCode: number | null, signal: NodeJS.Signals | null, error?: string) => {
-      if (settled) return;
+      if (settled) {
+        return;
+      }
+
       settled = true;
-      if (partial) tail = [...tail, partial].slice(-keep);
+
+      if (partial) {
+        tail = [...tail, partial].slice(-keep);
+      }
+
       resolve({
         command,
         exitCode,
@@ -54,6 +64,7 @@ export function runShellCommand(command: string, options: RunCommandOptions): Pr
       });
     };
     const child = spawn(command, { cwd: options.cwd, shell: true, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+
     child.stdout.on("data", collect);
     child.stderr.on("data", collect);
     child.on("error", (error) => finish(null, null, error.message));

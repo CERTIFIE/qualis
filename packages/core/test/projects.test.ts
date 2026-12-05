@@ -18,19 +18,29 @@ import {
 } from "../src/index.js";
 
 const roots: string[] = [];
+
 afterAll(() => {
-  for (const r of roots) rmSync(r, { recursive: true, force: true });
+  for (const r of roots) {
+    rmSync(r, { recursive: true, force: true });
+  }
 });
 
 function tree(files: Record<string, string | object>, git = true): string {
   const root = mkdtempSync(path.join(tmpdir(), "qualis-projects-"));
+
   roots.push(root);
+
   for (const [file, content] of Object.entries(files)) {
     const full = path.join(root, file);
+
     mkdirSync(path.dirname(full), { recursive: true });
     writeFileSync(full, typeof content === "string" ? content : JSON.stringify(content));
   }
-  if (git) execFileSync("git", ["init", "-q"], { cwd: root });
+
+  if (git) {
+    execFileSync("git", ["init", "-q"], { cwd: root });
+  }
+
   return root;
 }
 
@@ -57,6 +67,7 @@ describe("project detection", () => {
       "node_modules/dep/package.json": pkg("dep"),
     });
     const detection = await detectProjects(root);
+
     expect(detection.candidates.map((c) => [c.path, c.name, c.markers[0]])).toEqual([
       ["packages/core", "@gitcat/core", "workspace"],
       ["packages/desktop", "@gitcat/desktop", "workspace"],
@@ -82,6 +93,7 @@ describe("project detection", () => {
       "nameless/package.json": {},
     });
     const detection = await detectProjects(root);
+
     expect(detection.candidates.map((c) => `${c.path}${c.test ? " (test)" : ""}`)).toEqual([
       "legacy",
       "src/Shop.Api",
@@ -95,12 +107,14 @@ describe("project detection", () => {
 
   it("does not ask for a single project", async () => {
     const root = tree({ "package.json": pkg("app"), "src/index.ts": "", "tools/package.json": pkg("tools") });
+
     expect(hasSeveralProjects(await detectProjects(root))).toBe(false);
     expect(await planLayout(root, {})).toEqual({ kind: "project", source: "single project" });
   });
 
   it("finds sub-folders already analysed on their own (.qualis/report.json)", async () => {
     const root = tree({ "a/src/x.ts": "", "a/.qualis/report.json": "{}", "b/src/y.ts": "", "b/.qualis/report.json": "{}", ".gitignore": ".qualis/\n" });
+
     expect((await detectProjects(root)).candidates.map((c) => c.path)).toEqual(["a", "b"]);
   });
 });
@@ -115,9 +129,11 @@ describe("layout", () => {
 
   it("asks when nothing decides, follows the configuration, and lets the command line win", async () => {
     const root = tree(files);
+
     expect((await planLayout(root, {})).kind).toBe("ask");
     expect(await planLayout(root, { layout: "project" })).toEqual({ kind: "project", source: "configuration" });
     const solution = await planLayout(root, { solution: { name: "Shop suite", projects: ["packages/*"] } });
+
     expect(solution.kind === "solution" && [solution.name, solution.members.map((m) => [m.path, m.name])]).toEqual([
       "Shop suite",
       [
@@ -126,9 +142,11 @@ describe("layout", () => {
       ],
     ]);
     const all = await planLayout(root, { layout: "solution" });
+
     expect(all.kind === "solution" && all.members.map((m) => m.path)).toEqual(["apps/web", "packages/api", "packages/core"]);
     expect((await planLayout(root, { layout: "solution" }, { as: "project" })).kind).toBe("project");
     const cli = await planLayout(root, { layout: "project" }, { projects: ["packages/*", "!packages/api"] });
+
     expect(cli.kind === "solution" && cli.members.map((m) => m.path)).toEqual(["packages/core"]);
     await expect(planLayout(root, {}, { projects: ["nothing/*"] })).rejects.toThrow(/No project matches/);
     await expect(planLayout(root, {}, { projects: ["missing"] })).rejects.toThrow(/is not a folder/);
@@ -164,6 +182,7 @@ describe("member configuration", () => {
         qualityGate: { conditions: [{ metric: "vulnerabilities", operator: "gt", threshold: 0 }] },
       },
     );
+
     expect(merged.project).toBeUndefined();
     expect(merged.solution).toBeUndefined();
     expect(merged.exclude).toEqual([]);
@@ -183,6 +202,7 @@ describe("member configuration", () => {
       "tools/x/package.json": pkg("x"),
     });
     const core = loadConfig(path.join(root, "packages/core"));
+
     expect(core.project).toEqual({ key: "gitcat-core", name: "@gitcat/core" });
     expect(core.coverageReports).toEqual(["coverage/lcov.info"]);
     expect(core.inheritedFrom).toBe(path.join(root, "qualis.config.json"));
@@ -195,8 +215,10 @@ describe("member configuration", () => {
 describe("solution index", () => {
   it("is written in the root's output folder and matches its schema", async () => {
     const root = tree({}, false);
+
     await writeSolutionIndex(root, ".qualis", { name: "Shop", members: [{ path: "packages/core", key: "shop-core", name: "@shop/core", report: "packages/core/.qualis/report.json" }] });
     const index = readSolutionIndex(root);
+
     expect(index?.name).toBe("Shop");
     expect(validate("solution", index).errors).toEqual([]);
     expect(validate("config", { layout: "solution", solution: { name: "S", projects: ["packages/*"] } }).valid).toBe(true);

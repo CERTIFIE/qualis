@@ -1,0 +1,36 @@
+{
+  "filters": "Filtri",
+  "clear": "Azzera",
+  "clearAll": "Azzera tutto",
+  "facet": {
+    "type": "Tipo",
+    "severity": "Gravità",
+    "rule": "Regola",
+    "dir": "Cartella",
+    "file": "File"
+  },
+  "searchRules": "Cerca regole",
+  "searchFiles": "Cerca file",
+  "more": "+{count} altri, cerca per restringere",
+  "noMatchTitle": "Nessun problema corrisponde a questi filtri",
+  "noneTitle": "Nessun problema",
+  "noMatch": "Togli un filtro o svuota la ricerca. Il numero accanto a ogni filtro indica quanti problemi restano se lo scegli.",
+  "none": "Questa analisi non ha trovato problemi.",
+  "clearAllFilters": "Azzera tutti i filtri",
+  "count": "{count} problemi",
+  "new": "Nuovo",
+  "effortTitle": "Sforzo di correzione stimato",
+  "toolbarCount": "problemi · {effort} di sforzo",
+  "searchMessages": "Cerca nei messaggi",
+  "sort": {
+    "label": "Ordina",
+    "file": "Per file",
+    "severity": "Gravità",
+    "effort": "Sforzo"
+  },
+  "newOnly": "Solo codice nuovo",
+  "newUnavailable": "Non disponibile: questa analisi non ha un riferimento per il codice nuovo.",
+  "showMore": "Mostra altri {count}",
+  "shownOf": "({shown} di {total})",
+  "newCode": "Codice nuovo"
+}

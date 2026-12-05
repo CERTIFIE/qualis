@@ -1,0 +1,11 @@
+{
+  "description": "La qualità del codice dei tuoi progetti: quality gate, valutazioni, problemi, copertura, duplicazioni e complessità, lette dalle analisi di qualis analyze.",
+  "home": "Home di Qualis",
+  "footer": "Formato di report aperto · qualsiasi strumento può leggere lo stesso report.json",
+  "nav": { "label": "Principale", "projects": "Progetti", "rules": "Regole", "docs": "Documentazione" },
+  "search": { "docs": "Cerca nella documentazione", "files": "Cerca file", "projects": "Cerca progetti" },
+  "notFound": {
+    "title": "Non trovato",
+    "body": "Questo progetto, analisi, file o regola non è nella cartella dei report. <link>Torna ai progetti</link>."
+  }
+}

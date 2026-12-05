@@ -1,0 +1,61 @@
+{
+  "title": "Soluzione",
+  "emptyTitle": "Ancora nessun progetto in questa soluzione",
+  "empty": "Aggiungi progetti già presenti in Qualis, o importa una cartella con più progetti come nuova soluzione.",
+  "howCombined": "Problemi, debito e righe di codice sono somme. La copertura è pesata sulle righe da coprire, le duplicazioni sulle righe e il rapporto di debito sulle righe di codice. Le valutazioni sono le peggiori tra i progetti.",
+  "projects": "Progetti in questa soluzione",
+  "sorted": "Ordinati per ultima analisi",
+  "header": {
+    "projects": "Progetti",
+    "foundUnder": "Progetti trovati sotto {folder}",
+    "manual": "Soluzione manuale",
+    "projectCount": "{count, plural, one {# progetto} other {# progetti}}",
+    "analyses": "{count} analisi",
+    "latest": "ultima {date}",
+    "gates": "Quality gate",
+    "noAnalysis": "Nessuna analisi",
+    "failingCount": "{failed} di {total} non superati",
+    "allPassed": "Tutti e {count} superati",
+    "failing": "Non superati:"
+  },
+  "tiles": {
+    "issues": "Problemi",
+    "sumOf": "somma di {count, plural, one {# progetto} other {# progetti}}",
+    "debt": "Debito tecnico",
+    "noAnalysis": "nessuna analisi",
+    "debtRatio": "{ratio} rapporto di debito · pesato",
+    "coverage": "Copertura",
+    "lowest": "la più bassa: {name}",
+    "noCoverage": "nessun report di copertura",
+    "linesOfCode": "Righe di codice",
+    "projects": "{count, plural, one {# progetto} other {# progetti}}"
+  },
+  "gates": {
+    "title": "Quality gate",
+    "docs": "Come funziona il quality gate",
+    "subtitle": "Ogni progetto ha il proprio gate; la soluzione si limita a contarli.",
+    "noAnalysis": "Nessuna analisi"
+  },
+  "ratings": {
+    "title": "Valutazioni · la peggiore {count, plural, one {di # progetto} other {di # progetti}}",
+    "docs": "Come sono calcolate le valutazioni",
+    "subtitle": "Una soluzione vale quanto il suo progetto più debole.",
+    "reliability": "Affidabilità",
+    "security": "Sicurezza",
+    "maintainability": "Manutenibilità",
+    "worst": "la peggiore: {projects}",
+    "none": "Nessun progetto ha ancora un’analisi."
+  },
+  "coverageBar": {
+    "label": "Copertura {coverage} pesata sulle righe da coprire.",
+    "labelLowest": "Copertura {coverage} pesata sulle righe da coprire; la più bassa {name} {lowest}.",
+    "lowestTitle": "La più bassa: {name}",
+    "weighted": "pesata",
+    "lowest": "la più bassa {value}"
+  },
+  "shareBar": {
+    "label": "Righe di codice per progetto: {shares}.",
+    "title": "{name}: {lines} righe",
+    "largest": "il più grande {name}"
+  }
+}

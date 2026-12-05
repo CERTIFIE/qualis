@@ -14,5 +14,6 @@ const globalStore = globalThis as unknown as { __qualisStore?: ProjectStore };
 
 export function store(): ProjectStore {
   globalStore.__qualisStore ??= new ProjectStore({ dataDir: DATA_DIR, ttlMs: Number(process.env.QUALIS_SCAN_INTERVAL_MS ?? 2000) });
+
   return globalStore.__qualisStore;
 }

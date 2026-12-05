@@ -25,6 +25,7 @@ export async function runTestCommands(ctx: RunContext, configCommands: string[])
   const { config, overrides: o, options, diag, baseDir } = ctx;
   const skipped = !o.testCommands && !options.trustProject ? configCommands : [];
   const failed: string[] = [];
+
   if (!o.testCommands && !options.trustProject && configCommands.length > 0) {
     config.testCommands = [];
     diag(
@@ -34,16 +35,23 @@ export async function runTestCommands(ctx: RunContext, configCommands: string[])
         "Pass --trust (or QUALIS_TRUST=1) to run the commands of the configuration, or --run-tests <command>.",
     );
   }
+
   const commandsStarted = Date.now();
+
   for (const [i, command] of config.testCommands.entries()) {
     ctx.progress({ type: "command", command, index: i + 1, total: config.testCommands.length });
     const result = await runShellCommand(command, { cwd: baseDir, ...(options.onCommandOutput && { onOutput: options.onCommandOutput }) });
-    if (result.error !== undefined || result.exitCode !== 0) failed.push(command);
+
+    if (result.error !== undefined || result.exitCode !== 0) {
+      failed.push(command);
+    }
+
     if (result.error !== undefined) {
       diag("error", "tests.run", `Cannot run "${command}": ${result.error}`);
     } else if (result.exitCode !== 0) {
       const how = result.signal ? `was ended by ${result.signal}` : `exited with code ${result.exitCode}`;
       const last = result.tail.slice(-10);
+
       diag(
         "warning",
         "tests.run",
@@ -54,14 +62,21 @@ export async function runTestCommands(ctx: RunContext, configCommands: string[])
       diag("info", "tests.run", `"${command}" succeeded in ${seconds(result.durationMs)}`);
     }
   }
+
   const checkFreshness: FreshnessCheck = async (files, kind) => {
-    if (config.testCommands.length === 0) return;
+    if (config.testCommands.length === 0) {
+      return;
+    }
+
     const old = await olderThan(files, commandsStarted);
+
     if (old.length > 0) {
       const names = old.map((f) => toPosix(path.relative(baseDir, f))).join(", ");
+
       diag("warning", "core", `${old.length} ${kind} report(s) were not rewritten by tests.run and may be stale: ${names}`);
     }
   };
+
   return { checkFreshness, skipped, failed };
 }
 
@@ -78,17 +93,28 @@ export interface NewCode {
 export async function detectChanges(ctx: RunContext): Promise<NewCode> {
   const { baseDir, config, diag } = ctx;
   const vcs = await vcsInfo(baseDir);
+
   try {
     const detection = await detectNewCode(baseDir, config.newCodeReference);
+
     if (detection.status === "detected") {
       return { vcs, baseline: detection.baseline, changed: await changedLines(baseDir, detection.baseline.baseRevision), status: null };
     }
-    if (detection.status === "unavailable") diag("warning", "core", `New code cannot be determined: ${detection.message}`);
-    else diag("info", "core", `No new code: ${detection.message}`);
+
+    if (detection.status === "unavailable") {
+      diag("warning", "core", `New code cannot be determined: ${detection.message}`);
+    } else {
+      diag("info", "core", `No new code: ${detection.message}`);
+    }
+
     return { vcs, baseline: null, changed: null, status: { status: detection.status, message: detection.message } };
   } catch (error) {
-    if (config.newCodeReference !== "auto") throw error;
+    if (config.newCodeReference !== "auto") {
+      throw error;
+    }
+
     diag("warning", "core", `New code cannot be determined: ${(error as Error).message}`);
+
     return { vcs, baseline: null, changed: null, status: { status: "unavailable", message: (error as Error).message } };
   }
 }
@@ -99,10 +125,13 @@ export async function detectChanges(ctx: RunContext): Promise<NewCode> {
  */
 export async function loadPlugins(ctx: RunContext, plugins: PluginHandle[]): Promise<PluginInfo[]> {
   const { config, options, baseDir, diag } = ctx;
+
   for (const reference of config.plugins) {
     const label = typeof reference === "string" ? reference : "module" in reference ? reference.module : reference.command;
+
     if (!options.trustProject) {
       const copy = shadowedInProject(reference, { baseDir, resolveFrom: options.resolvePluginsFrom ?? [] });
+
       if (copy !== null) {
         diag(
           "warning",
@@ -113,6 +142,7 @@ export async function loadPlugins(ctx: RunContext, plugins: PluginHandle[]): Pro
         );
       }
     }
+
     const plugin = await loadPlugin(reference, {
       baseDir,
       resolveFrom: options.resolvePluginsFrom ?? [],
@@ -120,12 +150,16 @@ export async function loadPlugins(ctx: RunContext, plugins: PluginHandle[]): Pro
       validateModuleResults: options.strictPlugins ?? false,
       log: ctx.pluginLog(label),
     });
+
     if (plugins.some((p) => p.manifest.id === plugin.manifest.id)) {
       await plugin.dispose();
+
       throw new Error(`Two plugins share the id "${plugin.manifest.id}"`);
     }
+
     plugins.push(plugin);
   }
+
   const infos: PluginInfo[] = plugins.map((p) => ({
     id: p.manifest.id,
     name: p.manifest.name,
@@ -135,6 +169,8 @@ export async function loadPlugins(ctx: RunContext, plugins: PluginHandle[]): Pro
     kind: kindOf(p.manifest),
     languages: p.manifest.languages.map((l) => l.id),
   }));
+
   ctx.progress({ type: "plugins-loaded", plugins: infos });
+
   return infos;
 }

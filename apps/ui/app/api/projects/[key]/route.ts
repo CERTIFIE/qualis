@@ -9,9 +9,14 @@ type Ctx = { params: Promise<{ key: string }> };
 export async function POST(_request: NextRequest, { params }: Ctx) {
   const key = decodeURIComponent((await params).key);
   const s = store();
+
   await s.scan(true);
   const project = await s.project(key);
-  if (!project) return NextResponse.json({ status: "not-found" }, { status: 404 });
+
+  if (!project) {
+    return NextResponse.json({ status: "not-found" }, { status: 404 });
+  }
+
   return NextResponse.json({ status: "ok", analyses: project.analyses.length });
 }
 
@@ -19,5 +24,6 @@ export async function POST(_request: NextRequest, { params }: Ctx) {
 export async function DELETE(_request: NextRequest, { params }: Ctx) {
   const key = decodeURIComponent((await params).key);
   const removed = await store().remove(key);
+
   return NextResponse.json({ status: removed ? "removed" : "not-found" }, { status: removed ? 200 : 404 });
 }

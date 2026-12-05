@@ -74,16 +74,43 @@ export interface AnalyzeOptions {
 function resolveConfiguration(options: AnalyzeOptions): { config: ResolvedConfig; configCommands: string[] } {
   const config = loadConfig(options.baseDir, options.configFile, { ...(options.parentConfig !== undefined && { parent: options.parentConfig }) });
   const o = options.overrides ?? {};
-  if (o.newCodeReference !== undefined) config.newCodeReference = o.newCodeReference;
-  if (o.coverageReports) config.coverageReports = o.coverageReports;
-  if (o.testReports) config.testReports = o.testReports;
+
+  if (o.newCodeReference !== undefined) {
+    config.newCodeReference = o.newCodeReference;
+  }
+
+  if (o.coverageReports) {
+    config.coverageReports = o.coverageReports;
+  }
+
+  if (o.testReports) {
+    config.testReports = o.testReports;
+  }
+
   const configCommands = config.testCommands;
-  if (o.testCommands) config.testCommands = o.testCommands;
-  if (o.externalIssueReports) config.externalIssues.reports = o.externalIssueReports;
-  if (o.includeSources !== undefined) config.output.includeSources = o.includeSources;
-  if (o.dependencies?.enabled !== undefined) config.dependencies.enabled = o.dependencies.enabled;
-  if (o.dependencies?.offline !== undefined) config.dependencies.offline = o.dependencies.offline;
+
+  if (o.testCommands) {
+    config.testCommands = o.testCommands;
+  }
+
+  if (o.externalIssueReports) {
+    config.externalIssues.reports = o.externalIssueReports;
+  }
+
+  if (o.includeSources !== undefined) {
+    config.output.includeSources = o.includeSources;
+  }
+
+  if (o.dependencies?.enabled !== undefined) {
+    config.dependencies.enabled = o.dependencies.enabled;
+  }
+
+  if (o.dependencies?.offline !== undefined) {
+    config.dependencies.offline = o.dependencies.offline;
+  }
+
   checkConditions(config.qualityGate.conditions);
+
   return { config, configCommands };
 }
 
@@ -103,6 +130,7 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
   const newCode = await timed(ctx, "vcs", () => detectChanges(ctx));
 
   const plugins: PluginHandle[] = [];
+
   try {
     const pluginInfos: PluginInfo[] = await timed(ctx, "plugins", () => loadPlugins(ctx, plugins));
     const run = await timed(ctx, "files", () => runPlugins(ctx, plugins));
@@ -110,17 +138,22 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
     ctx.progress({ type: "phase", name: "external issues" });
     const external = await timed(ctx, "external issues", () => importExternal(ctx, run));
     const analyzed = collectIssues(ctx, run, external, newCode.changed);
+
     analyzed.sort((a, b) => compareStrings(a.file.path, b.file.path));
 
     ctx.progress({ type: "phase", name: "duplication" });
     const duplication = await timed(ctx, "duplication", () => findDuplications(ctx, analyzed.filter((a) => !a.test)));
+
     ctx.progress({ type: "phase", name: "coverage" });
     const coverage = await timed(ctx, "coverage", () => readCoverage(ctx, analyzed, commands.checkFreshness));
+
     ctx.progress({ type: "phase", name: "tests" });
     const { tests, missingData } = await timed(ctx, "tests", async () => {
       const tests = await readTests(ctx, commands.checkFreshness);
+
       return { tests, missingData: await explainMissingData(ctx, analyzed, coverage, tests, commands) };
     });
+
     ctx.progress({ type: "phase", name: "dependencies" });
     const dependencies = await timed(ctx, "dependencies", () => checkVulnerabilities(ctx, run.rules, newCode.changed));
 
@@ -138,11 +171,13 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
       const overall = overallMeasures(ctx, inputs);
       const newCodeResult = newCodeMeasures(ctx, inputs, newCode);
       const gate = qualityGate(ctx, overall, newCodeResult, newCode.status, coverage, tests.missing, dependencies.check);
+
       return { overall, newCodeResult, gate, files: fileReports(ctx, analyzed, duplication, coverage), issues: inputs.issues };
     });
 
     const usedRules: ActiveRule[] = [...run.rules.active.values()].sort((a, b) => compareStrings(a.id, b.id));
     const finished = new Date();
+
     return {
       schemaVersion: REPORT_SCHEMA_VERSION,
       tool: { name: "qualis", version: CORE_VERSION, plugins: pluginInfos },
@@ -194,11 +229,13 @@ export async function analyze(options: AnalyzeOptions): Promise<Report> {
 /** Writes a file through a temporary file and a rename, so that readers (the UI polls report.json) never see half of it. */
 async function writeAtomic(file: string, content: string): Promise<void> {
   const temp = `${file}.${process.pid}.${randomUUID().slice(0, 8)}.tmp`;
+
   try {
     await writeFile(temp, content);
     await rename(temp, file);
   } catch (error) {
     await rm(temp, { force: true });
+
     throw error;
   }
 }
@@ -215,29 +252,46 @@ export async function writeReport(
   options: { confineTo?: string } = {},
 ): Promise<string[]> {
   // The output folder of an untrusted project's configuration (or a committed .qualis link) must not lead elsewhere.
-  if (options.confineTo) await assertInsideProject(options.confineTo, outputDir, "The output folder");
+  if (options.confineTo) {
+    await assertInsideProject(options.confineTo, outputDir, "The output folder");
+  }
+
   await mkdir(outputDir, { recursive: true });
   const written: string[] = [];
+
   if (formats.includes("json")) {
     const file = path.join(outputDir, "report.json");
+
     await writeAtomic(file, JSON.stringify(report, null, 2) + "\n");
     written.push(file);
   }
+
   if (history > 0) {
     const dir = path.join(outputDir, "history");
-    if (options.confineTo) await assertInsideProject(options.confineTo, dir, "The history folder");
+
+    if (options.confineTo) {
+      await assertInsideProject(options.confineTo, dir, "The history folder");
+    }
+
     await mkdir(dir, { recursive: true });
     const file = path.join(dir, `${report.analysis.finishedAt.replace(/[-:.]/g, "")}.json`);
+
     await writeAtomic(file, JSON.stringify(report) + "\n");
     written.push(file);
     // Timestamped names sort chronologically.
     const kept = (await readdir(dir)).filter((f) => /^\d{8}T\d{6,9}Z\.json$/.test(f)).sort();
-    for (const old of kept.slice(0, Math.max(0, kept.length - history))) await rm(path.join(dir, old), { force: true });
+
+    for (const old of kept.slice(0, Math.max(0, kept.length - history))) {
+      await rm(path.join(dir, old), { force: true });
+    }
   }
+
   if (formats.includes("sarif")) {
     const file = path.join(outputDir, "report.sarif");
+
     await writeAtomic(file, JSON.stringify(toSarif(report), null, 2) + "\n");
     written.push(file);
   }
+
   return written;
 }

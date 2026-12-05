@@ -9,17 +9,24 @@ export const dynamic = "force-dynamic";
 /** Folder browser of "Import project": directories below QUALIS_BROWSE_ROOT only. */
 export async function GET(request: NextRequest) {
   let root: string;
+
   try {
     root = await realpath(BROWSE_ROOT);
   } catch {
     return NextResponse.json({ error: "root-missing", root: BROWSE_ROOT }, { status: 500 });
   }
+
   const resolved = await resolveInRoot(root, request.nextUrl.searchParams.get("path") ?? "");
-  if (!resolved.ok) return NextResponse.json({ root, error: resolved.reason });
+
+  if (!resolved.ok) {
+    return NextResponse.json({ root, error: resolved.reason });
+  }
+
   const dir = resolved.path;
   const registry = store().registry;
   const rel = path.relative(root, dir);
   const segments = rel ? rel.split(path.sep) : [];
+
   return NextResponse.json({
     root,
     path: dir,
@@ -41,6 +48,7 @@ export async function GET(request: NextRequest) {
       (await discoverProjects(root, dir)).map(async (d) => {
         const imported = await registry.byFolder(d.path);
         const solution = imported ? await registry.solutionOf(imported.key) : undefined;
+
         return { path: d.path, rel: d.rel, analyses: d.qualis.analyses, name: (await store().folderProject(d.path))?.name ?? null, imported: imported ? { key: imported.key, name: imported.name } : null, solution: solution ? { id: solution.id, name: solution.name } : null };
       }),
     ),

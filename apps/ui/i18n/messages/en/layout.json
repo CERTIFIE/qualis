@@ -1,0 +1,11 @@
+{
+  "description": "Code quality of your projects: quality gate, ratings, issues, coverage, duplications and complexity, read from the analyses of qualis analyze.",
+  "home": "Qualis home",
+  "footer": "Open report format · any tool can read the same report.json",
+  "nav": { "label": "Main", "projects": "Projects", "rules": "Rules", "docs": "Docs" },
+  "search": { "docs": "Search docs", "files": "Search files", "projects": "Search projects" },
+  "notFound": {
+    "title": "Not found",
+    "body": "This project, analysis, file or rule is not in the reports folder. <link>Back to the projects</link>."
+  }
+}

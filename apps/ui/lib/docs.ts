@@ -43,10 +43,17 @@ export interface DocsSearchEntry {
 const cache = new Map<string, unknown>();
 
 async function readJson<T>(file: string): Promise<T | null> {
-  if (process.env.NODE_ENV === "production" && cache.has(file)) return cache.get(file) as T;
+  if (process.env.NODE_ENV === "production" && cache.has(file)) {
+    return cache.get(file) as T;
+  }
+
   try {
     const data = JSON.parse(await readFile(file, "utf8")) as T;
-    if (process.env.NODE_ENV === "production") cache.set(file, data);
+
+    if (process.env.NODE_ENV === "production") {
+      cache.set(file, data);
+    }
+
     return data;
   } catch {
     return null;
@@ -61,6 +68,10 @@ export const docsSearch = async () => (await readJson<DocsSearchEntry[]>(path.jo
 /** The page of a /docs path (no segments: the introduction). Null for an unknown or unsafe path. */
 export async function docsPage(segments: string[] = []): Promise<DocsPage | null> {
   const slug = segments.length ? segments.map((s) => decodeURIComponent(s)).join("/") : "index";
-  if (!/^[a-z0-9-]+(\/[a-z0-9_.-]+)*$/i.test(slug) || slug.split("/").some((s) => s === "." || s === "..")) return null;
+
+  if (!/^[a-z0-9-]+(\/[a-z0-9_.-]+)*$/i.test(slug) || slug.split("/").some((s) => s === "." || s === "..")) {
+    return null;
+  }
+
   return readJson<DocsPage>(path.join(DOCS_DIR, "pages", `${slug}.json`));
 }

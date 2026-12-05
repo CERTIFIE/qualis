@@ -1,0 +1,69 @@
+{
+  "uploads": "{count, plural, one {{value} analisi caricata} other {{value} analisi caricate}}",
+  "gate": {
+    "none": "Nessuna analisi",
+    "failing": "{failed} di {total} non superati",
+    "passed": "Superato",
+    "allPassed": "Tutti e {count} superati"
+  },
+  "metrics": {
+    "coverage": "copertura",
+    "noCoverage": "Nessun dato di copertura",
+    "issues": "Problemi",
+    "duplications": "Duplicazioni",
+    "linesOfCode": "Righe di codice",
+    "ratings": "Valutazioni"
+  },
+  "ratings": {
+    "title": "{name}: valutazione {rating}",
+    "reliability": {
+      "long": "Affidabilità",
+      "short": "Aff"
+    },
+    "security": {
+      "long": "Sicurezza",
+      "short": "Sic"
+    },
+    "maintainability": {
+      "long": "Manutenibilità",
+      "short": "Man"
+    }
+  },
+  "project": {
+    "openSolution": "Apri la soluzione",
+    "inSolution": "in {name}",
+    "noAnalysis": "Nessuna analisi",
+    "unreachableTitle": "Cartella non raggiungibile",
+    "unreachable": "<code>{folder}</code> è stata spostata, eliminata o non è montata.",
+    "noAnalysesTitle": "Ancora nessuna analisi",
+    "noAnalysesFolder": "<code>{folder}/.qualis</code> non ha ancora un report.json. Esegui <code>qualis analyze</code> nel progetto.",
+    "noAnalysesUpload": "Aggiungi un’analisi con Leggi analisi.",
+    "reread": "Riletto a ogni visita",
+    "analyses": "{count, plural, one {{value} analisi} other {{value} analisi}}",
+    "uploaded": "Caricato",
+    "coverage": "Copertura {value}%",
+    "trendLatest": "Problemi · ultime 30 analisi",
+    "trend": "Problemi · {count} analisi",
+    "trendLabel": "Problemi di {name}"
+  },
+  "solution": {
+    "tag": "Soluzione",
+    "projects": "{count, plural, one {# progetto} other {# progetti}}",
+    "notAnalysed": "{count, plural, one {# non analizzato} other {# non analizzati}}",
+    "analyses": "{count, plural, one {{value} analisi} other {{value} analisi}}",
+    "failing": "Non superati:",
+    "coverage": "Copertura {value}%, pesata sulle righe da coprire",
+    "ratingsNote": "Valutazioni: la peggiore {count, plural, one {di # progetto} other {di # progetti}} · copertura e duplicazioni pesate sulla dimensione",
+    "members": "Progetti in {name}",
+    "member": {
+      "nd": "nessuna analisi",
+      "fail": "quality gate non superato",
+      "ok": "quality gate superato"
+    },
+    "noProjects": "Ancora nessun progetto",
+    "trend": "Problemi · tutti i progetti",
+    "trendLabel": "Problemi di {name}, tutti i progetti",
+    "manual": "Soluzione manuale · nessuna cartella",
+    "never": "Mai analizzata"
+  }
+}

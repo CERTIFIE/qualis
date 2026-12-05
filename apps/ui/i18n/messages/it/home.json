@@ -1,0 +1,19 @@
+{
+  "title": "Progetti",
+  "subtitle": "Le cartelle importate sono rilette a ogni visita, quindi le nuove analisi in .qualis compaiono da sole. Raggruppa i progetti correlati in una soluzione.",
+  "empty": "Ancora nessun progetto.",
+  "firstTitle": "Aggiungi il tuo primo progetto",
+  "first": "Importa una cartella di progetto che contiene una cartella <code>.qualis</code>, o leggi un singolo <code>report.json</code>. Qualis tiene il progetto e mostra da solo ogni nuova analisi.",
+  "projects": "Progetti",
+  "projectsSub": "{solutions, plural, one {# soluzione} other {# soluzioni}} · {folders} cartelle · {uploaded} caricati",
+  "failing": "Quality gate non superato",
+  "none": "nessuno",
+  "analyses": "Analisi",
+  "analysesSub": "cronologia di .qualis e caricamenti",
+  "latest": "Ultima analisi",
+  "noneYet": "ancora nessuna",
+  "problems": "{count, plural, one {# problema} other {# problemi}}",
+  "unreadable": "file o cartelle illeggibili",
+  "matching": "{count, plural, one {# progetto corrisponde} other {# progetti corrispondono}} a “{query}”",
+  "noMatch": "Nessun progetto corrisponde a “{query}”."
+}

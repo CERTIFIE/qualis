@@ -57,19 +57,45 @@ function commonValue(metric: GateMetric, m: CommonMeasures): MetricValue | undef
 
 function overallValue(metric: GateMetric, m: OverallMeasures): MetricValue {
   const common = commonValue(metric, m);
-  if (common !== undefined) return common;
-  if (metric === "duplicatedLinesDensity") return m.duplication.duplicatedLinesDensity;
-  if (metric === "testFailures") return m.tests ? m.tests.failed + m.tests.errors : null;
-  if (metric === "testSuccessDensity") return m.tests?.successDensity ?? null;
-  if (metric === "failedFiles") return m.failedFiles ?? 0;
-  if (metric === "uncheckedDependencies") return m.uncheckedDependencies ?? null;
+
+  if (common !== undefined) {
+    return common;
+  }
+
+  if (metric === "duplicatedLinesDensity") {
+    return m.duplication.duplicatedLinesDensity;
+  }
+
+  if (metric === "testFailures") {
+    return m.tests ? m.tests.failed + m.tests.errors : null;
+  }
+
+  if (metric === "testSuccessDensity") {
+    return m.tests?.successDensity ?? null;
+  }
+
+  if (metric === "failedFiles") {
+    return m.failedFiles ?? 0;
+  }
+
+  if (metric === "uncheckedDependencies") {
+    return m.uncheckedDependencies ?? null;
+  }
+
   return null;
 }
 
 function newCodeValue(metric: GateMetric, m: NewCodeMeasures): MetricValue {
   const common = commonValue(metric, m);
-  if (common !== undefined) return common;
-  if (metric === "duplicatedLinesDensity") return m.ncloc === 0 ? null : m.duplicatedLinesDensity;
+
+  if (common !== undefined) {
+    return common;
+  }
+
+  if (metric === "duplicatedLinesDensity") {
+    return m.ncloc === 0 ? null : m.duplicatedLinesDensity;
+  }
+
   return null;
 }
 
@@ -87,6 +113,7 @@ export function checkConditions(conditions: GateCondition[]): void {
     if ((c.scope ?? "overall") === "new" && !NEW_CODE_GATE_METRICS.includes(c.metric)) {
       throw new GateConfigError(`Quality gate metric "${c.metric}" is not available on new code`);
     }
+
     if (isRatingMetric(c.metric) !== (typeof c.threshold === "string")) {
       throw new GateConfigError(
         isRatingMetric(c.metric)
@@ -129,19 +156,38 @@ function noDataReason(
 ): { reason: string; applicable: boolean } {
   if (scope === "new" && !newCode) {
     const status = context.newCode;
-    if (!status) return { reason: "no new code", applicable: true };
+
+    if (!status) {
+      return { reason: "no new code", applicable: true };
+    }
+
     return { reason: status.message, applicable: status.status === "unavailable" };
   }
+
   if (COVERAGE_METRICS.has(c.metric)) {
-    if (!overall.coverage) return { reason: context.coverage ?? "no coverage report", applicable: true };
+    if (!overall.coverage) {
+      return { reason: context.coverage ?? "no coverage report", applicable: true };
+    }
+
     return { reason: "no new lines to cover", applicable: false };
   }
-  if (c.metric === "uncheckedDependencies") return { reason: "the dependency check is disabled", applicable: false };
+
+  if (c.metric === "uncheckedDependencies") {
+    return { reason: "the dependency check is disabled", applicable: false };
+  }
+
   if (c.metric === "testFailures" || c.metric === "testSuccessDensity") {
-    if (!overall.tests) return { reason: context.tests ?? "no test report", applicable: true };
+    if (!overall.tests) {
+      return { reason: context.tests ?? "no test report", applicable: true };
+    }
+
     return { reason: "no test was executed", applicable: true };
   }
-  if (scope === "new" && newCode && newCode.ncloc === 0) return { reason: "no new lines of code", applicable: false };
+
+  if (scope === "new" && newCode && newCode.ncloc === 0) {
+    return { reason: "no new lines of code", applicable: false };
+  }
+
   return { reason: "no data", applicable: true };
 }
 
@@ -163,22 +209,29 @@ export function evaluateGate(
     const scope = c.scope ?? "overall";
     const actual = scope === "overall" ? overallValue(c.metric, overall) : newCode ? newCodeValue(c.metric, newCode) : null;
     const base = { metric: c.metric, scope, operator: c.operator, threshold: c.threshold, actual };
+
     if (actual === null) {
       const { reason, applicable } = noDataReason(c, scope, overall, newCode, context);
       const onNoData: NoDataPolicy = applicable ? (c.onNoData ?? defaultPolicy) : "ignore";
+
       return { ...base, status: onNoData === "fail" ? "failed" : "no-data", onNoData, reason };
     }
+
     const a = toNumber(actual);
     const t = toNumber(c.threshold);
     const failed = c.operator === "gt" ? a > t : a < t;
+
     // Fail closed: a security condition cannot pass on dependencies nobody checked. It passes on the code and
     // the checked packages only, so it is a condition without (complete) data, handled by the onNoData policy.
     if (!failed && scope === "overall" && context.dependencies && DEPENDENCY_SECURITY_METRICS.has(c.metric)) {
       const onNoData: NoDataPolicy = c.onNoData ?? defaultPolicy;
+
       return { ...base, status: onNoData === "fail" ? "failed" : "no-data", onNoData, reason: context.dependencies };
     }
+
     return { ...base, status: failed ? "failed" : "passed" };
   });
+
   return {
     name: gate.name,
     status: conditions.some((c) => c.status === "failed") ? "failed" : "passed",

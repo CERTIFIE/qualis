@@ -1,0 +1,49 @@
+{
+  "frame": {
+    "coverage": "Copertura",
+    "duplications": "Duplicazioni",
+    "none": "(nessuna)",
+    "issues": "Problemi"
+  },
+  "filter": "Filtra i file",
+  "viewLabel": "Vista",
+  "tree": "Albero",
+  "allFiles": "Tutti i file",
+  "files": "{count} file",
+  "noMatchTitle": "Nessun file corrisponde",
+  "noMatch": "Cambia il filtro.",
+  "columns": {
+    "name": "Nome",
+    "file": "File",
+    "ncloc": "Righe di codice",
+    "complexity": "Complessità",
+    "cognitive": "Cognitiva",
+    "mi": "MI min.",
+    "coverage": "Copertura",
+    "dup": "Righe dup.",
+    "issues": "Problemi",
+    "debt": "Debito"
+  },
+  "tiles": {
+    "linesOfCode": "Righe di codice",
+    "files": "{count} file",
+    "filesIn": "{count} file in {dir}",
+    "complexity": "Complessità",
+    "cognitive": "{count} cognitiva",
+    "coverage": "Copertura",
+    "notInReports": "{count} file non presenti in alcun report",
+    "lineCoverage": "copertura delle righe",
+    "noCoverage": "nessun dato di copertura",
+    "lowestMaintainability": "Manutenibilità più bassa",
+    "lowestMaintainabilitySub": "indice di manutenibilità della funzione peggiore"
+  },
+  "legend": {
+    "dash": "Copertura “—”: esclusa da <mono>coverage.exclude</mono> o senza dati di copertura",
+    "notInReports": "non presente in alcun report, contato come non coperto",
+    "mi": "MI min.: indice di manutenibilità più basso tra le funzioni (0–100, segnalato sotto 20)"
+  },
+  "coverageCell": {
+    "excluded": "Escluso dalla copertura (coverage.exclude)",
+    "notInReports": "Non presente in alcun report di copertura: contato come non coperto"
+  }
+}

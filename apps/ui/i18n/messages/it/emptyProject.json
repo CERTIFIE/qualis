@@ -1,0 +1,6 @@
+{
+  "folderTitle": "Ancora nessuna analisi",
+  "folder": "Qualis legge <code>{folder}/.qualis</code> a ogni visita e lì non c’è ancora un <code>report.json</code> valido. Esegui <code>qualis analyze</code> nella cartella del progetto: questa pagina mostra l’analisi appena viene scritta. Puoi anche aggiungere un report.json con <b>Leggi analisi</b>.",
+  "uploadedTitle": "Nessuna analisi",
+  "uploaded": "Questo progetto non ha più analisi caricate. Aggiungine una con <b>Leggi analisi</b> o collega la cartella del progetto dal menu Progetto."
+}

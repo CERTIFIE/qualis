@@ -34,8 +34,12 @@ const NPM = path.join(OUT, "npm");
 const NPMJS = path.join(OUT, "npmjs");
 const ASSETS = path.join(OUT, "assets");
 const TMP = path.join(OUT, "tmp");
+
 rmSync(OUT, { recursive: true, force: true });
-for (const dir of [NPM, NPMJS, ASSETS, TMP]) mkdirSync(dir, { recursive: true });
+
+for (const dir of [NPM, NPMJS, ASSETS, TMP]) {
+  mkdirSync(dir, { recursive: true });
+}
 
 const run = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" }).trim();
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
@@ -46,54 +50,88 @@ const scopedName = (name) => (name.startsWith("@qualis/") ? `${scope}/qualis-${n
 
 // 1. npm packages ------------------------------------------------------------------------------------------------
 const packages = [];
+
 for (const dir of ["packages", "plugins"]) {
   for (const name of readdirSync(path.join(root, dir))) {
     const file = path.join(root, dir, name, "package.json");
-    if (!existsSync(file)) continue;
+
+    if (!existsSync(file)) {
+      continue;
+    }
+
     const json = readJson(file);
-    if (!json.private) packages.push({ dir: path.join(dir, name), name: json.name });
+
+    if (!json.private) {
+      packages.push({ dir: path.join(dir, name), name: json.name });
+    }
   }
 }
+
 const ours = new Set(packages.map((p) => p.name));
 
 for (const pkg of packages) {
   const work = path.join(TMP, pkg.name.replace(/[@/]/g, "_"));
+
   mkdirSync(work, { recursive: true });
   // pnpm pack replaces workspace:* with the exact version.
   run("pnpm", ["pack", "--pack-destination", work], path.join(root, pkg.dir));
   const tgz = readdirSync(work).find((f) => f.endsWith(".tgz"));
+
   run("tar", ["-xzf", tgz], work);
   const manifestFile = path.join(work, "package", "package.json");
   const manifest = readJson(manifestFile);
+
   manifest.name = scopedName(pkg.name);
+
   for (const field of ["dependencies", "optionalDependencies", "peerDependencies"]) {
     for (const [dep, range] of Object.entries(manifest[field] ?? {})) {
-      if (ours.has(dep)) manifest[field][dep] = `npm:${scopedName(dep)}@${range.replace(/^[\^~]/, "")}`;
+      if (ours.has(dep)) {
+        manifest[field][dep] = `npm:${scopedName(dep)}@${range.replace(/^[\^~]/, "")}`;
+      }
     }
   }
+
   manifest.repository = { type: "git", url: `git+${repoUrl}.git`, directory: pkg.dir };
+
   // `qualis ui` starts the web UI package under its published name.
-  if (pkg.name === "qualis") manifest.qualis = { ui: scopedName("@qualis/ui") };
+  if (pkg.name === "qualis") {
+    manifest.qualis = { ui: scopedName("@qualis/ui") };
+  }
+
   manifest.homepage = `https://${owner.toLowerCase()}.github.io/${repoName}/`;
   manifest.bugs = { url: `${repoUrl}/issues` };
   // Scoped packages are private by default on npmjs: these are public (GitHub Packages ignores the field).
   manifest.publishConfig = { access: "public" };
+
   // Apache-2.0 section 4: every redistributed package carries the license and the attribution notices.
-  for (const file of ["LICENSE", "NOTICE"]) cpSync(path.join(root, file), path.join(work, "package", file));
-  if (Array.isArray(manifest.files)) manifest.files = [...new Set([...manifest.files, "LICENSE", "NOTICE"])];
+  for (const file of ["LICENSE", "NOTICE"]) {
+    cpSync(path.join(root, file), path.join(work, "package", file));
+  }
+
+  if (Array.isArray(manifest.files)) {
+    manifest.files = [...new Set([...manifest.files, "LICENSE", "NOTICE"])];
+  }
+
   // The page of the package on npmjs shows its README.
   const readme = path.join(work, "package", "README.md");
-  if (!existsSync(readme)) writeFileSync(readme, packageReadme(pkg.name, manifest));
+
+  if (!existsSync(readme)) {
+    writeFileSync(readme, packageReadme(pkg.name, manifest));
+  }
+
   writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
   const packed = run("npm", ["pack", "--json", "--pack-destination", NPM, "./package"], work);
   const filename = JSON.parse(packed)[0].filename;
+
   cpSync(path.join(NPM, filename), path.join(ASSETS, filename));
   console.log(`npm    ${manifest.name}@${version}  ->  release/npm/${filename}`);
+
   if (pkg.name === "qualis") {
     // The same CLI under its own name, for npmjs only. Its dependencies stay the scoped packages.
     manifest.name = "qualis";
     writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
     const unscoped = JSON.parse(run("npm", ["pack", "--json", "--pack-destination", NPMJS, "./package"], work))[0].filename;
+
     console.log(`npm    qualis@${version}  ->  release/npmjs/${unscoped}`);
   }
 }
@@ -105,19 +143,32 @@ for (const pkg of packages) {
 {
   const ui = path.join(root, "apps/ui");
   const standalone = path.join(ui, ".next/standalone/apps/ui");
-  if (!existsSync(path.join(standalone, "server.js"))) throw new Error("apps/ui is not built: run `pnpm --filter @qualis/ui build` first.");
+
+  if (!existsSync(path.join(standalone, "server.js"))) {
+    throw new Error("apps/ui is not built: run `pnpm --filter @qualis/ui build` first.");
+  }
+
   const docs = path.join(root, "docs/site/app");
-  if (!existsSync(path.join(docs, "nav.json"))) throw new Error("docs/site/app is missing: run `pnpm --filter @qualis/docs build` first.");
+
+  if (!existsSync(path.join(docs, "nav.json"))) {
+    throw new Error("docs/site/app is missing: run `pnpm --filter @qualis/docs build` first.");
+  }
+
   const source = readJson(path.join(ui, "package.json"));
   const work = path.join(TMP, "ui", "package");
   const server = path.join(work, "server");
+
   mkdirSync(server, { recursive: true });
   cpSync(standalone, server, { recursive: true, filter: (src) => src !== path.join(standalone, "node_modules") && src !== path.join(standalone, "package.json") });
   cpSync(path.join(ui, ".next/static"), path.join(server, ".next/static"), { recursive: true });
   cpSync(path.join(ui, "public"), path.join(server, "public"), { recursive: true });
   cpSync(docs, path.join(work, "docs"), { recursive: true });
   cpSync(path.join(ui, "bin"), path.join(work, "bin"), { recursive: true });
-  for (const file of ["LICENSE", "NOTICE"]) cpSync(path.join(root, file), path.join(work, file));
+
+  for (const file of ["LICENSE", "NOTICE"]) {
+    cpSync(path.join(root, file), path.join(work, file));
+  }
+
   const runtime = ["next", "react", "react-dom"];
   const manifest = {
     name: scopedName(source.name),
@@ -134,6 +185,7 @@ for (const pkg of packages) {
     bugs: { url: `${repoUrl}/issues` },
     publishConfig: { access: "public" },
   };
+
   writeFileSync(path.join(work, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   writeFileSync(
     path.join(work, "README.md"),
@@ -159,6 +211,7 @@ Without installing it: \`npx ${manifest.name} start\`. The UI is also published 
 `,
   );
   const filename = JSON.parse(run("npm", ["pack", "--json", "--pack-destination", NPM, "./package"], path.dirname(work)))[0].filename;
+
   cpSync(path.join(NPM, filename), path.join(ASSETS, filename));
   console.log(`npm    ${manifest.name}@${version}  ->  release/npm/${filename}`);
 }
@@ -170,6 +223,7 @@ function packageReadme(sourceName, manifest) {
     sourceName === "qualis"
       ? `\`\`\`bash\nnpm install --global ${scope}/qualis\nqualis analyze\n\`\`\`\n\nOr as a development dependency of a project: \`npm install --save-dev ${scope}/qualis\`, then \`npx qualis analyze\`.`
       : `This package is installed with the \`qualis\` command line (\`npm install --global ${scope}/qualis\`). To use it on its own, install it under its source name, so that the imports work unchanged:\n\n\`\`\`bash\nnpm install ${sourceName}@npm:${manifest.name}\n\`\`\``;
+
   return `# ${manifest.name}
 
 ${manifest.description ?? "Part of Qualis, open static code analysis."}
@@ -185,10 +239,15 @@ ${install}
 // 2. Standalone qualis command ------------------------------------------------------------------------------------
 const bundleName = `qualis-${version}`;
 const bundle = path.join(TMP, bundleName);
+
 // A flat node_modules (no symlinks), so that the archive also works on Windows.
 run("pnpm", ["--filter", "qualis", "deploy", "--prod", "--legacy", "--config.node-linker=hoisted", bundle]);
 rmSync(path.join(bundle, "node_modules", ".bin"), { recursive: true, force: true });
-for (const file of ["LICENSE", "NOTICE"]) cpSync(path.join(root, file), path.join(bundle, file));
+
+for (const file of ["LICENSE", "NOTICE"]) {
+  cpSync(path.join(root, file), path.join(bundle, file));
+}
+
 writeFileSync(
   path.join(bundle, "README.txt"),
   `Qualis ${version}: the qualis command with all its dependencies.
@@ -208,6 +267,7 @@ console.log(`bundle release/assets/${bundleName}.tar.gz, .zip`);
 
 // 3. Documentation site -------------------------------------------------------------------------------------------
 const site = path.join(root, "docs", "site");
+
 if (existsSync(path.join(site, "index.html"))) {
   // site/app holds the same pages as data for the web UI: not part of the static site.
   run("zip", ["-qr", path.join(ASSETS, `qualis-docs-${version}.zip`), ".", "-x", "app/*"], site);
@@ -220,5 +280,6 @@ if (existsSync(path.join(site, "index.html"))) {
 const sums = readdirSync(ASSETS)
   .sort()
   .map((f) => `${createHash("sha256").update(readFileSync(path.join(ASSETS, f))).digest("hex")}  ${f}`);
+
 writeFileSync(path.join(ASSETS, "SHA256SUMS.txt"), `${sums.join("\n")}\n`);
 rmSync(TMP, { recursive: true, force: true });

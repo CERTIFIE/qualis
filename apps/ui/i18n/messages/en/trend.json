@@ -1,0 +1,13 @@
+{
+  "analyses": "{count, plural, one {{value} analysis} other {{value} analyses}}",
+  "summaryFlat": "{label}: {value} in all {count} analyses, from {from} to {to}. Arrow keys read each analysis.",
+  "summaryOne": "{label}: one analysis, {value} on {date}.",
+  "summary": "{label}: {count} analyses, from {first} on {from} to {last} on {to}. Arrow keys read each analysis.",
+  "first": "first analysis shown",
+  "unchanged": "±0 vs previous",
+  "delta": "{delta} vs previous",
+  "gateFailed": "gate failed",
+  "gateFailedTitle": "Quality gate failed",
+  "onlyOne": "Only one analysis so far: the next ones appear here.",
+  "noChange": "No change in {count} analyses"
+}

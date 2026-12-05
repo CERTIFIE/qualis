@@ -1,0 +1,14 @@
+{
+  "coverage": {
+    "label": "Copertura {coverage}.",
+    "labelTarget": "Copertura {coverage}, obiettivo del quality gate {target}%.",
+    "lines": "righe {value}",
+    "gate": "gate {target}%",
+    "branch": "rami {value}"
+  },
+  "debt": {
+    "label": "Rapporto di debito {ratio}, valutazione {rating}. Fasce: {bands}.",
+    "upTo": "{letter} fino a {value}%",
+    "above": "{letter} oltre {value}%"
+  }
+}

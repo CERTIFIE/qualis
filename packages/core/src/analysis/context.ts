@@ -40,6 +40,7 @@ export function createContext(options: AnalyzeOptions, config: ResolvedConfig): 
     log.log(level === "warning" ? "warning" : level, file ? `${file}: ${message}` : message);
   };
   const baseDir = config.baseDir;
+
   return {
     options,
     overrides: options.overrides ?? {},
@@ -49,8 +50,11 @@ export function createContext(options: AnalyzeOptions, config: ResolvedConfig): 
     diag,
     pluginLog: (source) => ({
       log: (level: LogLevel, message: string) => {
-        if (level === "warning" || level === "error") diag(level, source, message);
-        else log.log(level, `[${source}] ${message}`);
+        if (level === "warning" || level === "error") {
+          diag(level, source, message);
+        } else {
+          log.log(level, `[${source}] ${message}`);
+        }
       },
     }),
     progress: options.onProgress ?? (() => undefined),
@@ -64,6 +68,7 @@ export function createContext(options: AnalyzeOptions, config: ResolvedConfig): 
 /** Runs one phase and records how long it took. */
 export async function timed<T>(ctx: RunContext, name: PhaseName, run: () => T | Promise<T>): Promise<T> {
   const started = performance.now();
+
   try {
     return await run();
   } finally {
@@ -72,23 +77,37 @@ export async function timed<T>(ctx: RunContext, name: PhaseName, run: () => T | 
 }
 
 export async function globReports(patterns: string[], baseDir: string, onOutside: (file: string) => void): Promise<string[]> {
-  if (patterns.length === 0) return [];
+  if (patterns.length === 0) {
+    return [];
+  }
+
   const found = await fg(patterns, { cwd: baseDir, absolute: true, dot: true, onlyFiles: true, ignore: ["**/node_modules/**"] });
   // Reports are read only from inside the project, even through a symbolic link (see discoverFiles).
   const realBase = await realpath(baseDir);
   const inside: string[] = [];
+
   for (const file of new Set(found)) {
-    if (await isInside(realBase, file)) inside.push(file);
-    else onOutside(toPosix(path.relative(baseDir, file)));
+    if (await isInside(realBase, file)) {
+      inside.push(file);
+    } else {
+      onOutside(toPosix(path.relative(baseDir, file)));
+    }
   }
+
   return inside.sort();
 }
 
 /** Reports that are older than `since` (ms), e.g. not rewritten by the `tests.run` commands. */
 export async function olderThan(files: string[], since: number): Promise<string[]> {
   const old: string[] = [];
+
   // One second of tolerance for file systems with a coarse modification time.
-  for (const file of files) if ((await stat(file)).mtimeMs < since - 1000) old.push(file);
+  for (const file of files) {
+    if ((await stat(file)).mtimeMs < since - 1000) {
+      old.push(file);
+    }
+  }
+
   return old;
 }
 
@@ -96,6 +115,12 @@ export const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
 export function intersectSize(a: Set<number>, b: Set<number>): number {
   let n = 0;
-  for (const x of a) if (b.has(x)) n++;
+
+  for (const x of a) {
+    if (b.has(x)) {
+      n++;
+    }
+  }
+
   return n;
 }

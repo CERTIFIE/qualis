@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BookOpen, Search } from "@/components/icons";
 import type { IssueType } from "@qualis/schema";
-import { ParamInput } from "@/components/client";
+import { ParamInput } from "@/components/common/ParamInput";
 import { EmptyProject } from "@/components/EmptyProject";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { CardHeader, Empty, SeverityBadge, TypeBadge } from "@/components/ui";
+import { CardHeader } from "@/components/common/CardHeader";
+import { Empty } from "@/components/common/Empty";
+import { SeverityBadge } from "@/components/common/SeverityBadge";
+import { TypeBadge } from "@/components/common/TypeBadge";
 import { fDebt, fInt } from "@/lib/format";
 import { loadProject, param, projectHref, type SearchParams } from "@/lib/project";
-import { ISSUE_TYPES, TYPE_LABEL } from "@/lib/vocab";
+import { ISSUE_TYPES } from "@/lib/vocab";
 
 type Props = { params: Promise<{ project: string }>; searchParams: Promise<SearchParams> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: `Rules · ${decodeURIComponent((await params).project)}` };
+  const t = await getTranslations("pages");
+
+  return { title: t("rules", { project: decodeURIComponent((await params).project) }) };
 }
 
 const LIMIT = 100;
@@ -23,14 +29,24 @@ export default async function RulesPage({ params, searchParams }: Props) {
   const slug = decodeURIComponent((await params).project);
   const sp = await searchParams;
   const loaded = await loadProject(slug, sp);
-  if ("empty" in loaded) return <EmptyProject project={loaded.project} />;
+
+  if ("empty" in loaded) {
+    return <EmptyProject project={loaded.project} />;
+  }
+
   const { project, analysis, report, analysisParam } = loaded;
+  const t = await getTranslations("rules");
+  const tv = await getTranslations("vocab.type");
   const plugin = param(sp, "plugin") ?? "";
   const type = (param(sp, "type") ?? "") as IssueType | "";
   const withIssues = param(sp, "with") === "1";
   const text = (param(sp, "q") ?? "").toLowerCase();
   const issuesByRule = new Map<string, number>();
-  for (const i of report.issues) issuesByRule.set(i.ruleId, (issuesByRule.get(i.ruleId) ?? 0) + 1);
+
+  for (const i of report.issues) {
+    issuesByRule.set(i.ruleId, (issuesByRule.get(i.ruleId) ?? 0) + 1);
+  }
+
   const plugins = [...new Set(report.rules.map((r) => r.plugin))];
   const rules = report.rules
     .filter((r) => (!plugin || r.plugin === plugin) && (!type || r.type === type) && (!withIssues || issuesByRule.has(r.id)) && (!text || r.id.toLowerCase().includes(text) || r.name.toLowerCase().includes(text)))
@@ -44,9 +60,9 @@ export default async function RulesPage({ params, searchParams }: Props) {
       <div className="wrap">
         <div className="list-bar">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="seg" role="group" aria-label="Plugin">
+            <div className="seg" role="group" aria-label={t("plugin")}>
               <Link href={href({ plugin: null })} aria-current={!plugin ? "true" : undefined}>
-                All
+                {t("all")}
               </Link>
               {plugins.map((p) => (
                 <Link key={p} href={href({ plugin: p })} aria-current={plugin === p ? "true" : undefined}>
@@ -54,41 +70,41 @@ export default async function RulesPage({ params, searchParams }: Props) {
                 </Link>
               ))}
             </div>
-            <div className="seg" role="group" aria-label="Type">
+            <div className="seg" role="group" aria-label={t("type")}>
               <Link href={href({ type: null })} aria-current={!type ? "true" : undefined}>
-                All types
+                {t("allTypes")}
               </Link>
-              {ISSUE_TYPES.map((t) => (
-                <Link key={t} href={href({ type: t })} aria-current={type === t ? "true" : undefined}>
-                  {TYPE_LABEL[t].badge}
+              {ISSUE_TYPES.map((it) => (
+                <Link key={it} href={href({ type: it })} aria-current={type === it ? "true" : undefined}>
+                  {tv(`${it}.badge`)}
                 </Link>
               ))}
             </div>
             <Link href={href({ with: withIssues ? null : "1" })} className="toggle" role="switch" aria-checked={withIssues}>
               <span className="sw" />
-              With issues only
+              {t("withIssues")}
             </Link>
           </div>
           <div className="search block max-w-[260px]">
             <Search aria-hidden strokeWidth={1.75} />
             <Suspense>
-              <ParamInput name="q" placeholder="Search rules" />
+              <ParamInput name="q" placeholder={t("search")} />
             </Suspense>
           </div>
         </div>
         <div className="card">
-          <CardHeader title={`${fInt(rules.length)} active rules`} subtitle="Rules that ran in this analysis, with their effective severity" />
+          <CardHeader title={t("active", { count: fInt(rules.length) })} subtitle={t("subtitle")} />
           {rules.length ? (
             <div className="tbl-wrap">
               <table className="tbl">
                 <thead>
                   <tr>
-                    <th>Rule</th>
-                    <th>Type</th>
-                    <th>Severity</th>
-                    <th>Plugin</th>
-                    <th className="num">Effort</th>
-                    <th className="num">Issues</th>
+                    <th>{t("col.rule")}</th>
+                    <th>{t("col.type")}</th>
+                    <th>{t("col.severity")}</th>
+                    <th>{t("col.plugin")}</th>
+                    <th className="num">{t("col.effort")}</th>
+                    <th className="num">{t("col.issues")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -100,7 +116,7 @@ export default async function RulesPage({ params, searchParams }: Props) {
                         </Link>
                         <div className="mono text-[11.5px] text-faint">
                           {r.id}
-                          {r.supersedes?.length ? ` · supersedes ${r.supersedes.length}` : ""}
+                          {r.supersedes?.length ? ` · ${t("supersedes", { count: r.supersedes.length })}` : ""}
                         </div>
                       </td>
                       <td>
@@ -118,11 +134,11 @@ export default async function RulesPage({ params, searchParams }: Props) {
               </table>
             </div>
           ) : (
-            <Empty icon={BookOpen} title="No rules match">Change the plugin, the type or the search.</Empty>
+            <Empty icon={BookOpen} title={t("noMatchTitle")}>{t("noMatch")}</Empty>
           )}
           {rules.length > LIMIT && (
             <div className="border-t border-line px-4 py-3 text-xs text-faint">
-              Showing {LIMIT} of {fInt(rules.length)} · refine the search
+              {t("limited", { limit: LIMIT, total: fInt(rules.length) })}
             </div>
           )}
         </div>

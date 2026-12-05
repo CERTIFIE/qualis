@@ -1,0 +1,38 @@
+{
+  "type": {
+    "bug": { "label": "Bug", "plural": "Bug", "badge": "Bug", "characteristic": "Affidabilità" },
+    "vulnerability": { "label": "Vulnerabilità", "plural": "Vulnerabilità", "badge": "Vulnerabilità", "characteristic": "Sicurezza" },
+    "security-hotspot": { "label": "Punto critico di sicurezza", "plural": "Punti critici di sicurezza", "badge": "Hotspot", "characteristic": "Sicurezza" },
+    "code-smell": { "label": "Code smell", "plural": "Code smell", "badge": "Code smell", "characteristic": "Manutenibilità" }
+  },
+  "severity": {
+    "blocker": "Bloccante",
+    "critical": "Critica",
+    "major": "Maggiore",
+    "minor": "Minore",
+    "info": "Info"
+  },
+  "metric": {
+    "reliabilityRating": "Valutazione di affidabilità",
+    "securityRating": "Valutazione di sicurezza",
+    "maintainabilityRating": "Valutazione di manutenibilità",
+    "issues": "Problemi",
+    "blockerIssues": "Problemi bloccanti",
+    "criticalIssues": "Problemi critici",
+    "majorIssues": "Problemi maggiori",
+    "bugs": "Bug",
+    "vulnerabilities": "Vulnerabilità",
+    "securityHotspots": "Punti critici di sicurezza",
+    "codeSmells": "Code smell",
+    "technicalDebtMinutes": "Debito tecnico",
+    "debtRatio": "Rapporto di debito",
+    "coverage": "Copertura",
+    "lineCoverage": "Copertura delle righe",
+    "branchCoverage": "Copertura dei rami",
+    "duplicatedLinesDensity": "Righe duplicate",
+    "testFailures": "Test falliti",
+    "testSuccessDensity": "Test riusciti",
+    "failedFiles": "File non analizzati",
+    "uncheckedDependencies": "Dipendenze non verificate"
+  }
+}

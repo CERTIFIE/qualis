@@ -1,0 +1,22 @@
+{
+  "label": "Progetto",
+  "projects": "Progetti",
+  "tabs": {
+    "overview": "Panoramica",
+    "issues": "Problemi",
+    "code": "Codice",
+    "rules": "Regole",
+    "dependencies": "Dipendenze"
+  },
+  "analyses": "{count, plural, one {{value} analisi} other {{value} analisi}}",
+  "latest": "ultima",
+  "uploaded": "caricata",
+  "history": "cronologia",
+  "folderMissing": "La cartella {folder} non è raggiungibile (spostata, eliminata o non montata): sono mostrate solo le analisi caricate.",
+  "gateFailed": "{failed} di {total} condizioni fallite su <b>{name}</b>",
+  "sources": {
+    "readFrom": "Analisi lette da {folder}/.qualis",
+    "uploaded": "Caricato · {value} analisi",
+    "plusUploaded": "+{value} caricate"
+  }
+}

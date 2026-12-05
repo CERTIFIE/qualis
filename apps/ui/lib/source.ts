@@ -28,30 +28,57 @@ export function stripBom(text: string): string {
 const isInside = (root: string, target: string) => target === root || target.startsWith(root + path.sep);
 
 export async function resolveSource(file: FileReport, folder: string | null): Promise<SourceResult> {
-  if (typeof file.source === "string") return { mode: "embedded", text: file.source };
-  if (!folder) return { mode: "no-folder" };
+  if (typeof file.source === "string") {
+    return { mode: "embedded", text: file.source };
+  }
+
+  if (!folder) {
+    return { mode: "no-folder" };
+  }
+
   const target = path.resolve(/*turbopackIgnore: true*/ folder, file.path);
   let realFolder: string;
   let real: string;
+
   try {
     realFolder = await realpath(folder);
     real = await realpath(target);
   } catch {
     return { mode: "missing", path: target, reason: "not-found" };
   }
-  if (!isInside(realFolder, real)) return { mode: "missing", path: target, reason: "outside" };
+
+  if (!isInside(realFolder, real)) {
+    return { mode: "missing", path: target, reason: "outside" };
+  }
+
   const info = await stat(real);
-  if (!info.isFile()) return { mode: "missing", path: target, reason: "not-found" };
-  if (info.size > MAX_SOURCE_BYTES) return { mode: "missing", path: target, reason: "too-large" };
+
+  if (!info.isFile()) {
+    return { mode: "missing", path: target, reason: "not-found" };
+  }
+
+  if (info.size > MAX_SOURCE_BYTES) {
+    return { mode: "missing", path: target, reason: "too-large" };
+  }
+
   const handle = await open(real, "r");
   let buffer: Buffer;
+
   try {
     buffer = await handle.readFile();
   } finally {
     await handle.close();
   }
-  if (buffer.subarray(0, 8000).includes(0)) return { mode: "missing", path: target, reason: "binary" };
+
+  if (buffer.subarray(0, 8000).includes(0)) {
+    return { mode: "missing", path: target, reason: "binary" };
+  }
+
   const text = stripBom(buffer.toString("utf8"));
-  if (!file.sha256) return { mode: "disk-unverified", text, path: target };
+
+  if (!file.sha256) {
+    return { mode: "disk-unverified", text, path: target };
+  }
+
   return contentHash(text) === file.sha256.toLowerCase() ? { mode: "disk", text, path: target, verified: true } : { mode: "changed", text, path: target };
 }

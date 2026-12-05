@@ -50,8 +50,12 @@ internal sealed class RuleCatalog
         foreach (var line in File.ReadLines(file))
         {
             var match = System.Text.RegularExpressions.Regex.Match(line, @"^\s*dotnet_diagnostic\.(CA\d+)\.severity\s*=\s*(\w+)");
-            if (match.Success && match.Groups[2].Value != "none") result[match.Groups[1].Value] = match.Groups[2].Value;
+            if (match.Success && match.Groups[2].Value != "none")
+            {
+                result[match.Groups[1].Value] = match.Groups[2].Value;
+            }
         }
+
         return result;
     }
 
@@ -68,9 +72,13 @@ internal sealed class RuleCatalog
         {
             foreach (var d in analyzer.SupportedDiagnostics)
             {
-                if (d.Id.StartsWith("CA", StringComparison.Ordinal) && !descriptors.ContainsKey(d.Id)) descriptors[d.Id] = d;
+                if (d.Id.StartsWith("CA", StringComparison.Ordinal) && !descriptors.ContainsKey(d.Id))
+                {
+                    descriptors[d.Id] = d;
+                }
             }
         }
+
         return new RuleCatalog(analyzers, descriptors, ReadRecommended(Path.Combine(folder, "recommended.globalconfig")));
     }
 
@@ -87,7 +95,11 @@ internal sealed class RuleCatalog
     /// <summary>Severity by issue type; Microsoft's `error` level and default errors are critical.</summary>
     private string SeverityOf(DiagnosticDescriptor d, string type)
     {
-        if (d.DefaultSeverity == DiagnosticSeverity.Error || (_recommended.TryGetValue(d.Id, out var level) && level == "error")) return "critical";
+        if (d.DefaultSeverity == DiagnosticSeverity.Error || (_recommended.TryGetValue(d.Id, out var level) && level == "error"))
+        {
+            return "critical";
+        }
+
         return type switch
         {
             "vulnerability" or "bug" => "major",
@@ -117,9 +129,15 @@ internal sealed class RuleCatalog
                 ? " It is enabled by default because Microsoft's Recommended analysis mode enables it."
                 : " It is not part of Microsoft's Recommended analysis mode, so it is disabled by default.";
             if (Supersedes.TryGetValue(id, out var replaced))
+            {
                 rationale += $" When enabled it replaces {string.Join(", ", replaced.Select(r => $"`{r}`"))}.";
+            }
+
             if (Overlaps.TryGetValue(id, out var overlap))
+            {
                 rationale += $" It overlaps with `{overlap}`, which also covers other APIs, so it is disabled by default.";
+            }
+
             var rule = new JsonObject
             {
                 ["id"] = RuleId(id),
@@ -141,9 +159,14 @@ internal sealed class RuleCatalog
                     ["url"] = url,
                 }),
             };
-            if (replaced is not null) rule["supersedes"] = new JsonArray(replaced.Select(r => (JsonNode)r!).ToArray());
+            if (replaced is not null)
+            {
+                rule["supersedes"] = new JsonArray(replaced.Select(r => (JsonNode)r!).ToArray());
+            }
+
             rules.Add(rule);
         }
+
         return rules;
     }
 

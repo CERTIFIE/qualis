@@ -4,8 +4,12 @@ import { DEPENDENCY_RULE_ID, type DependencyIssue } from "./index.js";
 
 /** The rule under which vulnerable dependencies are reported. */
 export function dependencyRule(setting: RuleSetting | undefined, ecosystems: string[]): ActiveRule | null {
-  if (setting === "off" || (typeof setting === "object" && setting.enabled === false)) return null;
+  if (setting === "off" || (typeof setting === "object" && setting.enabled === false)) {
+    return null;
+  }
+
   const severity: Severity = typeof setting === "string" && setting !== "on" ? setting : typeof setting === "object" && setting.severity ? setting.severity : "major";
+
   return {
     id: DEPENDENCY_RULE_ID,
     name: "Dependencies should not have known vulnerabilities",
@@ -39,9 +43,11 @@ export function dependencyRule(setting: RuleSetting | undefined, ecosystems: str
 /** Report issues of the vulnerable dependencies. */
 export function toIssues(found: DependencyIssue[], rule: ActiveRule, setting: RuleSetting | undefined, changed: Map<string, number[] | "all"> | null): Issue[] {
   const fixedSeverity = typeof setting === "string" && setting !== "on" && setting !== "off" ? setting : typeof setting === "object" ? setting.severity : undefined;
+
   return found.map((d) => {
     const lines = changed?.get(d.path);
     const v = d.vulnerability;
+
     return {
       id: createHash("sha256").update(`${rule.id}\0${d.key}`).digest("hex").slice(0, 20),
       ruleId: rule.id,

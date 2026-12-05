@@ -44,6 +44,7 @@ const SCRIPT_KINDS: Record<string, ts.ScriptKind> = {
 function scriptKind(file: string): ts.ScriptKind {
   const lower = file.toLowerCase();
   const ext = Object.keys(SCRIPT_KINDS).find((e) => lower.endsWith(e));
+
   return ext ? SCRIPT_KINDS[ext]! : ts.ScriptKind.TS;
 }
 
@@ -51,12 +52,15 @@ function scriptKind(file: string): ts.ScriptKind {
 function compilerOptions(baseDir: string, tsconfig: string | undefined): ts.CompilerOptions {
   let options: ts.CompilerOptions = {};
   const configPath = tsconfig ? path.resolve(baseDir, tsconfig) : path.join(baseDir, "tsconfig.json");
+
   if (existsSync(configPath)) {
     const read = ts.readConfigFile(configPath, (file) => ts.sys.readFile(file));
+
     if (!read.error) {
       options = ts.parseJsonConfigFileContent(read.config, ts.sys, path.dirname(configPath)).options;
     }
   }
+
   return {
     ...options,
     target: options.target ?? ts.ScriptTarget.ESNext,
@@ -82,7 +86,11 @@ function createPlugin(): LanguagePlugin {
 
   const prepare = (ctx: PrepareContext) => {
     const options = ctx.options as { typeCheck?: boolean; tsconfig?: string };
-    if (options.typeCheck === false) return;
+
+    if (options.typeCheck === false) {
+      return;
+    }
+
     try {
       state.program = ts.createProgram({
         rootNames: ctx.files.map((f) => f.absolutePath),
@@ -100,10 +108,12 @@ function createPlugin(): LanguagePlugin {
     const { file, content } = request;
     let sf = state.program?.getSourceFile(file.absolutePath);
     let checker = state.checker;
+
     if (!sf || sf.text !== content) {
       sf = ts.createSourceFile(file.absolutePath, content, ts.ScriptTarget.Latest, true, scriptKind(file.path));
       checker = undefined;
     }
+
     const lines = new LineIndex(sf.text);
     const leaves = collectLeaves(sf);
     const comments = collectComments(sf, leaves, lines);
@@ -136,8 +146,10 @@ function createPlugin(): LanguagePlugin {
         : [];
     const imports = collectImports(sf);
     const contexts = new Map<Rule, RuleContext>();
+
     for (const rule of active) {
       const id = rule.definition.id;
+
       contexts.set(rule, {
         sf,
         checker,
@@ -150,7 +162,10 @@ function createPlugin(): LanguagePlugin {
         semanticDiagnostics,
         report(target, message, options) {
           const issue = toIssue(id, sf!, lines, target, message, options?.effortMinutes);
-          if (!suppressions.isSuppressed(id, issue.range.startLine)) issues.push(issue);
+
+          if (!suppressions.isSuppressed(id, issue.range.startLine)) {
+            issues.push(issue);
+          }
         },
       });
     }
@@ -163,14 +178,24 @@ function createPlugin(): LanguagePlugin {
         diagnostics.push({ level: "error", message: `Rule ${rule.definition.id} failed: ${(error as Error).message}` });
       }
     };
+
     if (visitors.length > 0) {
       const visit = (node: ts.Node) => {
-        for (const rule of visitors) run(rule, () => rule.visit!(node, contexts.get(rule)!));
+        for (const rule of visitors) {
+          run(rule, () => rule.visit!(node, contexts.get(rule)!));
+        }
+
         ts.forEachChild(node, visit);
       };
+
       visit(sf);
     }
-    for (const rule of active) if (rule.check) run(rule, () => rule.check!(contexts.get(rule)!));
+
+    for (const rule of active) {
+      if (rule.check) {
+        run(rule, () => rule.check!(contexts.get(rule)!));
+      }
+    }
 
     return {
       issues,

@@ -1,0 +1,52 @@
+{
+  "notRunTitle": "Controllo delle dipendenze non eseguito",
+  "notRun": "Questa analisi non ha controllato le dipendenze (disattivato con <mono>dependencies.enabled: false</mono> o <mono>--no-dependencies</mono>).",
+  "source": {
+    "disabled": "disattivata",
+    "unreachable": "non raggiungibile",
+    "packagesAll": "{checked} pacchetti controllati",
+    "cvesAll": "{checked} CVE confermate",
+    "packagesPart": "{checked} di {total} pacchetti controllati",
+    "cvesPart": "{checked} di {total} CVE confermate"
+  },
+  "sources": {
+    "title": "Fonti degli avvisi",
+    "subtitle": "{packages} versioni di pacchetti da {manifests, plural, one {# manifest} other {# manifest}}",
+    "fromCache": "{count} dalla cache",
+    "staleSince": "risposte in cache del {date}",
+    "manifests": "Manifest",
+    "noManifests": "nessuno trovato"
+  },
+  "row": {
+    "direct": "diretta",
+    "transitive": "transitiva",
+    "dev": "dev",
+    "accepted": "Accettata: {reason}",
+    "until": "(fino al {date})",
+    "malicious": "Malevolo",
+    "severity": {
+      "critical": "Critica",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa",
+      "unknown": "Gravità sconosciuta"
+    },
+    "noFix": "nessuna correzione",
+    "unknown": "sconosciuta",
+    "affected": "interessate {versions}"
+  },
+  "vulnerabilities": {
+    "title": "{count, plural, one {{value} vulnerabilità nota} other {{value} vulnerabilità note}}",
+    "inPath": "in <mono>{path}</mono> · <link>mostra tutte</link>",
+    "merged": "Unite tra le fonti per id CVE, GHSA e OSV",
+    "package": "Pacchetto",
+    "vulnerability": "Vulnerabilità",
+    "severity": "Gravità",
+    "fixedIn": "Corretta in",
+    "sources": "Fonti",
+    "noneCheckedTitle": "Nessuna vulnerabilità nota in ciò che è stato possibile controllare",
+    "noneTitle": "Nessuna vulnerabilità nota",
+    "noneChecked": "Alcune fonti non erano raggiungibili: vedi sopra.",
+    "none": "Nessuna delle {packages} versioni di pacchetti ha una vulnerabilità pubblicata."
+  }
+}

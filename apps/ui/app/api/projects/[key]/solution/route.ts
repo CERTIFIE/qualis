@@ -11,5 +11,6 @@ export async function PUT(request: NextRequest, { params }: Ctx) {
   const body = (await request.json().catch(() => ({}))) as { id?: unknown; newName?: unknown };
   const target = typeof body.newName === "string" && body.newName.trim() ? { newName: body.newName.trim() } : { id: typeof body.id === "string" ? body.id : null };
   const result = await store().moveProject(key, target);
+
   return NextResponse.json(result, { status: result.status === "ok" ? 200 : 404 });
 }

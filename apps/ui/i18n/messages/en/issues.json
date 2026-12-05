@@ -1,0 +1,36 @@
+{
+  "filters": "Filters",
+  "clear": "Clear",
+  "clearAll": "Clear all",
+  "facet": {
+    "type": "Type",
+    "severity": "Severity",
+    "rule": "Rule",
+    "dir": "Directory",
+    "file": "File"
+  },
+  "searchRules": "Search rules",
+  "searchFiles": "Search files",
+  "more": "+{count} more, search to narrow",
+  "noMatchTitle": "No issues match these filters",
+  "noneTitle": "No issues",
+  "noMatch": "Remove a filter or clear the search. The count next to each filter shows how many issues remain when you pick it.",
+  "none": "This analysis found no issues.",
+  "clearAllFilters": "Clear all filters",
+  "count": "{count} issues",
+  "new": "New",
+  "effortTitle": "Estimated remediation effort",
+  "toolbarCount": "issues · {effort} effort",
+  "searchMessages": "Search messages",
+  "sort": {
+    "label": "Sort",
+    "file": "By file",
+    "severity": "Severity",
+    "effort": "Effort"
+  },
+  "newOnly": "New code only",
+  "newUnavailable": "Unavailable: this analysis has no new-code reference.",
+  "showMore": "Show {count} more",
+  "shownOf": "({shown} of {total})",
+  "newCode": "New code"
+}

@@ -30,6 +30,7 @@ function nodeRunner(pkg: Record<string, any>): TestRunnerHint | null {
   const deps = { ...(pkg["dependencies"] ?? {}), ...(pkg["devDependencies"] ?? {}) } as Record<string, unknown>;
   const testScript = String(pkg["scripts"]?.["test"] ?? "");
   const uses = (name: string) => name in deps || new RegExp(`(^|[\\s/])${name}(\\s|$)`).test(testScript);
+
   if (uses("vitest")) {
     return {
       runner: "Vitest",
@@ -38,6 +39,7 @@ function nodeRunner(pkg: Record<string, any>): TestRunnerHint | null {
       coverage: { args: "--coverage --coverage.reporter=lcov", reports: ["coverage/lcov.info"] },
     };
   }
+
   if (uses("jest")) {
     return {
       runner: "Jest",
@@ -47,6 +49,7 @@ function nodeRunner(pkg: Record<string, any>): TestRunnerHint | null {
       ...(!("jest-junit" in deps) && { note: "needs the jest-junit package (npm i -D jest-junit)" }),
     };
   }
+
   if (uses("mocha")) {
     return {
       runner: "Mocha",
@@ -55,9 +58,11 @@ function nodeRunner(pkg: Record<string, any>): TestRunnerHint | null {
       ...(!("mocha-junit-reporter" in deps) && { note: "needs the mocha-junit-reporter package (npm i -D mocha-junit-reporter)" }),
     };
   }
+
   if (/\bnode\s+(?:[^|&;]*\s)?--test\b/.test(testScript)) {
     return { runner: "node:test", command: "node --test --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=junit.xml", reports: ["junit.xml"] };
   }
+
   return null;
 }
 
@@ -70,15 +75,22 @@ const DOTNET_TEST_PACKAGES = /Include="(Microsoft\.NET\.Test\.Sdk|xunit|xunit\.v
 export async function detectTestRunner(baseDir: string): Promise<TestRunnerHint | null> {
   const pkg = await readJson(path.join(baseDir, "package.json"));
   const node = pkg ? nodeRunner(pkg) : null;
-  if (node) return node;
+
+  if (node) {
+    return node;
+  }
+
   const projects = await fg(["**/*.csproj", "**/*.fsproj", "**/*.vbproj"], { cwd: baseDir, ignore: IGNORE, deep: 4, followSymbolicLinks: false });
+
   for (const project of projects.sort()) {
     let content: string;
+
     try {
       content = await readFile(path.join(baseDir, project), "utf8");
     } catch {
       continue;
     }
+
     if (DOTNET_TEST_PACKAGES.test(content)) {
       return {
         runner: "dotnet test",
@@ -88,5 +100,6 @@ export async function detectTestRunner(baseDir: string): Promise<TestRunnerHint 
       };
     }
   }
+
   return null;
 }

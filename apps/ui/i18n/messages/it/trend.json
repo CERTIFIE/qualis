@@ -1,0 +1,13 @@
+{
+  "analyses": "{count, plural, one {{value} analisi} other {{value} analisi}}",
+  "summaryFlat": "{label}: {value} in tutte le {count} analisi, dal {from} al {to}. I tasti freccia leggono ogni analisi.",
+  "summaryOne": "{label}: una analisi, {value} il {date}.",
+  "summary": "{label}: {count} analisi, da {first} il {from} a {last} il {to}. I tasti freccia leggono ogni analisi.",
+  "first": "prima analisi mostrata",
+  "unchanged": "±0 rispetto alla precedente",
+  "delta": "{delta} rispetto alla precedente",
+  "gateFailed": "gate non superato",
+  "gateFailedTitle": "Quality gate non superato",
+  "onlyOne": "Finora una sola analisi: le prossime compariranno qui.",
+  "noChange": "Nessuna variazione in {count} analisi"
+}

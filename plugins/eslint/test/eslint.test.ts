@@ -7,20 +7,26 @@ import createTypeScriptPlugin from "@qualis/plugin-typescript";
 import createPlugin from "../src/index.js";
 
 const roots: string[] = [];
+
 afterAll(() => roots.forEach((r) => rmSync(r, { recursive: true, force: true })));
 const silent = { log: () => undefined };
 
 async function lint(files: Record<string, string>, target: string) {
   const root = mkdtempSync(path.join(tmpdir(), "qualis-eslint-"));
+
   roots.push(root);
+
   for (const [name, content] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
     writeFileSync(path.join(root, name), content);
   }
+
   const plugin = createPlugin();
   const file = { path: target, absolutePath: path.join(root, target), language: target.endsWith(".js") ? "javascript" : "typescript" };
+
   await plugin.prepare?.({ baseDir: root, files: [file], options: {}, log: silent });
   const rules = plugin.rules.filter((r) => r.enabledByDefault).map((r) => ({ id: r.id, params: {} }));
+
   return plugin.analyzeFile({ file, content: files[target]!, rules });
 }
 
@@ -29,8 +35,10 @@ describe("ESLint rule pack", () => {
 
   it("publishes a valid rule-pack manifest with a source for every rule", () => {
     const { prepare, analyzeFile, dispose, ...manifest } = plugin;
+
     expect(validate("plugin-manifest", manifest).errors).toEqual([]);
     expect(manifest.kind).toBe("rule-pack");
+
     for (const rule of manifest.rules) {
       expect(rule.references[0]!.url, rule.id).toMatch(/^https:\/\/(eslint\.org|typescript-eslint\.io)\//);
     }
@@ -39,12 +47,17 @@ describe("ESLint rule pack", () => {
   it("supersedes only rules that exist in the TypeScript plugin", () => {
     const ts = new Set(createTypeScriptPlugin().rules.map((r) => r.id));
     const superseded = plugin.rules.flatMap((r) => r.supersedes ?? []);
+
     expect(superseded.length).toBeGreaterThan(5);
-    for (const id of superseded) expect(ts.has(id), id).toBe(true);
+
+    for (const id of superseded) {
+      expect(ts.has(id), id).toBe(true);
+    }
   });
 
   it("classifies eval rules as vulnerabilities with CWE-95", () => {
     const rule = plugin.rules.find((r) => r.id === "eslint:no-eval")!;
+
     expect(rule).toMatchObject({ type: "vulnerability", severity: "critical", supersedes: ["typescript:no-eval"] });
     expect(rule.references.map((r) => r.id)).toContain("CWE-95");
   });
@@ -52,6 +65,7 @@ describe("ESLint rule pack", () => {
   it("disables overlapping rules that cannot replace the Qualis rule everywhere", () => {
     for (const id of ["eslint:no-dupe-keys", "eslint:no-new-func", "eslint:ts-no-floating-promises"]) {
       const rule = plugin.rules.find((r) => r.id === id)!;
+
       expect(rule.enabledByDefault, id).toBe(false);
       expect(rule.supersedes, id).toBeUndefined();
     }
@@ -59,6 +73,7 @@ describe("ESLint rule pack", () => {
 
   it("reports JavaScript problems with 1-based ranges", async () => {
     const result = await lint({ "a.js": "const a = 1;\ndebugger;\nfoo();\n" }, "a.js");
+
     expect(result.issues.map((i) => `${i.ruleId}@${i.range.startLine}:${i.range.startColumn}`)).toEqual(["eslint:no-debugger@2:1", "eslint:no-undef@3:1"]);
   });
 
@@ -68,9 +83,11 @@ describe("ESLint rule pack", () => {
       "src/x.ts": "export async function f(): Promise<number> {\n  return 1;\n}\n",
     };
     const typed = await lint(files, "src/x.ts");
+
     expect(typed.issues.map((i) => i.ruleId)).toContain("eslint:ts-require-await");
     const { "tsconfig.json": _ignored, ...withoutTsconfig } = files;
     const untyped = await lint(withoutTsconfig, "src/x.ts");
+
     expect(untyped.issues.map((i) => i.ruleId)).not.toContain("eslint:ts-require-await");
   });
 });
@@ -94,22 +111,28 @@ describe("missing dependencies", () => {
 
   async function run(files: Record<string, string>, options: Record<string, unknown> = {}) {
     const root = mkdtempSync(path.join(tmpdir(), "qualis-deps-"));
+
     roots.push(root);
+
     for (const [name, content] of Object.entries(files)) {
       mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
       writeFileSync(path.join(root, name), content);
     }
+
     const plugin = createPlugin();
     const file = { path: "src/app.ts", absolutePath: path.join(root, "src/app.ts"), language: "typescript" };
     const rules = plugin.rules.filter((r) => r.enabledByDefault).map((r) => ({ id: r.id, params: {} }));
     const logs: string[] = [];
+
     await plugin.prepare?.({ baseDir: root, files: [file], rules, options, log: { log: (level, message) => void logs.push(`${level}: ${message}`) } });
     const result = await plugin.analyzeFile({ file, content: files["src/app.ts"]!, rules });
+
     return { issues: result.issues.map((i) => i.ruleId), warnings: logs.filter((l) => l.startsWith("warning")) };
   }
 
   it("warns once and skips the rules that report any when imports cannot be resolved", async () => {
     const { issues, warnings } = await run({ "tsconfig.json": tsconfig, "src/app.ts": app });
+
     expect(issues.filter((i) => i.includes("no-unsafe"))).toEqual([]);
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toMatch(/cannot find 2 package\(s\): express, @types\/node\. Install the project's dependencies/);
@@ -118,6 +141,7 @@ describe("missing dependencies", () => {
 
   it("reports the unsafe uses when the check is disabled (what the warning prevents)", async () => {
     const { issues, warnings } = await run({ "tsconfig.json": tsconfig, "src/app.ts": app }, { dependencyCheck: false });
+
     expect(warnings).toEqual([]);
     expect(issues.filter((i) => i.includes("no-unsafe")).length).toBeGreaterThan(5);
   });
@@ -130,6 +154,7 @@ describe("missing dependencies", () => {
       "src/app.ts": 'import { value } from "lib";\n\nexport const doubled: number = value() * 2;\n',
     };
     const { issues, warnings } = await run(installed);
+
     expect(warnings).toEqual([]);
     expect(issues).toEqual([]);
   });

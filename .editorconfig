@@ -1,0 +1,25 @@
+# Editor settings of the Qualis repository. The code style is described in CONTRIBUTING.md ("Code style").
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{cs,csproj}]
+indent_size = 4
+
+[*.cs]
+# Opening braces on their own line, braces on every block.
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_prefer_braces = true:error
+dotnet_diagnostic.IDE0011.severity = error
