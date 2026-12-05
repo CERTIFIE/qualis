@@ -1,6 +1,5 @@
 // Code style of the Qualis repository. The rules are described in CONTRIBUTING.md
 // ("Code style"); `pnpm lint` checks them and `pnpm lint:fix` applies the fixable ones.
-import js from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
 import globals from "globals";
 import { defineConfig } from "eslint/config";
@@ -36,6 +35,7 @@ export default defineConfig(
     },
     plugins: {
       "@stylistic": stylistic,
+      "@typescript-eslint": tseslint.plugin,
     },
     rules: {
       // Every if, else, for, while and do has braces, even around a single statement.
@@ -56,6 +56,8 @@ export default defineConfig(
         { blankLine: "always", prev: "import", next: "*" },
         { blankLine: "any", prev: "import", next: "import" },
       ],
+      // No unused imports or variables (a leading underscore marks an intentionally unused one).
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrors: "none", ignoreRestSiblings: true }],
       // No file longer than 256 lines of code (blank lines and comments are not counted).
       "max-lines": ["error", { max: 256, skipBlankLines: true, skipComments: true }],
     },

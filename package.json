@@ -25,7 +25,6 @@
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
