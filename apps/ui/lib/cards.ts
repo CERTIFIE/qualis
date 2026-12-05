@@ -1,4 +1,5 @@
 // Helpers of the project and solution cards: initials, links and the tooltip of a stale analysis.
+import { fAgo } from "@/lib/format";
 import { type Staleness } from "@/lib/staleness";
 
 // The cards of the Projects page and of a solution dashboard: one per project, one per solution.
