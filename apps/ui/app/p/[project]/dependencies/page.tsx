@@ -4,7 +4,10 @@ import type { DependencySourceStatus, DependencyVulnerability, VulnerabilitySeve
 import { CircleCheck, CircleMinus, CircleX, ExternalLink, Package, ShieldCheck, TriangleAlert } from "@/components/icons";
 import { EmptyProject } from "@/components/EmptyProject";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { Badge, CardHeader, cx, Empty } from "@/components/ui";
+import { cx } from "@/components/ui";
+import { Badge } from "@/components/common/Badge";
+import { CardHeader } from "@/components/common/CardHeader";
+import { Empty } from "@/components/common/Empty";
 import { fInt } from "@/lib/format";
 import { loadProject, param, projectHref, type SearchParams } from "@/lib/project";
 

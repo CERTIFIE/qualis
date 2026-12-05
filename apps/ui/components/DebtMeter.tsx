@@ -34,21 +34,3 @@ export function DebtMeter({ ratio, rating, thresholds = [5, 10, 20, 50] }: { rat
     </div>
   );
 }
-
-/** Coverage as a progress bar, with a tick at the quality-gate target when the gate has a coverage condition. */
-export function CoverageMeter({ coverage, line, branch, target }: { coverage: number; line: number | null; branch: number | null; target: number | null }) {
-  const label = `Coverage ${fPct(coverage)}${target !== null ? `, quality-gate target ${target}%` : ""}.`;
-
-  return (
-    <div className="meter" role="img" aria-label={label}>
-      <div className="m-track">
-        <i className="m-fill" style={{ width: `${Math.min(100, Math.max(0, coverage))}%` }} />
-        {target !== null && <span className="m-mark" style={{ left: `${Math.min(100, Math.max(0, target))}%` }} />}
-      </div>
-      <div className="m-ends">
-        <span>lines {fPct(line)}</span>
-        <span>{target !== null ? `gate ${target}%` : branch !== null ? `branch ${fPct(branch)}` : ""}</span>
-      </div>
-    </div>
-  );
-}

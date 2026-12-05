@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { DocsSidebar } from "@/components/docs";
+import { DocsSidebar } from "@/components/docs/DocsSidebar";
 import { BookOff } from "@/components/icons";
-import { Empty } from "@/components/ui";
+import { Empty } from "@/components/common/Empty";
 import { docsNav } from "@/lib/docs";
 
 /** The documentation inside the app: its sidebar next to the page (and the page's index). */

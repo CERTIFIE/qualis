@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SearchX } from "@/components/icons";
-import { Empty } from "@/components/ui";
+import { Empty } from "@/components/common/Empty";
 
 export default function DocsNotFound() {
   return (

@@ -1,4 +1,4 @@
-import { CopyButton } from "./client";
+import { CopyButton } from "@/components/common/CopyButton";
 
 const COMMANDS = `npx qualis analyze
 

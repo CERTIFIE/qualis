@@ -1,7 +1,8 @@
 import { FolderOpen, TriangleAlert } from "./icons";
 import { AnalyzeSnippet } from "./AnalyzeSnippet";
 import { ProjectHeader } from "./ProjectHeader";
-import { Empty, Note } from "./ui";
+import { Empty } from "@/components/common/Empty";
+import { Note } from "@/components/common/Note";
 import type { ProjectView } from "@/lib/store";
 
 export function EmptyProject({ project }: { project: ProjectView }) {

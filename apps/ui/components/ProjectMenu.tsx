@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog } from "./Dialog";
-import { useDialogs } from "./dialogs";
+import { useDialogs } from "@/components/dialogs/context";
 import { Copy, Dots, FileUpload, Folders, Link2, Refresh, Trash, X } from "./icons";
 import { useMenu } from "./menu";
-import { MoveToSolutionDialog } from "./solution-dialogs";
+import { MoveToSolutionDialog } from "@/components/solutions/MoveToSolutionDialog";
 
 /** The project's actions: re-read, copy or link the folder, read an analysis into it, move it between solutions, remove it. */
 export function ProjectMenu({ projectKey, name, folder, uploads, solution }: { projectKey: string; name: string; folder: string | null; uploads: number; solution: { id: string; name: string } | null }) {

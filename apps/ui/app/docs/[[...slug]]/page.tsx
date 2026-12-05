@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DocsBody, DocsToc } from "@/components/docs";
+import { DocsBody } from "@/components/docs/DocsBody";
+import { DocsToc } from "@/components/docs/DocsToc";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { docsPage } from "@/lib/docs";
 

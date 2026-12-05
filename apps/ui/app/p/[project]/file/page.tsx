@@ -3,17 +3,26 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, CircleCheck, Clock, EyeOff, Info, TriangleAlert } from "@/components/icons";
 import { resolveSource } from "@/lib/source";
-import type { ActiveRule, FileReport, Issue } from "@qualis/schema";
-import { CodeFrame, ScrollToLine } from "@/components/client";
+import type { ActiveRule, Issue } from "@qualis/schema";
+import { CodeFrame } from "@/components/common/CodeFrame";
+import { ScrollToLine } from "@/components/common/ScrollToLine";
 import { EmptyProject } from "@/components/EmptyProject";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { CodeExamples, References } from "@/components/RuleParts";
-import { Empty, FileMark, Note, RichText, SeverityBadge, TYPE_ICON, TypeBadge, cx, InlineCode } from "@/components/ui";
+import { CodeExamples } from "@/components/CodeExamples";
+import { References } from "@/components/References";
+import { TYPE_ICON } from "@/components/ui";
+import { Empty } from "@/components/common/Empty";
+import { FileMark } from "@/components/common/FileMark";
+import { Note } from "@/components/common/Note";
+import { RichText } from "@/components/common/RichText";
+import { SeverityBadge } from "@/components/common/SeverityBadge";
+import { TypeBadge } from "@/components/common/TypeBadge";
+import { InlineCode } from "@/components/common/InlineCode";
 import { lineCoverage } from "@/lib/derive";
-import { markRanges, tokenize, type RangeMark } from "@/lib/highlight";
 import { fDebt, fInt, fPct } from "@/lib/format";
 import { loadProject, param, projectHref, type SearchParams } from "@/lib/project";
-import { LANGUAGE, SEVERITY_LABEL, TYPE_LABEL } from "@/lib/vocab";
+import { LANGUAGE, TYPE_LABEL } from "@/lib/vocab";
+import { SourceTable } from "@/components/file/SourceTable";
 
 type Props = { params: Promise<{ project: string }>; searchParams: Promise<SearchParams> };
 
@@ -21,117 +30,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const path = param(await searchParams, "path") ?? "File";
 
   return { title: path.split("/").pop() };
-}
-
-function rangesOn(line: number, issues: Issue[]): RangeMark[] {
-  return issues
-    .filter((i) => line >= i.range.startLine && line <= i.range.endLine)
-    .map((i) => ({
-      start: line === i.range.startLine ? i.range.startColumn - 1 : 0,
-      end: line === i.range.endLine ? i.range.endColumn - 1 : Number.MAX_SAFE_INTEGER,
-      cls: i.type === "security-hotspot" ? "hot" : i.type === "code-smell" ? "smell" : "",
-    }));
-}
-
-function SourceTable({ file, text: source, issues, selected, target, issueHref, lineHref, duplicated }: { file: FileReport; text: string; issues: Issue[]; selected: Issue | undefined; target: number; issueHref: (i: Issue) => string; lineHref: (line: number) => string; duplicated: (line: number) => boolean }) {
-  const text = source.endsWith("\n") ? source.slice(0, -1) : source;
-  const lines = text.split("\n");
-  const tokens = tokenize(lines);
-  const coverage = new Map<number, "ok" | "no" | "part">();
-  const partial = new Map<number, { covered: number; total: number }>();
-
-  for (const l of file.coverage?.coveredLines ?? []) {
-    coverage.set(l, "ok");
-  }
-
-  for (const l of file.coverage?.uncoveredLines ?? []) {
-    coverage.set(l, "no");
-  }
-
-  for (const p of file.coverage?.partialLines ?? []) {
-    coverage.set(p.line, "part");
-    partial.set(p.line, p);
-  }
-
-  const newLines = new Set(file.newLines ?? []);
-  const byEnd = new Map<number, Issue[]>();
-
-  for (const i of issues) {
-    byEnd.set(i.range.endLine, [...(byEnd.get(i.range.endLine) ?? []), i]);
-  }
-
-  return (
-    <table>
-      <tbody>
-        {lines.map((_, k) => {
-          const ln = k + 1;
-          const cv = coverage.get(ln);
-          const marks = rangesOn(ln, issues);
-          const p = partial.get(ln);
-          const title = cv === "ok" ? "Covered" : cv === "no" ? "Not covered" : cv === "part" && p ? `Partially covered: ${p.covered} of ${p.total} conditions` : undefined;
-          const dup = duplicated(ln);
-
-          return [
-            <tr key={ln} id={`L${ln}`} className={cx(cv && `c-${cv}`, dup && "dup", newLines.has(ln) && "new", ln === target && "hl", marks.length > 0 && "issue-line")}>
-              <td className="ln">
-                <Link href={lineHref(ln)} scroll={false}>
-                  {ln}
-                </Link>
-              </td>
-              <td className="gut cov" title={title}>
-                <i />
-              </td>
-              <td className="gut dupg" title={dup ? "Duplicated block" : undefined}>
-                <i />
-              </td>
-              <td className="src">
-                {markRanges(tokens[k]!, marks).map((piece, j) => {
-                  const inner = piece.kind ? <span className={`tk-${piece.kind}`}>{piece.text}</span> : piece.text;
-
-                  return piece.mark !== undefined ? (
-                    <span key={j} className={cx("rng", piece.mark)}>
-                      {inner}
-                    </span>
-                  ) : (
-                    <span key={j}>{inner}</span>
-                  );
-                })}
-                {tokens[k]!.length === 0 && " "}
-              </td>
-            </tr>,
-            ...(byEnd.get(ln) ?? []).map((i) => {
-              const Icon = TYPE_ICON[i.type];
-
-              return (
-                <tr key={`i-${i.id}`} className="ibox">
-                  <td className="ln" />
-                  <td className="gut" />
-                  <td className="gut" />
-                  <td className="src">
-                    <Link href={issueHref(i)} className={cx("ibx", i.type, selected === i && "sel")} scroll={false}>
-                      <span className={`sev sev-${i.severity}`} title={SEVERITY_LABEL[i.severity]}>
-                        <Icon aria-hidden strokeWidth={1.75} className={`ty-${i.type}`} />
-                      </span>
-                      <span className="text-fg"><InlineCode text={i.message} /></span>
-                      {i.isNew ? <span className="badge b-new">New</span> : <span />}
-                      <span className="x">
-                        <TypeBadge type={i.type} />
-                        <SeverityBadge severity={i.severity} />
-                        <span className="mono">{i.ruleId}</span>
-                        <span>
-                          <Clock aria-hidden strokeWidth={1.75} /> {fDebt(i.effortMinutes)}
-                        </span>
-                      </span>
-                    </Link>
-                  </td>
-                </tr>
-              );
-            }),
-          ];
-        })}
-      </tbody>
-    </table>
-  );
 }
 
 export default async function FilePage({ params, searchParams }: Props) {

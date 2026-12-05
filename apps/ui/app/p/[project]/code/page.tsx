@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Activity, ArrowDown, ArrowUp, Gauge, Layers, Search, Target, TriangleAlert } from "@/components/icons";
-import { ParamInput } from "@/components/client";
+import { ParamInput } from "@/components/common/ParamInput";
 import { EmptyProject } from "@/components/EmptyProject";
 import { ProjectHeader } from "@/components/ProjectHeader";
-import { DirMark, Empty, FileMark, Tile } from "@/components/ui";
+import { DirMark } from "@/components/common/DirMark";
+import { Empty } from "@/components/common/Empty";
+import { FileMark } from "@/components/common/FileMark";
+import { Tile } from "@/components/common/Tile";
 import { aggregate, aggregateCoverage, lineCoverage, treeRows, type TreeRow } from "@/lib/derive";
 import { fDebt, fInt, fPct } from "@/lib/format";
 import { loadProject, param, projectHref, type SearchParams } from "@/lib/project";
+import { CoverageCell } from "@/components/code/CoverageCell";
 
 type Props = { params: Promise<{ project: string }>; searchParams: Promise<SearchParams> };
 
@@ -29,6 +33,7 @@ const COLUMNS = [
 ] as const;
 
 type SortKey = (typeof COLUMNS)[number][0];
+
 /** Columns where a low value is the interesting one: they sort ascending by default. */
 const ASCENDING_FIRST = new Set<SortKey>(["name", "mi", "coverage"]);
 
@@ -53,28 +58,6 @@ function sortValue(r: TreeRow, key: SortKey): number | string {
     case "debt":
       return r.agg.debt;
   }
-}
-
-function CoverageCell({ pct, notInReports, excluded }: { pct: number | null; notInReports?: boolean; excluded?: boolean }) {
-  if (excluded) {
-    return <span className="text-faint" title="Excluded from coverage (coverage.exclude)">—</span>;
-  }
-
-  if (pct === null) {
-    return <span className="text-faint">—</span>;
-  }
-
-  const color = pct >= 80 ? "var(--cov-ok)" : pct >= 50 ? "var(--cov-part)" : "var(--cov-no)";
-
-  return (
-    <>
-      <span className="tabular">{fPct(pct)}</span>
-      {notInReports && <TriangleAlert aria-label="Not in any coverage report: counted as not covered" className="ml-1 inline size-3 text-warning" strokeWidth={1.75} />}
-      <span className="minibar">
-        <i style={{ width: `${pct}%`, background: color }} />
-      </span>
-    </>
-  );
 }
 
 export default async function CodePage({ params, searchParams }: Props) {

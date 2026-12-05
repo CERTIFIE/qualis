@@ -3,12 +3,26 @@ import type { GateMetric, MissingData, QualityGateConditionResult, Report } from
 import type { ReactNode } from "react";
 import { ChevronRight, Code, FlaskConical, GitBranch, Gauge, Hourglass, Layers, Bug, Target, TriangleAlert } from "@/components/icons";
 import { HistoryChart, type HistoryPoint } from "./HistoryChart";
-import { CoverageMeter, DebtMeter } from "./meters";
-import { Badge, CardHeader, Empty, Note, RatingBadge, RatingScale, Ring, Stack, StatusBadge, Tile, cx } from "./ui";
-import { debtBandPosition, deltaLabel, worstSeverity } from "@/lib/derive";
+import { CoverageMeter } from "@/components/CoverageMeter";
+import { DebtMeter } from "@/components/DebtMeter";
+import { cx } from "./ui";
+import { Badge } from "@/components/common/Badge";
+import { CardHeader } from "@/components/common/CardHeader";
+import { Empty } from "@/components/common/Empty";
+import { Note } from "@/components/common/Note";
+import { RatingBadge } from "@/components/common/RatingBadge";
+import { RatingScale } from "@/components/common/RatingScale";
+import { Ring } from "@/components/common/Ring";
+import { Stack } from "@/components/common/Stack";
+import { StatusBadge } from "@/components/common/StatusBadge";
+import { Tile } from "@/components/common/Tile";
+import { deltaLabel, worstSeverity } from "@/lib/derive";
 import { fDate, fDebt, fInt, fPct, fSeconds } from "@/lib/format";
 import { ISSUE_TYPES, LANGUAGE, METRIC, SEVERITIES, SEVERITY_COLOR, SEVERITY_LABEL, TYPE_COLOR, TYPE_COUNT_KEY, TYPE_LABEL, type MetricKind } from "@/lib/vocab";
 import { TYPE_ICON, SEVERITY_ICON } from "./ui";
+import { CoverageBar } from "./overview/CoverageBar";
+import { DebtBands } from "./overview/DebtBands";
+import { MissingDataHint } from "./overview/MissingDataHint";
 
 export interface OverviewLinks {
   /** Same page with other search params. */
@@ -71,6 +85,7 @@ function noDataReason(c: QualityGateConditionResult): string {
 const HOTSPOT_TABS = { complexity: "Cyclomatic", cognitiveComplexity: "Cognitive", maintainabilityIndex: "Lowest MI" } as const;
 
 type HotspotTab = keyof typeof HOTSPOT_TABS;
+
 const HISTORY_TABS = { issues: "Issues", coverage: "Coverage", debt: "Technical debt", loc: "Lines of code" } as const;
 
 export type HistoryMetric = keyof typeof HISTORY_TABS;
@@ -749,44 +764,6 @@ export function Overview({
   );
 }
 
-function CoverageBar({ label, pct, detail }: { label: string; pct: number | null; detail: string }) {
-  return (
-    <div>
-      <div className="flex justify-between text-[13px]">
-        <span>{label}</span>
-        <b className="tabular font-medium">{fPct(pct)}</b>
-      </div>
-      <div className="bar mt-1.5">
-        <i style={{ width: `${pct ?? 0}%` }} />
-      </div>
-      <div className="tabular mt-1 text-xs text-faint">{detail}</div>
-    </div>
-  );
-}
-
-function DebtBands({ ratio }: { ratio: number }) {
-  const pos = debtBandPosition(ratio);
-
-  return (
-    <div className="relative mt-3.5" role="img" aria-label={`Debt ratio ${ratio}% on the A to E bands`}>
-      <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-[3px]">
-        {(["a", "b", "c", "d", "e"] as const).map((l) => (
-          <i key={l} className="flex-1" style={{ background: `var(--r-${l})`, opacity: 0.85 }} />
-        ))}
-      </div>
-      <span className="absolute -top-1 h-[18px] w-1 rounded-sm bg-fg" style={{ left: `calc(${pos}% - 2px)`, boxShadow: "0 0 0 2px #fff" }} />
-      <div className="mt-1.5 flex text-[10.5px] text-faint">
-        {["A ≤5%", "B ≤10%", "C ≤20%", "D ≤50%", "E"].map((l) => (
-          <span key={l} className="mono flex-1 text-center">
-            {l}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-
 const MISSING_TITLE: Record<MissingData["reason"], { tests: string; coverage: string }> = {
   "not-configured": { tests: "No test report configured", coverage: "No coverage report configured" },
   "no-match": { tests: "No test report found", coverage: "No coverage report found" },
@@ -802,36 +779,4 @@ function missingTitle(kind: "tests" | "coverage", data: MissingData | undefined)
   }
 
   return kind === "tests" ? "No test reports in this analysis" : "No coverage report";
-}
-
-/** Why a measure has no data and how to get it, from the report; `children` for reports written before it said so. */
-function MissingDataHint({ data, children }: { data: MissingData | undefined; children: ReactNode }) {
-  if (!data) {
-    return <>{children}</>;
-  }
-
-  const command = data.runner?.command;
-  const fix = data.fix ?? "";
-  const at = command ? fix.indexOf(command) : -1;
-
-  return (
-    <>
-      {data.message}
-      {fix && (
-        <>
-          <br />
-          <br />
-          {at >= 0 && command ? (
-            <>
-              {fix.slice(0, at)}
-              <code className="break-all">{command}</code>
-              {fix.slice(at + command.length)}
-            </>
-          ) : (
-            fix
-          )}
-        </>
-      )}
-    </>
-  );
 }

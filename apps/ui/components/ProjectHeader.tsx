@@ -1,75 +1,18 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Report } from "@qualis/schema";
-import { AnalysisSelect, CopyButton } from "./client";
-import { ChevronRight, CircleX, Clock, FileUpload, Folder, GitBranch, GitCommit, History, TriangleAlert } from "./icons";
-import { FavButton } from "./favorites";
+import { AnalysisSelect } from "@/components/common/AnalysisSelect";
+import { ChevronRight, CircleX, Clock, GitBranch, GitCommit, History, TriangleAlert } from "./icons";
+import { FavButton } from "@/components/favorites/FavButton";
 import { ProjectMenu } from "./ProjectMenu";
-import { GatePill } from "./ui";
-import { fAgo, fDate, fDay, fInt } from "@/lib/format";
-import { staleness } from "@/lib/staleness";
+import { GatePill } from "@/components/common/GatePill";
+import { fDate, fDay, fInt } from "@/lib/format";
 import { projectHref } from "@/lib/project";
 import type { AnalysisSummary, ProjectView } from "@/lib/store";
+import { SourceChips } from "./SourceChips";
+import { StaleStrip } from "./StaleStrip";
 
 export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies";
-
-/** Where a project's analyses come from: its folder's .qualis, uploads, or both. */
-export function SourceChips({ project }: { project: ProjectView }) {
-  return (
-    <>
-      {project.folder ? (
-        <span className="chip" title={`Analyses read from ${project.folder}/.qualis`}>
-          <Folder aria-hidden />
-          <code>{project.folder}</code>
-        </span>
-      ) : (
-        <span className="chip">
-          <FileUpload aria-hidden />
-          Uploaded · {fInt(project.uploads)} {project.uploads === 1 ? "analysis" : "analyses"}
-        </span>
-      )}
-      {project.folder && project.uploads > 0 && (
-        <span className="chip">
-          <FileUpload aria-hidden />+{fInt(project.uploads)} uploaded
-        </span>
-      )}
-    </>
-  );
-}
-
-/**
- * A thin strip under the header when the analysis shown is behind its branch in the project folder: how many commits,
- * the newest one, and the command that brings the project up to date.
- */
-async function StaleStrip({ folder, analysis }: { folder: string | null; analysis: AnalysisSummary }) {
-  const s = await staleness(folder, analysis.branch, analysis.revision);
-
-  if (!s || s.state === "current") {
-    return null;
-  }
-
-  return (
-    <div className="stale-strip" role="status">
-      <i className="stale-dot" aria-hidden />
-      <span>
-        {s.state === "behind" ? (
-          <>
-            This analysis is{" "}
-            <b>
-              {s.commits} commit{s.commits === 1 ? "" : "s"} behind {s.branch}
-            </b>
-          </>
-        ) : (
-          <>
-            <b>{s.branch} has moved</b>: the analysed commit is no longer on it
-          </>
-        )}{" "}
-        · latest commit {fAgo(s.last.date)} (<code>{s.last.revision.slice(0, 7)}</code>)
-      </span>
-      <CopyButton text={`qualis analyze "${folder}"`} label="Copy qualis analyze" />
-    </div>
-  );
-}
 
 export function ProjectHeader({
   project,

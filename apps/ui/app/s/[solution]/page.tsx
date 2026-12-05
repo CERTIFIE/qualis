@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GateSummaryBadge, ProjectCard } from "@/components/cards";
-import { FavButton } from "@/components/favorites";
+import { GateSummaryBadge } from "@/components/cards/GateSummaryBadge";
+import { ProjectCard } from "@/components/cards/ProjectCard";
+import { FavButton } from "@/components/favorites/FavButton";
 import { ChevronRight, CircleCheck, CircleMinus, CircleX, Clock, Code, Folder, Folders, Hourglass, History, Layers, Bug, Target } from "@/components/icons";
-import { DebtMeter } from "@/components/meters";
-import { AddProjectsButton, SolutionMenu } from "@/components/solution-dialogs";
-import { CardHeader, Empty, HeaderField, Note, RatingBadge, RatingScale, StatusBadge, Tile } from "@/components/ui";
+import { DebtMeter } from "@/components/DebtMeter";
+import { AddProjectsButton } from "@/components/solutions/AddProjectsButton";
+import { SolutionMenu } from "@/components/solutions/SolutionMenu";
+import { CardHeader } from "@/components/common/CardHeader";
+import { Empty } from "@/components/common/Empty";
+import { HeaderField } from "@/components/common/HeaderField";
+import { Note } from "@/components/common/Note";
+import { RatingBadge } from "@/components/common/RatingBadge";
+import { RatingScale } from "@/components/common/RatingScale";
+import { StatusBadge } from "@/components/common/StatusBadge";
+import { Tile } from "@/components/common/Tile";
 import { store } from "@/lib/data";
 import { fDate, fDebt, fInt, fPct } from "@/lib/format";
-import { aggregateSolution, ratingOfDebtRatio, RATING_KEYS, type SolutionMetrics } from "@/lib/solutions";
+import { aggregateSolution, ratingOfDebtRatio, RATING_KEYS } from "@/lib/solutions";
 import { memberOf } from "@/lib/store";
+import { CoverageBar } from "@/components/solution/CoverageBar";
+import { ShareBar } from "@/components/solution/ShareBar";
 
 type Props = { params: Promise<{ solution: string }> };
 
@@ -21,54 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 const RATING_LABEL = { reliability: "Reliability", security: "Security", maintainability: "Maintainability" } as const;
-
-/** Coverage weighted by lines to cover, with a red tick at the project with the lowest coverage. */
-function CoverageBar({ m }: { m: SolutionMetrics }) {
-  if (m.coverage === null) {
-    return null;
-  }
-
-  const low = m.lowestCoverage;
-
-  return (
-    <div className="meter" role="img" aria-label={`Coverage ${fPct(m.coverage)} weighted by lines to cover${low ? `; lowest ${low.name} ${fPct(low.coverage)}` : ""}.`}>
-      <div className="m-track">
-        <i className="m-fill" style={{ width: `${Math.min(100, m.coverage)}%` }} />
-        {low && <span className="m-mark lo" style={{ left: `${Math.min(100, low.coverage)}%` }} title={`Lowest: ${low.name}`} />}
-      </div>
-      <div className="m-ends">
-        <span>weighted</span>
-        {low && <span>lowest {fPct(low.coverage)}</span>}
-      </div>
-    </div>
-  );
-}
-
-/** Lines of code per project, largest first. */
-function ShareBar({ m }: { m: SolutionMetrics }) {
-  const top = m.shares[0];
-
-  if (!top || !m.ncloc) {
-    return null;
-  }
-
-  const opacity = [1, 0.72, 0.52, 0.38, 0.28, 0.2];
-
-  return (
-    <div className="meter" role="img" aria-label={`Lines of code by project: ${m.shares.map((s) => `${s.name} ${fInt(s.ncloc)}`).join(", ")}.`}>
-      <div className="m-track share">
-        {m.shares.map((s, i) => (
-          <i key={s.key} style={{ flex: `${Math.max(s.ncloc, 1)} 1 0`, opacity: opacity[Math.min(i, opacity.length - 1)] }} title={`${s.name}: ${fInt(s.ncloc)} lines`} />
-        ))}
-      </div>
-      <div className="m-ends">
-        <span>largest {top.name}</span>
-        <span>{Math.round((top.ncloc / m.ncloc) * 100)}%</span>
-      </div>
-    </div>
-  );
-}
 
 export default async function SolutionPage({ params }: Props) {
   const id = decodeURIComponent((await params).solution);

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { HeaderNav, HeaderSearch, SiteHeader } from "@/components/client";
-import { DialogsProvider } from "@/components/dialogs";
-import { Logo } from "@/components/ui";
+import { HeaderNav } from "@/components/header/HeaderNav";
+import { HeaderSearch } from "@/components/header/HeaderSearch";
+import { SiteHeader } from "@/components/header/SiteHeader";
+import { DialogsProvider } from "@/components/dialogs/DialogsProvider";
+import { Logo } from "@/components/common/Logo";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
