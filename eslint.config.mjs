@@ -63,6 +63,13 @@ export default defineConfig(
     },
   },
   {
+    // Plain JavaScript is not type-checked: catch references to undefined names.
+    files: ["**/*.{js,mjs,cjs}"],
+    rules: {
+      "no-undef": "error",
+    },
+  },
+  {
     files: ["apps/ui/**/*.tsx"],
     plugins: { local },
     rules: {
