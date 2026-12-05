@@ -84,7 +84,7 @@ The same rules apply to every repository of the project, so that anyone can read
 - **Interfaces and dependency injection.** When a part may have more than one implementation (a store, a file system, a process runner, a clock), define an interface and pass the implementation in, instead of importing a concrete one, so that it is easy to replace and to fake in tests.
 - TypeScript in strict mode, ES modules, no `any` where a type can be written.
 - Prefer small functions and clear names to comments; comment the *why*, not the *what*.
-- Messages, documentation and code are written in English.
+- Documentation, comments and names in the code are written in English; the text people read goes through the language dictionaries (see Web UI).
 
 **TypeScript and JavaScript**: the opening brace stays on the line of the statement.
 
@@ -107,6 +107,8 @@ if (analyzers.IsEmpty)
 
 - One component per file: a page or a component file does not declare other components; move each one to its own file in `components/` (ESLint checks it).
 - Style with Tailwind utility classes and the shared components in `components/`, and keep custom CSS classes in `globals.css` to a minimum.
+- **No text in the code.** Every message the UI shows, and every message the server sends or stores, is a key of the language dictionaries in `apps/ui/i18n/messages/<language>/<part>.json` (English and Italian today), read with [next-intl](https://next-intl.dev): `useTranslations` in components, `getTranslations` in server components and route handlers. The server returns a `ServerMessage` (a key of the `server` part and its values, see `i18n/server-message.ts`), and the page that shows it translates it. Add every new key to both languages; plurals use the ICU syntax (`{count, plural, one {# file} other {# files}}`). ESLint refuses text written in JSX (`local/no-literal-text`), TypeScript refuses a key that does not exist, and `test/i18n.test.ts` checks that the dictionaries have the same keys and that every message formats. Commands and paths inside `<code>` and `<pre>` are not translated.
+- **Languages.** The language comes from the flag switch in the header (cookie `QUALIS_LOCALE`), else from the browser. Adding one: a folder under `i18n/messages/`, its code in `i18n/locales.ts` and its flag in `components/locale/FlagIcon.tsx`.
 
 ## Writing a plugin
 

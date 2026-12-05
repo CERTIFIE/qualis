@@ -7,5 +7,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it describes the repository layou
 - No file over 256 lines of code: split it into modules, classes or components.
 - Interfaces and dependency injection where an implementation may change.
 - Web UI (`apps/ui`): one React component per file, Tailwind classes, as little custom CSS as possible. Read `apps/ui/AGENTS.md` before changing Next.js code.
+- No text in the code: every message of the UI and the server is a key of `apps/ui/i18n/messages/{en,it}`, added to both languages.
 
 Before pushing, run `pnpm lint`, `pnpm typecheck` and `pnpm test`; none of them may fail. A refactoring does not change behaviour.

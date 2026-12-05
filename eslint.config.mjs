@@ -5,7 +5,8 @@ import globals from "globals";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 
-import local from "./tools/eslint/one-component-per-file.mjs";
+import noLiteralText from "./tools/eslint/no-literal-text.mjs";
+import oneComponentPerFile from "./tools/eslint/one-component-per-file.mjs";
 
 export default defineConfig(
   {
@@ -71,10 +72,12 @@ export default defineConfig(
   },
   {
     files: ["apps/ui/**/*.tsx"],
-    plugins: { local },
+    plugins: { local: { rules: { ...oneComponentPerFile.rules, "no-literal-text": noLiteralText } } },
     rules: {
       // One React component per file.
       "local/one-component-per-file": "error",
+      // No text in the code: every message the UI shows is a key of the language dictionaries.
+      "local/no-literal-text": "error",
     },
   },
 );
