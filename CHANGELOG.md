@@ -9,6 +9,8 @@ tags and commits are not in this one.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
 ## [2.0.0-beta.1] - 2026-12-31
 
 ### Added
@@ -442,5 +444,5 @@ the version from the tag, so `package.json` is not bumped.
   UI app, and the C#, Roslyn, ESLint and TypeScript plugins.
 - Release pipeline: tests, GitHub Release, GitHub Packages and Pages.
 
-[Unreleased]: https://github.com/CERTIFIE/qualis/compare/v2.0.0-beta.1...HEAD
-[2.0.0-beta.1]: https://github.com/CERTIFIE/qualis/releases/tag/v2.0.0-beta.1
+[Unreleased]: https://github.com/CERTIFIE/qualis/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/CERTIFIE/qualis/releases/tag/v2.0.0
