@@ -1,0 +1,57 @@
+{
+  "sensitive-data:private-key": {
+    "source": "9a4acc9f43e70b76",
+    "name": "Le chiavi private non dovrebbero essere nel repository",
+    "description": "Segnala le chiavi private in forma di testo: PEM (RSA, EC, PKCS#8, OpenSSH), PGP e PuTTY.",
+    "rationale": "Chi può leggere il repository, o una sua copia, può usare ciò che contiene, e togliere il file non lo toglie dalla cronologia di git: un segreto finito in un commit va revocato e sostituito.",
+    "exceptions": "Un'intestazione senza chiave, come nel codice che ne legge o ne scrive una, viene ignorata."
+  },
+  "sensitive-data:api-token": {
+    "source": "c7263bc277316495",
+    "name": "Le chiavi API e i token non dovrebbero essere nel repository",
+    "description": "Segnala le chiavi e i token il cui formato dice quale servizio li ha emessi: AWS, GitHub, GitLab, Slack, Stripe (live), Google, OpenAI, Anthropic, Hugging Face, npm, PyPI, SendGrid, Shopify, DigitalOcean, Databricks, Telegram, Azure Storage e age.",
+    "rationale": "Chi può leggere il repository, o una sua copia, può usare ciò che contiene, e togliere il file non lo toglie dalla cronologia di git: un segreto finito in un commit va revocato e sostituito.",
+    "exceptions": "I valori che dicono di essere un esempio, o fatti di pochi caratteri ripetuti, vengono ignorati."
+  },
+  "sensitive-data:written-credential": {
+    "source": "07bf030d533cd306",
+    "name": "Le password non dovrebbero essere scritte nei file versionati",
+    "description": "Segnala i valori dati a un nome che finisce con password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey o clientSecret nei file di configurazione e nel codice dei linguaggi che nessun plugin analizza, le password delle stringhe di connessione e gli indirizzi che contengono un utente e una password.",
+    "rationale": "Chi può leggere il repository, o una sua copia, può usare ciò che contiene, e togliere il file non lo toglie dalla cronologia di git: un segreto finito in un commit va revocato e sostituito.",
+    "exceptions": "I riferimenti a un valore conservato altrove (`${PASSWORD}`, `{{ password }}`, `vault:…`), gli esempi (`changeme`, `<password>`), le parole singole fuori dai file `.env`, le password predefinite di `localhost` e i file modello (`.env.example`) vengono ignorati."
+  },
+  "sensitive-data:secret-file": {
+    "source": "4eb121b876b8ad90",
+    "name": "I file che contengono segreti dovrebbero essere ignorati da git",
+    "description": "Segnala i file che contengono segreti per loro natura: `.env` e `.env.local` con dei valori, archivi di chiavi (`.p12`, `.pfx`, `.jks`, `.keystore`), database di password (`.kdbx`), stati di Terraform (`.tfstate`), `.netrc`, `.pgpass`, `.git-credentials` e `.htpasswd`.",
+    "rationale": "Chi può leggere il repository, o una sua copia, può usare ciò che contiene, e togliere il file non lo toglie dalla cronologia di git: un segreto finito in un commit va revocato e sostituito.",
+    "exceptions": "I file modello (`.env.example`, `.env.sample`) e il `debug.keystore` di Android vengono ignorati."
+  },
+  "sensitive-data:certificate": {
+    "source": "098aaf7833ceeec5",
+    "name": "I certificati nel repository dovrebbero essere rivisti",
+    "description": "Segnala i certificati X.509, in forma PEM o nei file `.crt`, `.cer`, `.der` e `.p7b`.",
+    "rationale": "Un certificato è pubblico, a differenza della sua chiave privata, ma in un repository rivela nomi di server interni e di persone, scade senza avvisare e spesso si trova accanto alla sua chiave. Controlla che la chiave non sia nel repository e che il certificato abbia un motivo per esserci."
+  },
+  "sensitive-data:personal-identifier": {
+    "source": "eefd7e6a8e1a299d",
+    "name": "Codici fiscali, conti bancari e carte non dovrebbero essere nel repository",
+    "description": "Segnala i codici fiscali italiani, gli IBAN, i numeri delle carte di pagamento e i numeri di previdenza sociale degli Stati Uniti. I caratteri di controllo vengono verificati, dove il formato li prevede.",
+    "rationale": "Un repository viene copiato a ogni sviluppatore, pipeline e fornitore, e conserva ogni versione: i dati personali che contiene non si possono limitare a chi ne ha bisogno, correggere o cancellare, come chiede il GDPR (articoli 5, 17 e 25). Usa dati inventati negli esempi e nei test, e tieni i dati reali nei sistemi che li proteggono.",
+    "exceptions": "I numeri usati come esempio da banche e circuiti di pagamento vengono ignorati."
+  },
+  "sensitive-data:personal-record": {
+    "source": "a93875da698e7201",
+    "name": "Nomi e indirizzi di persone non dovrebbero essere nel repository",
+    "description": "Segnala i record che danno un nome o un indirizzo postale con almeno un altro campo della stessa persona (cognome, data di nascita, email, telefono, codice fiscale): oggetti, elementi, righe di un file CSV e istruzioni SQL `INSERT`. I campi sono riconosciuti dal loro nome in inglese, italiano, tedesco, francese e spagnolo. Gli indirizzi italiani con il CAP vengono trovati anche nel testo libero.",
+    "rationale": "Un repository viene copiato a ogni sviluppatore, pipeline e fornitore, e conserva ogni versione: i dati personali che contiene non si possono limitare a chi ne ha bisogno, correggere o cancellare, come chiede il GDPR (articoli 5, 17 e 25). Usa dati inventati negli esempi e nei test, e tieni i dati reali nei sistemi che li proteggono.",
+    "exceptions": "Un nome nel testo libero non viene riconosciuto. I file di traduzione e i nomi degli esempi (John Doe, Mario Rossi) vengono ignorati."
+  },
+  "sensitive-data:contact-data": {
+    "source": "93602f75f4911d84",
+    "name": "Email e numeri di telefono di persone non dovrebbero essere nel repository",
+    "description": "Segnala gli indirizzi email di persone e, su una riga che parla di telefoni, i numeri di telefono internazionali.",
+    "rationale": "Un repository viene copiato a ogni sviluppatore, pipeline e fornitore, e conserva ogni versione: i dati personali che contiene non si possono limitare a chi ne ha bisogno, correggere o cancellare, come chiede il GDPR (articoli 5, 17 e 25). Usa dati inventati negli esempi e nei test, e tieni i dati reali nei sistemi che li proteggono.",
+    "exceptions": "Gli indirizzi di una funzione (info@, support@), i domini di esempio, i lockfile, le righe che citano un autore e i file in cui un progetto indica i suoi contatti (README, LICENSE, `package.json`…) vengono ignorati."
+  }
+}

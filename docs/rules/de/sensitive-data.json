@@ -1,0 +1,57 @@
+{
+  "sensitive-data:private-key": {
+    "source": "9a4acc9f43e70b76",
+    "name": "Private Schlüssel sollten nicht im Repository liegen",
+    "description": "Meldet private Schlüssel in Textform: PEM (RSA, EC, PKCS#8, OpenSSH), PGP und PuTTY.",
+    "rationale": "Wer das Repository oder eine Kopie davon lesen kann, kann verwenden, was es enthält, und das Entfernen der Datei entfernt sie nicht aus der git-Historie: Ein Geheimnis, das in einen Commit gelangt ist, muss widerrufen und ersetzt werden.",
+    "exceptions": "Eine Kopfzeile ohne Schlüssel, wie im Code, der einen liest oder schreibt, wird ignoriert."
+  },
+  "sensitive-data:api-token": {
+    "source": "c7263bc277316495",
+    "name": "API-Schlüssel und Tokens sollten nicht im Repository liegen",
+    "description": "Meldet die Schlüssel und Tokens, deren Format zeigt, welcher Dienst sie ausgestellt hat: AWS, GitHub, GitLab, Slack, Stripe (live), Google, OpenAI, Anthropic, Hugging Face, npm, PyPI, SendGrid, Shopify, DigitalOcean, Databricks, Telegram, Azure Storage und age.",
+    "rationale": "Wer das Repository oder eine Kopie davon lesen kann, kann verwenden, was es enthält, und das Entfernen der Datei entfernt sie nicht aus der git-Historie: Ein Geheimnis, das in einen Commit gelangt ist, muss widerrufen und ersetzt werden.",
+    "exceptions": "Werte, die sich als Beispiel ausgeben oder aus wenigen wiederholten Zeichen bestehen, werden ignoriert."
+  },
+  "sensitive-data:written-credential": {
+    "source": "07bf030d533cd306",
+    "name": "Passwörter sollten nicht in versionierten Dateien stehen",
+    "description": "Meldet die Werte, die einem Namen mit der Endung password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey oder clientSecret in Konfigurationsdateien und im Code von Sprachen gegeben werden, die kein Plugin analysiert, außerdem die Passwörter von Verbindungszeichenfolgen und Adressen, die einen Benutzer und ein Passwort enthalten.",
+    "rationale": "Wer das Repository oder eine Kopie davon lesen kann, kann verwenden, was es enthält, und das Entfernen der Datei entfernt sie nicht aus der git-Historie: Ein Geheimnis, das in einen Commit gelangt ist, muss widerrufen und ersetzt werden.",
+    "exceptions": "Verweise auf einen anderswo gespeicherten Wert (`${PASSWORD}`, `{{ password }}`, `vault:…`), Beispiele (`changeme`, `<password>`), einzelne Wörter außerhalb von `.env`-Dateien, Standardpasswörter von `localhost` und Vorlagendateien (`.env.example`) werden ignoriert."
+  },
+  "sensitive-data:secret-file": {
+    "source": "4eb121b876b8ad90",
+    "name": "Dateien mit Geheimnissen sollten von git ignoriert werden",
+    "description": "Meldet die Dateien, die naturgemäß Geheimnisse enthalten: `.env` und `.env.local` mit Werten, Schlüsselspeicher (`.p12`, `.pfx`, `.jks`, `.keystore`), Passwortdatenbanken (`.kdbx`), Terraform-Zustände (`.tfstate`), `.netrc`, `.pgpass`, `.git-credentials` und `.htpasswd`.",
+    "rationale": "Wer das Repository oder eine Kopie davon lesen kann, kann verwenden, was es enthält, und das Entfernen der Datei entfernt sie nicht aus der git-Historie: Ein Geheimnis, das in einen Commit gelangt ist, muss widerrufen und ersetzt werden.",
+    "exceptions": "Vorlagendateien (`.env.example`, `.env.sample`) und der `debug.keystore` von Android werden ignoriert."
+  },
+  "sensitive-data:certificate": {
+    "source": "098aaf7833ceeec5",
+    "name": "Zertifikate im Repository sollten geprüft werden",
+    "description": "Meldet X.509-Zertifikate in PEM-Form oder in `.crt`-, `.cer`-, `.der`- und `.p7b`-Dateien.",
+    "rationale": "Ein Zertifikat ist im Gegensatz zu seinem privaten Schlüssel öffentlich, aber in einem Repository nennt es interne Server und Personen, läuft ohne Vorwarnung ab und liegt oft neben seinem Schlüssel. Prüfe, dass der Schlüssel nicht im Repository liegt und dass es für das Zertifikat dort einen Grund gibt."
+  },
+  "sensitive-data:personal-identifier": {
+    "source": "eefd7e6a8e1a299d",
+    "name": "Steuernummern, Bankkonten und Karten sollten nicht im Repository stehen",
+    "description": "Meldet italienische Steuernummern (codice fiscale), IBANs, Zahlungskartennummern und Sozialversicherungsnummern der Vereinigten Staaten. Die Prüfzeichen werden kontrolliert, wo das Format welche hat.",
+    "rationale": "Ein Repository wird an alle Entwickler, Pipelines und Lieferanten kopiert und bewahrt jede Version auf: Personenbezogene Daten darin lassen sich nicht auf diejenigen beschränken, die sie brauchen, und weder berichtigen noch löschen, wie es die DSGVO verlangt (Artikel 5, 17 und 25). Verwende erfundene Daten in Beispielen und Tests und belasse echte Daten in den Systemen, die sie schützen.",
+    "exceptions": "Die Nummern, die Banken und Kartennetzwerke als Beispiele verwenden, werden ignoriert."
+  },
+  "sensitive-data:personal-record": {
+    "source": "a93875da698e7201",
+    "name": "Namen und Adressen von Personen sollten nicht im Repository stehen",
+    "description": "Meldet Datensätze, die einen Namen oder eine Postanschrift mit mindestens einem weiteren Feld derselben Person angeben (Nachname, Geburtsdatum, E-Mail, Telefon, Steuernummer): Objekte, Elemente, Zeilen einer CSV-Datei und SQL-Anweisungen mit `INSERT`. Die Felder werden an ihren Namen auf Englisch, Italienisch, Deutsch, Französisch und Spanisch erkannt. Italienische Adressen mit Postleitzahl werden auch in Freitext gefunden.",
+    "rationale": "Ein Repository wird an alle Entwickler, Pipelines und Lieferanten kopiert und bewahrt jede Version auf: Personenbezogene Daten darin lassen sich nicht auf diejenigen beschränken, die sie brauchen, und weder berichtigen noch löschen, wie es die DSGVO verlangt (Artikel 5, 17 und 25). Verwende erfundene Daten in Beispielen und Tests und belasse echte Daten in den Systemen, die sie schützen.",
+    "exceptions": "Ein Name in Freitext wird nicht erkannt. Übersetzungsdateien und Beispielnamen (John Doe, Mario Rossi) werden ignoriert."
+  },
+  "sensitive-data:contact-data": {
+    "source": "93602f75f4911d84",
+    "name": "E-Mail-Adressen und Telefonnummern von Personen sollten nicht im Repository stehen",
+    "description": "Meldet E-Mail-Adressen von Personen und, in einer Zeile, in der es um Telefone geht, internationale Telefonnummern.",
+    "rationale": "Ein Repository wird an alle Entwickler, Pipelines und Lieferanten kopiert und bewahrt jede Version auf: Personenbezogene Daten darin lassen sich nicht auf diejenigen beschränken, die sie brauchen, und weder berichtigen noch löschen, wie es die DSGVO verlangt (Artikel 5, 17 und 25). Verwende erfundene Daten in Beispielen und Tests und belasse echte Daten in den Systemen, die sie schützen.",
+    "exceptions": "Funktionsadressen (info@, support@), Beispieldomains, Lockfiles, Zeilen, die einen Autor nennen, und Dateien, in denen ein Projekt seine Kontakte angibt (README, LICENSE, `package.json`…), werden ignoriert."
+  }
+}

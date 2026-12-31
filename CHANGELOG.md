@@ -9,6 +9,16 @@ tags and commits are not in this one.
 
 ## [Unreleased]
 
+### Added
+
+- Secrets and personal data: eight rules look for private keys, API tokens,
+  passwords, files such as `.env` and key stores, certificates, tax codes,
+  IBANs, cards, names, addresses, emails and telephones in every file git does
+  not ignore, or tracks in spite of `.gitignore`, whatever its language. The
+  values never enter the report, and are hidden in the sources it includes.
+  Keys, tokens and passwords are vulnerabilities, which fail the default
+  quality gate; the others are security hotspots to review.
+
 ## [2.0.0] - 2026-12-31
 
 ## [2.0.0-beta.1] - 2026-12-31

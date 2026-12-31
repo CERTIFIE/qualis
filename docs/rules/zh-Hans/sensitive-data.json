@@ -1,0 +1,57 @@
+{
+  "sensitive-data:private-key": {
+    "source": "9a4acc9f43e70b76",
+    "name": "私钥不应出现在仓库中",
+    "description": "报告文本形式的私钥：PEM（RSA、EC、PKCS#8、OpenSSH）、PGP 和 PuTTY。",
+    "rationale": "凡是能读取仓库或其副本的人，都能使用其中的内容；删除文件并不会把它从 git 历史中删除：已提交的机密必须吊销并更换。",
+    "exceptions": "没有密钥的头部（例如读写密钥的代码中的头部）会被忽略。"
+  },
+  "sensitive-data:api-token": {
+    "source": "c7263bc277316495",
+    "name": "API 密钥和令牌不应出现在仓库中",
+    "description": "报告从格式即可看出由哪个服务签发的密钥和令牌：AWS, GitHub, GitLab, Slack, Stripe (live), Google, OpenAI, Anthropic, Hugging Face, npm, PyPI, SendGrid, Shopify, DigitalOcean, Databricks, Telegram, Azure Storage 和 age。",
+    "rationale": "凡是能读取仓库或其副本的人，都能使用其中的内容；删除文件并不会把它从 git 历史中删除：已提交的机密必须吊销并更换。",
+    "exceptions": "表明自己是示例的值，或由少数重复字符组成的值会被忽略。"
+  },
+  "sensitive-data:written-credential": {
+    "source": "07bf030d533cd306",
+    "name": "密码不应写在受版本控制的文件中",
+    "description": "报告在配置文件中，以及在没有插件分析的语言的代码中，赋给以 password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey 或 clientSecret 结尾的名称的值，连接字符串中的密码，以及包含用户和密码的地址。",
+    "rationale": "凡是能读取仓库或其副本的人，都能使用其中的内容；删除文件并不会把它从 git 历史中删除：已提交的机密必须吊销并更换。",
+    "exceptions": "对保存在别处的值的引用（`${PASSWORD}`, `{{ password }}`, `vault:…`）、示例（`changeme`、`<password>`）、`.env` 文件之外的单个单词、`localhost` 的默认密码以及模板文件（`.env.example`）会被忽略。"
+  },
+  "sensitive-data:secret-file": {
+    "source": "4eb121b876b8ad90",
+    "name": "包含机密的文件应被 git 忽略",
+    "description": "报告本质上包含机密的文件：带有值的 `.env` 和 `.env.local`、密钥库（`.p12`, `.pfx`, `.jks`, `.keystore`）、密码数据库（`.kdbx`）、Terraform 状态（`.tfstate`）、`.netrc`, `.pgpass`, `.git-credentials` 和 `.htpasswd`。",
+    "rationale": "凡是能读取仓库或其副本的人，都能使用其中的内容；删除文件并不会把它从 git 历史中删除：已提交的机密必须吊销并更换。",
+    "exceptions": "模板文件（`.env.example`、`.env.sample`）和 Android 的 `debug.keystore` 会被忽略。"
+  },
+  "sensitive-data:certificate": {
+    "source": "098aaf7833ceeec5",
+    "name": "应审查仓库中的证书",
+    "description": "报告 PEM 形式或 `.crt`、`.cer`、`.der` 和 `.p7b` 文件中的 X.509 证书。",
+    "rationale": "证书与其私钥不同，是公开的，但在仓库中它会透露内部服务器和人员的名称，会在没有提示的情况下过期，而且常常就放在私钥旁边。请确认私钥不在仓库中，并且证书有理由放在那里。"
+  },
+  "sensitive-data:personal-identifier": {
+    "source": "eefd7e6a8e1a299d",
+    "name": "税号、银行账户和银行卡不应出现在仓库中",
+    "description": "报告意大利税号（codice fiscale）、IBAN、支付卡号和美国社会安全号码。格式中有校验字符时会进行验证。",
+    "rationale": "仓库会被复制给每位开发者、每条流水线和每个供应商，并保留所有版本：其中的个人数据无法像 GDPR（第 5、17 和 25 条）要求的那样仅限需要者访问，也无法更正或删除。请在示例和测试中使用虚构的数据，并把真实数据保存在能够保护它们的系统中。",
+    "exceptions": "银行和卡组织用作示例的号码会被忽略。"
+  },
+  "sensitive-data:personal-record": {
+    "source": "a93875da698e7201",
+    "name": "人员的姓名和地址不应出现在仓库中",
+    "description": "报告将姓名或邮政地址与同一人的至少另一个字段（姓氏、出生日期、电子邮件、电话、税号）一起给出的记录：对象、元素、CSV 文件的行和 SQL `INSERT` 语句。字段通过其英语、意大利语、德语、法语和西班牙语名称识别。带邮政编码的意大利地址在自由文本中也能找到。",
+    "rationale": "仓库会被复制给每位开发者、每条流水线和每个供应商，并保留所有版本：其中的个人数据无法像 GDPR（第 5、17 和 25 条）要求的那样仅限需要者访问，也无法更正或删除。请在示例和测试中使用虚构的数据，并把真实数据保存在能够保护它们的系统中。",
+    "exceptions": "自由文本中的姓名无法识别。翻译文件和示例姓名（John Doe、Mario Rossi）会被忽略。"
+  },
+  "sensitive-data:contact-data": {
+    "source": "93602f75f4911d84",
+    "name": "人员的电子邮件地址和电话号码不应出现在仓库中",
+    "description": "报告人员的电子邮件地址，以及在谈及电话的行中的国际电话号码。",
+    "rationale": "仓库会被复制给每位开发者、每条流水线和每个供应商，并保留所有版本：其中的个人数据无法像 GDPR（第 5、17 和 25 条）要求的那样仅限需要者访问，也无法更正或删除。请在示例和测试中使用虚构的数据，并把真实数据保存在能够保护它们的系统中。",
+    "exceptions": "职能地址（info@、support@）、示例域名、锁文件、注明作者的行以及项目列出联系方式的文件（README、LICENSE、`package.json`…）会被忽略。"
+  }
+}

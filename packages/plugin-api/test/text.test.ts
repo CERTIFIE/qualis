@@ -30,6 +30,7 @@ describe("LineIndex", () => {
 
     expect([1, 2, 3].map((n) => index.lineText(n))).toEqual(["one", "two", "three"]);
     expect(index.lineText(9)).toBe("");
+    expect([1, 2, 3, 9].map((n) => index.startOf(n))).toEqual([0, 5, 9, 15]);
   });
 });
 

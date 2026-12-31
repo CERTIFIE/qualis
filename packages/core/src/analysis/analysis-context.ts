@@ -47,14 +47,21 @@ export class AnalysisContext {
     };
   }
 
-  /** Runs one phase and records how long it took. */
+  /** Runs one phase and records how long it took; the parts of a phase that runs in more than one add up. */
   static async timed<T>(ctx: RunContext, name: PhaseName, run: () => T | Promise<T>): Promise<T> {
     const started = performance.now();
 
     try {
       return await run();
     } finally {
-      ctx.phases.push({ name, durationMs: Math.round(performance.now() - started) });
+      const durationMs = Math.round(performance.now() - started);
+      const phase = ctx.phases.find((p) => p.name === name);
+
+      if (phase) {
+        phase.durationMs += durationMs;
+      } else {
+        ctx.phases.push({ name, durationMs });
+      }
     }
   }
 }

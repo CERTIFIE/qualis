@@ -8,7 +8,7 @@ import { MarkdownTree, type MarkdownPage } from "../lib/markdown-tree.ts";
 import { Edition } from "./edition.ts";
 import { Navigation } from "./navigation.ts";
 import { PLACEHOLDERS } from "./placeholders.ts";
-import { ruleUrl } from "./plugins.ts";
+import { pluginFolder, ruleUrl } from "./plugins.ts";
 import { RuleMarkdown } from "./rule-markdown.ts";
 import { CHANNEL, CONTENT, DOCS, RELEASE_URL, REPO_URL, SITE_URL, VERSION, sourceUrl, treeUrl } from "./settings.ts";
 
@@ -123,7 +123,7 @@ class EditionPages {
         blocks: [{ type: "badges", items: this.markdown.badges(rule) }, ...blocks],
         toc,
         markdown: `# ${rule.name}\n\n${markdown}`,
-        source: treeUrl(`plugins/${rule.plugin.id}`),
+        source: treeUrl(pluginFolder(rule.plugin)),
       });
     }
   }
