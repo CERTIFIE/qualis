@@ -1,14 +1,19 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RuleDefinition } from "@qualis/schema";
 import { gitPath } from "../../core/test/git-path.js";
 import { EXIT, readConfig, removeTempDirs, run, runOnTerminal, tempDir, write } from "./cli-test-kit.js";
 import { report } from "./report-kit.js";
 
-afterAll(removeTempDirs);
+// On GitHub Actions the CLI adds an annotation to its errors: these tests check the messages without it.
+beforeEach(() => {
+  vi.stubEnv("GITHUB_ACTIONS", "");
+});
+
 afterEach(() => vi.unstubAllEnvs());
+afterAll(removeTempDirs);
 
 const { version } = JSON.parse(readFileSync(path.join(import.meta.dirname, "../package.json"), "utf8")) as {
   version: string;
