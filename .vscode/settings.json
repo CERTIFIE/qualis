@@ -7,7 +7,7 @@
     // Documents, settings of Git and of the environment.
     "README.md": "*.md",
     "LICENSE": "NOTICE",
-    ".gitignore": ".dockerignore, .gitattributes, .git-blame-ignore-revs, .editorconfig",
+    ".gitignore": ".dockerignore, .gitattributes, .editorconfig",
     ".env.example": ".env, .env.*",
 
     // Projects: the package with its lockfile and its registry and version files, then the tools' configuration.

@@ -46,7 +46,7 @@ pnpm ui:dev         # the same with the Next.js development server
 pnpm ui:build       # production build of the web UI
 ```
 
-After cloning, `pnpm install` also installs the Git hooks of `lefthook.yml` (format, lint and typecheck before each commit). Run `git config blame.ignoreRevsFile .git-blame-ignore-revs`, so that `git blame` skips the commits that only reformatted the code.
+After cloning, `pnpm install` also installs the Git hooks of `lefthook.yml` (format, lint and typecheck before each commit).
 
 To use your checkout as the `qualis` command in any folder, run `npm install --global ./packages/cli`: npm links it to the checkout, so after `pnpm build` the command runs your latest code.
 
