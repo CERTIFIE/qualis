@@ -1,0 +1,307 @@
+{
+  "action": {
+    "clear": "Очистить",
+    "copied": "Скопировано",
+    "copy": "Копировать"
+  },
+  "analyze": {
+    "asScript": "или как скрипт проекта",
+    "where": "Терминал · в папке проекта",
+    "writes": "записывает .qualis/report.json и хранит предыдущие отчёты в .qualis/history/"
+  },
+  "app": {
+    "description": "Качество кода ваших проектов: порог качества, оценки, замечания, покрытие, дублирование и сложность по результатам анализов qualis analyze."
+  },
+  "count": {
+    "analyses": {
+      "one": "{count} анализ",
+      "few": "{count} анализа",
+      "many": "{count} анализов",
+      "other": "{count} анализа"
+    },
+    "blocks": {
+      "one": "{count} блок",
+      "few": "{count} блока",
+      "many": "{count} блоков",
+      "other": "{count} блока"
+    },
+    "bugs": {
+      "one": "{count} ошибка",
+      "few": "{count} ошибки",
+      "many": "{count} ошибок",
+      "other": "{count} ошибки"
+    },
+    "bugsAndVulnerabilities": {
+      "one": "{count} ошибка или уязвимость",
+      "few": "{count} ошибки и уязвимости",
+      "many": "{count} ошибок и уязвимостей",
+      "other": "{count} ошибки и уязвимости"
+    },
+    "classes": {
+      "one": "{count} класс",
+      "few": "{count} класса",
+      "many": "{count} классов",
+      "other": "{count} класса"
+    },
+    "codeSmells": {
+      "one": "{count} запах кода",
+      "few": "{count} запаха кода",
+      "many": "{count} запахов кода",
+      "other": "{count} запаха кода"
+    },
+    "conditions": {
+      "one": "{count} условие",
+      "few": "{count} условия",
+      "many": "{count} условий",
+      "other": "{count} условия"
+    },
+    "coverageReports": {
+      "one": "{count} отчёт о покрытии",
+      "few": "{count} отчёта о покрытии",
+      "many": "{count} отчётов о покрытии",
+      "other": "{count} отчёта о покрытии"
+    },
+    "files": {
+      "one": "{count} файл",
+      "few": "{count} файла",
+      "many": "{count} файлов",
+      "other": "{count} файла"
+    },
+    "functions": {
+      "one": "{count} функция",
+      "few": "{count} функции",
+      "many": "{count} функций",
+      "other": "{count} функции"
+    },
+    "hotspots": {
+      "one": "{count} хотспот",
+      "few": "{count} хотспота",
+      "many": "{count} хотспотов",
+      "other": "{count} хотспота"
+    },
+    "issues": {
+      "one": "{count} замечание",
+      "few": "{count} замечания",
+      "many": "{count} замечаний",
+      "other": "{count} замечания"
+    },
+    "lines": {
+      "one": "{count} строка",
+      "few": "{count} строки",
+      "many": "{count} строк",
+      "other": "{count} строки"
+    },
+    "linesOfCode": {
+      "one": "{count} строка кода",
+      "few": "{count} строки кода",
+      "many": "{count} строк кода",
+      "other": "{count} строки кода"
+    },
+    "messages": {
+      "one": "{count} сообщение",
+      "few": "{count} сообщения",
+      "many": "{count} сообщений",
+      "other": "{count} сообщения"
+    },
+    "problems": {
+      "one": "{count} проблема",
+      "few": "{count} проблемы",
+      "many": "{count} проблем",
+      "other": "{count} проблемы"
+    },
+    "projects": {
+      "one": "{count} проект",
+      "few": "{count} проекта",
+      "many": "{count} проектов",
+      "other": "{count} проекта"
+    },
+    "solutions": {
+      "one": "{count} решение",
+      "few": "{count} решения",
+      "many": "{count} решений",
+      "other": "{count} решения"
+    },
+    "vulnerabilities": {
+      "one": "{count} уязвимость",
+      "few": "{count} уязвимости",
+      "many": "{count} уязвимостей",
+      "other": "{count} уязвимости"
+    }
+  },
+  "docs": {
+    "build": "Выполните <code>pnpm docs:build</code> в репозитории Qualis, затем соберите интерфейс заново.",
+    "notBuilt": "Документация не собрана",
+    "notFound": "Страница не найдена",
+    "notInDocs": "Этой страницы нет в документации. <link>Вернуться к введению</link>."
+  },
+  "error": {
+    "notFound": "Не найдено",
+    "notInFolder": "Этого проекта, анализа, файла или правила нет в папке отчётов. <link>Вернуться к проектам</link>."
+  },
+  "help": {
+    "coverage": "Как измеряется покрытие",
+    "debt": "Как оценивается технический долг",
+    "duplications": "Как находится дублирование",
+    "gate": "Как работает порог качества",
+    "hotspots": "Как упорядочены хотспоты",
+    "metrics": "Как вычисляются метрики",
+    "ratings": "Как вычисляются оценки",
+    "tests": "Как читаются отчёты о тестах"
+  },
+  "metric": {
+    "blockerIssues": "Блокирующие замечания",
+    "branchCoverage": "Покрытие ветвей",
+    "bugs": "Ошибки",
+    "codeSmells": "Запахи кода",
+    "coverage": "Покрытие",
+    "criticalIssues": "Критические замечания",
+    "debtRatio": "Доля долга",
+    "duplicatedLinesDensity": "Дублированные строки",
+    "failedFiles": "Не проанализированные файлы",
+    "issues": "Замечания",
+    "lineCoverage": "Покрытие строк",
+    "maintainabilityRating": "Оценка сопровождаемости",
+    "majorIssues": "Серьёзные замечания",
+    "reliabilityRating": "Оценка надёжности",
+    "securityHotspots": "Хотспоты безопасности",
+    "securityRating": "Оценка безопасности",
+    "technicalDebtMinutes": "Технический долг",
+    "testFailures": "Упавшие тесты",
+    "testSuccessDensity": "Успешность тестов",
+    "uncheckedDependencies": "Не проверенные зависимости",
+    "vulnerabilities": "Уязвимости"
+  },
+  "page": {
+    "code": "Код",
+    "dependencies": "Зависимости",
+    "docs": "Документы",
+    "documentation": "Документация",
+    "footer": "Открытый формат отчёта · любой инструмент может прочитать тот же report.json",
+    "home": "Главная страница Qualis",
+    "issues": "Замечания",
+    "language": "Язык",
+    "navigation": "Основное меню",
+    "overview": "Обзор",
+    "projects": "Проекты",
+    "rules": "Правила",
+    "solutions": "Решения",
+    "workspace": "Рабочее пространство"
+  },
+  "rating": {
+    "alone": "Оценка {rating}",
+    "maintainability": "Сопровождаемость",
+    "named": "{name}: оценка {rating}",
+    "namedNone": "{name}: нет оценки",
+    "none": "Нет оценки",
+    "reliability": "Надёжность",
+    "security": "Безопасность",
+    "short.maintainability": "Сопр",
+    "short.reliability": "Над",
+    "short.security": "Без"
+  },
+  "search": {
+    "docs": "Поиск в документации",
+    "files": "Поиск файлов",
+    "messages": "Поиск по сообщениям",
+    "projects": "Поиск проектов",
+    "rules": "Поиск правил"
+  },
+  "settings": {
+    "appearance": "Вид",
+    "auto": "Как в системе",
+    "close": "Закрыть",
+    "dark": "Тёмный",
+    "light": "Светлый",
+    "lines": "Движущиеся линии",
+    "note.auto": "Светлый или тёмный, как в системе",
+    "note.dark": "Всегда тёмный",
+    "note.hero": "Стартовая страница, движущиеся линии, панели рядом",
+    "note.light": "Всегда светлый",
+    "note.lines": "На стартовой странице и в верхней полосе",
+    "note.read": "Простой и спокойный, для чтения",
+    "note.readLight": "Read всегда светлый",
+    "off": "Выкл.",
+    "on": "Вкл.",
+    "saved": "Сохраняется только в этом браузере.",
+    "settings": "Настройки",
+    "theme": "Тема"
+  },
+  "severity": {
+    "blocker": "Блокирующая",
+    "critical": "Критическая",
+    "info": "Информация",
+    "major": "Серьёзная",
+    "minor": "Незначительная"
+  },
+  "status": {
+    "failed": "Не пройден",
+    "no-data": "Нет данных",
+    "passed": "Пройден"
+  },
+  "term": {
+    "analysis": "Анализ",
+    "complexity": "Сложность",
+    "coverage": "Покрытие",
+    "duplicatedLines": "Дублированные строки",
+    "duplications": "Дублирование",
+    "effort": "Трудозатраты",
+    "issues": "Замечания",
+    "linesOfCode": "Строки кода",
+    "maintainabilityIndex": "Индекс сопровождаемости",
+    "newCode": "Новый код",
+    "noAnalysis": "Нет анализа",
+    "overall": "В целом",
+    "overallCode": "Весь код",
+    "plugin": "Плагин",
+    "qualityGate": "Порог качества",
+    "ratings": "Оценки",
+    "rule": "Правило",
+    "severity": "Важность",
+    "technicalDebt": "Технический долг",
+    "type": "Тип"
+  },
+  "time": {
+    "daysAgo": {
+      "one": "{count} день назад",
+      "few": "{count} дня назад",
+      "many": "{count} дней назад",
+      "other": "{count} дня назад"
+    },
+    "hours": "{h} ч",
+    "hoursAgo": {
+      "one": "{count} ч назад",
+      "few": "{count} ч назад",
+      "many": "{count} ч назад",
+      "other": "{count} ч назад"
+    },
+    "hoursAndMinutes": "{h} ч {m} мин",
+    "minutes": "{m} мин",
+    "minutesAgo": {
+      "one": "{count} мин назад",
+      "few": "{count} мин назад",
+      "many": "{count} мин назад",
+      "other": "{count} мин назад"
+    },
+    "now": "только что",
+    "seconds": "{s} с",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "Ошибка",
+    "bug.characteristic": "Надёжность",
+    "bug.label": "Ошибка",
+    "bug.plural": "Ошибки",
+    "code-smell.badge": "Запах кода",
+    "code-smell.characteristic": "Сопровождаемость",
+    "code-smell.label": "Запах кода",
+    "code-smell.plural": "Запахи кода",
+    "security-hotspot.badge": "Хотспот",
+    "security-hotspot.characteristic": "Безопасность",
+    "security-hotspot.label": "Хотспот безопасности",
+    "security-hotspot.plural": "Хотспоты безопасности",
+    "vulnerability.badge": "Уязвимость",
+    "vulnerability.characteristic": "Безопасность",
+    "vulnerability.label": "Уязвимость",
+    "vulnerability.plural": "Уязвимости"
+  }
+}

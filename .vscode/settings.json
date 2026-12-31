@@ -1,0 +1,29 @@
+{
+  // The explorer groups the files that belong together under one of them (file nesting). A file nests only under one in
+  // its own folder: where the first is missing (a .dockerignore without a .gitignore), it stays on its own.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    // Documents, settings of Git and of the environment.
+    "README.md": "*.md",
+    "LICENSE": "NOTICE",
+    ".gitignore": ".dockerignore, .gitattributes, .git-blame-ignore-revs, .editorconfig",
+    ".env.example": ".env, .env.*",
+
+    // Projects: the package with its lockfile and its registry and version files, then the tools' configuration.
+    "package.json": "package-lock.json, pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc, .nvmrc, imcli.json, versions.json",
+    "tsconfig.json": "tsconfig.*.json, tsconfig.tsbuildinfo",
+    "vitest.config.ts": "*.config.ts, *.config.json",
+
+    // Containers (.docker/).
+    "Dockerfile": "Dockerfile.*",
+    "compose.yaml": "compose.*.yaml",
+
+    // Code: a file's tests, its type declarations, the parts of a C# class, the settings of an environment.
+    "*.ts": "${capture}.test.ts, ${capture}.test.tsx, ${capture}.d.ts",
+    "*.tsx": "${capture}.test.tsx, ${capture}.test.ts",
+    "*.mjs": "${capture}.d.mts",
+    "*.cs": "${capture}.*.cs",
+    "appsettings.json": "appsettings.*.json"
+  }
+}

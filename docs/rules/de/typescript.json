@@ -1,0 +1,220 @@
+{
+  "typescript:no-eval": {
+    "source": "88a1b4b665f8b8d2",
+    "name": "eval() sollte nicht verwendet werden",
+    "description": "Meldet Aufrufe von `eval()`, einschließlich `window.eval()` und `globalThis.eval()`.",
+    "rationale": "`eval()` führt eine Zeichenkette als Code mit den Rechten des Aufrufers aus. Kann ein Benutzer irgendeinen Teil dieser Zeichenkette beeinflussen, kann ein Angreifer beliebigen Code in der Seite oder im Node.js-Prozess ausführen. MDN rät ausdrücklich, direktes `eval()` nie zu verwenden, und führt die dadurch verursachten Sicherheits- und Leistungsprobleme auf; MITRE stuft die daraus folgende Schwachstelle als Eval Injection ein (CWE-95)."
+  },
+  "typescript:no-implied-eval": {
+    "source": "fef8e95d91df2b02",
+    "name": "Code sollte nicht aus Zeichenketten gebaut werden",
+    "description": "Meldet `new Function(...)` / `Function(...)` und Aufrufe von `setTimeout()` oder `setInterval()`, deren erstes Argument eine Zeichenkette statt einer Funktion ist.",
+    "rationale": "Sowohl der Konstruktor `Function` als auch die Form der Timer-Funktionen mit Zeichenkette übersetzen zur Laufzeit eine Zeichenkette in Code. MDN dokumentiert, dass sie dieselben Sicherheitsrisiken bergen wie `eval()`: Daten, die in die Zeichenkette gelangen, werden zu ausführbarem Code (CWE-95)."
+  },
+  "typescript:no-os-command-injection": {
+    "source": "4f5d53176cd761b7",
+    "name": "Shell-Befehle sollten nicht aus variablen Daten gebaut werden",
+    "description": "Meldet Aufrufe von `child_process.exec()` / `execSync()`, deren Befehl keine konstante Zeichenkette ist, sowie `spawn()` / `execFile()` (und ihre synchronen Varianten) mit der Option `shell` und einem nicht konstanten Befehl.",
+    "rationale": "Diese Funktionen führen den Befehl über eine System-Shell aus. Die Dokumentation von Node.js warnt davor, ihnen je unbereinigte Benutzereingaben zu übergeben, weil Shell-Metazeichen die Ausführung beliebiger Befehle auslösen können. OWASP empfiehlt, die Shell zu vermeiden und Argumente als eigenes Array zu übergeben (`execFile`/`spawn` ohne `shell`). Die Schwachstelle ist OS Command Injection (CWE-78).",
+    "exceptions": "Geprüft werden nur Funktionen, die aus dem Modul `child_process` stammen (import oder require, mit oder ohne Destrukturierung, auch über einen `const`-Alias wie `const run = exec`)."
+  },
+  "typescript:no-tls-verification-disabled": {
+    "source": "99d76b1502b40c51",
+    "name": "Die Prüfung von TLS-Zertifikaten sollte nicht ausgeschaltet werden",
+    "description": "Meldet `rejectUnauthorized: false` in Objektliteralen und Zuweisungen von `\"0\"` an `process.env.NODE_TLS_REJECT_UNAUTHORIZED`.",
+    "rationale": "In `tls.connect()` (und den darauf aufbauenden HTTPS-APIs) wird das Serverzertifikat geprüft, außer `rejectUnauthorized` ist `false`. Laut der Dokumentation der Node.js-CLI schaltet `NODE_TLS_REJECT_UNAUTHORIZED` mit dem Wert `0` die Zertifikatsprüfung aus und macht TLS und HTTPS unsicher; davon wird dringend abgeraten. Ohne Prüfung kann sich ein Man-in-the-Middle als der Server ausgeben (CWE-295)."
+  },
+  "typescript:no-weak-hash": {
+    "source": "0c1c8daa6a1bc708",
+    "name": "Verwendungen schwacher Hash-Algorithmen sollten geprüft werden",
+    "description": "Meldet Aufrufe von `crypto.createHash()` mit MD2, MD4, MD5 oder SHA-1. Ein Sicherheits-Hotspot: Ob die Schwäche von Bedeutung ist, hängt von der Verwendung ab, und das kann nur beurteilen, wer den Code prüft.",
+    "rationale": "Gegen MD5 und SHA-1 gibt es praktikable Kollisionsangriffe. RFC 6151 erklärt MD5 für nicht mehr annehmbar, wo Kollisionsresistenz nötig ist, NIST verbietet SHA-1 zum Erzeugen digitaler Signaturen (SP 800-131A Rev. 2) und verlangt in seiner Richtlinie zu Hashfunktionen, SHA-1 in allen Anwendungen abzulösen. Ihr Einsatz für Integrität oder Sicherheit ist eine Schwachstelle durch schwachen Hash (CWE-328).",
+    "exceptions": "Verwendungen ohne Sicherheitsbezug (Cache-Schlüssel, ETags, Zusammenarbeit mit alten Formaten) sind in Ordnung: Deshalb meldet die Regel einen Hotspot zur Prüfung und keine Schwachstelle. Markiere ein geprüftes Vorkommen mit einem Kommentar `qualis-ignore-next-line typescript:no-weak-hash -- reason`."
+  },
+  "typescript:no-weak-cipher": {
+    "source": "e7493aa5ab4f0344",
+    "name": "Gebrochene oder riskante Verschlüsselungen sollten nicht verwendet werden",
+    "description": "Meldet Aufrufe von `crypto.createCipheriv()` / `createDecipheriv()` mit DES, Triple DES (TDEA), RC2, RC4 oder dem ECB-Modus eines beliebigen Verfahrens.",
+    "rationale": "NIST SP 800-131A Rev. 2 verbietet TDEA mit zwei Schlüsseln zum Verschlüsseln und TDEA mit drei Schlüsseln nach 2023; RFC 7465 verbietet RC4 in TLS wegen seiner bekannten statistischen Schwächen; laut dem OWASP Cryptographic Storage Cheat Sheet sollte ECB nur unter ganz besonderen Umständen verwendet werden, weil gleiche Klartextblöcke gleichen Geheimtext ergeben. Das sind gebrochene oder riskante Algorithmen (CWE-327); bevorzuge einen authentifizierten Modus wie AES-GCM."
+  },
+  "typescript:no-hardcoded-credentials": {
+    "source": "c54e88e6d65a08d2",
+    "name": "Passwörter und Schlüssel sollten nicht im Code stehen",
+    "description": "Meldet Zeichenkettenliterale mit mindestens vier Zeichen und ohne Leerzeichen, die Variablen, Eigenschaften oder Parametern zugewiesen werden, deren Name auf password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey oder clientSecret endet.",
+    "rationale": "Zugangsdaten im Quellcode sind für alle sichtbar, die Zugriff auf das Repository, seinen Verlauf und die Build-Artefakte haben, und lassen sich ohne neue Version nicht austauschen. MITRE CWE-798 empfiehlt, Passwörter, Schlüssel und andere Zugangsdaten außerhalb des Codes aufzubewahren; OWASP stuft fest eingetragene Passwörter als Schwachstelle ein.",
+    "exceptions": "Ignoriert werden Werte mit Leerzeichen (Beschriftungen, Meldungen), Platzhalter (`...`, `***`, `<password>`, `${PASSWORD}`) und Werte, die dem Namen selbst in anderer Schreibweise entsprechen (`resetPassword: \"reset-password\"`). Testdaten lassen sich mit einem Kommentar `qualis-ignore-file typescript:no-hardcoded-credentials` unterdrücken."
+  },
+  "typescript:no-sql-injection": {
+    "source": "6a256ca7dab20aaa",
+    "name": "Daten sollten nicht in SQL verkettet oder interpoliert werden",
+    "description": "Meldet SQL-Anweisungen, die an `query`, `execute`, `raw`, `unsafe`, `$queryRawUnsafe` und ähnliche Datenbankmethoden übergeben werden, wenn ein variabler Ausdruck dort interpoliert oder verkettet wird, wo SQL einen Wert erwartet: in einem Literal in Anführungszeichen ('${email}') oder nach einem Vergleich, IN (, LIKE, VALUES (, BETWEEN, LIMIT oder OFFSET. Die Anweisung kann im Aufruf stehen oder in Variablen derselben Funktion entstehen: `const`, `let` und `var` samt Neuzuweisungen und Anhängen mit `+=`, mit `join()` verbundene (und mit `push()` gefüllte) Arrays und Eigenschaften eines `const`-Objekts. Zahlen und Wahrheitswerte (nach Typ oder umgewandelt mit Number(), parseInt() oder unärem +) werden nicht gemeldet: Ihr Text kann die Anweisung nicht verändern.",
+    "rationale": "Werden Daten in den Text einer SQL-Anweisung eingefügt, kann ein präparierter Wert die Anweisung selbst verändern. Das OWASP SQL Injection Prevention Cheat Sheet nennt vorbereitete Anweisungen mit parametrisierten Abfragen als wichtigsten Schutz; durch Verkettung gebaute Abfragen sind die klassische Schwachstelle SQL Injection (CWE-89). Tagged Templates wie sql`...` werden nicht gemeldet, weil die Bibliothek die Werte getrennt erhält.",
+    "exceptions": "Bezeichner und SQL-Teile außerhalb einer Wertposition meldet stattdessen `typescript:dynamic-sql-review`. Der Datenfluss wird nur innerhalb der Funktion verfolgt und ohne Pfade (jede Definition einer Variablen kann die Abfrage erreichen): SQL, das in einer anderen Funktion entsteht, von einem Aufruf zurückgegeben oder in einer später zugewiesenen Objekteigenschaft gespeichert wird, wird nicht verfolgt. Werte vom Typ `number`, `bigint` oder `boolean` gelten als sicher, obwohl TypeScript Typen zur Laufzeit nicht prüft."
+  },
+  "typescript:dynamic-sql-review": {
+    "source": "13fb85b121305efb",
+    "name": "Dynamisch gebautes SQL sollte geprüft werden",
+    "description": "Meldet SQL-Anweisungen, die an `query`, `execute`, `raw`, `unsafe`, `$queryRawUnsafe` und ähnliche Datenbankmethoden übergeben werden und variable Bezeichner oder SQL-Teile (Tabellen- oder Spaltennamen, generierte Klauseln) durch Interpolation oder Verkettung einfügen. Konstante Zeichenketten werden nicht gemeldet, auch nicht Bezeichner, die `const` an eine bindet (etwa eine Spaltenliste).",
+    "rationale": "Bezeichner und SQL-Teile lassen sich nicht als Abfrageparameter übergeben, dynamisches SQL ist also manchmal nötig. Es bleibt ein Einfallstor für Injection, wenn ein Benutzer irgendeinen eingefügten Teil beeinflussen kann; OWASP empfiehlt, nur Bezeichner aus einer Positivliste zuzulassen (CWE-89). Das ist ein Sicherheits-Hotspot: Er senkt die Sicherheitsbewertung nicht, aber jedes Vorkommen sollte geprüft werden.",
+    "exceptions": "Markiere ein geprüftes Vorkommen mit `// qualis-ignore-next-line typescript:dynamic-sql-review -- reason`."
+  },
+  "typescript:no-unsafe-html-sink": {
+    "source": "87aa20d91dee30e8",
+    "name": "Variable Daten sollten nicht an Stellen geschrieben werden, die als HTML gelesen werden",
+    "description": "Meldet nicht konstante Werte, die `innerHTML` oder `outerHTML` zugewiesen oder an `document.write()`, `document.writeln()` oder `insertAdjacentHTML()` übergeben werden. Das React-Attribut `dangerouslySetInnerHTML` deckt der Sicherheits-Hotspot `typescript:dangerous-html-review` ab.",
+    "rationale": "Diese APIs lesen ihre Eingabe als HTML, also werden Markup oder Skripte in den Daten dargestellt und ausgeführt. MDN dokumentiert das Risiko von Cross-Site-Scripting in den Sicherheitshinweisen zu `innerHTML`, `document.write()` und `insertAdjacentHTML()`; die OWASP XSS und DOM based XSS Prevention Cheat Sheets führen sie als gefährliche Senken auf und empfehlen sichere wie `textContent`. Die Schwachstelle ist Cross-Site-Scripting (CWE-79)."
+  },
+  "typescript:dangerous-html-review": {
+    "source": "08c730c1b145822d",
+    "name": "Mit dangerouslySetInnerHTML eingefügtes HTML sollte geprüft werden",
+    "description": "Meldet das React-Attribut `dangerouslySetInnerHTML`, wenn sein Wert `__html` keine konstante Zeichenkette ist (ein Literal oder eine mit einem Literal initialisierte `const`).",
+    "rationale": "`dangerouslySetInnerHTML` umgeht das Escaping von React und fügt den Wert als HTML ein, was im Sinn des OWASP XSS Prevention Cheat Sheet eine gefährliche Senke ist (CWE-79). Ob sie ausnutzbar ist, hängt von der Herkunft des HTML ab, die statische Analyse nicht kennen kann: HTML aus einem vertrauenswürdigen Renderer oder einem Sanitizer ist sicher, Inhalte von Benutzern sind es nicht. Das ist ein Sicherheits-Hotspot: Er senkt die Sicherheitsbewertung nicht, aber jedes Vorkommen sollte geprüft werden.",
+    "exceptions": "Markiere ein geprüftes Vorkommen mit `// qualis-ignore-next-line typescript:dangerous-html-review -- reason`."
+  },
+  "typescript:no-debugger": {
+    "source": "250b48a1caf29afe",
+    "name": "debugger-Anweisungen sollten entfernt werden",
+    "description": "Meldet `debugger`-Anweisungen.",
+    "rationale": "Eine `debugger`-Anweisung ruft die verfügbaren Debugging-Funktionen auf und hält die Ausführung an, wenn ein Debugger verbunden ist (MDN). Debug-Code in einem veröffentlichten Produkt stuft MITRE als aktiven Debug-Code ein (CWE-489)."
+  },
+  "typescript:no-compare-nan": {
+    "source": "3faa3887b34d7049",
+    "name": "NaN sollte mit Number.isNaN() geprüft werden",
+    "description": "Meldet Vergleiche mit `==`, `===`, `!=` oder `!==` gegen `NaN` oder `Number.NaN`.",
+    "rationale": "MDN erklärt, dass `NaN` zu jedem Wert ungleich ist, auch zu sich selbst, und dass man es mit `Number.isNaN()` prüfen muss. Ein Test auf Gleichheit mit `NaN` ist daher immer falsch (CWE-570) und einer auf Ungleichheit immer wahr (CWE-571)."
+  },
+  "typescript:valid-typeof": {
+    "source": "2b188cccc1718556",
+    "name": "typeof sollte mit einem gültigen Typnamen verglichen werden",
+    "description": "Meldet Vergleiche eines `typeof`-Ausdrucks mit einem Zeichenkettenliteral, das `typeof` nie zurückgeben kann.",
+    "rationale": "MDN nennt die einzigen Zeichenketten, die `typeof` liefern kann: \"undefined\", \"object\", \"boolean\", \"number\", \"bigint\", \"string\", \"symbol\" und \"function\". Der Vergleich mit jeder anderen Zeichenkette (oft ein Tippfehler wie \"strnig\") ergibt eine Bedingung, die immer falsch (CWE-570) oder immer wahr ist."
+  },
+  "typescript:no-self-compare": {
+    "source": "ca3cb3262386591f",
+    "name": "Ein Wert sollte nicht mit sich selbst verglichen werden",
+    "description": "Meldet Vergleiche, deren beide Operanden dieselbe Variable oder Eigenschaft sind, etwa `x === x` oder `a.b < a.b`.",
+    "rationale": "Ein Wert mit sich selbst verglichen ergibt immer wahr oder immer falsch (CWE-570, CWE-571), außer bei `NaN`; meist ist es ein Tippfehler für einen anderen Operanden. Soll `NaN` erkannt werden, empfiehlt MDN `Number.isNaN()`, das die Absicht ausdrücklich nennt."
+  },
+  "typescript:no-unsafe-finally": {
+    "source": "044d17cf2b693def",
+    "name": "Der Kontrollfluss sollte einen finally-Block nicht verlassen",
+    "description": "Meldet `return`-, `throw`-, `break`- und `continue`-Anweisungen, die einen `finally`-Block verlassen.",
+    "rationale": "MDN erklärt, dass eine Kontrollflussanweisung in einem `finally`-Block die Wirkung eines `return` oder `throw` im `try`- oder `catch`-Block aufhebt: Ein geworfener Fehler wird stillschweigend verworfen oder ein Rückgabewert ersetzt. MITRE beschreibt denselben Fehler als Return Inside Finally Block (CWE-584)."
+  },
+  "typescript:no-fallthrough": {
+    "source": "54d81f0415ef0694",
+    "name": "Fälle eines switch sollten nicht in den nächsten durchlaufen",
+    "description": "Meldet nicht leere `case`-Klauseln, deren Anweisungen ohne `break`, `return`, `throw` oder `continue` in die nächste Klausel gelangen können.",
+    "rationale": "Ohne Sprunganweisung läuft die Ausführung im nächsten `case` weiter, egal welches Label er hat (MDN). Versehentliches Durchlaufen ist ein klassischer Fehler (CWE-484, Omitted Break Statement in Switch); aus demselben Grund bietet TypeScript die Compileroption `noFallthroughCasesInSwitch`.",
+    "exceptions": "Absichtliches Durchlaufen wird akzeptiert, wenn vor der nächsten Klausel ein Kommentar mit \"falls through\" steht. Leere Klauseln, die mehrere Labels zusammenfassen, sind erlaubt."
+  },
+  "typescript:no-duplicate-case": {
+    "source": "6edb00c97b5700f7",
+    "name": "switch-Anweisungen sollten keine doppelten case-Labels haben",
+    "description": "Meldet `case`-Klauseln, deren Ausdruck textgleich mit dem einer früheren Klausel desselben `switch` ist.",
+    "rationale": "Ein `switch` führt die erste Klausel aus, deren Wert dem geprüften strikt gleicht (MDN); eine spätere Klausel mit demselben Label kann also nie gewählt werden: Sie ist toter Code (CWE-561) und meist ein Kopierfehler, der den gemeinten Wert verdeckt."
+  },
+  "typescript:no-dupe-keys": {
+    "source": "87ac35bb761ba701",
+    "name": "Objektliterale sollten keine doppelten Schlüssel haben",
+    "description": "Meldet Eigenschaften, die im selben Objektliteral zweimal definiert sind (ausgenommen Paare aus Getter und Setter).",
+    "rationale": "Doppelte Eigenschaftsnamen sind seit ES2015 erlaubt, doch MDN weist darauf hin, dass die spätere Definition die frühere überschreibt. Der erste Wert wird also zugewiesen und nie verwendet (CWE-563), was fast immer auf einen Fehler hindeutet."
+  },
+  "typescript:no-unreachable": {
+    "source": "5b8708b54b8854a9",
+    "name": "Code nach return, throw, break oder continue sollte entfernt werden",
+    "description": "Meldet Anweisungen, die im selben Block auf ein `return`, `throw`, `break` oder `continue` folgen.",
+    "rationale": "Anweisungen nach einem unbedingten Sprung können nie ausgeführt werden (Dead Code, CWE-561). Oft verraten sie einen Logikfehler, etwa ein falsch platziertes `return`. TypeScript meldet denselben Zustand, außer `allowUnreachableCode` ist eingeschaltet.",
+    "exceptions": "Funktionsdeklarationen (die nach oben gezogen werden) und Typdeklarationen werden nicht gemeldet."
+  },
+  "typescript:no-cond-assign": {
+    "source": "87cff104a73f1b96",
+    "name": "Bedingungen sollten keine Zuweisungen enthalten",
+    "description": "Meldet eine Zuweisung (`=`), die direkt als Bedingung von `if`, `while`, `do...while`, `for` oder eines bedingten Ausdrucks dient.",
+    "rationale": "Wer `=` statt `==` oder `===` schreibt, prüft den zugewiesenen Wert und verändert unbemerkt die Variable. MITRE führt das als Assigning instead of Comparing (CWE-481).",
+    "exceptions": "Eine Zuweisung in einem zusätzlichen Klammerpaar, zum Beispiel `while ((match = re.exec(s)))`, gilt als beabsichtigt."
+  },
+  "typescript:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "Ausnahmen sollten nicht stillschweigend ignoriert werden",
+    "description": "Meldet `catch`-Blöcke, die weder Anweisungen noch einen Kommentar enthalten.",
+    "rationale": "Ein leeres `catch` verbirgt Fehlschläge: Das Programm läuft in einem unbekannten Zustand weiter, und die Ursache geht verloren. MITRE beschreibt das als Empty Exception Block (CWE-1069) und Detection of Error Condition Without Action (CWE-390).",
+    "exceptions": "Ein Kommentar im Block, der erklärt, warum der Fehler ignoriert werden darf, kennzeichnet das catch als beabsichtigt."
+  },
+  "typescript:no-floating-promises": {
+    "source": "cf53b46120b19397",
+    "name": "Promises sollten abgewartet oder ihre Ablehnung behandelt werden",
+    "description": "Meldet Ausdrucksanweisungen, die (laut Typprüfung) ein Promise erzeugen, ohne `await`, `return`, `void`, einen `.catch()`-Handler oder ein `.then()` mit zwei Argumenten.",
+    "rationale": "Ein Promise, dessen Ablehnung nie behandelt wird, verliert den Fehler. Die Anleitung von MDN zu Promises zeigt Ketten, die mit einem `.catch()`-Handler enden; seit Node.js 15 beendet der Standardmodus `--unhandled-rejections=throw` den Prozess bei einer unbehandelten Ablehnung, wenn kein Listener für `unhandledRejection` registriert ist. Den Fehlschlag nicht zu behandeln ist Improper Handling of Exceptional Conditions (CWE-755).",
+    "exceptions": "Benötigt Typinformationen: Die Regel wird für Dateien übersprungen, die ohne TypeScript-Programm analysiert werden. Verwende `void promise;`, um ein absichtlich losgelöstes Promise zu kennzeichnen. Aufrufe von `test()`, `it()`, `describe()` und `suite()` aus `node:test` werden nicht gemeldet: Laut der Dokumentation von Node.js wird ihr Promise erfüllt, sobald der Test endet, und Fehlschläge meldet der Test-Runner (mit `t.test()` erzeugte Untertests müssen trotzdem abgewartet werden)."
+  },
+  "typescript:cognitive-complexity": {
+    "source": "c82055ba2c306aa8",
+    "name": "Funktionen sollten leicht nachzuvollziehen sein",
+    "description": "Meldet Funktionen, deren kognitive Komplexität `max` übersteigt (Standard 15). Jedes `if`, `else if`, `else`, jede Schleife, jedes `switch`, `catch`, `?:`, jede Folge desselben logischen Operators (`&&`, `||`), jeder Sprung zu einem Label und jeder rekursive Aufruf kostet 1; `if`, Schleifen, `switch`, `catch` und `?:` kosten 1 mehr für jede Struktur oder verschachtelte Funktion, in der sie stehen.",
+    "rationale": "Kognitive Komplexität wurde vorgeschlagen, um zu messen, wie schwer Code zu verstehen ist, und nicht, wie viele Pfade zu testen sind: Ein flaches `switch` mit zehn Fällen liest sich leicht, drei verschachtelte Schleifen nicht, obwohl ihre zyklomatische Komplexität das Gegenteil sagt. Die Auswertung ihrer Autorin ergab, dass sie besser mit dem Urteil von Entwicklern über die Verständlichkeit übereinstimmt als die zyklomatische Komplexität (Campbell, TechDebt 2018); eine spätere Studie mit 427 Codebeispielen bestätigte einen Zusammenhang mit der Zeit, die Entwickler zum Verstehen von Code brauchen (Muñoz Barón, Wyrich, Wagner, ESEM 2020).",
+    "params": {
+      "max": "Höchste akzeptierte kognitive Komplexität je Funktion."
+    }
+  },
+  "typescript:function-complexity": {
+    "source": "2dd8f59cde173be0",
+    "name": "Funktionen sollten wenige unabhängige Pfade haben",
+    "description": "Meldet Funktionen, deren zyklomatische Komplexität nach McCabe `max` übersteigt (Standard 10). Die Komplexität ist 1 plus eins für jedes `if`, `?:`, jede Schleife, jedes `case`, `catch`, `&&`, `||`, `??` und jede logische Zuweisung.",
+    "rationale": "Zyklomatische Komplexität zählt die linear unabhängigen Pfade durch eine Funktion und damit die kleinste Zahl von Tests, die sie abdecken (McCabe, 1976). NIST SP 500-235 empfiehlt, sie auf 10 je Modul zu begrenzen, und merkt an, dass Grenzen bis 15 nur mit zusätzlichen Vorkehrungen erfolgreich waren. MITRE führt übermäßige zyklomatische Komplexität als Wartbarkeitsschwäche (CWE-1121); ISO/IEC 5055 (OMG ASCQM) beanstandet Werte über 20.",
+    "params": {
+      "max": "Höchste akzeptierte zyklomatische Komplexität je Funktion."
+    }
+  },
+  "typescript:too-many-parameters": {
+    "source": "9f4a93cb893e804e",
+    "name": "Funktionen sollten eine kurze Parameterliste haben",
+    "description": "Meldet Funktionen, die mehr als `max` Parameter deklarieren (Standard 7).",
+    "rationale": "Lange Parameterlisten machen Aufrufe schwer lesbar und fehleranfällig und deuten meist auf eine Funktion mit zu vielen Aufgaben hin. MITRE führt sie als Schwäche (CWE-1064), und ISO/IEC 5055 (OMG ASCQM) verwendet 7 Parameter als Schwelle.",
+    "params": {
+      "max": "Höchste akzeptierte Zahl von Parametern."
+    }
+  },
+  "typescript:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "Dateien sollten kurz bleiben",
+    "description": "Meldet Dateien mit mehr als `max` Codezeilen ohne Kommentare (Standard 1000).",
+    "rationale": "Sehr große Dateien vermischen oft mehrere Aufgaben und sind schwerer zu verstehen, zu prüfen und zu ändern. MITRE führt sie als Schwäche (CWE-1080), und ISO/IEC 5055 (OMG ASCQM) verwendet 1000 Codezeilen je Datei als Schwelle.",
+    "params": {
+      "max": "Höchste akzeptierte Zahl von Codezeilen."
+    }
+  },
+  "typescript:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "Aufgabenmarkierungen in Kommentaren sollten nachverfolgt werden",
+    "description": "Meldet Kommentare, die `TODO`, `FIXME`, `XXX` oder `HACK` enthalten.",
+    "rationale": "Solche Markierungen weisen auf bekannte Lücken oder Fehler hin, die im Code geblieben sind. MITRE stuft sie als Suspicious Comment ein (CWE-546): Sie zeigen auf unfertige Arbeit, die nachverfolgt und erledigt statt vergessen werden sollte."
+  },
+  "typescript:commented-out-code": {
+    "source": "37a2cd03b0ce7585",
+    "name": "Auskommentierter Code sollte entfernt werden",
+    "description": "Meldet Kommentarblöcke, deren Inhalt sich als Code parsen lässt. JSDoc-Kommentare und Direktiven von Werkzeugen werden ignoriert.",
+    "rationale": "Auskommentierter Code lenkt beim Lesen ab, veraltet und wird weder kompiliert noch getestet; alte Fassungen bewahrt bereits die Versionsverwaltung auf. MITRE führt übermäßig viel auskommentierten Code als Wartbarkeitsschwäche (CWE-1085), und ISO/IEC 5055 (OMG ASCQM) misst ihn."
+  },
+  "typescript:unused-declaration": {
+    "source": "3221c36bb1b4ffc3",
+    "name": "Unbenutzte lokale Deklarationen und Importe sollten entfernt werden",
+    "description": "Meldet lokale Variablen, Funktionen, Importe, private Member und Typparameter, die deklariert, aber nie gelesen werden, wie sie der TypeScript-Compiler mit `noUnusedLocals` ermittelt.",
+    "rationale": "Unbenutzte Deklarationen sind irrelevanter Code (CWE-1164): Sie lassen nach einem Zweck suchen, den es nicht gibt, und können einen Bug verbergen, bei dem die falsche Variable verwendet wird. Ein zugewiesener und nie gelesener Wert ist Assignment to Variable without Use (CWE-563). Die TypeScript-Option `noUnusedLocals` ist dazu da, sie zu melden.",
+    "exceptions": "Benötigt Typinformationen. Parameter werden nicht gemeldet. Bei der Destrukturierung ignoriert der Compiler Namen, die mit einem Unterstrich beginnen."
+  },
+  "typescript:deprecated-api": {
+    "source": "57d197437590c6aa",
+    "name": "Veraltete APIs sollten nicht verwendet werden",
+    "description": "Meldet Verweise auf Funktionen, Klassen, Member und Variablen, deren Deklaration ein JSDoc-Tag `@deprecated` trägt.",
+    "rationale": "Das Tag `@deprecated` (JSDoc-Referenz von TypeScript) sagt den Benutzern einer API, dass sie entfernt werden soll oder einen besseren Ersatz hat. Code, der sie weiter verwendet, funktioniert nach einer Aktualisierung der Abhängigkeit nicht mehr oder verpasst Korrekturen.",
+    "exceptions": "Benötigt Typinformationen. Die Deklarationen selbst und Importe werden nicht gemeldet, nur Verwendungen."
+  },
+  "typescript:strict-equality": {
+    "source": "ade6a6a00072df84",
+    "name": "Es sollten Operatoren für strikte Gleichheit verwendet werden",
+    "description": "Meldet `==` und `!=`, außer bei Vergleichen mit dem Literal `null`.",
+    "rationale": "Lose Gleichheit wandelt Operanden verschiedener Typen vor dem Vergleich um, nach Regeln, bei denen man sich leicht irrt (`\"\" == 0` ist wahr). MDN empfiehlt strikte Gleichheit für fast jeden Vergleich.",
+    "exceptions": "`x == null` und `x != null` werden als übliche Prüfung auf null und undefined zugleich akzeptiert."
+  }
+}

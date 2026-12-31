@@ -1,0 +1,77 @@
+---
+title: Aggiungere plugin
+description: I plugin inclusi nel comando qualis, le loro opzioni, e come installare e attivare altri plugin.
+source: f974265bd6a72e08
+---
+I plugin insegnano a Qualis un linguaggio, o vi aggiungono regole. La CLI ne include quattro, installati e attivi in modo predefinito: se il tuo codice è TypeScript, JavaScript o C#, non c'è nulla da fare.
+
+## Plugin inclusi
+
+| Plugin | Tipo | Analizza |
+|---|---|---|
+| `@qualis/plugin-typescript` | linguaggio | TypeScript e JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), con le informazioni sui tipi |
+| `@qualis/plugin-csharp` | linguaggio | C# (`.cs`), con tree-sitter: .NET non serve |
+| `@qualis/plugin-eslint` | pacchetto di regole | Aggiunge a TypeScript e JavaScript le regole consigliate di ESLint e typescript-eslint |
+| `@qualis/plugin-roslyn` | pacchetto di regole | Aggiunge al C# le regole di analisi del codice Microsoft .NET (CA); richiede .NET SDK 10 |
+
+Un plugin di **linguaggio** possiede i file con le sue estensioni e li misura; un **pacchetto di regole** aggiunge le regole di un analizzatore esistente ai file di un plugin di linguaggio. Le regole di ogni plugin sono in [Regole](rules/index.html). Per scriverne uno tuo, segui [Scrivere un plugin](plugins.html) e i suoi tutorial.
+
+## Aggiungere un plugin
+
+**Passo 1.** Installa il plugin nel repository, se è un pacchetto npm:
+
+```bash
+npm install --save-dev qualis-plugin-yaml   # example name of a plugin published on npm
+```
+
+Un plugin può anche essere un qualsiasi programma su disco, scritto in qualsiasi linguaggio: in quel caso non c'è nulla da installare con npm.
+
+**Passo 2.** Elencalo in `qualis.config.json`. L'elenco `plugins` **sostituisce** quello predefinito, quindi elenca anche i plugin inclusi che vuoi tenere:
+
+```json title="qualis.config.json"
+{
+  "plugins": [
+    "@qualis/plugin-typescript",
+    "@qualis/plugin-eslint",
+    "qualis-plugin-yaml",
+    { "command": "python3", "args": ["tools/qualis_python.py"] }
+  ]
+}
+```
+
+Ogni voce è il nome di un pacchetto, un pacchetto con opzioni (`{ "module": "…", "options": { … } }`), o un comando che avvia un plugin eseguito come programma separato (`{ "command": "…", "args": [ … ], "options": { … } }`). I nomi dei pacchetti si risolvono dall'installazione della CLI, che contiene i plugin inclusi. I moduli indicati con un percorso, i comandi e i pacchetti installati solo nel repository sono codice del progetto: si caricano solo quando il progetto è attendibile (`qualis analyze --trust`, `QUALIS_TRUST=1`, o un sì quando Qualis lo chiede nel terminale), e allora si cerca prima nei `node_modules` del progetto. Vedi [Modello di sicurezza](security.html).
+
+**Passo 3.** Verifica il risultato:
+
+```bash
+qualis rules
+```
+
+Elenca le regole dei plugin configurati e dice se ciascuna è attiva. Poi esegui `qualis analyze` come al solito.
+
+## Opzioni dei plugin
+
+| Plugin | Opzioni |
+|---|---|
+| `@qualis/plugin-typescript` | `tsconfig`: percorso della configurazione TypeScript (predefinito `tsconfig.json`). `typeCheck`: `false` disattiva le regole che usano i tipi. |
+| `@qualis/plugin-eslint` | `typeChecked`: esegue le regole di typescript-eslint che usano i tipi (predefinito: quando `tsconfig.json` esiste nella radice del progetto). `dependencyCheck`: `false` disattiva il controllo delle dipendenze mancanti (vedi sotto). |
+| `@qualis/plugin-roslyn` | `solution` o `projects`: che cosa caricare (predefinito: il file `.slnx`/`.sln` nella radice, altrimenti ogni `.csproj`). `restore`: `false` salta il `dotnet restore` automatico dei progetti mai ripristinati (un ripristino si ferma dopo 10 minuti). `timeoutMinutes`: quanto può durare l'intera analisi (predefinito 30); ciò che si carica deve stare dentro la cartella analizzata. |
+
+```json title="qualis.config.json"
+{
+  "plugins": [
+    { "module": "@qualis/plugin-typescript", "options": { "tsconfig": "tsconfig.app.json" } },
+    "@qualis/plugin-csharp"
+  ]
+}
+```
+
+## Installare prima le dipendenze
+
+Le regole che usano i tipi hanno bisogno dei tipi dei pacchetti importati dal codice. Analizza un progetto JavaScript o TypeScript **dopo** averne installato le dipendenze (`npm ci`, `pnpm install`): senza, ogni valore importato ha tipo `any`, e regole come `ts-no-unsafe-call` o `ts-no-unsafe-member-access` segnalerebbero codice corretto a migliaia.
+
+Il plugin ESLint lo controlla prima dell'analisi. Quando mancano pacchetti importati o i tipi di cui il codice ha bisogno (`@types/node` per il codice Node.js, i `types` di `tsconfig.json`), scrive un solo avviso che li nomina e salta le regole che segnalano valori di tipo `any` (`ts-no-unsafe-*`, `ts-no-redundant-type-constituents`, `ts-restrict-template-expressions` e poche altre). Le altre regole vengono eseguite come al solito. Installa le dipendenze e analizza di nuovo per riavere quelle regole. Gli alias non sono presi per pacchetti: ogni file è valutato con il `tsconfig.json` più vicino che lo contiene, con ciò che questo `extends` e `references`.
+
+## Risultati di altri strumenti
+
+Per importare i risultati di linter che usi già (SARIF o JSON di ESLint) non serve un plugin: vedi [Segnalazioni esterne](external-issues.html). Per scrivere un plugin tuo, vedi [Scrivere un plugin](plugins.html).

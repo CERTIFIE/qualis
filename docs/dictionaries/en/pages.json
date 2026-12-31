@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} rules. Each one is derived from official documentation and lists its sources."
+  },
+  "downloads": {
+    "archive": "The `qualis` command with all its dependencies (macOS, Linux).",
+    "checksums": "SHA-256 checksums of every file of the release.",
+    "content": "Content",
+    "docs": "This documentation, as a static site.",
+    "file": "File",
+    "local": "This documentation was built from a local checkout: the downloads are on the [releases page]({url}).",
+    "more": "All the files, the npm packages and the release notes are on the [release {tag} page]({url}).",
+    "zip": "The same, as a zip archive (Windows)."
+  },
+  "group": {
+    "concepts": "Concepts",
+    "docs": "Docs",
+    "getStarted": "Get started",
+    "guides": "Guides",
+    "reference": "Reference",
+    "rules": "Rules"
+  },
+  "list": {
+    "default": "Default",
+    "description": "Every rule of the {name} plugin, grouped by quality characteristic.",
+    "facts": "{kind} `{id}`, version {version}. Languages: {languages}. {count} rules, {enabled} enabled by default.",
+    "languagePlugin": "Language plugin",
+    "name": "Name",
+    "no": "no",
+    "rule": "Rule",
+    "rulePack": "Rule pack",
+    "severity": "Severity",
+    "title": "{name} rules",
+    "yes": "yes"
+  },
+  "page": {
+    "add-plugins": "Add plugins",
+    "ci": "CI integration",
+    "compliance-evidence": "Compliance evidence",
+    "cli": "Command line",
+    "configuration": "Configuration",
+    "contributing": "Contribute",
+    "coverage-and-tests": "Coverage and tests",
+    "dependencies": "Vulnerable dependencies",
+    "duplications": "Duplications",
+    "external-issues": "External issues",
+    "index": "What is Qualis",
+    "installation": "Install the CLI",
+    "language-plugins": "Language plugin guide",
+    "metrics": "Metrics",
+    "new-code": "New code",
+    "plugin-tutorial": "Tutorial: TypeScript plugin",
+    "plugins": "Write a plugin",
+    "process-plugin-tutorial": "Tutorial: plugin in any language",
+    "quality-gate": "Quality gate",
+    "ratings": "Ratings and technical debt",
+    "report-format": "Report format",
+    "rules/index": "All rules",
+    "security": "Security model",
+    "several-projects": "Several projects in one folder",
+    "sources": "Sources",
+    "ui-install": "Install Qualis UI",
+    "usage": "Analyze a repository",
+    "web-ui": "Use Qualis UI"
+  },
+  "plugin": {
+    "csharp": "Analyses C# with the tree-sitter C# grammar (syntax only, no semantic model).",
+    "eslint": "Runs the recommended rules of ESLint and typescript-eslint (strict rules available, disabled by default).",
+    "roslyn": "Runs the Microsoft .NET code analysis rules (CA) with semantic information from the compiled projects.",
+    "typescript": "Analyses TypeScript and JavaScript with the TypeScript compiler API (syntax and type information)."
+  },
+  "rule": {
+    "configuration": "Configuration",
+    "configurationSee": "See [Configuration]({url}) for severities, file exclusions and suppression comments.",
+    "default": "Default",
+    "description": "{type} rule of the {name} plugin.",
+    "descriptionColumn": "Description",
+    "detects": "What it detects",
+    "dotnet": ".NET analyzers",
+    "equivalents": "Equivalent rules of other linters",
+    "equivalentsIntro": "When the analysed project configures one of these rules, its setting decides whether this rule runs and its severity (see [The project's linter decides]({url})).",
+    "examples": "Examples",
+    "examplesNote": "Both examples are executed by the test suite: the first must raise this rule, the second must not.",
+    "exceptions": "Exceptions and limitations",
+    "implemented": "Implemented by the {name} plugin (`{id}` {version}, [source code]({url})), rule key `{key}`.",
+    "linter": "Linter",
+    "minutes": "{minutes} min",
+    "name": "Name",
+    "off": "Off by default",
+    "on": "On by default",
+    "parameters": "Parameters",
+    "publisher": "Publisher",
+    "rules": "Rules",
+    "search": "Rule",
+    "source": "Source",
+    "sources": "Sources",
+    "supersedes": "When enabled, this rule replaces {rules} (see [rule packs]({url})).",
+    "type": "Type",
+    "why": "Why it matters"
+  },
+  "scope": {
+    "all": "Production and test code",
+    "main": "Production code",
+    "test": "Test code"
+  },
+  "search": {
+    "rules": "catalog filter rules by language type severity"
+  },
+  "severity": {
+    "blocker": "blocker",
+    "critical": "critical",
+    "info": "info",
+    "major": "major",
+    "minor": "minor"
+  },
+  "sources": {
+    "citedBy": "Cited by",
+    "count": "{pages} distinct pages are cited by the {count} rules.",
+    "methods": "Sources of the metrics and formats",
+    "rules": "Sources of the rules",
+    "source": "Source",
+    "topic": "Topic"
+  },
+  "top": {
+    "docs": "Docs",
+    "plugins": "Plugins",
+    "report": "Report",
+    "rules": "Rules"
+  },
+  "topic": {
+    "codeMetrics": "Code metrics",
+    "cognitiveComplexity": "Cognitive complexity",
+    "complexityBandsHalstead": "Complexity bands, Halstead",
+    "coverageImport": "Coverage import",
+    "cyclomaticComplexity": "Cyclomatic complexity",
+    "duplications": "Duplications",
+    "halsteadTimeAndBugs": "Halstead time and bugs",
+    "maintainabilityIndex": "Maintainability index",
+    "pluginProtocol": "Plugin protocol",
+    "qualityCharacteristics": "Quality characteristics",
+    "reportFormat": "Report format",
+    "sarifOutput": "SARIF output",
+    "technicalDebt": "Technical debt",
+    "testImport": "Test import",
+    "thresholds": "Thresholds"
+  },
+  "type": {
+    "bug": "Bug",
+    "code-smell": "Code smell",
+    "security-hotspot": "Security hotspot",
+    "vulnerability": "Vulnerability"
+  },
+  "typeGroup": {
+    "bug": "Reliability: bugs",
+    "code-smell": "Maintainability: code smells",
+    "security-hotspot": "Security: hotspots to review",
+    "vulnerability": "Security: vulnerabilities"
+  },
+  "version": {
+    "beta": "{version} (beta)",
+    "development": "{version} (development)"
+  }
+}

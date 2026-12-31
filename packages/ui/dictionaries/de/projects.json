@@ -1,0 +1,166 @@
+{
+  "favorites": {
+    "add": "Zu Favoriten hinzufügen · in diesem Browser gespeichert",
+    "addName": "{name} zu Favoriten hinzufügen",
+    "all": "Alle",
+    "explained": "Nur in diesem Browser gespeichert. Eine favorisierte Solution erscheint als Ganzes; ein favorisiertes Projekt einer anderen Solution erscheint für sich.",
+    "failing": "Nicht bestanden",
+    "favorite": "Favorit",
+    "favorites": "Favoriten",
+    "hint": "Mit dem Lesezeichen auf der Karte eines Projekts oder einer Solution behältst du es hier. Favoriten werden <b>nur in diesem Browser</b> gespeichert: Qualis hat keine Benutzerkonten, andere Browser und Personen haben also ihre eigenen.",
+    "none": "Noch keine Favoriten",
+    "onlyHere": "Favoriten werden nur in diesem Browser gespeichert: Qualis hat keine Benutzerkonten.",
+    "remove": "Aus Favoriten entfernen · in diesem Browser gespeichert",
+    "removeName": "{name} aus Favoriten entfernen",
+    "show": "Anzeigen",
+    "showAll": "Alle Projekte anzeigen",
+    "spoken": "Favorit"
+  },
+  "projects": {
+    "all": "Alle Projekte",
+    "analyses": "Analysen",
+    "emptyHint": "Qualis liest <code>{folder}</code> bei jedem Aufruf, und dort liegt noch keine gültige <code>report.json</code>. Führe <code>qualis analyze</code> im Projektordner aus: Diese Seite zeigt die Analyse, sobald sie geschrieben ist.",
+    "failing": "Quality Gate nicht bestanden",
+    "failingOf": "{failed}<small>von {total}</small>",
+    "gate": "Gate",
+    "inLines": {
+      "one": "in {count} Codezeile",
+      "other": "in {count} Codezeilen"
+    },
+    "inSolution": "in {name}",
+    "issuesOf": "Befunde in {name}",
+    "issuesOfThis": "Befunde · dieses Projekt",
+    "latest": "Neueste Analyse",
+    "matching": {
+      "one": "{count} Projekt passt zu „{query}“",
+      "other": "{count} Projekte passen zu „{query}“"
+    },
+    "never": "Nie analysiert",
+    "noAnalyses": "Noch keine Analysen",
+    "noMatch": "Kein Projekt passt zu „{query}“.",
+    "noReport": "<code>{folder}</code> hat noch keine report.json. Führe <code>qualis analyze</code> im Projekt aus.",
+    "noTrend": "Der Verlauf beginnt ab der zweiten Analyse",
+    "none": "Kein analysiertes Projekt in diesen Ordnern",
+    "noneFailing": "keines",
+    "noneFails": "Alle Projekte bestehen ihr Quality Gate.",
+    "noneFound": "Noch keine Projekte gefunden.",
+    "noneHint": "Die Qualis-Oberfläche zeigt die mit <code>qualis analyze</code> analysierten Projekte: die Ordner, mit denen sie gestartet wurde (<code>{command}</code>), und mit Docker die unter <code>/workspace</code> eingebundenen Ordner. Analysiere ein Projekt, und es erscheint hier von selbst.",
+    "noneYet": "noch keine",
+    "openSolution": "Solution öffnen",
+    "project": "Projekt",
+    "readFrom": "Analysen gelesen aus {folder}",
+    "reportsAndHistory": ".qualis-Berichte und Verlauf",
+    "reread": "Bei jedem Aufruf neu gelesen",
+    "sorted": "Nach neuester Analyse sortiert",
+    "subtitle": "Die .qualis-Ordner deiner Projekte, bei jedem Aufruf neu gelesen: Eine neue Analyse erscheint von selbst. Ein als Solution analysierter Ordner fasst seine Projekte zusammen.",
+    "trend": {
+      "one": "Befunde · {count} Analyse",
+      "other": "Befunde · {count} Analysen"
+    },
+    "trendOfLatest": {
+      "one": "Befunde · letzte Analyse",
+      "other": "Befunde · letzte {count} Analysen"
+    },
+    "unreadable": "Keine lesbare Analyse",
+    "unreadableFiles": "unlesbare Dateien oder Ordner",
+    "unreadableHint": {
+      "one": "{count} Datei in <code>{folder}</code>, aber kein gültiger Bericht. Öffne das Projekt, um den Fehler zu sehen, oder führe <code>qualis analyze</code> erneut aus.",
+      "other": "{count} Dateien in <code>{folder}</code>, keine davon ein gültiger Bericht. Öffne das Projekt, um den Fehler zu sehen, oder führe <code>qualis analyze</code> erneut aus."
+    }
+  },
+  "report": {
+    "invalid": "Kein gültiger Qualis-Bericht: {reason}",
+    "unreadable": "Die Datei kann nicht gelesen werden: {reason}"
+  },
+  "solution": {
+    "allPass": {
+      "one": "Das einzige Projekt besteht",
+      "other": "Alle {count} Projekte bestehen"
+    },
+    "allPassed": {
+      "one": "Bestanden",
+      "other": "Alle {count} bestanden"
+    },
+    "allTab": "Alle",
+    "behind": "{stale} von {total} im Rückstand",
+    "coverage": "Abdeckung {coverage}, gewichtet nach abzudeckenden Zeilen",
+    "debtRatio": "Schuldenquote {ratio} · gewichtet",
+    "empty": "Kein analysiertes Projekt in dieser Solution",
+    "emptyHint": "Die Projekte in ihrer <code>.qualis/solution.json</code> haben noch keine Analyse: Führe <code>qualis analyze</code> im Ordner der Solution aus.",
+    "failing": "{failed} von {total} nicht bestanden",
+    "failingAre": "{failed} von {total} nicht bestanden: <b>{names}</b>",
+    "failingNames": "Nicht bestanden: <names></names>",
+    "foundUnder": "Projekte gefunden unter {folder}",
+    "gates": "Quality Gates",
+    "gatesSubtitle": "Jedes Projekt behält sein eigenes Gate; die Solution zählt sie nur.",
+    "howSummed": "Befunde, Schuld und Codezeilen sind Summen. Die Abdeckung ist nach abzudeckenden Zeilen gewichtet, Duplikate nach Zeilen und die Schuldenquote nach Codezeilen. Bewertungen sind die schlechtesten der Projekte.",
+    "issuesOf": "Befunde in {name}, alle Projekte",
+    "issuesOfAll": "Befunde · alle Projekte",
+    "largest": "größtes: {name}",
+    "latest": "neueste {date}",
+    "lowest": "niedrigste {coverage}",
+    "lowestName": "Niedrigste: {name}",
+    "lowestProject": "niedrigste: {name}",
+    "noAnalysis": "Noch kein Projekt hat eine Analyse.",
+    "noAnalysisShort": "keine Analyse",
+    "noCoverage": "keine Abdeckungsberichte",
+    "noProjects": "Noch keine Projekte",
+    "noneAnalysed": "Noch kein Projekt hat eine Analyse",
+    "notAnalysed": {
+      "one": "{count} nicht analysiert",
+      "other": "{count} nicht analysiert"
+    },
+    "note": {
+      "one": "Bewertungen: schlechteste von {count} Projekt · Abdeckung und Duplikate nach Größe gewichtet",
+      "other": "Bewertungen: schlechteste von {count} Projekten · Abdeckung und Duplikate nach Größe gewichtet"
+    },
+    "onlyPasses": "Das einzige Projekt besteht",
+    "onlyProject": "Nur {name}, nicht die ganze Solution",
+    "place": "Projekt {place} von {total} der Solution",
+    "projects": "Projekte dieser Solution",
+    "projectsIn": "Projekte in {name}",
+    "ratings": {
+      "one": "Bewertungen · schlechteste von {count} Projekt",
+      "other": "Bewertungen · schlechteste von {count} Projekten"
+    },
+    "ratingsSubtitle": "Eine Solution ist nur so gut wie ihr schwächstes Projekt.",
+    "share": {
+      "one": "{name}: {count} Zeile",
+      "other": "{name}: {count} Zeilen"
+    },
+    "solution": "Solution",
+    "spokenCoverage": "Abdeckung {coverage}, gewichtet nach abzudeckenden Zeilen.",
+    "spokenLowest": "Abdeckung {coverage}, gewichtet nach abzudeckenden Zeilen; niedrigste: {name} {lowest}.",
+    "spokenShares": "Codezeilen nach Projekt: {shares}.",
+    "sumOf": {
+      "one": "Summe aus {count} Projekt",
+      "other": "Summe aus {count} Projekten"
+    },
+    "tabFailed": "Quality Gate nicht bestanden",
+    "tabNone": "keine Analyse",
+    "tabPassed": "Quality Gate bestanden",
+    "weighted": "gewichtet",
+    "worst": "schlechteste: {projects}"
+  },
+  "stale": {
+    "behind": {
+      "one": "Diese Analyse liegt <b>{count} Commit hinter {branch}</b> · letzter Commit {ago} (<code>{revision}</code>)",
+      "other": "Diese Analyse liegt <b>{count} Commits hinter {branch}</b> · letzter Commit {ago} (<code>{revision}</code>)"
+    },
+    "branchMoved": "Branch verschoben",
+    "commitsBehind": {
+      "one": "{count} Commit zurück",
+      "other": "{count} Commits zurück"
+    },
+    "copy": "qualis analyze kopieren",
+    "moved": "<b>{branch} wurde verschoben</b>: Der analysierte Commit ist nicht mehr darauf · letzter Commit {ago} (<code>{revision}</code>)",
+    "titleBehind": "Analysiert bei {analysed}; {branch} steht jetzt bei {latest} ({ago})",
+    "titleMoved": "Der analysierte Commit ist nicht mehr auf {branch}; {branch} steht jetzt bei {latest} ({ago})",
+    "upToDate": "Aktuell"
+  },
+  "start": {
+    "claim": "Was deinen Code am Bestehen hindert und was du zuerst beheben solltest.",
+    "reads": "Qualis liest die <code>.qualis</code>-Ordner deiner Projekte bei jedem Aufruf und ändert darin nichts.",
+    "recent": "Letzte Projekte"
+  }
+}

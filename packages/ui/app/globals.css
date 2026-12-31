@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "./themes/read.css";
+@import "./themes/hero.css";
+
+/* Every colour, radius and letter that depends on the theme is a variable of themes/*.css; components never name one. */
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono-stack);
+  --color-bg: var(--bg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-mark: var(--mark);
+  --color-good-soft: var(--good-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-bug: var(--bug);
+  --color-vulnerability: var(--vuln);
+  --color-smell: var(--smell);
+  --color-cov-ok: var(--cov-ok);
+  --color-cov-no: var(--cov-no);
+  --color-dup: var(--dup);
+  --color-code: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --color-code-number: var(--code-number);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-comment: var(--code-comment);
+  --color-code-literal: var(--code-literal);
+  --color-code-type: var(--code-type);
+  --color-code-function: var(--code-function);
+  --color-code-issue: var(--code-issue);
+  --color-major: var(--major);
+  --color-blocker: var(--blocker);
+  --color-warning-strong: var(--warning-strong);
+  --color-stale: var(--stale);
+  --color-fill-bug: var(--fill-bug);
+  --color-fill-major: var(--fill-major);
+  --color-fill-quiet: var(--fill-quiet);
+  --color-fill-faint: var(--fill-faint);
+  --color-fill-typescript: var(--fill-typescript);
+  --color-page: var(--page);
+  --color-choice: var(--choice);
+  --color-choice-ink: var(--choice-ink);
+  --radius-card: var(--card-radius);
+  --radius-switch: var(--switch-radius);
+  --tracking-label: 0.07em;
+  /* A plain `transition-…` lasts as long as every small change of colour. */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: ease;
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --shadow-lift: 0 1px 2px rgb(11 11 11 / 0.04), 0 10px 24px -8px rgb(11 11 11 / 0.14);
+  --animate-stale-pulse: stale-pulse 2.4s var(--ease-smooth) infinite;
+
+  --animate-page-in: page-in var(--dur) var(--ease-smooth) both;
+  --animate-pop-in: pop-in 0.28s var(--ease-smooth) both;
+  --animate-strip-in: strip-in var(--dur) var(--ease-smooth) both;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  @keyframes strip-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes stale-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(211 154 46 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 6px rgb(211 154 46 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(211 154 46 / 0);
+    }
+  }
+}
+
+/* A touch counts as a hover too, as with plain `:hover`. */
+@custom-variant hover (&:hover);
+
+/* The widths where the layout changes, from the widest: a narrower one comes later and wins. */
+@custom-variant docs-column (@media (max-width: 1280px));
+@custom-variant laptop (@media (max-width: 1100px));
+@custom-variant docs-narrow (@media (max-width: 1000px));
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 640px));
+
+/* Tailwind has no class for it: code and ids never join their characters. */
+@utility no-ligatures {
+  font-variant-ligatures: none;
+}
+
+/* The letters of a control: a button, a tab, a choice of a switch. */
+@utility control-text {
+  font-family: var(--control-font);
+  font-size: var(--control-size);
+  font-weight: var(--control-weight);
+  letter-spacing: var(--control-tracking);
+  text-transform: var(--control-case);
+}
+
+/* Hindi joins its letters with a line: a space between them would break it, whatever the class of the element says. */
+:lang(hi) * {
+  letter-spacing: normal;
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Icons: Lucide outline, thin stroke. */
+  .lucide {
+    stroke-width: 1.6;
+    flex: none;
+  }
+}

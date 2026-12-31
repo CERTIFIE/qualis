@@ -1,0 +1,241 @@
+{
+  "action": {
+    "clear": "清除",
+    "copied": "已复制",
+    "copy": "复制"
+  },
+  "analyze": {
+    "asScript": "或作为项目脚本",
+    "where": "终端 · 在项目文件夹中",
+    "writes": "写入 .qualis/report.json，并将之前的报告保留在 .qualis/history/"
+  },
+  "app": {
+    "description": "您项目的代码质量：质量门禁、评级、问题、覆盖率、重复和复杂度，均读取自 qualis analyze 的分析。"
+  },
+  "count": {
+    "analyses": {
+      "other": "{count} 次分析"
+    },
+    "blocks": {
+      "other": "{count} 个代码块"
+    },
+    "bugs": {
+      "other": "{count} 个 Bug"
+    },
+    "bugsAndVulnerabilities": {
+      "other": "{count} 个 Bug 和漏洞"
+    },
+    "classes": {
+      "other": "{count} 个类"
+    },
+    "codeSmells": {
+      "other": "{count} 个代码异味"
+    },
+    "conditions": {
+      "other": "{count} 个条件"
+    },
+    "coverageReports": {
+      "other": "{count} 份覆盖率报告"
+    },
+    "files": {
+      "other": "{count} 个文件"
+    },
+    "functions": {
+      "other": "{count} 个函数"
+    },
+    "hotspots": {
+      "other": "{count} 个热点"
+    },
+    "issues": {
+      "other": "{count} 个问题"
+    },
+    "lines": {
+      "other": "{count} 行"
+    },
+    "linesOfCode": {
+      "other": "{count} 行代码"
+    },
+    "messages": {
+      "other": "{count} 条消息"
+    },
+    "problems": {
+      "other": "{count} 个错误"
+    },
+    "projects": {
+      "other": "{count} 个项目"
+    },
+    "solutions": {
+      "other": "{count} 个解决方案"
+    },
+    "vulnerabilities": {
+      "other": "{count} 个漏洞"
+    }
+  },
+  "docs": {
+    "build": "在 Qualis 仓库中运行 <code>pnpm docs:build</code>，然后重新构建界面。",
+    "notBuilt": "文档尚未构建",
+    "notFound": "未找到页面",
+    "notInDocs": "文档中没有此页面。<link>返回简介</link>。"
+  },
+  "error": {
+    "notFound": "未找到",
+    "notInFolder": "报告文件夹中没有此项目、分析、文件或规则。<link>返回项目</link>。"
+  },
+  "help": {
+    "coverage": "如何衡量覆盖率",
+    "debt": "如何估算技术债务",
+    "duplications": "如何检测重复",
+    "gate": "质量门禁的工作方式",
+    "hotspots": "热点如何排序",
+    "metrics": "如何计算指标",
+    "ratings": "如何计算评级",
+    "tests": "如何读取测试报告"
+  },
+  "metric": {
+    "blockerIssues": "阻断问题",
+    "branchCoverage": "分支覆盖率",
+    "bugs": "Bug",
+    "codeSmells": "代码异味",
+    "coverage": "覆盖率",
+    "criticalIssues": "严重问题",
+    "debtRatio": "债务率",
+    "duplicatedLinesDensity": "重复行",
+    "failedFiles": "未分析的文件",
+    "issues": "问题",
+    "lineCoverage": "行覆盖率",
+    "maintainabilityRating": "可维护性评级",
+    "majorIssues": "主要问题",
+    "reliabilityRating": "可靠性评级",
+    "securityHotspots": "安全热点",
+    "securityRating": "安全性评级",
+    "technicalDebtMinutes": "技术债务",
+    "testFailures": "测试失败",
+    "testSuccessDensity": "测试通过率",
+    "uncheckedDependencies": "未检查的依赖",
+    "vulnerabilities": "漏洞"
+  },
+  "page": {
+    "code": "代码",
+    "dependencies": "依赖",
+    "docs": "文档",
+    "documentation": "文档",
+    "footer": "开放的报告格式 · 任何工具都能读取同一份 report.json",
+    "home": "Qualis 首页",
+    "issues": "问题",
+    "language": "语言",
+    "navigation": "主导航",
+    "overview": "概览",
+    "projects": "项目",
+    "rules": "规则",
+    "solutions": "解决方案",
+    "workspace": "工作区"
+  },
+  "rating": {
+    "alone": "评级 {rating}",
+    "maintainability": "可维护性",
+    "named": "{name}评级 {rating}",
+    "namedNone": "{name}：无评级",
+    "none": "无评级",
+    "reliability": "可靠性",
+    "security": "安全性",
+    "short.maintainability": "维护",
+    "short.reliability": "可靠",
+    "short.security": "安全"
+  },
+  "search": {
+    "docs": "搜索文档",
+    "files": "搜索文件",
+    "messages": "搜索消息",
+    "projects": "搜索项目",
+    "rules": "搜索规则"
+  },
+  "settings": {
+    "appearance": "外观",
+    "auto": "跟随系统",
+    "close": "关闭",
+    "dark": "深色",
+    "light": "浅色",
+    "lines": "动态线条",
+    "note.auto": "浅色或深色，跟随系统",
+    "note.dark": "始终深色",
+    "note.hero": "起始页、动态线条、并排面板",
+    "note.light": "始终浅色",
+    "note.lines": "在起始页和顶部横幅中",
+    "note.read": "简洁安静，适合阅读",
+    "note.readLight": "Read 始终为浅色",
+    "off": "关",
+    "on": "开",
+    "saved": "仅保存在此浏览器中。",
+    "settings": "设置",
+    "theme": "主题"
+  },
+  "severity": {
+    "blocker": "阻断",
+    "critical": "严重",
+    "info": "提示",
+    "major": "主要",
+    "minor": "次要"
+  },
+  "status": {
+    "failed": "未通过",
+    "no-data": "无数据",
+    "passed": "通过"
+  },
+  "term": {
+    "analysis": "分析",
+    "complexity": "复杂度",
+    "coverage": "覆盖率",
+    "duplicatedLines": "重复行",
+    "duplications": "重复",
+    "effort": "工作量",
+    "issues": "问题",
+    "linesOfCode": "代码行数",
+    "maintainabilityIndex": "可维护性指数",
+    "newCode": "新代码",
+    "noAnalysis": "无分析",
+    "overall": "总体",
+    "overallCode": "全部代码",
+    "plugin": "插件",
+    "qualityGate": "质量门禁",
+    "ratings": "评级",
+    "rule": "规则",
+    "severity": "严重程度",
+    "technicalDebt": "技术债务",
+    "type": "类型"
+  },
+  "time": {
+    "daysAgo": {
+      "other": "{count} 天前"
+    },
+    "hours": "{h} 小时",
+    "hoursAgo": {
+      "other": "{count} 小时前"
+    },
+    "hoursAndMinutes": "{h} 小时 {m} 分钟",
+    "minutes": "{m} 分钟",
+    "minutesAgo": {
+      "other": "{count} 分钟前"
+    },
+    "now": "刚刚",
+    "seconds": "{s} 秒",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "Bug",
+    "bug.characteristic": "可靠性",
+    "bug.label": "Bug",
+    "bug.plural": "Bug",
+    "code-smell.badge": "代码异味",
+    "code-smell.characteristic": "可维护性",
+    "code-smell.label": "代码异味",
+    "code-smell.plural": "代码异味",
+    "security-hotspot.badge": "热点",
+    "security-hotspot.characteristic": "安全性",
+    "security-hotspot.label": "安全热点",
+    "security-hotspot.plural": "安全热点",
+    "vulnerability.badge": "漏洞",
+    "vulnerability.characteristic": "安全性",
+    "vulnerability.label": "漏洞",
+    "vulnerability.plural": "漏洞"
+  }
+}

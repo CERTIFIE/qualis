@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qualis:schema:solution:1",
+  "title": "Qualis solution index (.qualis/solution.json)",
+  "description": "Written in the root folder of a solution analysis. It declares membership only: each member has its own report in <member>/<output.dir>/report.json, and solution metrics are computed from those reports.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "members"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analyzedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the solution was last analysed from its root."
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "key",
+          "name"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Member folder relative to the solution root, forward slashes."
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report": {
+            "type": "string",
+            "description": "The member's latest report, relative to the solution root (e.g. packages/core/.qualis/report.json)."
+          }
+        }
+      }
+    }
+  }
+}

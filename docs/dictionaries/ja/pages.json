@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} 件のルール。どれも公式ドキュメントに基づいており、出典を示しています。"
+  },
+  "downloads": {
+    "archive": "すべての依存関係を含む `qualis` コマンド（macOS、Linux）。",
+    "checksums": "リリースの全ファイルの SHA-256 チェックサム。",
+    "content": "内容",
+    "docs": "このドキュメントの静的サイト版。",
+    "file": "ファイル",
+    "local": "このドキュメントはローカルのチェックアウトからビルドされました。ダウンロードは[リリースのページ]({url})にあります。",
+    "more": "すべてのファイル、npm パッケージ、リリースノートは[リリース {tag} のページ]({url})にあります。",
+    "zip": "同じ内容の zip アーカイブ（Windows）。"
+  },
+  "group": {
+    "concepts": "概念",
+    "docs": "ドキュメント",
+    "getStarted": "はじめに",
+    "guides": "ガイド",
+    "reference": "リファレンス",
+    "rules": "ルール"
+  },
+  "list": {
+    "default": "既定",
+    "description": "{name} プラグインのすべてのルールを品質特性別に示します。",
+    "facts": "{kind} `{id}`、バージョン {version}。言語：{languages}。ルール {count} 件、うち既定で有効 {enabled} 件。",
+    "languagePlugin": "言語プラグイン",
+    "name": "名前",
+    "no": "いいえ",
+    "rule": "ルール",
+    "rulePack": "ルールパック",
+    "severity": "重大度",
+    "title": "{name} のルール",
+    "yes": "はい"
+  },
+  "page": {
+    "add-plugins": "プラグインを追加する",
+    "ci": "CI への組み込み",
+    "compliance-evidence": "コンプライアンスの証跡",
+    "cli": "コマンドライン",
+    "configuration": "設定",
+    "contributing": "貢献する",
+    "coverage-and-tests": "カバレッジとテスト",
+    "dependencies": "脆弱な依存関係",
+    "duplications": "重複",
+    "external-issues": "外部の指摘",
+    "index": "Qualis とは",
+    "installation": "CLI のインストール",
+    "language-plugins": "言語プラグインガイド",
+    "metrics": "メトリクス",
+    "new-code": "新しいコード",
+    "plugin-tutorial": "チュートリアル：TypeScript プラグイン",
+    "plugins": "プラグインを書く",
+    "process-plugin-tutorial": "チュートリアル：任意の言語のプラグイン",
+    "quality-gate": "品質ゲート",
+    "ratings": "評価と技術的負債",
+    "report-format": "レポート形式",
+    "rules/index": "すべてのルール",
+    "security": "セキュリティモデル",
+    "several-projects": "1 つのフォルダーに複数のプロジェクト",
+    "sources": "出典",
+    "ui-install": "Qualis UI のインストール",
+    "usage": "リポジトリを解析する",
+    "web-ui": "Qualis UI を使う"
+  },
+  "plugin": {
+    "csharp": "tree-sitter の C# 文法で C# を解析します（構文のみ、セマンティックモデルなし）。",
+    "eslint": "ESLint と typescript-eslint の推奨ルールを実行します（strict ルールも利用できますが、既定では無効です）。",
+    "roslyn": "コンパイル済みプロジェクトのセマンティック情報を使って、Microsoft の .NET コード分析ルール（CA）を実行します。",
+    "typescript": "TypeScript コンパイラー API で TypeScript と JavaScript を解析します（構文と型情報）。"
+  },
+  "rule": {
+    "configuration": "設定",
+    "configurationSee": "重大度、ファイルの除外、抑制コメントについては[設定]({url})をご覧ください。",
+    "default": "既定値",
+    "description": "{type}：{name} プラグインのルール。",
+    "descriptionColumn": "説明",
+    "detects": "検出する内容",
+    "dotnet": ".NET アナライザー",
+    "equivalents": "ほかのリンターの同等ルール",
+    "equivalentsIntro": "解析対象のプロジェクトがこれらのルールのいずれかを設定している場合、その設定によって、このルールを実行するかどうかと重大度が決まります（[プロジェクトのリンターが決める]({url})を参照）。",
+    "examples": "例",
+    "examplesNote": "どちらの例もテストスイートで実行されます。1 つ目ではこのルールの指摘が必ず出て、2 つ目では出ません。",
+    "exceptions": "例外と制限",
+    "implemented": "{name} プラグインで実装（`{id}` {version}、[ソースコード]({url})）、ルールキー `{key}`。",
+    "linter": "リンター",
+    "minutes": "{minutes} 分",
+    "name": "名前",
+    "off": "既定でオフ",
+    "on": "既定でオン",
+    "parameters": "パラメーター",
+    "publisher": "発行元",
+    "rules": "ルール",
+    "search": "ルール",
+    "source": "出典",
+    "sources": "出典",
+    "supersedes": "有効にすると、このルールは {rules} を置き換えます（[ルールパック]({url})を参照）。",
+    "type": "種類",
+    "why": "重要な理由"
+  },
+  "scope": {
+    "all": "本番コードとテストコード",
+    "main": "本番コード",
+    "test": "テストコード"
+  },
+  "search": {
+    "rules": "カタログ ルール 絞り込み 言語 種類 重大度"
+  },
+  "severity": {
+    "blocker": "ブロッカー",
+    "critical": "クリティカル",
+    "info": "情報",
+    "major": "メジャー",
+    "minor": "マイナー"
+  },
+  "sources": {
+    "citedBy": "引用元のルール",
+    "count": "{count} 件のルールが {pages} 件の異なるページを引用しています。",
+    "methods": "メトリクスと形式の出典",
+    "rules": "ルールの出典",
+    "source": "出典",
+    "topic": "トピック"
+  },
+  "top": {
+    "docs": "ドキュメント",
+    "plugins": "プラグイン",
+    "report": "レポート",
+    "rules": "ルール"
+  },
+  "topic": {
+    "codeMetrics": "コードメトリクス",
+    "cognitiveComplexity": "認知的複雑度",
+    "complexityBandsHalstead": "複雑度の区分、Halstead",
+    "coverageImport": "カバレッジの取り込み",
+    "cyclomaticComplexity": "循環的複雑度",
+    "duplications": "重複",
+    "halsteadTimeAndBugs": "Halstead の時間とバグ",
+    "maintainabilityIndex": "保守性指数",
+    "pluginProtocol": "プラグインプロトコル",
+    "qualityCharacteristics": "品質特性",
+    "reportFormat": "レポート形式",
+    "sarifOutput": "SARIF 出力",
+    "technicalDebt": "技術的負債",
+    "testImport": "テストの取り込み",
+    "thresholds": "しきい値"
+  },
+  "type": {
+    "bug": "バグ",
+    "code-smell": "コードスメル",
+    "security-hotspot": "セキュリティホットスポット",
+    "vulnerability": "脆弱性"
+  },
+  "typeGroup": {
+    "bug": "信頼性：バグ",
+    "code-smell": "保守性：コードスメル",
+    "security-hotspot": "セキュリティ：確認が必要なホットスポット",
+    "vulnerability": "セキュリティ：脆弱性"
+  },
+  "version": {
+    "beta": "{version}（ベータ）",
+    "development": "{version}（開発版）"
+  }
+}

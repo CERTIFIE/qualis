@@ -1,0 +1,50 @@
+{
+  "name": "qualis-monorepo",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Qualis: open static code analysis with pluggable language analyzers, an open report format and quality gates.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -b && node plugins/csharp/scripts/copy-grammar.mjs && node plugins/roslyn/scripts/build-dotnet.mjs",
+    "clean": "tsc -b --clean",
+    "test": "pnpm run build && vitest run",
+    "test:coverage": "pnpm run build && vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml && node scripts/split-reports.mjs",
+    "test:dotnet": "node -e \"require('node:fs').rmSync('plugins/roslyn/dotnet/TestResults',{recursive:true,force:true})\" && cd plugins/roslyn/dotnet && dotnet test --solution Qualis.Roslyn.slnx --coverlet --coverlet-output-format opencover --results-directory TestResults",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b --pretty && tsc -p test/tsconfig.json && tsc -p docs/tsconfig.json && tsc -p packages/schema/test && tsc -p packages/schema/scripts && tsc -p packages/i18n/test && tsc -p packages/plugin-api/test && tsc -p packages/cli/test && tsc -p plugins/typescript/test && tsc -p plugins/eslint/test && tsc -p plugins/roslyn/test",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt \"**/*.{ts,tsx,mjs,js}\"",
+    "check": "oxlint && oxfmt --check \"**/*.{ts,tsx,mjs,js}\"",
+    "docs:build": "pnpm build && pnpm --filter @qualis/docs build",
+    "qualis": "node packages/cli/dist/bin.js",
+    "docs:serve": "node docs/build/serve.ts",
+    "ui:dev": "node scripts/ui.mjs --dev",
+    "ui:build": "tsc -b packages/schema packages/i18n && pnpm --filter @qualis/ui build",
+    "ui": "node scripts/ui.mjs",
+    "prepare": "lefthook install",
+    "docker:test": "pnpm test:coverage; pnpm test:dotnet"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "jsdom": "29.1.1",
+    "lefthook": "^2.3.3",
+    "oxfmt": "0.77.0",
+    "oxlint": "1.92.0",
+    "oxlint-tsgolint": "7.0.2006",
+    "typescript": "~5.9.3",
+    "vite": "8.3.8",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "action": {
+    "clear": "Cancella",
+    "copied": "Copiato",
+    "copy": "Copia"
+  },
+  "analyze": {
+    "asScript": "oppure come script del progetto",
+    "where": "Terminale · nella cartella del progetto",
+    "writes": "scrive .qualis/report.json e conserva i precedenti in .qualis/history/"
+  },
+  "app": {
+    "description": "Qualità del codice dei tuoi progetti: quality gate, valutazioni, segnalazioni, copertura, duplicazioni e complessità, lette dalle analisi di qualis analyze."
+  },
+  "count": {
+    "analyses": {
+      "one": "{count} analisi",
+      "other": "{count} analisi"
+    },
+    "blocks": {
+      "one": "{count} blocco",
+      "other": "{count} blocchi"
+    },
+    "bugs": {
+      "one": "{count} bug",
+      "other": "{count} bug"
+    },
+    "bugsAndVulnerabilities": {
+      "one": "{count} bug o vulnerabilità",
+      "other": "{count} bug e vulnerabilità"
+    },
+    "classes": {
+      "one": "{count} classe",
+      "other": "{count} classi"
+    },
+    "codeSmells": {
+      "one": "{count} code smell",
+      "other": "{count} code smell"
+    },
+    "conditions": {
+      "one": "{count} condizione",
+      "other": "{count} condizioni"
+    },
+    "coverageReports": {
+      "one": "{count} report di copertura",
+      "other": "{count} report di copertura"
+    },
+    "files": {
+      "one": "{count} file",
+      "other": "{count} file"
+    },
+    "functions": {
+      "one": "{count} funzione",
+      "other": "{count} funzioni"
+    },
+    "hotspots": {
+      "one": "{count} hotspot",
+      "other": "{count} hotspot"
+    },
+    "issues": {
+      "one": "{count} segnalazione",
+      "other": "{count} segnalazioni"
+    },
+    "lines": {
+      "one": "{count} riga",
+      "other": "{count} righe"
+    },
+    "linesOfCode": {
+      "one": "{count} riga di codice",
+      "other": "{count} righe di codice"
+    },
+    "messages": {
+      "one": "{count} messaggio",
+      "other": "{count} messaggi"
+    },
+    "problems": {
+      "one": "{count} problema",
+      "other": "{count} problemi"
+    },
+    "projects": {
+      "one": "{count} progetto",
+      "other": "{count} progetti"
+    },
+    "solutions": {
+      "one": "{count} soluzione",
+      "other": "{count} soluzioni"
+    },
+    "vulnerabilities": {
+      "one": "{count} vulnerabilità",
+      "other": "{count} vulnerabilità"
+    }
+  },
+  "docs": {
+    "build": "Esegui <code>pnpm docs:build</code> nel repository di Qualis, poi compila di nuovo la UI.",
+    "notBuilt": "La documentazione non è stata generata",
+    "notFound": "Pagina non trovata",
+    "notInDocs": "Questa pagina non è nella documentazione. <link>Torna all'introduzione</link>."
+  },
+  "error": {
+    "notFound": "Non trovato",
+    "notInFolder": "Questo progetto, analisi, file o regola non è nella cartella dei report. <link>Torna ai progetti</link>."
+  },
+  "help": {
+    "coverage": "Come si misura la copertura",
+    "debt": "Come si stima il debito tecnico",
+    "duplications": "Come si rilevano le duplicazioni",
+    "gate": "Come funziona il quality gate",
+    "hotspots": "Come si ordinano gli hotspot",
+    "metrics": "Come si calcolano le metriche",
+    "ratings": "Come si calcolano le valutazioni",
+    "tests": "Come si leggono i report dei test"
+  },
+  "metric": {
+    "blockerIssues": "Segnalazioni bloccanti",
+    "branchCoverage": "Copertura dei rami",
+    "bugs": "Bug",
+    "codeSmells": "Code smell",
+    "coverage": "Copertura",
+    "criticalIssues": "Segnalazioni critiche",
+    "debtRatio": "Rapporto del debito",
+    "duplicatedLinesDensity": "Righe duplicate",
+    "failedFiles": "File non analizzati",
+    "issues": "Segnalazioni",
+    "lineCoverage": "Copertura delle righe",
+    "maintainabilityRating": "Valutazione della manutenibilità",
+    "majorIssues": "Segnalazioni maggiori",
+    "reliabilityRating": "Valutazione dell'affidabilità",
+    "securityHotspots": "Hotspot di sicurezza",
+    "securityRating": "Valutazione della sicurezza",
+    "technicalDebtMinutes": "Debito tecnico",
+    "testFailures": "Test falliti",
+    "testSuccessDensity": "Test riusciti",
+    "uncheckedDependencies": "Dipendenze non controllate",
+    "vulnerabilities": "Vulnerabilità"
+  },
+  "page": {
+    "code": "Codice",
+    "dependencies": "Dipendenze",
+    "docs": "Docs",
+    "documentation": "Documentazione",
+    "footer": "Formato aperto dei report · qualsiasi strumento può leggere lo stesso report.json",
+    "home": "Pagina iniziale di Qualis",
+    "issues": "Segnalazioni",
+    "language": "Lingua",
+    "navigation": "Principale",
+    "overview": "Panoramica",
+    "projects": "Progetti",
+    "rules": "Regole",
+    "solutions": "Soluzioni",
+    "workspace": "Area di lavoro"
+  },
+  "rating": {
+    "alone": "Valutazione {rating}",
+    "maintainability": "Manutenibilità",
+    "named": "{name}: valutazione {rating}",
+    "namedNone": "{name}: nessuna valutazione",
+    "none": "Nessuna valutazione",
+    "reliability": "Affidabilità",
+    "security": "Sicurezza",
+    "short.maintainability": "Man",
+    "short.reliability": "Aff",
+    "short.security": "Sic"
+  },
+  "search": {
+    "docs": "Cerca nella documentazione",
+    "files": "Cerca file",
+    "messages": "Cerca nei messaggi",
+    "projects": "Cerca progetti",
+    "rules": "Cerca regole"
+  },
+  "settings": {
+    "appearance": "Aspetto",
+    "auto": "Come il sistema",
+    "close": "Chiudi",
+    "dark": "Scuro",
+    "light": "Chiaro",
+    "lines": "Linee in movimento",
+    "note.auto": "Chiaro o scuro, come il sistema",
+    "note.dark": "Sempre scuro",
+    "note.hero": "Pagina iniziale, linee in movimento, pannelli affiancati",
+    "note.light": "Sempre chiaro",
+    "note.lines": "Nella pagina iniziale e nella fascia in alto",
+    "note.read": "Semplice e tranquillo, fatto per leggere",
+    "note.readLight": "Read è sempre chiaro",
+    "off": "No",
+    "on": "Sì",
+    "saved": "Salvate solo in questo browser.",
+    "settings": "Impostazioni",
+    "theme": "Tema"
+  },
+  "severity": {
+    "blocker": "Bloccante",
+    "critical": "Critica",
+    "info": "Info",
+    "major": "Maggiore",
+    "minor": "Minore"
+  },
+  "status": {
+    "failed": "Non superato",
+    "no-data": "Nessun dato",
+    "passed": "Superato"
+  },
+  "term": {
+    "analysis": "Analisi",
+    "complexity": "Complessità",
+    "coverage": "Copertura",
+    "duplicatedLines": "Righe duplicate",
+    "duplications": "Duplicazioni",
+    "effort": "Impegno",
+    "issues": "Segnalazioni",
+    "linesOfCode": "Righe di codice",
+    "maintainabilityIndex": "Indice di manutenibilità",
+    "newCode": "Codice nuovo",
+    "noAnalysis": "Nessuna analisi",
+    "overall": "Complessivo",
+    "overallCode": "Codice complessivo",
+    "plugin": "Plugin",
+    "qualityGate": "Quality gate",
+    "ratings": "Valutazioni",
+    "rule": "Regola",
+    "severity": "Gravità",
+    "technicalDebt": "Debito tecnico",
+    "type": "Tipo"
+  },
+  "time": {
+    "daysAgo": {
+      "one": "{count} giorno fa",
+      "other": "{count} giorni fa"
+    },
+    "hours": "{h}h",
+    "hoursAgo": {
+      "one": "{count} h fa",
+      "other": "{count} h fa"
+    },
+    "hoursAndMinutes": "{h}h {m}min",
+    "minutes": "{m}min",
+    "minutesAgo": {
+      "one": "{count} min fa",
+      "other": "{count} min fa"
+    },
+    "now": "proprio ora",
+    "seconds": "{s} s",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "Bug",
+    "bug.characteristic": "Affidabilità",
+    "bug.label": "Bug",
+    "bug.plural": "Bug",
+    "code-smell.badge": "Code smell",
+    "code-smell.characteristic": "Manutenibilità",
+    "code-smell.label": "Code smell",
+    "code-smell.plural": "Code smell",
+    "security-hotspot.badge": "Hotspot",
+    "security-hotspot.characteristic": "Sicurezza",
+    "security-hotspot.label": "Hotspot di sicurezza",
+    "security-hotspot.plural": "Hotspot di sicurezza",
+    "vulnerability.badge": "Vulnerabilità",
+    "vulnerability.characteristic": "Sicurezza",
+    "vulnerability.label": "Vulnerabilità",
+    "vulnerability.plural": "Vulnerabilità"
+  }
+}

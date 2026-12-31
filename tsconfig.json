@@ -1,0 +1,35 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/schema"
+    },
+    {
+      "path": "packages/i18n"
+    },
+    {
+      "path": "packages/plugin-api"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/cli"
+    },
+    {
+      "path": "plugins/typescript"
+    },
+    {
+      "path": "plugins/csharp"
+    },
+    {
+      "path": "plugins/eslint"
+    },
+    {
+      "path": "plugins/roslyn"
+    },
+    {
+      "path": "tsconfig.scripts.json"
+    }
+  ]
+}

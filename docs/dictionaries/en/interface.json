@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "All",
+    "count": "{shown} of {count} rules",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "Language",
+    "search": "Search",
+    "severity": "Severity",
+    "type": "Type"
+  },
+  "code": {
+    "compliant": "Compliant",
+    "copy": "Copy",
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "noncompliant": "Noncompliant"
+  },
+  "notice": {
+    "english": "Read the English page",
+    "missing": "This page has not been translated yet: it is shown in English.",
+    "outdated": "The English page has changed since this translation was written."
+  },
+  "page": {
+    "copyMarkdown": "Copy MD",
+    "menu": "Documentation menu",
+    "next": "Next",
+    "onThisPage": "On this page",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "sectionLink": "Link to this section",
+    "stable": "Stable documentation",
+    "version": "Version {version}"
+  },
+  "site": {
+    "closeSearch": "Close the search",
+    "download": "Download",
+    "home": "Qualis home",
+    "icons": "Icons by Lucide (ISC)",
+    "language": "Language",
+    "main": "Main",
+    "menu": "Menu",
+    "noResults": "No results for “{query}”",
+    "search": "Search",
+    "searchPages": "Search pages and rules",
+    "skip": "Skip to content",
+    "source": "View source",
+    "sourceCode": "Source code",
+    "theme": "Toggle theme"
+  }
+}

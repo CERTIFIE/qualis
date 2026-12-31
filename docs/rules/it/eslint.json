@@ -1,0 +1,897 @@
+{
+  "eslint:constructor-super": {
+    "source": "6d587e3cdcb05243",
+    "name": "Richiede le chiamate a super() nei costruttori",
+    "description": "Richiede le chiamate a `super()` nei costruttori. Esegue la regola `constructor-super` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:for-direction": {
+    "source": "1a3a8206bb4fc8ad",
+    "name": "Impone che l'aggiornamento di un ciclo for sposti il contatore nella direzione giusta",
+    "description": "Impone che l'aggiornamento di un ciclo `for` sposti il contatore nella direzione giusta. Esegue la regola `for-direction` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:getter-return": {
+    "source": "dde1ec3af7b636af",
+    "name": "Impone le istruzioni return nei getter",
+    "description": "Impone le istruzioni `return` nei getter. Esegue la regola `getter-return` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-async-promise-executor": {
+    "source": "512e8dc2acc719c8",
+    "name": "Vieta di usare una funzione async come esecutore di una Promise",
+    "description": "Vieta di usare una funzione async come esecutore di una Promise. Esegue la regola `no-async-promise-executor` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-case-declarations": {
+    "source": "30c17e424df37fcc",
+    "name": "Vieta le dichiarazioni lessicali nelle clausole case",
+    "description": "Vieta le dichiarazioni lessicali nelle clausole case. Esegue la regola `no-case-declarations` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-class-assign": {
+    "source": "76eef502358e4acf",
+    "name": "Vieta di riassegnare i membri delle classi",
+    "description": "Vieta di riassegnare i membri delle classi. Esegue la regola `no-class-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-compare-neg-zero": {
+    "source": "21819b60a7504298",
+    "name": "Vieta i confronti con -0",
+    "description": "Vieta i confronti con `-0`. Esegue la regola `no-compare-neg-zero` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-cond-assign": {
+    "source": "b10cef3f97a4c23f",
+    "name": "Vieta gli operatori di assegnazione nelle espressioni condizionali",
+    "description": "Vieta gli operatori di assegnazione nelle espressioni condizionali. Esegue la regola `no-cond-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-481. Quando questa regola è abilitata sostituisce `typescript:no-cond-assign`, che rileva lo stesso problema."
+  },
+  "eslint:no-const-assign": {
+    "source": "14f16f50304fd658",
+    "name": "Vieta di riassegnare le variabili const, using e await using",
+    "description": "Vieta di riassegnare le variabili `const`, `using` e `await using`. Esegue la regola `no-const-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-constant-binary-expression": {
+    "source": "d8b709f66491f5bf",
+    "name": "Vieta le espressioni in cui l'operazione non influisce sul valore",
+    "description": "Vieta le espressioni in cui l'operazione non influisce sul valore. Esegue la regola `no-constant-binary-expression` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-constant-condition": {
+    "source": "c01036bb990983cf",
+    "name": "Vieta le espressioni costanti nelle condizioni",
+    "description": "Vieta le espressioni costanti nelle condizioni. Esegue la regola `no-constant-condition` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-control-regex": {
+    "source": "e65c0e33fe372496",
+    "name": "Vieta i caratteri di controllo nelle espressioni regolari",
+    "description": "Vieta i caratteri di controllo nelle espressioni regolari. Esegue la regola `no-control-regex` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-debugger": {
+    "source": "347502e386785d94",
+    "name": "Vieta l'uso di debugger",
+    "description": "Vieta l'uso di `debugger`. Esegue la regola `no-debugger` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-489. Quando questa regola è abilitata sostituisce `typescript:no-debugger`, che rileva lo stesso problema."
+  },
+  "eslint:no-delete-var": {
+    "source": "4fe85e55c6f4f227",
+    "name": "Vieta di eliminare le variabili",
+    "description": "Vieta di eliminare le variabili. Esegue la regola `no-delete-var` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-dupe-args": {
+    "source": "a2680e91c6455321",
+    "name": "Vieta gli argomenti duplicati nelle definizioni function",
+    "description": "Vieta gli argomenti duplicati nelle definizioni `function`. Esegue la regola `no-dupe-args` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-dupe-class-members": {
+    "source": "c01ca148ac0d5da5",
+    "name": "Vieta i membri di classe duplicati",
+    "description": "Vieta i membri di classe duplicati. Esegue la regola `no-dupe-class-members` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-dupe-else-if": {
+    "source": "aabedba94cbe62f2",
+    "name": "Vieta le condizioni duplicate nelle catene if-else-if",
+    "description": "Vieta le condizioni duplicate nelle catene if-else-if. Esegue la regola `no-dupe-else-if` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-dupe-keys": {
+    "source": "737038ff3d65bf7d",
+    "name": "Vieta le chiavi duplicate nei letterali di oggetto",
+    "description": "Vieta le chiavi duplicate nei letterali di oggetto. Esegue la regola `no-dupe-keys` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-563. Si sovrappone a `typescript:no-dupe-keys`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di ESLint."
+  },
+  "eslint:no-duplicate-case": {
+    "source": "87e9293dc5d3ddfb",
+    "name": "Vieta le etichette case duplicate",
+    "description": "Vieta le etichette case duplicate. Esegue la regola `no-duplicate-case` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. Quando questa regola è abilitata sostituisce `typescript:no-duplicate-case`, che rileva lo stesso problema."
+  },
+  "eslint:no-empty": {
+    "source": "f50db93bfdfbbe52",
+    "name": "Vieta le istruzioni di blocco vuote",
+    "description": "Vieta le istruzioni di blocco vuote. Esegue la regola `no-empty` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. Quando questa regola è abilitata sostituisce `typescript:no-empty-catch`, che rileva lo stesso problema."
+  },
+  "eslint:no-empty-character-class": {
+    "source": "c5365c9767e4e18c",
+    "name": "Vieta le classi di caratteri vuote nelle espressioni regolari",
+    "description": "Vieta le classi di caratteri vuote nelle espressioni regolari. Esegue la regola `no-empty-character-class` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-empty-pattern": {
+    "source": "ff489ec7580d6530",
+    "name": "Vieta i pattern di destrutturazione vuoti",
+    "description": "Vieta i pattern di destrutturazione vuoti. Esegue la regola `no-empty-pattern` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-empty-static-block": {
+    "source": "a6aac65c4a57f7e1",
+    "name": "Vieta i blocchi static vuoti",
+    "description": "Vieta i blocchi static vuoti. Esegue la regola `no-empty-static-block` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-eval": {
+    "source": "6a66f31bdd4127f8",
+    "name": "Vieta l'uso di eval()",
+    "description": "Vieta l'uso di `eval()`. Esegue la regola `no-eval` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-95. Quando questa regola è abilitata sostituisce `typescript:no-eval`, che rileva lo stesso problema."
+  },
+  "eslint:no-ex-assign": {
+    "source": "ad7a698a9884d00c",
+    "name": "Vieta di riassegnare le eccezioni nelle clausole catch",
+    "description": "Vieta di riassegnare le eccezioni nelle clausole `catch`. Esegue la regola `no-ex-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-extra-boolean-cast": {
+    "source": "e287bb4d853b00dc",
+    "name": "Vieta le conversioni a booleano non necessarie",
+    "description": "Vieta le conversioni a booleano non necessarie. Esegue la regola `no-extra-boolean-cast` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-fallthrough": {
+    "source": "9b060f293a9d18d1",
+    "name": "Vieta che le istruzioni case proseguano in quella successiva",
+    "description": "Vieta che le istruzioni `case` proseguano in quella successiva. Esegue la regola `no-fallthrough` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-484. Quando questa regola è abilitata sostituisce `typescript:no-fallthrough`, che rileva lo stesso problema."
+  },
+  "eslint:no-func-assign": {
+    "source": "fd922fece3efb0c7",
+    "name": "Vieta di riassegnare le dichiarazioni function",
+    "description": "Vieta di riassegnare le dichiarazioni `function`. Esegue la regola `no-func-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-global-assign": {
+    "source": "bf459dc63d8dc9f0",
+    "name": "Vieta le assegnazioni agli oggetti nativi o alle variabili globali di sola lettura",
+    "description": "Vieta le assegnazioni agli oggetti nativi o alle variabili globali di sola lettura. Esegue la regola `no-global-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-implied-eval": {
+    "source": "d4bb032decf4d750",
+    "name": "Vieta l'uso di metodi simili a eval()",
+    "description": "Vieta l'uso di metodi simili a `eval()`. Esegue la regola `no-implied-eval` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-95. Si sovrappone a `typescript:no-implied-eval`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di ESLint."
+  },
+  "eslint:no-import-assign": {
+    "source": "fcbf74bb98005daf",
+    "name": "Vieta le assegnazioni ai nomi importati",
+    "description": "Vieta le assegnazioni ai nomi importati. Esegue la regola `no-import-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-invalid-regexp": {
+    "source": "c109fd2987c86b3f",
+    "name": "Vieta le stringhe di espressione regolare non valide nei costruttori RegExp",
+    "description": "Vieta le stringhe di espressione regolare non valide nei costruttori `RegExp`. Esegue la regola `no-invalid-regexp` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-irregular-whitespace": {
+    "source": "82f72f41bdf90dc6",
+    "name": "Vieta gli spazi irregolari",
+    "description": "Vieta gli spazi irregolari. Esegue la regola `no-irregular-whitespace` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-loss-of-precision": {
+    "source": "46b1084d30927cde",
+    "name": "Vieta i numeri letterali che perdono precisione",
+    "description": "Vieta i numeri letterali che perdono precisione. Esegue la regola `no-loss-of-precision` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-misleading-character-class": {
+    "source": "7b75a3103221a654",
+    "name": "Vieta nelle classi di caratteri i caratteri composti da più punti di codice",
+    "description": "Vieta nelle classi di caratteri i caratteri composti da più punti di codice. Esegue la regola `no-misleading-character-class` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-new-func": {
+    "source": "821284f19ba9b586",
+    "name": "Vieta gli operatori new con l'oggetto Function",
+    "description": "Vieta gli operatori `new` con l'oggetto `Function`. Esegue la regola `no-new-func` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-95. Si sovrappone a `typescript:no-implied-eval`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di ESLint."
+  },
+  "eslint:no-new-native-nonconstructor": {
+    "source": "3dfe959cfe871e0b",
+    "name": "Vieta gli operatori new con le funzioni globali che non sono costruttori",
+    "description": "Vieta gli operatori `new` con le funzioni globali che non sono costruttori. Esegue la regola `no-new-native-nonconstructor` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-nonoctal-decimal-escape": {
+    "source": "bae5e2a196f2b08b",
+    "name": "Vieta le sequenze di escape \\8 e \\9 nei letterali di stringa",
+    "description": "Vieta le sequenze di escape `\\8` e `\\9` nei letterali di stringa. Esegue la regola `no-nonoctal-decimal-escape` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-obj-calls": {
+    "source": "fc48e932ab5b718e",
+    "name": "Vieta di chiamare come funzioni le proprietà dell'oggetto globale",
+    "description": "Vieta di chiamare come funzioni le proprietà dell'oggetto globale. Esegue la regola `no-obj-calls` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-octal": {
+    "source": "077fd8d49eca37d4",
+    "name": "Vieta i letterali ottali",
+    "description": "Vieta i letterali ottali. Esegue la regola `no-octal` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-prototype-builtins": {
+    "source": "b47efa6247746572",
+    "name": "Vieta di chiamare alcuni metodi di Object.prototype direttamente sugli oggetti",
+    "description": "Vieta di chiamare alcuni metodi di `Object.prototype` direttamente sugli oggetti. Esegue la regola `no-prototype-builtins` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-redeclare": {
+    "source": "ad2ebb5239a0e58e",
+    "name": "Vieta di ridichiarare le variabili",
+    "description": "Vieta di ridichiarare le variabili. Esegue la regola `no-redeclare` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-regex-spaces": {
+    "source": "625096452f54a774",
+    "name": "Vieta gli spazi multipli nelle espressioni regolari",
+    "description": "Vieta gli spazi multipli nelle espressioni regolari. Esegue la regola `no-regex-spaces` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-self-assign": {
+    "source": "8bd26333e0d349e9",
+    "name": "Vieta le assegnazioni con i due lati identici",
+    "description": "Vieta le assegnazioni con i due lati identici. Esegue la regola `no-self-assign` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-setter-return": {
+    "source": "c6029baf741b0dd9",
+    "name": "Vieta di restituire valori dai setter",
+    "description": "Vieta di restituire valori dai setter. Esegue la regola `no-setter-return` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-shadow-restricted-names": {
+    "source": "9a7e7bed06819133",
+    "name": "Vieta agli identificatori di nascondere i nomi riservati",
+    "description": "Vieta agli identificatori di nascondere i nomi riservati. Esegue la regola `no-shadow-restricted-names` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-sparse-arrays": {
+    "source": "807f9967d3603554",
+    "name": "Vieta gli array sparsi",
+    "description": "Vieta gli array sparsi. Esegue la regola `no-sparse-arrays` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-this-before-super": {
+    "source": "b5e94ddf3835dcfd",
+    "name": "Vieta this/super prima della chiamata a super() nei costruttori",
+    "description": "Vieta `this`/`super` prima della chiamata a `super()` nei costruttori. Esegue la regola `no-this-before-super` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unassigned-vars": {
+    "source": "976ba6b7ae0f5ed6",
+    "name": "Vieta le variabili let o var lette ma mai assegnate",
+    "description": "Vieta le variabili `let` o `var` lette ma mai assegnate. Esegue la regola `no-unassigned-vars` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-undef": {
+    "source": "844925be19727111",
+    "name": "Vieta l'uso di variabili non dichiarate, se non citate nei commenti /*global */",
+    "description": "Vieta l'uso di variabili non dichiarate, se non citate nei commenti `/*global */`. Esegue la regola `no-undef` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unexpected-multiline": {
+    "source": "50d43d7e93cfc834",
+    "name": "Vieta le espressioni su più righe che creano confusione",
+    "description": "Vieta le espressioni su più righe che creano confusione. Esegue la regola `no-unexpected-multiline` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unreachable": {
+    "source": "b06ad7f088ab7373",
+    "name": "Vieta il codice irraggiungibile dopo le istruzioni return, throw, continue e break",
+    "description": "Vieta il codice irraggiungibile dopo le istruzioni `return`, `throw`, `continue` e `break`. Esegue la regola `no-unreachable` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-561. Si sovrappone a `typescript:no-unreachable`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di ESLint."
+  },
+  "eslint:no-unsafe-finally": {
+    "source": "da5d67bef593ae83",
+    "name": "Vieta le istruzioni di controllo del flusso nei blocchi finally",
+    "description": "Vieta le istruzioni di controllo del flusso nei blocchi `finally`. Esegue la regola `no-unsafe-finally` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-584. Quando questa regola è abilitata sostituisce `typescript:no-unsafe-finally`, che rileva lo stesso problema."
+  },
+  "eslint:no-unsafe-negation": {
+    "source": "310eb9d76bdfb787",
+    "name": "Vieta di negare l'operando sinistro degli operatori relazionali",
+    "description": "Vieta di negare l'operando sinistro degli operatori relazionali. Esegue la regola `no-unsafe-negation` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unsafe-optional-chaining": {
+    "source": "08b9ebc74cfb26a4",
+    "name": "Vieta la concatenazione opzionale dove il valore undefined non è ammesso",
+    "description": "Vieta la concatenazione opzionale dove il valore `undefined` non è ammesso. Esegue la regola `no-unsafe-optional-chaining` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unused-labels": {
+    "source": "dbd802e83db24bde",
+    "name": "Vieta le etichette non usate",
+    "description": "Vieta le etichette non usate. Esegue la regola `no-unused-labels` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unused-private-class-members": {
+    "source": "e18daa67587a7853",
+    "name": "Vieta i membri privati di classe non usati",
+    "description": "Vieta i membri privati di classe non usati. Esegue la regola `no-unused-private-class-members` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-unused-vars": {
+    "source": "6a19ce92ec1306a7",
+    "name": "Vieta le variabili non usate",
+    "description": "Vieta le variabili non usate. Esegue la regola `no-unused-vars` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-563. Si sovrappone a `typescript:unused-declaration`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di ESLint."
+  },
+  "eslint:no-useless-assignment": {
+    "source": "1da2195699cbef7f",
+    "name": "Vieta le assegnazioni a variabili il cui valore non è usato",
+    "description": "Vieta le assegnazioni a variabili il cui valore non è usato. Esegue la regola `no-useless-assignment` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-useless-backreference": {
+    "source": "871c35417bcb186a",
+    "name": "Vieta i riferimenti all'indietro inutili nelle espressioni regolari",
+    "description": "Vieta i riferimenti all'indietro inutili nelle espressioni regolari. Esegue la regola `no-useless-backreference` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-useless-catch": {
+    "source": "1c18417cdb2a1d15",
+    "name": "Vieta le clausole catch non necessarie",
+    "description": "Vieta le clausole `catch` non necessarie. Esegue la regola `no-useless-catch` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-useless-escape": {
+    "source": "ea19d1366bece5ae",
+    "name": "Vieta i caratteri di escape non necessari",
+    "description": "Vieta i caratteri di escape non necessari. Esegue la regola `no-useless-escape` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-var": {
+    "source": "40d6f40ecb7f3881",
+    "name": "Richiede let o const al posto di var",
+    "description": "Richiede `let` o `const` al posto di `var`. Esegue la regola `no-var` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:no-with": {
+    "source": "013f1647ef533964",
+    "name": "Vieta le istruzioni with",
+    "description": "Vieta le istruzioni `with`. Esegue la regola `no-with` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:prefer-const": {
+    "source": "d3953a940e3bc233",
+    "name": "Richiede const per le variabili mai riassegnate dopo la dichiarazione",
+    "description": "Richiede `const` per le variabili mai riassegnate dopo la dichiarazione. Esegue la regola `prefer-const` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:prefer-rest-params": {
+    "source": "2682e8a5e84c0784",
+    "name": "Richiede i parametri rest al posto di arguments",
+    "description": "Richiede i parametri rest al posto di `arguments`. Esegue la regola `prefer-rest-params` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:prefer-spread": {
+    "source": "3f9bcf76bf543a64",
+    "name": "Richiede l'operatore spread al posto di .apply()",
+    "description": "Richiede l'operatore spread al posto di `.apply()`. Esegue la regola `prefer-spread` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:preserve-caught-error": {
+    "source": "9cb8f103798d4518",
+    "name": "Vieta di perdere l'errore catturato in origine quando si lanciano errori personalizzati",
+    "description": "Vieta di perdere l'errore catturato in origine quando si lanciano errori personalizzati. Esegue la regola `preserve-caught-error` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:require-yield": {
+    "source": "94e66c8f53404f17",
+    "name": "Richiede che le funzioni generatore contengano yield",
+    "description": "Richiede che le funzioni generatore contengano `yield`. Esegue la regola `require-yield` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-await-thenable": {
+    "source": "b8a6014fc914ae75",
+    "name": "Vieta di usare await su un valore che non è un Thenable",
+    "description": "Vieta di usare await su un valore che non è un Thenable. Esegue la regola `@typescript-eslint/await-thenable` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-ban-ts-comment": {
+    "source": "dd308c9c86b80d3e",
+    "name": "Vieta i commenti @ts-<directive> o richiede una descrizione dopo le direttive",
+    "description": "Vieta i commenti `@ts-<directive>` o richiede una descrizione dopo le direttive. Esegue la regola `@typescript-eslint/ban-ts-comment` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-array-constructor": {
+    "source": "cf1133658230dde0",
+    "name": "Vieta i costruttori Array generici",
+    "description": "Vieta i costruttori `Array` generici. Esegue la regola `@typescript-eslint/no-array-constructor` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-array-delete": {
+    "source": "21c468b8623fc4c2",
+    "name": "Vieta l'operatore delete sui valori degli array",
+    "description": "Vieta l'operatore `delete` sui valori degli array. Esegue la regola `@typescript-eslint/no-array-delete` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-base-to-string": {
+    "source": "44f057404314de80",
+    "name": "Richiede di chiamare .toString() e .toLocaleString() solo su oggetti che danno informazioni utili come stringa",
+    "description": "Richiede di chiamare `.toString()` e `.toLocaleString()` solo su oggetti che danno informazioni utili come stringa. Esegue la regola `@typescript-eslint/no-base-to-string` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-confusing-void-expression": {
+    "source": "0ad04c42e47dab80",
+    "name": "Richiede che le espressioni di tipo void stiano nella posizione di un'istruzione",
+    "description": "Richiede che le espressioni di tipo void stiano nella posizione di un'istruzione. Esegue la regola `@typescript-eslint/no-confusing-void-expression` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-deprecated": {
+    "source": "93b50fd5fc7e205d",
+    "name": "Vieta l'uso di codice contrassegnato come @deprecated",
+    "description": "Vieta l'uso di codice contrassegnato come `@deprecated`. Esegue la regola `@typescript-eslint/no-deprecated` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. Si sovrappone a `typescript:deprecated-api`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di typescript-eslint.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-duplicate-enum-values": {
+    "source": "17faa9d56a791488",
+    "name": "Vieta i valori duplicati nei membri degli enum",
+    "description": "Vieta i valori duplicati nei membri degli enum. Esegue la regola `@typescript-eslint/no-duplicate-enum-values` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-duplicate-type-constituents": {
+    "source": "cf346756bb34097f",
+    "name": "Vieta i componenti duplicati nei tipi unione o intersezione",
+    "description": "Vieta i componenti duplicati nei tipi unione o intersezione. Esegue la regola `@typescript-eslint/no-duplicate-type-constituents` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-dynamic-delete": {
+    "source": "7490250890ffe7f3",
+    "name": "Vieta l'operatore delete sulle espressioni di chiave calcolate",
+    "description": "Vieta l'operatore `delete` sulle espressioni di chiave calcolate. Esegue la regola `@typescript-eslint/no-dynamic-delete` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-empty-object-type": {
+    "source": "fe2caec25ba756e3",
+    "name": "Vieta di usare per sbaglio il tipo \"oggetto vuoto\"",
+    "description": "Vieta di usare per sbaglio il tipo \"oggetto vuoto\". Esegue la regola `@typescript-eslint/no-empty-object-type` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-explicit-any": {
+    "source": "bd114470b2cfc077",
+    "name": "Vieta il tipo any",
+    "description": "Vieta il tipo `any`. Esegue la regola `@typescript-eslint/no-explicit-any` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-extra-non-null-assertion": {
+    "source": "0e9fc9f7002760a3",
+    "name": "Vieta le asserzioni non-null superflue",
+    "description": "Vieta le asserzioni non-null superflue. Esegue la regola `@typescript-eslint/no-extra-non-null-assertion` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-extraneous-class": {
+    "source": "f4f88fc0af36479c",
+    "name": "Vieta le classi usate come namespace",
+    "description": "Vieta le classi usate come namespace. Esegue la regola `@typescript-eslint/no-extraneous-class` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-floating-promises": {
+    "source": "5a40e05aeeae0737",
+    "name": "Richiede di gestire in modo adeguato le istruzioni simili a Promise",
+    "description": "Richiede di gestire in modo adeguato le istruzioni simili a Promise. Esegue la regola `@typescript-eslint/no-floating-promises` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-755. Si sovrappone a `typescript:no-floating-promises`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di typescript-eslint.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-for-in-array": {
+    "source": "f91de87850bf0db3",
+    "name": "Vieta di scorrere un array con un ciclo for-in",
+    "description": "Vieta di scorrere un array con un ciclo for-in. Esegue la regola `@typescript-eslint/no-for-in-array` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-generated-empty-object-type": {
+    "source": "d51e18f951197c4b",
+    "name": "Vieta le operazioni sui tipi che danno il tipo \"oggetto vuoto\"",
+    "description": "Vieta le operazioni sui tipi che danno il tipo \"oggetto vuoto\". Esegue la regola `@typescript-eslint/no-generated-empty-object-type` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-implied-eval": {
+    "source": "2259c0aeff8bfa77",
+    "name": "Vieta l'uso di funzioni simili a eval()",
+    "description": "Vieta l'uso di funzioni simili a `eval()`. Esegue la regola `@typescript-eslint/no-implied-eval` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-95. Si sovrappone a `typescript:no-implied-eval`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di typescript-eslint.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-invalid-void-type": {
+    "source": "1abdbbad56b3501b",
+    "name": "Vieta il tipo void al di fuori dei tipi generici o di ritorno",
+    "description": "Vieta il tipo `void` al di fuori dei tipi generici o di ritorno. Esegue la regola `@typescript-eslint/no-invalid-void-type` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-meaningless-void-operator": {
+    "source": "c523b43ddf137327",
+    "name": "Vieta l'operatore void se non per scartare un valore",
+    "description": "Vieta l'operatore `void` se non per scartare un valore. Esegue la regola `@typescript-eslint/no-meaningless-void-operator` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-misused-new": {
+    "source": "a5e290334a1933a3",
+    "name": "Impone una definizione valida di new e constructor",
+    "description": "Impone una definizione valida di `new` e `constructor`. Esegue la regola `@typescript-eslint/no-misused-new` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-misused-promises": {
+    "source": "f5b7d08e0c3922f6",
+    "name": "Vieta le Promise nei punti non pensati per gestirle",
+    "description": "Vieta le Promise nei punti non pensati per gestirle. Esegue la regola `@typescript-eslint/no-misused-promises` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-misused-spread": {
+    "source": "77b03756a12ebe26",
+    "name": "Vieta l'operatore spread quando può causare un comportamento inatteso",
+    "description": "Vieta l'operatore spread quando può causare un comportamento inatteso. Esegue la regola `@typescript-eslint/no-misused-spread` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-mixed-enums": {
+    "source": "7cddd14175321020",
+    "name": "Vieta gli enum con membri sia numerici sia stringa",
+    "description": "Vieta gli enum con membri sia numerici sia stringa. Esegue la regola `@typescript-eslint/no-mixed-enums` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-namespace": {
+    "source": "c12861be11abb52d",
+    "name": "Vieta i namespace di TypeScript",
+    "description": "Vieta i namespace di TypeScript. Esegue la regola `@typescript-eslint/no-namespace` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-non-null-asserted-nullish-coalescing": {
+    "source": "c11f95815943d480",
+    "name": "Vieta le asserzioni non-null nell'operando sinistro dell'operatore di coalescenza dei valori nulli",
+    "description": "Vieta le asserzioni non-null nell'operando sinistro dell'operatore di coalescenza dei valori nulli. Esegue la regola `@typescript-eslint/no-non-null-asserted-nullish-coalescing` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-non-null-asserted-optional-chain": {
+    "source": "c587464399b62330",
+    "name": "Vieta le asserzioni non-null dopo una concatenazione opzionale",
+    "description": "Vieta le asserzioni non-null dopo una concatenazione opzionale. Esegue la regola `@typescript-eslint/no-non-null-asserted-optional-chain` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-non-null-assertion": {
+    "source": "bbac72da9119de04",
+    "name": "Vieta le asserzioni non-null con l'operatore postfisso !",
+    "description": "Vieta le asserzioni non-null con l'operatore postfisso `!`. Esegue la regola `@typescript-eslint/no-non-null-assertion` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-redundant-type-constituents": {
+    "source": "ae4529dbd1c28e71",
+    "name": "Vieta i membri di unioni e intersezioni che non fanno nulla o coprono le informazioni di tipo",
+    "description": "Vieta i membri di unioni e intersezioni che non fanno nulla o coprono le informazioni di tipo. Esegue la regola `@typescript-eslint/no-redundant-type-constituents` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-require-imports": {
+    "source": "5930f045ed883261",
+    "name": "Vieta di chiamare require()",
+    "description": "Vieta di chiamare `require()`. Esegue la regola `@typescript-eslint/no-require-imports` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-this-alias": {
+    "source": "b17a62099e826231",
+    "name": "Vieta di assegnare un alias a this",
+    "description": "Vieta di assegnare un alias a `this`. Esegue la regola `@typescript-eslint/no-this-alias` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-unnecessary-boolean-literal-compare": {
+    "source": "4f02c202a4581f8d",
+    "name": "Vieta i confronti di uguaglianza non necessari con letterali booleani",
+    "description": "Vieta i confronti di uguaglianza non necessari con letterali booleani. Esegue la regola `@typescript-eslint/no-unnecessary-boolean-literal-compare` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-condition": {
+    "source": "ca917c1be72ce194",
+    "name": "Vieta le condizioni il cui tipo è sempre vero o sempre falso",
+    "description": "Vieta le condizioni il cui tipo è sempre vero o sempre falso. Esegue la regola `@typescript-eslint/no-unnecessary-condition` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-template-expression": {
+    "source": "ef59968f2db0e720",
+    "name": "Vieta le espressioni template non necessarie",
+    "description": "Vieta le espressioni template non necessarie. Esegue la regola `@typescript-eslint/no-unnecessary-template-expression` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-type-arguments": {
+    "source": "0e1d4c37f608c582",
+    "name": "Vieta gli argomenti di tipo uguali al valore predefinito",
+    "description": "Vieta gli argomenti di tipo uguali al valore predefinito. Esegue la regola `@typescript-eslint/no-unnecessary-type-arguments` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-type-assertion": {
+    "source": "7682bde96253a4a9",
+    "name": "Vieta le asserzioni di tipo che non cambiano il tipo di un'espressione",
+    "description": "Vieta le asserzioni di tipo che non cambiano il tipo di un'espressione. Esegue la regola `@typescript-eslint/no-unnecessary-type-assertion` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-type-constraint": {
+    "source": "08f203d440b38e62",
+    "name": "Vieta i vincoli non necessari sui tipi generici",
+    "description": "Vieta i vincoli non necessari sui tipi generici. Esegue la regola `@typescript-eslint/no-unnecessary-type-constraint` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-unnecessary-type-conversion": {
+    "source": "846a6a2ec16be288",
+    "name": "Vieta le conversioni che non cambiano né il tipo né il valore dell'espressione",
+    "description": "Vieta le conversioni che non cambiano né il tipo né il valore dell'espressione. Esegue la regola `@typescript-eslint/no-unnecessary-type-conversion` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unnecessary-type-parameters": {
+    "source": "b4398231bc102332",
+    "name": "Vieta i parametri di tipo che non sono usati più volte",
+    "description": "Vieta i parametri di tipo che non sono usati più volte. Esegue la regola `@typescript-eslint/no-unnecessary-type-parameters` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-argument": {
+    "source": "a7ac7e64255e34ea",
+    "name": "Vieta di chiamare una funzione con un valore di tipo any",
+    "description": "Vieta di chiamare una funzione con un valore di tipo `any`. Esegue la regola `@typescript-eslint/no-unsafe-argument` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-assignment": {
+    "source": "916ca9a5306c7a18",
+    "name": "Vieta di assegnare un valore di tipo any a variabili e proprietà",
+    "description": "Vieta di assegnare un valore di tipo `any` a variabili e proprietà. Esegue la regola `@typescript-eslint/no-unsafe-assignment` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-call": {
+    "source": "5bff23876a541df5",
+    "name": "Vieta di chiamare un valore di tipo any",
+    "description": "Vieta di chiamare un valore di tipo `any`. Esegue la regola `@typescript-eslint/no-unsafe-call` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-class-instance-assignment": {
+    "source": "180e415761d78d65",
+    "name": "Vieta di assegnare valori che non sono istanze dove il tipo è un'istanza di classe",
+    "description": "Vieta di assegnare valori che non sono istanze dove il tipo è un'istanza di classe. Esegue la regola `@typescript-eslint/no-unsafe-class-instance-assignment` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-declaration-merging": {
+    "source": "c0df7c148a560150",
+    "name": "Vieta l'unione non sicura delle dichiarazioni",
+    "description": "Vieta l'unione non sicura delle dichiarazioni. Esegue la regola `@typescript-eslint/no-unsafe-declaration-merging` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-unsafe-enum-assignment": {
+    "source": "1adec8915a05faea",
+    "name": "Vieta di assegnare valori non enum dove il tipo è un enum",
+    "description": "Vieta di assegnare valori non enum dove il tipo è un enum. Esegue la regola `@typescript-eslint/no-unsafe-enum-assignment` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-enum-comparison": {
+    "source": "5f25be0e6ebf074c",
+    "name": "Vieta di confrontare un valore enum con un valore non enum",
+    "description": "Vieta di confrontare un valore enum con un valore non enum. Esegue la regola `@typescript-eslint/no-unsafe-enum-comparison` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-function-type": {
+    "source": "392e0e6e7a38a5f8",
+    "name": "Vieta il tipo predefinito non sicuro Function",
+    "description": "Vieta il tipo predefinito non sicuro Function. Esegue la regola `@typescript-eslint/no-unsafe-function-type` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-unsafe-member-access": {
+    "source": "20803b566943f377",
+    "name": "Vieta di accedere ai membri di un valore di tipo any",
+    "description": "Vieta di accedere ai membri di un valore di tipo `any`. Esegue la regola `@typescript-eslint/no-unsafe-member-access` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-return": {
+    "source": "de63c2969f5c478b",
+    "name": "Vieta di restituire da una funzione un valore di tipo any",
+    "description": "Vieta di restituire da una funzione un valore di tipo `any`. Esegue la regola `@typescript-eslint/no-unsafe-return` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unsafe-unary-minus": {
+    "source": "8ad4f31dbd6d70c4",
+    "name": "Richiede che la negazione unaria riceva un numero",
+    "description": "Richiede che la negazione unaria riceva un numero. Esegue la regola `@typescript-eslint/no-unsafe-unary-minus` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-unused-expressions": {
+    "source": "1bc05fcaf9e6bd41",
+    "name": "Vieta le espressioni non usate",
+    "description": "Vieta le espressioni non usate. Esegue la regola `@typescript-eslint/no-unused-expressions` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-unused-vars": {
+    "source": "d92b01138ce27f0d",
+    "name": "Vieta le variabili non usate",
+    "description": "Vieta le variabili non usate. Esegue la regola `@typescript-eslint/no-unused-vars` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-563. Si sovrappone a `typescript:unused-declaration`, quindi è disabilitata in modo predefinito; abilitala al posto di quella regola se preferisci l'implementazione di typescript-eslint."
+  },
+  "eslint:ts-no-useless-constructor": {
+    "source": "9d9591fe65620092",
+    "name": "Vieta i costruttori non necessari",
+    "description": "Vieta i costruttori non necessari. Esegue la regola `@typescript-eslint/no-useless-constructor` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-no-useless-default-assignment": {
+    "source": "de1e477da60d317e",
+    "name": "Vieta i valori predefiniti che non saranno mai usati",
+    "description": "Vieta i valori predefiniti che non saranno mai usati. Esegue la regola `@typescript-eslint/no-useless-default-assignment` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-no-wrapper-object-types": {
+    "source": "cfeb6b4d96121d5c",
+    "name": "Vieta le classi wrapper predefinite dei tipi primitivi, che creano confusione",
+    "description": "Vieta le classi wrapper predefinite dei tipi primitivi, che creano confusione. Esegue la regola `@typescript-eslint/no-wrapper-object-types` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-only-throw-error": {
+    "source": "913508f4b405bcc0",
+    "name": "Vieta di lanciare come eccezioni valori che non sono Error",
+    "description": "Vieta di lanciare come eccezioni valori che non sono `Error`. Esegue la regola `@typescript-eslint/only-throw-error` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-prefer-as-const": {
+    "source": "6f5204e23ec3b696",
+    "name": "Impone l'uso di as const al posto del tipo letterale",
+    "description": "Impone l'uso di `as const` al posto del tipo letterale. Esegue la regola `@typescript-eslint/prefer-as-const` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-prefer-literal-enum-member": {
+    "source": "68f556e823ac078f",
+    "name": "Richiede che tutti i membri degli enum siano valori letterali",
+    "description": "Richiede che tutti i membri degli enum siano valori letterali. Esegue la regola `@typescript-eslint/prefer-literal-enum-member` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-prefer-namespace-keyword": {
+    "source": "0cdac890abb2d71d",
+    "name": "Richiede la parola chiave namespace al posto di module per dichiarare moduli TypeScript personalizzati",
+    "description": "Richiede la parola chiave `namespace` al posto di `module` per dichiarare moduli TypeScript personalizzati. Esegue la regola `@typescript-eslint/prefer-namespace-keyword` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-prefer-promise-reject-errors": {
+    "source": "fe66ebcc8be58143",
+    "name": "Richiede oggetti Error come motivo del rifiuto delle Promise",
+    "description": "Richiede oggetti Error come motivo del rifiuto delle Promise. Esegue la regola `@typescript-eslint/prefer-promise-reject-errors` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-prefer-reduce-type-parameter": {
+    "source": "5a893c8a5df2164a",
+    "name": "Impone di usare il parametro di tipo nelle chiamate a Array#reduce al posto di un'asserzione di tipo",
+    "description": "Impone di usare il parametro di tipo nelle chiamate a `Array#reduce` al posto di un'asserzione di tipo. Esegue la regola `@typescript-eslint/prefer-reduce-type-parameter` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-prefer-return-this-type": {
+    "source": "2a7c09d9bb8327cf",
+    "name": "Impone di usare this quando si restituisce solo il tipo this",
+    "description": "Impone di usare `this` quando si restituisce solo il tipo `this`. Esegue la regola `@typescript-eslint/prefer-return-this-type` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-related-getter-setter-pairs": {
+    "source": "f93a88f829ac0177",
+    "name": "Impone che il tipo di get() sia assegnabile a quello del set() corrispondente",
+    "description": "Impone che il tipo di `get()` sia assegnabile a quello del `set()` corrispondente. Esegue la regola `@typescript-eslint/related-getter-setter-pairs` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-require-await": {
+    "source": "1c8bb2e809f69aa7",
+    "name": "Vieta le funzioni async che non restituiscono Promise e non hanno espressioni await",
+    "description": "Vieta le funzioni async che non restituiscono Promise e non hanno espressioni `await`. Esegue la regola `@typescript-eslint/require-await` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-restrict-plus-operands": {
+    "source": "1b4c0932cf678415",
+    "name": "Richiede che i due operandi dell'addizione siano dello stesso tipo: bigint, number o string",
+    "description": "Richiede che i due operandi dell'addizione siano dello stesso tipo: `bigint`, `number` o `string`. Esegue la regola `@typescript-eslint/restrict-plus-operands` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-restrict-template-expressions": {
+    "source": "0c273cf7f5ccd6d9",
+    "name": "Impone che le espressioni dei template literal siano di tipo string",
+    "description": "Impone che le espressioni dei template literal siano di tipo `string`. Esegue la regola `@typescript-eslint/restrict-template-expressions` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-return-await": {
+    "source": "70e0fdb63a0e96ef",
+    "name": "Impone un uso coerente di await sulle Promise restituite",
+    "description": "Impone un uso coerente di await sulle Promise restituite. Esegue la regola `@typescript-eslint/return-await` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-triple-slash-reference": {
+    "source": "033d45af66972884",
+    "name": "Vieta alcune direttive con tripla barra a favore delle dichiarazioni import in stile ES6",
+    "description": "Vieta alcune direttive con tripla barra a favore delle dichiarazioni import in stile ES6. Esegue la regola `@typescript-eslint/triple-slash-reference` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-unbound-method": {
+    "source": "e161f813058c162e",
+    "name": "Impone di chiamare i metodi non associati con l'ambito previsto",
+    "description": "Impone di chiamare i metodi non associati con l'ambito previsto. Esegue la regola `@typescript-eslint/unbound-method` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:ts-unified-signatures": {
+    "source": "914030f0f8252da6",
+    "name": "Vieta due overload che si potrebbero unire in uno con un'unione o un parametro facoltativo/rest",
+    "description": "Vieta due overload che si potrebbero unire in uno con un'unione o un parametro facoltativo/rest. Esegue la regola `@typescript-eslint/unified-signatures` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi."
+  },
+  "eslint:ts-use-unknown-in-catch-callback-variable": {
+    "source": "5ce4374a9d527d73",
+    "name": "Impone il tipo unknown per gli argomenti dei callback di rifiuto delle Promise",
+    "description": "Impone il tipo `unknown` per gli argomenti dei callback di rifiuto delle Promise. Esegue la regola `@typescript-eslint/use-unknown-in-catch-callback-variable` di typescript-eslint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto typescript-eslint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi.",
+    "exceptions": "Richiede le informazioni sui tipi: viene eseguita solo quando il progetto ha un tsconfig.json (o è abilitato `typeChecked`) e il file appartiene a un progetto TypeScript."
+  },
+  "eslint:use-isnan": {
+    "source": "f5453c1221d7f2cd",
+    "name": "Richiede di chiamare isNaN() per controllare NaN",
+    "description": "Richiede di chiamare `isNaN()` per controllare `NaN`. Esegue la regola `use-isnan` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-570. Quando questa regola è abilitata sostituisce `typescript:no-compare-nan`, che rileva lo stesso problema."
+  },
+  "eslint:valid-typeof": {
+    "source": "d3bd909e6d8205c8",
+    "name": "Impone di confrontare le espressioni typeof con stringhe valide",
+    "description": "Impone di confrontare le espressioni `typeof` con stringhe valide. Esegue la regola `valid-typeof` di ESLint senza modifiche.",
+    "rationale": "Questa regola è definita e mantenuta dal progetto ESLint, che documenta nella pagina collegata il problema rilevato, le opzioni e gli esempi. MITRE classifica la debolezza sottostante come CWE-570. Quando questa regola è abilitata sostituisce `typescript:valid-typeof`, che rileva lo stesso problema."
+  }
+}

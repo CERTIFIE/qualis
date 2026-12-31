@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "सभी",
+    "count": "{count} में से {shown} नियम",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "भाषा",
+    "search": "खोजें",
+    "severity": "गंभीरता",
+    "type": "प्रकार"
+  },
+  "code": {
+    "compliant": "अनुरूप",
+    "copy": "कॉपी करें",
+    "copyCode": "कोड कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "noncompliant": "अनुरूप नहीं"
+  },
+  "notice": {
+    "english": "अंग्रेज़ी पेज पढ़ें",
+    "missing": "इस पेज का अनुवाद अभी नहीं हुआ है: यह अंग्रेज़ी में दिखाया गया है।",
+    "outdated": "इस अनुवाद के बाद अंग्रेज़ी पेज बदल गया है।"
+  },
+  "page": {
+    "copyMarkdown": "MD कॉपी करें",
+    "menu": "दस्तावेज़ों का मेन्यू",
+    "next": "अगला",
+    "onThisPage": "इस पेज पर",
+    "pagination": "पेज नेविगेशन",
+    "previous": "पिछला",
+    "sectionLink": "इस अनुभाग का लिंक",
+    "stable": "स्थिर संस्करण के दस्तावेज़",
+    "version": "संस्करण {version}"
+  },
+  "site": {
+    "closeSearch": "खोज बंद करें",
+    "download": "डाउनलोड",
+    "home": "Qualis का मुखपृष्ठ",
+    "icons": "Lucide के आइकन (ISC)",
+    "language": "भाषा",
+    "main": "मुख्य",
+    "menu": "मेन्यू",
+    "noResults": "“{query}” के लिए कोई परिणाम नहीं",
+    "search": "खोजें",
+    "searchPages": "पेज और नियम खोजें",
+    "skip": "सीधे सामग्री पर जाएँ",
+    "source": "स्रोत देखें",
+    "sourceCode": "सोर्स कोड",
+    "theme": "थीम बदलें"
+  }
+}

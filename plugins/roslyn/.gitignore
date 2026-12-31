@@ -1,0 +1,7 @@
+.DS_Store
+dist/
+**/bin/
+**/obj/
+node_modules/
+*.tsbuildinfo
+TestResults/

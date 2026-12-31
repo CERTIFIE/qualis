@@ -1,0 +1,163 @@
+{
+  "gate": {
+    "above": "{subject} über dem Grenzwert",
+    "all.blockerIssues": {
+      "one": "{count} Blocker-Befund",
+      "other": "{count} Blocker-Befunde"
+    },
+    "all.bugs": {
+      "one": "{count} Bug",
+      "other": "{count} Bugs"
+    },
+    "all.codeSmells": {
+      "one": "{count} Code Smell",
+      "other": "{count} Code Smells"
+    },
+    "all.criticalIssues": {
+      "one": "{count} kritischer Befund",
+      "other": "{count} kritische Befunde"
+    },
+    "all.failedFiles": {
+      "one": "{count} nicht analysierte Datei",
+      "other": "{count} nicht analysierte Dateien"
+    },
+    "all.issues": {
+      "one": "{count} Befund",
+      "other": "{count} Befunde"
+    },
+    "all.majorIssues": {
+      "one": "{count} schwerer Befund",
+      "other": "{count} schwere Befunde"
+    },
+    "all.securityHotspots": {
+      "one": "{count} Sicherheits-Hotspot",
+      "other": "{count} Sicherheits-Hotspots"
+    },
+    "all.testFailures": {
+      "one": "{count} fehlgeschlagener Test",
+      "other": "{count} fehlgeschlagene Tests"
+    },
+    "all.uncheckedDependencies": {
+      "one": "{count} nicht geprüfte Abhängigkeit",
+      "other": "{count} nicht geprüfte Abhängigkeiten"
+    },
+    "all.vulnerabilities": {
+      "one": "{count} Schwachstelle",
+      "other": "{count} Schwachstellen"
+    },
+    "because": "{start}: {reasons}",
+    "below": "{subject} unter dem Grenzwert",
+    "conditionsFailed": {
+      "one": "{failed} von {count} Bedingung nicht erfüllt in <b>{gate}</b>",
+      "other": "{failed} von {count} Bedingungen nicht erfüllt in <b>{gate}</b>"
+    },
+    "count.failed": {
+      "one": "{count} nicht erfüllt",
+      "other": "{count} nicht erfüllt"
+    },
+    "count.no-data": {
+      "one": "{count} ohne Daten",
+      "other": "{count} ohne Daten"
+    },
+    "count.passed": {
+      "one": "{count} erfüllt",
+      "other": "{count} erfüllt"
+    },
+    "fails": "Quality Gate nicht bestanden",
+    "failsAbove": "nicht erfüllt über {limit}",
+    "failsBelow": "nicht erfüllt unter {limit}",
+    "itsFails": "Besteht sein Quality Gate nicht",
+    "itsPasses": "Besteht sein Quality Gate",
+    "limited": "{reason} (Grenzwert {limit})",
+    "measured": "{subject} {value} (Grenzwert {limit})",
+    "more": {
+      "one": "{count} weiterer",
+      "other": "{count} weitere"
+    },
+    "new.blockerIssues": {
+      "one": "{count} neuer Blocker-Befund",
+      "other": "{count} neue Blocker-Befunde"
+    },
+    "new.bugs": {
+      "one": "{count} neuer Bug",
+      "other": "{count} neue Bugs"
+    },
+    "new.codeSmells": {
+      "one": "{count} neuer Code Smell",
+      "other": "{count} neue Code Smells"
+    },
+    "new.criticalIssues": {
+      "one": "{count} neuer kritischer Befund",
+      "other": "{count} neue kritische Befunde"
+    },
+    "new.failedFiles": {
+      "one": "{count} neue nicht analysierte Datei",
+      "other": "{count} neue nicht analysierte Dateien"
+    },
+    "new.issues": {
+      "one": "{count} neuer Befund",
+      "other": "{count} neue Befunde"
+    },
+    "new.majorIssues": {
+      "one": "{count} neuer schwerer Befund",
+      "other": "{count} neue schwere Befunde"
+    },
+    "new.securityHotspots": {
+      "one": "{count} neuer Sicherheits-Hotspot",
+      "other": "{count} neue Sicherheits-Hotspots"
+    },
+    "new.testFailures": {
+      "one": "{count} neuer fehlgeschlagener Test",
+      "other": "{count} neue fehlgeschlagene Tests"
+    },
+    "new.uncheckedDependencies": {
+      "one": "{count} neue nicht geprüfte Abhängigkeit",
+      "other": "{count} neue nicht geprüfte Abhängigkeiten"
+    },
+    "new.vulnerabilities": {
+      "one": "{count} neue Schwachstelle",
+      "other": "{count} neue Schwachstellen"
+    },
+    "newKind.blockerIssues": "Neue Blocker-Befunde",
+    "newKind.bugs": "Neue Bugs",
+    "newKind.codeSmells": "Neue Code Smells",
+    "newKind.criticalIssues": "Neue kritische Befunde",
+    "newKind.failedFiles": "Neue nicht analysierte Dateien",
+    "newKind.issues": "Neue Befunde",
+    "newKind.majorIssues": "Neue schwere Befunde",
+    "newKind.securityHotspots": "Neue Sicherheits-Hotspots",
+    "newKind.testFailures": "Neue fehlgeschlagene Tests",
+    "newKind.uncheckedDependencies": "Neue nicht geprüfte Abhängigkeiten",
+    "newKind.vulnerabilities": "Neue Schwachstellen",
+    "noDataOf": "Keine Daten zu {sources}",
+    "notEvaluated": "nicht ausgewertet: {reason}",
+    "ofAll": "{reason} (alle)",
+    "ofNewCode": "{metric} im neuen Code",
+    "ofSome": "{reason} ({count})",
+    "or": "{first} oder {next}",
+    "source.blockerIssues": "Blocker-Befunden",
+    "source.branchCoverage": "Zweigabdeckung",
+    "source.bugs": "Bugs",
+    "source.codeSmells": "Code Smells",
+    "source.coverage": "Abdeckung",
+    "source.criticalIssues": "kritischen Befunden",
+    "source.debtRatio": "Schuldenquote",
+    "source.duplicatedLinesDensity": "doppelten Zeilen",
+    "source.failedFiles": "nicht analysierten Dateien",
+    "source.issues": "Befunden",
+    "source.lineCoverage": "Zeilenabdeckung",
+    "source.maintainabilityRating": "Wartbarkeitsbewertung",
+    "source.majorIssues": "schweren Befunden",
+    "source.reliabilityRating": "Zuverlässigkeitsbewertung",
+    "source.securityHotspots": "Sicherheits-Hotspots",
+    "source.securityRating": "Sicherheitsbewertung",
+    "source.technicalDebtMinutes": "technischer Schuld",
+    "source.test": "Tests",
+    "source.testFailures": "fehlgeschlagenen Tests",
+    "source.testSuccessDensity": "Testerfolg",
+    "source.uncheckedDependencies": "nicht geprüften Abhängigkeiten",
+    "source.vulnerabilities": "Schwachstellen",
+    "subtitle": "Nicht bestanden, sobald eine Bedingung nicht erfüllt ist; Bedingungen ohne Daten zählen nur mit onNoData: fail (oder --strict) als nicht erfüllt.",
+    "worseThan": "schlechter als {rating}"
+  }
+}

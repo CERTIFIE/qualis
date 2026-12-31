@@ -1,0 +1,27 @@
+{
+  "$schema": "https://certifie.github.io/qualis/schemas/config.schema.json",
+  "project": { "key": "qualis", "name": "Qualis" },
+  "layout": "project",
+  "exclude": ["**/test/fixtures/**"],
+  "rules": { "typescript:deprecated-api": { "exclude": ["plugins/eslint/src/rules.ts"] } },
+  "coverage": { "reports": ["coverage/lcov.info", "plugins/roslyn/dotnet/TestResults/coverage.opencover.*.xml"] },
+  "tests": { "reports": ["reports/junit.xml"] },
+  "newCode": { "reference": "auto" },
+  "qualityGate": {
+    "name": "Qualis Quality Gate",
+    "onNoData": "fail",
+    "conditions": [
+      { "metric": "issues", "scope": "new", "operator": "gt", "threshold": 0 },
+      { "metric": "securityHotspots", "scope": "new", "operator": "gt", "threshold": 0 },
+      { "metric": "coverage", "scope": "new", "operator": "lt", "threshold": 90 },
+      { "metric": "duplicatedLinesDensity", "scope": "new", "operator": "gt", "threshold": 3 },
+      { "metric": "bugs", "scope": "overall", "operator": "gt", "threshold": 0 },
+      { "metric": "vulnerabilities", "scope": "overall", "operator": "gt", "threshold": 0 },
+      { "metric": "securityHotspots", "scope": "overall", "operator": "gt", "threshold": 0 },
+      { "metric": "coverage", "scope": "overall", "operator": "lt", "threshold": 66 },
+      { "metric": "testFailures", "scope": "overall", "operator": "gt", "threshold": 0 },
+      { "metric": "failedFiles", "scope": "overall", "operator": "gt", "threshold": 0 }
+    ]
+  },
+  "output": { "dir": ".qualis", "formats": ["json", "sarif"] }
+}

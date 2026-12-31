@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Qualis.Roslyn.Tests/Qualis.Roslyn.Tests.csproj" />
+  <Project Path="Qualis.Roslyn/Qualis.Roslyn.csproj" />
+</Solution>

@@ -1,0 +1,4 @@
+{
+  "$schema": "https://certifie.github.io/qualis/schemas/config.schema.json",
+  "coverage": { "reports": ["coverage/lcov.info", "dotnet/TestResults/coverage.opencover.*.xml"] }
+}

@@ -1,0 +1,450 @@
+# Tests, packages, release and documentation of Qualis.
+#
+#   tag vX.Y.Z          official release: version from the tag, npm tag "latest" (npmjs and GitHub Packages),
+#                       image tag "latest", documentation at the root of GitHub Pages. The tagged commit must be on main.
+#   tag vX.Y.Z-beta.N   prerelease (any suffix after "-", e.g. -rc.1): npm tag "beta", image tag "beta",
+#                       documentation under /beta/ on GitHub Pages.
+#   branches, pull requests
+#                       tests, plus a dry run of the packages, the documentation and the image: nothing is published.
+#
+# To release: git tag v0.2.0 && git push origin v0.2.0 (or create the release tag from the GitHub Releases page).
+name: pipeline
+
+on:
+  push:
+    branches: [master, main, beta]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  # A release must not be interrupted halfway; pull requests only keep the latest run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  DOTNET_VERSION: "10.0.x"
+  # The .NET helper of the Roslyn rule pack is built once and shipped in @qualis/plugin-roslyn.
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # the new-code tests use git history
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      # The lint (oxlint.config.ts) and the formatting (oxfmt.config.ts).
+      - run: pnpm lint
+      - run: pnpm exec oxfmt --check "**/*.{ts,tsx,mjs,js}"
+      - run: pnpm build
+      # The tests with coverage: below the thresholds of vitest.config.ts the build fails.
+      - run: pnpm exec vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
+      - run: pnpm test:dotnet
+      # Known vulnerabilities of the dependencies (high and critical fail the build): production and development.
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm audit --audit-level high
+      # The quality gate of qualis.config.json: failing it fails the build. --trust reads oxlint.config.ts and builds the
+      # C# project, which every rule needs. A pull request from a fork, or whose repository is not known, goes without.
+      - name: Qualis on Qualis
+        env:
+          TRUSTED: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$TRUSTED" = "true" ]; then
+            node packages/cli/dist/bin.js analyze --trust
+          else
+            echo "::warning title=Partial analysis::Pull request from a fork: Qualis ran without --trust, so the rules that Oxlint also has and the Roslyn rules were not checked. A passed quality gate covers only the other rules."
+            node packages/cli/dist/bin.js analyze
+          fi
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qualis-report
+          path: |
+            .qualis/report.json
+            .qualis/report.sarif
+            coverage/lcov.info
+          if-no-files-found: ignore
+
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.version.outputs.channel }}
+      docs-channel: ${{ steps.channel.outputs.channel }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      publish: ${{ steps.publish.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # to check that a stable tag is on the default branch
+      - id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            node scripts/release/version.mjs --tag "$GITHUB_REF_NAME"
+          else
+            node scripts/release/version.mjs
+          fi
+      - id: channel
+        env:
+          CHANNEL: ${{ steps.version.outputs.channel }}
+        run: |
+          # Documentation of a build that is not a release: no download links, "development" label.
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then echo "channel=$CHANNEL"; else echo "channel=dev"; fi >> "$GITHUB_OUTPUT"
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then
+            echo "::notice::Not a tag: dry run, nothing is published. To release, push a tag vX.Y.Z."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ "$PRERELEASE" != "true" ] && ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$DEFAULT_BRANCH"; then
+            echo "::error::$TAG is an official release but its commit is not on $DEFAULT_BRANCH: tag a commit of $DEFAULT_BRANCH, or use a prerelease tag (vX.Y.Z-beta.N)."
+            exit 1
+          elif gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists: nothing is published. Push a new tag to release."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: Packages and documentation
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: pnpm install --frozen-lockfile
+      - name: Set version ${{ needs.version.outputs.version }}
+        run: node scripts/release/version.mjs --tag "${{ needs.version.outputs.tag }}" --apply
+      - run: pnpm build
+      - name: Documentation
+        env:
+          QUALIS_CHANNEL: ${{ needs.version.outputs.docs-channel }}
+          QUALIS_SOURCE_REF: ${{ github.sha }}
+        run: pnpm --filter @qualis/docs build
+      - name: Web UI
+        run: pnpm --filter @qualis/ui build
+      - name: Pack
+        run: node scripts/release/pack.mjs --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: docs/site/
+          if-no-files-found: error
+
+  image:
+    name: Web UI image
+    needs: [version, build]
+    # Built on pull requests to check the Dockerfile, pushed only with a release.
+    if: github.event_name == 'pull_request' || needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Set version ${{ needs.version.outputs.version }}
+        run: node scripts/release/version.mjs --tag "${{ needs.version.outputs.tag }}" --apply
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: docs/site
+      - id: meta
+        env:
+          CHANNEL: ${{ needs.version.outputs.channel }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-ui"
+          if [ "$CHANNEL" = "beta" ]; then moving=beta; else moving=latest; fi
+          echo "tags=$image:$VERSION,$image:$moving" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - if: needs.version.outputs.publish == 'true'
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        env:
+          # No build record artifact in the run: only the release, the site and the Pages artifact.
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: .
+          file: packages/ui/Dockerfile
+          # Nothing runs emulated: see the Dockerfile.
+          platforms: linux/amd64,linux/arm64
+          push: ${{ needs.version.outputs.publish == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.version.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.title=Qualis web UI
+            org.opencontainers.image.licenses=Apache-2.0
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  npm:
+    name: GitHub Packages (npm)
+    needs: [version, test, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: https://npm.pkg.github.com
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          NPM_TAG: ${{ needs.version.outputs.channel == 'beta' && 'beta' || 'latest' }}
+          # The tarballs name no registry: GitHub Packages here, npmjs in the npmjs job.
+          npm_config_registry: https://npm.pkg.github.com
+        run: |
+          for tgz in release/npm/*.tgz; do
+            id=$(tar -xzOf "$tgz" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); `${p.name}@${p.version}`')
+            # A re-run after a partial failure skips the versions already published.
+            if npm view "$id" version > /dev/null 2>&1; then
+              echo "$id already published"
+            else
+              echo "Publishing $id ($NPM_TAG)"
+              npm publish "$tgz" --tag "$NPM_TAG"
+            fi
+          done
+
+  # npmjs (registry.npmjs.org), so that `npm install --global @certifie/qualis` needs no .npmrc and no token. Same tarballs as
+  # GitHub Packages, plus the CLI under the unscoped name "qualis". Two ways to authenticate:
+  #   - secret NPM_TOKEN: a granular access token of the npm account that owns the scope, with read and write
+  #     access to its packages ("Bypass 2FA" enabled). Needed for the first publication of each package.
+  #   - trusted publishing (OIDC), once each package on npmjs trusts this repository and pipeline.yml: set the
+  #     repository variable NPMJS_TRUSTED_PUBLISHING to "true" and remove the secret.
+  # With neither, the job only prints a notice: the release goes on without npmjs.
+  npmjs:
+    name: npmjs
+    needs: [version, test, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # provenance statements and trusted publishing
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - id: auth
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TRUSTED: ${{ vars.NPMJS_TRUSTED_PUBLISHING }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "mode=token" >> "$GITHUB_OUTPUT"
+          elif [ "$TRUSTED" = "true" ]; then
+            echo "mode=oidc" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::npmjs skipped: set the NPM_TOKEN secret (or the NPMJS_TRUSTED_PUBLISHING variable) to publish there."
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.auth.outputs.mode != 'none'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - if: steps.auth.outputs.mode != 'none'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node.js 22 ships npm 10. An exact version: this job can publish.
+      - if: steps.auth.outputs.mode != 'none'
+        run: npm install --global npm@11.21.3
+      - id: publish
+        if: steps.auth.outputs.mode != 'none'
+        env:
+          # Empty in OIDC mode: npm then exchanges the workflow's identity for a short-lived token.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TAG: ${{ needs.version.outputs.channel == 'beta' && 'beta' || 'latest' }}
+        run: |
+          # Dependencies first, so that a package is never published before the packages it needs.
+          declare -A seen
+          for tgz in release/npm/*-qualis-schema-*.tgz release/npm/*-qualis-plugin-api-*.tgz release/npm/*-qualis-core-*.tgz \
+                     release/npm/*-qualis-plugin-*.tgz release/npm/*.tgz release/npmjs/*.tgz; do
+            [ -f "$tgz" ] && [ -z "${seen[$tgz]:-}" ] || continue
+            seen[$tgz]=1
+            id=$(tar -xzOf "$tgz" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0, "utf8")); `${p.name}@${p.version}`')
+            # A re-run after a partial failure skips the versions already published.
+            if npm view "$id" version --registry https://registry.npmjs.org > /dev/null 2>&1; then
+              echo "$id already published"
+            else
+              echo "Publishing $id ($NPM_TAG)"
+              npm publish "$tgz" --registry https://registry.npmjs.org --tag "$NPM_TAG" --access public --provenance
+            fi
+          done
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: GitHub Release
+    needs: [version, test, build, image, npm, npmjs]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Create ${{ needs.version.outputs.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.version }}
+          CHANNEL: ${{ needs.version.outputs.channel }}
+          NPMJS: ${{ needs.npmjs.outputs.published }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "$CHANNEL" = "beta" ]; then
+            flags=(--prerelease --latest=false)
+            docs="https://$owner.github.io/$repo/beta/"
+            npmtag="@beta"
+            title="Qualis $VERSION (beta)"
+          else
+            flags=(--latest)
+            docs="https://$owner.github.io/$repo/"
+            npmtag=""
+            title="Qualis $VERSION"
+          fi
+          if [ "$NPMJS" = "true" ]; then
+            npmjs="- npm: \`npm install --global @$owner/qualis$npmtag\` ([npmjs](https://www.npmjs.com/package/@$owner/qualis)), or \`npm install --save-dev @$owner/qualis$npmtag\` in a project."
+          else
+            npmjs=""
+          fi
+          cat > notes.md <<EOF
+          ## Download
+
+          $npmjs
+          - \`qualis-$VERSION.tar.gz\` (macOS, Linux) or \`qualis-$VERSION.zip\` (Windows): the \`qualis\` command with all its dependencies. Requires Node.js 20.19+; .NET SDK 10 enables the Roslyn rule pack.
+          - npm packages on GitHub Packages: \`npm install --save-dev @$owner/qualis$npmtag\` (registry \`https://npm.pkg.github.com\`, see the [installation guide](${docs}installation.html)).
+          - Web UI: \`npm install --global @$owner/qualis-ui$npmtag\`, then \`qualis-ui start\` in an analyzed repository; or the image \`docker pull ghcr.io/${GITHUB_REPOSITORY,,}-ui:$VERSION\`
+          - Documentation: $docs
+          - Checksums: \`SHA256SUMS.txt\`
+
+          EOF
+          gh release create "$TAG" release/assets/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$title" \
+            --notes-file notes.md \
+            --generate-notes \
+            "${flags[@]}"
+
+  pages-build:
+    name: GitHub Pages (site)
+    needs: [version, test, build, release]
+    # Only for a release tag: the published documentation always matches a published version. Also when the release
+    # already existed (re-run of a tag), so that the documentation can be deployed again.
+    if: >-
+      always() && github.ref_type == 'tag'
+      && needs.test.result == 'success' && needs.build.result == 'success' && needs.version.result == 'success'
+      && (needs.release.result == 'success' || needs.version.outputs.publish != 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: current
+      - name: Compose stable (root) and beta (/beta/) documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ needs.version.outputs.channel }}
+        run: |
+          # The web UI copy of the pages is not part of the static site.
+          rm -rf current/app
+          mkdir -p site
+          # Documentation of the other channel, from its latest release.
+          fetch() { # $1 = prerelease true|false, $2 = target folder
+            tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isPrerelease,isDraft \
+              --jq "[.[] | select(.isDraft | not) | select(.isPrerelease == $1)][0].tagName // empty")
+            [ -n "$tag" ] || return 1
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'qualis-docs-*.zip' --dir "dl-$1" || return 1
+            mkdir -p "$2" && unzip -q -o dl-$1/qualis-docs-*.zip -d "$2"
+            echo "Documentation of $tag -> $2"
+          }
+          if [ "$CHANNEL" = "beta" ]; then
+            cp -R current site/beta
+            # No official release yet: the beta documentation is also shown at the root.
+            fetch false site || cp -R current/. site/
+          else
+            cp -R current/. site/
+            fetch true site/beta || true
+          fi
+          touch site/.nojekyll
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  # Deployed by its own job, as in GitHub's Pages starter workflows: deploy-pages looks up the "github-pages"
+  # artifact of the run, which may not be listed yet when it runs in the same job right after the upload.
+  pages:
+    name: GitHub Pages
+    needs: pages-build
+    # Without always() the job inherits the skip of release (re-run of an existing release), even when the site was built.
+    if: always() && needs.pages-build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

@@ -1,0 +1,217 @@
+{
+  "gate": {
+    "above": "{subject}: выше предела",
+    "all.blockerIssues": {
+      "one": "{count} блокирующее замечание",
+      "few": "{count} блокирующих замечания",
+      "many": "{count} блокирующих замечаний",
+      "other": "{count} блокирующих замечания"
+    },
+    "all.bugs": {
+      "one": "{count} ошибка",
+      "few": "{count} ошибки",
+      "many": "{count} ошибок",
+      "other": "{count} ошибки"
+    },
+    "all.codeSmells": {
+      "one": "{count} запах кода",
+      "few": "{count} запаха кода",
+      "many": "{count} запахов кода",
+      "other": "{count} запаха кода"
+    },
+    "all.criticalIssues": {
+      "one": "{count} критическое замечание",
+      "few": "{count} критических замечания",
+      "many": "{count} критических замечаний",
+      "other": "{count} критических замечания"
+    },
+    "all.failedFiles": {
+      "one": "{count} файл не проанализирован",
+      "few": "{count} файла не проанализированы",
+      "many": "{count} файлов не проанализировано",
+      "other": "{count} файла не проанализированы"
+    },
+    "all.issues": {
+      "one": "{count} замечание",
+      "few": "{count} замечания",
+      "many": "{count} замечаний",
+      "other": "{count} замечания"
+    },
+    "all.majorIssues": {
+      "one": "{count} серьёзное замечание",
+      "few": "{count} серьёзных замечания",
+      "many": "{count} серьёзных замечаний",
+      "other": "{count} серьёзных замечания"
+    },
+    "all.securityHotspots": {
+      "one": "{count} хотспот безопасности",
+      "few": "{count} хотспота безопасности",
+      "many": "{count} хотспотов безопасности",
+      "other": "{count} хотспота безопасности"
+    },
+    "all.testFailures": {
+      "one": "{count} упавший тест",
+      "few": "{count} упавших теста",
+      "many": "{count} упавших тестов",
+      "other": "{count} упавших теста"
+    },
+    "all.uncheckedDependencies": {
+      "one": "{count} зависимость не проверена",
+      "few": "{count} зависимости не проверены",
+      "many": "{count} зависимостей не проверено",
+      "other": "{count} зависимости не проверены"
+    },
+    "all.vulnerabilities": {
+      "one": "{count} уязвимость",
+      "few": "{count} уязвимости",
+      "many": "{count} уязвимостей",
+      "other": "{count} уязвимости"
+    },
+    "because": "{start}: {reasons}",
+    "below": "{subject}: ниже предела",
+    "conditionsFailed": {
+      "one": "<b>{gate}</b>: не выполнено {failed} из {count} условия",
+      "few": "<b>{gate}</b>: не выполнено {failed} из {count} условий",
+      "many": "<b>{gate}</b>: не выполнено {failed} из {count} условий",
+      "other": "<b>{gate}</b>: не выполнено {failed} из {count} условий"
+    },
+    "count.failed": {
+      "one": "{count} не выполнено",
+      "few": "{count} не выполнены",
+      "many": "{count} не выполнено",
+      "other": "{count} не выполнены"
+    },
+    "count.no-data": {
+      "one": "{count} без данных",
+      "few": "{count} без данных",
+      "many": "{count} без данных",
+      "other": "{count} без данных"
+    },
+    "count.passed": {
+      "one": "{count} выполнено",
+      "few": "{count} выполнены",
+      "many": "{count} выполнено",
+      "other": "{count} выполнены"
+    },
+    "fails": "Порог качества не пройден",
+    "failsAbove": "не выполняется выше {limit}",
+    "failsBelow": "не выполняется ниже {limit}",
+    "itsFails": "Его порог качества не пройден",
+    "itsPasses": "Его порог качества пройден",
+    "limited": "{reason} (предел {limit})",
+    "measured": "{subject} {value} (предел {limit})",
+    "more": {
+      "one": "ещё {count}",
+      "few": "ещё {count}",
+      "many": "ещё {count}",
+      "other": "ещё {count}"
+    },
+    "new.blockerIssues": {
+      "one": "{count} новое блокирующее замечание",
+      "few": "{count} новых блокирующих замечания",
+      "many": "{count} новых блокирующих замечаний",
+      "other": "{count} новых блокирующих замечания"
+    },
+    "new.bugs": {
+      "one": "{count} новая ошибка",
+      "few": "{count} новые ошибки",
+      "many": "{count} новых ошибок",
+      "other": "{count} новые ошибки"
+    },
+    "new.codeSmells": {
+      "one": "{count} новый запах кода",
+      "few": "{count} новых запаха кода",
+      "many": "{count} новых запахов кода",
+      "other": "{count} новых запаха кода"
+    },
+    "new.criticalIssues": {
+      "one": "{count} новое критическое замечание",
+      "few": "{count} новых критических замечания",
+      "many": "{count} новых критических замечаний",
+      "other": "{count} новых критических замечания"
+    },
+    "new.failedFiles": {
+      "one": "{count} новый файл не проанализирован",
+      "few": "{count} новых файла не проанализированы",
+      "many": "{count} новых файлов не проанализировано",
+      "other": "{count} новых файла не проанализированы"
+    },
+    "new.issues": {
+      "one": "{count} новое замечание",
+      "few": "{count} новых замечания",
+      "many": "{count} новых замечаний",
+      "other": "{count} новых замечания"
+    },
+    "new.majorIssues": {
+      "one": "{count} новое серьёзное замечание",
+      "few": "{count} новых серьёзных замечания",
+      "many": "{count} новых серьёзных замечаний",
+      "other": "{count} новых серьёзных замечания"
+    },
+    "new.securityHotspots": {
+      "one": "{count} новый хотспот безопасности",
+      "few": "{count} новых хотспота безопасности",
+      "many": "{count} новых хотспотов безопасности",
+      "other": "{count} новых хотспота безопасности"
+    },
+    "new.testFailures": {
+      "one": "{count} новый упавший тест",
+      "few": "{count} новых упавших теста",
+      "many": "{count} новых упавших тестов",
+      "other": "{count} новых упавших теста"
+    },
+    "new.uncheckedDependencies": {
+      "one": "{count} новая зависимость не проверена",
+      "few": "{count} новые зависимости не проверены",
+      "many": "{count} новых зависимостей не проверено",
+      "other": "{count} новые зависимости не проверены"
+    },
+    "new.vulnerabilities": {
+      "one": "{count} новая уязвимость",
+      "few": "{count} новые уязвимости",
+      "many": "{count} новых уязвимостей",
+      "other": "{count} новые уязвимости"
+    },
+    "newKind.blockerIssues": "Новые блокирующие замечания",
+    "newKind.bugs": "Новые ошибки",
+    "newKind.codeSmells": "Новые запахи кода",
+    "newKind.criticalIssues": "Новые критические замечания",
+    "newKind.failedFiles": "Новые не проанализированные файлы",
+    "newKind.issues": "Новые замечания",
+    "newKind.majorIssues": "Новые серьёзные замечания",
+    "newKind.securityHotspots": "Новые хотспоты безопасности",
+    "newKind.testFailures": "Новые упавшие тесты",
+    "newKind.uncheckedDependencies": "Новые не проверенные зависимости",
+    "newKind.vulnerabilities": "Новые уязвимости",
+    "noDataOf": "Нет данных: {sources}",
+    "notEvaluated": "не проверено: {reason}",
+    "ofAll": "{reason} (все)",
+    "ofNewCode": "{metric} в новом коде",
+    "ofSome": "{reason} ({count})",
+    "or": "{first} или {next}",
+    "source.blockerIssues": "блокирующие замечания",
+    "source.branchCoverage": "покрытие ветвей",
+    "source.bugs": "ошибки",
+    "source.codeSmells": "запахи кода",
+    "source.coverage": "покрытие",
+    "source.criticalIssues": "критические замечания",
+    "source.debtRatio": "доля долга",
+    "source.duplicatedLinesDensity": "дублированные строки",
+    "source.failedFiles": "не проанализированные файлы",
+    "source.issues": "замечания",
+    "source.lineCoverage": "покрытие строк",
+    "source.maintainabilityRating": "оценка сопровождаемости",
+    "source.majorIssues": "серьёзные замечания",
+    "source.reliabilityRating": "оценка надёжности",
+    "source.securityHotspots": "хотспоты безопасности",
+    "source.securityRating": "оценка безопасности",
+    "source.technicalDebtMinutes": "технический долг",
+    "source.test": "тесты",
+    "source.testFailures": "упавшие тесты",
+    "source.testSuccessDensity": "успешность тестов",
+    "source.uncheckedDependencies": "не проверенные зависимости",
+    "source.vulnerabilities": "уязвимости",
+    "subtitle": "Не пройден, если не выполнено хотя бы одно условие; условия без данных считаются невыполненными только с onNoData: fail (или --strict).",
+    "worseThan": "хуже {rating}"
+  }
+}

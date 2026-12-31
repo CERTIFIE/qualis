@@ -1,0 +1,23 @@
+// Generated from the JSON Schemas of schemas/ by scripts/generate-types.ts: do not edit, run `pnpm --filter @qualis/schema generate`.
+export type GateMetric =
+  | "reliabilityRating"
+  | "securityRating"
+  | "maintainabilityRating"
+  | "issues"
+  | "blockerIssues"
+  | "criticalIssues"
+  | "majorIssues"
+  | "bugs"
+  | "vulnerabilities"
+  | "securityHotspots"
+  | "codeSmells"
+  | "technicalDebtMinutes"
+  | "debtRatio"
+  | "coverage"
+  | "lineCoverage"
+  | "branchCoverage"
+  | "duplicatedLinesDensity"
+  | "testFailures"
+  | "testSuccessDensity"
+  | "failedFiles"
+  | "uncheckedDependencies";

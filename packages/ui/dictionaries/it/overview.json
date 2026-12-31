@@ -1,0 +1,327 @@
+{
+  "advisory": {
+    "critical": "Critica",
+    "high": "Alta",
+    "low": "Bassa",
+    "malicious": "Malevolo",
+    "medium": "Media",
+    "unknown": "Gravità sconosciuta"
+  },
+  "analysis": {
+    "diagnostics": "Diagnostica",
+    "from": "da {sources}",
+    "languages": "Linguaggi · righe di codice",
+    "linesByLanguage": "Righe di codice per linguaggio",
+    "moreMessages": {
+      "one": "…e un altro",
+      "other": "…e altri {count}"
+    },
+    "noMessages": "Nessuna",
+    "notMeasured": "non compreso nelle misure sopra",
+    "plugins": "Plugin",
+    "schema": "Avviata",
+    "started": "Schema del report",
+    "testCode": "Codice di test"
+  },
+  "complexity": {
+    "averageIndex": "Indice di manutenibilità · media {average}",
+    "byComplexity": "Funzioni per complessità",
+    "byCyclomatic": "Funzioni per complessità ciclomatica",
+    "byIndex": "Funzioni per indice di manutenibilità",
+    "cognitive": "Cognitiva",
+    "comments": "commenti {density}",
+    "cyclomatic": "Ciclomatica",
+    "density": "{density} / 1k LOC · media {average}",
+    "high": "Alta",
+    "low": "Bassa",
+    "lowestIndex": "MI più basso",
+    "max": "max {max} in una funzione",
+    "moderate": "Moderata",
+    "noHalstead": "Nessun dato di Halstead",
+    "noHalsteadHint": "Nessun plugin ha fornito i conteggi di Halstead.",
+    "title": "Dimensione e complessità",
+    "veryHigh": "Molto alta"
+  },
+  "coverage": {
+    "addReports": "Aggiungi <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover o Go) o <code>--coverage</code> all'analisi.",
+    "branch": "rami {coverage}",
+    "combined": "combinata",
+    "conditions": {
+      "one": "{covered} condizioni su {count}",
+      "other": "{covered} condizioni su {count}"
+    },
+    "gate": "gate {target}",
+    "line": "righe {coverage}",
+    "lines": {
+      "one": "{covered} righe su {count} · {uncovered} non coperte",
+      "other": "{covered} righe su {count} · {uncovered} non coperte"
+    },
+    "newLines": "Righe nuove note ai report di copertura",
+    "noBranches": "nessun dato sui rami",
+    "noData": "Nessun dato di copertura",
+    "noReport": "Nessun report di copertura",
+    "noneOnNew": "Nessuna copertura sul codice nuovo",
+    "noneOnNewHint": "I report di copertura non citano nessuna delle righe nuove.",
+    "onNew": "Copertura sul codice nuovo",
+    "parts": "righe {line} · rami {branch}",
+    "points": "{value} pt",
+    "short": "copertura",
+    "spoken": "Copertura {coverage}.",
+    "spokenTarget": "Copertura {coverage}, obiettivo del quality gate {target}.",
+    "target": "obiettivo {target}",
+    "unreported": {
+      "one": "<b>{count} file</b> non è in nessun report di copertura e conta come non coperto (<code>coverage.missingFiles</code>).",
+      "other": "<b>{count} file</b> non sono in nessun report di copertura e contano come non coperti (<code>coverage.missingFiles</code>)."
+    },
+    "value": "Copertura {coverage}"
+  },
+  "debt": {
+    "above": "{rating} oltre {limit}",
+    "onBands": "Rapporto del debito {ratio} sulle fasce da A a E",
+    "over": {
+      "one": "{minutes} min su {count} riga di codice",
+      "other": "{minutes} min su {count} righe di codice"
+    },
+    "ratio": "rapporto del debito {ratio}",
+    "spoken": "Rapporto del debito {ratio}, valutazione {rating}. Fasce: {bands}.",
+    "subtitle": "Impegno per correggere i code smell",
+    "upTo": "{rating} fino a {limit}"
+  },
+  "dependencies": {
+    "accepted": "Accettata: {reason}",
+    "acceptedUntil": "Accettata: {reason} (fino al {date})",
+    "affected": "versioni colpite {versions}",
+    "checked": {
+      "one": "{count} pacchetto controllato",
+      "other": "{count} pacchetti controllati"
+    },
+    "checkedOf": "{checked} pacchetti controllati su {total}",
+    "confirmed": {
+      "one": "{count} CVE confermata",
+      "other": "{count} CVE confermate"
+    },
+    "confirmedOf": "{checked} CVE confermate su {total}",
+    "disabled": "Questa analisi non ha controllato le dipendenze (disattivate con <code>dependencies.enabled: false</code> o <code>--no-dependencies</code>).",
+    "fixedIn": "Corretta in",
+    "fromCache": "{count} dalla cache",
+    "inFile": "in <file>{path}</file> · <link>mostra tutte</link>",
+    "known": {
+      "one": "{count} vulnerabilità nota",
+      "other": "{count} vulnerabilità note"
+    },
+    "manifestCount": {
+      "one": "{count} manifesto",
+      "other": "{count} manifesti"
+    },
+    "manifests": "Manifesti",
+    "merged": "Unite tra le fonti per id CVE, GHSA e OSV",
+    "noFix": "nessuna correzione",
+    "noManifests": "nessuno trovato",
+    "none": "Nessuna vulnerabilità nota",
+    "noneInChecked": "Nessuna vulnerabilità nota in ciò che è stato possibile controllare",
+    "noneOf": {
+      "one": "La sola versione di pacchetto non ha vulnerabilità pubblicate.",
+      "other": "Nessuna delle {count} versioni dei pacchetti ha una vulnerabilità pubblicata."
+    },
+    "notRun": "Controllo delle dipendenze non eseguito",
+    "off": "disattivata",
+    "package": "Pacchetto",
+    "packages": {
+      "one": "{count} versione di pacchetto",
+      "other": "{count} versioni di pacchetti"
+    },
+    "read": "{packages} da {manifests}",
+    "someUnreachable": "Alcune fonti non erano raggiungibili: vedi sopra.",
+    "sources": "Fonti degli avvisi",
+    "sourcesColumn": "Fonti",
+    "staleSince": "risposte in cache del {date}",
+    "unknownFix": "sconosciuta",
+    "unreachable": "non raggiungibile",
+    "vulnerability": "Vulnerabilità"
+  },
+  "duplications": {
+    "allLines": "Righe duplicate sul totale delle righe",
+    "duplicated": "duplicate",
+    "newLines": "Righe nuove in blocchi duplicati",
+    "none": "Nessun blocco duplicato",
+    "off": "La ricerca delle duplicazioni è disattivata",
+    "offHint": "La configurazione imposta <code>duplication.enabled</code> a false, quindi questa analisi non ha cercato blocchi duplicati. Rimuovila per misurarli.",
+    "searched": {
+      "one": "Nessun blocco di almeno {tokens} token e {lines} righe si ripete nel {count} file sorgente ({size}). I blocchi più piccoli contano con un <code>duplication.minTokens</code> più basso.",
+      "other": "Nessun blocco di almeno {tokens} token e {lines} righe si ripete nei {count} file sorgente ({size}). I blocchi più piccoli contano con un <code>duplication.minTokens</code> più basso."
+    },
+    "searchedWithoutTests": {
+      "one": "Nessun blocco di almeno {tokens} token e {lines} righe si ripete nel {count} file sorgente ({size}); {tests}. I blocchi più piccoli contano con un <code>duplication.minTokens</code> più basso.",
+      "other": "Nessun blocco di almeno {tokens} token e {lines} righe si ripete nei {count} file sorgente ({size}); {tests}. I blocchi più piccoli contano con un <code>duplication.minTokens</code> più basso."
+    },
+    "testsLeftOut": {
+      "one": "{count} file di test non è confrontato",
+      "other": "{count} file di test non sono confrontati"
+    },
+    "value": "Righe duplicate {density}"
+  },
+  "history": {
+    "activity": "Attività",
+    "coverage": "Copertura",
+    "debt": "Debito tecnico",
+    "gateFailed": "gate non superato",
+    "gatePassed": "gate superato",
+    "isLatest": "ultima",
+    "isPast": "precedente",
+    "issues": "Segnalazioni",
+    "last": {
+      "one": "Ultima analisi; il punto indica questa",
+      "other": "Ultime {count} analisi; il punto indica questa"
+    },
+    "loc": "Righe di codice",
+    "metric": "Metrica della cronologia",
+    "one": "Una sola analisi finora",
+    "oneHint": "Il grafico della cronologia compare con il secondo report di questo progetto. Ogni <code>report.json</code> nella cartella del progetto è un punto.",
+    "overTime": "Analisi di questo progetto nel tempo",
+    "table": "Vedi come tabella",
+    "thisAnalysis": "Questa analisi"
+  },
+  "hotspots": {
+    "metric": "Metrica degli hotspot",
+    "none": "Nessun dato sulle funzioni",
+    "noneHint": "Nessun plugin ha riportato misure per funzione.",
+    "subtitle": "Funzioni da guardare per prime",
+    "title": "Hotspot"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run non ha scritto alcun report di copertura",
+    "coverage.no-match": "Nessun report di copertura trovato",
+    "coverage.no-test-code": "Nessun test in questo progetto",
+    "coverage.none": "Nessun report di copertura",
+    "coverage.not-configured": "Nessun report di copertura configurato",
+    "coverage.not-trusted": "Test non eseguiti: il progetto non è attendibile",
+    "coverage.unmatched-files": "I report di copertura non citano alcun file analizzato",
+    "coverageShort": "nessun report di copertura",
+    "data": "nessun dato",
+    "newCode": "nessun codice nuovo in questa analisi",
+    "tests.command-failed": "tests.run non ha scritto alcun report dei test",
+    "tests.no-match": "Nessun report dei test trovato",
+    "tests.no-test-code": "Nessun test in questo progetto",
+    "tests.none": "Nessun report dei test in questa analisi",
+    "tests.not-configured": "Nessun report dei test configurato",
+    "tests.not-trusted": "Test non eseguiti: il progetto non è attendibile",
+    "tests.unmatched-files": "I report dei test non citano alcun file analizzato",
+    "testsShort": "nessun report dei test"
+  },
+  "overview": {
+    "alsoToLookAt": "Da guardare anche",
+    "bySeverity": "Per gravità",
+    "byType": "Per tipo",
+    "changedSince": {
+      "one": "{count} riga modificata rispetto a <code>{reference}</code> · base comune <code>{revision}</code>",
+      "other": "{count} righe modificate rispetto a <code>{reference}</code> · base comune <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "one": "{failed} condizione su {count} non superata",
+      "other": "{failed} condizioni su {count} non superate"
+    },
+    "hotspotsNote": "Gli hotspot di sicurezza richiedono una revisione manuale; vengono contati ma non abbassano la valutazione della sicurezza.",
+    "issuesBySeverity": "Segnalazioni per gravità",
+    "issuesByType": "Segnalazioni per tipo",
+    "issuesEffort": {
+      "one": "{count} segnalazione · impegno stimato {effort}",
+      "other": "{count} segnalazioni · impegno stimato {effort}"
+    },
+    "issuesOnNew": "Segnalazioni sul codice nuovo",
+    "linesNotCovered": {
+      "one": "{count} riga non coperta",
+      "other": "{count} righe non coperte"
+    },
+    "maintainability": "<smells>{smells}</smells> · rapporto del debito {ratio}",
+    "moreIssues": {
+      "one": "altra {count} segnalazione",
+      "other": "altre {count} segnalazioni"
+    },
+    "newIssues": "Nuove segnalazioni",
+    "newLines": "Righe nuove",
+    "noNewCode": "Nessun codice nuovo da misurare",
+    "noNewCodeBecause": "Nessun codice nuovo: {reason}.",
+    "noNewCodeHint": "Questa analisi non ha un riferimento per il codice nuovo, quindi non c'è nulla con cui confrontare. Il codice nuovo si misura sui rami e sulle pull request, rispetto a <code>origin/HEAD</code> o a <code>newCode.reference</code>; le condizioni del gate sul codice nuovo riportano <i>nessun dato</i>.",
+    "noOthers": "Nessun'altra segnalazione",
+    "noOthersFound": "Questa analisi non ha trovato altre segnalazioni.",
+    "noOthersNew": "Il codice nuovo non ha altre segnalazioni.",
+    "noReference": "Nessun riferimento per il codice nuovo: questa analisi è stata eseguita senza (per esempio sul ramo predefinito).",
+    "noSeverity": "nessuna",
+    "nothing": "Niente da correggere",
+    "openIssues": "Apri le segnalazioni",
+    "othersAll": {
+      "one": "{count} segnalazione in tutto il codice che non blocca il gate",
+      "other": "{count} segnalazioni in tutto il codice che non bloccano il gate"
+    },
+    "othersNew": {
+      "one": "{count} segnalazione sul codice nuovo che non blocca il gate",
+      "other": "{count} segnalazioni sul codice nuovo che non bloccano il gate"
+    },
+    "ratingsScale": "A è la migliore, E la peggiore",
+    "reliability": "<bugs>{bugs}</bugs> · gravità massima: {severity}",
+    "scope": "Ambito",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · <hotspots>{hotspots}</hotspots> da rivedere",
+    "securityWarnings": {
+      "one": "<b>{count} avviso di sicurezza su questo repository</b> <link>(modello di sicurezza)</link>",
+      "other": "<b>{count} avvisi di sicurezza su questo repository</b> <link>(modello di sicurezza)</link>"
+    },
+    "showOverall": "Mostra il codice complessivo",
+    "tabConditions": "Condizioni",
+    "tabFix": "Da correggere",
+    "tabHistory": "Cronologia",
+    "tabMeasures": "Misure",
+    "toLookAt": "Da guardare",
+    "toMeet": {
+      "one": "{count} condizione da soddisfare, con cosa correggere",
+      "other": "{count} condizioni da soddisfare, con cosa correggere per ognuna"
+    },
+    "toPass": "Per superare il quality gate"
+  },
+  "tests": {
+    "addReports": "Qualis legge i report prodotti dal tuo strumento di test. Aggiungi <code>tests.reports</code> o <code>--tests \"**/junit.xml\"</code> per vedere totali, fallimenti e durate.",
+    "allPassing": "Tutti superati",
+    "byResult": "Test per esito",
+    "countPassed": {
+      "one": "{count} superato",
+      "other": "{count} superati"
+    },
+    "countSkipped": {
+      "one": "{count} saltato",
+      "other": "{count} saltati"
+    },
+    "errors": "Errori",
+    "failed": "Falliti",
+    "failing": {
+      "one": "{count} fallito",
+      "other": "{count} falliti"
+    },
+    "passed": "Superati",
+    "skipped": "Saltati",
+    "subtitle": "Report JUnit XML o TRX",
+    "success": "Riusciti",
+    "tests": "Test",
+    "untilThen": "Fino ad allora <i>Test falliti</i> non riporta dati."
+  },
+  "trend": {
+    "down": "▼ −{amount} rispetto alla precedente",
+    "first": "prima analisi mostrata",
+    "gateFailed": "Quality gate non superato",
+    "noChange": {
+      "one": "Nessun cambiamento in {count} analisi",
+      "other": "Nessun cambiamento in {count} analisi"
+    },
+    "onlyOne": "Una sola analisi finora: le prossime compariranno qui.",
+    "point": "{day}: {value}",
+    "same": "±0 rispetto alla precedente",
+    "summary": {
+      "one": "{label}: {count} analisi, da {value} il {day} a {last} il {lastDay}. I tasti freccia leggono ogni analisi.",
+      "other": "{label}: {count} analisi, da {value} il {day} a {last} il {lastDay}. I tasti freccia leggono ogni analisi."
+    },
+    "summaryFlat": {
+      "one": "{label}: {value} in tutte le {count} analisi, dal {day} al {lastDay}. I tasti freccia leggono ogni analisi.",
+      "other": "{label}: {value} in tutte le {count} analisi, dal {day} al {lastDay}. I tasti freccia leggono ogni analisi."
+    },
+    "summaryOfOne": "{label}: una sola analisi, {value} il {day}.",
+    "up": "▲ +{amount} rispetto alla precedente"
+  }
+}

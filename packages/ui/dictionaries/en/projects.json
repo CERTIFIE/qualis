@@ -1,0 +1,160 @@
+{
+  "favorites": {
+    "add": "Add to favorites · saved in this browser",
+    "addName": "Add {name} to favorites",
+    "all": "All",
+    "explained": "Saved in this browser only. A favorite solution shows as a whole; a favorite project of another solution shows on its own.",
+    "failing": "Failing",
+    "favorite": "Favorite",
+    "favorites": "Favorites",
+    "hint": "Use the bookmark on a project or solution card to keep it here. Favorites are saved in <b>this browser only</b>: Qualis has no user accounts, so other browsers and people keep their own.",
+    "none": "No favorites yet",
+    "onlyHere": "Favorites are saved in this browser only: Qualis has no user accounts.",
+    "remove": "Remove from favorites · saved in this browser",
+    "removeName": "Remove {name} from favorites",
+    "show": "Show",
+    "showAll": "Show all projects",
+    "spoken": "favorite"
+  },
+  "projects": {
+    "all": "All projects",
+    "analyses": "Analyses",
+    "emptyHint": "Qualis reads <code>{folder}</code> on every visit, and there is no valid <code>report.json</code> in it yet. Run <code>qualis analyze</code> in the project folder: this page shows the analysis as soon as it is written.",
+    "failing": "Failing quality gate",
+    "failingOf": "{failed}<small>of {total}</small>",
+    "gate": "Gate",
+    "inLines": {
+      "one": "in {count} line of code",
+      "other": "in {count} lines of code"
+    },
+    "inSolution": "in {name}",
+    "issuesOf": "{name} issues",
+    "issuesOfThis": "Issues · this project",
+    "latest": "Latest analysis",
+    "matching": {
+      "one": "{count} project matching “{query}”",
+      "other": "{count} projects matching “{query}”"
+    },
+    "never": "Never analysed",
+    "noAnalyses": "No analyses yet",
+    "noMatch": "No project matches “{query}”.",
+    "noReport": "<code>{folder}</code> has no report.json yet. Run <code>qualis analyze</code> in the project.",
+    "noTrend": "The trend starts from the second analysis",
+    "none": "No analysed project in these folders",
+    "noneFailing": "none",
+    "noneFails": "No project fails its quality gate.",
+    "noneFound": "No projects found yet.",
+    "noneHint": "Qualis UI shows the projects analysed with <code>qualis analyze</code>: the folders it was started on (<code>{command}</code>) and, with Docker, the folders mounted on <code>/workspace</code>. Analyse a project, and it appears here by itself.",
+    "noneYet": "none yet",
+    "openSolution": "Open the solution",
+    "project": "Project",
+    "readFrom": "Analyses read from {folder}",
+    "reportsAndHistory": ".qualis reports and history",
+    "reread": "Re-read on every visit",
+    "sorted": "Sorted by latest analysis",
+    "subtitle": "The .qualis folders of your projects, re-read on every visit: a new analysis appears by itself. A folder analysed as a solution groups its projects.",
+    "trend": {
+      "other": "Issues · {count} analyses"
+    },
+    "trendOfLatest": {
+      "other": "Issues · latest {count} analyses"
+    },
+    "unreadable": "No readable analysis",
+    "unreadableFiles": "unreadable files or folders",
+    "unreadableHint": {
+      "one": "{count} file in <code>{folder}</code>, none of them a valid report. Open the project to see what is wrong, or run <code>qualis analyze</code> again.",
+      "other": "{count} files in <code>{folder}</code>, none of them a valid report. Open the project to see what is wrong, or run <code>qualis analyze</code> again."
+    }
+  },
+  "report": {
+    "invalid": "Not a valid Qualis report: {reason}",
+    "unreadable": "Cannot read the file: {reason}"
+  },
+  "solution": {
+    "allPass": {
+      "other": "All {count} projects pass"
+    },
+    "allPassed": {
+      "other": "All {count} passed"
+    },
+    "allTab": "All",
+    "behind": "{stale} of {total} behind",
+    "coverage": "Coverage {coverage}, weighted by lines to cover",
+    "debtRatio": "{ratio} debt ratio · weighted",
+    "empty": "No analysed project in this solution",
+    "emptyHint": "The projects its <code>.qualis/solution.json</code> lists have no analysis yet: run <code>qualis analyze</code> in the solution folder.",
+    "failing": "{failed} of {total} failing",
+    "failingAre": "{failed} of {total} failing: <b>{names}</b>",
+    "failingNames": "Failing: <names></names>",
+    "foundUnder": "Projects found under {folder}",
+    "gates": "Quality gates",
+    "gatesSubtitle": "Each project keeps its own gate; the solution only counts them.",
+    "howSummed": "Issues, debt and lines of code are sums. Coverage is weighted by lines to cover, duplications by lines and the debt ratio by lines of code. Ratings are the worst among the projects.",
+    "issuesOf": "{name} issues, all projects",
+    "issuesOfAll": "Issues · all projects",
+    "largest": "largest {name}",
+    "latest": "latest {date}",
+    "lowest": "lowest {coverage}",
+    "lowestName": "Lowest: {name}",
+    "lowestProject": "lowest: {name}",
+    "noAnalysis": "No project has an analysis yet.",
+    "noAnalysisShort": "no analysis",
+    "noCoverage": "no coverage reports",
+    "noProjects": "No projects yet",
+    "noneAnalysed": "No project has an analysis yet",
+    "notAnalysed": {
+      "other": "{count} not analysed"
+    },
+    "note": {
+      "one": "Ratings: worst of {count} project · coverage and duplications weighted by size",
+      "other": "Ratings: worst of {count} projects · coverage and duplications weighted by size"
+    },
+    "onlyPasses": "The only project passes",
+    "onlyProject": "Only {name}, not the whole solution",
+    "place": "Project {place} of {total} in the solution",
+    "projects": "Projects in this solution",
+    "projectsIn": "Projects in {name}",
+    "ratings": {
+      "one": "Ratings · worst of {count} project",
+      "other": "Ratings · worst of {count} projects"
+    },
+    "ratingsSubtitle": "A solution is only as good as its weakest project.",
+    "share": {
+      "other": "{name}: {count} lines"
+    },
+    "solution": "Solution",
+    "spokenCoverage": "Coverage {coverage} weighted by lines to cover.",
+    "spokenLowest": "Coverage {coverage} weighted by lines to cover; lowest {name} {lowest}.",
+    "spokenShares": "Lines of code by project: {shares}.",
+    "sumOf": {
+      "one": "sum of {count} project",
+      "other": "sum of {count} projects"
+    },
+    "tabFailed": "quality gate failed",
+    "tabNone": "no analysis",
+    "tabPassed": "quality gate passed",
+    "weighted": "weighted",
+    "worst": "worst: {projects}"
+  },
+  "stale": {
+    "behind": {
+      "one": "This analysis is <b>{count} commit behind {branch}</b> · latest commit {ago} (<code>{revision}</code>)",
+      "other": "This analysis is <b>{count} commits behind {branch}</b> · latest commit {ago} (<code>{revision}</code>)"
+    },
+    "branchMoved": "Branch moved",
+    "commitsBehind": {
+      "one": "{count} commit behind",
+      "other": "{count} commits behind"
+    },
+    "copy": "Copy qualis analyze",
+    "moved": "<b>{branch} has moved</b>: the analysed commit is no longer on it · latest commit {ago} (<code>{revision}</code>)",
+    "titleBehind": "Analysed at {analysed}; {branch} is now at {latest} ({ago})",
+    "titleMoved": "The analysed commit is no longer on {branch}; {branch} is now at {latest} ({ago})",
+    "upToDate": "Up to date"
+  },
+  "start": {
+    "claim": "What stops your code from passing, and what to fix first.",
+    "reads": "Qualis reads the <code>.qualis</code> folders of your projects on every visit and changes nothing in them.",
+    "recent": "Recent projects"
+  }
+}

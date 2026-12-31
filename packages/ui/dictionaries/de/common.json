@@ -1,0 +1,263 @@
+{
+  "action": {
+    "clear": "Löschen",
+    "copied": "Kopiert",
+    "copy": "Kopieren"
+  },
+  "analyze": {
+    "asScript": "oder als Skript des Projekts",
+    "where": "Terminal · im Projektordner",
+    "writes": "schreibt .qualis/report.json und behält die vorherigen in .qualis/history/"
+  },
+  "app": {
+    "description": "Codequalität deiner Projekte: Quality Gate, Bewertungen, Befunde, Abdeckung, Duplikate und Komplexität, gelesen aus den Analysen von qualis analyze."
+  },
+  "count": {
+    "analyses": {
+      "one": "{count} Analyse",
+      "other": "{count} Analysen"
+    },
+    "blocks": {
+      "one": "{count} Block",
+      "other": "{count} Blöcke"
+    },
+    "bugs": {
+      "one": "{count} Bug",
+      "other": "{count} Bugs"
+    },
+    "bugsAndVulnerabilities": {
+      "one": "{count} Bug oder Schwachstelle",
+      "other": "{count} Bugs und Schwachstellen"
+    },
+    "classes": {
+      "one": "{count} Klasse",
+      "other": "{count} Klassen"
+    },
+    "codeSmells": {
+      "one": "{count} Code Smell",
+      "other": "{count} Code Smells"
+    },
+    "conditions": {
+      "one": "{count} Bedingung",
+      "other": "{count} Bedingungen"
+    },
+    "coverageReports": {
+      "one": "{count} Abdeckungsbericht",
+      "other": "{count} Abdeckungsberichte"
+    },
+    "files": {
+      "one": "{count} Datei",
+      "other": "{count} Dateien"
+    },
+    "functions": {
+      "one": "{count} Funktion",
+      "other": "{count} Funktionen"
+    },
+    "hotspots": {
+      "one": "{count} Hotspot",
+      "other": "{count} Hotspots"
+    },
+    "issues": {
+      "one": "{count} Befund",
+      "other": "{count} Befunde"
+    },
+    "lines": {
+      "one": "{count} Zeile",
+      "other": "{count} Zeilen"
+    },
+    "linesOfCode": {
+      "one": "{count} Codezeile",
+      "other": "{count} Codezeilen"
+    },
+    "messages": {
+      "one": "{count} Meldung",
+      "other": "{count} Meldungen"
+    },
+    "problems": {
+      "one": "{count} Problem",
+      "other": "{count} Probleme"
+    },
+    "projects": {
+      "one": "{count} Projekt",
+      "other": "{count} Projekte"
+    },
+    "solutions": {
+      "one": "{count} Solution",
+      "other": "{count} Solutions"
+    },
+    "vulnerabilities": {
+      "one": "{count} Schwachstelle",
+      "other": "{count} Schwachstellen"
+    }
+  },
+  "docs": {
+    "build": "Führe <code>pnpm docs:build</code> im Qualis-Repository aus und baue dann die Oberfläche neu.",
+    "notBuilt": "Die Dokumentation ist nicht gebaut",
+    "notFound": "Seite nicht gefunden",
+    "notInDocs": "Diese Seite ist nicht in der Dokumentation. <link>Zurück zur Einführung</link>."
+  },
+  "error": {
+    "notFound": "Nicht gefunden",
+    "notInFolder": "Dieses Projekt, diese Analyse, Datei oder Regel ist nicht im Berichtsordner. <link>Zurück zu den Projekten</link>."
+  },
+  "help": {
+    "coverage": "Wie die Abdeckung gemessen wird",
+    "debt": "Wie die technische Schuld geschätzt wird",
+    "duplications": "Wie Duplikate erkannt werden",
+    "gate": "Wie das Quality Gate funktioniert",
+    "hotspots": "Wie Hotspots sortiert werden",
+    "metrics": "Wie die Metriken berechnet werden",
+    "ratings": "Wie die Bewertungen berechnet werden",
+    "tests": "Wie Testberichte gelesen werden"
+  },
+  "metric": {
+    "blockerIssues": "Blocker-Befunde",
+    "branchCoverage": "Zweigabdeckung",
+    "bugs": "Bugs",
+    "codeSmells": "Code Smells",
+    "coverage": "Abdeckung",
+    "criticalIssues": "Kritische Befunde",
+    "debtRatio": "Schuldenquote",
+    "duplicatedLinesDensity": "Doppelte Zeilen",
+    "failedFiles": "Nicht analysierte Dateien",
+    "issues": "Befunde",
+    "lineCoverage": "Zeilenabdeckung",
+    "maintainabilityRating": "Wartbarkeitsbewertung",
+    "majorIssues": "Schwere Befunde",
+    "reliabilityRating": "Zuverlässigkeitsbewertung",
+    "securityHotspots": "Sicherheits-Hotspots",
+    "securityRating": "Sicherheitsbewertung",
+    "technicalDebtMinutes": "Technische Schuld",
+    "testFailures": "Fehlgeschlagene Tests",
+    "testSuccessDensity": "Testerfolg",
+    "uncheckedDependencies": "Nicht geprüfte Abhängigkeiten",
+    "vulnerabilities": "Schwachstellen"
+  },
+  "page": {
+    "code": "Code",
+    "dependencies": "Abhängigkeiten",
+    "docs": "Doku",
+    "documentation": "Dokumentation",
+    "footer": "Offenes Berichtsformat · jedes Werkzeug kann dieselbe report.json lesen",
+    "home": "Qualis-Startseite",
+    "issues": "Befunde",
+    "language": "Sprache",
+    "navigation": "Hauptnavigation",
+    "overview": "Übersicht",
+    "projects": "Projekte",
+    "rules": "Regeln",
+    "solutions": "Solutions",
+    "workspace": "Arbeitsbereich"
+  },
+  "rating": {
+    "alone": "Bewertung {rating}",
+    "maintainability": "Wartbarkeit",
+    "named": "{name}: Bewertung {rating}",
+    "namedNone": "{name}: keine Bewertung",
+    "none": "Keine Bewertung",
+    "reliability": "Zuverlässigkeit",
+    "security": "Sicherheit",
+    "short.maintainability": "Wart",
+    "short.reliability": "Zuv",
+    "short.security": "Sich"
+  },
+  "search": {
+    "docs": "Doku durchsuchen",
+    "files": "Dateien suchen",
+    "messages": "Meldungen durchsuchen",
+    "projects": "Projekte suchen",
+    "rules": "Regeln suchen"
+  },
+  "settings": {
+    "appearance": "Darstellung",
+    "auto": "Wie das System",
+    "close": "Schließen",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "lines": "Bewegte Linien",
+    "note.auto": "Hell oder dunkel, wie das System",
+    "note.dark": "Immer dunkel",
+    "note.hero": "Startseite, bewegte Linien, Bereiche nebeneinander",
+    "note.light": "Immer hell",
+    "note.lines": "Auf der Startseite und im oberen Band",
+    "note.read": "Schlicht und ruhig, zum Lesen gemacht",
+    "note.readLight": "Read ist immer hell",
+    "off": "Aus",
+    "on": "Ein",
+    "saved": "Nur in diesem Browser gespeichert.",
+    "settings": "Einstellungen",
+    "theme": "Design"
+  },
+  "severity": {
+    "blocker": "Blocker",
+    "critical": "Kritisch",
+    "info": "Info",
+    "major": "Schwer",
+    "minor": "Gering"
+  },
+  "status": {
+    "failed": "Nicht bestanden",
+    "no-data": "Keine Daten",
+    "passed": "Bestanden"
+  },
+  "term": {
+    "analysis": "Analyse",
+    "complexity": "Komplexität",
+    "coverage": "Abdeckung",
+    "duplicatedLines": "Doppelte Zeilen",
+    "duplications": "Duplikate",
+    "effort": "Aufwand",
+    "issues": "Befunde",
+    "linesOfCode": "Codezeilen",
+    "maintainabilityIndex": "Wartbarkeitsindex",
+    "newCode": "Neuer Code",
+    "noAnalysis": "Keine Analyse",
+    "overall": "Gesamt",
+    "overallCode": "Gesamter Code",
+    "plugin": "Plugin",
+    "qualityGate": "Quality Gate",
+    "ratings": "Bewertungen",
+    "rule": "Regel",
+    "severity": "Schweregrad",
+    "technicalDebt": "Technische Schuld",
+    "type": "Typ"
+  },
+  "time": {
+    "daysAgo": {
+      "one": "vor {count} Tag",
+      "other": "vor {count} Tagen"
+    },
+    "hours": "{h}h",
+    "hoursAgo": {
+      "one": "vor {count} Std.",
+      "other": "vor {count} Std."
+    },
+    "hoursAndMinutes": "{h}h {m}min",
+    "minutes": "{m}min",
+    "minutesAgo": {
+      "one": "vor {count} Min.",
+      "other": "vor {count} Min."
+    },
+    "now": "gerade eben",
+    "seconds": "{s} s",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "Bug",
+    "bug.characteristic": "Zuverlässigkeit",
+    "bug.label": "Bug",
+    "bug.plural": "Bugs",
+    "code-smell.badge": "Code Smell",
+    "code-smell.characteristic": "Wartbarkeit",
+    "code-smell.label": "Code Smell",
+    "code-smell.plural": "Code Smells",
+    "security-hotspot.badge": "Hotspot",
+    "security-hotspot.characteristic": "Sicherheit",
+    "security-hotspot.label": "Sicherheits-Hotspot",
+    "security-hotspot.plural": "Sicherheits-Hotspots",
+    "vulnerability.badge": "Schwachstelle",
+    "vulnerability.characteristic": "Sicherheit",
+    "vulnerability.label": "Schwachstelle",
+    "vulnerability.plural": "Schwachstellen"
+  }
+}

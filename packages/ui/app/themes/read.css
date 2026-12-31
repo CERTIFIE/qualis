@@ -1,0 +1,86 @@
+/* Read: light, in the language of the Qualis documentation site: warm neutral surfaces, hairline borders, uppercase
+   monospace labels, soft radii, flat (the only shadow lifts clickable cards on hover). Qualis blue is reserved for the
+   logo, links and the primary data series; status and ratings use muted semantic colours and always carry a letter,
+   icon or word. These are also the values a theme starts from: another one names only what it changes. */
+
+:root {
+  --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace,
+    "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari";
+  --bg: #ffffff;
+  --soft: #f6f5f1;
+  --line: #e6e5e0;
+  --line-strong: #d3d1c7;
+  --fg: #0b0b0b;
+  --muted: #5f5e5a;
+  /* The docs' #888780 is 3.6:1 on white: text uses this darker step (5.2:1); marks may use --mark. */
+  --faint: #6f6e69;
+  --mark: #888780;
+  --accent: #185fa5;
+  --accent-soft: #e6f1fb;
+  --good: #3b6d11;
+  --good-soft: #eef4e6;
+  --danger: #a32d2d;
+  --danger-soft: #faeeee;
+  --warning: #854f0b;
+  --warning-soft: #fbf3e6;
+  --bug: #2f5f8f;
+  --vuln: #a32d2d;
+  --smell: #55508a;
+  --r-a: #3b6d11;
+  --r-a-ink: #ffffff;
+  --r-b: #8aa83a;
+  --r-b-ink: #0b0b0b;
+  --r-c: #d9b04a;
+  --r-c-ink: #0b0b0b;
+  --r-d: #d08040;
+  --r-d-ink: #0b0b0b;
+  --r-e: #a32d2d;
+  --r-e-ink: #ffffff;
+  --cov-ok: #5b8f2e;
+  --cov-no: #b84a4a;
+  --cov-no-bg: #fbf0ef;
+  --cov-part: #c49a2c;
+  --cov-part-bg: #fbf5e3;
+  --dup: #7a6fb0;
+  --code-bg: #fcfcfa;
+  --major: #8a4a12;
+  --blocker: #5e1a1a;
+  --warning-strong: #6b4a12;
+  --stale: #d39a2e;
+  /* The parts of the stacked bars that no other colour names. */
+  --fill-bug: #4f7bab;
+  --fill-major: #c98a4b;
+  --fill-quiet: #b9b7ad;
+  --fill-faint: #dcdad2;
+  --fill-typescript: #185fa5;
+  /* The source code. */
+  --code-text: #24231f;
+  --code-number: #a8a69d;
+  --code-keyword: #8a3b8f;
+  --code-comment: #8a887f;
+  --code-literal: #9a5a12;
+  --code-type: #185fa5;
+  --code-function: #4f4a8a;
+  --code-issue: rgb(163 45 45 / 0.04);
+  /* Behind the cards; the cards have --bg. */
+  --page: #ffffff;
+  --card-radius: 10px;
+  /* Buttons, tabs and switches: their letters and the choice made. */
+  --control-font: var(--font-mono-stack);
+  --control-case: uppercase;
+  --control-size: 11px;
+  --control-tracking: 0.07em;
+  --control-weight: 400;
+  --switch-radius: 8px;
+  --page-width: 1280px;
+  --switch-gap: 0px;
+  --switch-line: var(--line);
+  --choice-radius: 0px;
+  --choice-tracking: 0.06em;
+  --choice-count: var(--faint);
+  --choice: var(--soft);
+  --choice-ink: var(--fg);
+  /* Shared motion: every change of shape or state lasts as long (and eases with --ease-smooth). */
+  --dur: 0.42s;
+  color-scheme: light;
+}

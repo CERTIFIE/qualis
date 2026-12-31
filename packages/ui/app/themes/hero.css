@@ -1,0 +1,105 @@
+/* Hero: violet surfaces, bright marks and pill switches, light or dark. Each colour is a pair, for light and for dark:
+   `color-scheme` picks one, from the choice of the reader or from the system (data-mode="auto"). */
+
+[data-look="hero"] {
+  color-scheme: light dark;
+  --page: light-dark(#f3effb, #221640);
+  --bg: light-dark(#ffffff, #120528);
+  --soft: light-dark(#f8f5fd, #1d1038);
+  --line: light-dark(#ded5ef, #2e2047);
+  --line-strong: light-dark(#b9abd6, #4f3f70);
+  --fg: light-dark(#1a0c36, #ffffff);
+  --muted: light-dark(#5c5272, #cac4cf);
+  --faint: light-dark(#655b7c, #b9b0c4);
+  --mark: light-dark(#85799f, #978ca8);
+  --accent: light-dark(#4b34b0, #cfbcff);
+  --accent-soft: light-dark(#ece5f9, #2a1d4c);
+  --good: light-dark(#0d6b40, #39e58f);
+  --good-soft: light-dark(#e2f1e9, #14302f);
+  --danger: light-dark(#ad2547, #ff958c);
+  --danger-soft: light-dark(#fae8ed, #381a37);
+  --warning: light-dark(#7d5200, #f2bf3a);
+  --warning-soft: light-dark(#f8efdd, #33222b);
+  --warning-strong: light-dark(#7d5200, #f2bf3a);
+  --stale: light-dark(#b87a00, #f2bf3a);
+  --bug: light-dark(#3d3fc4, #a9bcff);
+  --vuln: var(--danger);
+  --smell: light-dark(#8a2aa8, #f0a8ff);
+  --major: light-dark(#7d5200, #f2bf3a);
+  --blocker: light-dark(#7a0f2c, #ffb3ad);
+  --r-a: light-dark(#0d6b40, #39e58f);
+  --r-a-ink: light-dark(#ffffff, #120528);
+  --r-b: light-dark(#4a49c9, #9fb4ff);
+  --r-b-ink: light-dark(#ffffff, #120528);
+  --r-c: light-dark(#c08a12, #f2bf3a);
+  --r-c-ink: #120528;
+  --r-d: light-dark(#c2410c, #ff9f6e);
+  --r-d-ink: light-dark(#ffffff, #120528);
+  --r-e: light-dark(#ad2547, #ff7a8a);
+  --r-e-ink: light-dark(#ffffff, #120528);
+  --cov-ok: light-dark(#0d6b40, #39e58f);
+  --cov-no: light-dark(#ad2547, #ff958c);
+  --cov-no-bg: light-dark(#ad25470f, #ff958c1a);
+  --cov-part: light-dark(#b87a00, #f2bf3a);
+  --cov-part-bg: light-dark(#b87a0012, #f2bf3a14);
+  --dup: light-dark(#8a2aa8, #f0a8ff);
+  --fill-bug: light-dark(#4a49c9, #9fb4ff);
+  --fill-major: light-dark(#c08a12, #f2bf3a);
+  --fill-quiet: light-dark(#a99cc4, #8b7fa6);
+  --fill-faint: light-dark(#ded5ef, #4f3f70);
+  --fill-typescript: light-dark(#4a49c9, #9fb4ff);
+  --code-bg: light-dark(#f8f5fd, #1d1038);
+  --code-text: var(--fg);
+  --code-number: light-dark(#7a6f94, #a196b3);
+  --code-keyword: light-dark(#8a2aa8, #f0a8ff);
+  --code-comment: light-dark(#665c7e, #b0a6bd);
+  --code-literal: light-dark(#7d5200, #f2bf3a);
+  --code-type: light-dark(#3d3fc4, #a9bcff);
+  --code-function: light-dark(#4b34b0, #cfbcff);
+  --code-issue: light-dark(#ad254714, #ff958c24);
+  /* The coloured band and the lines that light up on it. */
+  --band: #6a67e6;
+  --card-radius: 14px;
+  --control-font: var(--font-sans);
+  --control-case: none;
+  --control-size: 13.5px;
+  --control-tracking: 0;
+  --control-weight: 500;
+  --switch-radius: 999px;
+  --page-width: 1600px;
+  --switch-gap: 3px;
+  --switch-line: transparent;
+  --choice-radius: 999px;
+  --choice-tracking: 0;
+  --choice-count: var(--choice-ink);
+  --choice: var(--accent);
+  --choice-ink: light-dark(#ffffff, #2b1560);
+}
+
+[data-look="hero"][data-mode="light"] {
+  color-scheme: light;
+}
+
+[data-look="hero"][data-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* The page lies on the coloured band: what has no card of its own in the shared content gets one here. */
+[data-look="hero"] :is([data-slot="page-band"], [data-slot="docs"]) {
+  width: calc(100% - 48px);
+  max-width: calc(var(--page-width) - 48px);
+  margin: 0 auto 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--bg);
+}
+
+@media (max-width: 640px) {
+  [data-look="hero"] :is([data-slot="page-band"], [data-slot="docs"]) {
+    width: calc(100% - 32px);
+  }
+
+  [data-look="hero"] [data-slot="docs"] {
+    padding-top: 14px;
+  }
+}

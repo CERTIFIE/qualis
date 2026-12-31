@@ -1,0 +1,20 @@
+# Mechanical changes only (formatting, braces, blank lines): git blame skips them.
+# Use it with: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Format the root configuration files
+df8267362f4118aca94133484989d901af712c79
+# Format docs and add braces and blank lines
+0756f31d3225c9483089d1e5dadae4b740a4e09f
+# Format scripts and add braces and blank lines
+704e0f339d397fff9ad9e32a1dbc0dc5ed5f64f0
+# Format plugins and add braces and blank lines
+8c20b12fad23a48a33d9ccdad4329635ddb41693
+# Format packages/ui and add braces and blank lines
+da4c734a28597184eec45bf554a9574d27b3035f
+# Format packages/cli and add braces and blank lines
+9083333c3f169c789eee54b917f823c8996ee1a7
+# Format packages/core and add braces and blank lines
+18f77f4438ed5942b77121b46c549fcdf2922f5c
+# Format packages/plugin-api and add braces and blank lines
+8c4f603383562bde0ef1a7135c73e62588d46d2c
+# Format packages/schema and add braces and blank lines
+712d3d4844a56b06936cbb981799c833de6b4733

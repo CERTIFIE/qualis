@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "Tutti",
+    "count": "{shown} regole su {count}",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "Linguaggio",
+    "search": "Cerca",
+    "severity": "Gravità",
+    "type": "Tipo"
+  },
+  "code": {
+    "compliant": "Conforme",
+    "copy": "Copia",
+    "copyCode": "Copia il codice",
+    "copied": "Copiato",
+    "noncompliant": "Non conforme"
+  },
+  "notice": {
+    "english": "Leggi la pagina in inglese",
+    "missing": "Questa pagina non è ancora tradotta: è mostrata in inglese.",
+    "outdated": "La pagina in inglese è cambiata dopo questa traduzione."
+  },
+  "page": {
+    "copyMarkdown": "Copia MD",
+    "menu": "Menu della documentazione",
+    "next": "Successiva",
+    "onThisPage": "In questa pagina",
+    "pagination": "Paginazione",
+    "previous": "Precedente",
+    "sectionLink": "Link a questa sezione",
+    "stable": "Documentazione stabile",
+    "version": "Versione {version}"
+  },
+  "site": {
+    "closeSearch": "Chiudi la ricerca",
+    "download": "Download",
+    "home": "Home di Qualis",
+    "icons": "Icone di Lucide (ISC)",
+    "language": "Lingua",
+    "main": "Principale",
+    "menu": "Menu",
+    "noResults": "Nessun risultato per “{query}”",
+    "search": "Cerca",
+    "searchPages": "Cerca pagine e regole",
+    "skip": "Vai al contenuto",
+    "source": "Vedi il sorgente",
+    "sourceCode": "Codice sorgente",
+    "theme": "Cambia tema"
+  }
+}

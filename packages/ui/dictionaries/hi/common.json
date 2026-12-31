@@ -1,0 +1,263 @@
+{
+  "action": {
+    "clear": "साफ़ करें",
+    "copied": "कॉपी हो गया",
+    "copy": "कॉपी करें"
+  },
+  "analyze": {
+    "asScript": "या प्रोजेक्ट की स्क्रिप्ट के रूप में",
+    "where": "टर्मिनल · प्रोजेक्ट के फ़ोल्डर में",
+    "writes": ".qualis/report.json लिखता है और पिछली रिपोर्टें .qualis/history/ में रखता है"
+  },
+  "app": {
+    "description": "आपके प्रोजेक्ट के कोड की गुणवत्ता: क्वालिटी गेट, रेटिंग, समस्याएँ, कवरेज, दोहराव और जटिलता, qualis analyze के विश्लेषणों से।"
+  },
+  "count": {
+    "analyses": {
+      "one": "{count} विश्लेषण",
+      "other": "{count} विश्लेषण"
+    },
+    "blocks": {
+      "one": "{count} ब्लॉक",
+      "other": "{count} ब्लॉक"
+    },
+    "bugs": {
+      "one": "{count} बग",
+      "other": "{count} बग"
+    },
+    "bugsAndVulnerabilities": {
+      "one": "{count} बग या सुरक्षा कमज़ोरी",
+      "other": "{count} बग और सुरक्षा कमज़ोरियाँ"
+    },
+    "classes": {
+      "one": "{count} क्लास",
+      "other": "{count} क्लास"
+    },
+    "codeSmells": {
+      "one": "{count} कोड स्मेल",
+      "other": "{count} कोड स्मेल"
+    },
+    "conditions": {
+      "one": "{count} शर्त",
+      "other": "{count} शर्तें"
+    },
+    "coverageReports": {
+      "one": "{count} कवरेज रिपोर्ट",
+      "other": "{count} कवरेज रिपोर्टें"
+    },
+    "files": {
+      "one": "{count} फ़ाइल",
+      "other": "{count} फ़ाइलें"
+    },
+    "functions": {
+      "one": "{count} फ़ंक्शन",
+      "other": "{count} फ़ंक्शन"
+    },
+    "hotspots": {
+      "one": "{count} हॉटस्पॉट",
+      "other": "{count} हॉटस्पॉट"
+    },
+    "issues": {
+      "one": "{count} समस्या",
+      "other": "{count} समस्याएँ"
+    },
+    "lines": {
+      "one": "{count} पंक्ति",
+      "other": "{count} पंक्तियाँ"
+    },
+    "linesOfCode": {
+      "one": "{count} कोड पंक्ति",
+      "other": "{count} कोड पंक्तियाँ"
+    },
+    "messages": {
+      "one": "{count} संदेश",
+      "other": "{count} संदेश"
+    },
+    "problems": {
+      "one": "{count} गड़बड़ी",
+      "other": "{count} गड़बड़ियाँ"
+    },
+    "projects": {
+      "one": "{count} प्रोजेक्ट",
+      "other": "{count} प्रोजेक्ट"
+    },
+    "solutions": {
+      "one": "{count} सॉल्यूशन",
+      "other": "{count} सॉल्यूशन"
+    },
+    "vulnerabilities": {
+      "one": "{count} सुरक्षा कमज़ोरी",
+      "other": "{count} सुरक्षा कमज़ोरियाँ"
+    }
+  },
+  "docs": {
+    "build": "Qualis के रिपॉज़िटरी में <code>pnpm docs:build</code> चलाएँ, फिर UI को दोबारा बिल्ड करें।",
+    "notBuilt": "दस्तावेज़ बिल्ड नहीं किए गए हैं",
+    "notFound": "पेज नहीं मिला",
+    "notInDocs": "यह पेज दस्तावेज़ों में नहीं है। <link>परिचय पर वापस जाएँ</link>।"
+  },
+  "error": {
+    "notFound": "नहीं मिला",
+    "notInFolder": "यह प्रोजेक्ट, विश्लेषण, फ़ाइल या नियम रिपोर्ट के फ़ोल्डर में नहीं है। <link>प्रोजेक्ट पर वापस जाएँ</link>।"
+  },
+  "help": {
+    "coverage": "कवरेज कैसे मापा जाता है",
+    "debt": "तकनीकी ऋण का अनुमान कैसे लगता है",
+    "duplications": "दोहराव कैसे पहचाना जाता है",
+    "gate": "क्वालिटी गेट कैसे काम करता है",
+    "hotspots": "हॉटस्पॉट का क्रम कैसे तय होता है",
+    "metrics": "मेट्रिक की गणना कैसे होती है",
+    "ratings": "रेटिंग की गणना कैसे होती है",
+    "tests": "टेस्ट रिपोर्टें कैसे पढ़ी जाती हैं"
+  },
+  "metric": {
+    "blockerIssues": "अवरोधक समस्याएँ",
+    "branchCoverage": "ब्रांच कवरेज",
+    "bugs": "बग",
+    "codeSmells": "कोड स्मेल",
+    "coverage": "कवरेज",
+    "criticalIssues": "गंभीर समस्याएँ",
+    "debtRatio": "ऋण अनुपात",
+    "duplicatedLinesDensity": "दोहराई गई पंक्तियाँ",
+    "failedFiles": "विश्लेषण से छूटी फ़ाइलें",
+    "issues": "समस्याएँ",
+    "lineCoverage": "पंक्ति कवरेज",
+    "maintainabilityRating": "रखरखाव रेटिंग",
+    "majorIssues": "बड़ी समस्याएँ",
+    "reliabilityRating": "विश्वसनीयता रेटिंग",
+    "securityHotspots": "सुरक्षा हॉटस्पॉट",
+    "securityRating": "सुरक्षा रेटिंग",
+    "technicalDebtMinutes": "तकनीकी ऋण",
+    "testFailures": "फ़ेल हुए टेस्ट",
+    "testSuccessDensity": "टेस्ट की सफलता",
+    "uncheckedDependencies": "बिना जाँची निर्भरताएँ",
+    "vulnerabilities": "सुरक्षा कमज़ोरियाँ"
+  },
+  "page": {
+    "code": "कोड",
+    "dependencies": "निर्भरताएँ",
+    "docs": "दस्तावेज़",
+    "documentation": "दस्तावेज़",
+    "footer": "खुला रिपोर्ट फ़ॉर्मैट · कोई भी टूल वही report.json पढ़ सकता है",
+    "home": "Qualis का मुखपृष्ठ",
+    "issues": "समस्याएँ",
+    "language": "भाषा",
+    "navigation": "मुख्य",
+    "overview": "सारांश",
+    "projects": "प्रोजेक्ट",
+    "rules": "नियम",
+    "solutions": "सॉल्यूशन",
+    "workspace": "कार्यक्षेत्र"
+  },
+  "rating": {
+    "alone": "रेटिंग {rating}",
+    "maintainability": "रखरखाव",
+    "named": "{name}: रेटिंग {rating}",
+    "namedNone": "{name}: कोई रेटिंग नहीं",
+    "none": "कोई रेटिंग नहीं",
+    "reliability": "विश्वसनीयता",
+    "security": "सुरक्षा",
+    "short.maintainability": "रख",
+    "short.reliability": "विश्व",
+    "short.security": "सुर"
+  },
+  "search": {
+    "docs": "दस्तावेज़ों में खोजें",
+    "files": "फ़ाइलें खोजें",
+    "messages": "संदेश खोजें",
+    "projects": "प्रोजेक्ट खोजें",
+    "rules": "नियम खोजें"
+  },
+  "settings": {
+    "appearance": "रूप",
+    "auto": "सिस्टम जैसा",
+    "close": "बंद करें",
+    "dark": "गहरा",
+    "light": "हल्का",
+    "lines": "चलती रेखाएँ",
+    "note.auto": "सिस्टम के अनुसार हल्का या गहरा",
+    "note.dark": "हमेशा गहरा",
+    "note.hero": "आरंभ पेज, चलती रेखाएँ, साथ-साथ पैनल",
+    "note.light": "हमेशा हल्का",
+    "note.lines": "आरंभ पेज पर और ऊपर की पट्टी में",
+    "note.read": "सरल और शांत, पढ़ने के लिए बना",
+    "note.readLight": "Read हमेशा हल्का रहता है",
+    "off": "बंद",
+    "on": "चालू",
+    "saved": "केवल इस ब्राउज़र में सहेजा जाता है।",
+    "settings": "सेटिंग",
+    "theme": "थीम"
+  },
+  "severity": {
+    "blocker": "अवरोधक",
+    "critical": "गंभीर",
+    "info": "जानकारी",
+    "major": "बड़ी",
+    "minor": "छोटी"
+  },
+  "status": {
+    "failed": "फ़ेल",
+    "no-data": "डेटा नहीं",
+    "passed": "पास"
+  },
+  "term": {
+    "analysis": "विश्लेषण",
+    "complexity": "जटिलता",
+    "coverage": "कवरेज",
+    "duplicatedLines": "दोहराई गई पंक्तियाँ",
+    "duplications": "दोहराव",
+    "effort": "मेहनत",
+    "issues": "समस्याएँ",
+    "linesOfCode": "कोड पंक्तियाँ",
+    "maintainabilityIndex": "रखरखाव सूचकांक",
+    "newCode": "नया कोड",
+    "noAnalysis": "कोई विश्लेषण नहीं",
+    "overall": "कुल",
+    "overallCode": "पूरा कोड",
+    "plugin": "प्लगइन",
+    "qualityGate": "क्वालिटी गेट",
+    "ratings": "रेटिंग",
+    "rule": "नियम",
+    "severity": "गंभीरता",
+    "technicalDebt": "तकनीकी ऋण",
+    "type": "प्रकार"
+  },
+  "time": {
+    "daysAgo": {
+      "one": "{count} दिन पहले",
+      "other": "{count} दिन पहले"
+    },
+    "hours": "{h} घं",
+    "hoursAgo": {
+      "one": "{count} घंटे पहले",
+      "other": "{count} घंटे पहले"
+    },
+    "hoursAndMinutes": "{h} घं {m} मि",
+    "minutes": "{m} मि",
+    "minutesAgo": {
+      "one": "{count} मिनट पहले",
+      "other": "{count} मिनट पहले"
+    },
+    "now": "अभी-अभी",
+    "seconds": "{s} से",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "बग",
+    "bug.characteristic": "विश्वसनीयता",
+    "bug.label": "बग",
+    "bug.plural": "बग",
+    "code-smell.badge": "कोड स्मेल",
+    "code-smell.characteristic": "रखरखाव",
+    "code-smell.label": "कोड स्मेल",
+    "code-smell.plural": "कोड स्मेल",
+    "security-hotspot.badge": "हॉटस्पॉट",
+    "security-hotspot.characteristic": "सुरक्षा",
+    "security-hotspot.label": "सुरक्षा हॉटस्पॉट",
+    "security-hotspot.plural": "सुरक्षा हॉटस्पॉट",
+    "vulnerability.badge": "सुरक्षा कमज़ोरी",
+    "vulnerability.characteristic": "सुरक्षा",
+    "vulnerability.label": "सुरक्षा कमज़ोरी",
+    "vulnerability.plural": "सुरक्षा कमज़ोरियाँ"
+  }
+}

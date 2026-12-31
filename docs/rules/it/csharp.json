@@ -1,0 +1,140 @@
+{
+  "csharp:no-insecure-deserializer": {
+    "source": "43a314145b343a05",
+    "name": "I deserializzatori non sicuri non dovrebbero essere usati",
+    "description": "Riporta le istanze di `BinaryFormatter`, `SoapFormatter`, `NetDataContractSerializer`, `LosFormatter` e `ObjectStateFormatter`, `TypeNameHandling` di Json.NET impostato a `All`, `Auto`, `Objects` o `Arrays`, e `SimpleTypeResolver` (il resolver di tipi che rende `JavaScriptSerializer` non sicuro).",
+    "rationale": "Microsoft dichiara che il tipo `BinaryFormatter` è pericoloso e sconsigliato per elaborare dati: deserializzare un contenuto costruito ad arte può eseguire codice arbitrario, e il tipo non può essere reso sicuro. Le stesse indicazioni valgono per i formatter correlati. Json.NET con un `TypeNameHandling` diverso da `None` e `JavaScriptSerializer` con un `SimpleTypeResolver` creano i tipi indicati nel contenuto, con lo stesso effetto (regole Microsoft CA2326 e CA2321). È Deserialization of Untrusted Data (CWE-502)."
+  },
+  "csharp:no-weak-hash": {
+    "source": "3f463e256515af57",
+    "name": "Gli usi di algoritmi di hash deboli dovrebbero essere esaminati",
+    "description": "Riporta gli usi di MD5, SHA-1 e RIPEMD-160: `MD5.Create()`, `SHA1.HashData()`, `new SHA1Managed()` e simili. È un hotspot di sicurezza, come nella regola di TypeScript: se la debolezza sia rilevante dipende dall'uso, che solo chi esamina il codice può valutare.",
+    "rationale": "Le regole di analisi del codice Microsoft CA5351 (algoritmi violati: MD5) e CA5350 (algoritmi deboli: SHA-1, RIPEMD-160) chiedono di sostituire queste funzioni di hash con algoritmi della famiglia SHA-2, perché si possono produrre collisioni. Usarle per l'integrità o la sicurezza è una debolezza di hash debole (CWE-328).",
+    "exceptions": "Gli usi non legati alla sicurezza (checksum richiesti da un formato esterno, chiavi di cache, ETag) sono accettabili: per questo la regola riporta un hotspot da esaminare, non una vulnerabilità. Contrassegna un caso esaminato con `// qualis-ignore-next-line csharp:no-weak-hash -- reason`."
+  },
+  "csharp:no-weak-cipher": {
+    "source": "cbdaaa1a57cd0a54",
+    "name": "I cifrari e le modalità di cifratura violati o rischiosi non dovrebbero essere usati",
+    "description": "Riporta DES, triple DES e RC2 (`DES.Create()`, `new TripleDESCryptoServiceProvider()`, …) e le modalità `CipherMode.ECB`, `CipherMode.OFB` e `CipherMode.CFB`.",
+    "rationale": "CA5351 elenca DES e RC2 come algoritmi violati e CA5350 elenca TripleDES come debole; NIST SP 800-131A Rev. 2 vieta per la cifratura il TDEA a due chiavi e, dopo il 2023, quello a tre chiavi. CA5358 segnala ECB, OFB e CFB come modalità di cifratura non sicure. Sono algoritmi violati o rischiosi (CWE-327); usa AES con una modalità autenticata come `AesGcm`."
+  },
+  "csharp:no-certificate-validation-bypass": {
+    "source": "60eaaaa1af2d4d0c",
+    "name": "La validazione del certificato del server non dovrebbe essere disattivata",
+    "description": "Riporta le callback di validazione dei certificati (`ServerCertificateCustomValidationCallback`, `ServicePointManager.ServerCertificateValidationCallback`, `RemoteCertificateValidationCallback`) a cui è assegnata una lambda che restituisce sempre `true`, o con una lambda simile passata a `new SslStream(…)` o `new RemoteCertificateValidationCallback(…)`, e gli usi di `HttpClientHandler.DangerousAcceptAnyServerCertificateValidator`.",
+    "rationale": "Una callback che accetta ogni certificato disattiva l'autenticazione TLS del server, quindi qualunque macchina in grado di intercettare il traffico può impersonarlo. La regola Microsoft CA5359 chiede di non disattivare la validazione dei certificati; MITRE classifica la debolezza come Improper Certificate Validation (CWE-295)."
+  },
+  "csharp:no-sql-injection": {
+    "source": "f4686030069398a0",
+    "name": "I dati non dovrebbero essere concatenati o interpolati nell'SQL",
+    "description": "Riporta il testo SQL passato a un comando ADO.NET (`new SqlCommand(...)`, `CommandText = ...`), ai metodi SQL grezzi di EF Core (`FromSqlRaw`, `ExecuteSqlRaw`, `SqlQueryRaw`) o ai metodi di Dapper, quando un'espressione variabile è interpolata o concatenata dove l'SQL si aspetta un valore: dentro un letterale tra apici (`'{name}'`) o dopo un confronto, `IN (`, `LIKE`, `VALUES (`, `BETWEEN`, `LIMIT` o `OFFSET`.",
+    "rationale": "La regola Microsoft CA2100 avverte che i comandi SQL costruiti da input dell'utente sono vulnerabili alla SQL injection e raccomanda i comandi parametrizzati. La documentazione di EF Core spiega che `FromSqlRaw` e gli altri metodi grezzi non devono mai ricevere dati dell'utente interpolati, e offre `FromSql`/`FromSqlInterpolated`, che trasformano le interpolazioni in parametri. OWASP indica le query parametrizzate come difesa principale (CWE-89).",
+    "exceptions": "Vengono ignorate le interpolazioni che possono inserire solo testo costante (letterali, `nameof`, `const` dichiarate nello stesso file, condizionali tra di essi). Gli identificatori e i frammenti SQL inseriti fuori dalla posizione di un valore sono riportati invece da `csharp:dynamic-sql-review`. La regola non analizza il flusso dei dati."
+  },
+  "csharp:dynamic-sql-review": {
+    "source": "1dd9c22b092f42e1",
+    "name": "L'SQL costruito dinamicamente dovrebbe essere esaminato",
+    "description": "Riporta il testo SQL passato alle API di ADO.NET, dell'SQL grezzo di EF Core o di Dapper che inserisce identificatori variabili o frammenti SQL (nomi di tabelle, colonne, schemi o ruoli, clausole generate) per interpolazione o concatenazione.",
+    "rationale": "Gli identificatori e i frammenti SQL non si possono passare come parametri di una query, quindi l'SQL dinamico a volte è necessario (DDL, filtri generati). Resta comunque un vettore di injection se un utente può influenzare una qualunque parte inserita. La regola Microsoft CA2100 chiede di esaminare questi comandi; OWASP raccomanda di ammettere solo identificatori presenti in un elenco consentito. È un hotspot di sicurezza: non abbassa la valutazione di sicurezza, ma ogni caso dovrebbe essere esaminato.",
+    "exceptions": "Contrassegna un caso esaminato con `// qualis-ignore-next-line csharp:dynamic-sql-review -- reason`."
+  },
+  "csharp:no-hardcoded-credentials": {
+    "source": "56aa057964b07a32",
+    "name": "Password e chiavi non dovrebbero essere scritte nel codice",
+    "description": "Riporta i letterali stringa (almeno quattro caratteri, senza spazi) assegnati a variabili, campi, proprietà o argomenti, o restituiti da una proprietà con corpo di espressione, il cui nome finisce con password, pwd, secret, apiKey, accessToken, privateKey, clientSecret e simili, e le stringhe di connessione che contengono un valore letterale per `Password=` o `Pwd=`.",
+    "rationale": "Le credenziali scritte nel codice sorgente sono visibili a chiunque abbia accesso al repository, alla sua cronologia e agli assembly compilati, e non si possono cambiare senza un rilascio. MITRE CWE-798 raccomanda di conservare password, chiavi e altre credenziali fuori dal codice (configurazione, segreti utente, un key vault); OWASP classifica le password scritte nel codice come una vulnerabilità.",
+    "exceptions": "Vengono ignorati i valori più corti di quattro caratteri, quelli che contengono spazi, i segnaposto (`...`, `***`, `{0}`, `<password>`) e i valori uguali al nome stesso scritto con altre maiuscole o separatori (`DatabasePassword = \"database-password\"`)."
+  },
+  "csharp:no-insecure-xml-dtd": {
+    "source": "f0d747618bf65983",
+    "name": "I parser XML non dovrebbero elaborare le DTD né risolvere entità esterne",
+    "description": "Riporta `DtdProcessing = DtdProcessing.Parse`, `XmlResolver = new XmlUrlResolver()` e `ProhibitDtd = false`.",
+    "rationale": "La regola Microsoft CA3075 spiega che elaborare le DTD con un resolver XML permette a un documento di fare riferimento a entità esterne, esponendo file locali o servizi interni e rendendo possibile un denial of service. MITRE classifica la debolezza come Improper Restriction of XML External Entity Reference (CWE-611)."
+  },
+  "csharp:no-async-void": {
+    "source": "fdc332559d28df14",
+    "name": "I metodi async dovrebbero restituire Task",
+    "description": "Riporta i metodi e le funzioni locali `async void`, tranne i gestori di eventi (due parametri, il secondo di tipo `EventArgs`).",
+    "rationale": "La guida Microsoft alle buone pratiche per async chiede di evitare `async void`: le eccezioni sollevate da questi metodi non possono essere catturate dal chiamante e vengono sollevate nel contesto di sincronizzazione, di solito facendo terminare il processo, e i chiamanti non possono attenderne la fine. `async void` è pensato solo per i gestori di eventi."
+  },
+  "csharp:no-blocking-async": {
+    "source": "dbdd81800b4c251c",
+    "name": "Le chiamate asincrone dovrebbero essere attese, non bloccate",
+    "description": "Riporta `.Result`, `.Wait()` e `.GetAwaiter().GetResult()` applicati a un task, e `Task.WaitAll()` / `Task.WaitAny()`. Un task è la chiamata di un metodo il cui nome finisce con `Async` o che il file dichiara come metodo che restituisce un task, `Task.Run`, `Task.WhenAll`, `Task.FromResult` e simili, oppure un parametro, una variabile locale (anche `var`), un campo o una proprietà (anche attraverso `this.`) dichiarati nel file come `Task`, `Task<T>`, `ValueTask` o `ValueTask<T>`. Un task atteso prima dell'uso su ogni percorso (per esempio con `await Task.WhenAll(a, b)` nello stesso blocco) non viene riportato; un await in un solo ramo non conta.",
+    "rationale": "La guida Microsoft alle buone pratiche per async (\"async all the way\") spiega che bloccarsi su un task con `Task.Wait` o `Task.Result` può causare un deadlock quando c'è un contesto di sincronizzazione, e racchiude le eccezioni in una `AggregateException`. Usa invece `await`.",
+    "exceptions": "Senza informazioni sui tipi, i task restituiti da metodi il cui nome non finisce con Async e dichiarati fuori dal file non vengono riconosciuti; il pacchetto di regole Roslyn (VSTHRD002 e analizzatori simili) vede ogni task."
+  },
+  "csharp:preserve-stack-on-rethrow": {
+    "source": "307a2933de3395db",
+    "name": "Le eccezioni catturate dovrebbero essere rilanciate con throw;",
+    "description": "Riporta `throw ex;` dentro un blocco `catch (Exception ex)`, dove `ex` è l'eccezione catturata.",
+    "rationale": "La regola Microsoft CA2200 spiega che rilanciare l'oggetto dell'eccezione catturata fa ripartire il suo stack trace dal metodo corrente, perdendo il punto del fallimento originale. `throw;` rilancia conservando i dettagli dello stack."
+  },
+  "csharp:no-compare-nan": {
+    "source": "a6952b8c722fe399",
+    "name": "NaN dovrebbe essere verificato con IsNaN",
+    "description": "Riporta i confronti `==` e `!=` con `double.NaN` o `float.NaN`.",
+    "rationale": "La documentazione di `Double.NaN` dice che `NaN` non è uguale ad alcun valore, compreso sé stesso, e che per verificarlo va usata `IsNaN`; la regola Microsoft CA2242 riporta lo stesso errore. Il confronto è sempre falso con `==` (CWE-570) e sempre vero con `!=` (CWE-571)."
+  },
+  "csharp:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "Le eccezioni non dovrebbero essere ignorate in silenzio",
+    "description": "Riporta i blocchi `catch` che non contengono né istruzioni né un commento.",
+    "rationale": "Un `catch` vuoto nasconde i fallimenti: il programma prosegue in uno stato sconosciuto e la causa va persa. MITRE lo descrive come Empty Exception Block (CWE-1069) e Detection of Error Condition Without Action (CWE-390).",
+    "exceptions": "Un commento dentro il blocco che documenta perché l'errore si può ignorare indica che il catch è intenzionale."
+  },
+  "csharp:no-unsafe-lock-target": {
+    "source": "5ec9aa7be3ac3378",
+    "name": "I lock dovrebbero usare un oggetto privato",
+    "description": "Riporta `lock (this)`, `lock (typeof(...))` e i lock su letterali stringa.",
+    "rationale": "La documentazione dell'istruzione `lock` di C# sconsiglia di bloccare su `this`, su istanze di `Type` o su stringhe: altro codice può bloccare sullo stesso oggetto raggiungibile pubblicamente, causando deadlock o contese. Usa un oggetto privato dedicato. MITRE descrive la debolezza come Unrestricted Externally Accessible Lock (CWE-412)."
+  },
+  "csharp:cognitive-complexity": {
+    "source": "9782504134ca8d6d",
+    "name": "I metodi dovrebbero essere facili da seguire",
+    "description": "Riporta metodi, costruttori, accessori, funzioni locali e lambda la cui complessità cognitiva supera `max` (predefinito 15). Ogni `if`, `else if`, `else`, ciclo, `switch`, `catch`, `?:`, sequenza dello stesso operatore logico (`&&`, `||`), `goto` e chiamata ricorsiva costa 1; `if`, cicli, `switch`, `catch` e `?:` costano 1 in più per ogni struttura o funzione annidata in cui si trovano.",
+    "rationale": "La complessità cognitiva è stata proposta per misurare quanto è difficile capire il codice, non quanti percorsi ha da testare: uno `switch` piatto con dieci casi si legge facilmente, tre cicli annidati no, anche se la complessità ciclomatica dice il contrario. La valutazione della sua autrice ha rilevato che concorda con il giudizio degli sviluppatori sulla comprensibilità meglio della complessità ciclomatica (Campbell, TechDebt 2018); uno studio successivo su 427 frammenti di codice ha confermato una correlazione con il tempo che serve agli sviluppatori per capire il codice (Muñoz Barón, Wyrich, Wagner, ESEM 2020).",
+    "params": {
+      "max": "Massima complessità cognitiva accettata per metodo."
+    }
+  },
+  "csharp:function-complexity": {
+    "source": "790526d575dab907",
+    "name": "I metodi dovrebbero avere pochi percorsi indipendenti",
+    "description": "Riporta metodi, costruttori, accessori, funzioni locali e lambda la cui complessità ciclomatica di McCabe supera `max` (predefinito 10). La complessità è 1 più uno per ogni `if`, `?:`, ciclo, etichetta `case`, ramo di un'espressione switch diverso dal discard, `catch`, `&&`, `||`, `??` e `??=`.",
+    "rationale": "La complessità ciclomatica conta i percorsi linearmente indipendenti attraverso un metodo, e quindi il numero minimo di test necessari per coprirli (McCabe, 1976). NIST SP 500-235 raccomanda di limitarla a 10 per modulo. MITRE elenca la complessità ciclomatica eccessiva come una debolezza di manutenibilità (CWE-1121); ISO/IEC 5055 (OMG ASCQM) segnala i valori oltre 20.",
+    "params": {
+      "max": "Massima complessità ciclomatica accettata per metodo."
+    }
+  },
+  "csharp:too-many-parameters": {
+    "source": "edc73cb0b834a4d5",
+    "name": "I metodi dovrebbero accettare un elenco breve di parametri",
+    "description": "Riporta metodi, costruttori, funzioni locali e lambda che dichiarano più di `max` parametri (predefinito 7).",
+    "rationale": "Gli elenchi lunghi di parametri rendono le chiamate difficili da leggere e facili da sbagliare, e di solito indicano un metodo con troppe responsabilità. MITRE li elenca come una debolezza (CWE-1064) e ISO/IEC 5055 (OMG ASCQM) usa 7 parametri come soglia.",
+    "params": {
+      "max": "Massimo numero di parametri accettato."
+    }
+  },
+  "csharp:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "I file dovrebbero restare brevi",
+    "description": "Riporta i file con più di `max` righe di codice, esclusi i commenti (predefinito 1000).",
+    "rationale": "I file molto grandi tendono a mescolare più responsabilità e sono più difficili da capire, revisionare e modificare. MITRE li elenca come una debolezza (CWE-1080) e ISO/IEC 5055 (OMG ASCQM) usa 1000 righe di codice per file come soglia.",
+    "params": {
+      "max": "Massimo numero di righe di codice accettato."
+    }
+  },
+  "csharp:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "I promemoria di attività nei commenti dovrebbero essere tracciati",
+    "description": "Riporta i commenti che contengono `TODO`, `FIXME`, `XXX` o `HACK`.",
+    "rationale": "Questi promemoria segnalano lacune o difetti noti lasciati nel codice. MITRE li classifica come Suspicious Comment (CWE-546): indicano lavoro incompiuto che andrebbe tracciato e risolto, non dimenticato."
+  },
+  "csharp:commented-out-code": {
+    "source": "ebd04fe2119a5f24",
+    "name": "Il codice commentato dovrebbe essere rimosso",
+    "description": "Riporta i blocchi di commento il cui contenuto si interpreta come istruzioni o membri C#. I commenti di documentazione XML (`///`) vengono ignorati.",
+    "rationale": "Il codice commentato distrae chi legge, invecchia e non viene compilato né testato; il controllo di versione conserva già le versioni precedenti. MITRE elenca una quantità eccessiva di codice commentato come una debolezza di manutenibilità (CWE-1085) e ISO/IEC 5055 (OMG ASCQM) la misura."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} Regeln. Jede ist aus offizieller Dokumentation abgeleitet und nennt ihre Quellen."
+  },
+  "downloads": {
+    "archive": "Der Befehl `qualis` mit allen Abhängigkeiten (macOS, Linux).",
+    "checksums": "SHA-256-Prüfsummen aller Dateien des Release.",
+    "content": "Inhalt",
+    "docs": "Diese Dokumentation als statische Website.",
+    "file": "Datei",
+    "local": "Diese Dokumentation wurde aus einem lokalen Checkout gebaut: Die Downloads stehen auf der [Release-Seite]({url}).",
+    "more": "Alle Dateien, die npm-Pakete und die Versionshinweise stehen auf der [Seite des Release {tag}]({url}).",
+    "zip": "Dasselbe als zip-Archiv (Windows)."
+  },
+  "group": {
+    "concepts": "Konzepte",
+    "docs": "Dokumentation",
+    "getStarted": "Erste Schritte",
+    "guides": "Anleitungen",
+    "reference": "Referenz",
+    "rules": "Regeln"
+  },
+  "list": {
+    "default": "Standard",
+    "description": "Alle Regeln des Plugins {name}, nach Qualitätsmerkmal gruppiert.",
+    "facts": "{kind} `{id}`, Version {version}. Sprachen: {languages}. {count} Regeln, davon {enabled} standardmäßig aktiviert.",
+    "languagePlugin": "Sprach-Plugin",
+    "name": "Name",
+    "no": "nein",
+    "rule": "Regel",
+    "rulePack": "Regelpaket",
+    "severity": "Schweregrad",
+    "title": "Regeln von {name}",
+    "yes": "ja"
+  },
+  "page": {
+    "add-plugins": "Plugins hinzufügen",
+    "ci": "CI-Integration",
+    "compliance-evidence": "Compliance-Nachweise",
+    "cli": "Befehlszeile",
+    "configuration": "Konfiguration",
+    "contributing": "Mitwirken",
+    "coverage-and-tests": "Abdeckung und Tests",
+    "dependencies": "Verwundbare Abhängigkeiten",
+    "duplications": "Duplikate",
+    "external-issues": "Externe Befunde",
+    "index": "Was ist Qualis",
+    "installation": "Die CLI installieren",
+    "language-plugins": "Leitfaden für Sprach-Plugins",
+    "metrics": "Metriken",
+    "new-code": "Neuer Code",
+    "plugin-tutorial": "Tutorial: TypeScript-Plugin",
+    "plugins": "Ein Plugin schreiben",
+    "process-plugin-tutorial": "Tutorial: Plugin in beliebiger Sprache",
+    "quality-gate": "Quality Gate",
+    "ratings": "Bewertungen und technische Schuld",
+    "report-format": "Berichtsformat",
+    "rules/index": "Alle Regeln",
+    "security": "Sicherheitsmodell",
+    "several-projects": "Mehrere Projekte in einem Ordner",
+    "sources": "Quellen",
+    "ui-install": "Qualis UI installieren",
+    "usage": "Ein Repository analysieren",
+    "web-ui": "Qualis UI verwenden"
+  },
+  "plugin": {
+    "csharp": "Analysiert C# mit der C#-Grammatik von tree-sitter (nur Syntax, kein semantisches Modell).",
+    "eslint": "Führt die empfohlenen Regeln von ESLint und typescript-eslint aus (strenge Regeln sind verfügbar, aber standardmäßig deaktiviert).",
+    "roslyn": "Führt die .NET-Codeanalyseregeln (CA) von Microsoft mit semantischen Informationen aus den kompilierten Projekten aus.",
+    "typescript": "Analysiert TypeScript und JavaScript mit der API des TypeScript-Compilers (Syntax und Typinformationen)."
+  },
+  "rule": {
+    "configuration": "Konfiguration",
+    "configurationSee": "Siehe [Konfiguration]({url}) zu Schweregraden, Dateiausschlüssen und Unterdrückungskommentaren.",
+    "default": "Standard",
+    "description": "{type}: Regel des Plugins {name}.",
+    "descriptionColumn": "Beschreibung",
+    "detects": "Was sie erkennt",
+    "dotnet": ".NET-Analysatoren",
+    "equivalents": "Gleichwertige Regeln anderer Linter",
+    "equivalentsIntro": "Wenn das analysierte Projekt eine dieser Regeln konfiguriert, entscheidet dessen Einstellung, ob diese Regel läuft und mit welchem Schweregrad (siehe [Der Linter des Projekts entscheidet]({url})).",
+    "examples": "Beispiele",
+    "examplesNote": "Beide Beispiele werden von der Testsuite ausgeführt: Das erste muss diese Regel auslösen, das zweite nicht.",
+    "exceptions": "Ausnahmen und Grenzen",
+    "implemented": "Umgesetzt vom Plugin {name} (`{id}` {version}, [Quellcode]({url})), Regelschlüssel `{key}`.",
+    "linter": "Linter",
+    "minutes": "{minutes} Min.",
+    "name": "Name",
+    "off": "Standardmäßig deaktiviert",
+    "on": "Standardmäßig aktiviert",
+    "parameters": "Parameter",
+    "publisher": "Herausgeber",
+    "rules": "Regeln",
+    "search": "Regel",
+    "source": "Quelle",
+    "sources": "Quellen",
+    "supersedes": "Wenn sie aktiviert ist, ersetzt diese Regel {rules} (siehe [Regelpakete]({url})).",
+    "type": "Typ",
+    "why": "Warum es wichtig ist"
+  },
+  "scope": {
+    "all": "Produktions- und Testcode",
+    "main": "Produktionscode",
+    "test": "Testcode"
+  },
+  "search": {
+    "rules": "Katalog Regeln filtern nach Sprache Typ Schweregrad"
+  },
+  "severity": {
+    "blocker": "Blocker",
+    "critical": "kritisch",
+    "info": "Info",
+    "major": "schwer",
+    "minor": "gering"
+  },
+  "sources": {
+    "citedBy": "Zitiert von",
+    "count": "Die {count} Regeln zitieren {pages} verschiedene Seiten.",
+    "methods": "Quellen der Metriken und Formate",
+    "rules": "Quellen der Regeln",
+    "source": "Quelle",
+    "topic": "Thema"
+  },
+  "top": {
+    "docs": "Dokumentation",
+    "plugins": "Plugins",
+    "report": "Bericht",
+    "rules": "Regeln"
+  },
+  "topic": {
+    "codeMetrics": "Codemetriken",
+    "cognitiveComplexity": "Kognitive Komplexität",
+    "complexityBandsHalstead": "Komplexitätsstufen, Halstead",
+    "coverageImport": "Abdeckungsimport",
+    "cyclomaticComplexity": "Zyklomatische Komplexität",
+    "duplications": "Duplikate",
+    "halsteadTimeAndBugs": "Halstead-Zeit und -Bugs",
+    "maintainabilityIndex": "Wartbarkeitsindex",
+    "pluginProtocol": "Plugin-Protokoll",
+    "qualityCharacteristics": "Qualitätsmerkmale",
+    "reportFormat": "Berichtsformat",
+    "sarifOutput": "SARIF-Ausgabe",
+    "technicalDebt": "Technische Schuld",
+    "testImport": "Testimport",
+    "thresholds": "Schwellenwerte"
+  },
+  "type": {
+    "bug": "Bug",
+    "code-smell": "Code Smell",
+    "security-hotspot": "Sicherheits-Hotspot",
+    "vulnerability": "Schwachstelle"
+  },
+  "typeGroup": {
+    "bug": "Zuverlässigkeit: Bugs",
+    "code-smell": "Wartbarkeit: Code Smells",
+    "security-hotspot": "Sicherheit: zu prüfende Hotspots",
+    "vulnerability": "Sicherheit: Schwachstellen"
+  },
+  "version": {
+    "beta": "{version} (Beta)",
+    "development": "{version} (Entwicklung)"
+  }
+}

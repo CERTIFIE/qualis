@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} 条规则。每条规则都源自官方文档，并列出其来源。"
+  },
+  "downloads": {
+    "archive": "`qualis` 命令及其全部依赖（macOS、Linux）。",
+    "checksums": "发布版本中每个文件的 SHA-256 校验和。",
+    "content": "内容",
+    "docs": "本文档的静态网站版本。",
+    "file": "文件",
+    "local": "本文档由本地检出构建：下载内容在[发布页面]({url})。",
+    "more": "所有文件、npm 包和发布说明都在[版本 {tag} 的页面]({url})。",
+    "zip": "同样的内容，zip 压缩包形式（Windows）。"
+  },
+  "group": {
+    "concepts": "概念",
+    "docs": "文档",
+    "getStarted": "快速入门",
+    "guides": "指南",
+    "reference": "参考",
+    "rules": "规则"
+  },
+  "list": {
+    "default": "默认",
+    "description": "{name} 插件的所有规则，按质量特性分组。",
+    "facts": "{kind} `{id}`，版本 {version}。语言：{languages}。{count} 条规则，其中 {enabled} 条默认启用。",
+    "languagePlugin": "语言插件",
+    "name": "名称",
+    "no": "否",
+    "rule": "规则",
+    "rulePack": "规则包",
+    "severity": "严重程度",
+    "title": "{name} 规则",
+    "yes": "是"
+  },
+  "page": {
+    "add-plugins": "添加插件",
+    "ci": "CI 集成",
+    "compliance-evidence": "合规证据",
+    "cli": "命令行",
+    "configuration": "配置",
+    "contributing": "参与贡献",
+    "coverage-and-tests": "覆盖率和测试",
+    "dependencies": "有漏洞的依赖",
+    "duplications": "重复",
+    "external-issues": "外部问题",
+    "index": "什么是 Qualis",
+    "installation": "安装 CLI",
+    "language-plugins": "语言插件指南",
+    "metrics": "指标",
+    "new-code": "新代码",
+    "plugin-tutorial": "教程：TypeScript 插件",
+    "plugins": "编写插件",
+    "process-plugin-tutorial": "教程：用任意语言编写插件",
+    "quality-gate": "质量门禁",
+    "ratings": "评级和技术债务",
+    "report-format": "报告格式",
+    "rules/index": "所有规则",
+    "security": "安全模型",
+    "several-projects": "一个文件夹中的多个项目",
+    "sources": "来源",
+    "ui-install": "安装 Qualis UI",
+    "usage": "分析仓库",
+    "web-ui": "使用 Qualis UI"
+  },
+  "plugin": {
+    "csharp": "使用 tree-sitter 的 C# 语法分析 C#（仅语法，无语义模型）。",
+    "eslint": "运行 ESLint 和 typescript-eslint 的推荐规则（也提供严格规则，默认禁用）。",
+    "roslyn": "利用已编译项目的语义信息运行 Microsoft 的 .NET 代码分析规则（CA）。",
+    "typescript": "使用 TypeScript 编译器 API 分析 TypeScript 和 JavaScript（语法和类型信息）。"
+  },
+  "rule": {
+    "configuration": "配置",
+    "configurationSee": "关于严重程度、文件排除和抑制注释，请参阅[配置]({url})。",
+    "default": "默认值",
+    "description": "{type}：{name} 插件的规则。",
+    "descriptionColumn": "描述",
+    "detects": "检测内容",
+    "dotnet": ".NET 分析器",
+    "equivalents": "其他 linter 的等效规则",
+    "equivalentsIntro": "当被分析的项目配置了其中一条规则时，由该设置决定此规则是否运行及其严重程度（参阅[由项目的 linter 决定]({url})）。",
+    "examples": "示例",
+    "examplesNote": "两个示例都由测试套件执行：第一个必须触发此规则，第二个则不得触发。",
+    "exceptions": "例外与限制",
+    "implemented": "由 {name} 插件实现（`{id}` {version}，[源代码]({url})），规则键 `{key}`。",
+    "linter": "Linter",
+    "minutes": "{minutes} 分钟",
+    "name": "名称",
+    "off": "默认关闭",
+    "on": "默认开启",
+    "parameters": "参数",
+    "publisher": "发布者",
+    "rules": "规则",
+    "search": "规则",
+    "source": "来源",
+    "sources": "来源",
+    "supersedes": "启用后，此规则会取代 {rules}（参阅[规则包]({url})）。",
+    "type": "类型",
+    "why": "为什么重要"
+  },
+  "scope": {
+    "all": "生产代码和测试代码",
+    "main": "生产代码",
+    "test": "测试代码"
+  },
+  "search": {
+    "rules": "目录 筛选 规则 语言 类型 严重程度"
+  },
+  "severity": {
+    "blocker": "阻断",
+    "critical": "严重",
+    "info": "提示",
+    "major": "主要",
+    "minor": "次要"
+  },
+  "sources": {
+    "citedBy": "引用规则",
+    "count": "{count} 条规则共引用 {pages} 个不同的页面。",
+    "methods": "指标和格式的来源",
+    "rules": "规则的来源",
+    "source": "来源",
+    "topic": "主题"
+  },
+  "top": {
+    "docs": "文档",
+    "plugins": "插件",
+    "report": "报告",
+    "rules": "规则"
+  },
+  "topic": {
+    "codeMetrics": "代码指标",
+    "cognitiveComplexity": "认知复杂度",
+    "complexityBandsHalstead": "复杂度分级、Halstead",
+    "coverageImport": "覆盖率导入",
+    "cyclomaticComplexity": "圈复杂度",
+    "duplications": "重复",
+    "halsteadTimeAndBugs": "Halstead 时间和 Bug",
+    "maintainabilityIndex": "可维护性指数",
+    "pluginProtocol": "插件协议",
+    "qualityCharacteristics": "质量特性",
+    "reportFormat": "报告格式",
+    "sarifOutput": "SARIF 输出",
+    "technicalDebt": "技术债务",
+    "testImport": "测试导入",
+    "thresholds": "阈值"
+  },
+  "type": {
+    "bug": "Bug",
+    "code-smell": "代码异味",
+    "security-hotspot": "安全热点",
+    "vulnerability": "漏洞"
+  },
+  "typeGroup": {
+    "bug": "可靠性：Bug",
+    "code-smell": "可维护性：代码异味",
+    "security-hotspot": "安全性：待审查的热点",
+    "vulnerability": "安全性：漏洞"
+  },
+  "version": {
+    "beta": "{version}（测试版）",
+    "development": "{version}（开发版）"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "全部",
+    "count": "{shown} / {count} 条规则",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "语言",
+    "search": "搜索",
+    "severity": "严重程度",
+    "type": "类型"
+  },
+  "code": {
+    "compliant": "合规",
+    "copy": "复制",
+    "copyCode": "复制代码",
+    "copied": "已复制",
+    "noncompliant": "不合规"
+  },
+  "notice": {
+    "english": "阅读英文页面",
+    "missing": "此页面尚未翻译，以英文显示。",
+    "outdated": "英文页面在此翻译完成后已有更改。"
+  },
+  "page": {
+    "copyMarkdown": "复制 MD",
+    "menu": "文档菜单",
+    "next": "下一页",
+    "onThisPage": "本页内容",
+    "pagination": "分页",
+    "previous": "上一页",
+    "sectionLink": "此章节的链接",
+    "stable": "稳定版文档",
+    "version": "版本 {version}"
+  },
+  "site": {
+    "closeSearch": "关闭搜索",
+    "download": "下载",
+    "home": "Qualis 首页",
+    "icons": "图标来自 Lucide（ISC）",
+    "language": "语言",
+    "main": "主导航",
+    "menu": "菜单",
+    "noResults": "没有“{query}”的结果",
+    "search": "搜索",
+    "searchPages": "搜索页面和规则",
+    "skip": "跳到内容",
+    "source": "查看来源",
+    "sourceCode": "源代码",
+    "theme": "切换主题"
+  }
+}

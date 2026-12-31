@@ -1,0 +1,163 @@
+{
+  "gate": {
+    "above": "{subject} सीमा से ऊपर",
+    "all.blockerIssues": {
+      "one": "{count} अवरोधक समस्या",
+      "other": "{count} अवरोधक समस्याएँ"
+    },
+    "all.bugs": {
+      "one": "{count} बग",
+      "other": "{count} बग"
+    },
+    "all.codeSmells": {
+      "one": "{count} कोड स्मेल",
+      "other": "{count} कोड स्मेल"
+    },
+    "all.criticalIssues": {
+      "one": "{count} गंभीर समस्या",
+      "other": "{count} गंभीर समस्याएँ"
+    },
+    "all.failedFiles": {
+      "one": "{count} फ़ाइल का विश्लेषण नहीं हुआ",
+      "other": "{count} फ़ाइलों का विश्लेषण नहीं हुआ"
+    },
+    "all.issues": {
+      "one": "{count} समस्या",
+      "other": "{count} समस्याएँ"
+    },
+    "all.majorIssues": {
+      "one": "{count} बड़ी समस्या",
+      "other": "{count} बड़ी समस्याएँ"
+    },
+    "all.securityHotspots": {
+      "one": "{count} सुरक्षा हॉटस्पॉट",
+      "other": "{count} सुरक्षा हॉटस्पॉट"
+    },
+    "all.testFailures": {
+      "one": "{count} टेस्ट फ़ेल",
+      "other": "{count} टेस्ट फ़ेल"
+    },
+    "all.uncheckedDependencies": {
+      "one": "{count} निर्भरता की जाँच नहीं हुई",
+      "other": "{count} निर्भरताओं की जाँच नहीं हुई"
+    },
+    "all.vulnerabilities": {
+      "one": "{count} सुरक्षा कमज़ोरी",
+      "other": "{count} सुरक्षा कमज़ोरियाँ"
+    },
+    "because": "{start}: {reasons}",
+    "below": "{subject} सीमा से नीचे",
+    "conditionsFailed": {
+      "one": "<b>{gate}</b> की {count} में से {failed} शर्त फ़ेल",
+      "other": "<b>{gate}</b> की {count} में से {failed} शर्तें फ़ेल"
+    },
+    "count.failed": {
+      "one": "{count} फ़ेल",
+      "other": "{count} फ़ेल"
+    },
+    "count.no-data": {
+      "one": "{count} बिना डेटा",
+      "other": "{count} बिना डेटा"
+    },
+    "count.passed": {
+      "one": "{count} पास",
+      "other": "{count} पास"
+    },
+    "fails": "क्वालिटी गेट फ़ेल",
+    "failsAbove": "{limit} से ऊपर फ़ेल",
+    "failsBelow": "{limit} से नीचे फ़ेल",
+    "itsFails": "इसका क्वालिटी गेट फ़ेल है",
+    "itsPasses": "इसका क्वालिटी गेट पास है",
+    "limited": "{reason} (सीमा {limit})",
+    "measured": "{subject} {value} (सीमा {limit})",
+    "more": {
+      "one": "{count} और",
+      "other": "{count} और"
+    },
+    "new.blockerIssues": {
+      "one": "{count} नई अवरोधक समस्या",
+      "other": "{count} नई अवरोधक समस्याएँ"
+    },
+    "new.bugs": {
+      "one": "{count} नया बग",
+      "other": "{count} नए बग"
+    },
+    "new.codeSmells": {
+      "one": "{count} नया कोड स्मेल",
+      "other": "{count} नए कोड स्मेल"
+    },
+    "new.criticalIssues": {
+      "one": "{count} नई गंभीर समस्या",
+      "other": "{count} नई गंभीर समस्याएँ"
+    },
+    "new.failedFiles": {
+      "one": "{count} नई फ़ाइल का विश्लेषण नहीं हुआ",
+      "other": "{count} नई फ़ाइलों का विश्लेषण नहीं हुआ"
+    },
+    "new.issues": {
+      "one": "{count} नई समस्या",
+      "other": "{count} नई समस्याएँ"
+    },
+    "new.majorIssues": {
+      "one": "{count} नई बड़ी समस्या",
+      "other": "{count} नई बड़ी समस्याएँ"
+    },
+    "new.securityHotspots": {
+      "one": "{count} नया सुरक्षा हॉटस्पॉट",
+      "other": "{count} नए सुरक्षा हॉटस्पॉट"
+    },
+    "new.testFailures": {
+      "one": "{count} नया टेस्ट फ़ेल",
+      "other": "{count} नए टेस्ट फ़ेल"
+    },
+    "new.uncheckedDependencies": {
+      "one": "{count} नई निर्भरता की जाँच नहीं हुई",
+      "other": "{count} नई निर्भरताओं की जाँच नहीं हुई"
+    },
+    "new.vulnerabilities": {
+      "one": "{count} नई सुरक्षा कमज़ोरी",
+      "other": "{count} नई सुरक्षा कमज़ोरियाँ"
+    },
+    "newKind.blockerIssues": "नई अवरोधक समस्याएँ",
+    "newKind.bugs": "नए बग",
+    "newKind.codeSmells": "नए कोड स्मेल",
+    "newKind.criticalIssues": "नई गंभीर समस्याएँ",
+    "newKind.failedFiles": "विश्लेषण से छूटी नई फ़ाइलें",
+    "newKind.issues": "नई समस्याएँ",
+    "newKind.majorIssues": "नई बड़ी समस्याएँ",
+    "newKind.securityHotspots": "नए सुरक्षा हॉटस्पॉट",
+    "newKind.testFailures": "नए फ़ेल हुए टेस्ट",
+    "newKind.uncheckedDependencies": "बिना जाँची नई निर्भरताएँ",
+    "newKind.vulnerabilities": "नई सुरक्षा कमज़ोरियाँ",
+    "noDataOf": "डेटा नहीं: {sources}",
+    "notEvaluated": "मूल्यांकन नहीं हुआ: {reason}",
+    "ofAll": "{reason} (सभी)",
+    "ofNewCode": "नए कोड में {metric}",
+    "ofSome": "{reason} ({count})",
+    "or": "{first} या {next}",
+    "source.blockerIssues": "अवरोधक समस्याएँ",
+    "source.branchCoverage": "ब्रांच कवरेज",
+    "source.bugs": "बग",
+    "source.codeSmells": "कोड स्मेल",
+    "source.coverage": "कवरेज",
+    "source.criticalIssues": "गंभीर समस्याएँ",
+    "source.debtRatio": "ऋण अनुपात",
+    "source.duplicatedLinesDensity": "दोहराई गई पंक्तियाँ",
+    "source.failedFiles": "विश्लेषण से छूटी फ़ाइलें",
+    "source.issues": "समस्याएँ",
+    "source.lineCoverage": "पंक्ति कवरेज",
+    "source.maintainabilityRating": "रखरखाव रेटिंग",
+    "source.majorIssues": "बड़ी समस्याएँ",
+    "source.reliabilityRating": "विश्वसनीयता रेटिंग",
+    "source.securityHotspots": "सुरक्षा हॉटस्पॉट",
+    "source.securityRating": "सुरक्षा रेटिंग",
+    "source.technicalDebtMinutes": "तकनीकी ऋण",
+    "source.test": "टेस्ट",
+    "source.testFailures": "फ़ेल हुए टेस्ट",
+    "source.testSuccessDensity": "टेस्ट की सफलता",
+    "source.uncheckedDependencies": "बिना जाँची निर्भरताएँ",
+    "source.vulnerabilities": "सुरक्षा कमज़ोरियाँ",
+    "subtitle": "कम से कम एक शर्त फ़ेल होने पर गेट फ़ेल होता है; बिना डेटा वाली शर्तें इसे केवल onNoData: fail (या --strict) होने पर फ़ेल करती हैं।",
+    "worseThan": "{rating} से खराब"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@qualis/plugin-typescript",
+  "version": "0.1.1",
+  "description": "Qualis language plugin for TypeScript and JavaScript, built on the TypeScript compiler API.",
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@qualis/plugin-api": "workspace:*",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

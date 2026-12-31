@@ -1,0 +1,152 @@
+{
+  "favorites": {
+    "add": "お気に入りに追加 · このブラウザーに保存",
+    "addName": "{name} をお気に入りに追加",
+    "all": "すべて",
+    "explained": "このブラウザーにのみ保存されます。お気に入りのソリューションは全体で、別のソリューションに属するお気に入りのプロジェクトは単独で表示されます。",
+    "failing": "不合格",
+    "favorite": "お気に入り",
+    "favorites": "お気に入り",
+    "hint": "プロジェクトやソリューションのカードにあるしおりを使うと、ここに残せます。お気に入りは<b>このブラウザーにのみ</b>保存されます。Qualis にはユーザーアカウントがないため、ほかのブラウザーや人のお気に入りは別になります。",
+    "none": "お気に入りはまだありません",
+    "onlyHere": "お気に入りはこのブラウザーにのみ保存されます。Qualis にはユーザーアカウントがありません。",
+    "remove": "お気に入りから削除 · このブラウザーに保存",
+    "removeName": "{name} をお気に入りから削除",
+    "show": "表示",
+    "showAll": "すべてのプロジェクトを表示",
+    "spoken": "お気に入り"
+  },
+  "projects": {
+    "all": "すべてのプロジェクト",
+    "analyses": "解析",
+    "emptyHint": "Qualis は表示のたびに <code>{folder}</code> を読み取りますが、有効な <code>report.json</code> はまだありません。プロジェクトのフォルダーで <code>qualis analyze</code> を実行すると、書き込まれた時点でこのページに解析が表示されます。",
+    "failing": "品質ゲート不合格",
+    "failingOf": "{failed}<small>/ {total}</small>",
+    "gate": "ゲート",
+    "inLines": {
+      "other": "コード {count} 行中"
+    },
+    "inSolution": "{name} に所属",
+    "issuesOf": "{name} の指摘",
+    "issuesOfThis": "指摘 · このプロジェクト",
+    "latest": "最新の解析",
+    "matching": {
+      "other": "「{query}」に一致するプロジェクト {count} 件"
+    },
+    "never": "未解析",
+    "noAnalyses": "解析はまだありません",
+    "noMatch": "「{query}」に一致するプロジェクトはありません。",
+    "noReport": "<code>{folder}</code> にはまだ report.json がありません。プロジェクトで <code>qualis analyze</code> を実行してください。",
+    "noTrend": "推移は 2 回目の解析から表示されます",
+    "none": "これらのフォルダーに解析済みのプロジェクトはありません",
+    "noneFailing": "なし",
+    "noneFails": "品質ゲートに不合格のプロジェクトはありません。",
+    "noneFound": "プロジェクトはまだ見つかっていません。",
+    "noneHint": "Qualis UI は <code>qualis analyze</code> で解析したプロジェクトを表示します。対象は起動時に指定したフォルダー（<code>{command}</code>）と、Docker の場合は <code>/workspace</code> にマウントしたフォルダーです。プロジェクトを解析すると、自動的にここに表示されます。",
+    "noneYet": "まだありません",
+    "openSolution": "ソリューションを開く",
+    "project": "プロジェクト",
+    "readFrom": "{folder} から読み取った解析",
+    "reportsAndHistory": ".qualis のレポートと履歴",
+    "reread": "表示のたびに再読み取り",
+    "sorted": "解析の新しい順",
+    "subtitle": "プロジェクトの .qualis フォルダーを表示のたびに読み直します。新しい解析は自動的に表示されます。ソリューションとして解析したフォルダーは、そのプロジェクトをまとめて表示します。",
+    "trend": {
+      "other": "指摘 · 解析 {count} 回分"
+    },
+    "trendOfLatest": {
+      "other": "指摘 · 最新の解析 {count} 回分"
+    },
+    "unreadable": "読み取れる解析がありません",
+    "unreadableFiles": "読み取れないファイルまたはフォルダー",
+    "unreadableHint": {
+      "other": "<code>{folder}</code> にファイルが {count} 件ありますが、有効なレポートはありません。プロジェクトを開いて原因を確認するか、<code>qualis analyze</code> をもう一度実行してください。"
+    }
+  },
+  "report": {
+    "invalid": "有効な Qualis レポートではありません：{reason}",
+    "unreadable": "ファイルを読み取れません：{reason}"
+  },
+  "solution": {
+    "allPass": {
+      "other": "{count} プロジェクトすべてが合格"
+    },
+    "allPassed": {
+      "other": "{count} 件すべて合格"
+    },
+    "allTab": "すべて",
+    "behind": "{total} 件中 {stale} 件が遅れています",
+    "coverage": "カバレッジ {coverage}（カバー対象行で加重）",
+    "debtRatio": "負債比率 {ratio} · 加重",
+    "empty": "このソリューションに解析済みのプロジェクトはありません",
+    "emptyHint": "<code>.qualis/solution.json</code> にあるプロジェクトはまだ解析されていません。ソリューションのフォルダーで <code>qualis analyze</code> を実行してください。",
+    "failing": "{total} 件中 {failed} 件が不合格",
+    "failingAre": "{total} 件中 {failed} 件が不合格：<b>{names}</b>",
+    "failingNames": "不合格：<names></names>",
+    "foundUnder": "{folder} の下で見つかったプロジェクト",
+    "gates": "品質ゲート",
+    "gatesSubtitle": "ゲートはプロジェクトごとにあり、ソリューションはその数を数えるだけです。",
+    "howSummed": "指摘、負債、コード行数は合計です。カバレッジはカバー対象行、重複は行数、負債比率はコード行数で加重しています。評価はプロジェクトの中で最も悪いものです。",
+    "issuesOf": "{name} の指摘、すべてのプロジェクト",
+    "issuesOfAll": "指摘 · すべてのプロジェクト",
+    "largest": "最大：{name}",
+    "latest": "最新 {date}",
+    "lowest": "最低 {coverage}",
+    "lowestName": "最低：{name}",
+    "lowestProject": "最低：{name}",
+    "noAnalysis": "解析されたプロジェクトはまだありません。",
+    "noAnalysisShort": "解析なし",
+    "noCoverage": "カバレッジレポートなし",
+    "noProjects": "プロジェクトはまだありません",
+    "noneAnalysed": "解析されたプロジェクトはまだありません",
+    "notAnalysed": {
+      "other": "未解析 {count} 件"
+    },
+    "note": {
+      "other": "評価：{count} プロジェクト中で最も悪いもの · カバレッジと重複は規模で加重"
+    },
+    "onlyPasses": "唯一のプロジェクトが合格",
+    "onlyProject": "{name} のみ（ソリューション全体ではありません）",
+    "place": "ソリューション内のプロジェクト {place} / {total}",
+    "projects": "このソリューションのプロジェクト",
+    "projectsIn": "{name} のプロジェクト",
+    "ratings": {
+      "other": "評価 · {count} プロジェクト中で最も悪いもの"
+    },
+    "ratingsSubtitle": "ソリューションの良し悪しは、最も弱いプロジェクトで決まります。",
+    "share": {
+      "other": "{name}：{count} 行"
+    },
+    "solution": "ソリューション",
+    "spokenCoverage": "カバレッジ {coverage}（カバー対象行で加重）。",
+    "spokenLowest": "カバレッジ {coverage}（カバー対象行で加重）。最低は {name} の {lowest}。",
+    "spokenShares": "プロジェクト別のコード行数：{shares}。",
+    "sumOf": {
+      "other": "{count} プロジェクトの合計"
+    },
+    "tabFailed": "品質ゲート不合格",
+    "tabNone": "解析なし",
+    "tabPassed": "品質ゲート合格",
+    "weighted": "加重",
+    "worst": "最低：{projects}"
+  },
+  "stale": {
+    "behind": {
+      "other": "この解析は <b>{branch} より {count} コミット遅れています</b> · 最新のコミットは {ago}（<code>{revision}</code>）"
+    },
+    "branchMoved": "ブランチが移動",
+    "commitsBehind": {
+      "other": "{count} コミット遅れ"
+    },
+    "copy": "qualis analyze をコピー",
+    "moved": "<b>{branch} が移動しました</b>：解析したコミットはもうブランチ上にありません · 最新のコミットは {ago}（<code>{revision}</code>）",
+    "titleBehind": "解析時は {analysed}。{branch} は現在 {latest}（{ago}）",
+    "titleMoved": "解析したコミットはもう {branch} にありません。{branch} は現在 {latest}（{ago}）",
+    "upToDate": "最新"
+  },
+  "start": {
+    "claim": "コードの合格を妨げているものと、最初に直すべきものがわかります。",
+    "reads": "Qualis は表示のたびにプロジェクトの <code>.qualis</code> フォルダーを読み取り、中身は一切変更しません。",
+    "recent": "最近のプロジェクト"
+  }
+}

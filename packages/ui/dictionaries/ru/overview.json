@@ -1,0 +1,387 @@
+{
+  "advisory": {
+    "critical": "Критическая",
+    "high": "Высокая",
+    "low": "Низкая",
+    "malicious": "Вредоносный",
+    "medium": "Средняя",
+    "unknown": "Важность неизвестна"
+  },
+  "analysis": {
+    "diagnostics": "Диагностика",
+    "from": "из {sources}",
+    "languages": "Языки · строки кода",
+    "linesByLanguage": "Строки кода по языкам",
+    "moreMessages": {
+      "one": "…и ещё {count}",
+      "few": "…и ещё {count}",
+      "many": "…и ещё {count}",
+      "other": "…и ещё {count}"
+    },
+    "noMessages": "Нет",
+    "notMeasured": "не входит в метрики выше",
+    "plugins": "Плагины",
+    "schema": "Начат",
+    "started": "Схема отчёта",
+    "testCode": "Код тестов"
+  },
+  "complexity": {
+    "averageIndex": "Индекс сопровождаемости · средний {average}",
+    "byComplexity": "Функции по сложности",
+    "byCyclomatic": "Функции по цикломатической сложности",
+    "byIndex": "Функции по индексу сопровождаемости",
+    "cognitive": "Когнитивная",
+    "comments": "комментарии {density}",
+    "cyclomatic": "Цикломатическая",
+    "density": "{density} / 1k LOC · средняя {average}",
+    "high": "Высокая",
+    "low": "Низкая",
+    "lowestIndex": "Наименьший MI",
+    "max": "макс. {max} в одной функции",
+    "moderate": "Умеренная",
+    "noHalstead": "Нет данных Холстеда",
+    "noHalsteadHint": "Ни один плагин не передал подсчёты Холстеда.",
+    "title": "Размер и сложность",
+    "veryHigh": "Очень высокая"
+  },
+  "coverage": {
+    "addReports": "Добавьте к анализу <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover или Go) или <code>--coverage</code>.",
+    "branch": "ветви {coverage}",
+    "combined": "общее",
+    "conditions": {
+      "one": "{covered} из {count} условия",
+      "few": "{covered} из {count} условий",
+      "many": "{covered} из {count} условий",
+      "other": "{covered} из {count} условий"
+    },
+    "gate": "порог {target}",
+    "line": "строки {coverage}",
+    "lines": {
+      "one": "{covered} из {count} строки · не покрыто {uncovered}",
+      "few": "{covered} из {count} строк · не покрыто {uncovered}",
+      "many": "{covered} из {count} строк · не покрыто {uncovered}",
+      "other": "{covered} из {count} строк · не покрыто {uncovered}"
+    },
+    "newLines": "Новые строки, известные отчётам о покрытии",
+    "noBranches": "нет данных о ветвях",
+    "noData": "Нет данных о покрытии",
+    "noReport": "Нет отчёта о покрытии",
+    "noneOnNew": "Нет покрытия нового кода",
+    "noneOnNewHint": "В отчётах о покрытии нет ни одной новой строки.",
+    "onNew": "Покрытие нового кода",
+    "parts": "строки {line} · ветви {branch}",
+    "points": "{value} п. п.",
+    "short": "покрытие",
+    "spoken": "Покрытие {coverage}.",
+    "spokenTarget": "Покрытие {coverage}, цель порога качества {target}.",
+    "target": "цель {target}",
+    "unreported": {
+      "one": "<b>{count} файла</b> нет ни в одном отчёте о покрытии, он считается непокрытым (<code>coverage.missingFiles</code>).",
+      "few": "<b>{count} файлов</b> нет ни в одном отчёте о покрытии, они считаются непокрытыми (<code>coverage.missingFiles</code>).",
+      "many": "<b>{count} файлов</b> нет ни в одном отчёте о покрытии, они считаются непокрытыми (<code>coverage.missingFiles</code>).",
+      "other": "<b>{count} файлов</b> нет ни в одном отчёте о покрытии, они считаются непокрытыми (<code>coverage.missingFiles</code>)."
+    },
+    "value": "Покрытие {coverage}"
+  },
+  "debt": {
+    "above": "{rating} выше {limit}",
+    "onBands": "Доля долга {ratio} на шкале от A до E",
+    "over": {
+      "one": "{minutes} мин на {count} строку кода",
+      "few": "{minutes} мин на {count} строки кода",
+      "many": "{minutes} мин на {count} строк кода",
+      "other": "{minutes} мин на {count} строки кода"
+    },
+    "ratio": "доля долга {ratio}",
+    "spoken": "Доля долга {ratio}, оценка {rating}. Шкала: {bands}.",
+    "subtitle": "Трудозатраты на исправление запахов кода",
+    "upTo": "{rating} до {limit}"
+  },
+  "dependencies": {
+    "accepted": "Принято: {reason}",
+    "acceptedUntil": "Принято: {reason} (до {date})",
+    "affected": "затронуты {versions}",
+    "checked": {
+      "one": "проверен {count} пакет",
+      "few": "проверено {count} пакета",
+      "many": "проверено {count} пакетов",
+      "other": "проверено {count} пакета"
+    },
+    "checkedOf": "проверено пакетов: {checked} из {total}",
+    "confirmed": {
+      "one": "подтверждена {count} CVE",
+      "few": "подтверждены {count} CVE",
+      "many": "подтверждено {count} CVE",
+      "other": "подтверждены {count} CVE"
+    },
+    "confirmedOf": "подтверждено CVE: {checked} из {total}",
+    "disabled": "Этот анализ не проверял зависимости (отключено через <code>dependencies.enabled: false</code> или <code>--no-dependencies</code>).",
+    "fixedIn": "Исправлено в",
+    "fromCache": "{count} из кэша",
+    "inFile": "в <file>{path}</file> · <link>показать все</link>",
+    "known": {
+      "one": "{count} известная уязвимость",
+      "few": "{count} известные уязвимости",
+      "many": "{count} известных уязвимостей",
+      "other": "{count} известные уязвимости"
+    },
+    "manifestCount": {
+      "one": "{count} манифест",
+      "few": "{count} манифеста",
+      "many": "{count} манифестов",
+      "other": "{count} манифеста"
+    },
+    "manifests": "Манифесты",
+    "merged": "Объединены между источниками по идентификаторам CVE, GHSA и OSV",
+    "noFix": "нет исправления",
+    "noManifests": "не найдены",
+    "none": "Нет известных уязвимостей",
+    "noneInChecked": "Нет известных уязвимостей в том, что удалось проверить",
+    "noneOf": {
+      "one": "Проверена {count} версия пакетов: опубликованных уязвимостей нет.",
+      "few": "Проверены {count} версии пакетов: опубликованных уязвимостей нет.",
+      "many": "Проверено {count} версий пакетов: опубликованных уязвимостей нет.",
+      "other": "Проверены {count} версии пакетов: опубликованных уязвимостей нет."
+    },
+    "notRun": "Проверка зависимостей не выполнялась",
+    "off": "отключено",
+    "package": "Пакет",
+    "packages": {
+      "one": "{count} версия пакетов",
+      "few": "{count} версии пакетов",
+      "many": "{count} версий пакетов",
+      "other": "{count} версии пакетов"
+    },
+    "read": "{packages} · {manifests}",
+    "someUnreachable": "Некоторые источники были недоступны: см. выше.",
+    "sources": "Источники сведений об уязвимостях",
+    "sourcesColumn": "Источники",
+    "staleSince": "ответы из кэша от {date}",
+    "unknownFix": "неизвестно",
+    "unreachable": "недоступен",
+    "vulnerability": "Уязвимость"
+  },
+  "duplications": {
+    "allLines": "Дублированные строки среди всех строк",
+    "duplicated": "дублировано",
+    "newLines": "Новые строки в дублированных блоках",
+    "none": "Нет дублированных блоков",
+    "off": "Поиск дублирования отключён",
+    "offHint": "В конфигурации <code>duplication.enabled</code> имеет значение false, поэтому этот анализ не искал дублированные блоки. Уберите эту настройку, чтобы измерять их.",
+    "searched": {
+      "one": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверен {count} исходный файл ({size}). Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "few": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверены {count} исходных файла ({size}). Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "many": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверено {count} исходных файлов ({size}). Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "other": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверены {count} исходных файла ({size}). Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>."
+    },
+    "searchedWithoutTests": {
+      "one": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверен {count} исходный файл ({size}); {tests}. Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "few": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверены {count} исходных файла ({size}); {tests}. Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "many": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверено {count} исходных файлов ({size}); {tests}. Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>.",
+      "other": "Ни один блок хотя бы из {tokens} токенов и {lines} строк не повторяется: проверены {count} исходных файла ({size}); {tests}. Меньшие блоки учитываются при меньшем <code>duplication.minTokens</code>."
+    },
+    "testsLeftOut": {
+      "one": "{count} файл тестов не сравнивается",
+      "few": "{count} файла тестов не сравниваются",
+      "many": "{count} файлов тестов не сравниваются",
+      "other": "{count} файла тестов не сравниваются"
+    },
+    "value": "Дублированные строки {density}"
+  },
+  "history": {
+    "activity": "Активность",
+    "coverage": "Покрытие",
+    "debt": "Технический долг",
+    "gateFailed": "порог не пройден",
+    "gatePassed": "порог пройден",
+    "isLatest": "последний",
+    "isPast": "из истории",
+    "issues": "Замечания",
+    "last": {
+      "one": "Последний {count} анализ; точка отмечает текущий",
+      "few": "Последние {count} анализа; точка отмечает текущий",
+      "many": "Последние {count} анализов; точка отмечает текущий",
+      "other": "Последние {count} анализа; точка отмечает текущий"
+    },
+    "loc": "Строки кода",
+    "metric": "Метрика истории",
+    "one": "Пока один анализ",
+    "oneHint": "График истории появится со вторым отчётом этого проекта. Каждый <code>report.json</code> в папке проекта — одна точка.",
+    "overTime": "Анализы этого проекта во времени",
+    "table": "Показать таблицей",
+    "thisAnalysis": "Этот анализ"
+  },
+  "hotspots": {
+    "metric": "Метрика хотспотов",
+    "none": "Нет данных о функциях",
+    "noneHint": "Ни один плагин не передал метрики по функциям.",
+    "subtitle": "Функции, которые стоит посмотреть первыми",
+    "title": "Хотспоты"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run не записал отчёт о покрытии",
+    "coverage.no-match": "Отчёт о покрытии не найден",
+    "coverage.no-test-code": "В этом проекте нет тестов",
+    "coverage.none": "Нет отчёта о покрытии",
+    "coverage.not-configured": "Отчёт о покрытии не настроен",
+    "coverage.not-trusted": "Тесты не запускались: проект не отмечен как доверенный",
+    "coverage.unmatched-files": "В отчётах о покрытии нет ни одного проанализированного файла",
+    "coverageShort": "нет отчёта о покрытии",
+    "data": "нет данных",
+    "newCode": "в этом анализе нет нового кода",
+    "tests.command-failed": "tests.run не записал отчёт о тестах",
+    "tests.no-match": "Отчёт о тестах не найден",
+    "tests.no-test-code": "В этом проекте нет тестов",
+    "tests.none": "В этом анализе нет отчётов о тестах",
+    "tests.not-configured": "Отчёт о тестах не настроен",
+    "tests.not-trusted": "Тесты не запускались: проект не отмечен как доверенный",
+    "tests.unmatched-files": "В отчётах о тестах нет ни одного проанализированного файла",
+    "testsShort": "нет отчётов о тестах"
+  },
+  "overview": {
+    "alsoToLookAt": "Также стоит посмотреть",
+    "bySeverity": "По важности",
+    "byType": "По типу",
+    "changedSince": {
+      "one": "{count} строка изменена относительно <code>{reference}</code> · общий предок <code>{revision}</code>",
+      "few": "{count} строки изменены относительно <code>{reference}</code> · общий предок <code>{revision}</code>",
+      "many": "{count} строк изменено относительно <code>{reference}</code> · общий предок <code>{revision}</code>",
+      "other": "{count} строки изменены относительно <code>{reference}</code> · общий предок <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "one": "не выполнено {failed} из {count} условия",
+      "few": "не выполнено {failed} из {count} условий",
+      "many": "не выполнено {failed} из {count} условий",
+      "other": "не выполнено {failed} из {count} условий"
+    },
+    "hotspotsNote": "Хотспоты безопасности нужно проверять вручную; они подсчитываются, но не снижают оценку безопасности.",
+    "issuesBySeverity": "Замечания по важности",
+    "issuesByType": "Замечания по типу",
+    "issuesEffort": {
+      "one": "{count} замечание · оценка трудозатрат {effort}",
+      "few": "{count} замечания · оценка трудозатрат {effort}",
+      "many": "{count} замечаний · оценка трудозатрат {effort}",
+      "other": "{count} замечания · оценка трудозатрат {effort}"
+    },
+    "issuesOnNew": "Замечания в новом коде",
+    "linesNotCovered": {
+      "one": "{count} строка не покрыта",
+      "few": "{count} строки не покрыты",
+      "many": "{count} строк не покрыто",
+      "other": "{count} строки не покрыты"
+    },
+    "maintainability": "<smells>{smells}</smells> · доля долга {ratio}",
+    "moreIssues": {
+      "one": "ещё {count} замечание",
+      "few": "ещё {count} замечания",
+      "many": "ещё {count} замечаний",
+      "other": "ещё {count} замечания"
+    },
+    "newIssues": "Новые замечания",
+    "newLines": "Новые строки",
+    "noNewCode": "Нет нового кода для измерения",
+    "noNewCodeBecause": "Нет нового кода: {reason}.",
+    "noNewCodeHint": "У этого анализа нет точки отсчёта нового кода, поэтому сравнивать не с чем. Новый код измеряется в ветках и pull request относительно <code>origin/HEAD</code> или <code>newCode.reference</code>; условия порога для нового кода показывают <i>нет данных</i>.",
+    "noOthers": "Других замечаний нет",
+    "noOthersFound": "Этот анализ не нашёл других замечаний.",
+    "noOthersNew": "В новом коде нет других замечаний.",
+    "noReference": "Нет точки отсчёта нового кода: анализ выполнен без неё (например, в ветке по умолчанию).",
+    "noSeverity": "нет",
+    "nothing": "Исправлять нечего",
+    "openIssues": "Открыть замечания",
+    "othersAll": {
+      "one": "{count} замечание во всём коде, которое не мешает пройти порог",
+      "few": "{count} замечания во всём коде, которые не мешают пройти порог",
+      "many": "{count} замечаний во всём коде, которые не мешают пройти порог",
+      "other": "{count} замечания во всём коде, которые не мешают пройти порог"
+    },
+    "othersNew": {
+      "one": "{count} замечание в новом коде, которое не мешает пройти порог",
+      "few": "{count} замечания в новом коде, которые не мешают пройти порог",
+      "many": "{count} замечаний в новом коде, которые не мешают пройти порог",
+      "other": "{count} замечания в новом коде, которые не мешают пройти порог"
+    },
+    "ratingsScale": "A — лучшая, E — худшая",
+    "reliability": "<bugs>{bugs}</bugs> · наибольшая важность: {severity}",
+    "scope": "Область",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · <hotspots>{hotspots}</hotspots> для проверки",
+    "securityWarnings": {
+      "one": "<b>{count} предупреждение безопасности об этом репозитории</b> <link>(модель безопасности)</link>",
+      "few": "<b>{count} предупреждения безопасности об этом репозитории</b> <link>(модель безопасности)</link>",
+      "many": "<b>{count} предупреждений безопасности об этом репозитории</b> <link>(модель безопасности)</link>",
+      "other": "<b>{count} предупреждения безопасности об этом репозитории</b> <link>(модель безопасности)</link>"
+    },
+    "showOverall": "Показать весь код",
+    "tabConditions": "Условия",
+    "tabFix": "Исправить",
+    "tabHistory": "История",
+    "tabMeasures": "Метрики",
+    "toLookAt": "Стоит посмотреть",
+    "toMeet": {
+      "one": "{count} условие нужно выполнить; указано, что исправить",
+      "few": "{count} условия нужно выполнить; для каждого указано, что исправить",
+      "many": "{count} условий нужно выполнить; для каждого указано, что исправить",
+      "other": "{count} условия нужно выполнить; для каждого указано, что исправить"
+    },
+    "toPass": "Чтобы пройти порог качества"
+  },
+  "tests": {
+    "addReports": "Qualis читает отчёты, которые создаёт ваш инструмент тестирования. Добавьте <code>tests.reports</code> или <code>--tests \"**/junit.xml\"</code>, чтобы видеть итоги, падения и длительность.",
+    "allPassing": "Все пройдены",
+    "byResult": "Тесты по результату",
+    "countPassed": {
+      "one": "{count} пройден",
+      "few": "{count} пройдены",
+      "many": "{count} пройдено",
+      "other": "{count} пройдены"
+    },
+    "countSkipped": {
+      "one": "{count} пропущен",
+      "few": "{count} пропущены",
+      "many": "{count} пропущено",
+      "other": "{count} пропущены"
+    },
+    "errors": "Ошибки",
+    "failed": "Упали",
+    "failing": {
+      "one": "{count} упал",
+      "few": "{count} упали",
+      "many": "{count} упало",
+      "other": "{count} упали"
+    },
+    "passed": "Пройдены",
+    "skipped": "Пропущены",
+    "subtitle": "Отчёты JUnit XML или TRX",
+    "success": "Успешно",
+    "tests": "Тесты",
+    "untilThen": "До этого у <i>Упавших тестов</i> нет данных."
+  },
+  "trend": {
+    "down": "▼ −{amount} к предыдущему",
+    "first": "первый показанный анализ",
+    "gateFailed": "Порог качества не пройден",
+    "noChange": {
+      "one": "Без изменений в {count} анализе",
+      "few": "Без изменений в {count} анализах",
+      "many": "Без изменений в {count} анализах",
+      "other": "Без изменений в {count} анализах"
+    },
+    "onlyOne": "Пока только один анализ: следующие появятся здесь.",
+    "point": "{day}: {value}",
+    "same": "±0 к предыдущему",
+    "summary": {
+      "one": "{label}: {count} анализ, от {value} ({day}) до {last} ({lastDay}). Клавиши со стрелками читают каждый анализ.",
+      "few": "{label}: {count} анализа, от {value} ({day}) до {last} ({lastDay}). Клавиши со стрелками читают каждый анализ.",
+      "many": "{label}: {count} анализов, от {value} ({day}) до {last} ({lastDay}). Клавиши со стрелками читают каждый анализ.",
+      "other": "{label}: {count} анализа, от {value} ({day}) до {last} ({lastDay}). Клавиши со стрелками читают каждый анализ."
+    },
+    "summaryFlat": {
+      "one": "{label}: {value} в {count} анализе, с {day} по {lastDay}. Клавиши со стрелками читают каждый анализ.",
+      "few": "{label}: {value} во всех {count} анализах, с {day} по {lastDay}. Клавиши со стрелками читают каждый анализ.",
+      "many": "{label}: {value} во всех {count} анализах, с {day} по {lastDay}. Клавиши со стрелками читают каждый анализ.",
+      "other": "{label}: {value} во всех {count} анализах, с {day} по {lastDay}. Клавиши со стрелками читают каждый анализ."
+    },
+    "summaryOfOne": "{label}: один анализ, {value} ({day}).",
+    "up": "▲ +{amount} к предыдущему"
+  }
+}

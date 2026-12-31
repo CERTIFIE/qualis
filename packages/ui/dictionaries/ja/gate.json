@@ -1,0 +1,136 @@
+{
+  "gate": {
+    "above": "{subject}が上限を超過",
+    "all.blockerIssues": {
+      "other": "ブロッカーの指摘 {count} 件"
+    },
+    "all.bugs": {
+      "other": "バグ {count} 件"
+    },
+    "all.codeSmells": {
+      "other": "コードスメル {count} 件"
+    },
+    "all.criticalIssues": {
+      "other": "クリティカルの指摘 {count} 件"
+    },
+    "all.failedFiles": {
+      "other": "解析されなかったファイル {count} 件"
+    },
+    "all.issues": {
+      "other": "指摘 {count} 件"
+    },
+    "all.majorIssues": {
+      "other": "メジャーの指摘 {count} 件"
+    },
+    "all.securityHotspots": {
+      "other": "セキュリティホットスポット {count} 件"
+    },
+    "all.testFailures": {
+      "other": "テストの失敗 {count} 件"
+    },
+    "all.uncheckedDependencies": {
+      "other": "未確認の依存関係 {count} 件"
+    },
+    "all.vulnerabilities": {
+      "other": "脆弱性 {count} 件"
+    },
+    "because": "{start}：{reasons}",
+    "below": "{subject}が基準未満",
+    "conditionsFailed": {
+      "other": "<b>{gate}</b> の {count} 条件中 {failed} 件が不合格"
+    },
+    "count.failed": {
+      "other": "{count} 件不合格"
+    },
+    "count.no-data": {
+      "other": "{count} 件データなし"
+    },
+    "count.passed": {
+      "other": "{count} 件合格"
+    },
+    "fails": "品質ゲート不合格",
+    "failsAbove": "{limit} を超えると不合格",
+    "failsBelow": "{limit} を下回ると不合格",
+    "itsFails": "品質ゲートは不合格です",
+    "itsPasses": "品質ゲートは合格です",
+    "limited": "{reason}（基準 {limit}）",
+    "measured": "{subject} {value}（基準 {limit}）",
+    "more": {
+      "other": "ほか {count} 件"
+    },
+    "new.blockerIssues": {
+      "other": "新しいブロッカーの指摘 {count} 件"
+    },
+    "new.bugs": {
+      "other": "新しいバグ {count} 件"
+    },
+    "new.codeSmells": {
+      "other": "新しいコードスメル {count} 件"
+    },
+    "new.criticalIssues": {
+      "other": "新しいクリティカルの指摘 {count} 件"
+    },
+    "new.failedFiles": {
+      "other": "解析されなかった新しいファイル {count} 件"
+    },
+    "new.issues": {
+      "other": "新しい指摘 {count} 件"
+    },
+    "new.majorIssues": {
+      "other": "新しいメジャーの指摘 {count} 件"
+    },
+    "new.securityHotspots": {
+      "other": "新しいセキュリティホットスポット {count} 件"
+    },
+    "new.testFailures": {
+      "other": "新しいテストの失敗 {count} 件"
+    },
+    "new.uncheckedDependencies": {
+      "other": "未確認の新しい依存関係 {count} 件"
+    },
+    "new.vulnerabilities": {
+      "other": "新しい脆弱性 {count} 件"
+    },
+    "newKind.blockerIssues": "新しいブロッカーの指摘",
+    "newKind.bugs": "新しいバグ",
+    "newKind.codeSmells": "新しいコードスメル",
+    "newKind.criticalIssues": "新しいクリティカルの指摘",
+    "newKind.failedFiles": "解析されなかった新しいファイル",
+    "newKind.issues": "新しい指摘",
+    "newKind.majorIssues": "新しいメジャーの指摘",
+    "newKind.securityHotspots": "新しいセキュリティホットスポット",
+    "newKind.testFailures": "新しいテストの失敗",
+    "newKind.uncheckedDependencies": "未確認の新しい依存関係",
+    "newKind.vulnerabilities": "新しい脆弱性",
+    "noDataOf": "{sources}のデータなし",
+    "notEvaluated": "未評価：{reason}",
+    "ofAll": "{reason}（すべて）",
+    "ofNewCode": "新しいコードの{metric}",
+    "ofSome": "{reason}（{count}）",
+    "or": "{first}または{next}",
+    "source.blockerIssues": "ブロッカーの指摘",
+    "source.branchCoverage": "分岐カバレッジ",
+    "source.bugs": "バグ",
+    "source.codeSmells": "コードスメル",
+    "source.coverage": "カバレッジ",
+    "source.criticalIssues": "クリティカルの指摘",
+    "source.debtRatio": "負債比率",
+    "source.duplicatedLinesDensity": "重複行",
+    "source.failedFiles": "解析されなかったファイル",
+    "source.issues": "指摘",
+    "source.lineCoverage": "行カバレッジ",
+    "source.maintainabilityRating": "保守性の評価",
+    "source.majorIssues": "メジャーの指摘",
+    "source.reliabilityRating": "信頼性の評価",
+    "source.securityHotspots": "セキュリティホットスポット",
+    "source.securityRating": "セキュリティの評価",
+    "source.technicalDebtMinutes": "技術的負債",
+    "source.test": "テスト",
+    "source.testFailures": "テストの失敗",
+    "source.testSuccessDensity": "テストの成功率",
+    "source.uncheckedDependencies": "未確認の依存関係",
+    "source.vulnerabilities": "脆弱性",
+    "subtitle": "条件が 1 つでも満たされないと不合格になります。データのない条件で不合格になるのは onNoData: fail（または --strict）のときだけです。",
+    "worseThan": "{rating} より悪い"
+  }
+}

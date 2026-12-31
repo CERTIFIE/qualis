@@ -1,0 +1,152 @@
+{
+  "favorites": {
+    "add": "添加到收藏 · 保存在此浏览器中",
+    "addName": "将 {name} 添加到收藏",
+    "all": "全部",
+    "explained": "仅保存在此浏览器中。收藏的解决方案会完整显示；收藏的属于其他解决方案的项目会单独显示。",
+    "failing": "未通过",
+    "favorite": "收藏",
+    "favorites": "收藏",
+    "hint": "使用项目或解决方案卡片上的书签，将其保留在这里。收藏<b>仅保存在此浏览器中</b>：Qualis 没有用户账户，其他浏览器和其他人各有自己的收藏。",
+    "none": "还没有收藏",
+    "onlyHere": "收藏仅保存在此浏览器中：Qualis 没有用户账户。",
+    "remove": "从收藏中移除 · 保存在此浏览器中",
+    "removeName": "将 {name} 从收藏中移除",
+    "show": "显示",
+    "showAll": "显示所有项目",
+    "spoken": "已收藏"
+  },
+  "projects": {
+    "all": "所有项目",
+    "analyses": "分析",
+    "emptyHint": "Qualis 每次访问时都会读取 <code>{folder}</code>，其中还没有有效的 <code>report.json</code>。在项目文件夹中运行 <code>qualis analyze</code>：分析一写入，此页面就会显示。",
+    "failing": "未通过质量门禁",
+    "failingOf": "{failed}<small>/ {total}</small>",
+    "gate": "门禁",
+    "inLines": {
+      "other": "共 {count} 行代码"
+    },
+    "inSolution": "属于 {name}",
+    "issuesOf": "{name} 的问题",
+    "issuesOfThis": "问题 · 此项目",
+    "latest": "最新分析",
+    "matching": {
+      "other": "{count} 个项目匹配“{query}”"
+    },
+    "never": "从未分析",
+    "noAnalyses": "还没有分析",
+    "noMatch": "没有匹配“{query}”的项目。",
+    "noReport": "<code>{folder}</code> 中还没有 report.json。请在项目中运行 <code>qualis analyze</code>。",
+    "noTrend": "趋势从第二次分析开始显示",
+    "none": "这些文件夹中没有已分析的项目",
+    "noneFailing": "无",
+    "noneFails": "所有项目都通过了质量门禁。",
+    "noneFound": "尚未找到项目。",
+    "noneHint": "Qualis 界面显示用 <code>qualis analyze</code> 分析过的项目：启动时指定的文件夹（<code>{command}</code>），以及使用 Docker 时挂载在 <code>/workspace</code> 的文件夹。分析一个项目，它就会自动出现在这里。",
+    "noneYet": "暂无",
+    "openSolution": "打开解决方案",
+    "project": "项目",
+    "readFrom": "分析读取自 {folder}",
+    "reportsAndHistory": ".qualis 报告和历史",
+    "reread": "每次访问时重新读取",
+    "sorted": "按最新分析排序",
+    "subtitle": "您项目的 .qualis 文件夹，每次访问时重新读取：新的分析会自动出现。作为解决方案分析的文件夹会将其项目归为一组。",
+    "trend": {
+      "other": "问题 · {count} 次分析"
+    },
+    "trendOfLatest": {
+      "other": "问题 · 最近 {count} 次分析"
+    },
+    "unreadable": "没有可读取的分析",
+    "unreadableFiles": "无法读取的文件或文件夹",
+    "unreadableHint": {
+      "other": "<code>{folder}</code> 中有 {count} 个文件，但没有一个是有效的报告。打开项目查看原因，或重新运行 <code>qualis analyze</code>。"
+    }
+  },
+  "report": {
+    "invalid": "不是有效的 Qualis 报告：{reason}",
+    "unreadable": "无法读取文件：{reason}"
+  },
+  "solution": {
+    "allPass": {
+      "other": "全部 {count} 个项目均通过"
+    },
+    "allPassed": {
+      "other": "全部 {count} 个通过"
+    },
+    "allTab": "全部",
+    "behind": "{total} 个中有 {stale} 个落后",
+    "coverage": "覆盖率 {coverage}，按待覆盖行数加权",
+    "debtRatio": "债务率 {ratio} · 加权",
+    "empty": "此解决方案中没有已分析的项目",
+    "emptyHint": "其 <code>.qualis/solution.json</code> 列出的项目还没有分析：请在解决方案文件夹中运行 <code>qualis analyze</code>。",
+    "failing": "{total} 个中有 {failed} 个未通过",
+    "failingAre": "{total} 个中有 {failed} 个未通过：<b>{names}</b>",
+    "failingNames": "未通过：<names></names>",
+    "foundUnder": "在 {folder} 下找到的项目",
+    "gates": "质量门禁",
+    "gatesSubtitle": "每个项目保留自己的门禁；解决方案只做统计。",
+    "howSummed": "问题、债务和代码行数为总和。覆盖率按待覆盖行数加权，重复按行数加权，债务率按代码行数加权。评级取各项目中最差的。",
+    "issuesOf": "{name} 的问题，所有项目",
+    "issuesOfAll": "问题 · 所有项目",
+    "largest": "最大：{name}",
+    "latest": "最新 {date}",
+    "lowest": "最低 {coverage}",
+    "lowestName": "最低：{name}",
+    "lowestProject": "最低：{name}",
+    "noAnalysis": "还没有项目进行过分析。",
+    "noAnalysisShort": "无分析",
+    "noCoverage": "无覆盖率报告",
+    "noProjects": "还没有项目",
+    "noneAnalysed": "还没有项目进行过分析",
+    "notAnalysed": {
+      "other": "{count} 个未分析"
+    },
+    "note": {
+      "other": "评级：{count} 个项目中最差的 · 覆盖率和重复按规模加权"
+    },
+    "onlyPasses": "唯一的项目已通过",
+    "onlyProject": "仅 {name}，不是整个解决方案",
+    "place": "解决方案中的第 {place} 个项目，共 {total} 个",
+    "projects": "此解决方案中的项目",
+    "projectsIn": "{name} 中的项目",
+    "ratings": {
+      "other": "评级 · {count} 个项目中最差的"
+    },
+    "ratingsSubtitle": "解决方案的水平取决于其最弱的项目。",
+    "share": {
+      "other": "{name}：{count} 行"
+    },
+    "solution": "解决方案",
+    "spokenCoverage": "覆盖率 {coverage}，按待覆盖行数加权。",
+    "spokenLowest": "覆盖率 {coverage}，按待覆盖行数加权；最低为 {name} {lowest}。",
+    "spokenShares": "各项目的代码行数：{shares}。",
+    "sumOf": {
+      "other": "{count} 个项目的总和"
+    },
+    "tabFailed": "质量门禁未通过",
+    "tabNone": "无分析",
+    "tabPassed": "质量门禁已通过",
+    "weighted": "加权",
+    "worst": "最差：{projects}"
+  },
+  "stale": {
+    "behind": {
+      "other": "此分析<b>落后 {branch} {count} 个提交</b> · 最新提交 {ago}（<code>{revision}</code>）"
+    },
+    "branchMoved": "分支已移动",
+    "commitsBehind": {
+      "other": "落后 {count} 个提交"
+    },
+    "copy": "复制 qualis analyze",
+    "moved": "<b>{branch} 已移动</b>：所分析的提交已不在该分支上 · 最新提交 {ago}（<code>{revision}</code>）",
+    "titleBehind": "分析于 {analysed}；{branch} 现在位于 {latest}（{ago}）",
+    "titleMoved": "所分析的提交已不在 {branch} 上；{branch} 现在位于 {latest}（{ago}）",
+    "upToDate": "已是最新"
+  },
+  "start": {
+    "claim": "是什么阻止您的代码通过，以及应先修复什么。",
+    "reads": "Qualis 每次访问时都会读取您项目的 <code>.qualis</code> 文件夹，且不做任何更改。",
+    "recent": "最近的项目"
+  }
+}

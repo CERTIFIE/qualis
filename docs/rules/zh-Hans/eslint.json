@@ -1,0 +1,897 @@
+{
+  "eslint:constructor-super": {
+    "source": "6d587e3cdcb05243",
+    "name": "要求在构造函数中调用 super()",
+    "description": "要求在构造函数中调用 `super()`。原样运行 ESLint 的 `constructor-super` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:for-direction": {
+    "source": "1a3a8206bb4fc8ad",
+    "name": "强制 for 循环的更新子句按正确方向移动计数器",
+    "description": "强制 `for` 循环的更新子句按正确方向移动计数器。原样运行 ESLint 的 `for-direction` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:getter-return": {
+    "source": "dde1ec3af7b636af",
+    "name": "强制在 getter 中使用 return 语句",
+    "description": "强制在 getter 中使用 `return` 语句。原样运行 ESLint 的 `getter-return` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-async-promise-executor": {
+    "source": "512e8dc2acc719c8",
+    "name": "禁止使用 async 函数作为 Promise 执行器",
+    "description": "禁止使用 async 函数作为 Promise 执行器。原样运行 ESLint 的 `no-async-promise-executor` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-case-declarations": {
+    "source": "30c17e424df37fcc",
+    "name": "禁止在 case 子句中使用词法声明",
+    "description": "禁止在 case 子句中使用词法声明。原样运行 ESLint 的 `no-case-declarations` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-class-assign": {
+    "source": "76eef502358e4acf",
+    "name": "禁止对类成员重新赋值",
+    "description": "禁止对类成员重新赋值。原样运行 ESLint 的 `no-class-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-compare-neg-zero": {
+    "source": "21819b60a7504298",
+    "name": "禁止与 -0 比较",
+    "description": "禁止与 `-0` 比较。原样运行 ESLint 的 `no-compare-neg-zero` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-cond-assign": {
+    "source": "b10cef3f97a4c23f",
+    "name": "禁止在条件表达式中使用赋值运算符",
+    "description": "禁止在条件表达式中使用赋值运算符。原样运行 ESLint 的 `no-cond-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-481。启用该规则后，它会取代检测同一问题的 `typescript:no-cond-assign`。"
+  },
+  "eslint:no-const-assign": {
+    "source": "14f16f50304fd658",
+    "name": "禁止对 const、using 和 await using 变量重新赋值",
+    "description": "禁止对 `const`、`using` 和 `await using` 变量重新赋值。原样运行 ESLint 的 `no-const-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-constant-binary-expression": {
+    "source": "d8b709f66491f5bf",
+    "name": "禁止运算不影响值的表达式",
+    "description": "禁止运算不影响值的表达式。原样运行 ESLint 的 `no-constant-binary-expression` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-constant-condition": {
+    "source": "c01036bb990983cf",
+    "name": "禁止在条件中使用常量表达式",
+    "description": "禁止在条件中使用常量表达式。原样运行 ESLint 的 `no-constant-condition` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-control-regex": {
+    "source": "e65c0e33fe372496",
+    "name": "禁止在正则表达式中使用控制字符",
+    "description": "禁止在正则表达式中使用控制字符。原样运行 ESLint 的 `no-control-regex` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-debugger": {
+    "source": "347502e386785d94",
+    "name": "禁止使用 debugger",
+    "description": "禁止使用 `debugger`。原样运行 ESLint 的 `no-debugger` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-489。启用该规则后，它会取代检测同一问题的 `typescript:no-debugger`。"
+  },
+  "eslint:no-delete-var": {
+    "source": "4fe85e55c6f4f227",
+    "name": "禁止删除变量",
+    "description": "禁止删除变量。原样运行 ESLint 的 `no-delete-var` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-dupe-args": {
+    "source": "a2680e91c6455321",
+    "name": "禁止在 function 定义中出现重复参数",
+    "description": "禁止在 `function` 定义中出现重复参数。原样运行 ESLint 的 `no-dupe-args` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-dupe-class-members": {
+    "source": "c01ca148ac0d5da5",
+    "name": "禁止重复的类成员",
+    "description": "禁止重复的类成员。原样运行 ESLint 的 `no-dupe-class-members` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-dupe-else-if": {
+    "source": "aabedba94cbe62f2",
+    "name": "禁止在 if-else-if 链中出现重复条件",
+    "description": "禁止在 if-else-if 链中出现重复条件。原样运行 ESLint 的 `no-dupe-else-if` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-dupe-keys": {
+    "source": "737038ff3d65bf7d",
+    "name": "禁止在对象字面量中出现重复的键",
+    "description": "禁止在对象字面量中出现重复的键。原样运行 ESLint 的 `no-dupe-keys` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-563。它与 `typescript:no-dupe-keys` 重叠，因此默认禁用；如果您更喜欢 ESLint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:no-duplicate-case": {
+    "source": "87e9293dc5d3ddfb",
+    "name": "禁止重复的 case 标签",
+    "description": "禁止重复的 case 标签。原样运行 ESLint 的 `no-duplicate-case` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。启用该规则后，它会取代检测同一问题的 `typescript:no-duplicate-case`。"
+  },
+  "eslint:no-empty": {
+    "source": "f50db93bfdfbbe52",
+    "name": "禁止空的块语句",
+    "description": "禁止空的块语句。原样运行 ESLint 的 `no-empty` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。启用该规则后，它会取代检测同一问题的 `typescript:no-empty-catch`。"
+  },
+  "eslint:no-empty-character-class": {
+    "source": "c5365c9767e4e18c",
+    "name": "禁止在正则表达式中使用空字符类",
+    "description": "禁止在正则表达式中使用空字符类。原样运行 ESLint 的 `no-empty-character-class` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-empty-pattern": {
+    "source": "ff489ec7580d6530",
+    "name": "禁止空的解构模式",
+    "description": "禁止空的解构模式。原样运行 ESLint 的 `no-empty-pattern` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-empty-static-block": {
+    "source": "a6aac65c4a57f7e1",
+    "name": "禁止空的 static 块",
+    "description": "禁止空的 static 块。原样运行 ESLint 的 `no-empty-static-block` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-eval": {
+    "source": "6a66f31bdd4127f8",
+    "name": "禁止使用 eval()",
+    "description": "禁止使用 `eval()`。原样运行 ESLint 的 `no-eval` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-95。启用该规则后，它会取代检测同一问题的 `typescript:no-eval`。"
+  },
+  "eslint:no-ex-assign": {
+    "source": "ad7a698a9884d00c",
+    "name": "禁止在 catch 子句中对异常重新赋值",
+    "description": "禁止在 `catch` 子句中对异常重新赋值。原样运行 ESLint 的 `no-ex-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-extra-boolean-cast": {
+    "source": "e287bb4d853b00dc",
+    "name": "禁止不必要的布尔类型转换",
+    "description": "禁止不必要的布尔类型转换。原样运行 ESLint 的 `no-extra-boolean-cast` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-fallthrough": {
+    "source": "9b060f293a9d18d1",
+    "name": "禁止 case 语句贯穿",
+    "description": "禁止 `case` 语句贯穿。原样运行 ESLint 的 `no-fallthrough` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-484。启用该规则后，它会取代检测同一问题的 `typescript:no-fallthrough`。"
+  },
+  "eslint:no-func-assign": {
+    "source": "fd922fece3efb0c7",
+    "name": "禁止对 function 声明重新赋值",
+    "description": "禁止对 `function` 声明重新赋值。原样运行 ESLint 的 `no-func-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-global-assign": {
+    "source": "bf459dc63d8dc9f0",
+    "name": "禁止对原生对象或只读全局变量赋值",
+    "description": "禁止对原生对象或只读全局变量赋值。原样运行 ESLint 的 `no-global-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-implied-eval": {
+    "source": "d4bb032decf4d750",
+    "name": "禁止使用类似 eval() 的方法",
+    "description": "禁止使用类似 `eval()` 的方法。原样运行 ESLint 的 `no-implied-eval` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-95。它与 `typescript:no-implied-eval` 重叠，因此默认禁用；如果您更喜欢 ESLint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:no-import-assign": {
+    "source": "fcbf74bb98005daf",
+    "name": "禁止对导入的绑定赋值",
+    "description": "禁止对导入的绑定赋值。原样运行 ESLint 的 `no-import-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-invalid-regexp": {
+    "source": "c109fd2987c86b3f",
+    "name": "禁止在 RegExp 构造函数中使用无效的正则表达式字符串",
+    "description": "禁止在 `RegExp` 构造函数中使用无效的正则表达式字符串。原样运行 ESLint 的 `no-invalid-regexp` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-irregular-whitespace": {
+    "source": "82f72f41bdf90dc6",
+    "name": "禁止不规则的空白字符",
+    "description": "禁止不规则的空白字符。原样运行 ESLint 的 `no-irregular-whitespace` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-loss-of-precision": {
+    "source": "46b1084d30927cde",
+    "name": "禁止会丢失精度的数字字面量",
+    "description": "禁止会丢失精度的数字字面量。原样运行 ESLint 的 `no-loss-of-precision` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-misleading-character-class": {
+    "source": "7b75a3103221a654",
+    "name": "禁止在字符类语法中使用由多个码点组成的字符",
+    "description": "禁止在字符类语法中使用由多个码点组成的字符。原样运行 ESLint 的 `no-misleading-character-class` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-new-func": {
+    "source": "821284f19ba9b586",
+    "name": "禁止对 Function 对象使用 new 运算符",
+    "description": "禁止对 `Function` 对象使用 `new` 运算符。原样运行 ESLint 的 `no-new-func` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-95。它与 `typescript:no-implied-eval` 重叠，因此默认禁用；如果您更喜欢 ESLint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:no-new-native-nonconstructor": {
+    "source": "3dfe959cfe871e0b",
+    "name": "禁止对非构造函数的全局函数使用 new 运算符",
+    "description": "禁止对非构造函数的全局函数使用 `new` 运算符。原样运行 ESLint 的 `no-new-native-nonconstructor` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-nonoctal-decimal-escape": {
+    "source": "bae5e2a196f2b08b",
+    "name": "禁止在字符串字面量中使用 \\8 和 \\9 转义序列",
+    "description": "禁止在字符串字面量中使用 `\\8` 和 `\\9` 转义序列。原样运行 ESLint 的 `no-nonoctal-decimal-escape` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-obj-calls": {
+    "source": "fc48e932ab5b718e",
+    "name": "禁止将全局对象的属性作为函数调用",
+    "description": "禁止将全局对象的属性作为函数调用。原样运行 ESLint 的 `no-obj-calls` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-octal": {
+    "source": "077fd8d49eca37d4",
+    "name": "禁止八进制字面量",
+    "description": "禁止八进制字面量。原样运行 ESLint 的 `no-octal` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-prototype-builtins": {
+    "source": "b47efa6247746572",
+    "name": "禁止直接在对象上调用某些 Object.prototype 方法",
+    "description": "禁止直接在对象上调用某些 `Object.prototype` 方法。原样运行 ESLint 的 `no-prototype-builtins` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-redeclare": {
+    "source": "ad2ebb5239a0e58e",
+    "name": "禁止重复声明变量",
+    "description": "禁止重复声明变量。原样运行 ESLint 的 `no-redeclare` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-regex-spaces": {
+    "source": "625096452f54a774",
+    "name": "禁止在正则表达式中使用多个连续空格",
+    "description": "禁止在正则表达式中使用多个连续空格。原样运行 ESLint 的 `no-regex-spaces` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-self-assign": {
+    "source": "8bd26333e0d349e9",
+    "name": "禁止两侧完全相同的赋值",
+    "description": "禁止两侧完全相同的赋值。原样运行 ESLint 的 `no-self-assign` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-setter-return": {
+    "source": "c6029baf741b0dd9",
+    "name": "禁止从 setter 返回值",
+    "description": "禁止从 setter 返回值。原样运行 ESLint 的 `no-setter-return` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-shadow-restricted-names": {
+    "source": "9a7e7bed06819133",
+    "name": "禁止标识符遮蔽受限名称",
+    "description": "禁止标识符遮蔽受限名称。原样运行 ESLint 的 `no-shadow-restricted-names` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-sparse-arrays": {
+    "source": "807f9967d3603554",
+    "name": "禁止稀疏数组",
+    "description": "禁止稀疏数组。原样运行 ESLint 的 `no-sparse-arrays` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-this-before-super": {
+    "source": "b5e94ddf3835dcfd",
+    "name": "禁止在构造函数中调用 super() 之前使用 this/super",
+    "description": "禁止在构造函数中调用 `super()` 之前使用 `this`/`super`。原样运行 ESLint 的 `no-this-before-super` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unassigned-vars": {
+    "source": "976ba6b7ae0f5ed6",
+    "name": "禁止读取但从未赋值的 let 或 var 变量",
+    "description": "禁止读取但从未赋值的 `let` 或 `var` 变量。原样运行 ESLint 的 `no-unassigned-vars` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-undef": {
+    "source": "844925be19727111",
+    "name": "禁止使用未声明的变量，除非在 /*global */ 注释中提及",
+    "description": "禁止使用未声明的变量，除非在 `/*global */` 注释中提及。原样运行 ESLint 的 `no-undef` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unexpected-multiline": {
+    "source": "50d43d7e93cfc834",
+    "name": "禁止令人困惑的多行表达式",
+    "description": "禁止令人困惑的多行表达式。原样运行 ESLint 的 `no-unexpected-multiline` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unreachable": {
+    "source": "b06ad7f088ab7373",
+    "name": "禁止在 return、throw、continue 和 break 语句之后出现不可达代码",
+    "description": "禁止在 `return`、`throw`、`continue` 和 `break` 语句之后出现不可达代码。原样运行 ESLint 的 `no-unreachable` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-561。它与 `typescript:no-unreachable` 重叠，因此默认禁用；如果您更喜欢 ESLint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:no-unsafe-finally": {
+    "source": "da5d67bef593ae83",
+    "name": "禁止在 finally 块中使用控制流语句",
+    "description": "禁止在 `finally` 块中使用控制流语句。原样运行 ESLint 的 `no-unsafe-finally` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-584。启用该规则后，它会取代检测同一问题的 `typescript:no-unsafe-finally`。"
+  },
+  "eslint:no-unsafe-negation": {
+    "source": "310eb9d76bdfb787",
+    "name": "禁止对关系运算符的左操作数取反",
+    "description": "禁止对关系运算符的左操作数取反。原样运行 ESLint 的 `no-unsafe-negation` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unsafe-optional-chaining": {
+    "source": "08b9ebc74cfb26a4",
+    "name": "禁止在不允许 undefined 值的上下文中使用可选链",
+    "description": "禁止在不允许 `undefined` 值的上下文中使用可选链。原样运行 ESLint 的 `no-unsafe-optional-chaining` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unused-labels": {
+    "source": "dbd802e83db24bde",
+    "name": "禁止未使用的标签",
+    "description": "禁止未使用的标签。原样运行 ESLint 的 `no-unused-labels` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unused-private-class-members": {
+    "source": "e18daa67587a7853",
+    "name": "禁止未使用的私有类成员",
+    "description": "禁止未使用的私有类成员。原样运行 ESLint 的 `no-unused-private-class-members` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-unused-vars": {
+    "source": "6a19ce92ec1306a7",
+    "name": "禁止未使用的变量",
+    "description": "禁止未使用的变量。原样运行 ESLint 的 `no-unused-vars` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-563。它与 `typescript:unused-declaration` 重叠，因此默认禁用；如果您更喜欢 ESLint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:no-useless-assignment": {
+    "source": "1da2195699cbef7f",
+    "name": "禁止值未被使用的变量赋值",
+    "description": "禁止值未被使用的变量赋值。原样运行 ESLint 的 `no-useless-assignment` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-useless-backreference": {
+    "source": "871c35417bcb186a",
+    "name": "禁止在正则表达式中使用无用的反向引用",
+    "description": "禁止在正则表达式中使用无用的反向引用。原样运行 ESLint 的 `no-useless-backreference` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-useless-catch": {
+    "source": "1c18417cdb2a1d15",
+    "name": "禁止不必要的 catch 子句",
+    "description": "禁止不必要的 `catch` 子句。原样运行 ESLint 的 `no-useless-catch` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-useless-escape": {
+    "source": "ea19d1366bece5ae",
+    "name": "禁止不必要的转义字符",
+    "description": "禁止不必要的转义字符。原样运行 ESLint 的 `no-useless-escape` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-var": {
+    "source": "40d6f40ecb7f3881",
+    "name": "要求使用 let 或 const 而不是 var",
+    "description": "要求使用 `let` 或 `const` 而不是 `var`。原样运行 ESLint 的 `no-var` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:no-with": {
+    "source": "013f1647ef533964",
+    "name": "禁止 with 语句",
+    "description": "禁止 `with` 语句。原样运行 ESLint 的 `no-with` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:prefer-const": {
+    "source": "d3953a940e3bc233",
+    "name": "要求对声明后从未重新赋值的变量使用 const 声明",
+    "description": "要求对声明后从未重新赋值的变量使用 `const` 声明。原样运行 ESLint 的 `prefer-const` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:prefer-rest-params": {
+    "source": "2682e8a5e84c0784",
+    "name": "要求使用剩余参数而不是 arguments",
+    "description": "要求使用剩余参数而不是 `arguments`。原样运行 ESLint 的 `prefer-rest-params` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:prefer-spread": {
+    "source": "3f9bcf76bf543a64",
+    "name": "要求使用展开运算符而不是 .apply()",
+    "description": "要求使用展开运算符而不是 `.apply()`。原样运行 ESLint 的 `prefer-spread` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:preserve-caught-error": {
+    "source": "9cb8f103798d4518",
+    "name": "禁止在重新抛出自定义错误时丢失最初捕获的错误",
+    "description": "禁止在重新抛出自定义错误时丢失最初捕获的错误。原样运行 ESLint 的 `preserve-caught-error` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:require-yield": {
+    "source": "94e66c8f53404f17",
+    "name": "要求生成器函数包含 yield",
+    "description": "要求生成器函数包含 `yield`。原样运行 ESLint 的 `require-yield` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-await-thenable": {
+    "source": "b8a6014fc914ae75",
+    "name": "禁止对不是 Thenable 的值使用 await",
+    "description": "禁止对不是 Thenable 的值使用 await。原样运行 typescript-eslint 的 `@typescript-eslint/await-thenable` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-ban-ts-comment": {
+    "source": "dd308c9c86b80d3e",
+    "name": "禁止 @ts-<directive> 注释，或要求在指令后添加说明",
+    "description": "禁止 `@ts-<directive>` 注释，或要求在指令后添加说明。原样运行 typescript-eslint 的 `@typescript-eslint/ban-ts-comment` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-array-constructor": {
+    "source": "cf1133658230dde0",
+    "name": "禁止通用的 Array 构造函数",
+    "description": "禁止通用的 `Array` 构造函数。原样运行 typescript-eslint 的 `@typescript-eslint/no-array-constructor` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-array-delete": {
+    "source": "21c468b8623fc4c2",
+    "name": "禁止对数组值使用 delete 运算符",
+    "description": "禁止对数组值使用 `delete` 运算符。原样运行 typescript-eslint 的 `@typescript-eslint/no-array-delete` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-base-to-string": {
+    "source": "44f057404314de80",
+    "name": "要求只对转换为字符串后能提供有用信息的对象调用 .toString() 和 .toLocaleString()",
+    "description": "要求只对转换为字符串后能提供有用信息的对象调用 `.toString()` 和 `.toLocaleString()`。原样运行 typescript-eslint 的 `@typescript-eslint/no-base-to-string` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-confusing-void-expression": {
+    "source": "0ad04c42e47dab80",
+    "name": "要求 void 类型的表达式出现在语句位置",
+    "description": "要求 void 类型的表达式出现在语句位置。原样运行 typescript-eslint 的 `@typescript-eslint/no-confusing-void-expression` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-deprecated": {
+    "source": "93b50fd5fc7e205d",
+    "name": "禁止使用标记为 @deprecated 的代码",
+    "description": "禁止使用标记为 `@deprecated` 的代码。原样运行 typescript-eslint 的 `@typescript-eslint/no-deprecated` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。它与 `typescript:deprecated-api` 重叠，因此默认禁用；如果您更喜欢 typescript-eslint 的实现，请启用它来代替那条规则。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-duplicate-enum-values": {
+    "source": "17faa9d56a791488",
+    "name": "禁止重复的枚举成员值",
+    "description": "禁止重复的枚举成员值。原样运行 typescript-eslint 的 `@typescript-eslint/no-duplicate-enum-values` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-duplicate-type-constituents": {
+    "source": "cf346756bb34097f",
+    "name": "禁止联合类型或交叉类型中的重复组成部分",
+    "description": "禁止联合类型或交叉类型中的重复组成部分。原样运行 typescript-eslint 的 `@typescript-eslint/no-duplicate-type-constituents` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-dynamic-delete": {
+    "source": "7490250890ffe7f3",
+    "name": "禁止对计算键表达式使用 delete 运算符",
+    "description": "禁止对计算键表达式使用 `delete` 运算符。原样运行 typescript-eslint 的 `@typescript-eslint/no-dynamic-delete` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-empty-object-type": {
+    "source": "fe2caec25ba756e3",
+    "name": "禁止意外使用\"空对象\"类型",
+    "description": "禁止意外使用\"空对象\"类型。原样运行 typescript-eslint 的 `@typescript-eslint/no-empty-object-type` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-explicit-any": {
+    "source": "bd114470b2cfc077",
+    "name": "禁止 any 类型",
+    "description": "禁止 `any` 类型。原样运行 typescript-eslint 的 `@typescript-eslint/no-explicit-any` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-extra-non-null-assertion": {
+    "source": "0e9fc9f7002760a3",
+    "name": "禁止多余的非空断言",
+    "description": "禁止多余的非空断言。原样运行 typescript-eslint 的 `@typescript-eslint/no-extra-non-null-assertion` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-extraneous-class": {
+    "source": "f4f88fc0af36479c",
+    "name": "禁止将类用作命名空间",
+    "description": "禁止将类用作命名空间。原样运行 typescript-eslint 的 `@typescript-eslint/no-extraneous-class` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-floating-promises": {
+    "source": "5a40e05aeeae0737",
+    "name": "要求妥善处理类似 Promise 的语句",
+    "description": "要求妥善处理类似 Promise 的语句。原样运行 typescript-eslint 的 `@typescript-eslint/no-floating-promises` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-755。它与 `typescript:no-floating-promises` 重叠，因此默认禁用；如果您更喜欢 typescript-eslint 的实现，请启用它来代替那条规则。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-for-in-array": {
+    "source": "f91de87850bf0db3",
+    "name": "禁止使用 for-in 循环遍历数组",
+    "description": "禁止使用 for-in 循环遍历数组。原样运行 typescript-eslint 的 `@typescript-eslint/no-for-in-array` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-generated-empty-object-type": {
+    "source": "d51e18f951197c4b",
+    "name": "禁止结果为\"空对象\"类型的类型运算",
+    "description": "禁止结果为\"空对象\"类型的类型运算。原样运行 typescript-eslint 的 `@typescript-eslint/no-generated-empty-object-type` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-implied-eval": {
+    "source": "2259c0aeff8bfa77",
+    "name": "禁止使用类似 eval() 的函数",
+    "description": "禁止使用类似 `eval()` 的函数。原样运行 typescript-eslint 的 `@typescript-eslint/no-implied-eval` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-95。它与 `typescript:no-implied-eval` 重叠，因此默认禁用；如果您更喜欢 typescript-eslint 的实现，请启用它来代替那条规则。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-invalid-void-type": {
+    "source": "1abdbbad56b3501b",
+    "name": "禁止在泛型或返回类型之外使用 void 类型",
+    "description": "禁止在泛型或返回类型之外使用 `void` 类型。原样运行 typescript-eslint 的 `@typescript-eslint/no-invalid-void-type` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-meaningless-void-operator": {
+    "source": "c523b43ddf137327",
+    "name": "禁止使用 void 运算符，除非用于丢弃值",
+    "description": "禁止使用 `void` 运算符，除非用于丢弃值。原样运行 typescript-eslint 的 `@typescript-eslint/no-meaningless-void-operator` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-misused-new": {
+    "source": "a5e290334a1933a3",
+    "name": "强制正确定义 new 和 constructor",
+    "description": "强制正确定义 `new` 和 `constructor`。原样运行 typescript-eslint 的 `@typescript-eslint/no-misused-new` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-misused-promises": {
+    "source": "f5b7d08e0c3922f6",
+    "name": "禁止在未设计用于处理 Promise 的位置使用 Promise",
+    "description": "禁止在未设计用于处理 Promise 的位置使用 Promise。原样运行 typescript-eslint 的 `@typescript-eslint/no-misused-promises` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-misused-spread": {
+    "source": "77b03756a12ebe26",
+    "name": "禁止在可能导致意外行为时使用展开运算符",
+    "description": "禁止在可能导致意外行为时使用展开运算符。原样运行 typescript-eslint 的 `@typescript-eslint/no-misused-spread` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-mixed-enums": {
+    "source": "7cddd14175321020",
+    "name": "禁止枚举同时包含数字和字符串成员",
+    "description": "禁止枚举同时包含数字和字符串成员。原样运行 typescript-eslint 的 `@typescript-eslint/no-mixed-enums` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-namespace": {
+    "source": "c12861be11abb52d",
+    "name": "禁止 TypeScript 命名空间",
+    "description": "禁止 TypeScript 命名空间。原样运行 typescript-eslint 的 `@typescript-eslint/no-namespace` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-non-null-asserted-nullish-coalescing": {
+    "source": "c11f95815943d480",
+    "name": "禁止在空值合并运算符的左操作数中使用非空断言",
+    "description": "禁止在空值合并运算符的左操作数中使用非空断言。原样运行 typescript-eslint 的 `@typescript-eslint/no-non-null-asserted-nullish-coalescing` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-non-null-asserted-optional-chain": {
+    "source": "c587464399b62330",
+    "name": "禁止在可选链表达式之后使用非空断言",
+    "description": "禁止在可选链表达式之后使用非空断言。原样运行 typescript-eslint 的 `@typescript-eslint/no-non-null-asserted-optional-chain` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-non-null-assertion": {
+    "source": "bbac72da9119de04",
+    "name": "禁止使用后缀运算符 ! 进行非空断言",
+    "description": "禁止使用后缀运算符 `!` 进行非空断言。原样运行 typescript-eslint 的 `@typescript-eslint/no-non-null-assertion` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-redundant-type-constituents": {
+    "source": "ae4529dbd1c28e71",
+    "name": "禁止联合和交叉类型中不起作用或覆盖类型信息的成员",
+    "description": "禁止联合和交叉类型中不起作用或覆盖类型信息的成员。原样运行 typescript-eslint 的 `@typescript-eslint/no-redundant-type-constituents` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-require-imports": {
+    "source": "5930f045ed883261",
+    "name": "禁止调用 require()",
+    "description": "禁止调用 `require()`。原样运行 typescript-eslint 的 `@typescript-eslint/no-require-imports` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-this-alias": {
+    "source": "b17a62099e826231",
+    "name": "禁止为 this 设置别名",
+    "description": "禁止为 `this` 设置别名。原样运行 typescript-eslint 的 `@typescript-eslint/no-this-alias` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-unnecessary-boolean-literal-compare": {
+    "source": "4f02c202a4581f8d",
+    "name": "禁止与布尔字面量进行不必要的相等比较",
+    "description": "禁止与布尔字面量进行不必要的相等比较。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-boolean-literal-compare` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-condition": {
+    "source": "ca917c1be72ce194",
+    "name": "禁止类型始终为真或始终为假的条件",
+    "description": "禁止类型始终为真或始终为假的条件。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-condition` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-template-expression": {
+    "source": "ef59968f2db0e720",
+    "name": "禁止不必要的模板表达式",
+    "description": "禁止不必要的模板表达式。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-template-expression` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-type-arguments": {
+    "source": "0e1d4c37f608c582",
+    "name": "禁止与默认值相同的类型参数",
+    "description": "禁止与默认值相同的类型参数。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-arguments` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-type-assertion": {
+    "source": "7682bde96253a4a9",
+    "name": "禁止不改变表达式类型的类型断言",
+    "description": "禁止不改变表达式类型的类型断言。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-assertion` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-type-constraint": {
+    "source": "08f203d440b38e62",
+    "name": "禁止对泛型类型施加不必要的约束",
+    "description": "禁止对泛型类型施加不必要的约束。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-constraint` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-unnecessary-type-conversion": {
+    "source": "846a6a2ec16be288",
+    "name": "禁止不改变表达式类型或值的转换写法",
+    "description": "禁止不改变表达式类型或值的转换写法。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-conversion` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unnecessary-type-parameters": {
+    "source": "b4398231bc102332",
+    "name": "禁止未被多次使用的类型参数",
+    "description": "禁止未被多次使用的类型参数。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-parameters` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-argument": {
+    "source": "a7ac7e64255e34ea",
+    "name": "禁止使用 any 类型的值调用函数",
+    "description": "禁止使用 `any` 类型的值调用函数。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-argument` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-assignment": {
+    "source": "916ca9a5306c7a18",
+    "name": "禁止将 any 类型的值赋给变量和属性",
+    "description": "禁止将 `any` 类型的值赋给变量和属性。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-assignment` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-call": {
+    "source": "5bff23876a541df5",
+    "name": "禁止调用 any 类型的值",
+    "description": "禁止调用 `any` 类型的值。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-call` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-class-instance-assignment": {
+    "source": "180e415761d78d65",
+    "name": "禁止将非实例值赋给类型为类实例的位置",
+    "description": "禁止将非实例值赋给类型为类实例的位置。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-class-instance-assignment` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-declaration-merging": {
+    "source": "c0df7c148a560150",
+    "name": "禁止不安全的声明合并",
+    "description": "禁止不安全的声明合并。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-declaration-merging` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-unsafe-enum-assignment": {
+    "source": "1adec8915a05faea",
+    "name": "禁止将非枚举值赋给枚举类型的位置",
+    "description": "禁止将非枚举值赋给枚举类型的位置。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-enum-assignment` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-enum-comparison": {
+    "source": "5f25be0e6ebf074c",
+    "name": "禁止将枚举值与非枚举值进行比较",
+    "description": "禁止将枚举值与非枚举值进行比较。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-enum-comparison` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-function-type": {
+    "source": "392e0e6e7a38a5f8",
+    "name": "禁止使用不安全的内置 Function 类型",
+    "description": "禁止使用不安全的内置 Function 类型。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-function-type` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-unsafe-member-access": {
+    "source": "20803b566943f377",
+    "name": "禁止访问 any 类型值的成员",
+    "description": "禁止访问 `any` 类型值的成员。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-member-access` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-return": {
+    "source": "de63c2969f5c478b",
+    "name": "禁止从函数返回 any 类型的值",
+    "description": "禁止从函数返回 `any` 类型的值。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-return` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unsafe-unary-minus": {
+    "source": "8ad4f31dbd6d70c4",
+    "name": "要求一元取负的操作数为数字",
+    "description": "要求一元取负的操作数为数字。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-unary-minus` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unused-expressions": {
+    "source": "1bc05fcaf9e6bd41",
+    "name": "禁止未使用的表达式",
+    "description": "禁止未使用的表达式。原样运行 typescript-eslint 的 `@typescript-eslint/no-unused-expressions` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-unused-vars": {
+    "source": "d92b01138ce27f0d",
+    "name": "禁止未使用的变量",
+    "description": "禁止未使用的变量。原样运行 typescript-eslint 的 `@typescript-eslint/no-unused-vars` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-563。它与 `typescript:unused-declaration` 重叠，因此默认禁用；如果您更喜欢 typescript-eslint 的实现，请启用它来代替那条规则。"
+  },
+  "eslint:ts-no-useless-constructor": {
+    "source": "9d9591fe65620092",
+    "name": "禁止不必要的构造函数",
+    "description": "禁止不必要的构造函数。原样运行 typescript-eslint 的 `@typescript-eslint/no-useless-constructor` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-no-useless-default-assignment": {
+    "source": "de1e477da60d317e",
+    "name": "禁止永远不会使用的默认值",
+    "description": "禁止永远不会使用的默认值。原样运行 typescript-eslint 的 `@typescript-eslint/no-useless-default-assignment` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-wrapper-object-types": {
+    "source": "cfeb6b4d96121d5c",
+    "name": "禁止使用令人困惑的内置原始类型包装类",
+    "description": "禁止使用令人困惑的内置原始类型包装类。原样运行 typescript-eslint 的 `@typescript-eslint/no-wrapper-object-types` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-only-throw-error": {
+    "source": "913508f4b405bcc0",
+    "name": "禁止将非 Error 值作为异常抛出",
+    "description": "禁止将非 `Error` 值作为异常抛出。原样运行 typescript-eslint 的 `@typescript-eslint/only-throw-error` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-prefer-as-const": {
+    "source": "6f5204e23ec3b696",
+    "name": "强制使用 as const 而不是字面量类型",
+    "description": "强制使用 `as const` 而不是字面量类型。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-as-const` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-prefer-literal-enum-member": {
+    "source": "68f556e823ac078f",
+    "name": "要求所有枚举成员都是字面量值",
+    "description": "要求所有枚举成员都是字面量值。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-literal-enum-member` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-prefer-namespace-keyword": {
+    "source": "0cdac890abb2d71d",
+    "name": "要求使用 namespace 关键字而不是 module 关键字声明自定义 TypeScript 模块",
+    "description": "要求使用 `namespace` 关键字而不是 `module` 关键字声明自定义 TypeScript 模块。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-namespace-keyword` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-prefer-promise-reject-errors": {
+    "source": "fe66ebcc8be58143",
+    "name": "要求使用 Error 对象作为 Promise 的拒绝原因",
+    "description": "要求使用 Error 对象作为 Promise 的拒绝原因。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-promise-reject-errors` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-prefer-reduce-type-parameter": {
+    "source": "5a893c8a5df2164a",
+    "name": "强制在调用 Array#reduce 时使用类型参数而不是类型断言",
+    "description": "强制在调用 `Array#reduce` 时使用类型参数而不是类型断言。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-reduce-type-parameter` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-prefer-return-this-type": {
+    "source": "2a7c09d9bb8327cf",
+    "name": "强制在仅返回 this 类型时使用 this",
+    "description": "强制在仅返回 `this` 类型时使用 `this`。原样运行 typescript-eslint 的 `@typescript-eslint/prefer-return-this-type` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-related-getter-setter-pairs": {
+    "source": "f93a88f829ac0177",
+    "name": "强制 get() 的类型可赋值给对应 set() 的类型",
+    "description": "强制 `get()` 的类型可赋值给对应 `set()` 的类型。原样运行 typescript-eslint 的 `@typescript-eslint/related-getter-setter-pairs` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-require-await": {
+    "source": "1c8bb2e809f69aa7",
+    "name": "禁止既不返回 promise 也没有 await 表达式的 async 函数",
+    "description": "禁止既不返回 promise 也没有 `await` 表达式的 async 函数。原样运行 typescript-eslint 的 `@typescript-eslint/require-await` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-restrict-plus-operands": {
+    "source": "1b4c0932cf678415",
+    "name": "要求加法的两个操作数类型相同，且为 bigint、number 或 string",
+    "description": "要求加法的两个操作数类型相同，且为 `bigint`、`number` 或 `string`。原样运行 typescript-eslint 的 `@typescript-eslint/restrict-plus-operands` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-restrict-template-expressions": {
+    "source": "0c273cf7f5ccd6d9",
+    "name": "强制模板字面量表达式为 string 类型",
+    "description": "强制模板字面量表达式为 `string` 类型。原样运行 typescript-eslint 的 `@typescript-eslint/restrict-template-expressions` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-return-await": {
+    "source": "70e0fdb63a0e96ef",
+    "name": "强制对返回的 promise 一致地使用 await",
+    "description": "强制对返回的 promise 一致地使用 await。原样运行 typescript-eslint 的 `@typescript-eslint/return-await` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-triple-slash-reference": {
+    "source": "033d45af66972884",
+    "name": "禁止某些三斜线指令，改用 ES6 风格的 import 声明",
+    "description": "禁止某些三斜线指令，改用 ES6 风格的 import 声明。原样运行 typescript-eslint 的 `@typescript-eslint/triple-slash-reference` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-unbound-method": {
+    "source": "e161f813058c162e",
+    "name": "强制以预期的作用域调用未绑定的方法",
+    "description": "强制以预期的作用域调用未绑定的方法。原样运行 typescript-eslint 的 `@typescript-eslint/unbound-method` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-unified-signatures": {
+    "source": "914030f0f8252da6",
+    "name": "禁止可以通过联合类型或可选/剩余参数合并为一个的两个重载",
+    "description": "禁止可以通过联合类型或可选/剩余参数合并为一个的两个重载。原样运行 typescript-eslint 的 `@typescript-eslint/unified-signatures` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。"
+  },
+  "eslint:ts-use-unknown-in-catch-callback-variable": {
+    "source": "5ce4374a9d527d73",
+    "name": "强制将 Promise 拒绝回调中的参数类型设为 unknown",
+    "description": "强制将 Promise 拒绝回调中的参数类型设为 `unknown`。原样运行 typescript-eslint 的 `@typescript-eslint/use-unknown-in-catch-callback-variable` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:use-isnan": {
+    "source": "f5453c1221d7f2cd",
+    "name": "要求在检查 NaN 时调用 isNaN()",
+    "description": "要求在检查 `NaN` 时调用 `isNaN()`。原样运行 ESLint 的 `use-isnan` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-570。启用该规则后，它会取代检测同一问题的 `typescript:no-compare-nan`。"
+  },
+  "eslint:valid-typeof": {
+    "source": "d3bd909e6d8205c8",
+    "name": "强制将 typeof 表达式与有效字符串进行比较",
+    "description": "强制将 `typeof` 表达式与有效字符串进行比较。原样运行 ESLint 的 `valid-typeof` 规则。",
+    "rationale": "该规则由 ESLint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。MITRE 将其根本弱点归类为 CWE-570。启用该规则后，它会取代检测同一问题的 `typescript:valid-typeof`。"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "すべて",
+    "count": "{count} 件中 {shown} 件のルール",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "言語",
+    "search": "検索",
+    "severity": "重大度",
+    "type": "種類"
+  },
+  "code": {
+    "compliant": "準拠",
+    "copy": "コピー",
+    "copyCode": "コードをコピー",
+    "copied": "コピーしました",
+    "noncompliant": "非準拠"
+  },
+  "notice": {
+    "english": "英語のページを読む",
+    "missing": "このページはまだ翻訳されていないため、英語で表示しています。",
+    "outdated": "この翻訳のあとに英語のページが変更されました。"
+  },
+  "page": {
+    "copyMarkdown": "MD をコピー",
+    "menu": "ドキュメントのメニュー",
+    "next": "次へ",
+    "onThisPage": "このページの内容",
+    "pagination": "ページ送り",
+    "previous": "前へ",
+    "sectionLink": "このセクションへのリンク",
+    "stable": "安定版のドキュメント",
+    "version": "バージョン {version}"
+  },
+  "site": {
+    "closeSearch": "検索を閉じる",
+    "download": "ダウンロード",
+    "home": "Qualis のホーム",
+    "icons": "アイコン：Lucide（ISC）",
+    "language": "言語",
+    "main": "メイン",
+    "menu": "メニュー",
+    "noResults": "「{query}」に一致する結果はありません",
+    "search": "検索",
+    "searchPages": "ページとルールを検索",
+    "skip": "本文へ移動",
+    "source": "ソースを見る",
+    "sourceCode": "ソースコード",
+    "theme": "テーマを切り替え"
+  }
+}

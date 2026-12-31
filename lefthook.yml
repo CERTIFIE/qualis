@@ -1,0 +1,16 @@
+# Git hooks (CLAUDE.md, "Before a change is done"): installed by `pnpm install`, or by `pnpm exec lefthook install`.
+pre-commit:
+  parallel: false
+  jobs:
+    # The staged code formatted, and the formatted files staged again.
+    - name: format
+      glob: "*.{ts,tsx,mjs,js}"
+      run: pnpm exec oxfmt {staged_files}
+      stage_fixed: true
+    # The lint of the staged files: a file you touch leaves without bugs and security issues (CLAUDE.md, "No later").
+    - name: lint
+      glob: "*.{ts,tsx,mjs,js}"
+      run: pnpm exec oxlint {staged_files}
+    - name: typecheck
+      glob: "*.{ts,tsx}"
+      run: pnpm typecheck

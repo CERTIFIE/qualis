@@ -1,0 +1,4 @@
+{
+  "$schema": "https://certifie.github.io/qualis/schemas/config.schema.json",
+  "rules": { "typescript:deprecated-api": { "exclude": ["src/rules.ts"] } }
+}

@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.qualis/
+.claude/
+docs/site
+/coverage/
+/docs/coverage/
+/packages/*/coverage/
+/plugins/*/coverage/
+reports/

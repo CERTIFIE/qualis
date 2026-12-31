@@ -1,0 +1,297 @@
+{
+  "advisory": {
+    "critical": "严重",
+    "high": "高",
+    "low": "低",
+    "malicious": "恶意",
+    "medium": "中",
+    "unknown": "严重程度未知"
+  },
+  "analysis": {
+    "diagnostics": "诊断信息",
+    "from": "来自 {sources}",
+    "languages": "语言 · 代码行数",
+    "linesByLanguage": "各语言的代码行数",
+    "moreMessages": {
+      "other": "…另有 {count} 条"
+    },
+    "noMessages": "无",
+    "notMeasured": "未计入上方的度量",
+    "plugins": "插件",
+    "schema": "开始时间",
+    "started": "报告架构",
+    "testCode": "测试代码"
+  },
+  "complexity": {
+    "averageIndex": "可维护性指数 · 平均 {average}",
+    "byComplexity": "按复杂度划分的函数",
+    "byCyclomatic": "按圈复杂度划分的函数",
+    "byIndex": "按可维护性指数划分的函数",
+    "cognitive": "认知",
+    "comments": "注释 {density}",
+    "cyclomatic": "圈复杂度",
+    "density": "{density} / 1k LOC · 平均 {average}",
+    "high": "高",
+    "low": "低",
+    "lowestIndex": "最低 MI",
+    "max": "单个函数最高 {max}",
+    "moderate": "中等",
+    "noHalstead": "无 Halstead 数据",
+    "noHalsteadHint": "没有插件提供 Halstead 计数。",
+    "title": "规模与复杂度",
+    "veryHigh": "很高"
+  },
+  "coverage": {
+    "addReports": "在分析中添加 <code>coverage.reports</code>（LCOV、Cobertura、OpenCover、JaCoCo、Clover 或 Go）或 <code>--coverage</code>。",
+    "branch": "分支 {coverage}",
+    "combined": "综合",
+    "conditions": {
+      "other": "{count} 个条件中的 {covered} 个"
+    },
+    "gate": "门禁 {target}",
+    "line": "行 {coverage}",
+    "lines": {
+      "other": "{count} 行中的 {covered} 行 · 未覆盖 {uncovered}"
+    },
+    "newLines": "覆盖率报告中包含的新行",
+    "noBranches": "无分支数据",
+    "noData": "无覆盖率数据",
+    "noReport": "无覆盖率报告",
+    "noneOnNew": "新代码无覆盖率",
+    "noneOnNewHint": "覆盖率报告未提到任何新行。",
+    "onNew": "新代码的覆盖率",
+    "parts": "行 {line} · 分支 {branch}",
+    "points": "{value} 个百分点",
+    "short": "覆盖率",
+    "spoken": "覆盖率 {coverage}。",
+    "spokenTarget": "覆盖率 {coverage}，质量门禁目标 {target}。",
+    "target": "目标 {target}",
+    "unreported": {
+      "other": "<b>{count} 个文件</b>不在任何覆盖率报告中，计为未覆盖（<code>coverage.missingFiles</code>）。"
+    },
+    "value": "覆盖率 {coverage}"
+  },
+  "debt": {
+    "above": "{rating} 高于 {limit}",
+    "onBands": "债务率 {ratio}，位于 A 至 E 区间",
+    "over": {
+      "other": "{minutes} 分钟，共 {count} 行代码"
+    },
+    "ratio": "债务率 {ratio}",
+    "spoken": "债务率 {ratio}，评级 {rating}。区间：{bands}。",
+    "subtitle": "修复代码异味的工作量",
+    "upTo": "{rating} 不超过 {limit}"
+  },
+  "dependencies": {
+    "accepted": "已接受：{reason}",
+    "acceptedUntil": "已接受：{reason}（至 {date}）",
+    "affected": "受影响版本 {versions}",
+    "checked": {
+      "other": "已检查 {count} 个包"
+    },
+    "checkedOf": "已检查 {checked} / {total} 个包",
+    "confirmed": {
+      "other": "已确认 {count} 个 CVE"
+    },
+    "confirmedOf": "已确认 {checked} / {total} 个 CVE",
+    "disabled": "此分析未检查依赖（已通过 <code>dependencies.enabled: false</code> 或 <code>--no-dependencies</code> 禁用）。",
+    "fixedIn": "修复版本",
+    "fromCache": "{count} 个来自缓存",
+    "inFile": "位于 <file>{path}</file> · <link>显示全部</link>",
+    "known": {
+      "other": "{count} 个已知漏洞"
+    },
+    "manifestCount": {
+      "other": "{count} 个清单文件"
+    },
+    "manifests": "清单文件",
+    "merged": "按 CVE、GHSA 和 OSV 编号跨来源合并",
+    "noFix": "无修复版本",
+    "noManifests": "未找到",
+    "none": "没有已知漏洞",
+    "noneInChecked": "在可检查的内容中没有已知漏洞",
+    "noneOf": {
+      "other": "{count} 个包版本均没有已公布的漏洞。"
+    },
+    "notRun": "未运行依赖检查",
+    "off": "已禁用",
+    "package": "包",
+    "packages": {
+      "other": "{count} 个包版本"
+    },
+    "read": "{packages}，来自 {manifests}",
+    "someUnreachable": "部分来源无法访问：见上文。",
+    "sources": "漏洞公告来源",
+    "sourcesColumn": "来源",
+    "staleSince": "使用 {date} 的缓存结果",
+    "unknownFix": "未知",
+    "unreachable": "无法访问",
+    "vulnerability": "漏洞"
+  },
+  "duplications": {
+    "allLines": "重复行占全部行的比例",
+    "duplicated": "重复",
+    "newLines": "重复块中的新行",
+    "none": "没有重复块",
+    "off": "重复检测已关闭",
+    "offHint": "配置将 <code>duplication.enabled</code> 设为 false，因此此分析未查找重复块。移除该设置即可进行衡量。",
+    "searched": {
+      "other": "在 {count} 个源文件（{size}）中，没有至少 {tokens} 个词元且 {lines} 行的代码块重复出现。调低 <code>duplication.minTokens</code> 可计入更小的代码块。"
+    },
+    "searchedWithoutTests": {
+      "other": "在 {count} 个源文件（{size}）中，没有至少 {tokens} 个词元且 {lines} 行的代码块重复出现；{tests}。调低 <code>duplication.minTokens</code> 可计入更小的代码块。"
+    },
+    "testsLeftOut": {
+      "other": "{count} 个测试文件不参与比较"
+    },
+    "value": "重复行 {density}"
+  },
+  "history": {
+    "activity": "活动",
+    "coverage": "覆盖率",
+    "debt": "技术债务",
+    "gateFailed": "门禁未通过",
+    "gatePassed": "门禁已通过",
+    "isLatest": "最新",
+    "isPast": "历史",
+    "issues": "问题",
+    "last": {
+      "other": "最近 {count} 次分析；圆点标记的是本次"
+    },
+    "loc": "代码行数",
+    "metric": "历史指标",
+    "one": "目前只有一次分析",
+    "oneHint": "此项目有第二份报告后会显示历史图表。项目文件夹中的每个 <code>report.json</code> 都是一个点。",
+    "overTime": "此项目随时间的分析",
+    "table": "以表格查看",
+    "thisAnalysis": "本次分析"
+  },
+  "hotspots": {
+    "metric": "热点指标",
+    "none": "无函数数据",
+    "noneHint": "没有插件提供按函数的度量。",
+    "subtitle": "应优先查看的函数",
+    "title": "热点"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run 未写入覆盖率报告",
+    "coverage.no-match": "未找到覆盖率报告",
+    "coverage.no-test-code": "此项目中没有测试",
+    "coverage.none": "无覆盖率报告",
+    "coverage.not-configured": "未配置覆盖率报告",
+    "coverage.not-trusted": "未运行测试：该项目不受信任",
+    "coverage.unmatched-files": "覆盖率报告未提到任何已分析的文件",
+    "coverageShort": "无覆盖率报告",
+    "data": "无数据",
+    "newCode": "此分析中没有新代码",
+    "tests.command-failed": "tests.run 未写入测试报告",
+    "tests.no-match": "未找到测试报告",
+    "tests.no-test-code": "此项目中没有测试",
+    "tests.none": "此分析中没有测试报告",
+    "tests.not-configured": "未配置测试报告",
+    "tests.not-trusted": "未运行测试：该项目不受信任",
+    "tests.unmatched-files": "测试报告未提到任何已分析的文件",
+    "testsShort": "无测试报告"
+  },
+  "overview": {
+    "alsoToLookAt": "也值得查看",
+    "bySeverity": "按严重程度",
+    "byType": "按类型",
+    "changedSince": {
+      "other": "自 <code>{reference}</code> 以来更改了 {count} 行 · 合并基准 <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "other": "{count} 个条件中有 {failed} 个未通过"
+    },
+    "hotspotsNote": "安全热点需要人工审查；它们会被计数，但不会降低安全性评级。",
+    "issuesBySeverity": "按严重程度划分的问题",
+    "issuesByType": "按类型划分的问题",
+    "issuesEffort": {
+      "other": "{count} 个问题 · 预计工作量 {effort}"
+    },
+    "issuesOnNew": "新代码中的问题",
+    "linesNotCovered": {
+      "other": "{count} 行未覆盖"
+    },
+    "maintainability": "<smells>{smells}</smells> · 债务率 {ratio}",
+    "moreIssues": {
+      "other": "另有 {count} 个问题"
+    },
+    "newIssues": "新问题",
+    "newLines": "新行",
+    "noNewCode": "没有可衡量的新代码",
+    "noNewCodeBecause": "没有新代码：{reason}。",
+    "noNewCodeHint": "此分析没有新代码的参照，因此无从比较。新代码在分支和拉取请求上衡量，与 <code>origin/HEAD</code> 或 <code>newCode.reference</code> 比较；门禁中针对新代码的条件显示为<i>无数据</i>。",
+    "noOthers": "没有其他问题",
+    "noOthersFound": "此分析未发现其他问题。",
+    "noOthersNew": "新代码没有其他问题。",
+    "noReference": "没有新代码的参照：此分析在没有参照的情况下运行（例如在默认分支上）。",
+    "noSeverity": "无",
+    "nothing": "没有需要修复的内容",
+    "openIssues": "打开问题",
+    "othersAll": {
+      "other": "全部代码中有 {count} 个不影响门禁的问题"
+    },
+    "othersNew": {
+      "other": "新代码中有 {count} 个不影响门禁的问题"
+    },
+    "ratingsScale": "A 最好，E 最差",
+    "reliability": "<bugs>{bugs}</bugs> · 最高严重程度：{severity}",
+    "scope": "范围",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · <hotspots>{hotspots}</hotspots>待审查",
+    "securityWarnings": {
+      "other": "<b>有 {count} 条关于此仓库的安全警告</b><link>（安全模型）</link>"
+    },
+    "showOverall": "显示全部代码",
+    "tabConditions": "条件",
+    "tabFix": "待修复",
+    "tabHistory": "历史",
+    "tabMeasures": "度量",
+    "toLookAt": "值得查看",
+    "toMeet": {
+      "other": "需满足 {count} 个条件，并列出每个条件需要修复的内容"
+    },
+    "toPass": "要通过质量门禁"
+  },
+  "tests": {
+    "addReports": "Qualis 读取您的测试运行器生成的报告。添加 <code>tests.reports</code> 或 <code>--tests \"**/junit.xml\"</code> 即可查看总数、失败和耗时。",
+    "allPassing": "全部通过",
+    "byResult": "按结果划分的测试",
+    "countPassed": {
+      "other": "{count} 个通过"
+    },
+    "countSkipped": {
+      "other": "{count} 个跳过"
+    },
+    "errors": "错误",
+    "failed": "失败",
+    "failing": {
+      "other": "{count} 个失败"
+    },
+    "passed": "通过",
+    "skipped": "跳过",
+    "subtitle": "JUnit XML 或 TRX 报告",
+    "success": "通过率",
+    "tests": "测试",
+    "untilThen": "在此之前，<i>测试失败</i>没有数据。"
+  },
+  "trend": {
+    "down": "▼ −{amount}，与上次相比",
+    "first": "显示的第一次分析",
+    "gateFailed": "质量门禁未通过",
+    "noChange": {
+      "other": "{count} 次分析无变化"
+    },
+    "onlyOne": "目前只有一次分析：后续分析会显示在这里。",
+    "point": "{day}：{value}",
+    "same": "±0，与上次相比",
+    "summary": {
+      "other": "{label}：{count} 次分析，从 {day} 的 {value} 到 {lastDay} 的 {last}。使用方向键可逐个读取分析。"
+    },
+    "summaryFlat": {
+      "other": "{label}：从 {day} 到 {lastDay} 的 {count} 次分析均为 {value}。使用方向键可逐个读取分析。"
+    },
+    "summaryOfOne": "{label}：一次分析，{day} 为 {value}。",
+    "up": "▲ +{amount}，与上次相比"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "csharp:no-insecure-deserializer": {
+    "source": "43a314145b343a05",
+    "name": "安全でないデシリアライザーを使用しない",
+    "description": "`BinaryFormatter`、`SoapFormatter`、`NetDataContractSerializer`、`LosFormatter`、`ObjectStateFormatter` のインスタンス化、`All`、`Auto`、`Objects`、`Arrays` に設定された Json.NET の `TypeNameHandling`、および `SimpleTypeResolver`（`JavaScriptSerializer` を安全でなくする型リゾルバー）を報告します。",
+    "rationale": "Microsoft は、`BinaryFormatter` 型は危険であり、データ処理には推奨されないと述べています。細工されたデータを逆シリアル化すると任意のコードが実行されるおそれがあり、この型を安全にすることはできません。関連するフォーマッターにも同じ指針が当てはまります。`TypeNameHandling` が `None` 以外の Json.NET と、`SimpleTypeResolver` を使う `JavaScriptSerializer` は、データに指定された型を作成するため、同じ結果になります（Microsoft のルール CA2326 と CA2321）。これは Deserialization of Untrusted Data にあたります（CWE-502）。"
+  },
+  "csharp:no-weak-hash": {
+    "source": "3f463e256515af57",
+    "name": "弱いハッシュアルゴリズムの使用はレビューする",
+    "description": "MD5、SHA-1、RIPEMD-160 の使用を報告します：`MD5.Create()`、`SHA1.HashData()`、`new SHA1Managed()` など。TypeScript のルールと同じく、セキュリティホットスポットです。弱さが問題になるかどうかは用途によって決まり、レビューする人にしか判断できません。",
+    "rationale": "Microsoft のコード分析ルール CA5351（破られたアルゴリズム：MD5）と CA5350（弱いアルゴリズム：SHA-1、RIPEMD-160）は、衝突を生成できるため、これらのハッシュ関数を SHA-2 ファミリーのアルゴリズムに置き換えるよう求めています。完全性やセキュリティのために使うことは、弱いハッシュの弱点にあたります（CWE-328）。",
+    "exceptions": "セキュリティに関係しない用途（外部の形式が求めるチェックサム、キャッシュキー、ETag）は問題ありません。そのため、このルールは脆弱性ではなく、レビューすべきホットスポットとして報告します。レビュー済みの箇所には `// qualis-ignore-next-line csharp:no-weak-hash -- reason` を付けます。"
+  },
+  "csharp:no-weak-cipher": {
+    "source": "cbdaaa1a57cd0a54",
+    "name": "破られた、または危険な暗号と暗号モードを使用しない",
+    "description": "DES、トリプル DES、RC2（`DES.Create()`、`new TripleDESCryptoServiceProvider()`、…）と、`CipherMode.ECB`、`CipherMode.OFB`、`CipherMode.CFB` の各モードを報告します。",
+    "rationale": "CA5351 は DES と RC2 を破られたアルゴリズムとし、CA5350 は TripleDES を弱いアルゴリズムとしています。NIST SP 800-131A Rev. 2 は、2 鍵 TDEA による暗号化と、2023 年より後の 3 鍵 TDEA による暗号化を禁止しています。CA5358 は ECB、OFB、CFB を安全でない暗号モードとして指摘します。これらは破られた、または危険なアルゴリズムです（CWE-327）。`AesGcm` のような認証付きモードの AES を使ってください。"
+  },
+  "csharp:no-certificate-validation-bypass": {
+    "source": "60eaaaa1af2d4d0c",
+    "name": "サーバー証明書の検証を無効にしない",
+    "description": "常に `true` を返すラムダが代入された証明書検証コールバック（`ServerCertificateCustomValidationCallback`、`ServicePointManager.ServerCertificateValidationCallback`、`RemoteCertificateValidationCallback`）、そのようなラムダを `new SslStream(…)` や `new RemoteCertificateValidationCallback(…)` に渡している箇所、および `HttpClientHandler.DangerousAcceptAnyServerCertificateValidator` の使用を報告します。",
+    "rationale": "すべての証明書を受け入れるコールバックは TLS のサーバー認証を無効にするため、通信を傍受できるマシンならどれでもサーバーになりすますことができます。Microsoft のルール CA5359 は、証明書の検証を無効にしないよう求めています。MITRE はこの弱点を Improper Certificate Validation に分類しています（CWE-295）。"
+  },
+  "csharp:no-sql-injection": {
+    "source": "f4686030069398a0",
+    "name": "データを SQL に連結または補間しない",
+    "description": "ADO.NET のコマンド（`new SqlCommand(...)`、`CommandText = ...`）、EF Core の生 SQL メソッド（`FromSqlRaw`、`ExecuteSqlRaw`、`SqlQueryRaw`）、Dapper のメソッドに渡された SQL テキストのうち、SQL がデータの値を期待する位置に可変の式が補間または連結されているものを報告します。引用符で囲まれたリテラルの中（`'{name}'`）、または比較、`IN (`、`LIKE`、`VALUES (`、`BETWEEN`、`LIMIT`、`OFFSET` の後です。",
+    "rationale": "Microsoft のルール CA2100 は、ユーザー入力から組み立てた SQL コマンドは SQL インジェクションに対して脆弱だと警告し、パラメーター化コマンドを推奨しています。EF Core のドキュメントは、`FromSqlRaw` などの生 SQL メソッドに補間したユーザーデータを決して渡してはならないと説明し、補間をパラメーターに変える `FromSql`/`FromSqlInterpolated` を提供しています。OWASP は、パラメーター化クエリを第一の防御策に挙げています（CWE-89）。",
+    "exceptions": "定数テキストしか挿入できない補間（リテラル、`nameof`、同じファイルで宣言された `const`、それらを選ぶ条件式）は無視します。値の位置以外に挿入された識別子と SQL の断片は、代わりに `csharp:dynamic-sql-review` が報告します。このルールはデータフロー解析を行いません。"
+  },
+  "csharp:dynamic-sql-review": {
+    "source": "1dd9c22b092f42e1",
+    "name": "動的に組み立てた SQL はレビューする",
+    "description": "ADO.NET、EF Core の生 SQL、Dapper の API に渡され、可変の識別子や SQL の断片（テーブル、列、スキーマ、ロールの名前、生成された句）を補間または連結で挿入する SQL テキストを報告します。",
+    "rationale": "識別子と SQL の断片はクエリのパラメーターとして渡せないため、動的 SQL が必要になることもあります（DDL、生成されたフィルター）。それでも、挿入される部分のいずれかをユーザーが左右できるなら、インジェクションの経路になります。Microsoft のルール CA2100 は、このようなコマンドをレビューするよう求め、OWASP は識別子を許可リストで制限することを推奨しています。これはセキュリティホットスポットです。セキュリティの評価は下げませんが、それぞれの箇所をレビューしてください。",
+    "exceptions": "レビュー済みの箇所には `// qualis-ignore-next-line csharp:dynamic-sql-review -- reason` を付けます。"
+  },
+  "csharp:no-hardcoded-credentials": {
+    "source": "56aa057964b07a32",
+    "name": "パスワードや鍵をコードに書かない",
+    "description": "password、pwd、secret、apiKey、accessToken、privateKey、clientSecret などで終わる名前の変数、フィールド、プロパティ、引数に代入された、または式本体を持つそのような名前のプロパティから返される文字列リテラル（4 文字以上、空白なし）と、`Password=` または `Pwd=` にリテラル値を含む接続文字列を報告します。",
+    "rationale": "ソースコードに書かれた認証情報は、リポジトリ、その履歴、コンパイル済みアセンブリにアクセスできるすべての人に見え、リリースしなければ変更できません。MITRE CWE-798 は、パスワード、鍵、その他の認証情報をコードの外（構成、ユーザーシークレット、キーコンテナー）に保管することを推奨しています。OWASP は、ハードコードされたパスワードを脆弱性に分類しています。",
+    "exceptions": "4 文字未満の値、空白を含む値、プレースホルダー（`...`、`***`、`{0}`、`<password>`）、名前そのものを別の表記にした値（`DatabasePassword = \"database-password\"`）は無視されます。"
+  },
+  "csharp:no-insecure-xml-dtd": {
+    "source": "f0d747618bf65983",
+    "name": "XML パーサーで DTD を処理したり外部エンティティを解決したりしない",
+    "description": "`DtdProcessing = DtdProcessing.Parse`、`XmlResolver = new XmlUrlResolver()`、`ProhibitDtd = false` を報告します。",
+    "rationale": "Microsoft のルール CA3075 は、XML リゾルバーを使って DTD を処理すると、文書が外部エンティティを参照でき、ローカルファイルや内部サービスが露出し、サービス拒否も可能になると説明しています。MITRE はこの弱点を Improper Restriction of XML External Entity Reference に分類しています（CWE-611）。"
+  },
+  "csharp:no-async-void": {
+    "source": "fdc332559d28df14",
+    "name": "async メソッドは Task を返す",
+    "description": "イベントハンドラー（パラメーターが 2 つで、2 番目が `EventArgs`）を除き、`async void` のメソッドとローカル関数を報告します。",
+    "rationale": "Microsoft の async のベストプラクティスは、`async void` を避けるよう求めています。このようなメソッドが投げた例外は呼び出し元で捕捉できず、同期コンテキスト上で発生して、通常はプロセスをクラッシュさせます。また、呼び出し元は完了を待つこともできません。`async void` はイベントハンドラー専用です。"
+  },
+  "csharp:no-blocking-async": {
+    "source": "dbdd81800b4c251c",
+    "name": "非同期呼び出しはブロックせずに await する",
+    "description": "タスクに対する `.Result`、`.Wait()`、`.GetAwaiter().GetResult()` と、`Task.WaitAll()` / `Task.WaitAny()` を報告します。タスクとは、名前が `Async` で終わるか、ファイル内でタスクを返すと宣言されたメソッドの呼び出し、`Task.Run`、`Task.WhenAll`、`Task.FromResult` など、またはファイル内で `Task`、`Task<T>`、`ValueTask`、`ValueTask<T>` と宣言されたパラメーター、ローカル変数（`var` を含む）、フィールド、プロパティ（`this.` 経由を含む）です。すべての経路で使用前に await されたタスク（たとえば同じブロックの `await Task.WhenAll(a, b)`）は報告しません。一方の分岐だけにある await は数えません。",
+    "rationale": "Microsoft の async のベストプラクティス（\"async all the way\"）は、`Task.Wait` や `Task.Result` でタスクをブロックすると、同期コンテキストがある場合にデッドロックが起こりうること、例外が `AggregateException` に包まれることを説明しています。代わりに `await` を使ってください。",
+    "exceptions": "型情報がないため、名前が Async で終わらず、ファイルの外で宣言されたメソッドが返すタスクは認識できません。Roslyn ルールパック（VSTHRD002 などのアナライザー）はすべてのタスクを認識します。"
+  },
+  "csharp:preserve-stack-on-rethrow": {
+    "source": "307a2933de3395db",
+    "name": "捕捉した例外は throw; で再スローする",
+    "description": "`catch (Exception ex)` ブロック内の `throw ex;` を報告します。`ex` は捕捉した例外です。",
+    "rationale": "Microsoft のルール CA2200 は、捕捉した例外オブジェクトを再スローすると、スタックトレースが現在のメソッドから始まるようにリセットされ、元の失敗の場所が失われると説明しています。`throw;` はスタックの詳細を保ったまま再スローします。"
+  },
+  "csharp:no-compare-nan": {
+    "source": "a6952b8c722fe399",
+    "name": "NaN は IsNaN で判定する",
+    "description": "`double.NaN` または `float.NaN` との `==` と `!=` による比較を報告します。",
+    "rationale": "`Double.NaN` のドキュメントは、`NaN` が自分自身を含むどの値とも等しくなく、判定には `IsNaN` を使う必要があると述べています。Microsoft のルール CA2242 も同じ誤りを報告します。比較は `==` では常に偽（CWE-570）、`!=` では常に真（CWE-571）になります。"
+  },
+  "csharp:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "例外を黙って無視しない",
+    "description": "文もコメントも含まない `catch` ブロックを報告します。",
+    "rationale": "空の `catch` は失敗を隠します。プログラムは不明な状態のまま続き、原因は失われます。MITRE はこれを Empty Exception Block（CWE-1069）および Detection of Error Condition Without Action（CWE-390）と説明しています。",
+    "exceptions": "エラーを無視してよい理由を説明するコメントがブロック内にあれば、その catch は意図的なものとみなします。"
+  },
+  "csharp:no-unsafe-lock-target": {
+    "source": "5ec9aa7be3ac3378",
+    "name": "ロックにはプライベートオブジェクトを使用する",
+    "description": "`lock (this)`、`lock (typeof(...))`、文字列リテラルに対するロックを報告します。",
+    "rationale": "C# の `lock` 文のドキュメントは、`this`、`Type` インスタンス、文字列インスタンスをロックしないよう勧告しています。公開された同じオブジェクトをほかのコードがロックし、デッドロックや競合を引き起こす可能性があるためです。専用のプライベートオブジェクトを使ってください。MITRE はこの弱点を Unrestricted Externally Accessible Lock と説明しています（CWE-412）。"
+  },
+  "csharp:cognitive-complexity": {
+    "source": "9782504134ca8d6d",
+    "name": "メソッドは理解しやすくする",
+    "description": "認知的複雑度が `max`（既定は 15）を超えるメソッド、コンストラクター、アクセサー、ローカル関数、ラムダを報告します。`if`、`else if`、`else`、ループ、`switch`、`catch`、`?:`、同じ論理演算子の並び（`&&`、`||`）、`goto`、再帰呼び出しはそれぞれ 1 と数えます。`if`、ループ、`switch`、`catch`、`?:` は、それを囲む構造や入れ子の関数 1 つにつき、さらに 1 を加えます。",
+    "rationale": "認知的複雑度は、テストすべき経路の数ではなく、コードの理解しにくさを測るために提案されました。10 個のケースが並ぶ平坦な `switch` は読みやすく、3 重に入れ子になったループはそうではありませんが、循環的複雑度は逆の結果を示します。提案者による評価では、循環的複雑度よりも、理解しやすさについての開発者の判断とよく一致しました（Campbell、TechDebt 2018）。427 個のコード片を使った後の研究では、開発者がコードの理解に要する時間との相関が確認されています（Muñoz Barón、Wyrich、Wagner、ESEM 2020）。",
+    "params": {
+      "max": "メソッドごとに許容する認知的複雑度の上限。"
+    }
+  },
+  "csharp:function-complexity": {
+    "source": "790526d575dab907",
+    "name": "メソッドの独立した経路は少なくする",
+    "description": "McCabe の循環的複雑度が `max`（既定は 10）を超えるメソッド、コンストラクター、アクセサー、ローカル関数、ラムダを報告します。複雑度は 1 に、`if`、`?:`、ループ、`case` ラベル、switch 式の破棄以外の分岐、`catch`、`&&`、`||`、`??`、`??=` ごとに 1 を加えたものです。",
+    "rationale": "循環的複雑度は、メソッドを通る線形独立な経路の数であり、それらをカバーするのに必要なテストの最小数でもあります（McCabe、1976）。NIST SP 500-235 は、モジュールごとに 10 までに抑えることを推奨しています。MITRE は過度な循環的複雑度を保守性の弱点に挙げ（CWE-1121）、ISO/IEC 5055（OMG ASCQM）は 20 を超える値を問題とします。",
+    "params": {
+      "max": "メソッドごとに許容する循環的複雑度の上限。"
+    }
+  },
+  "csharp:too-many-parameters": {
+    "source": "edc73cb0b834a4d5",
+    "name": "メソッドのパラメーターは少なくする",
+    "description": "`max` 個（既定は 7）を超えるパラメーターを宣言するメソッド、コンストラクター、ローカル関数、ラムダを報告します。",
+    "rationale": "パラメーターが多いと、呼び出しが読みにくく間違えやすくなり、たいていはメソッドが多くの責務を抱えすぎていることを示します。MITRE はこれを弱点に挙げ（CWE-1064）、ISO/IEC 5055（OMG ASCQM）は 7 個をしきい値としています。",
+    "params": {
+      "max": "許容するパラメーター数の上限。"
+    }
+  },
+  "csharp:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "ファイルは短く保つ",
+    "description": "コメントを除くコード行が `max` 行（既定は 1000）を超えるファイルを報告します。",
+    "rationale": "非常に大きなファイルは複数の責務が混ざりやすく、理解、レビュー、変更が難しくなります。MITRE はこれを弱点に挙げ（CWE-1080）、ISO/IEC 5055（OMG ASCQM）はファイルごとに 1000 行をしきい値としています。",
+    "params": {
+      "max": "許容するコード行数の上限。"
+    }
+  },
+  "csharp:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "コメント内のタスクの目印は管理する",
+    "description": "`TODO`、`FIXME`、`XXX`、`HACK` を含むコメントを報告します。",
+    "rationale": "このような目印は、コードに残された既知の不足や欠陥を示します。MITRE は Suspicious Comment に分類しています（CWE-546）。未完了の作業を示すものなので、忘れずに管理し、解決すべきです。"
+  },
+  "csharp:commented-out-code": {
+    "source": "ebd04fe2119a5f24",
+    "name": "コメントアウトされたコードを削除する",
+    "description": "内容が C# の文またはメンバーとして解析できるコメントブロックを報告します。XML ドキュメントコメント（`///`）は無視します。",
+    "rationale": "コメントアウトされたコードは読み手の気を散らし、古くなり、コンパイルもテストもされません。古い版はバージョン管理がすでに保管しています。MITRE はコメントアウトされたコードが多すぎることを保守性の弱点に挙げ（CWE-1085）、ISO/IEC 5055（OMG ASCQM）はその量を測定します。"
+  }
+}

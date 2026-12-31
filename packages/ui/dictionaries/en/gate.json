@@ -1,0 +1,159 @@
+{
+  "gate": {
+    "above": "{subject} above the limit",
+    "all.blockerIssues": {
+      "one": "{count} blocker issue",
+      "other": "{count} blocker issues"
+    },
+    "all.bugs": {
+      "one": "{count} bug",
+      "other": "{count} bugs"
+    },
+    "all.codeSmells": {
+      "one": "{count} code smell",
+      "other": "{count} code smells"
+    },
+    "all.criticalIssues": {
+      "one": "{count} critical issue",
+      "other": "{count} critical issues"
+    },
+    "all.failedFiles": {
+      "one": "{count} file not analysed",
+      "other": "{count} files not analysed"
+    },
+    "all.issues": {
+      "one": "{count} issue",
+      "other": "{count} issues"
+    },
+    "all.majorIssues": {
+      "one": "{count} major issue",
+      "other": "{count} major issues"
+    },
+    "all.securityHotspots": {
+      "one": "{count} security hotspot",
+      "other": "{count} security hotspots"
+    },
+    "all.testFailures": {
+      "one": "{count} test failure",
+      "other": "{count} test failures"
+    },
+    "all.uncheckedDependencies": {
+      "one": "{count} dependency not checked",
+      "other": "{count} dependencies not checked"
+    },
+    "all.vulnerabilities": {
+      "one": "{count} vulnerability",
+      "other": "{count} vulnerabilities"
+    },
+    "because": "{start}: {reasons}",
+    "below": "{subject} below the limit",
+    "conditionsFailed": {
+      "one": "{failed} of {count} condition failed on <b>{gate}</b>",
+      "other": "{failed} of {count} conditions failed on <b>{gate}</b>"
+    },
+    "count.failed": {
+      "other": "{count} failed"
+    },
+    "count.no-data": {
+      "other": "{count} no data"
+    },
+    "count.passed": {
+      "other": "{count} passed"
+    },
+    "fails": "Quality gate fails",
+    "failsAbove": "fails above {limit}",
+    "failsBelow": "fails below {limit}",
+    "itsFails": "Its quality gate fails",
+    "itsPasses": "Its quality gate passes",
+    "limited": "{reason} (limit {limit})",
+    "measured": "{subject} {value} (limit {limit})",
+    "more": {
+      "other": "{count} more"
+    },
+    "new.blockerIssues": {
+      "one": "{count} new blocker issue",
+      "other": "{count} new blocker issues"
+    },
+    "new.bugs": {
+      "one": "{count} new bug",
+      "other": "{count} new bugs"
+    },
+    "new.codeSmells": {
+      "one": "{count} new code smell",
+      "other": "{count} new code smells"
+    },
+    "new.criticalIssues": {
+      "one": "{count} new critical issue",
+      "other": "{count} new critical issues"
+    },
+    "new.failedFiles": {
+      "one": "{count} new file not analysed",
+      "other": "{count} new files not analysed"
+    },
+    "new.issues": {
+      "one": "{count} new issue",
+      "other": "{count} new issues"
+    },
+    "new.majorIssues": {
+      "one": "{count} new major issue",
+      "other": "{count} new major issues"
+    },
+    "new.securityHotspots": {
+      "one": "{count} new security hotspot",
+      "other": "{count} new security hotspots"
+    },
+    "new.testFailures": {
+      "one": "{count} new test failure",
+      "other": "{count} new test failures"
+    },
+    "new.uncheckedDependencies": {
+      "one": "{count} new dependency not checked",
+      "other": "{count} new dependencies not checked"
+    },
+    "new.vulnerabilities": {
+      "one": "{count} new vulnerability",
+      "other": "{count} new vulnerabilities"
+    },
+    "newKind.blockerIssues": "New blocker issues",
+    "newKind.bugs": "New bugs",
+    "newKind.codeSmells": "New code smells",
+    "newKind.criticalIssues": "New critical issues",
+    "newKind.failedFiles": "New files not analysed",
+    "newKind.issues": "New issues",
+    "newKind.majorIssues": "New major issues",
+    "newKind.securityHotspots": "New security hotspots",
+    "newKind.testFailures": "New test failures",
+    "newKind.uncheckedDependencies": "New dependencies not checked",
+    "newKind.vulnerabilities": "New vulnerabilities",
+    "noDataOf": "No {sources} data",
+    "notEvaluated": "not evaluated: {reason}",
+    "ofAll": "{reason} (all)",
+    "ofNewCode": "{metric} of new code",
+    "ofSome": "{reason} ({count})",
+    "or": "{first} or {next}",
+    "source.blockerIssues": "blocker issues",
+    "source.branchCoverage": "branch coverage",
+    "source.bugs": "bugs",
+    "source.codeSmells": "code smells",
+    "source.coverage": "coverage",
+    "source.criticalIssues": "critical issues",
+    "source.debtRatio": "debt ratio",
+    "source.duplicatedLinesDensity": "duplicated lines",
+    "source.failedFiles": "files not analysed",
+    "source.issues": "issues",
+    "source.lineCoverage": "line coverage",
+    "source.maintainabilityRating": "maintainability rating",
+    "source.majorIssues": "major issues",
+    "source.reliabilityRating": "reliability rating",
+    "source.securityHotspots": "security hotspots",
+    "source.securityRating": "security rating",
+    "source.technicalDebtMinutes": "technical debt",
+    "source.test": "test",
+    "source.testFailures": "test failures",
+    "source.testSuccessDensity": "test success",
+    "source.uncheckedDependencies": "dependencies not checked",
+    "source.vulnerabilities": "vulnerabilities",
+    "subtitle": "Fails when at least one condition fails; conditions without data fail it only with onNoData: fail (or --strict).",
+    "worseThan": "worse than {rating}"
+  }
+}

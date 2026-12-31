@@ -1,0 +1,66 @@
+// Icons: Lucide, the set the documentation uses too. One place maps the names used in the UI to Lucide components;
+// the stroke width is set once in globals.css (.lucide).
+import { Bookmark, type LucideProps } from "lucide-react";
+
+export {
+  Activity,
+  ArrowDown,
+  ArrowLeftRight,
+  ArrowUp,
+  ArrowUpRight as ExternalLink,
+  Ban,
+  BookOpen,
+  Bookmark,
+  BookX as BookOff,
+  Bug,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUp,
+  ChevronUp,
+  CircleCheck,
+  CircleMinus,
+  CircleX,
+  Clock,
+  Code,
+  Copy,
+  EyeOff,
+  FlaskConical,
+  Folder,
+  FolderOpen,
+  FolderGit,
+  Folders,
+  Gauge,
+  GitBranch,
+  GitCommitHorizontal as GitCommit,
+  History,
+  Hourglass,
+  Info,
+  Layers,
+  LayoutGrid,
+  Lock,
+  Monitor,
+  Moon,
+  MousePointerClick,
+  Package,
+  ScrollText,
+  Search,
+  Settings,
+  SearchX,
+  ShieldAlert,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sun,
+  Target,
+  SquareTerminal as Terminal,
+  TriangleAlert,
+  Wrench,
+  X,
+} from "lucide-react";
+export type { LucideIcon as Icon } from "lucide-react";
+
+/** The bookmark of a favourite: Lucide's outline, filled. */
+export function BookmarkFilled(props: LucideProps) {
+  return <Bookmark fill="currentColor" {...props} />;
+}

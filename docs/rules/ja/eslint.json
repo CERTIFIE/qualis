@@ -1,0 +1,897 @@
+{
+  "eslint:constructor-super": {
+    "source": "6d587e3cdcb05243",
+    "name": "コンストラクターでの super() の呼び出しを必須にする",
+    "description": "コンストラクターでの `super()` の呼び出しを必須にする。ESLint の `constructor-super` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:for-direction": {
+    "source": "1a3a8206bb4fc8ad",
+    "name": "for ループの更新式がカウンターを正しい方向に動かすことを強制する",
+    "description": "`for` ループの更新式がカウンターを正しい方向に動かすことを強制する。ESLint の `for-direction` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:getter-return": {
+    "source": "dde1ec3af7b636af",
+    "name": "ゲッターでの return 文を強制する",
+    "description": "ゲッターでの `return` 文を強制する。ESLint の `getter-return` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-async-promise-executor": {
+    "source": "512e8dc2acc719c8",
+    "name": "async 関数を Promise の executor として使うことを禁止する",
+    "description": "async 関数を Promise の executor として使うことを禁止する。ESLint の `no-async-promise-executor` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-case-declarations": {
+    "source": "30c17e424df37fcc",
+    "name": "case 節でのレキシカル宣言を禁止する",
+    "description": "case 節でのレキシカル宣言を禁止する。ESLint の `no-case-declarations` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-class-assign": {
+    "source": "76eef502358e4acf",
+    "name": "クラスメンバーへの再代入を禁止する",
+    "description": "クラスメンバーへの再代入を禁止する。ESLint の `no-class-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-compare-neg-zero": {
+    "source": "21819b60a7504298",
+    "name": "-0 との比較を禁止する",
+    "description": "`-0` との比較を禁止する。ESLint の `no-compare-neg-zero` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-cond-assign": {
+    "source": "b10cef3f97a4c23f",
+    "name": "条件式での代入演算子を禁止する",
+    "description": "条件式での代入演算子を禁止する。ESLint の `no-cond-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-481 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-cond-assign` の代わりになります。"
+  },
+  "eslint:no-const-assign": {
+    "source": "14f16f50304fd658",
+    "name": "const、using、await using の変数への再代入を禁止する",
+    "description": "`const`、`using`、`await using` の変数への再代入を禁止する。ESLint の `no-const-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-constant-binary-expression": {
+    "source": "d8b709f66491f5bf",
+    "name": "演算が値に影響しない式を禁止する",
+    "description": "演算が値に影響しない式を禁止する。ESLint の `no-constant-binary-expression` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-constant-condition": {
+    "source": "c01036bb990983cf",
+    "name": "条件での定数式を禁止する",
+    "description": "条件での定数式を禁止する。ESLint の `no-constant-condition` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-control-regex": {
+    "source": "e65c0e33fe372496",
+    "name": "正規表現での制御文字を禁止する",
+    "description": "正規表現での制御文字を禁止する。ESLint の `no-control-regex` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-debugger": {
+    "source": "347502e386785d94",
+    "name": "debugger の使用を禁止する",
+    "description": "`debugger` の使用を禁止する。ESLint の `no-debugger` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-489 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-debugger` の代わりになります。"
+  },
+  "eslint:no-delete-var": {
+    "source": "4fe85e55c6f4f227",
+    "name": "変数の削除を禁止する",
+    "description": "変数の削除を禁止する。ESLint の `no-delete-var` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-dupe-args": {
+    "source": "a2680e91c6455321",
+    "name": "function 定義での引数の重複を禁止する",
+    "description": "`function` 定義での引数の重複を禁止する。ESLint の `no-dupe-args` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-dupe-class-members": {
+    "source": "c01ca148ac0d5da5",
+    "name": "クラスメンバーの重複を禁止する",
+    "description": "クラスメンバーの重複を禁止する。ESLint の `no-dupe-class-members` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-dupe-else-if": {
+    "source": "aabedba94cbe62f2",
+    "name": "if-else-if の連鎖での条件の重複を禁止する",
+    "description": "if-else-if の連鎖での条件の重複を禁止する。ESLint の `no-dupe-else-if` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-dupe-keys": {
+    "source": "737038ff3d65bf7d",
+    "name": "オブジェクトリテラルでのキーの重複を禁止する",
+    "description": "オブジェクトリテラルでのキーの重複を禁止する。ESLint の `no-dupe-keys` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-563 に分類しています。`typescript:no-dupe-keys` と重なるため、既定では無効です。ESLint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:no-duplicate-case": {
+    "source": "87e9293dc5d3ddfb",
+    "name": "case ラベルの重複を禁止する",
+    "description": "case ラベルの重複を禁止する。ESLint の `no-duplicate-case` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。このルールを有効にすると、同じ問題を検出する `typescript:no-duplicate-case` の代わりになります。"
+  },
+  "eslint:no-empty": {
+    "source": "f50db93bfdfbbe52",
+    "name": "空のブロック文を禁止する",
+    "description": "空のブロック文を禁止する。ESLint の `no-empty` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。このルールを有効にすると、同じ問題を検出する `typescript:no-empty-catch` の代わりになります。"
+  },
+  "eslint:no-empty-character-class": {
+    "source": "c5365c9767e4e18c",
+    "name": "正規表現での空の文字クラスを禁止する",
+    "description": "正規表現での空の文字クラスを禁止する。ESLint の `no-empty-character-class` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-empty-pattern": {
+    "source": "ff489ec7580d6530",
+    "name": "空の分割代入パターンを禁止する",
+    "description": "空の分割代入パターンを禁止する。ESLint の `no-empty-pattern` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-empty-static-block": {
+    "source": "a6aac65c4a57f7e1",
+    "name": "空の static ブロックを禁止する",
+    "description": "空の static ブロックを禁止する。ESLint の `no-empty-static-block` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-eval": {
+    "source": "6a66f31bdd4127f8",
+    "name": "eval() の使用を禁止する",
+    "description": "`eval()` の使用を禁止する。ESLint の `no-eval` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-95 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-eval` の代わりになります。"
+  },
+  "eslint:no-ex-assign": {
+    "source": "ad7a698a9884d00c",
+    "name": "catch 節での例外への再代入を禁止する",
+    "description": "`catch` 節での例外への再代入を禁止する。ESLint の `no-ex-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-extra-boolean-cast": {
+    "source": "e287bb4d853b00dc",
+    "name": "不要な真偽値への変換を禁止する",
+    "description": "不要な真偽値への変換を禁止する。ESLint の `no-extra-boolean-cast` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-fallthrough": {
+    "source": "9b060f293a9d18d1",
+    "name": "case 文から次への通り抜けを禁止する",
+    "description": "`case` 文から次への通り抜けを禁止する。ESLint の `no-fallthrough` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-484 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-fallthrough` の代わりになります。"
+  },
+  "eslint:no-func-assign": {
+    "source": "fd922fece3efb0c7",
+    "name": "function 宣言への再代入を禁止する",
+    "description": "`function` 宣言への再代入を禁止する。ESLint の `no-func-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-global-assign": {
+    "source": "bf459dc63d8dc9f0",
+    "name": "ネイティブオブジェクトや読み取り専用のグローバル変数への代入を禁止する",
+    "description": "ネイティブオブジェクトや読み取り専用のグローバル変数への代入を禁止する。ESLint の `no-global-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-implied-eval": {
+    "source": "d4bb032decf4d750",
+    "name": "eval() に似たメソッドの使用を禁止する",
+    "description": "`eval()` に似たメソッドの使用を禁止する。ESLint の `no-implied-eval` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-95 に分類しています。`typescript:no-implied-eval` と重なるため、既定では無効です。ESLint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:no-import-assign": {
+    "source": "fcbf74bb98005daf",
+    "name": "インポートした束縛への代入を禁止する",
+    "description": "インポートした束縛への代入を禁止する。ESLint の `no-import-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-invalid-regexp": {
+    "source": "c109fd2987c86b3f",
+    "name": "RegExp コンストラクターでの無効な正規表現文字列を禁止する",
+    "description": "`RegExp` コンストラクターでの無効な正規表現文字列を禁止する。ESLint の `no-invalid-regexp` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-irregular-whitespace": {
+    "source": "82f72f41bdf90dc6",
+    "name": "不規則な空白文字を禁止する",
+    "description": "不規則な空白文字を禁止する。ESLint の `no-irregular-whitespace` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-loss-of-precision": {
+    "source": "46b1084d30927cde",
+    "name": "精度が失われる数値リテラルを禁止する",
+    "description": "精度が失われる数値リテラルを禁止する。ESLint の `no-loss-of-precision` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-misleading-character-class": {
+    "source": "7b75a3103221a654",
+    "name": "文字クラスの構文で、複数のコードポイントからなる文字を禁止する",
+    "description": "文字クラスの構文で、複数のコードポイントからなる文字を禁止する。ESLint の `no-misleading-character-class` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-new-func": {
+    "source": "821284f19ba9b586",
+    "name": "Function オブジェクトに対する new 演算子を禁止する",
+    "description": "`Function` オブジェクトに対する `new` 演算子を禁止する。ESLint の `no-new-func` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-95 に分類しています。`typescript:no-implied-eval` と重なるため、既定では無効です。ESLint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:no-new-native-nonconstructor": {
+    "source": "3dfe959cfe871e0b",
+    "name": "コンストラクターではないグローバル関数に対する new 演算子を禁止する",
+    "description": "コンストラクターではないグローバル関数に対する `new` 演算子を禁止する。ESLint の `no-new-native-nonconstructor` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-nonoctal-decimal-escape": {
+    "source": "bae5e2a196f2b08b",
+    "name": "文字列リテラルでのエスケープシーケンス \\8 と \\9 を禁止する",
+    "description": "文字列リテラルでのエスケープシーケンス `\\8` と `\\9` を禁止する。ESLint の `no-nonoctal-decimal-escape` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-obj-calls": {
+    "source": "fc48e932ab5b718e",
+    "name": "グローバルオブジェクトのプロパティを関数として呼び出すことを禁止する",
+    "description": "グローバルオブジェクトのプロパティを関数として呼び出すことを禁止する。ESLint の `no-obj-calls` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-octal": {
+    "source": "077fd8d49eca37d4",
+    "name": "8 進数リテラルを禁止する",
+    "description": "8 進数リテラルを禁止する。ESLint の `no-octal` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-prototype-builtins": {
+    "source": "b47efa6247746572",
+    "name": "一部の Object.prototype メソッドをオブジェクトで直接呼び出すことを禁止する",
+    "description": "一部の `Object.prototype` メソッドをオブジェクトで直接呼び出すことを禁止する。ESLint の `no-prototype-builtins` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-redeclare": {
+    "source": "ad2ebb5239a0e58e",
+    "name": "変数の再宣言を禁止する",
+    "description": "変数の再宣言を禁止する。ESLint の `no-redeclare` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-regex-spaces": {
+    "source": "625096452f54a774",
+    "name": "正規表現での連続する空白を禁止する",
+    "description": "正規表現での連続する空白を禁止する。ESLint の `no-regex-spaces` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-self-assign": {
+    "source": "8bd26333e0d349e9",
+    "name": "両辺がまったく同じ代入を禁止する",
+    "description": "両辺がまったく同じ代入を禁止する。ESLint の `no-self-assign` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-setter-return": {
+    "source": "c6029baf741b0dd9",
+    "name": "セッターから値を返すことを禁止する",
+    "description": "セッターから値を返すことを禁止する。ESLint の `no-setter-return` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-shadow-restricted-names": {
+    "source": "9a7e7bed06819133",
+    "name": "制限された名前を隠す識別子を禁止する",
+    "description": "制限された名前を隠す識別子を禁止する。ESLint の `no-shadow-restricted-names` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-sparse-arrays": {
+    "source": "807f9967d3603554",
+    "name": "疎な配列を禁止する",
+    "description": "疎な配列を禁止する。ESLint の `no-sparse-arrays` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-this-before-super": {
+    "source": "b5e94ddf3835dcfd",
+    "name": "コンストラクターで super() を呼び出す前の this/super を禁止する",
+    "description": "コンストラクターで `super()` を呼び出す前の `this`/`super` を禁止する。ESLint の `no-this-before-super` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unassigned-vars": {
+    "source": "976ba6b7ae0f5ed6",
+    "name": "読み取られるのに一度も代入されない let または var の変数を禁止する",
+    "description": "読み取られるのに一度も代入されない `let` または `var` の変数を禁止する。ESLint の `no-unassigned-vars` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-undef": {
+    "source": "844925be19727111",
+    "name": "/*global */ コメントに書かれていないかぎり、宣言されていない変数の使用を禁止する",
+    "description": "`/*global */` コメントに書かれていないかぎり、宣言されていない変数の使用を禁止する。ESLint の `no-undef` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unexpected-multiline": {
+    "source": "50d43d7e93cfc834",
+    "name": "紛らわしい複数行の式を禁止する",
+    "description": "紛らわしい複数行の式を禁止する。ESLint の `no-unexpected-multiline` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unreachable": {
+    "source": "b06ad7f088ab7373",
+    "name": "return、throw、continue、break 文の後の到達不能なコードを禁止する",
+    "description": "`return`、`throw`、`continue`、`break` 文の後の到達不能なコードを禁止する。ESLint の `no-unreachable` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-561 に分類しています。`typescript:no-unreachable` と重なるため、既定では無効です。ESLint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:no-unsafe-finally": {
+    "source": "da5d67bef593ae83",
+    "name": "finally ブロックでの制御フロー文を禁止する",
+    "description": "`finally` ブロックでの制御フロー文を禁止する。ESLint の `no-unsafe-finally` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-584 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-unsafe-finally` の代わりになります。"
+  },
+  "eslint:no-unsafe-negation": {
+    "source": "310eb9d76bdfb787",
+    "name": "関係演算子の左オペランドの否定を禁止する",
+    "description": "関係演算子の左オペランドの否定を禁止する。ESLint の `no-unsafe-negation` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unsafe-optional-chaining": {
+    "source": "08b9ebc74cfb26a4",
+    "name": "undefined 値が許されない文脈でのオプショナルチェーンの使用を禁止する",
+    "description": "`undefined` 値が許されない文脈でのオプショナルチェーンの使用を禁止する。ESLint の `no-unsafe-optional-chaining` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unused-labels": {
+    "source": "dbd802e83db24bde",
+    "name": "使われていないラベルを禁止する",
+    "description": "使われていないラベルを禁止する。ESLint の `no-unused-labels` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unused-private-class-members": {
+    "source": "e18daa67587a7853",
+    "name": "使われていないプライベートクラスメンバーを禁止する",
+    "description": "使われていないプライベートクラスメンバーを禁止する。ESLint の `no-unused-private-class-members` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-unused-vars": {
+    "source": "6a19ce92ec1306a7",
+    "name": "使われていない変数を禁止する",
+    "description": "使われていない変数を禁止する。ESLint の `no-unused-vars` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-563 に分類しています。`typescript:unused-declaration` と重なるため、既定では無効です。ESLint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:no-useless-assignment": {
+    "source": "1da2195699cbef7f",
+    "name": "値が使われない変数への代入を禁止する",
+    "description": "値が使われない変数への代入を禁止する。ESLint の `no-useless-assignment` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-useless-backreference": {
+    "source": "871c35417bcb186a",
+    "name": "正規表現での無意味な後方参照を禁止する",
+    "description": "正規表現での無意味な後方参照を禁止する。ESLint の `no-useless-backreference` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-useless-catch": {
+    "source": "1c18417cdb2a1d15",
+    "name": "不要な catch 節を禁止する",
+    "description": "不要な `catch` 節を禁止する。ESLint の `no-useless-catch` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-useless-escape": {
+    "source": "ea19d1366bece5ae",
+    "name": "不要なエスケープ文字を禁止する",
+    "description": "不要なエスケープ文字を禁止する。ESLint の `no-useless-escape` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-var": {
+    "source": "40d6f40ecb7f3881",
+    "name": "var の代わりに let または const を必須にする",
+    "description": "`var` の代わりに `let` または `const` を必須にする。ESLint の `no-var` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:no-with": {
+    "source": "013f1647ef533964",
+    "name": "with 文を禁止する",
+    "description": "`with` 文を禁止する。ESLint の `no-with` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:prefer-const": {
+    "source": "d3953a940e3bc233",
+    "name": "宣言後に再代入されない変数に const 宣言を必須にする",
+    "description": "宣言後に再代入されない変数に `const` 宣言を必須にする。ESLint の `prefer-const` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:prefer-rest-params": {
+    "source": "2682e8a5e84c0784",
+    "name": "arguments の代わりに残余引数を必須にする",
+    "description": "`arguments` の代わりに残余引数を必須にする。ESLint の `prefer-rest-params` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:prefer-spread": {
+    "source": "3f9bcf76bf543a64",
+    "name": ".apply() の代わりにスプレッド演算子を必須にする",
+    "description": "`.apply()` の代わりにスプレッド演算子を必須にする。ESLint の `prefer-spread` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:preserve-caught-error": {
+    "source": "9cb8f103798d4518",
+    "name": "独自のエラーを再スローするときに、最初に捕捉したエラーが失われることを禁止する",
+    "description": "独自のエラーを再スローするときに、最初に捕捉したエラーが失われることを禁止する。ESLint の `preserve-caught-error` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:require-yield": {
+    "source": "94e66c8f53404f17",
+    "name": "ジェネレーター関数に yield を含めることを必須にする",
+    "description": "ジェネレーター関数に `yield` を含めることを必須にする。ESLint の `require-yield` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-await-thenable": {
+    "source": "b8a6014fc914ae75",
+    "name": "Thenable ではない値の await を禁止する",
+    "description": "Thenable ではない値の await を禁止する。typescript-eslint の `@typescript-eslint/await-thenable` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-ban-ts-comment": {
+    "source": "dd308c9c86b80d3e",
+    "name": "@ts-<directive> コメントを禁止するか、ディレクティブの後に説明を必須にする",
+    "description": "`@ts-<directive>` コメントを禁止するか、ディレクティブの後に説明を必須にする。typescript-eslint の `@typescript-eslint/ban-ts-comment` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-array-constructor": {
+    "source": "cf1133658230dde0",
+    "name": "汎用的な Array コンストラクターを禁止する",
+    "description": "汎用的な `Array` コンストラクターを禁止する。typescript-eslint の `@typescript-eslint/no-array-constructor` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-array-delete": {
+    "source": "21c468b8623fc4c2",
+    "name": "配列の値に対する delete 演算子の使用を禁止する",
+    "description": "配列の値に対する `delete` 演算子の使用を禁止する。typescript-eslint の `@typescript-eslint/no-array-delete` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-base-to-string": {
+    "source": "44f057404314de80",
+    "name": ".toString() と .toLocaleString() を、文字列にしたとき有用な情報になるオブジェクトだけで呼び出すことを必須にする",
+    "description": "`.toString()` と `.toLocaleString()` を、文字列にしたとき有用な情報になるオブジェクトだけで呼び出すことを必須にする。typescript-eslint の `@typescript-eslint/no-base-to-string` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-confusing-void-expression": {
+    "source": "0ad04c42e47dab80",
+    "name": "void 型の式を文の位置に置くことを必須にする",
+    "description": "void 型の式を文の位置に置くことを必須にする。typescript-eslint の `@typescript-eslint/no-confusing-void-expression` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-deprecated": {
+    "source": "93b50fd5fc7e205d",
+    "name": "@deprecated と印の付いたコードの使用を禁止する",
+    "description": "`@deprecated` と印の付いたコードの使用を禁止する。typescript-eslint の `@typescript-eslint/no-deprecated` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。`typescript:deprecated-api` と重なるため、既定では無効です。typescript-eslint の実装を使いたい場合は、そのルールの代わりに有効にしてください。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-duplicate-enum-values": {
+    "source": "17faa9d56a791488",
+    "name": "列挙型メンバーの値の重複を禁止する",
+    "description": "列挙型メンバーの値の重複を禁止する。typescript-eslint の `@typescript-eslint/no-duplicate-enum-values` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-duplicate-type-constituents": {
+    "source": "cf346756bb34097f",
+    "name": "ユニオン型または交差型での構成要素の重複を禁止する",
+    "description": "ユニオン型または交差型での構成要素の重複を禁止する。typescript-eslint の `@typescript-eslint/no-duplicate-type-constituents` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-dynamic-delete": {
+    "source": "7490250890ffe7f3",
+    "name": "計算されたキー式に対する delete 演算子の使用を禁止する",
+    "description": "計算されたキー式に対する `delete` 演算子の使用を禁止する。typescript-eslint の `@typescript-eslint/no-dynamic-delete` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-empty-object-type": {
+    "source": "fe2caec25ba756e3",
+    "name": "\"空のオブジェクト\" 型を誤って使うことを禁止する",
+    "description": "\"空のオブジェクト\" 型を誤って使うことを禁止する。typescript-eslint の `@typescript-eslint/no-empty-object-type` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-explicit-any": {
+    "source": "bd114470b2cfc077",
+    "name": "any 型を禁止する",
+    "description": "`any` 型を禁止する。typescript-eslint の `@typescript-eslint/no-explicit-any` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-extra-non-null-assertion": {
+    "source": "0e9fc9f7002760a3",
+    "name": "余分な非 null アサーションを禁止する",
+    "description": "余分な非 null アサーションを禁止する。typescript-eslint の `@typescript-eslint/no-extra-non-null-assertion` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-extraneous-class": {
+    "source": "f4f88fc0af36479c",
+    "name": "名前空間として使われるクラスを禁止する",
+    "description": "名前空間として使われるクラスを禁止する。typescript-eslint の `@typescript-eslint/no-extraneous-class` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-floating-promises": {
+    "source": "5a40e05aeeae0737",
+    "name": "Promise に類する文を適切に処理することを必須にする",
+    "description": "Promise に類する文を適切に処理することを必須にする。typescript-eslint の `@typescript-eslint/no-floating-promises` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-755 に分類しています。`typescript:no-floating-promises` と重なるため、既定では無効です。typescript-eslint の実装を使いたい場合は、そのルールの代わりに有効にしてください。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-for-in-array": {
+    "source": "f91de87850bf0db3",
+    "name": "for-in ループで配列を反復することを禁止する",
+    "description": "for-in ループで配列を反復することを禁止する。typescript-eslint の `@typescript-eslint/no-for-in-array` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-generated-empty-object-type": {
+    "source": "d51e18f951197c4b",
+    "name": "\"空のオブジェクト\" 型になる型演算を禁止する",
+    "description": "\"空のオブジェクト\" 型になる型演算を禁止する。typescript-eslint の `@typescript-eslint/no-generated-empty-object-type` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-implied-eval": {
+    "source": "2259c0aeff8bfa77",
+    "name": "eval() に似た関数の使用を禁止する",
+    "description": "`eval()` に似た関数の使用を禁止する。typescript-eslint の `@typescript-eslint/no-implied-eval` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-95 に分類しています。`typescript:no-implied-eval` と重なるため、既定では無効です。typescript-eslint の実装を使いたい場合は、そのルールの代わりに有効にしてください。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-invalid-void-type": {
+    "source": "1abdbbad56b3501b",
+    "name": "ジェネリック型または戻り値の型以外での void 型を禁止する",
+    "description": "ジェネリック型または戻り値の型以外での `void` 型を禁止する。typescript-eslint の `@typescript-eslint/no-invalid-void-type` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-meaningless-void-operator": {
+    "source": "c523b43ddf137327",
+    "name": "値を破棄する場合を除き、void 演算子を禁止する",
+    "description": "値を破棄する場合を除き、`void` 演算子を禁止する。typescript-eslint の `@typescript-eslint/no-meaningless-void-operator` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-misused-new": {
+    "source": "a5e290334a1933a3",
+    "name": "new と constructor の有効な定義を強制する",
+    "description": "`new` と `constructor` の有効な定義を強制する。typescript-eslint の `@typescript-eslint/no-misused-new` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-misused-promises": {
+    "source": "f5b7d08e0c3922f6",
+    "name": "Promise を扱うように作られていない場所での Promise を禁止する",
+    "description": "Promise を扱うように作られていない場所での Promise を禁止する。typescript-eslint の `@typescript-eslint/no-misused-promises` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-misused-spread": {
+    "source": "77b03756a12ebe26",
+    "name": "予期しない動作を招くおそれがある場合のスプレッド演算子の使用を禁止する",
+    "description": "予期しない動作を招くおそれがある場合のスプレッド演算子の使用を禁止する。typescript-eslint の `@typescript-eslint/no-misused-spread` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-mixed-enums": {
+    "source": "7cddd14175321020",
+    "name": "数値と文字列の両方のメンバーを持つ列挙型を禁止する",
+    "description": "数値と文字列の両方のメンバーを持つ列挙型を禁止する。typescript-eslint の `@typescript-eslint/no-mixed-enums` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-namespace": {
+    "source": "c12861be11abb52d",
+    "name": "TypeScript の名前空間を禁止する",
+    "description": "TypeScript の名前空間を禁止する。typescript-eslint の `@typescript-eslint/no-namespace` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-non-null-asserted-nullish-coalescing": {
+    "source": "c11f95815943d480",
+    "name": "Null 合体演算子の左オペランドでの非 null アサーションを禁止する",
+    "description": "Null 合体演算子の左オペランドでの非 null アサーションを禁止する。typescript-eslint の `@typescript-eslint/no-non-null-asserted-nullish-coalescing` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-non-null-asserted-optional-chain": {
+    "source": "c587464399b62330",
+    "name": "オプショナルチェーン式の後の非 null アサーションを禁止する",
+    "description": "オプショナルチェーン式の後の非 null アサーションを禁止する。typescript-eslint の `@typescript-eslint/no-non-null-asserted-optional-chain` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-non-null-assertion": {
+    "source": "bbac72da9119de04",
+    "name": "後置演算子 ! による非 null アサーションを禁止する",
+    "description": "後置演算子 `!` による非 null アサーションを禁止する。typescript-eslint の `@typescript-eslint/no-non-null-assertion` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-redundant-type-constituents": {
+    "source": "ae4529dbd1c28e71",
+    "name": "何の効果もない、または型情報を上書きするユニオンと交差のメンバーを禁止する",
+    "description": "何の効果もない、または型情報を上書きするユニオンと交差のメンバーを禁止する。typescript-eslint の `@typescript-eslint/no-redundant-type-constituents` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-require-imports": {
+    "source": "5930f045ed883261",
+    "name": "require() の呼び出しを禁止する",
+    "description": "`require()` の呼び出しを禁止する。typescript-eslint の `@typescript-eslint/no-require-imports` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-this-alias": {
+    "source": "b17a62099e826231",
+    "name": "this に別名を付けることを禁止する",
+    "description": "`this` に別名を付けることを禁止する。typescript-eslint の `@typescript-eslint/no-this-alias` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-unnecessary-boolean-literal-compare": {
+    "source": "4f02c202a4581f8d",
+    "name": "真偽値リテラルとの不要な等価比較を禁止する",
+    "description": "真偽値リテラルとの不要な等価比較を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-boolean-literal-compare` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-condition": {
+    "source": "ca917c1be72ce194",
+    "name": "型が常に真または常に偽となる条件を禁止する",
+    "description": "型が常に真または常に偽となる条件を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-condition` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-template-expression": {
+    "source": "ef59968f2db0e720",
+    "name": "不要なテンプレート式を禁止する",
+    "description": "不要なテンプレート式を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-template-expression` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-type-arguments": {
+    "source": "0e1d4c37f608c582",
+    "name": "既定と同じ型引数を禁止する",
+    "description": "既定と同じ型引数を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-arguments` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-type-assertion": {
+    "source": "7682bde96253a4a9",
+    "name": "式の型を変えない型アサーションを禁止する",
+    "description": "式の型を変えない型アサーションを禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-assertion` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-type-constraint": {
+    "source": "08f203d440b38e62",
+    "name": "ジェネリック型に対する不要な制約を禁止する",
+    "description": "ジェネリック型に対する不要な制約を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-constraint` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-unnecessary-type-conversion": {
+    "source": "846a6a2ec16be288",
+    "name": "式の型も値も変えない変換の書き方を禁止する",
+    "description": "式の型も値も変えない変換の書き方を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-conversion` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unnecessary-type-parameters": {
+    "source": "b4398231bc102332",
+    "name": "複数回使われない型パラメーターを禁止する",
+    "description": "複数回使われない型パラメーターを禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-parameters` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-argument": {
+    "source": "a7ac7e64255e34ea",
+    "name": "any 型の値を渡して関数を呼び出すことを禁止する",
+    "description": "`any` 型の値を渡して関数を呼び出すことを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-argument` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-assignment": {
+    "source": "916ca9a5306c7a18",
+    "name": "any 型の値を変数とプロパティに代入することを禁止する",
+    "description": "`any` 型の値を変数とプロパティに代入することを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-assignment` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-call": {
+    "source": "5bff23876a541df5",
+    "name": "any 型の値を呼び出すことを禁止する",
+    "description": "`any` 型の値を呼び出すことを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-call` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-class-instance-assignment": {
+    "source": "180e415761d78d65",
+    "name": "クラスインスタンス型の場所に、インスタンスではない値を代入することを禁止する",
+    "description": "クラスインスタンス型の場所に、インスタンスではない値を代入することを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-class-instance-assignment` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-declaration-merging": {
+    "source": "c0df7c148a560150",
+    "name": "安全でない宣言のマージを禁止する",
+    "description": "安全でない宣言のマージを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-declaration-merging` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-unsafe-enum-assignment": {
+    "source": "1adec8915a05faea",
+    "name": "列挙型の場所に、列挙型ではない値を代入することを禁止する",
+    "description": "列挙型の場所に、列挙型ではない値を代入することを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-enum-assignment` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-enum-comparison": {
+    "source": "5f25be0e6ebf074c",
+    "name": "列挙型の値と列挙型ではない値の比較を禁止する",
+    "description": "列挙型の値と列挙型ではない値の比較を禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-enum-comparison` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-function-type": {
+    "source": "392e0e6e7a38a5f8",
+    "name": "安全でない組み込みの Function 型の使用を禁止する",
+    "description": "安全でない組み込みの Function 型の使用を禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-function-type` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-unsafe-member-access": {
+    "source": "20803b566943f377",
+    "name": "any 型の値のメンバーへのアクセスを禁止する",
+    "description": "`any` 型の値のメンバーへのアクセスを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-member-access` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-return": {
+    "source": "de63c2969f5c478b",
+    "name": "関数から any 型の値を返すことを禁止する",
+    "description": "関数から `any` 型の値を返すことを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-return` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unsafe-unary-minus": {
+    "source": "8ad4f31dbd6d70c4",
+    "name": "単項マイナスのオペランドを数値にすることを必須にする",
+    "description": "単項マイナスのオペランドを数値にすることを必須にする。typescript-eslint の `@typescript-eslint/no-unsafe-unary-minus` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unused-expressions": {
+    "source": "1bc05fcaf9e6bd41",
+    "name": "使われていない式を禁止する",
+    "description": "使われていない式を禁止する。typescript-eslint の `@typescript-eslint/no-unused-expressions` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-unused-vars": {
+    "source": "d92b01138ce27f0d",
+    "name": "使われていない変数を禁止する",
+    "description": "使われていない変数を禁止する。typescript-eslint の `@typescript-eslint/no-unused-vars` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-563 に分類しています。`typescript:unused-declaration` と重なるため、既定では無効です。typescript-eslint の実装を使いたい場合は、そのルールの代わりに有効にしてください。"
+  },
+  "eslint:ts-no-useless-constructor": {
+    "source": "9d9591fe65620092",
+    "name": "不要なコンストラクターを禁止する",
+    "description": "不要なコンストラクターを禁止する。typescript-eslint の `@typescript-eslint/no-useless-constructor` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-no-useless-default-assignment": {
+    "source": "de1e477da60d317e",
+    "name": "決して使われない既定値を禁止する",
+    "description": "決して使われない既定値を禁止する。typescript-eslint の `@typescript-eslint/no-useless-default-assignment` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-wrapper-object-types": {
+    "source": "cfeb6b4d96121d5c",
+    "name": "紛らわしい組み込みのプリミティブラッパークラスの使用を禁止する",
+    "description": "紛らわしい組み込みのプリミティブラッパークラスの使用を禁止する。typescript-eslint の `@typescript-eslint/no-wrapper-object-types` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-only-throw-error": {
+    "source": "913508f4b405bcc0",
+    "name": "Error ではない値を例外としてスローすることを禁止する",
+    "description": "`Error` ではない値を例外としてスローすることを禁止する。typescript-eslint の `@typescript-eslint/only-throw-error` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-prefer-as-const": {
+    "source": "6f5204e23ec3b696",
+    "name": "リテラル型の代わりに as const の使用を強制する",
+    "description": "リテラル型の代わりに `as const` の使用を強制する。typescript-eslint の `@typescript-eslint/prefer-as-const` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-prefer-literal-enum-member": {
+    "source": "68f556e823ac078f",
+    "name": "列挙型のすべてのメンバーをリテラル値にすることを必須にする",
+    "description": "列挙型のすべてのメンバーをリテラル値にすることを必須にする。typescript-eslint の `@typescript-eslint/prefer-literal-enum-member` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-prefer-namespace-keyword": {
+    "source": "0cdac890abb2d71d",
+    "name": "独自の TypeScript モジュールの宣言に、module ではなく namespace キーワードの使用を必須にする",
+    "description": "独自の TypeScript モジュールの宣言に、`module` ではなく `namespace` キーワードの使用を必須にする。typescript-eslint の `@typescript-eslint/prefer-namespace-keyword` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-prefer-promise-reject-errors": {
+    "source": "fe66ebcc8be58143",
+    "name": "Promise の拒否理由に Error オブジェクトを使うことを必須にする",
+    "description": "Promise の拒否理由に Error オブジェクトを使うことを必須にする。typescript-eslint の `@typescript-eslint/prefer-promise-reject-errors` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-prefer-reduce-type-parameter": {
+    "source": "5a893c8a5df2164a",
+    "name": "Array#reduce の呼び出しで、型アサーションの代わりに型パラメーターの使用を強制する",
+    "description": "`Array#reduce` の呼び出しで、型アサーションの代わりに型パラメーターの使用を強制する。typescript-eslint の `@typescript-eslint/prefer-reduce-type-parameter` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-prefer-return-this-type": {
+    "source": "2a7c09d9bb8327cf",
+    "name": "this 型だけを返す場合に this の使用を強制する",
+    "description": "`this` 型だけを返す場合に `this` の使用を強制する。typescript-eslint の `@typescript-eslint/prefer-return-this-type` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-related-getter-setter-pairs": {
+    "source": "f93a88f829ac0177",
+    "name": "get() の型が、対応する set() の型に代入可能であることを強制する",
+    "description": "`get()` の型が、対応する `set()` の型に代入可能であることを強制する。typescript-eslint の `@typescript-eslint/related-getter-setter-pairs` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-require-await": {
+    "source": "1c8bb2e809f69aa7",
+    "name": "Promise を返さず、await 式も持たない async 関数を禁止する",
+    "description": "Promise を返さず、`await` 式も持たない async 関数を禁止する。typescript-eslint の `@typescript-eslint/require-await` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-restrict-plus-operands": {
+    "source": "1b4c0932cf678415",
+    "name": "加算の両オペランドを同じ型とし、bigint、number、string のいずれかにすることを必須にする",
+    "description": "加算の両オペランドを同じ型とし、`bigint`、`number`、`string` のいずれかにすることを必須にする。typescript-eslint の `@typescript-eslint/restrict-plus-operands` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-restrict-template-expressions": {
+    "source": "0c273cf7f5ccd6d9",
+    "name": "テンプレートリテラルの式を string 型にすることを強制する",
+    "description": "テンプレートリテラルの式を `string` 型にすることを強制する。typescript-eslint の `@typescript-eslint/restrict-template-expressions` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-return-await": {
+    "source": "70e0fdb63a0e96ef",
+    "name": "返される Promise の await を一貫させることを強制する",
+    "description": "返される Promise の await を一貫させることを強制する。typescript-eslint の `@typescript-eslint/return-await` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-triple-slash-reference": {
+    "source": "033d45af66972884",
+    "name": "ES6 形式の import 宣言を優先し、特定のトリプルスラッシュディレクティブを禁止する",
+    "description": "ES6 形式の import 宣言を優先し、特定のトリプルスラッシュディレクティブを禁止する。typescript-eslint の `@typescript-eslint/triple-slash-reference` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-unbound-method": {
+    "source": "e161f813058c162e",
+    "name": "バインドされていないメソッドを、想定されたスコープで呼び出すことを強制する",
+    "description": "バインドされていないメソッドを、想定されたスコープで呼び出すことを強制する。typescript-eslint の `@typescript-eslint/unbound-method` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-unified-signatures": {
+    "source": "914030f0f8252da6",
+    "name": "ユニオン、または省略可能な引数や残余引数で 1 つにまとめられる 2 つのオーバーロードを禁止する",
+    "description": "ユニオン、または省略可能な引数や残余引数で 1 つにまとめられる 2 つのオーバーロードを禁止する。typescript-eslint の `@typescript-eslint/unified-signatures` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。"
+  },
+  "eslint:ts-use-unknown-in-catch-callback-variable": {
+    "source": "5ce4374a9d527d73",
+    "name": "Promise の拒否コールバックの引数を unknown 型にすることを強制する",
+    "description": "Promise の拒否コールバックの引数を `unknown` 型にすることを強制する。typescript-eslint の `@typescript-eslint/use-unknown-in-catch-callback-variable` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:use-isnan": {
+    "source": "f5453c1221d7f2cd",
+    "name": "NaN の判定で isNaN() の呼び出しを必須にする",
+    "description": "`NaN` の判定で `isNaN()` の呼び出しを必須にする。ESLint の `use-isnan` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-570 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:no-compare-nan` の代わりになります。"
+  },
+  "eslint:valid-typeof": {
+    "source": "d3bd909e6d8205c8",
+    "name": "typeof 式を有効な文字列と比較することを強制する",
+    "description": "`typeof` 式を有効な文字列と比較することを強制する。ESLint の `valid-typeof` ルールをそのまま実行します。",
+    "rationale": "このルールは ESLint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。MITRE は、根底にある弱点を CWE-570 に分類しています。このルールを有効にすると、同じ問題を検出する `typescript:valid-typeof` の代わりになります。"
+  }
+}

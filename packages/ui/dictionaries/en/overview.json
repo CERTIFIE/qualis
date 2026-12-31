@@ -1,0 +1,316 @@
+{
+  "advisory": {
+    "critical": "Critical",
+    "high": "High",
+    "low": "Low",
+    "malicious": "Malicious",
+    "medium": "Medium",
+    "unknown": "Unknown severity"
+  },
+  "analysis": {
+    "diagnostics": "Diagnostics",
+    "from": "from {sources}",
+    "languages": "Languages · lines of code",
+    "linesByLanguage": "Lines of code by language",
+    "moreMessages": {
+      "other": "…and {count} more"
+    },
+    "noMessages": "None",
+    "notMeasured": "not in the measures above",
+    "plugins": "Plugins",
+    "schema": "Report schema",
+    "started": "Started",
+    "testCode": "Test code"
+  },
+  "complexity": {
+    "averageIndex": "Maintainability index · avg {average}",
+    "byComplexity": "Functions by complexity",
+    "byCyclomatic": "Functions by cyclomatic complexity",
+    "byIndex": "Functions by maintainability index",
+    "cognitive": "Cognitive",
+    "comments": "{density} comments",
+    "cyclomatic": "Cyclomatic",
+    "density": "{density} / 1k LOC · avg {average}",
+    "high": "High",
+    "low": "Low",
+    "lowestIndex": "Lowest MI",
+    "max": "max {max} in one function",
+    "moderate": "Moderate",
+    "noHalstead": "No Halstead data",
+    "noHalsteadHint": "No plugin provided Halstead counts.",
+    "title": "Size and complexity",
+    "veryHigh": "Very high"
+  },
+  "coverage": {
+    "addReports": "Add <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover or Go) or <code>--coverage</code> to the analysis.",
+    "branch": "branch {coverage}",
+    "combined": "combined",
+    "conditions": {
+      "one": "{covered} of {count} condition",
+      "other": "{covered} of {count} conditions"
+    },
+    "gate": "gate {target}",
+    "line": "lines {coverage}",
+    "lines": {
+      "one": "{covered} of {count} line · {uncovered} uncovered",
+      "other": "{covered} of {count} lines · {uncovered} uncovered"
+    },
+    "newLines": "New lines the coverage reports know about",
+    "noBranches": "no branch data",
+    "noData": "No coverage data",
+    "noReport": "No coverage report",
+    "noneOnNew": "No coverage on new code",
+    "noneOnNewHint": "The coverage reports name none of the new lines.",
+    "onNew": "Coverage on new code",
+    "parts": "line {line} · branch {branch}",
+    "points": "{value} pt",
+    "short": "coverage",
+    "spoken": "Coverage {coverage}.",
+    "spokenTarget": "Coverage {coverage}, quality-gate target {target}.",
+    "target": "target {target}",
+    "unreported": {
+      "one": "<b>{count} file</b> is not in any coverage report and counts as not covered (<code>coverage.missingFiles</code>).",
+      "other": "<b>{count} files</b> are not in any coverage report and count as not covered (<code>coverage.missingFiles</code>)."
+    },
+    "value": "Coverage {coverage}"
+  },
+  "debt": {
+    "above": "{rating} above {limit}",
+    "onBands": "Debt ratio {ratio} on the A to E bands",
+    "over": {
+      "one": "{minutes} min over {count} line of code",
+      "other": "{minutes} min over {count} lines of code"
+    },
+    "ratio": "{ratio} debt ratio",
+    "spoken": "Debt ratio {ratio}, rating {rating}. Bands: {bands}.",
+    "subtitle": "Remediation effort of the code smells",
+    "upTo": "{rating} up to {limit}"
+  },
+  "dependencies": {
+    "accepted": "Accepted: {reason}",
+    "acceptedUntil": "Accepted: {reason} (until {date})",
+    "affected": "affected {versions}",
+    "checked": {
+      "other": "{count} packages checked"
+    },
+    "checkedOf": "{checked} of {total} packages checked",
+    "confirmed": {
+      "other": "{count} CVEs confirmed"
+    },
+    "confirmedOf": "{checked} of {total} CVEs confirmed",
+    "disabled": "This analysis did not check the dependencies (disabled with <code>dependencies.enabled: false</code> or <code>--no-dependencies</code>).",
+    "fixedIn": "Fixed in",
+    "fromCache": "{count} from cache",
+    "inFile": "in <file>{path}</file> · <link>show all</link>",
+    "known": {
+      "one": "{count} known vulnerability",
+      "other": "{count} known vulnerabilities"
+    },
+    "manifestCount": {
+      "one": "{count} manifest",
+      "other": "{count} manifests"
+    },
+    "manifests": "Manifests",
+    "merged": "Merged across the sources by CVE, GHSA and OSV ids",
+    "noFix": "no fix",
+    "noManifests": "none found",
+    "none": "No known vulnerabilities",
+    "noneInChecked": "No known vulnerabilities in what could be checked",
+    "noneOf": {
+      "other": "None of the {count} package versions has a published vulnerability."
+    },
+    "notRun": "Dependency check not run",
+    "off": "disabled",
+    "package": "Package",
+    "packages": {
+      "one": "{count} package version",
+      "other": "{count} package versions"
+    },
+    "read": "{packages} from {manifests}",
+    "someUnreachable": "Some sources could not be reached: see above.",
+    "sources": "Advisory sources",
+    "sourcesColumn": "Sources",
+    "staleSince": "cached answers from {date}",
+    "unknownFix": "unknown",
+    "unreachable": "not reachable",
+    "vulnerability": "Vulnerability"
+  },
+  "duplications": {
+    "allLines": "Duplicated lines over all lines",
+    "duplicated": "duplicated",
+    "newLines": "New lines in duplicated blocks",
+    "none": "No duplicated blocks",
+    "off": "Duplication detection is off",
+    "offHint": "The configuration sets <code>duplication.enabled</code> to false, so this analysis did not look for duplicated blocks. Remove it to measure them.",
+    "searched": {
+      "one": "No block of at least {tokens} tokens and {lines} lines repeats in the {count} source file ({size}). Smaller blocks count with a lower <code>duplication.minTokens</code>.",
+      "other": "No block of at least {tokens} tokens and {lines} lines repeats in the {count} source files ({size}). Smaller blocks count with a lower <code>duplication.minTokens</code>."
+    },
+    "searchedWithoutTests": {
+      "one": "No block of at least {tokens} tokens and {lines} lines repeats in the {count} source file ({size}); {tests}. Smaller blocks count with a lower <code>duplication.minTokens</code>.",
+      "other": "No block of at least {tokens} tokens and {lines} lines repeats in the {count} source files ({size}); {tests}. Smaller blocks count with a lower <code>duplication.minTokens</code>."
+    },
+    "testsLeftOut": {
+      "one": "the {count} test file is not compared",
+      "other": "the {count} test files are not compared"
+    },
+    "value": "Duplicated lines {density}"
+  },
+  "history": {
+    "activity": "Activity",
+    "coverage": "Coverage",
+    "debt": "Technical debt",
+    "gateFailed": "gate failed",
+    "gatePassed": "gate passed",
+    "isLatest": "latest",
+    "isPast": "history",
+    "issues": "Issues",
+    "last": {
+      "other": "Last {count} analyses; the dot marks this one"
+    },
+    "loc": "Lines of code",
+    "metric": "History metric",
+    "one": "One analysis so far",
+    "oneHint": "The history chart appears with the second report of this project. Every <code>report.json</code> in the project folder is one point.",
+    "overTime": "Analyses of this project over time",
+    "table": "View as table",
+    "thisAnalysis": "This analysis"
+  },
+  "hotspots": {
+    "metric": "Hotspot metric",
+    "none": "No function data",
+    "noneHint": "No plugin reported per-function measures.",
+    "subtitle": "Functions to look at first",
+    "title": "Hotspots"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run wrote no coverage report",
+    "coverage.no-match": "No coverage report found",
+    "coverage.no-test-code": "No tests in this project",
+    "coverage.none": "No coverage report",
+    "coverage.not-configured": "No coverage report configured",
+    "coverage.not-trusted": "Tests not run: the project is not trusted",
+    "coverage.unmatched-files": "The coverage reports name no analysed file",
+    "coverageShort": "no coverage report",
+    "data": "no data",
+    "newCode": "no new code in this analysis",
+    "tests.command-failed": "tests.run wrote no test report",
+    "tests.no-match": "No test report found",
+    "tests.no-test-code": "No tests in this project",
+    "tests.none": "No test reports in this analysis",
+    "tests.not-configured": "No test report configured",
+    "tests.not-trusted": "Tests not run: the project is not trusted",
+    "tests.unmatched-files": "The test reports name no analysed file",
+    "testsShort": "no test reports"
+  },
+  "overview": {
+    "alsoToLookAt": "Also to look at",
+    "bySeverity": "By severity",
+    "byType": "By type",
+    "changedSince": {
+      "one": "{count} line changed since <code>{reference}</code> · merge base <code>{revision}</code>",
+      "other": "{count} lines changed since <code>{reference}</code> · merge base <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "one": "{failed} of {count} condition fail",
+      "other": "{failed} of {count} conditions fail"
+    },
+    "hotspotsNote": "Security hotspots need a manual review; they are counted but do not lower the security rating.",
+    "issuesBySeverity": "Issues by severity",
+    "issuesByType": "Issues by type",
+    "issuesEffort": {
+      "one": "{count} issue · {effort} estimated effort",
+      "other": "{count} issues · {effort} estimated effort"
+    },
+    "issuesOnNew": "Issues on new code",
+    "linesNotCovered": {
+      "one": "{count} line not covered",
+      "other": "{count} lines not covered"
+    },
+    "maintainability": "<smells>{smells}</smells> · debt ratio {ratio}",
+    "moreIssues": {
+      "one": "{count} more issue",
+      "other": "{count} more issues"
+    },
+    "newIssues": "New issues",
+    "newLines": "New lines",
+    "noNewCode": "No new code to measure",
+    "noNewCodeBecause": "No new code: {reason}.",
+    "noNewCodeHint": "This analysis has no new-code reference, so there is nothing to compare with. New code is measured on branches and pull requests, against <code>origin/HEAD</code> or <code>newCode.reference</code>; the new-code conditions of the gate report <i>no data</i>.",
+    "noOthers": "No other issues",
+    "noOthersFound": "This analysis found no other issue.",
+    "noOthersNew": "The new code has no other issue.",
+    "noReference": "No new-code reference: this analysis ran without one (for example on the default branch).",
+    "noSeverity": "none",
+    "nothing": "Nothing to fix",
+    "openIssues": "Open issues",
+    "othersAll": {
+      "one": "{count} issue in all the code that does not stop the gate",
+      "other": "{count} issues in all the code that do not stop the gate"
+    },
+    "othersNew": {
+      "one": "{count} issue on new code that does not stop the gate",
+      "other": "{count} issues on new code that do not stop the gate"
+    },
+    "ratingsScale": "A is best, E is worst",
+    "reliability": "<bugs>{bugs}</bugs> · worst {severity}",
+    "scope": "Scope",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · <hotspots>{hotspots}</hotspots> to review",
+    "securityWarnings": {
+      "one": "<b>{count} security warning about this repository</b> <link>(security model)</link>",
+      "other": "<b>{count} security warnings about this repository</b> <link>(security model)</link>"
+    },
+    "showOverall": "Show overall code",
+    "tabConditions": "Conditions",
+    "tabFix": "To fix",
+    "tabHistory": "History",
+    "tabMeasures": "Measures",
+    "toLookAt": "To look at",
+    "toMeet": {
+      "one": "{count} condition to meet, with what to fix for each",
+      "other": "{count} conditions to meet, with what to fix for each"
+    },
+    "toPass": "To pass the quality gate"
+  },
+  "tests": {
+    "addReports": "Qualis reads the reports your test runner produces. Add <code>tests.reports</code> or <code>--tests \"**/junit.xml\"</code> to see totals, failures and durations.",
+    "allPassing": "All passing",
+    "byResult": "Tests by result",
+    "countPassed": {
+      "other": "{count} passed"
+    },
+    "countSkipped": {
+      "other": "{count} skipped"
+    },
+    "errors": "Errors",
+    "failed": "Failed",
+    "failing": {
+      "other": "{count} failing"
+    },
+    "passed": "Passed",
+    "skipped": "Skipped",
+    "subtitle": "JUnit XML or TRX reports",
+    "success": "Success",
+    "tests": "Tests",
+    "untilThen": "<i>Test failures</i> reports no data until then."
+  },
+  "trend": {
+    "down": "▼ −{amount} vs previous",
+    "first": "first analysis shown",
+    "gateFailed": "Quality gate failed",
+    "noChange": {
+      "other": "No change in {count} analyses"
+    },
+    "onlyOne": "Only one analysis so far: the next ones appear here.",
+    "point": "{day}: {value}",
+    "same": "±0 vs previous",
+    "summary": {
+      "other": "{label}: {count} analyses, from {value} on {day} to {last} on {lastDay}. Arrow keys read each analysis."
+    },
+    "summaryFlat": {
+      "other": "{label}: {value} in all {count} analyses, from {day} to {lastDay}. Arrow keys read each analysis."
+    },
+    "summaryOfOne": "{label}: one analysis, {value} on {day}.",
+    "up": "▲ +{amount} vs previous"
+  }
+}

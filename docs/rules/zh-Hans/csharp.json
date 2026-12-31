@@ -1,0 +1,140 @@
+{
+  "csharp:no-insecure-deserializer": {
+    "source": "43a314145b343a05",
+    "name": "不应使用不安全的反序列化器",
+    "description": "报告 `BinaryFormatter`、`SoapFormatter`、`NetDataContractSerializer`、`LosFormatter` 和 `ObjectStateFormatter` 的实例化，Json.NET 的 `TypeNameHandling` 被设为 `All`、`Auto`、`Objects` 或 `Arrays`，以及 `SimpleTypeResolver`（使 `JavaScriptSerializer` 变得不安全的类型解析器）。",
+    "rationale": "Microsoft 指出，`BinaryFormatter` 类型是危险的，不建议用于数据处理：反序列化精心构造的数据可能运行任意代码，并且无法使该类型变得安全。同样的指导也适用于相关的格式化程序。`TypeNameHandling` 不为 `None` 的 Json.NET，以及带有 `SimpleTypeResolver` 的 `JavaScriptSerializer`，会创建数据中指定的类型，后果相同（Microsoft 规则 CA2326 和 CA2321）。这属于 Deserialization of Untrusted Data（CWE-502）。"
+  },
+  "csharp:no-weak-hash": {
+    "source": "3f463e256515af57",
+    "name": "应审查弱哈希算法的使用",
+    "description": "报告 MD5、SHA-1 和 RIPEMD-160 的使用：`MD5.Create()`、`SHA1.HashData()`、`new SHA1Managed()` 等。与 TypeScript 规则一样，这是一个安全热点：该弱点是否重要取决于用途，只有审查者才能判断。",
+    "rationale": "Microsoft 代码分析规则 CA5351（已被攻破的算法：MD5）和 CA5350（弱算法：SHA-1、RIPEMD-160）要求用 SHA-2 系列算法替换这些哈希函数，因为可以制造碰撞。将它们用于完整性或安全目的属于弱哈希弱点（CWE-328）。",
+    "exceptions": "与安全无关的用途（外部格式要求的校验和、缓存键、ETag）是可以接受的：因此该规则报告的是需要审查的热点，而不是漏洞。请用 `// qualis-ignore-next-line csharp:no-weak-hash -- reason` 标记已审查的位置。"
+  },
+  "csharp:no-weak-cipher": {
+    "source": "cbdaaa1a57cd0a54",
+    "name": "不应使用已被攻破或有风险的加密算法和加密模式",
+    "description": "报告 DES、三重 DES 和 RC2（`DES.Create()`、`new TripleDESCryptoServiceProvider()`、…），以及 `CipherMode.ECB`、`CipherMode.OFB` 和 `CipherMode.CFB` 模式。",
+    "rationale": "CA5351 将 DES 和 RC2 列为已被攻破的算法，CA5350 将 TripleDES 列为弱算法；NIST SP 800-131A Rev. 2 禁止使用双密钥 TDEA 加密，并禁止在 2023 年之后使用三密钥 TDEA 加密。CA5358 将 ECB、OFB 和 CFB 标记为不安全的加密模式。这些是已被攻破或有风险的算法（CWE-327）；请使用采用 `AesGcm` 等带认证模式的 AES。"
+  },
+  "csharp:no-certificate-validation-bypass": {
+    "source": "60eaaaa1af2d4d0c",
+    "name": "不应关闭服务器证书验证",
+    "description": "报告被赋予始终返回 `true` 的 lambda 的证书验证回调（`ServerCertificateCustomValidationCallback`、`ServicePointManager.ServerCertificateValidationCallback`、`RemoteCertificateValidationCallback`），或将这种 lambda 传给 `new SslStream(…)` 或 `new RemoteCertificateValidationCallback(…)` 的情况，以及 `HttpClientHandler.DangerousAcceptAnyServerCertificateValidator` 的使用。",
+    "rationale": "接受任何证书的回调会关闭 TLS 服务器身份验证，因此任何能够拦截流量的机器都可以冒充服务器。Microsoft 规则 CA5359 要求不要关闭证书验证；MITRE 将该弱点归类为 Improper Certificate Validation（CWE-295）。"
+  },
+  "csharp:no-sql-injection": {
+    "source": "f4686030069398a0",
+    "name": "不应将数据拼接或插值到 SQL 中",
+    "description": "报告传给 ADO.NET 命令（`new SqlCommand(...)`、`CommandText = ...`）、EF Core 原始 SQL 方法（`FromSqlRaw`、`ExecuteSqlRaw`、`SqlQueryRaw`）或 Dapper 方法的 SQL 文本，前提是可变表达式被插值或拼接到 SQL 需要数据值的位置：在带引号的字面量内（`'{name}'`），或在比较运算、`IN (`、`LIKE`、`VALUES (`、`BETWEEN`、`LIMIT` 或 `OFFSET` 之后。",
+    "rationale": "Microsoft 规则 CA2100 警告，由用户输入构建的 SQL 命令容易受到 SQL 注入攻击，并建议使用参数化命令。EF Core 文档说明，`FromSqlRaw` 和其他原始方法绝不能接收插值的用户数据，并提供了 `FromSql`/`FromSqlInterpolated`，它们会把插值转换为参数。OWASP 将参数化查询列为首要防御手段（CWE-89）。",
+    "exceptions": "只能插入常量文本的插值（字面量、`nameof`、在同一文件中声明的 `const`，以及它们之间的条件表达式）会被忽略。插入到值位置之外的标识符和 SQL 片段由 `csharp:dynamic-sql-review` 报告。该规则不进行数据流分析。"
+  },
+  "csharp:dynamic-sql-review": {
+    "source": "1dd9c22b092f42e1",
+    "name": "应审查动态构建的 SQL",
+    "description": "报告传给 ADO.NET、EF Core 原始 SQL 或 Dapper API，并通过插值或拼接插入可变标识符或 SQL 片段（表名、列名、架构名或角色名、生成的子句）的 SQL 文本。",
+    "rationale": "标识符和 SQL 片段无法作为查询参数传递，因此有时必须使用动态 SQL（DDL、生成的筛选条件）。只要用户能够影响任何插入的部分，它仍然是注入途径。Microsoft 规则 CA2100 要求审查这类命令；OWASP 建议对标识符使用允许列表。这是一个安全热点：它不会降低安全性评级，但每一处都应当审查。",
+    "exceptions": "请用 `// qualis-ignore-next-line csharp:dynamic-sql-review -- reason` 标记已审查的位置。"
+  },
+  "csharp:no-hardcoded-credentials": {
+    "source": "56aa057964b07a32",
+    "name": "不应在代码中写入密码和密钥",
+    "description": "报告赋给变量、字段、属性或参数，或由带表达式主体的属性返回的字符串字面量（至少四个字符，不含空格），这些名称以 password、pwd、secret、apiKey、accessToken、privateKey、clientSecret 等结尾；还报告包含 `Password=` 或 `Pwd=` 字面值的连接字符串。",
+    "rationale": "写在源代码中的凭据对所有能够访问仓库、其历史记录和已编译程序集的人都是可见的，而且不发布新版本就无法更换。MITRE CWE-798 建议将密码、密钥和其他凭据存储在代码之外（配置、用户机密、密钥保管库）；OWASP 将硬编码的密码归类为漏洞。",
+    "exceptions": "以下值会被忽略：少于四个字符的值、包含空格的值、占位符（`...`、`***`、`{0}`、`<password>`），以及仅大小写或分隔方式与名称本身不同的值（`DatabasePassword = \"database-password\"`）。"
+  },
+  "csharp:no-insecure-xml-dtd": {
+    "source": "f0d747618bf65983",
+    "name": "XML 解析器不应处理 DTD 或解析外部实体",
+    "description": "报告 `DtdProcessing = DtdProcessing.Parse`、`XmlResolver = new XmlUrlResolver()` 和 `ProhibitDtd = false`。",
+    "rationale": "Microsoft 规则 CA3075 说明，使用 XML 解析程序处理 DTD 会使文档能够引用外部实体，从而暴露本地文件或内部服务，并使拒绝服务攻击成为可能。MITRE 将该弱点归类为 Improper Restriction of XML External Entity Reference（CWE-611）。"
+  },
+  "csharp:no-async-void": {
+    "source": "fdc332559d28df14",
+    "name": "async 方法应返回 Task",
+    "description": "报告 `async void` 方法和局部函数，事件处理程序除外（两个参数，第二个为 `EventArgs`）。",
+    "rationale": "Microsoft 的 async 最佳实践指南要求避免使用 `async void`：调用者无法捕获这类方法抛出的异常，异常会在同步上下文中引发，通常导致进程崩溃，而且调用者无法等待其完成。`async void` 仅用于事件处理程序。"
+  },
+  "csharp:no-blocking-async": {
+    "source": "dbdd81800b4c251c",
+    "name": "应等待异步调用，而不是阻塞",
+    "description": "报告对任务使用 `.Result`、`.Wait()` 和 `.GetAwaiter().GetResult()`，以及 `Task.WaitAll()` / `Task.WaitAny()`。任务是指：对名称以 `Async` 结尾或在文件中声明为返回任务的方法的调用，`Task.Run`、`Task.WhenAll`、`Task.FromResult` 等，或者在文件中声明为 `Task`、`Task<T>`、`ValueTask` 或 `ValueTask<T>` 的参数、局部变量（包括 `var`）、字段或属性（包括通过 `this.` 访问）。如果在每条路径上任务都在使用前已被等待（例如在同一块中使用 `await Task.WhenAll(a, b)`），则不报告；仅在一个分支中的 await 不算。",
+    "rationale": "Microsoft 的 async 最佳实践指南（\"async all the way\"）说明，使用 `Task.Wait` 或 `Task.Result` 阻塞任务，在存在同步上下文时可能造成死锁，并且会把异常包装在 `AggregateException` 中。请改用 `await`。",
+    "exceptions": "没有类型信息时，无法识别由名称不以 Async 结尾且在文件之外声明的方法所返回的任务；Roslyn 规则包（VSTHRD002 及类似分析器）能识别每个任务。"
+  },
+  "csharp:preserve-stack-on-rethrow": {
+    "source": "307a2933de3395db",
+    "name": "应使用 throw; 重新抛出捕获的异常",
+    "description": "报告 `catch (Exception ex)` 块中的 `throw ex;`，其中 `ex` 是捕获的异常。",
+    "rationale": "Microsoft 规则 CA2200 说明，重新抛出捕获的异常对象会把它的堆栈跟踪重置到当前方法，从而丢失最初失败的位置。`throw;` 会在保留堆栈详细信息的同时重新抛出异常。"
+  },
+  "csharp:no-compare-nan": {
+    "source": "a6952b8c722fe399",
+    "name": "应使用 IsNaN 检查 NaN",
+    "description": "报告使用 `==` 和 `!=` 与 `double.NaN` 或 `float.NaN` 进行的比较。",
+    "rationale": "`Double.NaN` 的文档指出，`NaN` 不等于任何值，包括它自身，必须使用 `IsNaN` 来检查它；Microsoft 规则 CA2242 报告同样的错误。使用 `==` 时比较始终为假（CWE-570），使用 `!=` 时始终为真（CWE-571）。"
+  },
+  "csharp:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "不应悄悄忽略异常",
+    "description": "报告既不包含语句也不包含注释的 `catch` 块。",
+    "rationale": "空的 `catch` 会掩盖失败：程序在未知状态下继续运行，而原因已经丢失。MITRE 将其描述为 Empty Exception Block（CWE-1069）和 Detection of Error Condition Without Action（CWE-390）。",
+    "exceptions": "块内说明为何可以忽略错误的注释表示该 catch 是有意为之。"
+  },
+  "csharp:no-unsafe-lock-target": {
+    "source": "5ec9aa7be3ac3378",
+    "name": "锁应使用私有对象",
+    "description": "报告 `lock (this)`、`lock (typeof(...))` 以及对字符串字面量加锁。",
+    "rationale": "C# `lock` 语句的文档建议不要对 `this`、`Type` 实例或字符串实例加锁：其他代码可能对同一个可公开访问的对象加锁，从而造成死锁或争用。请使用专用的私有对象。MITRE 将该弱点描述为 Unrestricted Externally Accessible Lock（CWE-412）。"
+  },
+  "csharp:cognitive-complexity": {
+    "source": "9782504134ca8d6d",
+    "name": "方法应易于理解",
+    "description": "报告认知复杂度超过 `max`（默认 15）的方法、构造函数、访问器、局部函数和 lambda。每个 `if`、`else if`、`else`、循环、`switch`、`catch`、`?:`、相同逻辑运算符的序列（`&&`、`||`）、`goto` 以及递归调用计 1；`if`、循环、`switch`、`catch` 和 `?:` 每处于一层结构或嵌套函数中，就再多计 1。",
+    "rationale": "认知复杂度的提出是为了度量代码有多难理解，而不是有多少条路径需要测试：有十个分支的扁平 `switch` 很容易阅读，三层嵌套循环则不然，尽管它们的圈复杂度恰恰相反。其作者的评估发现，与圈复杂度相比，它与开发者对可理解性的判断更加一致（Campbell，TechDebt 2018）；后来一项针对 427 个代码片段的研究证实了它与开发者理解代码所需时间之间的相关性（Muñoz Barón、Wyrich、Wagner，ESEM 2020）。",
+    "params": {
+      "max": "每个方法可接受的最高认知复杂度。"
+    }
+  },
+  "csharp:function-complexity": {
+    "source": "790526d575dab907",
+    "name": "方法应只有少量独立路径",
+    "description": "报告 McCabe 圈复杂度超过 `max`（默认 10）的方法、构造函数、访问器、局部函数和 lambda。复杂度为 1，再加上每个 `if`、`?:`、循环、`case` 标签、switch 表达式中的非弃元分支、`catch`、`&&`、`||`、`??` 和 `??=` 各加一。",
+    "rationale": "圈复杂度统计穿过方法的线性独立路径，因此也就是覆盖这些路径所需的最少测试数量（McCabe，1976）。NIST SP 500-235 建议每个模块不超过 10。MITRE 将过高的圈复杂度列为可维护性弱点（CWE-1121）；ISO/IEC 5055（OMG ASCQM）标记超过 20 的值。",
+    "params": {
+      "max": "每个方法可接受的最高圈复杂度。"
+    }
+  },
+  "csharp:too-many-parameters": {
+    "source": "edc73cb0b834a4d5",
+    "name": "方法的参数列表应当简短",
+    "description": "报告声明的参数多于 `max` 个（默认 7）的方法、构造函数、局部函数和 lambda。",
+    "rationale": "冗长的参数列表使调用难以阅读且容易出错，通常说明方法承担了过多职责。MITRE 将其列为弱点（CWE-1064），ISO/IEC 5055（OMG ASCQM）以 7 个参数作为阈值。",
+    "params": {
+      "max": "可接受的最大参数数量。"
+    }
+  },
+  "csharp:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "文件应保持简短",
+    "description": "报告非注释代码行多于 `max` 行（默认 1000）的文件。",
+    "rationale": "非常大的文件往往混合了多种职责，更难理解、审查和修改。MITRE 将其列为弱点（CWE-1080），ISO/IEC 5055（OMG ASCQM）以每个文件 1000 行代码作为阈值。",
+    "params": {
+      "max": "可接受的最大代码行数。"
+    }
+  },
+  "csharp:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "应跟踪注释中的任务标记",
+    "description": "报告包含 `TODO`、`FIXME`、`XXX` 或 `HACK` 的注释。",
+    "rationale": "这类标记指出了遗留在代码中的已知不足或缺陷。MITRE 将其归类为 Suspicious Comment（CWE-546）：它们指向未完成的工作，应当加以跟踪和解决，而不是被遗忘。"
+  },
+  "csharp:commented-out-code": {
+    "source": "ebd04fe2119a5f24",
+    "name": "应删除被注释掉的代码",
+    "description": "报告内容可以解析为 C# 语句或成员的注释块。XML 文档注释（`///`）会被忽略。",
+    "rationale": "被注释掉的代码会分散读者的注意力，会过时，并且不会被编译或测试；版本控制已经保存了旧版本。MITRE 将过多的注释代码列为可维护性弱点（CWE-1085），ISO/IEC 5055（OMG ASCQM）则对其进行度量。"
+  }
+}

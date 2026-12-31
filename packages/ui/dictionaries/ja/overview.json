@@ -1,0 +1,297 @@
+{
+  "advisory": {
+    "critical": "緊急",
+    "high": "高",
+    "low": "低",
+    "malicious": "悪意あり",
+    "medium": "中",
+    "unknown": "重大度不明"
+  },
+  "analysis": {
+    "diagnostics": "診断メッセージ",
+    "from": "{sources} から",
+    "languages": "言語 · コード行数",
+    "linesByLanguage": "言語別のコード行数",
+    "moreMessages": {
+      "other": "…ほか {count} 件"
+    },
+    "noMessages": "なし",
+    "notMeasured": "上の測定値には含まれません",
+    "plugins": "プラグイン",
+    "schema": "開始",
+    "started": "レポートのスキーマ",
+    "testCode": "テストコード"
+  },
+  "complexity": {
+    "averageIndex": "保守性指数 · 平均 {average}",
+    "byComplexity": "複雑度別の関数",
+    "byCyclomatic": "循環的複雑度別の関数",
+    "byIndex": "保守性指数別の関数",
+    "cognitive": "認知的",
+    "comments": "コメント {density}",
+    "cyclomatic": "循環的",
+    "density": "{density} / 1k LOC · 平均 {average}",
+    "high": "高",
+    "low": "低",
+    "lowestIndex": "最低 MI",
+    "max": "1 関数の最大 {max}",
+    "moderate": "中",
+    "noHalstead": "Halstead のデータなし",
+    "noHalsteadHint": "Halstead の計数を提供したプラグインはありません。",
+    "title": "規模と複雑度",
+    "veryHigh": "非常に高い"
+  },
+  "coverage": {
+    "addReports": "解析に <code>coverage.reports</code>（LCOV、Cobertura、OpenCover、JaCoCo、Clover、Go）または <code>--coverage</code> を追加してください。",
+    "branch": "分岐 {coverage}",
+    "combined": "総合",
+    "conditions": {
+      "other": "{count} 条件中 {covered}"
+    },
+    "gate": "ゲート {target}",
+    "line": "行 {coverage}",
+    "lines": {
+      "other": "{count} 行中 {covered} 行 · 未カバー {uncovered}"
+    },
+    "newLines": "カバレッジレポートに含まれる新しい行",
+    "noBranches": "分岐データなし",
+    "noData": "カバレッジデータなし",
+    "noReport": "カバレッジレポートなし",
+    "noneOnNew": "新しいコードのカバレッジなし",
+    "noneOnNewHint": "カバレッジレポートに新しい行が 1 つもありません。",
+    "onNew": "新しいコードのカバレッジ",
+    "parts": "行 {line} · 分岐 {branch}",
+    "points": "{value} ポイント",
+    "short": "カバレッジ",
+    "spoken": "カバレッジ {coverage}。",
+    "spokenTarget": "カバレッジ {coverage}、品質ゲートの目標 {target}。",
+    "target": "目標 {target}",
+    "unreported": {
+      "other": "<b>{count} ファイル</b>がどのカバレッジレポートにもなく、未カバーとして数えています（<code>coverage.missingFiles</code>）。"
+    },
+    "value": "カバレッジ {coverage}"
+  },
+  "debt": {
+    "above": "{rating} は {limit} 超",
+    "onBands": "A から E の範囲で見た負債比率 {ratio}",
+    "over": {
+      "other": "{minutes} 分 / コード {count} 行"
+    },
+    "ratio": "負債比率 {ratio}",
+    "spoken": "負債比率 {ratio}、評価 {rating}。範囲：{bands}。",
+    "subtitle": "コードスメルの修正工数",
+    "upTo": "{rating} は {limit} 以下"
+  },
+  "dependencies": {
+    "accepted": "許容済み：{reason}",
+    "acceptedUntil": "許容済み：{reason}（{date} まで）",
+    "affected": "影響するバージョン {versions}",
+    "checked": {
+      "other": "{count} パッケージを確認"
+    },
+    "checkedOf": "{total} パッケージ中 {checked} を確認",
+    "confirmed": {
+      "other": "{count} 件の CVE を確認"
+    },
+    "confirmedOf": "{total} 件中 {checked} 件の CVE を確認",
+    "disabled": "この解析では依存関係を確認していません（<code>dependencies.enabled: false</code> または <code>--no-dependencies</code> で無効）。",
+    "fixedIn": "修正版",
+    "fromCache": "{count} 件はキャッシュから",
+    "inFile": "<file>{path}</file> 内 · <link>すべて表示</link>",
+    "known": {
+      "other": "既知の脆弱性 {count} 件"
+    },
+    "manifestCount": {
+      "other": "マニフェスト {count} 件"
+    },
+    "manifests": "マニフェスト",
+    "merged": "CVE、GHSA、OSV の ID で情報源をまたいで統合",
+    "noFix": "修正版なし",
+    "noManifests": "見つかりません",
+    "none": "既知の脆弱性なし",
+    "noneInChecked": "確認できた範囲に既知の脆弱性なし",
+    "noneOf": {
+      "other": "{count} 件のパッケージバージョンに、公表された脆弱性はありません。"
+    },
+    "notRun": "依存関係の確認は未実行",
+    "off": "無効",
+    "package": "パッケージ",
+    "packages": {
+      "other": "パッケージバージョン {count} 件"
+    },
+    "read": "{packages}（{manifests}）",
+    "someUnreachable": "一部の情報源に接続できませんでした。上をご覧ください。",
+    "sources": "脆弱性の情報源",
+    "sourcesColumn": "情報源",
+    "staleSince": "{date} のキャッシュの回答",
+    "unknownFix": "不明",
+    "unreachable": "接続できません",
+    "vulnerability": "脆弱性"
+  },
+  "duplications": {
+    "allLines": "全行に占める重複行",
+    "duplicated": "重複",
+    "newLines": "重複ブロック内の新しい行",
+    "none": "重複ブロックなし",
+    "off": "重複の検出はオフです",
+    "offHint": "設定で <code>duplication.enabled</code> が false になっているため、この解析では重複ブロックを探していません。測定するには、この設定を削除してください。",
+    "searched": {
+      "other": "{count} 個のソースファイル（{size}）に、{tokens} トークンかつ {lines} 行以上のブロックの繰り返しはありません。<code>duplication.minTokens</code> を下げると、より小さいブロックも数えます。"
+    },
+    "searchedWithoutTests": {
+      "other": "{count} 個のソースファイル（{size}）に、{tokens} トークンかつ {lines} 行以上のブロックの繰り返しはありません（{tests}）。<code>duplication.minTokens</code> を下げると、より小さいブロックも数えます。"
+    },
+    "testsLeftOut": {
+      "other": "テストファイル {count} 件は比較しません"
+    },
+    "value": "重複行 {density}"
+  },
+  "history": {
+    "activity": "アクティビティ",
+    "coverage": "カバレッジ",
+    "debt": "技術的負債",
+    "gateFailed": "ゲート不合格",
+    "gatePassed": "ゲート合格",
+    "isLatest": "最新",
+    "isPast": "履歴",
+    "issues": "指摘",
+    "last": {
+      "other": "直近の解析 {count} 回。点は表示中の解析です"
+    },
+    "loc": "コード行数",
+    "metric": "履歴のメトリクス",
+    "one": "解析はまだ 1 回です",
+    "oneHint": "履歴のグラフは、このプロジェクトの 2 つ目のレポートから表示されます。プロジェクトのフォルダーにある <code>report.json</code> がそれぞれ 1 点になります。",
+    "overTime": "このプロジェクトの解析の推移",
+    "table": "表で見る",
+    "thisAnalysis": "この解析"
+  },
+  "hotspots": {
+    "metric": "ホットスポットのメトリクス",
+    "none": "関数のデータなし",
+    "noneHint": "関数ごとの測定値を報告したプラグインはありません。",
+    "subtitle": "最初に見るべき関数",
+    "title": "ホットスポット"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run はカバレッジレポートを書き込みませんでした",
+    "coverage.no-match": "カバレッジレポートが見つかりません",
+    "coverage.no-test-code": "このプロジェクトにテストはありません",
+    "coverage.none": "カバレッジレポートなし",
+    "coverage.not-configured": "カバレッジレポートが設定されていません",
+    "coverage.not-trusted": "テスト未実行：プロジェクトが信頼されていません",
+    "coverage.unmatched-files": "カバレッジレポートに解析対象のファイルがありません",
+    "coverageShort": "カバレッジレポートなし",
+    "data": "データなし",
+    "newCode": "この解析に新しいコードはありません",
+    "tests.command-failed": "tests.run はテストレポートを書き込みませんでした",
+    "tests.no-match": "テストレポートが見つかりません",
+    "tests.no-test-code": "このプロジェクトにテストはありません",
+    "tests.none": "この解析にテストレポートはありません",
+    "tests.not-configured": "テストレポートが設定されていません",
+    "tests.not-trusted": "テスト未実行：プロジェクトが信頼されていません",
+    "tests.unmatched-files": "テストレポートに解析対象のファイルがありません",
+    "testsShort": "テストレポートなし"
+  },
+  "overview": {
+    "alsoToLookAt": "あわせて確認",
+    "bySeverity": "重大度別",
+    "byType": "種類別",
+    "changedSince": {
+      "other": "<code>{reference}</code> から {count} 行変更 · マージベース <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "other": "{count} 条件中 {failed} 件が不合格"
+    },
+    "hotspotsNote": "セキュリティホットスポットは人による確認が必要です。件数には含まれますが、セキュリティの評価は下がりません。",
+    "issuesBySeverity": "重大度別の指摘",
+    "issuesByType": "種類別の指摘",
+    "issuesEffort": {
+      "other": "指摘 {count} 件 · 見積もり工数 {effort}"
+    },
+    "issuesOnNew": "新しいコードの指摘",
+    "linesNotCovered": {
+      "other": "未カバー {count} 行"
+    },
+    "maintainability": "<smells>{smells}</smells> · 負債比率 {ratio}",
+    "moreIssues": {
+      "other": "ほか {count} 件の指摘"
+    },
+    "newIssues": "新しい指摘",
+    "newLines": "新しい行",
+    "noNewCode": "測定する新しいコードがありません",
+    "noNewCodeBecause": "新しいコードなし：{reason}。",
+    "noNewCodeHint": "この解析には新しいコードの基準がないため、比較の対象がありません。新しいコードは、ブランチやプルリクエストで <code>origin/HEAD</code> または <code>newCode.reference</code> と比べて測定します。ゲートの新しいコードの条件は<i>データなし</i>になります。",
+    "noOthers": "ほかに指摘はありません",
+    "noOthersFound": "この解析では、ほかに指摘は見つかりませんでした。",
+    "noOthersNew": "新しいコードに、ほかの指摘はありません。",
+    "noReference": "新しいコードの基準なし：この解析は基準なしで実行されました（既定のブランチなど）。",
+    "noSeverity": "なし",
+    "nothing": "修正するものはありません",
+    "openIssues": "指摘を開く",
+    "othersAll": {
+      "other": "コード全体で、ゲートを妨げない指摘 {count} 件"
+    },
+    "othersNew": {
+      "other": "新しいコードで、ゲートを妨げない指摘 {count} 件"
+    },
+    "ratingsScale": "A が最良、E が最低",
+    "reliability": "<bugs>{bugs}</bugs> · 最も高い重大度：{severity}",
+    "scope": "範囲",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · 要確認の<hotspots>{hotspots}</hotspots>",
+    "securityWarnings": {
+      "other": "<b>このリポジトリに関するセキュリティ警告 {count} 件</b><link>（セキュリティモデル）</link>"
+    },
+    "showOverall": "コード全体を表示",
+    "tabConditions": "条件",
+    "tabFix": "修正対象",
+    "tabHistory": "履歴",
+    "tabMeasures": "測定値",
+    "toLookAt": "確認対象",
+    "toMeet": {
+      "other": "満たすべき条件 {count} 件と、それぞれの修正内容"
+    },
+    "toPass": "品質ゲートに合格するには"
+  },
+  "tests": {
+    "addReports": "Qualis はテストランナーが作成したレポートを読み取ります。<code>tests.reports</code> または <code>--tests \"**/junit.xml\"</code> を追加すると、合計、失敗、所要時間が表示されます。",
+    "allPassing": "すべて成功",
+    "byResult": "結果別のテスト",
+    "countPassed": {
+      "other": "成功 {count} 件"
+    },
+    "countSkipped": {
+      "other": "スキップ {count} 件"
+    },
+    "errors": "エラー",
+    "failed": "失敗",
+    "failing": {
+      "other": "失敗 {count} 件"
+    },
+    "passed": "成功",
+    "skipped": "スキップ",
+    "subtitle": "JUnit XML または TRX のレポート",
+    "success": "成功率",
+    "tests": "テスト",
+    "untilThen": "それまで<i>テストの失敗</i>はデータなしになります。"
+  },
+  "trend": {
+    "down": "▼ −{amount}（前回比）",
+    "first": "表示中の最初の解析",
+    "gateFailed": "品質ゲート不合格",
+    "noChange": {
+      "other": "解析 {count} 回で変化なし"
+    },
+    "onlyOne": "解析はまだ 1 回だけです。次の解析からここに表示されます。",
+    "point": "{day}：{value}",
+    "same": "±0（前回比）",
+    "summary": {
+      "other": "{label}：解析 {count} 回、{day} の {value} から {lastDay} の {last} まで。矢印キーで各解析を読み上げます。"
+    },
+    "summaryFlat": {
+      "other": "{label}：{day} から {lastDay} までの解析 {count} 回すべてで {value}。矢印キーで各解析を読み上げます。"
+    },
+    "summaryOfOne": "{label}：解析 1 回、{day} に {value}。",
+    "up": "▲ +{amount}（前回比）"
+  }
+}

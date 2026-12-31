@@ -1,0 +1,163 @@
+{
+  "gate": {
+    "above": "{subject} sopra il limite",
+    "all.blockerIssues": {
+      "one": "{count} segnalazione bloccante",
+      "other": "{count} segnalazioni bloccanti"
+    },
+    "all.bugs": {
+      "one": "{count} bug",
+      "other": "{count} bug"
+    },
+    "all.codeSmells": {
+      "one": "{count} code smell",
+      "other": "{count} code smell"
+    },
+    "all.criticalIssues": {
+      "one": "{count} segnalazione critica",
+      "other": "{count} segnalazioni critiche"
+    },
+    "all.failedFiles": {
+      "one": "{count} file non analizzato",
+      "other": "{count} file non analizzati"
+    },
+    "all.issues": {
+      "one": "{count} segnalazione",
+      "other": "{count} segnalazioni"
+    },
+    "all.majorIssues": {
+      "one": "{count} segnalazione maggiore",
+      "other": "{count} segnalazioni maggiori"
+    },
+    "all.securityHotspots": {
+      "one": "{count} hotspot di sicurezza",
+      "other": "{count} hotspot di sicurezza"
+    },
+    "all.testFailures": {
+      "one": "{count} test fallito",
+      "other": "{count} test falliti"
+    },
+    "all.uncheckedDependencies": {
+      "one": "{count} dipendenza non controllata",
+      "other": "{count} dipendenze non controllate"
+    },
+    "all.vulnerabilities": {
+      "one": "{count} vulnerabilità",
+      "other": "{count} vulnerabilità"
+    },
+    "because": "{start}: {reasons}",
+    "below": "{subject} sotto il limite",
+    "conditionsFailed": {
+      "one": "{failed} condizione su {count} non superata in <b>{gate}</b>",
+      "other": "{failed} condizioni su {count} non superate in <b>{gate}</b>"
+    },
+    "count.failed": {
+      "one": "{count} non superata",
+      "other": "{count} non superate"
+    },
+    "count.no-data": {
+      "one": "{count} senza dati",
+      "other": "{count} senza dati"
+    },
+    "count.passed": {
+      "one": "{count} superata",
+      "other": "{count} superate"
+    },
+    "fails": "Quality gate non superato",
+    "failsAbove": "fallisce sopra {limit}",
+    "failsBelow": "fallisce sotto {limit}",
+    "itsFails": "Il suo quality gate non è superato",
+    "itsPasses": "Il suo quality gate è superato",
+    "limited": "{reason} (limite {limit})",
+    "measured": "{subject} {value} (limite {limit})",
+    "more": {
+      "one": "{count} in più",
+      "other": "{count} in più"
+    },
+    "new.blockerIssues": {
+      "one": "{count} nuova segnalazione bloccante",
+      "other": "{count} nuove segnalazioni bloccanti"
+    },
+    "new.bugs": {
+      "one": "{count} nuovo bug",
+      "other": "{count} nuovi bug"
+    },
+    "new.codeSmells": {
+      "one": "{count} nuovo code smell",
+      "other": "{count} nuovi code smell"
+    },
+    "new.criticalIssues": {
+      "one": "{count} nuova segnalazione critica",
+      "other": "{count} nuove segnalazioni critiche"
+    },
+    "new.failedFiles": {
+      "one": "{count} nuovo file non analizzato",
+      "other": "{count} nuovi file non analizzati"
+    },
+    "new.issues": {
+      "one": "{count} nuova segnalazione",
+      "other": "{count} nuove segnalazioni"
+    },
+    "new.majorIssues": {
+      "one": "{count} nuova segnalazione maggiore",
+      "other": "{count} nuove segnalazioni maggiori"
+    },
+    "new.securityHotspots": {
+      "one": "{count} nuovo hotspot di sicurezza",
+      "other": "{count} nuovi hotspot di sicurezza"
+    },
+    "new.testFailures": {
+      "one": "{count} nuovo test fallito",
+      "other": "{count} nuovi test falliti"
+    },
+    "new.uncheckedDependencies": {
+      "one": "{count} nuova dipendenza non controllata",
+      "other": "{count} nuove dipendenze non controllate"
+    },
+    "new.vulnerabilities": {
+      "one": "{count} nuova vulnerabilità",
+      "other": "{count} nuove vulnerabilità"
+    },
+    "newKind.blockerIssues": "Nuove segnalazioni bloccanti",
+    "newKind.bugs": "Nuovi bug",
+    "newKind.codeSmells": "Nuovi code smell",
+    "newKind.criticalIssues": "Nuove segnalazioni critiche",
+    "newKind.failedFiles": "Nuovi file non analizzati",
+    "newKind.issues": "Nuove segnalazioni",
+    "newKind.majorIssues": "Nuove segnalazioni maggiori",
+    "newKind.securityHotspots": "Nuovi hotspot di sicurezza",
+    "newKind.testFailures": "Nuovi test falliti",
+    "newKind.uncheckedDependencies": "Nuove dipendenze non controllate",
+    "newKind.vulnerabilities": "Nuove vulnerabilità",
+    "noDataOf": "Nessun dato su {sources}",
+    "notEvaluated": "non valutata: {reason}",
+    "ofAll": "{reason} (tutti)",
+    "ofNewCode": "{metric} sul codice nuovo",
+    "ofSome": "{reason} ({count})",
+    "or": "{first} o {next}",
+    "source.blockerIssues": "segnalazioni bloccanti",
+    "source.branchCoverage": "copertura dei rami",
+    "source.bugs": "bug",
+    "source.codeSmells": "code smell",
+    "source.coverage": "copertura",
+    "source.criticalIssues": "segnalazioni critiche",
+    "source.debtRatio": "rapporto del debito",
+    "source.duplicatedLinesDensity": "righe duplicate",
+    "source.failedFiles": "file non analizzati",
+    "source.issues": "segnalazioni",
+    "source.lineCoverage": "copertura delle righe",
+    "source.maintainabilityRating": "valutazione della manutenibilità",
+    "source.majorIssues": "segnalazioni maggiori",
+    "source.reliabilityRating": "valutazione dell'affidabilità",
+    "source.securityHotspots": "hotspot di sicurezza",
+    "source.securityRating": "valutazione della sicurezza",
+    "source.technicalDebtMinutes": "debito tecnico",
+    "source.test": "test",
+    "source.testFailures": "test falliti",
+    "source.testSuccessDensity": "test riusciti",
+    "source.uncheckedDependencies": "dipendenze non controllate",
+    "source.vulnerabilities": "vulnerabilità",
+    "subtitle": "Non è superato quando almeno una condizione fallisce; le condizioni senza dati lo fanno fallire solo con onNoData: fail (o --strict).",
+    "worseThan": "peggiore di {rating}"
+  }
+}

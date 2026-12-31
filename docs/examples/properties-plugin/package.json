@@ -1,0 +1,11 @@
+{
+  "name": "qualis-plugin-properties",
+  "version": "1.0.0",
+  "description": "A Qualis language plugin for Java .properties files: the example of the TypeScript plugin tutorial.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@qualis/plugin-api": "*"
+  }
+}

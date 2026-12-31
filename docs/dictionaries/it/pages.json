@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} regole. Ognuna deriva da documentazione ufficiale ed elenca le sue fonti."
+  },
+  "downloads": {
+    "archive": "Il comando `qualis` con tutte le sue dipendenze (macOS, Linux).",
+    "checksums": "Checksum SHA-256 di ogni file della release.",
+    "content": "Contenuto",
+    "docs": "Questa documentazione, come sito statico.",
+    "file": "File",
+    "local": "Questa documentazione è stata generata da una copia locale: i download sono nella [pagina delle release]({url}).",
+    "more": "Tutti i file, i pacchetti npm e le note di rilascio sono nella [pagina della release {tag}]({url}).",
+    "zip": "Lo stesso, come archivio zip (Windows)."
+  },
+  "group": {
+    "concepts": "Concetti",
+    "docs": "Documentazione",
+    "getStarted": "Per iniziare",
+    "guides": "Guide",
+    "reference": "Riferimento",
+    "rules": "Regole"
+  },
+  "list": {
+    "default": "Predefinita",
+    "description": "Tutte le regole del plugin {name}, raggruppate per caratteristica di qualità.",
+    "facts": "{kind} `{id}`, versione {version}. Linguaggi: {languages}. {count} regole, {enabled} attive in modo predefinito.",
+    "languagePlugin": "Plugin di linguaggio",
+    "name": "Nome",
+    "no": "no",
+    "rule": "Regola",
+    "rulePack": "Pacchetto di regole",
+    "severity": "Gravità",
+    "title": "Regole di {name}",
+    "yes": "sì"
+  },
+  "page": {
+    "add-plugins": "Aggiungere plugin",
+    "ci": "Integrazione nella CI",
+    "compliance-evidence": "Prove di compliance",
+    "cli": "Riga di comando",
+    "configuration": "Configurazione",
+    "contributing": "Contribuire",
+    "coverage-and-tests": "Copertura e test",
+    "dependencies": "Dipendenze vulnerabili",
+    "duplications": "Duplicazioni",
+    "external-issues": "Segnalazioni esterne",
+    "index": "Che cos'è Qualis",
+    "installation": "Installare la CLI",
+    "language-plugins": "Guida ai plugin di linguaggio",
+    "metrics": "Metriche",
+    "new-code": "Codice nuovo",
+    "plugin-tutorial": "Tutorial: plugin in TypeScript",
+    "plugins": "Scrivere un plugin",
+    "process-plugin-tutorial": "Tutorial: plugin in qualsiasi linguaggio",
+    "quality-gate": "Quality gate",
+    "ratings": "Valutazioni e debito tecnico",
+    "report-format": "Formato del report",
+    "rules/index": "Tutte le regole",
+    "security": "Modello di sicurezza",
+    "several-projects": "Più progetti in una cartella",
+    "sources": "Fonti",
+    "ui-install": "Installare Qualis UI",
+    "usage": "Analizzare un repository",
+    "web-ui": "Usare Qualis UI"
+  },
+  "plugin": {
+    "csharp": "Analizza il C# con la grammatica C# di tree-sitter (solo sintassi, senza modello semantico).",
+    "eslint": "Esegue le regole consigliate di ESLint e typescript-eslint (quelle strict sono disponibili, disattivate in modo predefinito).",
+    "roslyn": "Esegue le regole di analisi del codice .NET di Microsoft (CA) con le informazioni semantiche dei progetti compilati.",
+    "typescript": "Analizza TypeScript e JavaScript con l'API del compilatore TypeScript (sintassi e informazioni sui tipi)."
+  },
+  "rule": {
+    "configuration": "Configurazione",
+    "configurationSee": "Vedi [Configurazione]({url}) per le gravità, le esclusioni di file e i commenti di soppressione.",
+    "default": "Predefinito",
+    "description": "{type}: regola del plugin {name}.",
+    "descriptionColumn": "Descrizione",
+    "detects": "Che cosa rileva",
+    "dotnet": "Analizzatori .NET",
+    "equivalents": "Regole equivalenti di altri linter",
+    "equivalentsIntro": "Quando il progetto analizzato configura una di queste regole, la sua impostazione decide se questa regola viene eseguita e con quale gravità (vedi [Decide il linter del progetto]({url})).",
+    "examples": "Esempi",
+    "examplesNote": "Entrambi gli esempi sono eseguiti dalla suite di test: il primo deve produrre una segnalazione di questa regola, il secondo no.",
+    "exceptions": "Eccezioni e limiti",
+    "implemented": "Implementata dal plugin {name} (`{id}` {version}, [codice sorgente]({url})), chiave della regola `{key}`.",
+    "linter": "Linter",
+    "minutes": "{minutes} min",
+    "name": "Nome",
+    "off": "Disattivata in modo predefinito",
+    "on": "Attiva in modo predefinito",
+    "parameters": "Parametri",
+    "publisher": "Editore",
+    "rules": "Regole",
+    "search": "Regola",
+    "source": "Fonte",
+    "sources": "Fonti",
+    "supersedes": "Quando è attiva, questa regola sostituisce {rules} (vedi [pacchetti di regole]({url})).",
+    "type": "Tipo",
+    "why": "Perché è importante"
+  },
+  "scope": {
+    "all": "Codice di produzione e di test",
+    "main": "Codice di produzione",
+    "test": "Codice di test"
+  },
+  "search": {
+    "rules": "catalogo filtra regole per linguaggio tipo gravità"
+  },
+  "severity": {
+    "blocker": "bloccante",
+    "critical": "critica",
+    "info": "info",
+    "major": "maggiore",
+    "minor": "minore"
+  },
+  "sources": {
+    "citedBy": "Citata da",
+    "count": "Le {count} regole citano {pages} pagine distinte.",
+    "methods": "Fonti delle metriche e dei formati",
+    "rules": "Fonti delle regole",
+    "source": "Fonte",
+    "topic": "Argomento"
+  },
+  "top": {
+    "docs": "Documentazione",
+    "plugins": "Plugin",
+    "report": "Report",
+    "rules": "Regole"
+  },
+  "topic": {
+    "codeMetrics": "Metriche del codice",
+    "cognitiveComplexity": "Complessità cognitiva",
+    "complexityBandsHalstead": "Fasce di complessità, Halstead",
+    "coverageImport": "Importazione della copertura",
+    "cyclomaticComplexity": "Complessità ciclomatica",
+    "duplications": "Duplicazioni",
+    "halsteadTimeAndBugs": "Tempo e bug di Halstead",
+    "maintainabilityIndex": "Indice di manutenibilità",
+    "pluginProtocol": "Protocollo dei plugin",
+    "qualityCharacteristics": "Caratteristiche di qualità",
+    "reportFormat": "Formato del report",
+    "sarifOutput": "Output SARIF",
+    "technicalDebt": "Debito tecnico",
+    "testImport": "Importazione dei test",
+    "thresholds": "Soglie"
+  },
+  "type": {
+    "bug": "Bug",
+    "code-smell": "Code smell",
+    "security-hotspot": "Hotspot di sicurezza",
+    "vulnerability": "Vulnerabilità"
+  },
+  "typeGroup": {
+    "bug": "Affidabilità: bug",
+    "code-smell": "Manutenibilità: code smell",
+    "security-hotspot": "Sicurezza: hotspot da rivedere",
+    "vulnerability": "Sicurezza: vulnerabilità"
+  },
+  "version": {
+    "beta": "{version} (beta)",
+    "development": "{version} (sviluppo)"
+  }
+}

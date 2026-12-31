@@ -1,0 +1,241 @@
+{
+  "action": {
+    "clear": "クリア",
+    "copied": "コピーしました",
+    "copy": "コピー"
+  },
+  "analyze": {
+    "asScript": "またはプロジェクトのスクリプトとして",
+    "where": "ターミナル · プロジェクトのフォルダーで",
+    "writes": ".qualis/report.json を書き込み、以前のものは .qualis/history/ に残します"
+  },
+  "app": {
+    "description": "プロジェクトのコード品質：qualis analyze の解析から読み取った品質ゲート、評価、指摘、カバレッジ、重複、複雑度。"
+  },
+  "count": {
+    "analyses": {
+      "other": "解析 {count} 件"
+    },
+    "blocks": {
+      "other": "{count} ブロック"
+    },
+    "bugs": {
+      "other": "バグ {count} 件"
+    },
+    "bugsAndVulnerabilities": {
+      "other": "バグと脆弱性 {count} 件"
+    },
+    "classes": {
+      "other": "{count} クラス"
+    },
+    "codeSmells": {
+      "other": "コードスメル {count} 件"
+    },
+    "conditions": {
+      "other": "{count} 条件"
+    },
+    "coverageReports": {
+      "other": "カバレッジレポート {count} 件"
+    },
+    "files": {
+      "other": "{count} ファイル"
+    },
+    "functions": {
+      "other": "{count} 関数"
+    },
+    "hotspots": {
+      "other": "ホットスポット {count} 件"
+    },
+    "issues": {
+      "other": "指摘 {count} 件"
+    },
+    "lines": {
+      "other": "{count} 行"
+    },
+    "linesOfCode": {
+      "other": "コード {count} 行"
+    },
+    "messages": {
+      "other": "メッセージ {count} 件"
+    },
+    "problems": {
+      "other": "問題 {count} 件"
+    },
+    "projects": {
+      "other": "{count} プロジェクト"
+    },
+    "solutions": {
+      "other": "{count} ソリューション"
+    },
+    "vulnerabilities": {
+      "other": "脆弱性 {count} 件"
+    }
+  },
+  "docs": {
+    "build": "Qualis のリポジトリで <code>pnpm docs:build</code> を実行し、UI をもう一度ビルドしてください。",
+    "notBuilt": "ドキュメントがビルドされていません",
+    "notFound": "ページが見つかりません",
+    "notInDocs": "このページはドキュメントにありません。<link>はじめにへ戻る</link>。"
+  },
+  "error": {
+    "notFound": "見つかりません",
+    "notInFolder": "このプロジェクト、解析、ファイル、またはルールはレポートのフォルダーにありません。<link>プロジェクトへ戻る</link>。"
+  },
+  "help": {
+    "coverage": "カバレッジの測り方",
+    "debt": "技術的負債の見積もり方",
+    "duplications": "重複の検出方法",
+    "gate": "品質ゲートの仕組み",
+    "hotspots": "ホットスポットの順位の付け方",
+    "metrics": "メトリクスの計算方法",
+    "ratings": "評価の計算方法",
+    "tests": "テストレポートの読み取り方"
+  },
+  "metric": {
+    "blockerIssues": "ブロッカーの指摘",
+    "branchCoverage": "分岐カバレッジ",
+    "bugs": "バグ",
+    "codeSmells": "コードスメル",
+    "coverage": "カバレッジ",
+    "criticalIssues": "クリティカルの指摘",
+    "debtRatio": "負債比率",
+    "duplicatedLinesDensity": "重複行",
+    "failedFiles": "解析されなかったファイル",
+    "issues": "指摘",
+    "lineCoverage": "行カバレッジ",
+    "maintainabilityRating": "保守性の評価",
+    "majorIssues": "メジャーの指摘",
+    "reliabilityRating": "信頼性の評価",
+    "securityHotspots": "セキュリティホットスポット",
+    "securityRating": "セキュリティの評価",
+    "technicalDebtMinutes": "技術的負債",
+    "testFailures": "テストの失敗",
+    "testSuccessDensity": "テストの成功率",
+    "uncheckedDependencies": "未確認の依存関係",
+    "vulnerabilities": "脆弱性"
+  },
+  "page": {
+    "code": "コード",
+    "dependencies": "依存関係",
+    "docs": "ドキュメント",
+    "documentation": "ドキュメント",
+    "footer": "オープンなレポート形式 · どのツールでも同じ report.json を読めます",
+    "home": "Qualis のホーム",
+    "issues": "指摘",
+    "language": "言語",
+    "navigation": "メイン",
+    "overview": "概要",
+    "projects": "プロジェクト",
+    "rules": "ルール",
+    "solutions": "ソリューション",
+    "workspace": "ワークスペース"
+  },
+  "rating": {
+    "alone": "評価 {rating}",
+    "maintainability": "保守性",
+    "named": "{name}の評価 {rating}",
+    "namedNone": "{name}：評価なし",
+    "none": "評価なし",
+    "reliability": "信頼性",
+    "security": "セキュリティ",
+    "short.maintainability": "保守",
+    "short.reliability": "信頼",
+    "short.security": "安全"
+  },
+  "search": {
+    "docs": "ドキュメントを検索",
+    "files": "ファイルを検索",
+    "messages": "メッセージを検索",
+    "projects": "プロジェクトを検索",
+    "rules": "ルールを検索"
+  },
+  "settings": {
+    "appearance": "外観",
+    "auto": "システムに合わせる",
+    "close": "閉じる",
+    "dark": "ダーク",
+    "light": "ライト",
+    "lines": "動く線",
+    "note.auto": "システムに合わせてライトまたはダーク",
+    "note.dark": "常にダーク",
+    "note.hero": "スタートページ、動く線、並んだパネル",
+    "note.light": "常にライト",
+    "note.lines": "スタートページと上部の帯に表示",
+    "note.read": "シンプルで落ち着いた、読むためのテーマ",
+    "note.readLight": "Read は常にライトです",
+    "off": "オフ",
+    "on": "オン",
+    "saved": "このブラウザーにのみ保存されます。",
+    "settings": "設定",
+    "theme": "テーマ"
+  },
+  "severity": {
+    "blocker": "ブロッカー",
+    "critical": "クリティカル",
+    "info": "情報",
+    "major": "メジャー",
+    "minor": "マイナー"
+  },
+  "status": {
+    "failed": "不合格",
+    "no-data": "データなし",
+    "passed": "合格"
+  },
+  "term": {
+    "analysis": "解析",
+    "complexity": "複雑度",
+    "coverage": "カバレッジ",
+    "duplicatedLines": "重複行",
+    "duplications": "重複",
+    "effort": "工数",
+    "issues": "指摘",
+    "linesOfCode": "コード行数",
+    "maintainabilityIndex": "保守性指数",
+    "newCode": "新しいコード",
+    "noAnalysis": "解析なし",
+    "overall": "全体",
+    "overallCode": "コード全体",
+    "plugin": "プラグイン",
+    "qualityGate": "品質ゲート",
+    "ratings": "評価",
+    "rule": "ルール",
+    "severity": "重大度",
+    "technicalDebt": "技術的負債",
+    "type": "種類"
+  },
+  "time": {
+    "daysAgo": {
+      "other": "{count} 日前"
+    },
+    "hours": "{h}時間",
+    "hoursAgo": {
+      "other": "{count} 時間前"
+    },
+    "hoursAndMinutes": "{h}時間{m}分",
+    "minutes": "{m}分",
+    "minutesAgo": {
+      "other": "{count} 分前"
+    },
+    "now": "たった今",
+    "seconds": "{s} 秒",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "バグ",
+    "bug.characteristic": "信頼性",
+    "bug.label": "バグ",
+    "bug.plural": "バグ",
+    "code-smell.badge": "コードスメル",
+    "code-smell.characteristic": "保守性",
+    "code-smell.label": "コードスメル",
+    "code-smell.plural": "コードスメル",
+    "security-hotspot.badge": "ホットスポット",
+    "security-hotspot.characteristic": "セキュリティ",
+    "security-hotspot.label": "セキュリティホットスポット",
+    "security-hotspot.plural": "セキュリティホットスポット",
+    "vulnerability.badge": "脆弱性",
+    "vulnerability.characteristic": "セキュリティ",
+    "vulnerability.label": "脆弱性",
+    "vulnerability.plural": "脆弱性"
+  }
+}

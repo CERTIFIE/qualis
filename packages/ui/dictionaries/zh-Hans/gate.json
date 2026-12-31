@@ -1,0 +1,136 @@
+{
+  "gate": {
+    "above": "{subject}高于限值",
+    "all.blockerIssues": {
+      "other": "{count} 个阻断问题"
+    },
+    "all.bugs": {
+      "other": "{count} 个 Bug"
+    },
+    "all.codeSmells": {
+      "other": "{count} 个代码异味"
+    },
+    "all.criticalIssues": {
+      "other": "{count} 个严重问题"
+    },
+    "all.failedFiles": {
+      "other": "{count} 个文件未分析"
+    },
+    "all.issues": {
+      "other": "{count} 个问题"
+    },
+    "all.majorIssues": {
+      "other": "{count} 个主要问题"
+    },
+    "all.securityHotspots": {
+      "other": "{count} 个安全热点"
+    },
+    "all.testFailures": {
+      "other": "{count} 个测试失败"
+    },
+    "all.uncheckedDependencies": {
+      "other": "{count} 个依赖未检查"
+    },
+    "all.vulnerabilities": {
+      "other": "{count} 个漏洞"
+    },
+    "because": "{start}：{reasons}",
+    "below": "{subject}低于限值",
+    "conditionsFailed": {
+      "other": "<b>{gate}</b> 的 {count} 个条件中有 {failed} 个未通过"
+    },
+    "count.failed": {
+      "other": "{count} 个未通过"
+    },
+    "count.no-data": {
+      "other": "{count} 个无数据"
+    },
+    "count.passed": {
+      "other": "{count} 个通过"
+    },
+    "fails": "质量门禁未通过",
+    "failsAbove": "高于 {limit} 时不通过",
+    "failsBelow": "低于 {limit} 时不通过",
+    "itsFails": "其质量门禁未通过",
+    "itsPasses": "其质量门禁已通过",
+    "limited": "{reason}（限值 {limit}）",
+    "measured": "{subject} {value}（限值 {limit}）",
+    "more": {
+      "other": "另有 {count} 个"
+    },
+    "new.blockerIssues": {
+      "other": "{count} 个新的阻断问题"
+    },
+    "new.bugs": {
+      "other": "{count} 个新的 Bug"
+    },
+    "new.codeSmells": {
+      "other": "{count} 个新的代码异味"
+    },
+    "new.criticalIssues": {
+      "other": "{count} 个新的严重问题"
+    },
+    "new.failedFiles": {
+      "other": "{count} 个新文件未分析"
+    },
+    "new.issues": {
+      "other": "{count} 个新问题"
+    },
+    "new.majorIssues": {
+      "other": "{count} 个新的主要问题"
+    },
+    "new.securityHotspots": {
+      "other": "{count} 个新的安全热点"
+    },
+    "new.testFailures": {
+      "other": "{count} 个新的测试失败"
+    },
+    "new.uncheckedDependencies": {
+      "other": "{count} 个新依赖未检查"
+    },
+    "new.vulnerabilities": {
+      "other": "{count} 个新漏洞"
+    },
+    "newKind.blockerIssues": "新的阻断问题",
+    "newKind.bugs": "新的 Bug",
+    "newKind.codeSmells": "新的代码异味",
+    "newKind.criticalIssues": "新的严重问题",
+    "newKind.failedFiles": "新的未分析文件",
+    "newKind.issues": "新问题",
+    "newKind.majorIssues": "新的主要问题",
+    "newKind.securityHotspots": "新的安全热点",
+    "newKind.testFailures": "新的测试失败",
+    "newKind.uncheckedDependencies": "新的未检查依赖",
+    "newKind.vulnerabilities": "新漏洞",
+    "noDataOf": "无{sources}数据",
+    "notEvaluated": "未评估：{reason}",
+    "ofAll": "{reason}（全部）",
+    "ofNewCode": "新代码的{metric}",
+    "ofSome": "{reason}（{count}）",
+    "or": "{first}或{next}",
+    "source.blockerIssues": "阻断问题",
+    "source.branchCoverage": "分支覆盖率",
+    "source.bugs": "Bug",
+    "source.codeSmells": "代码异味",
+    "source.coverage": "覆盖率",
+    "source.criticalIssues": "严重问题",
+    "source.debtRatio": "债务率",
+    "source.duplicatedLinesDensity": "重复行",
+    "source.failedFiles": "未分析文件",
+    "source.issues": "问题",
+    "source.lineCoverage": "行覆盖率",
+    "source.maintainabilityRating": "可维护性评级",
+    "source.majorIssues": "主要问题",
+    "source.reliabilityRating": "可靠性评级",
+    "source.securityHotspots": "安全热点",
+    "source.securityRating": "安全性评级",
+    "source.technicalDebtMinutes": "技术债务",
+    "source.test": "测试",
+    "source.testFailures": "测试失败",
+    "source.testSuccessDensity": "测试通过率",
+    "source.uncheckedDependencies": "未检查依赖",
+    "source.vulnerabilities": "漏洞",
+    "subtitle": "至少一个条件不满足时即不通过；没有数据的条件仅在 onNoData: fail（或 --strict）时才导致不通过。",
+    "worseThan": "差于 {rating}"
+  }
+}

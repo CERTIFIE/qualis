@@ -1,0 +1,220 @@
+{
+  "typescript:no-eval": {
+    "source": "88a1b4b665f8b8d2",
+    "name": "不应使用 eval()",
+    "description": "报告对 `eval()` 的调用，包括 `window.eval()` 和 `globalThis.eval()`。",
+    "rationale": "`eval()` 以调用者的权限把字符串作为代码运行。只要用户能够影响该字符串的任何部分，攻击者就可以在页面或 Node.js 进程中运行任意代码。MDN 明确建议绝不要使用直接的 `eval()`，并列出了它引发的安全和性能问题；MITRE 将由此产生的弱点归类为 eval 注入（CWE-95）。"
+  },
+  "typescript:no-implied-eval": {
+    "source": "fef8e95d91df2b02",
+    "name": "不应从字符串构建代码",
+    "description": "报告 `new Function(...)` / `Function(...)`，以及第一个参数是字符串而不是函数的 `setTimeout()` 或 `setInterval()` 调用。",
+    "rationale": "`Function` 构造函数和定时器函数的字符串形式都会在运行时把字符串编译为代码。MDN 说明它们具有与 `eval()` 相同的安全风险：进入字符串的数据会成为可执行代码（CWE-95）。"
+  },
+  "typescript:no-os-command-injection": {
+    "source": "4f5d53176cd761b7",
+    "name": "不应使用可变数据构建 shell 命令",
+    "description": "报告命令不是常量字符串的 `child_process.exec()` / `execSync()` 调用，以及使用 `shell` 选项和非常量命令调用的 `spawn()` / `execFile()`（及其同步变体）。",
+    "rationale": "这些函数通过系统 shell 运行命令。Node.js 文档警告绝不要把未经清理的用户输入传给它们，因为 shell 元字符可能触发任意命令的执行。OWASP 建议避免调用 shell，并把参数作为单独的数组传递（不带 `shell` 的 `execFile`/`spawn`）。该弱点是操作系统命令注入（CWE-78）。",
+    "exceptions": "只检查能够解析到 `child_process` 模块的函数（import 或 require，无论是否解构，也包括通过 `const` 别名，例如 `const run = exec`）。"
+  },
+  "typescript:no-tls-verification-disabled": {
+    "source": "99d76b1502b40c51",
+    "name": "不应关闭 TLS 证书验证",
+    "description": "报告对象字面量中的 `rejectUnauthorized: false`，以及把 `\"0\"` 赋给 `process.env.NODE_TLS_REJECT_UNAUTHORIZED` 的语句。",
+    "rationale": "在 `tls.connect()`（以及基于它的 HTTPS API）中，除非 `rejectUnauthorized` 为 `false`，否则会验证服务器证书。Node.js CLI 文档指出，把 `NODE_TLS_REJECT_UNAUTHORIZED` 设为 `0` 会关闭证书验证，使 TLS 和 HTTPS 变得不安全，并强烈反对这样做。没有验证，中间人就可以冒充服务器（CWE-295）。"
+  },
+  "typescript:no-weak-hash": {
+    "source": "0c1c8daa6a1bc708",
+    "name": "应审查弱哈希算法的使用",
+    "description": "报告使用 MD2、MD4、MD5 或 SHA-1 的 `crypto.createHash()` 调用。这是一个安全热点：该弱点是否重要取决于用途，只有审查者才能判断。",
+    "rationale": "针对 MD5 和 SHA-1 存在切实可行的碰撞攻击。RFC 6151 指出，在需要抗碰撞性的场合 MD5 已不可接受；NIST 禁止使用 SHA-1 生成数字签名（SP 800-131A Rev. 2），其哈希函数政策要求在所有应用中停用 SHA-1。将它们用于完整性或安全目的属于弱哈希弱点（CWE-328）。",
+    "exceptions": "与安全无关的用途（缓存键、ETag、与旧格式的互操作）是可以接受的：因此该规则报告的是需要审查的热点，而不是漏洞。请用 `qualis-ignore-next-line typescript:no-weak-hash -- reason` 注释标记已审查的位置。"
+  },
+  "typescript:no-weak-cipher": {
+    "source": "e7493aa5ab4f0344",
+    "name": "不应使用已被攻破或有风险的加密算法",
+    "description": "报告使用 DES、三重 DES（TDEA）、RC2、RC4 或任何加密算法的 ECB 模式的 `crypto.createCipheriv()` / `createDecipheriv()` 调用。",
+    "rationale": "NIST SP 800-131A Rev. 2 禁止使用双密钥 TDEA 加密，并禁止在 2023 年之后使用三密钥 TDEA；RFC 7465 因 RC4 存在已知偏差而禁止在 TLS 中使用它；OWASP Cryptographic Storage Cheat Sheet 指出，除非在非常特殊的情况下，否则不应使用 ECB，因为相同的明文块会产生相同的密文。这些是已被攻破或有风险的算法（CWE-327）；请优先使用 AES-GCM 等带认证的模式。"
+  },
+  "typescript:no-hardcoded-credentials": {
+    "source": "c54e88e6d65a08d2",
+    "name": "不应在代码中写入密码和密钥",
+    "description": "报告赋给变量、属性或参数的至少四个字符且不含空格的字符串字面量，这些名称以 password、passwd、pwd、secret、apiKey、accessKey、accessToken、authToken、privateKey 或 clientSecret 结尾。",
+    "rationale": "写在源代码中的凭据对所有能够访问仓库、其历史记录和构建产物的人都是可见的，而且不发布新版本就无法更换。MITRE CWE-798 建议将密码、密钥和其他凭据存储在代码之外；OWASP 将硬编码的密码归类为漏洞。",
+    "exceptions": "以下值会被忽略：包含空格的值（标签、消息）、占位符（`...`、`***`、`<password>`、`${PASSWORD}`），以及仅大小写或分隔方式与名称本身不同的值（`resetPassword: \"reset-password\"`）。测试数据可以用 `qualis-ignore-file typescript:no-hardcoded-credentials` 注释来抑制。"
+  },
+  "typescript:no-sql-injection": {
+    "source": "6a256ca7dab20aaa",
+    "name": "不应将数据拼接或插值到 SQL 中",
+    "description": "报告传给 `query`、`execute`、`raw`、`unsafe`、`$queryRawUnsafe` 及类似数据库方法的 SQL 语句，前提是可变表达式被插值或拼接到 SQL 需要数据值的位置：在带引号的字面量内（'${email}'），或在比较运算、IN (、LIKE、VALUES (、BETWEEN、LIMIT 或 OFFSET 之后。语句可以直接写在调用中，也可以在同一函数的变量中构建：`const`、`let` 和 `var` 及其重新赋值和 `+=` 追加，用 `join()` 连接（并用 `push()` 填充）的数组，以及 `const` 对象的属性。数字和布尔值（根据类型，或通过 Number()、parseInt() 或一元 + 转换）不会报告：它们的文本无法改变语句。",
+    "rationale": "当数据被放入 SQL 语句的文本时，精心构造的值可以改变语句本身。OWASP SQL Injection Prevention Cheat Sheet 将使用参数化查询的预处理语句列为首要防御手段；通过拼接构建查询是典型的 SQL 注入弱点（CWE-89）。sql`...` 这样的标签模板不会报告，因为库会单独接收这些值。",
+    "exceptions": "插入到值位置之外的标识符和 SQL 片段由 `typescript:dynamic-sql-review` 报告。数据流只在函数内跟踪，并且不区分路径（变量的每个定义都可能到达查询）：在其他函数中构建、由调用返回或存储在稍后才赋值的对象属性中的 SQL 不会被跟踪。类型为 `number`、`bigint` 或 `boolean` 的值被视为可信，尽管 TypeScript 在运行时并不检查类型。"
+  },
+  "typescript:dynamic-sql-review": {
+    "source": "13fb85b121305efb",
+    "name": "应审查动态构建的 SQL",
+    "description": "报告传给 `query`、`execute`、`raw`、`unsafe`、`$queryRawUnsafe` 及类似数据库方法、并通过插值或拼接插入可变标识符或 SQL 片段（表名或列名、生成的子句）的 SQL 语句。常量字符串不会报告，包括由 `const` 绑定到常量字符串的标识符（例如列的列表）。",
+    "rationale": "标识符和 SQL 片段无法作为查询参数传递，因此有时必须使用动态 SQL。只要用户能够影响任何插入的部分，它仍然是注入途径；OWASP 建议对这类标识符使用允许列表（CWE-89）。这是一个安全热点：它不会降低安全性评级，但每一处都应当审查。",
+    "exceptions": "请用 `// qualis-ignore-next-line typescript:dynamic-sql-review -- reason` 标记已审查的位置。"
+  },
+  "typescript:no-unsafe-html-sink": {
+    "source": "87aa20d91dee30e8",
+    "name": "不应将可变数据写入会被解析为 HTML 的位置",
+    "description": "报告赋给 `innerHTML` 或 `outerHTML`，或传给 `document.write()`、`document.writeln()` 或 `insertAdjacentHTML()` 的非常量值。React 的 `dangerouslySetInnerHTML` 属性由安全热点 `typescript:dangerous-html-review` 负责。",
+    "rationale": "这些 API 会把输入解析为 HTML，因此数据中包含的标记或脚本会被渲染并执行。MDN 在 `innerHTML`、`document.write()` 和 `insertAdjacentHTML()` 的安全注意事项中说明了跨站脚本的风险；OWASP XSS 和 DOM based XSS Prevention Cheat Sheet 将它们列为危险的写入点，并建议使用 `textContent` 等安全的写入点。该弱点是跨站脚本（CWE-79）。"
+  },
+  "typescript:dangerous-html-review": {
+    "source": "08c730c1b145822d",
+    "name": "应审查通过 dangerouslySetInnerHTML 注入的 HTML",
+    "description": "当 React 的 `dangerouslySetInnerHTML` 属性的 `__html` 值不是常量字符串（字面量，或用字面量初始化的 `const`）时进行报告。",
+    "rationale": "`dangerouslySetInnerHTML` 会绕过 React 的转义，把值作为 HTML 插入，按照 OWASP XSS Prevention Cheat Sheet 的说法，这是一个 HTML 写入点（CWE-79）。它是否可被利用取决于 HTML 的来源，而静态分析无法得知：由受信任的渲染器或清理工具生成的 HTML 是安全的，用户内容则不是。这是一个安全热点：它不会降低安全性评级，但每一处都应当审查。",
+    "exceptions": "请用 `// qualis-ignore-next-line typescript:dangerous-html-review -- reason` 标记已审查的位置。"
+  },
+  "typescript:no-debugger": {
+    "source": "250b48a1caf29afe",
+    "name": "应删除 debugger 语句",
+    "description": "报告 `debugger` 语句。",
+    "rationale": "`debugger` 语句会调用可用的调试功能，在连接了调试器时暂停执行（MDN）。MITRE 将遗留在已发布产品中的调试代码归类为活动的调试代码（CWE-489）。"
+  },
+  "typescript:no-compare-nan": {
+    "source": "3faa3887b34d7049",
+    "name": "应使用 Number.isNaN() 检查 NaN",
+    "description": "报告使用 `==`、`===`、`!=` 或 `!==` 与 `NaN` 或 `Number.NaN` 进行的比较。",
+    "rationale": "MDN 说明，`NaN` 与任何值都不相等，包括它自身，必须使用 `Number.isNaN()` 来检查它。因此，与 `NaN` 的相等测试始终为假（CWE-570），不等测试始终为真（CWE-571）。"
+  },
+  "typescript:valid-typeof": {
+    "source": "2b188cccc1718556",
+    "name": "typeof 应与有效的类型名称比较",
+    "description": "报告 `typeof` 表达式与 `typeof` 绝不可能返回的字符串字面量之间的比较。",
+    "rationale": "MDN 列出了 `typeof` 仅能产生的字符串：\"undefined\"、\"object\"、\"boolean\"、\"number\"、\"bigint\"、\"string\"、\"symbol\" 和 \"function\"。与任何其他字符串（通常是 \"strnig\" 之类的拼写错误）比较，得到的条件始终为假（CWE-570）或始终为真。"
+  },
+  "typescript:no-self-compare": {
+    "source": "ca3cb3262386591f",
+    "name": "不应将值与自身比较",
+    "description": "报告两个操作数为同一变量或属性的比较，例如 `x === x` 或 `a.b < a.b`。",
+    "rationale": "将值与自身比较的结果始终为真或始终为假（CWE-570、CWE-571），`NaN` 除外；这通常是把另一个操作数写错了。如果目的是检测 `NaN`，MDN 建议使用 `Number.isNaN()`，它能明确表达意图。"
+  },
+  "typescript:no-unsafe-finally": {
+    "source": "044d17cf2b693def",
+    "name": "控制流不应离开 finally 块",
+    "description": "报告退出 `finally` 块的 `return`、`throw`、`break` 和 `continue` 语句。",
+    "rationale": "MDN 说明，`finally` 块中的控制流语句会覆盖 `try` 或 `catch` 块中 `return` 或 `throw` 的效果：抛出的错误会被悄悄丢弃，或者返回值会被替换。MITRE 将同样的缺陷描述为 Return Inside Finally Block（CWE-584）。"
+  },
+  "typescript:no-fallthrough": {
+    "source": "54d81f0415ef0694",
+    "name": "switch 的分支不应贯穿到下一个",
+    "description": "报告语句可以在没有 `break`、`return`、`throw` 或 `continue` 的情况下到达下一个子句的非空 `case` 子句。",
+    "rationale": "如果没有跳转语句，无论标签是什么，执行都会继续进入下一个 `case`（MDN）。意外贯穿是一种典型缺陷（CWE-484，Omitted Break Statement in Switch）；出于同样的原因，TypeScript 提供了编译器选项 `noFallthroughCasesInSwitch`。",
+    "exceptions": "如果下一个子句之前有包含 \"falls through\" 的注释，则接受有意的贯穿。允许用空子句把多个标签组合在一起。"
+  },
+  "typescript:no-duplicate-case": {
+    "source": "6edb00c97b5700f7",
+    "name": "switch 语句不应有重复的 case 标签",
+    "description": "报告表达式文本与同一 `switch` 中较早子句完全相同的 `case` 子句。",
+    "rationale": "`switch` 运行第一个值与被判断的值严格相等的子句（MDN），因此带有相同标签的后续子句永远不会被选中：它是死代码（CWE-561），而且通常是复制粘贴错误，掩盖了原本想要的值。"
+  },
+  "typescript:no-dupe-keys": {
+    "source": "87ac35bb761ba701",
+    "name": "对象字面量不应有重复的键",
+    "description": "报告在同一对象字面量中定义了两次的属性（getter/setter 对除外）。",
+    "rationale": "自 ES2015 起允许重复的属性名称，但 MDN 指出后面的定义会覆盖前面的定义。因此第一个值被赋值后从未使用（CWE-563），这几乎总是说明存在错误。"
+  },
+  "typescript:no-unreachable": {
+    "source": "5b8708b54b8854a9",
+    "name": "应删除 return、throw、break 或 continue 之后的代码",
+    "description": "报告在同一块中位于 `return`、`throw`、`break` 或 `continue` 之后的语句。",
+    "rationale": "放在无条件跳转之后的语句永远无法执行（Dead Code，CWE-561）。它们往往暴露出逻辑错误，例如放错位置的 `return`。除非启用了 `allowUnreachableCode`，否则 TypeScript 也会报告同样的情况。",
+    "exceptions": "不报告函数声明（它们会被提升）和类型声明。"
+  },
+  "typescript:no-cond-assign": {
+    "source": "87cff104a73f1b96",
+    "name": "条件中不应包含赋值",
+    "description": "报告直接用作 `if`、`while`、`do...while`、`for` 或条件表达式的条件的赋值（`=`）。",
+    "rationale": "在本应写 `==` 或 `===` 的地方写了 `=`，会使条件判断的是所赋的值，并悄悄改变变量。MITRE 将其列为 Assigning instead of Comparing（CWE-481）。",
+    "exceptions": "用额外一对括号括起来的赋值，例如 `while ((match = re.exec(s)))`，被视为有意为之。"
+  },
+  "typescript:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "不应悄悄忽略异常",
+    "description": "报告既不包含语句也不包含注释的 `catch` 块。",
+    "rationale": "空的 `catch` 会掩盖失败：程序在未知状态下继续运行，而原因已经丢失。MITRE 将其描述为 Empty Exception Block（CWE-1069）和 Detection of Error Condition Without Action（CWE-390）。",
+    "exceptions": "块内说明为何可以忽略错误的注释表示该 catch 是有意为之。"
+  },
+  "typescript:no-floating-promises": {
+    "source": "cf53b46120b19397",
+    "name": "应等待 promise，或处理它的拒绝",
+    "description": "报告（根据类型检查器）创建了 promise，却没有 `await`、`return`、`void`、`.catch()` 处理程序或带两个参数的 `.then()` 的表达式语句。",
+    "rationale": "如果 promise 的拒绝从未得到处理，错误就会丢失。MDN 的 promise 指南展示了用 `.catch()` 处理程序结束的链；自 Node.js 15 起，如果没有注册 `unhandledRejection` 监听器，默认的 `--unhandled-rejections=throw` 模式会使未处理的拒绝导致进程崩溃。不处理失败属于 Improper Handling of Exceptional Conditions（CWE-755）。",
+    "exceptions": "需要类型信息：对于没有 TypeScript 程序而进行分析的文件，会跳过该规则。请使用 `void promise;` 标记有意不等待的 promise。从 `node:test` 导入的 `test()`、`it()`、`describe()` 和 `suite()` 的调用不会报告：Node.js 文档指出，它们的 promise 在测试完成后就会兑现，失败由测试运行器报告（用 `t.test()` 创建的子测试仍然必须等待）。"
+  },
+  "typescript:cognitive-complexity": {
+    "source": "c82055ba2c306aa8",
+    "name": "函数应易于理解",
+    "description": "报告认知复杂度超过 `max`（默认 15）的函数。每个 `if`、`else if`、`else`、循环、`switch`、`catch`、`?:`、相同逻辑运算符的序列（`&&`、`||`）、跳转到标签以及递归调用计 1；`if`、循环、`switch`、`catch` 和 `?:` 每处于一层结构或嵌套函数中，就再多计 1。",
+    "rationale": "认知复杂度的提出是为了度量代码有多难理解，而不是有多少条路径需要测试：有十个分支的扁平 `switch` 很容易阅读，三层嵌套循环则不然，尽管它们的圈复杂度恰恰相反。其作者的评估发现，与圈复杂度相比，它与开发者对可理解性的判断更加一致（Campbell，TechDebt 2018）；后来一项针对 427 个代码片段的研究证实了它与开发者理解代码所需时间之间的相关性（Muñoz Barón、Wyrich、Wagner，ESEM 2020）。",
+    "params": {
+      "max": "每个函数可接受的最高认知复杂度。"
+    }
+  },
+  "typescript:function-complexity": {
+    "source": "2dd8f59cde173be0",
+    "name": "函数应只有少量独立路径",
+    "description": "报告 McCabe 圈复杂度超过 `max`（默认 10）的函数。复杂度为 1，再加上每个 `if`、`?:`、循环、`case`、`catch`、`&&`、`||`、`??` 和逻辑赋值各加一。",
+    "rationale": "圈复杂度统计穿过函数的线性独立路径，因此也就是覆盖这些路径所需的最少测试数量（McCabe，1976）。NIST SP 500-235 建议每个模块不超过 10，并指出只有在采取额外保障措施时，才成功使用过高达 15 的限制。MITRE 将过高的圈复杂度列为可维护性弱点（CWE-1121）；ISO/IEC 5055（OMG ASCQM）标记超过 20 的值。",
+    "params": {
+      "max": "每个函数可接受的最高圈复杂度。"
+    }
+  },
+  "typescript:too-many-parameters": {
+    "source": "9f4a93cb893e804e",
+    "name": "函数的参数列表应当简短",
+    "description": "报告声明的参数多于 `max` 个（默认 7）的函数。",
+    "rationale": "冗长的参数列表使调用难以阅读且容易出错，通常说明函数承担了过多职责。MITRE 将其列为弱点（CWE-1064），ISO/IEC 5055（OMG ASCQM）以 7 个参数作为阈值。",
+    "params": {
+      "max": "可接受的最大参数数量。"
+    }
+  },
+  "typescript:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "文件应保持简短",
+    "description": "报告非注释代码行多于 `max` 行（默认 1000）的文件。",
+    "rationale": "非常大的文件往往混合了多种职责，更难理解、审查和修改。MITRE 将其列为弱点（CWE-1080），ISO/IEC 5055（OMG ASCQM）以每个文件 1000 行代码作为阈值。",
+    "params": {
+      "max": "可接受的最大代码行数。"
+    }
+  },
+  "typescript:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "应跟踪注释中的任务标记",
+    "description": "报告包含 `TODO`、`FIXME`、`XXX` 或 `HACK` 的注释。",
+    "rationale": "这类标记指出了遗留在代码中的已知不足或缺陷。MITRE 将其归类为 Suspicious Comment（CWE-546）：它们指向未完成的工作，应当加以跟踪和解决，而不是被遗忘。"
+  },
+  "typescript:commented-out-code": {
+    "source": "37a2cd03b0ce7585",
+    "name": "应删除被注释掉的代码",
+    "description": "报告内容可以解析为代码的注释块。JSDoc 注释和工具指令会被忽略。",
+    "rationale": "被注释掉的代码会分散读者的注意力，会过时，并且不会被编译或测试；版本控制已经保存了旧版本。MITRE 将过多的注释代码列为可维护性弱点（CWE-1085），ISO/IEC 5055（OMG ASCQM）则对其进行度量。"
+  },
+  "typescript:unused-declaration": {
+    "source": "3221c36bb1b4ffc3",
+    "name": "应删除未使用的局部声明和导入",
+    "description": "报告已声明但从未读取的局部变量、函数、导入、私有成员和类型参数，由 TypeScript 编译器通过 `noUnusedLocals` 计算得出。",
+    "rationale": "未使用的声明是无关代码（CWE-1164）：它们让读者寻找并不存在的用途，还可能掩盖使用了错误变量的 bug。被赋值却从未读取的值属于 Assignment to Variable without Use（CWE-563）。TypeScript 的 `noUnusedLocals` 选项正是为报告它们而设。",
+    "exceptions": "需要类型信息。不报告参数。对于解构，编译器会忽略以下划线开头的名称。"
+  },
+  "typescript:deprecated-api": {
+    "source": "57d197437590c6aa",
+    "name": "不应使用已弃用的 API",
+    "description": "报告对声明中带有 JSDoc `@deprecated` 标签的函数、类、成员和变量的引用。",
+    "rationale": "`@deprecated` 标签（TypeScript JSDoc 参考）告诉使用者，某个 API 计划移除或已有更好的替代。继续使用它的代码会在依赖升级时失效，或者错过修复。",
+    "exceptions": "需要类型信息。不报告声明本身和导入，只报告使用。"
+  },
+  "typescript:strict-equality": {
+    "source": "ade6a6a00072df84",
+    "name": "应使用严格相等运算符",
+    "description": "报告 `==` 和 `!=`，与 `null` 字面量的比较除外。",
+    "rationale": "宽松相等会先转换不同类型的操作数再进行比较，其规则很容易弄错（`\"\" == 0` 为真）。MDN 建议几乎在所有情况下都使用严格相等进行比较。",
+    "exceptions": "接受 `x == null` 和 `x != null`，这是同时检查 null 和 undefined 的惯用写法。"
+  }
+}

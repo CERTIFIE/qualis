@@ -1,0 +1,50 @@
+{
+  "catalog": {
+    "all": "Alle",
+    "count": "{shown} von {count} Regeln",
+    "placeholder": "sql, cwe-89, complexity…",
+    "plugin": "Sprache",
+    "search": "Suche",
+    "severity": "Schweregrad",
+    "type": "Typ"
+  },
+  "code": {
+    "compliant": "Konform",
+    "copy": "Kopieren",
+    "copyCode": "Code kopieren",
+    "copied": "Kopiert",
+    "noncompliant": "Nicht konform"
+  },
+  "notice": {
+    "english": "Die englische Seite lesen",
+    "missing": "Diese Seite ist noch nicht übersetzt und wird auf Englisch angezeigt.",
+    "outdated": "Die englische Seite wurde seit dieser Übersetzung geändert."
+  },
+  "page": {
+    "copyMarkdown": "MD kopieren",
+    "menu": "Menü der Dokumentation",
+    "next": "Weiter",
+    "onThisPage": "Auf dieser Seite",
+    "pagination": "Seitennavigation",
+    "previous": "Zurück",
+    "sectionLink": "Link zu diesem Abschnitt",
+    "stable": "Stabile Dokumentation",
+    "version": "Version {version}"
+  },
+  "site": {
+    "closeSearch": "Suche schließen",
+    "download": "Download",
+    "home": "Qualis-Startseite",
+    "icons": "Icons von Lucide (ISC)",
+    "language": "Sprache",
+    "main": "Hauptnavigation",
+    "menu": "Menü",
+    "noResults": "Keine Ergebnisse für „{query}“",
+    "search": "Suche",
+    "searchPages": "Seiten und Regeln suchen",
+    "skip": "Zum Inhalt springen",
+    "source": "Quelle ansehen",
+    "sourceCode": "Quellcode",
+    "theme": "Design wechseln"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "typescript:no-eval": {
+    "source": "88a1b4b665f8b8d2",
+    "name": "eval() を使用しない",
+    "description": "`window.eval()` と `globalThis.eval()` を含む、`eval()` の呼び出しを報告します。",
+    "rationale": "`eval()` は、文字列を呼び出し元の権限でコードとして実行します。その文字列の一部でもユーザーが左右できる場合、攻撃者はページや Node.js プロセスで任意のコードを実行できます。MDN は直接の `eval()` を決して使わないよう明確に勧告し、それが引き起こすセキュリティとパフォーマンスの問題を列挙しています。MITRE はその結果生じる弱点を eval インジェクションに分類しています（CWE-95）。"
+  },
+  "typescript:no-implied-eval": {
+    "source": "fef8e95d91df2b02",
+    "name": "文字列からコードを組み立てない",
+    "description": "`new Function(...)` / `Function(...)` と、最初の引数が関数ではなく文字列である `setTimeout()` または `setInterval()` の呼び出しを報告します。",
+    "rationale": "`Function` コンストラクターも、タイマー関数に文字列を渡す形式も、実行時に文字列をコードとしてコンパイルします。MDN は、これらに `eval()` と同じセキュリティ上のリスクがあると説明しています。文字列に入り込んだデータは実行可能なコードになります（CWE-95）。"
+  },
+  "typescript:no-os-command-injection": {
+    "source": "4f5d53176cd761b7",
+    "name": "可変データからシェルコマンドを組み立てない",
+    "description": "コマンドが定数文字列ではない `child_process.exec()` / `execSync()` の呼び出しと、`shell` オプションと定数ではないコマンドを使った `spawn()` / `execFile()`（およびその同期版）の呼び出しを報告します。",
+    "rationale": "これらの関数は、システムのシェルを通じてコマンドを実行します。シェルのメタ文字によって任意のコマンドが実行されるおそれがあるため、Node.js のドキュメントは、無害化していないユーザー入力を決して渡さないよう警告しています。OWASP は、シェルの呼び出しを避け、引数を別の配列として渡すこと（`shell` なしの `execFile`/`spawn`）を推奨しています。この弱点は OS コマンドインジェクションです（CWE-78）。",
+    "exceptions": "`child_process` モジュールに由来すると判断できる関数だけを確認します（import または require、分割代入の有無を問わず、`const run = exec` のような `const` の別名も含む）。"
+  },
+  "typescript:no-tls-verification-disabled": {
+    "source": "99d76b1502b40c51",
+    "name": "TLS 証明書の検証を無効にしない",
+    "description": "オブジェクトリテラルの `rejectUnauthorized: false` と、`process.env.NODE_TLS_REJECT_UNAUTHORIZED` への `\"0\"` の代入を報告します。",
+    "rationale": "`tls.connect()`（およびそれを基にした HTTPS API）では、`rejectUnauthorized` が `false` でないかぎり、サーバー証明書が検証されます。Node.js の CLI のドキュメントは、`NODE_TLS_REJECT_UNAUTHORIZED` を `0` にすると証明書の検証が無効になり、TLS と HTTPS が安全でなくなると述べ、強く反対しています。検証がなければ、中間者がサーバーになりすますことができます（CWE-295）。"
+  },
+  "typescript:no-weak-hash": {
+    "source": "0c1c8daa6a1bc708",
+    "name": "弱いハッシュアルゴリズムの使用はレビューする",
+    "description": "MD2、MD4、MD5、SHA-1 を使った `crypto.createHash()` の呼び出しを報告します。これはセキュリティホットスポットです。弱さが問題になるかどうかは用途によって決まり、レビューする人にしか判断できません。",
+    "rationale": "MD5 と SHA-1 には、現実的な衝突攻撃が存在します。RFC 6151 は、衝突耐性が必要な場面で MD5 はもはや受け入れられないと述べています。NIST は電子署名の生成に SHA-1 を使うことを禁止し（SP 800-131A Rev. 2）、ハッシュ関数に関する方針では、すべての用途で SHA-1 から移行するよう求めています。これらを完全性やセキュリティの目的で使うことは、弱いハッシュの弱点にあたります（CWE-328）。",
+    "exceptions": "セキュリティに関係しない用途（キャッシュキー、ETag、古い形式との相互運用）は問題ありません。そのため、このルールは脆弱性ではなく、レビューすべきホットスポットとして報告します。レビュー済みの箇所には `qualis-ignore-next-line typescript:no-weak-hash -- reason` コメントを付けます。"
+  },
+  "typescript:no-weak-cipher": {
+    "source": "e7493aa5ab4f0344",
+    "name": "破られた、または危険な暗号を使用しない",
+    "description": "DES、トリプル DES（TDEA）、RC2、RC4、または任意の暗号の ECB モードを使った `crypto.createCipheriv()` / `createDecipheriv()` の呼び出しを報告します。",
+    "rationale": "NIST SP 800-131A Rev. 2 は、2 鍵 TDEA による暗号化と、2023 年より後の 3 鍵 TDEA を禁止しています。RFC 7465 は、既知の偏りがあるため TLS での RC4 を禁止しています。OWASP Cryptographic Storage Cheat Sheet は、同一の平文ブロックから同一の暗号文が生じるため、ごく特殊な状況を除いて ECB を使うべきではないと述べています。これらは破られた、または危険なアルゴリズムです（CWE-327）。AES-GCM のような認証付きモードを選んでください。"
+  },
+  "typescript:no-hardcoded-credentials": {
+    "source": "c54e88e6d65a08d2",
+    "name": "パスワードや鍵をコードに書かない",
+    "description": "password、passwd、pwd、secret、apiKey、accessKey、accessToken、authToken、privateKey、clientSecret で終わる名前の変数、プロパティ、パラメーターに代入された、空白を含まない 4 文字以上の文字列リテラルを報告します。",
+    "rationale": "ソースコードに書かれた認証情報は、リポジトリ、その履歴、ビルド成果物にアクセスできるすべての人に見え、リリースしなければ変更できません。MITRE CWE-798 は、パスワード、鍵、その他の認証情報をコードの外に保管することを推奨しています。OWASP は、ハードコードされたパスワードを脆弱性に分類しています。",
+    "exceptions": "空白を含む値（ラベル、メッセージ）、プレースホルダー（`...`、`***`、`<password>`、`${PASSWORD}`）、名前そのものを別の表記にした値（`resetPassword: \"reset-password\"`）は無視されます。テスト用のデータは `qualis-ignore-file typescript:no-hardcoded-credentials` コメントで抑制できます。"
+  },
+  "typescript:no-sql-injection": {
+    "source": "6a256ca7dab20aaa",
+    "name": "データを SQL に連結または補間しない",
+    "description": "`query`、`execute`、`raw`、`unsafe`、`$queryRawUnsafe` などのデータベースメソッドに渡された SQL 文のうち、SQL がデータの値を期待する位置に可変の式が補間または連結されているものを報告します。引用符で囲まれたリテラルの中（'${email}'）、または比較、IN (、LIKE、VALUES (、BETWEEN、LIMIT、OFFSET の後です。文は呼び出しの中に書かれていても、同じ関数の変数で組み立てられていてもかまいません。`const`、`let`、`var` とその再代入や `+=` による追加、`join()` で結合した（`push()` で追加した）配列、`const` オブジェクトのプロパティが対象です。数値と真偽値（型による判断、または Number()、parseInt()、単項 + による変換）は、そのテキストが文を変えることはないため報告しません。",
+    "rationale": "データが SQL 文のテキストに埋め込まれると、細工された値によって文そのものが変わるおそれがあります。OWASP SQL Injection Prevention Cheat Sheet は、パラメーター化クエリによるプリペアドステートメントを第一の防御策に挙げています。連結によるクエリの組み立ては、典型的な SQL インジェクションの弱点です（CWE-89）。sql`...` のようなタグ付きテンプレートは、ライブラリが値を別に受け取るため報告しません。",
+    "exceptions": "値の位置以外に挿入された識別子と SQL の断片は、代わりに `typescript:dynamic-sql-review` が報告します。データフローは関数の中だけを、経路を区別せずに追跡します（変数のどの定義もクエリに届く可能性があるとみなします）。別の関数で組み立てた SQL、呼び出しから返された SQL、後で代入されるオブジェクトのプロパティに格納された SQL は追跡しません。TypeScript は実行時に型を検査しませんが、`number`、`bigint`、`boolean` 型の値は信頼します。"
+  },
+  "typescript:dynamic-sql-review": {
+    "source": "13fb85b121305efb",
+    "name": "動的に組み立てた SQL はレビューする",
+    "description": "`query`、`execute`、`raw`、`unsafe`、`$queryRawUnsafe` などのデータベースメソッドに渡され、可変の識別子や SQL の断片（テーブル名や列名、生成された句）を補間または連結で挿入する SQL 文を報告します。定数文字列は、`const` で定数文字列に結び付けられた識別子（列の一覧など）も含めて報告しません。",
+    "rationale": "識別子と SQL の断片はクエリのパラメーターとして渡せないため、動的 SQL が必要になることもあります。挿入される部分のいずれかをユーザーが左右できるなら、依然としてインジェクションの経路になります。OWASP は、そのような識別子を許可リストで制限することを推奨しています（CWE-89）。これはセキュリティホットスポットです。セキュリティの評価は下げませんが、それぞれの箇所をレビューしてください。",
+    "exceptions": "レビュー済みの箇所には `// qualis-ignore-next-line typescript:dynamic-sql-review -- reason` を付けます。"
+  },
+  "typescript:no-unsafe-html-sink": {
+    "source": "87aa20d91dee30e8",
+    "name": "HTML として解釈される場所に可変データを書き込まない",
+    "description": "`innerHTML` や `outerHTML` に代入された、または `document.write()`、`document.writeln()`、`insertAdjacentHTML()` に渡された、定数ではない値を報告します。React の `dangerouslySetInnerHTML` 属性は、セキュリティホットスポット `typescript:dangerous-html-review` の対象です。",
+    "rationale": "これらの API は入力を HTML として解析するため、データに含まれるマークアップやスクリプトが描画され、実行されます。MDN は、`innerHTML`、`document.write()`、`insertAdjacentHTML()` のセキュリティに関する考慮事項で、クロスサイトスクリプティングのリスクを説明しています。OWASP の XSS と DOM based XSS の Prevention Cheat Sheet は、これらを危険な出力先として挙げ、`textContent` のような安全な出力先を推奨しています。この弱点はクロスサイトスクリプティングです（CWE-79）。"
+  },
+  "typescript:dangerous-html-review": {
+    "source": "08c730c1b145822d",
+    "name": "dangerouslySetInnerHTML で挿入した HTML はレビューする",
+    "description": "React の `dangerouslySetInnerHTML` 属性のうち、`__html` の値が定数文字列（リテラル、またはリテラルで初期化された `const`）ではないものを報告します。",
+    "rationale": "`dangerouslySetInnerHTML` は React のエスケープを迂回して値を HTML として挿入します。これは OWASP XSS Prevention Cheat Sheet のいう HTML の出力先にあたります（CWE-79）。悪用できるかどうかは HTML の出所によって決まり、静的解析では判断できません。信頼できるレンダラーやサニタイザーが生成した HTML は安全ですが、ユーザーのコンテンツはそうではありません。これはセキュリティホットスポットです。セキュリティの評価は下げませんが、それぞれの箇所をレビューしてください。",
+    "exceptions": "レビュー済みの箇所には `// qualis-ignore-next-line typescript:dangerous-html-review -- reason` を付けます。"
+  },
+  "typescript:no-debugger": {
+    "source": "250b48a1caf29afe",
+    "name": "debugger 文を削除する",
+    "description": "`debugger` 文を報告します。",
+    "rationale": "`debugger` 文は利用可能なデバッグ機能を呼び出し、デバッガーが接続されていれば実行を一時停止します（MDN）。リリースした製品に残ったデバッグコードを、MITRE は有効なデバッグコードに分類しています（CWE-489）。"
+  },
+  "typescript:no-compare-nan": {
+    "source": "3faa3887b34d7049",
+    "name": "NaN は Number.isNaN() で判定する",
+    "description": "`==`、`===`、`!=`、`!==` による `NaN` または `Number.NaN` との比較を報告します。",
+    "rationale": "MDN は、`NaN` が自分自身を含むどの値とも等しくなく、判定には `Number.isNaN()` を使う必要があると説明しています。したがって `NaN` との等価判定は常に偽（CWE-570）、非等価判定は常に真（CWE-571）になります。"
+  },
+  "typescript:valid-typeof": {
+    "source": "2b188cccc1718556",
+    "name": "typeof は有効な型名と比較する",
+    "description": "`typeof` 式と、`typeof` が決して返さない文字列リテラルとの比較を報告します。",
+    "rationale": "MDN は、`typeof` が返しうる文字列として \"undefined\"、\"object\"、\"boolean\"、\"number\"、\"bigint\"、\"string\"、\"symbol\"、\"function\" だけを挙げています。それ以外の文字列（多くは \"strnig\" のような打ち間違い）と比較すると、条件は常に偽（CWE-570）または常に真になります。"
+  },
+  "typescript:no-self-compare": {
+    "source": "ca3cb3262386591f",
+    "name": "値をそれ自身と比較しない",
+    "description": "`x === x` や `a.b < a.b` のように、両方のオペランドが同じ変数またはプロパティである比較を報告します。",
+    "rationale": "値をそれ自身と比較すると、`NaN` の場合を除き、常に真または常に偽になります（CWE-570、CWE-571）。多くは別のオペランドの書き間違いです。`NaN` を検出したい場合、MDN は意図が明確になる `Number.isNaN()` を推奨しています。"
+  },
+  "typescript:no-unsafe-finally": {
+    "source": "044d17cf2b693def",
+    "name": "制御フローが finally ブロックから抜けないようにする",
+    "description": "`finally` ブロックから抜ける `return`、`throw`、`break`、`continue` 文を報告します。",
+    "rationale": "MDN は、`finally` ブロックの制御フロー文が、`try` または `catch` ブロックの `return` や `throw` の効果を上書きすると説明しています。投げられたエラーが黙って破棄されたり、戻り値が置き換えられたりします。MITRE は同じ欠陥を Return Inside Finally Block と説明しています（CWE-584）。"
+  },
+  "typescript:no-fallthrough": {
+    "source": "54d81f0415ef0694",
+    "name": "switch の case を次へ通り抜けさせない",
+    "description": "`break`、`return`、`throw`、`continue` なしに次の節へ到達しうる文を持つ、空でない `case` 節を報告します。",
+    "rationale": "ジャンプ文がないと、ラベルに関係なく次の `case` へ実行が続きます（MDN）。意図しない通り抜けは典型的な欠陥です（CWE-484、Omitted Break Statement in Switch）。同じ理由で、TypeScript にはコンパイラオプション `noFallthroughCasesInSwitch` があります。",
+    "exceptions": "次の節の前に \"falls through\" を含むコメントがあれば、意図的な通り抜けとして認めます。複数のラベルをまとめる空の節は許可されます。"
+  },
+  "typescript:no-duplicate-case": {
+    "source": "6edb00c97b5700f7",
+    "name": "switch 文に重複する case ラベルを書かない",
+    "description": "同じ `switch` のより前の節と、式のテキストが同一である `case` 節を報告します。",
+    "rationale": "`switch` は、判定対象と厳密に等しい値を持つ最初の節を実行します（MDN）。そのため、同じラベルを持つ後の節が選ばれることはありません。これはデッドコード（CWE-561）であり、多くはコピーと貼り付けの誤りで、本来の値が隠れています。"
+  },
+  "typescript:no-dupe-keys": {
+    "source": "87ac35bb761ba701",
+    "name": "オブジェクトリテラルに重複するキーを書かない",
+    "description": "同じオブジェクトリテラルで 2 回定義されたプロパティを報告します（ゲッターとセッターの組を除く）。",
+    "rationale": "重複するプロパティ名は ES2015 から認められていますが、MDN は、後の定義が前の定義を上書きすると指摘しています。したがって最初の値は代入されたまま使われず（CWE-563）、ほとんどの場合は誤りを示しています。"
+  },
+  "typescript:no-unreachable": {
+    "source": "5b8708b54b8854a9",
+    "name": "return、throw、break、continue の後のコードを削除する",
+    "description": "同じブロックで `return`、`throw`、`break`、`continue` の後に続く文を報告します。",
+    "rationale": "無条件のジャンプの後に置かれた文は、決して実行されません（Dead Code、CWE-561）。`return` の位置の誤りなど、論理エラーを示していることがよくあります。`allowUnreachableCode` が有効でないかぎり、TypeScript も同じ状態を報告します。",
+    "exceptions": "関数宣言（巻き上げられます）と型宣言は報告しません。"
+  },
+  "typescript:no-cond-assign": {
+    "source": "87cff104a73f1b96",
+    "name": "条件に代入を含めない",
+    "description": "`if`、`while`、`do...while`、`for`、条件式の条件として直接使われた代入（`=`）を報告します。",
+    "rationale": "`==` や `===` のつもりで `=` と書くと、条件は代入された値を判定し、変数が気付かないうちに変わります。MITRE はこれを Assigning instead of Comparing として挙げています（CWE-481）。",
+    "exceptions": "`while ((match = re.exec(s)))` のように、余分な括弧で囲まれた代入は意図的なものとみなします。"
+  },
+  "typescript:no-empty-catch": {
+    "source": "092410e61977a814",
+    "name": "例外を黙って無視しない",
+    "description": "文もコメントも含まない `catch` ブロックを報告します。",
+    "rationale": "空の `catch` は失敗を隠します。プログラムは不明な状態のまま続き、原因は失われます。MITRE はこれを Empty Exception Block（CWE-1069）および Detection of Error Condition Without Action（CWE-390）と説明しています。",
+    "exceptions": "エラーを無視してよい理由を説明するコメントがブロック内にあれば、その catch は意図的なものとみなします。"
+  },
+  "typescript:no-floating-promises": {
+    "source": "cf53b46120b19397",
+    "name": "Promise は await するか、拒否を処理する",
+    "description": "`await`、`return`、`void`、`.catch()` ハンドラー、2 引数の `.then()` のいずれもなしに（型チェッカーによれば）Promise を作成する式文を報告します。",
+    "rationale": "拒否が処理されない Promise では、エラーが失われます。MDN の Promise のガイドは、連鎖を `.catch()` ハンドラーで終える方法を示しています。Node.js 15 以降の既定の `--unhandled-rejections=throw` モードでは、`unhandledRejection` リスナーが登録されていない場合、未処理の拒否によってプロセスがクラッシュします。失敗を処理しないことは Improper Handling of Exceptional Conditions にあたります（CWE-755）。",
+    "exceptions": "型情報が必要です。TypeScript のプログラムなしで解析されるファイルでは、このルールを省略します。意図的に切り離した Promise には `void promise;` を使ってください。`node:test` からインポートした `test()`、`it()`、`describe()`、`suite()` の呼び出しは報告しません。Node.js のドキュメントによれば、その Promise はテストが終わると履行され、失敗はテストランナーが報告するためです（`t.test()` で作成したサブテストは、やはり await が必要です）。"
+  },
+  "typescript:cognitive-complexity": {
+    "source": "c82055ba2c306aa8",
+    "name": "関数は理解しやすくする",
+    "description": "認知的複雑度が `max`（既定は 15）を超える関数を報告します。`if`、`else if`、`else`、ループ、`switch`、`catch`、`?:`、同じ論理演算子の並び（`&&`、`||`）、ラベルへのジャンプ、再帰呼び出しはそれぞれ 1 と数えます。`if`、ループ、`switch`、`catch`、`?:` は、それを囲む構造や入れ子の関数 1 つにつき、さらに 1 を加えます。",
+    "rationale": "認知的複雑度は、テストすべき経路の数ではなく、コードの理解しにくさを測るために提案されました。10 個のケースが並ぶ平坦な `switch` は読みやすく、3 重に入れ子になったループはそうではありませんが、循環的複雑度は逆の結果を示します。提案者による評価では、循環的複雑度よりも、理解しやすさについての開発者の判断とよく一致しました（Campbell、TechDebt 2018）。427 個のコード片を使った後の研究では、開発者がコードの理解に要する時間との相関が確認されています（Muñoz Barón、Wyrich、Wagner、ESEM 2020）。",
+    "params": {
+      "max": "関数ごとに許容する認知的複雑度の上限。"
+    }
+  },
+  "typescript:function-complexity": {
+    "source": "2dd8f59cde173be0",
+    "name": "関数の独立した経路は少なくする",
+    "description": "McCabe の循環的複雑度が `max`（既定は 10）を超える関数を報告します。複雑度は 1 に、`if`、`?:`、ループ、`case`、`catch`、`&&`、`||`、`??`、論理代入ごとに 1 を加えたものです。",
+    "rationale": "循環的複雑度は、関数を通る線形独立な経路の数であり、それらをカバーするのに必要なテストの最小数でもあります（McCabe、1976）。NIST SP 500-235 は、モジュールごとに 10 までに抑えることを推奨し、15 までの上限が成功したのは追加の対策を講じた場合だけだと述べています。MITRE は過度な循環的複雑度を保守性の弱点に挙げ（CWE-1121）、ISO/IEC 5055（OMG ASCQM）は 20 を超える値を問題とします。",
+    "params": {
+      "max": "関数ごとに許容する循環的複雑度の上限。"
+    }
+  },
+  "typescript:too-many-parameters": {
+    "source": "9f4a93cb893e804e",
+    "name": "関数のパラメーターは少なくする",
+    "description": "`max` 個（既定は 7）を超えるパラメーターを宣言する関数を報告します。",
+    "rationale": "パラメーターが多いと、呼び出しが読みにくく間違えやすくなり、たいていは関数が多くの責務を抱えすぎていることを示します。MITRE はこれを弱点に挙げ（CWE-1064）、ISO/IEC 5055（OMG ASCQM）は 7 個をしきい値としています。",
+    "params": {
+      "max": "許容するパラメーター数の上限。"
+    }
+  },
+  "typescript:file-too-long": {
+    "source": "33f274ce40356ea3",
+    "name": "ファイルは短く保つ",
+    "description": "コメントを除くコード行が `max` 行（既定は 1000）を超えるファイルを報告します。",
+    "rationale": "非常に大きなファイルは複数の責務が混ざりやすく、理解、レビュー、変更が難しくなります。MITRE はこれを弱点に挙げ（CWE-1080）、ISO/IEC 5055（OMG ASCQM）はファイルごとに 1000 行をしきい値としています。",
+    "params": {
+      "max": "許容するコード行数の上限。"
+    }
+  },
+  "typescript:todo-comment": {
+    "source": "a0bb3be46e3d8f3f",
+    "name": "コメント内のタスクの目印は管理する",
+    "description": "`TODO`、`FIXME`、`XXX`、`HACK` を含むコメントを報告します。",
+    "rationale": "このような目印は、コードに残された既知の不足や欠陥を示します。MITRE は Suspicious Comment に分類しています（CWE-546）。未完了の作業を示すものなので、忘れずに管理し、解決すべきです。"
+  },
+  "typescript:commented-out-code": {
+    "source": "37a2cd03b0ce7585",
+    "name": "コメントアウトされたコードを削除する",
+    "description": "内容がコードとして解析できるコメントブロックを報告します。JSDoc コメントとツールのディレクティブは無視します。",
+    "rationale": "コメントアウトされたコードは読み手の気を散らし、古くなり、コンパイルもテストもされません。古い版はバージョン管理がすでに保管しています。MITRE はコメントアウトされたコードが多すぎることを保守性の弱点に挙げ（CWE-1085）、ISO/IEC 5055（OMG ASCQM）はその量を測定します。"
+  },
+  "typescript:unused-declaration": {
+    "source": "3221c36bb1b4ffc3",
+    "name": "使われていないローカル宣言とインポートを削除する",
+    "description": "TypeScript コンパイラが `noUnusedLocals` で判定する、宣言されたまま読み取られないローカル変数、関数、インポート、プライベートメンバー、型パラメーターを報告します。",
+    "rationale": "使われていない宣言は無関係なコードです（CWE-1164）。読み手に存在しない目的を探させ、誤った変数を使っているバグを隠すことがあります。代入されたまま読み取られない値は Assignment to Variable without Use にあたります（CWE-563）。TypeScript の `noUnusedLocals` オプションは、これらを報告するためにあります。",
+    "exceptions": "型情報が必要です。パラメーターは報告しません。分割代入では、アンダースコアで始まる名前をコンパイラが無視します。"
+  },
+  "typescript:deprecated-api": {
+    "source": "57d197437590c6aa",
+    "name": "非推奨の API を使用しない",
+    "description": "宣言に JSDoc の `@deprecated` タグが付いた関数、クラス、メンバー、変数への参照を報告します。",
+    "rationale": "`@deprecated` タグ（TypeScript の JSDoc リファレンス）は、API が削除予定であるか、より良い代替があることを利用者に伝えます。使い続けるコードは、依存関係を更新したときに動かなくなるか、修正を受けられなくなります。",
+    "exceptions": "型情報が必要です。宣言そのものとインポートは報告せず、使用箇所だけを報告します。"
+  },
+  "typescript:strict-equality": {
+    "source": "ade6a6a00072df84",
+    "name": "厳密等価演算子を使用する",
+    "description": "`null` リテラルとの比較を除き、`==` と `!=` を報告します。",
+    "rationale": "緩い等価は、型の異なるオペランドを変換してから比較し、その規則は間違えやすいものです（`\"\" == 0` は真になります）。MDN は、ほぼすべての場合に厳密等価を使うことを推奨しています。",
+    "exceptions": "`x == null` と `x != null` は、null と undefined の両方を判定する慣用的な書き方として認めます。"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "action": {
+    "clear": "Clear",
+    "copied": "Copied",
+    "copy": "Copy"
+  },
+  "analyze": {
+    "asScript": "or as a project script",
+    "where": "Terminal · in the project folder",
+    "writes": "writes .qualis/report.json and keeps the previous ones in .qualis/history/"
+  },
+  "app": {
+    "description": "Code quality of your projects: quality gate, ratings, issues, coverage, duplications and complexity, read from the analyses of qualis analyze."
+  },
+  "count": {
+    "analyses": {
+      "one": "{count} analysis",
+      "other": "{count} analyses"
+    },
+    "blocks": {
+      "one": "{count} block",
+      "other": "{count} blocks"
+    },
+    "bugs": {
+      "one": "{count} bug",
+      "other": "{count} bugs"
+    },
+    "bugsAndVulnerabilities": {
+      "one": "{count} bug or vulnerability",
+      "other": "{count} bugs and vulnerabilities"
+    },
+    "classes": {
+      "one": "{count} class",
+      "other": "{count} classes"
+    },
+    "codeSmells": {
+      "one": "{count} code smell",
+      "other": "{count} code smells"
+    },
+    "conditions": {
+      "one": "{count} condition",
+      "other": "{count} conditions"
+    },
+    "coverageReports": {
+      "one": "{count} coverage report",
+      "other": "{count} coverage reports"
+    },
+    "files": {
+      "one": "{count} file",
+      "other": "{count} files"
+    },
+    "functions": {
+      "one": "{count} function",
+      "other": "{count} functions"
+    },
+    "hotspots": {
+      "one": "{count} hotspot",
+      "other": "{count} hotspots"
+    },
+    "issues": {
+      "one": "{count} issue",
+      "other": "{count} issues"
+    },
+    "lines": {
+      "one": "{count} line",
+      "other": "{count} lines"
+    },
+    "linesOfCode": {
+      "one": "{count} line of code",
+      "other": "{count} lines of code"
+    },
+    "messages": {
+      "one": "{count} message",
+      "other": "{count} messages"
+    },
+    "problems": {
+      "one": "{count} problem",
+      "other": "{count} problems"
+    },
+    "projects": {
+      "one": "{count} project",
+      "other": "{count} projects"
+    },
+    "solutions": {
+      "one": "{count} solution",
+      "other": "{count} solutions"
+    },
+    "vulnerabilities": {
+      "one": "{count} vulnerability",
+      "other": "{count} vulnerabilities"
+    }
+  },
+  "docs": {
+    "build": "Run <code>pnpm docs:build</code> in the Qualis repository, then build the UI again.",
+    "notBuilt": "The documentation is not built",
+    "notFound": "Page not found",
+    "notInDocs": "This page is not in the documentation. <link>Back to the introduction</link>."
+  },
+  "error": {
+    "notFound": "Not found",
+    "notInFolder": "This project, analysis, file or rule is not in the reports folder. <link>Back to the projects</link>."
+  },
+  "help": {
+    "coverage": "How coverage is measured",
+    "debt": "How technical debt is estimated",
+    "duplications": "How duplications are detected",
+    "gate": "How the quality gate works",
+    "hotspots": "How hotspots are ranked",
+    "metrics": "How the metrics are computed",
+    "ratings": "How the ratings are computed",
+    "tests": "How test reports are read"
+  },
+  "metric": {
+    "blockerIssues": "Blocker issues",
+    "branchCoverage": "Branch coverage",
+    "bugs": "Bugs",
+    "codeSmells": "Code smells",
+    "coverage": "Coverage",
+    "criticalIssues": "Critical issues",
+    "debtRatio": "Debt ratio",
+    "duplicatedLinesDensity": "Duplicated lines",
+    "failedFiles": "Files not analysed",
+    "issues": "Issues",
+    "lineCoverage": "Line coverage",
+    "maintainabilityRating": "Maintainability rating",
+    "majorIssues": "Major issues",
+    "reliabilityRating": "Reliability rating",
+    "securityHotspots": "Security hotspots",
+    "securityRating": "Security rating",
+    "technicalDebtMinutes": "Technical debt",
+    "testFailures": "Test failures",
+    "testSuccessDensity": "Test success",
+    "uncheckedDependencies": "Dependencies not checked",
+    "vulnerabilities": "Vulnerabilities"
+  },
+  "page": {
+    "code": "Code",
+    "dependencies": "Dependencies",
+    "docs": "Docs",
+    "documentation": "Documentation",
+    "footer": "Open report format · any tool can read the same report.json",
+    "home": "Qualis home",
+    "issues": "Issues",
+    "language": "Language",
+    "navigation": "Main",
+    "overview": "Overview",
+    "projects": "Projects",
+    "rules": "Rules",
+    "solutions": "Solutions",
+    "workspace": "Workspace"
+  },
+  "rating": {
+    "alone": "Rating {rating}",
+    "maintainability": "Maintainability",
+    "named": "{name} rating {rating}",
+    "namedNone": "{name}: no rating",
+    "none": "No rating",
+    "reliability": "Reliability",
+    "security": "Security",
+    "short.maintainability": "Maint",
+    "short.reliability": "Rel",
+    "short.security": "Sec"
+  },
+  "search": {
+    "docs": "Search docs",
+    "files": "Search files",
+    "messages": "Search messages",
+    "projects": "Search projects",
+    "rules": "Search rules"
+  },
+  "settings": {
+    "appearance": "Appearance",
+    "auto": "Like the system",
+    "close": "Close",
+    "dark": "Dark",
+    "light": "Light",
+    "lines": "Moving lines",
+    "note.auto": "Light or dark, like the system",
+    "note.dark": "Always dark",
+    "note.hero": "Start page, moving lines, side by side panels",
+    "note.light": "Always light",
+    "note.lines": "On the start page and in the top band",
+    "note.read": "Simple and calm, made for reading",
+    "note.readLight": "Read is always light",
+    "off": "Off",
+    "on": "On",
+    "saved": "Saved in this browser only.",
+    "settings": "Settings",
+    "theme": "Theme"
+  },
+  "severity": {
+    "blocker": "Blocker",
+    "critical": "Critical",
+    "info": "Info",
+    "major": "Major",
+    "minor": "Minor"
+  },
+  "status": {
+    "failed": "Failed",
+    "no-data": "No data",
+    "passed": "Passed"
+  },
+  "term": {
+    "analysis": "Analysis",
+    "complexity": "Complexity",
+    "coverage": "Coverage",
+    "duplicatedLines": "Duplicated lines",
+    "duplications": "Duplications",
+    "effort": "Effort",
+    "issues": "Issues",
+    "linesOfCode": "Lines of code",
+    "maintainabilityIndex": "Maintainability index",
+    "newCode": "New code",
+    "noAnalysis": "No analysis",
+    "overall": "Overall",
+    "overallCode": "Overall code",
+    "plugin": "Plugin",
+    "qualityGate": "Quality gate",
+    "ratings": "Ratings",
+    "rule": "Rule",
+    "severity": "Severity",
+    "technicalDebt": "Technical debt",
+    "type": "Type"
+  },
+  "time": {
+    "daysAgo": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "hours": "{h}h",
+    "hoursAgo": {
+      "one": "{count} h ago",
+      "other": "{count} h ago"
+    },
+    "hoursAndMinutes": "{h}h {m}min",
+    "minutes": "{m}min",
+    "minutesAgo": {
+      "one": "{count} min ago",
+      "other": "{count} min ago"
+    },
+    "now": "just now",
+    "seconds": "{s} s",
+    "utc": "{date} UTC"
+  },
+  "type": {
+    "bug.badge": "Bug",
+    "bug.characteristic": "Reliability",
+    "bug.label": "Bug",
+    "bug.plural": "Bugs",
+    "code-smell.badge": "Code smell",
+    "code-smell.characteristic": "Maintainability",
+    "code-smell.label": "Code smell",
+    "code-smell.plural": "Code smells",
+    "security-hotspot.badge": "Hotspot",
+    "security-hotspot.characteristic": "Security",
+    "security-hotspot.label": "Security hotspot",
+    "security-hotspot.plural": "Security hotspots",
+    "vulnerability.badge": "Vulnerability",
+    "vulnerability.characteristic": "Security",
+    "vulnerability.label": "Vulnerability",
+    "vulnerability.plural": "Vulnerabilities"
+  }
+}

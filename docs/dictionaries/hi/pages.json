@@ -1,0 +1,163 @@
+{
+  "catalog": {
+    "description": "{count} नियम। हर नियम आधिकारिक दस्तावेज़ों से लिया गया है और अपने स्रोत बताता है।"
+  },
+  "downloads": {
+    "archive": "`qualis` कमांड, अपनी सभी निर्भरताओं के साथ (macOS, Linux)।",
+    "checksums": "रिलीज़ की हर फ़ाइल के SHA-256 चेकसम।",
+    "content": "सामग्री",
+    "docs": "यही दस्तावेज़, स्थिर साइट के रूप में।",
+    "file": "फ़ाइल",
+    "local": "ये दस्तावेज़ लोकल कॉपी से बनाए गए हैं: डाउनलोड [रिलीज़ पेज]({url}) पर हैं।",
+    "more": "सभी फ़ाइलें, npm पैकेज और रिलीज़ नोट्स [रिलीज़ {tag} के पेज]({url}) पर हैं।",
+    "zip": "यही, zip आर्काइव के रूप में (Windows)।"
+  },
+  "group": {
+    "concepts": "अवधारणाएँ",
+    "docs": "दस्तावेज़",
+    "getStarted": "शुरुआत करें",
+    "guides": "गाइड",
+    "reference": "संदर्भ",
+    "rules": "नियम"
+  },
+  "list": {
+    "default": "डिफ़ॉल्ट",
+    "description": "{name} प्लगइन के सभी नियम, गुणवत्ता विशेषता के अनुसार।",
+    "facts": "{kind} `{id}`, संस्करण {version}। भाषाएँ: {languages}। {count} नियम, जिनमें से {enabled} डिफ़ॉल्ट रूप से चालू हैं।",
+    "languagePlugin": "भाषा प्लगइन",
+    "name": "नाम",
+    "no": "नहीं",
+    "rule": "नियम",
+    "rulePack": "नियम पैक",
+    "severity": "गंभीरता",
+    "title": "{name} के नियम",
+    "yes": "हाँ"
+  },
+  "page": {
+    "add-plugins": "प्लगइन जोड़ें",
+    "ci": "CI में एकीकरण",
+    "compliance-evidence": "अनुपालन के साक्ष्य",
+    "cli": "कमांड लाइन",
+    "configuration": "कॉन्फ़िगरेशन",
+    "contributing": "योगदान करें",
+    "coverage-and-tests": "कवरेज और टेस्ट",
+    "dependencies": "असुरक्षित निर्भरताएँ",
+    "duplications": "दोहराव",
+    "external-issues": "बाहरी समस्याएँ",
+    "index": "Qualis क्या है",
+    "installation": "CLI इंस्टॉल करें",
+    "language-plugins": "भाषा प्लगइन गाइड",
+    "metrics": "मेट्रिक",
+    "new-code": "नया कोड",
+    "plugin-tutorial": "ट्यूटोरियल: TypeScript प्लगइन",
+    "plugins": "प्लगइन लिखें",
+    "process-plugin-tutorial": "ट्यूटोरियल: किसी भी भाषा में प्लगइन",
+    "quality-gate": "क्वालिटी गेट",
+    "ratings": "रेटिंग और तकनीकी ऋण",
+    "report-format": "रिपोर्ट फ़ॉर्मैट",
+    "rules/index": "सभी नियम",
+    "security": "सुरक्षा मॉडल",
+    "several-projects": "एक फ़ोल्डर में कई प्रोजेक्ट",
+    "sources": "स्रोत",
+    "ui-install": "Qualis UI इंस्टॉल करें",
+    "usage": "रिपॉज़िटरी का विश्लेषण करें",
+    "web-ui": "Qualis UI का उपयोग करें"
+  },
+  "plugin": {
+    "csharp": "tree-sitter की C# व्याकरण से C# का विश्लेषण करता है (केवल सिंटैक्स, सिमेंटिक मॉडल नहीं)।",
+    "eslint": "ESLint और typescript-eslint के अनुशंसित नियम चलाता है (सख़्त नियम उपलब्ध हैं, पर डिफ़ॉल्ट रूप से बंद)।",
+    "roslyn": "कंपाइल किए गए प्रोजेक्ट की सिमेंटिक जानकारी के साथ Microsoft के .NET कोड विश्लेषण नियम (CA) चलाता है।",
+    "typescript": "TypeScript कंपाइलर API से TypeScript और JavaScript का विश्लेषण करता है (सिंटैक्स और टाइप की जानकारी)।"
+  },
+  "rule": {
+    "configuration": "कॉन्फ़िगरेशन",
+    "configurationSee": "गंभीरता, फ़ाइल अपवर्जन और दबाने वाली टिप्पणियों के लिए [कॉन्फ़िगरेशन]({url}) देखें।",
+    "default": "डिफ़ॉल्ट",
+    "description": "{type}: {name} प्लगइन का नियम।",
+    "descriptionColumn": "विवरण",
+    "detects": "यह क्या पहचानता है",
+    "dotnet": ".NET एनालाइज़र",
+    "equivalents": "दूसरे लिंटरों के समतुल्य नियम",
+    "equivalentsIntro": "जब विश्लेषित प्रोजेक्ट इनमें से किसी नियम को कॉन्फ़िगर करता है, तो उसकी सेटिंग तय करती है कि यह नियम चलेगा या नहीं और किस गंभीरता से (देखें [प्रोजेक्ट का लिंटर तय करता है]({url}))।",
+    "examples": "उदाहरण",
+    "examplesNote": "दोनों उदाहरण टेस्ट सूट में चलाए जाते हैं: पहले में यह नियम समस्या बताना चाहिए, दूसरे में नहीं।",
+    "exceptions": "अपवाद और सीमाएँ",
+    "implemented": "{name} प्लगइन में लागू (`{id}` {version}, [सोर्स कोड]({url})), नियम की कुंजी `{key}`।",
+    "linter": "लिंटर",
+    "minutes": "{minutes} मिनट",
+    "name": "नाम",
+    "off": "डिफ़ॉल्ट रूप से बंद",
+    "on": "डिफ़ॉल्ट रूप से चालू",
+    "parameters": "पैरामीटर",
+    "publisher": "प्रकाशक",
+    "rules": "नियम",
+    "search": "नियम",
+    "source": "स्रोत",
+    "sources": "स्रोत",
+    "supersedes": "चालू होने पर यह नियम {rules} की जगह लेता है (देखें [नियम पैक]({url}))।",
+    "type": "प्रकार",
+    "why": "यह क्यों ज़रूरी है"
+  },
+  "scope": {
+    "all": "प्रोडक्शन और टेस्ट कोड",
+    "main": "प्रोडक्शन कोड",
+    "test": "टेस्ट कोड"
+  },
+  "search": {
+    "rules": "सूची नियम फ़िल्टर भाषा प्रकार गंभीरता"
+  },
+  "severity": {
+    "blocker": "अवरोधक",
+    "critical": "गंभीर",
+    "info": "जानकारी",
+    "major": "बड़ी",
+    "minor": "छोटी"
+  },
+  "sources": {
+    "citedBy": "इनमें उद्धृत",
+    "count": "{count} नियम कुल {pages} अलग-अलग पेज उद्धृत करते हैं।",
+    "methods": "मेट्रिक और फ़ॉर्मैट के स्रोत",
+    "rules": "नियमों के स्रोत",
+    "source": "स्रोत",
+    "topic": "विषय"
+  },
+  "top": {
+    "docs": "दस्तावेज़",
+    "plugins": "प्लगइन",
+    "report": "रिपोर्ट",
+    "rules": "नियम"
+  },
+  "topic": {
+    "codeMetrics": "कोड मेट्रिक",
+    "cognitiveComplexity": "संज्ञानात्मक जटिलता",
+    "complexityBandsHalstead": "जटिलता की श्रेणियाँ, Halstead",
+    "coverageImport": "कवरेज आयात",
+    "cyclomaticComplexity": "साइक्लोमैटिक जटिलता",
+    "duplications": "दोहराव",
+    "halsteadTimeAndBugs": "Halstead समय और बग",
+    "maintainabilityIndex": "रखरखाव सूचकांक",
+    "pluginProtocol": "प्लगइन प्रोटोकॉल",
+    "qualityCharacteristics": "गुणवत्ता की विशेषताएँ",
+    "reportFormat": "रिपोर्ट फ़ॉर्मैट",
+    "sarifOutput": "SARIF आउटपुट",
+    "technicalDebt": "तकनीकी ऋण",
+    "testImport": "टेस्ट आयात",
+    "thresholds": "सीमाएँ"
+  },
+  "type": {
+    "bug": "बग",
+    "code-smell": "कोड स्मेल",
+    "security-hotspot": "सुरक्षा हॉटस्पॉट",
+    "vulnerability": "सुरक्षा कमज़ोरी"
+  },
+  "typeGroup": {
+    "bug": "विश्वसनीयता: बग",
+    "code-smell": "रखरखाव: कोड स्मेल",
+    "security-hotspot": "सुरक्षा: जाँचने योग्य हॉटस्पॉट",
+    "vulnerability": "सुरक्षा: कमज़ोरियाँ"
+  },
+  "version": {
+    "beta": "{version} (बीटा)",
+    "development": "{version} (विकास)"
+  }
+}

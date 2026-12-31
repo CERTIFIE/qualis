@@ -1,0 +1,327 @@
+{
+  "advisory": {
+    "critical": "गंभीर",
+    "high": "उच्च",
+    "low": "निम्न",
+    "malicious": "दुर्भावनापूर्ण",
+    "medium": "मध्यम",
+    "unknown": "गंभीरता अज्ञात"
+  },
+  "analysis": {
+    "diagnostics": "निदान संदेश",
+    "from": "{sources} से",
+    "languages": "भाषाएँ · कोड पंक्तियाँ",
+    "linesByLanguage": "भाषा के अनुसार कोड पंक्तियाँ",
+    "moreMessages": {
+      "one": "…और {count}",
+      "other": "…और {count}"
+    },
+    "noMessages": "कोई नहीं",
+    "notMeasured": "ऊपर के मापों में शामिल नहीं",
+    "plugins": "प्लगइन",
+    "schema": "शुरू हुआ",
+    "started": "रिपोर्ट का स्कीमा",
+    "testCode": "टेस्ट कोड"
+  },
+  "complexity": {
+    "averageIndex": "रखरखाव सूचकांक · औसत {average}",
+    "byComplexity": "जटिलता के अनुसार फ़ंक्शन",
+    "byCyclomatic": "साइक्लोमैटिक जटिलता के अनुसार फ़ंक्शन",
+    "byIndex": "रखरखाव सूचकांक के अनुसार फ़ंक्शन",
+    "cognitive": "संज्ञानात्मक",
+    "comments": "टिप्पणियाँ {density}",
+    "cyclomatic": "साइक्लोमैटिक",
+    "density": "{density} / 1k LOC · औसत {average}",
+    "high": "उच्च",
+    "low": "निम्न",
+    "lowestIndex": "सबसे कम MI",
+    "max": "एक फ़ंक्शन में अधिकतम {max}",
+    "moderate": "मध्यम",
+    "noHalstead": "Halstead डेटा नहीं",
+    "noHalsteadHint": "किसी प्लगइन ने Halstead गणना नहीं दी।",
+    "title": "आकार और जटिलता",
+    "veryHigh": "बहुत उच्च"
+  },
+  "coverage": {
+    "addReports": "विश्लेषण में <code>coverage.reports</code> (LCOV, Cobertura, OpenCover, JaCoCo, Clover या Go) या <code>--coverage</code> जोड़ें।",
+    "branch": "ब्रांच {coverage}",
+    "combined": "संयुक्त",
+    "conditions": {
+      "one": "{count} में से {covered} शर्त",
+      "other": "{count} में से {covered} शर्तें"
+    },
+    "gate": "गेट {target}",
+    "line": "पंक्तियाँ {coverage}",
+    "lines": {
+      "one": "{count} में से {covered} पंक्ति · {uncovered} कवर नहीं",
+      "other": "{count} में से {covered} पंक्तियाँ · {uncovered} कवर नहीं"
+    },
+    "newLines": "वे नई पंक्तियाँ जो कवरेज रिपोर्टों में हैं",
+    "noBranches": "ब्रांच डेटा नहीं",
+    "noData": "कवरेज डेटा नहीं",
+    "noReport": "कवरेज रिपोर्ट नहीं",
+    "noneOnNew": "नए कोड पर कवरेज नहीं",
+    "noneOnNewHint": "कवरेज रिपोर्टों में कोई नई पंक्ति नहीं है।",
+    "onNew": "नए कोड का कवरेज",
+    "parts": "पंक्ति {line} · ब्रांच {branch}",
+    "points": "{value} अंक",
+    "short": "कवरेज",
+    "spoken": "कवरेज {coverage}।",
+    "spokenTarget": "कवरेज {coverage}, क्वालिटी गेट का लक्ष्य {target}।",
+    "target": "लक्ष्य {target}",
+    "unreported": {
+      "one": "<b>{count} फ़ाइल</b> किसी कवरेज रिपोर्ट में नहीं है और कवर नहीं मानी जाती (<code>coverage.missingFiles</code>)।",
+      "other": "<b>{count} फ़ाइलें</b> किसी कवरेज रिपोर्ट में नहीं हैं और कवर नहीं मानी जातीं (<code>coverage.missingFiles</code>)।"
+    },
+    "value": "कवरेज {coverage}"
+  },
+  "debt": {
+    "above": "{rating} {limit} से ऊपर",
+    "onBands": "A से E की पट्टियों पर ऋण अनुपात {ratio}",
+    "over": {
+      "one": "{count} कोड पंक्ति पर {minutes} मिनट",
+      "other": "{count} कोड पंक्तियों पर {minutes} मिनट"
+    },
+    "ratio": "ऋण अनुपात {ratio}",
+    "spoken": "ऋण अनुपात {ratio}, रेटिंग {rating}। पट्टियाँ: {bands}।",
+    "subtitle": "कोड स्मेल सुधारने की मेहनत",
+    "upTo": "{rating} {limit} तक"
+  },
+  "dependencies": {
+    "accepted": "स्वीकृत: {reason}",
+    "acceptedUntil": "स्वीकृत: {reason} ({date} तक)",
+    "affected": "प्रभावित {versions}",
+    "checked": {
+      "one": "{count} पैकेज जाँचा गया",
+      "other": "{count} पैकेज जाँचे गए"
+    },
+    "checkedOf": "{total} में से {checked} पैकेज जाँचे गए",
+    "confirmed": {
+      "one": "{count} CVE की पुष्टि हुई",
+      "other": "{count} CVE की पुष्टि हुई"
+    },
+    "confirmedOf": "{total} में से {checked} CVE की पुष्टि हुई",
+    "disabled": "इस विश्लेषण में निर्भरताएँ नहीं जाँची गईं (<code>dependencies.enabled: false</code> या <code>--no-dependencies</code> से बंद)।",
+    "fixedIn": "इसमें ठीक",
+    "fromCache": "{count} कैश से",
+    "inFile": "<file>{path}</file> में · <link>सभी दिखाएँ</link>",
+    "known": {
+      "one": "{count} ज्ञात सुरक्षा कमज़ोरी",
+      "other": "{count} ज्ञात सुरक्षा कमज़ोरियाँ"
+    },
+    "manifestCount": {
+      "one": "{count} मैनिफ़ेस्ट",
+      "other": "{count} मैनिफ़ेस्ट"
+    },
+    "manifests": "मैनिफ़ेस्ट",
+    "merged": "CVE, GHSA और OSV id से सभी स्रोतों में मिलाया गया",
+    "noFix": "सुधार नहीं",
+    "noManifests": "कोई नहीं मिला",
+    "none": "कोई ज्ञात सुरक्षा कमज़ोरी नहीं",
+    "noneInChecked": "जितना जाँचा जा सका, उसमें कोई ज्ञात सुरक्षा कमज़ोरी नहीं",
+    "noneOf": {
+      "one": "{count} पैकेज संस्करण में कोई प्रकाशित सुरक्षा कमज़ोरी नहीं है।",
+      "other": "{count} पैकेज संस्करणों में से किसी में प्रकाशित सुरक्षा कमज़ोरी नहीं है।"
+    },
+    "notRun": "निर्भरता जाँच नहीं चली",
+    "off": "बंद",
+    "package": "पैकेज",
+    "packages": {
+      "one": "{count} पैकेज संस्करण",
+      "other": "{count} पैकेज संस्करण"
+    },
+    "read": "{manifests} से {packages}",
+    "someUnreachable": "कुछ स्रोतों तक पहुँच नहीं हो सकी: ऊपर देखें।",
+    "sources": "सुरक्षा सूचनाओं के स्रोत",
+    "sourcesColumn": "स्रोत",
+    "staleSince": "{date} के कैश किए गए उत्तर",
+    "unknownFix": "अज्ञात",
+    "unreachable": "पहुँच नहीं",
+    "vulnerability": "सुरक्षा कमज़ोरी"
+  },
+  "duplications": {
+    "allLines": "कुल पंक्तियों में दोहराई गई पंक्तियाँ",
+    "duplicated": "दोहराई गई",
+    "newLines": "दोहराए गए ब्लॉक में नई पंक्तियाँ",
+    "none": "कोई दोहराया गया ब्लॉक नहीं",
+    "off": "दोहराव की पहचान बंद है",
+    "offHint": "कॉन्फ़िगरेशन में <code>duplication.enabled</code> false है, इसलिए इस विश्लेषण ने दोहराए गए ब्लॉक नहीं खोजे। उन्हें मापने के लिए यह सेटिंग हटाएँ।",
+    "searched": {
+      "one": "{count} सोर्स फ़ाइल ({size}) में कम से कम {tokens} टोकन और {lines} पंक्तियों का कोई ब्लॉक दोहराया नहीं गया। <code>duplication.minTokens</code> कम करने पर छोटे ब्लॉक भी गिने जाते हैं।",
+      "other": "{count} सोर्स फ़ाइलों ({size}) में कम से कम {tokens} टोकन और {lines} पंक्तियों का कोई ब्लॉक दोहराया नहीं गया। <code>duplication.minTokens</code> कम करने पर छोटे ब्लॉक भी गिने जाते हैं।"
+    },
+    "searchedWithoutTests": {
+      "one": "{count} सोर्स फ़ाइल ({size}) में कम से कम {tokens} टोकन और {lines} पंक्तियों का कोई ब्लॉक दोहराया नहीं गया; {tests}। <code>duplication.minTokens</code> कम करने पर छोटे ब्लॉक भी गिने जाते हैं।",
+      "other": "{count} सोर्स फ़ाइलों ({size}) में कम से कम {tokens} टोकन और {lines} पंक्तियों का कोई ब्लॉक दोहराया नहीं गया; {tests}। <code>duplication.minTokens</code> कम करने पर छोटे ब्लॉक भी गिने जाते हैं।"
+    },
+    "testsLeftOut": {
+      "one": "{count} टेस्ट फ़ाइल की तुलना नहीं होती",
+      "other": "{count} टेस्ट फ़ाइलों की तुलना नहीं होती"
+    },
+    "value": "दोहराई गई पंक्तियाँ {density}"
+  },
+  "history": {
+    "activity": "गतिविधि",
+    "coverage": "कवरेज",
+    "debt": "तकनीकी ऋण",
+    "gateFailed": "गेट फ़ेल",
+    "gatePassed": "गेट पास",
+    "isLatest": "नवीनतम",
+    "isPast": "इतिहास",
+    "issues": "समस्याएँ",
+    "last": {
+      "one": "पिछला {count} विश्लेषण; बिंदु इसी को दिखाता है",
+      "other": "पिछले {count} विश्लेषण; बिंदु इसी को दिखाता है"
+    },
+    "loc": "कोड पंक्तियाँ",
+    "metric": "इतिहास का मेट्रिक",
+    "one": "अब तक एक विश्लेषण",
+    "oneHint": "इतिहास का चार्ट इस प्रोजेक्ट की दूसरी रिपोर्ट के साथ दिखता है। प्रोजेक्ट के फ़ोल्डर की हर <code>report.json</code> एक बिंदु है।",
+    "overTime": "समय के साथ इस प्रोजेक्ट के विश्लेषण",
+    "table": "तालिका के रूप में देखें",
+    "thisAnalysis": "यह विश्लेषण"
+  },
+  "hotspots": {
+    "metric": "हॉटस्पॉट का मेट्रिक",
+    "none": "फ़ंक्शन डेटा नहीं",
+    "noneHint": "किसी प्लगइन ने प्रति फ़ंक्शन माप नहीं दिए।",
+    "subtitle": "पहले देखने योग्य फ़ंक्शन",
+    "title": "हॉटस्पॉट"
+  },
+  "missing": {
+    "coverage.command-failed": "tests.run ने कोई कवरेज रिपोर्ट नहीं लिखी",
+    "coverage.no-match": "कोई कवरेज रिपोर्ट नहीं मिली",
+    "coverage.no-test-code": "इस प्रोजेक्ट में टेस्ट नहीं हैं",
+    "coverage.none": "कवरेज रिपोर्ट नहीं",
+    "coverage.not-configured": "कोई कवरेज रिपोर्ट सेट नहीं है",
+    "coverage.not-trusted": "टेस्ट नहीं चले: प्रोजेक्ट विश्वसनीय नहीं माना गया है",
+    "coverage.unmatched-files": "कवरेज रिपोर्टों में कोई विश्लेषित फ़ाइल नहीं है",
+    "coverageShort": "कवरेज रिपोर्ट नहीं",
+    "data": "डेटा नहीं",
+    "newCode": "इस विश्लेषण में नया कोड नहीं",
+    "tests.command-failed": "tests.run ने कोई टेस्ट रिपोर्ट नहीं लिखी",
+    "tests.no-match": "कोई टेस्ट रिपोर्ट नहीं मिली",
+    "tests.no-test-code": "इस प्रोजेक्ट में टेस्ट नहीं हैं",
+    "tests.none": "इस विश्लेषण में टेस्ट रिपोर्ट नहीं",
+    "tests.not-configured": "कोई टेस्ट रिपोर्ट सेट नहीं है",
+    "tests.not-trusted": "टेस्ट नहीं चले: प्रोजेक्ट विश्वसनीय नहीं माना गया है",
+    "tests.unmatched-files": "टेस्ट रिपोर्टों में कोई विश्लेषित फ़ाइल नहीं है",
+    "testsShort": "टेस्ट रिपोर्ट नहीं"
+  },
+  "overview": {
+    "alsoToLookAt": "यह भी देखें",
+    "bySeverity": "गंभीरता के अनुसार",
+    "byType": "प्रकार के अनुसार",
+    "changedSince": {
+      "one": "<code>{reference}</code> के बाद {count} पंक्ति बदली · मर्ज बेस <code>{revision}</code>",
+      "other": "<code>{reference}</code> के बाद {count} पंक्तियाँ बदलीं · मर्ज बेस <code>{revision}</code>"
+    },
+    "conditionsFail": {
+      "one": "{count} में से {failed} शर्त फ़ेल",
+      "other": "{count} में से {failed} शर्तें फ़ेल"
+    },
+    "hotspotsNote": "सुरक्षा हॉटस्पॉट की जाँच किसी व्यक्ति को करनी होती है; वे गिने जाते हैं पर सुरक्षा रेटिंग कम नहीं करते।",
+    "issuesBySeverity": "गंभीरता के अनुसार समस्याएँ",
+    "issuesByType": "प्रकार के अनुसार समस्याएँ",
+    "issuesEffort": {
+      "one": "{count} समस्या · अनुमानित मेहनत {effort}",
+      "other": "{count} समस्याएँ · अनुमानित मेहनत {effort}"
+    },
+    "issuesOnNew": "नए कोड की समस्याएँ",
+    "linesNotCovered": {
+      "one": "{count} पंक्ति कवर नहीं",
+      "other": "{count} पंक्तियाँ कवर नहीं"
+    },
+    "maintainability": "<smells>{smells}</smells> · ऋण अनुपात {ratio}",
+    "moreIssues": {
+      "one": "{count} और समस्या",
+      "other": "{count} और समस्याएँ"
+    },
+    "newIssues": "नई समस्याएँ",
+    "newLines": "नई पंक्तियाँ",
+    "noNewCode": "मापने के लिए नया कोड नहीं",
+    "noNewCodeBecause": "नया कोड नहीं: {reason}।",
+    "noNewCodeHint": "इस विश्लेषण में नए कोड का संदर्भ नहीं है, इसलिए तुलना के लिए कुछ नहीं है। नया कोड ब्रांच और पुल रिक्वेस्ट पर, <code>origin/HEAD</code> या <code>newCode.reference</code> के मुकाबले मापा जाता है; गेट की नए कोड वाली शर्तें <i>डेटा नहीं</i> दिखाती हैं।",
+    "noOthers": "कोई और समस्या नहीं",
+    "noOthersFound": "इस विश्लेषण में कोई और समस्या नहीं मिली।",
+    "noOthersNew": "नए कोड में कोई और समस्या नहीं है।",
+    "noReference": "नए कोड का संदर्भ नहीं: यह विश्लेषण उसके बिना चला (जैसे डिफ़ॉल्ट ब्रांच पर)।",
+    "noSeverity": "कोई नहीं",
+    "nothing": "ठीक करने को कुछ नहीं",
+    "openIssues": "समस्याएँ खोलें",
+    "othersAll": {
+      "one": "पूरे कोड में {count} समस्या जो गेट को नहीं रोकती",
+      "other": "पूरे कोड में {count} समस्याएँ जो गेट को नहीं रोकतीं"
+    },
+    "othersNew": {
+      "one": "नए कोड में {count} समस्या जो गेट को नहीं रोकती",
+      "other": "नए कोड में {count} समस्याएँ जो गेट को नहीं रोकतीं"
+    },
+    "ratingsScale": "A सबसे अच्छी, E सबसे खराब",
+    "reliability": "<bugs>{bugs}</bugs> · अधिकतम गंभीरता: {severity}",
+    "scope": "दायरा",
+    "security": "<vulnerabilities>{vulnerabilities}</vulnerabilities> · <hotspots>{hotspots}</hotspots> जाँचने के लिए",
+    "securityWarnings": {
+      "one": "<b>इस रिपॉज़िटरी के बारे में {count} सुरक्षा चेतावनी</b> <link>(सुरक्षा मॉडल)</link>",
+      "other": "<b>इस रिपॉज़िटरी के बारे में {count} सुरक्षा चेतावनियाँ</b> <link>(सुरक्षा मॉडल)</link>"
+    },
+    "showOverall": "पूरा कोड दिखाएँ",
+    "tabConditions": "शर्तें",
+    "tabFix": "ठीक करें",
+    "tabHistory": "इतिहास",
+    "tabMeasures": "माप",
+    "toLookAt": "देखने योग्य",
+    "toMeet": {
+      "one": "{count} शर्त पूरी करनी है, साथ में क्या ठीक करना है",
+      "other": "{count} शर्तें पूरी करनी हैं, हर एक के साथ क्या ठीक करना है"
+    },
+    "toPass": "क्वालिटी गेट पास करने के लिए"
+  },
+  "tests": {
+    "addReports": "Qualis आपके टेस्ट रनर की बनाई रिपोर्टें पढ़ता है। कुल संख्या, विफलताएँ और अवधि देखने के लिए <code>tests.reports</code> या <code>--tests \"**/junit.xml\"</code> जोड़ें।",
+    "allPassing": "सभी पास",
+    "byResult": "परिणाम के अनुसार टेस्ट",
+    "countPassed": {
+      "one": "{count} पास",
+      "other": "{count} पास"
+    },
+    "countSkipped": {
+      "one": "{count} छोड़ा गया",
+      "other": "{count} छोड़े गए"
+    },
+    "errors": "त्रुटियाँ",
+    "failed": "फ़ेल",
+    "failing": {
+      "one": "{count} फ़ेल",
+      "other": "{count} फ़ेल"
+    },
+    "passed": "पास",
+    "skipped": "छोड़े गए",
+    "subtitle": "JUnit XML या TRX रिपोर्टें",
+    "success": "सफलता",
+    "tests": "टेस्ट",
+    "untilThen": "तब तक <i>फ़ेल हुए टेस्ट</i> के लिए डेटा नहीं होगा।"
+  },
+  "trend": {
+    "down": "▼ −{amount} पिछले की तुलना में",
+    "first": "दिखाया गया पहला विश्लेषण",
+    "gateFailed": "क्वालिटी गेट फ़ेल",
+    "noChange": {
+      "one": "{count} विश्लेषण में कोई बदलाव नहीं",
+      "other": "{count} विश्लेषणों में कोई बदलाव नहीं"
+    },
+    "onlyOne": "अब तक केवल एक विश्लेषण: अगले यहाँ दिखेंगे।",
+    "point": "{day}: {value}",
+    "same": "±0 पिछले की तुलना में",
+    "summary": {
+      "one": "{label}: {count} विश्लेषण, {day} को {value} से {lastDay} को {last} तक। तीर कुंजियाँ हर विश्लेषण पढ़ती हैं।",
+      "other": "{label}: {count} विश्लेषण, {day} को {value} से {lastDay} को {last} तक। तीर कुंजियाँ हर विश्लेषण पढ़ती हैं।"
+    },
+    "summaryFlat": {
+      "one": "{label}: {day} से {lastDay} तक {count} विश्लेषण में {value}। तीर कुंजियाँ हर विश्लेषण पढ़ती हैं।",
+      "other": "{label}: {day} से {lastDay} तक सभी {count} विश्लेषणों में {value}। तीर कुंजियाँ हर विश्लेषण पढ़ती हैं।"
+    },
+    "summaryOfOne": "{label}: एक विश्लेषण, {day} को {value}।",
+    "up": "▲ +{amount} पिछले की तुलना में"
+  }
+}
