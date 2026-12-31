@@ -4,7 +4,12 @@ All notable changes to Qualis are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/).
 
+The versions up to 1.2.1-beta were released from an earlier repository: their
+tags and commits are not in this one.
+
 ## [Unreleased]
+
+## [2.0.0-beta.1] - 2026-12-31
 
 ### Added
 
@@ -436,3 +441,6 @@ the version from the tag, so `package.json` is not bumped.
 - First version of Qualis: CLI, core, plugin API and schema packages, the
   UI app, and the C#, Roslyn, ESLint and TypeScript plugins.
 - Release pipeline: tests, GitHub Release, GitHub Packages and Pages.
+
+[Unreleased]: https://github.com/CERTIFIE/qualis/compare/v2.0.0-beta.1...HEAD
+[2.0.0-beta.1]: https://github.com/CERTIFIE/qualis/releases/tag/v2.0.0-beta.1
