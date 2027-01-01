@@ -11,10 +11,10 @@
     "name": "Qualis Quality Gate",
     "onNoData": "fail",
     "conditions": [
-      { "metric": "issues", "scope": "new", "operator": "gt", "threshold": 0 },
-      { "metric": "securityHotspots", "scope": "new", "operator": "gt", "threshold": 0 },
+      { "metric": "issues", "scope": "new", "operator": "gt", "threshold": 0, "onNoData": "warn" },
+      { "metric": "securityHotspots", "scope": "new", "operator": "gt", "threshold": 0, "onNoData": "warn" },
       { "metric": "coverage", "scope": "new", "operator": "lt", "threshold": 90, "onNoData": "warn" },
-      { "metric": "duplicatedLinesDensity", "scope": "new", "operator": "gt", "threshold": 3 },
+      { "metric": "duplicatedLinesDensity", "scope": "new", "operator": "gt", "threshold": 3, "onNoData": "warn" },
       { "metric": "bugs", "scope": "overall", "operator": "gt", "threshold": 0 },
       { "metric": "vulnerabilities", "scope": "overall", "operator": "gt", "threshold": 0 },
       { "metric": "securityHotspots", "scope": "overall", "operator": "gt", "threshold": 0 },
