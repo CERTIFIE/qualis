@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ClassNames } from "@/lib/class-names";
 import type { EvidenceView } from "@/lib/projects/evidence-view";
 import { EvidenceSheet } from "./components/EvidenceSheet";
 import { StageBar } from "./components/StageBar";
@@ -40,9 +41,15 @@ export function EvidenceStage({ evidence }: { evidence: readonly EvidenceView[] 
       <section
         ref={stage}
         aria-label={t("evidence.overTime")}
-        className="relative grid h-[max(560px,calc(100dvh-305px))] grid-cols-[minmax(0,1fr)_auto] grid-rows-[minmax(0,1fr)_auto] overflow-hidden phone:h-[max(560px,calc(100dvh-130px))] phone:grid-cols-1 phone:grid-rows-[minmax(0,1fr)_auto_auto]"
+        className="relative -mt-6 grid h-[max(584px,calc(100dvh-281px))] grid-cols-[minmax(0,1fr)_auto] grid-rows-[minmax(0,1fr)_auto] overflow-hidden pt-6 phone:h-[max(584px,calc(100dvh-106px))] phone:grid-cols-1 phone:grid-rows-[minmax(0,1fr)_auto_auto]"
       >
-        <div className="relative mt-[176px] mr-6 phone:mx-0 phone:mt-[136px]">
+        <div
+          data-slot="evidence-pile"
+          className={ClassNames.join(
+            "relative mr-6 transition-[margin] duration-550 ease-smooth motion-reduce:transition-none phone:mx-0",
+            DepthLooks.roomFor(evidence.length - 1 - flight.place),
+          )}
+        >
           {/* The oldest first: a newer sheet covers the ones behind it. */}
           {evidence
             .map((one, i) => ({ one, i, depth: i - flight.place }))

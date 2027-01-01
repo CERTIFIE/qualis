@@ -144,4 +144,20 @@ describe("the stage of the evidence", () => {
     expect(document.querySelectorAll("iframe")).toHaveLength(4);
     expect(document.querySelectorAll("[data-slot=evidence][inert]")).toHaveLength(1);
   });
+
+  it("leaves above the one in front only the room of those behind it", () => {
+    isStill = true;
+    const { container, rerender } = render(<EvidenceStage evidence={EVIDENCE} />);
+    const room = () => container.querySelector("[data-slot=evidence-pile]")?.className;
+
+    expect(room()).toContain("mt-[175px]");
+    fireEvent.click(button("19 Nov 2026"));
+    expect(room()).toMatch(/\bmt-2\b/);
+
+    fireEvent.click(button("20 Nov 2026"));
+    expect(room()).toContain("mt-[52px]");
+
+    rerender(<EvidenceStage key="one" evidence={EVIDENCE.slice(0, 1)} />);
+    expect(room()).toMatch(/\bmt-2\b/);
+  });
 });
