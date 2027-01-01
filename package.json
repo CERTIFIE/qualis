@@ -16,7 +16,7 @@
     "test:coverage": "pnpm run build && vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml && node scripts/split-reports.mjs",
     "test:dotnet": "node -e \"require('node:fs').rmSync('plugins/roslyn/dotnet/TestResults',{recursive:true,force:true})\" && cd plugins/roslyn/dotnet && dotnet test --solution Qualis.Roslyn.slnx --coverlet --coverlet-output-format opencover --results-directory TestResults",
     "test:watch": "vitest",
-    "typecheck": "tsc -b --pretty && tsc -p test/tsconfig.json && tsc -p docs/tsconfig.json && tsc -p packages/schema/test && tsc -p packages/schema/scripts && tsc -p packages/i18n/test && tsc -p packages/plugin-api/test && tsc -p packages/cli/test && tsc -p plugins/typescript/test && tsc -p plugins/ruby/test && tsc -p plugins/eslint/test && tsc -p plugins/roslyn/test",
+    "typecheck": "tsc -b --pretty && tsc -p test/tsconfig.json && tsc -p docs/tsconfig.json && tsc -p packages/schema/test && tsc -p packages/schema/scripts && tsc -p packages/i18n/test && tsc -p packages/plugin-api/test && tsc -p packages/cli/test && tsc -p plugins/typescript/test && tsc -p plugins/ruby/test && tsc -p plugins/eslint/test && tsc -p plugins/roslyn/test && tsc -p plugins/rubocop/test && tsc -p plugins/brakeman/test",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt \"**/*.{ts,tsx,mjs,js}\"",

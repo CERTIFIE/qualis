@@ -1,7 +1,7 @@
 ---
 title: Modelo de seguridad
 description: Qué ejecuta y lee Qualis cuando analiza un repositorio, y cómo analizar código en el que no confías.
-source: 68bc20193496dd7a
+source: 3cd752280757bee3
 ---
 Qualis lee un repositorio para medirlo. Leerlo no debe dar al repositorio el control de la máquina, porque lo habitual es que no puedas confiar en él: una pull request desde un fork, un proyecto descargado para evaluarlo, una dependencia que auditas. Esta página explica qué hace Qualis de forma predeterminada y qué permites con `--trust`.
 
@@ -18,6 +18,8 @@ Cinco cosas de un repositorio son código que Qualis podría ejecutar:
 | La compilación de un proyecto .NET, para las reglas de Roslyn | `Directory.Build.props`/`.targets`, targets y funciones de propiedad del `.csproj`, fuentes de `nuget.config` y los archivos de compilación de sus paquetes, generadores de código fuente | El paquete de reglas de Roslyn no se inicia: ejecutaría `dotnet restore` y cargaría los proyectos con MSBuild, que ejecuta todo lo anterior. En su lugar se ejecutan las reglas sintácticas de C#, y una advertencia lo indica. | `dotnet restore` y MSBuild cargan los proyectos, y las reglas de Roslyn se ejecutan. |
 
 Los plugins incluidos y cualquier plugin instalado junto a la CLI no necesitan confianza para cargarse, pero un plugin incluido que tendría que compilar el proyecto (Roslyn) solo lo compila cuando el proyecto es de confianza. Un plugin sabe si el proyecto es de confianza cuando se crea (`PluginFactoryContext.trustProject` en `@qualis/plugin-api`), y en caso contrario no debe ejecutar el código del proyecto.
+
+RuboCop y Brakeman, que ejecutan los paquetes para Ruby, solo leen el código del proyecto y no necesitan confianza: se ejecutan fuera de él, sin sus `.rubocop.yml` y `config/brakeman.yml`, que pueden nombrar código que cargar.
 
 Puedes confiar en un proyecto de tres maneras:
 

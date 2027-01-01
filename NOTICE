@@ -31,5 +31,8 @@ Bundled third-party components keep their own licenses:
 - Roslyn (Microsoft.CodeAnalysis.*) and Microsoft.CodeAnalysis.NetAnalyzers (MIT) - used by
   @qualis/plugin-roslyn; rule titles and descriptions come from the analyzers' metadata, and their
   translations in docs/rules (all languages but Hindi) from the analyzers' localized resources
+- RuboCop, rubocop-rails and rubocop-performance (MIT, Copyright (c) Bozhidar Batsov and
+  contributors) - the names and descriptions of their cops, in @qualis/plugin-rubocop/cops.json; the
+  tools themselves are not included
 - Lucide (ISC) - icons of the web UI and the documentation site
 - Tabler Icons (MIT) - the Qualis logo is drawn after its "shield-check" icon

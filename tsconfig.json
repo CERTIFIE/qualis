@@ -32,6 +32,12 @@
       "path": "plugins/roslyn"
     },
     {
+      "path": "plugins/rubocop"
+    },
+    {
+      "path": "plugins/brakeman"
+    },
+    {
       "path": "tsconfig.scripts.json"
     }
   ]

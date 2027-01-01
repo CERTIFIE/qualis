@@ -69,6 +69,8 @@
     "csharp": "tree-sitter の C# 文法で C# を解析します（構文のみ、セマンティックモデルなし）。",
     "eslint": "ESLint と typescript-eslint の推奨ルールを実行します（strict ルールも利用できますが、既定では無効です）。",
     "ruby": "tree-sitter の Ruby 文法で Ruby と ERB テンプレートを解析し、Ruby on Rails 向けのルールも備えます（構文のみ、Ruby は不要）。",
+    "rubocop": "マシンにインストールされた RuboCop を、エラー、セキュリティ、Ruby on Rails、パフォーマンスに関するチェックで実行します。",
+    "brakeman": "マシンにインストールされた Brakeman を実行します。Brakeman は、リクエストのデータを Ruby on Rails アプリケーション全体で追跡します。",
     "roslyn": "コンパイル済みプロジェクトのセマンティック情報を使って、Microsoft の .NET コード分析ルール（CA）を実行します。",
     "typescript": "TypeScript コンパイラー API で TypeScript と JavaScript を解析します（構文と型情報）。",
     "sensitive-data": "git が無視しないファイルから、言語を問わずシークレットと個人データを探します。"

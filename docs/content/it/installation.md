@@ -1,7 +1,7 @@
 ---
 title: Installare la CLI
 description: Installa il comando qualis da npm, globalmente o come dipendenza di sviluppo di un progetto.
-source: d4aefe2fbff76bb1
+source: 8a214903d49db179
 ---
 ## Requisiti
 
@@ -87,4 +87,6 @@ La CLI dipende da tutti i pacchetti qui sotto, quindi installandola si installan
 | [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Plugin per Ruby, ERB e Ruby on Rails (tree-sitter, Ruby non serve). |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | Pacchetto di regole: regole consigliate di ESLint e typescript-eslint. |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | Pacchetto di regole: regole di analisi del codice Microsoft .NET (CA), eseguite da un programma di supporto .NET. |
+| [`@qualis/plugin-rubocop`]({{tree-url}}/plugins/rubocop) | `{{npm-scope}}/qualis-plugin-rubocop` | Pacchetto di regole: i controlli di RuboCop, eseguiti dal RuboCop installato. |
+| [`@qualis/plugin-brakeman`]({{tree-url}}/plugins/brakeman) | `{{npm-scope}}/qualis-plugin-brakeman` | Pacchetto di regole: i controlli di sicurezza di Brakeman per Ruby on Rails, eseguiti dal Brakeman installato. Non attivo in modo predefinito. |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html) con il comando `qualis-ui`, e come immagine container. Non è una dipendenza della CLI: va installata a parte. |

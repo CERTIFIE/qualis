@@ -1,7 +1,7 @@
 ---
 title: プラグインを書く
 description: Qualis のプラグインを、JavaScript モジュールとして、または任意の言語のプログラムとして書くために必要なものと手順、そしてプロトコルの全体。
-source: 4e6a5cb89027d965
+source: 3777be7e2f2324a3
 ---
 プラグインは、対応する言語とルールを宣言し、ファイルごとに指摘（言語プラグインなら測定値も）を返します。それ以外（重複の検出、カバレッジ、テスト、新しいコード、評価、品質ゲート、レポート）はすべてコアが行うので、プラグインは小さいままです。
 
@@ -34,7 +34,7 @@ source: 4e6a5cb89027d965
 | 種別 | ファイルの受け持ち | 返すもの | 例 |
 |---|---|---|---|
 | `language`（既定） | あり：自身の拡張子を持つファイル | 指摘と測定値 | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`、`@qualis/plugin-ruby` |
-| `rule-pack` | なし：記載した言語のファイルを受け取ります。ファイルは言語プラグインが受け持ちます | 指摘のみ | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
+| `rule-pack` | なし：記載した言語のファイルを受け取ります。ファイルは言語プラグインが受け持ちます | 指摘のみ | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn`, `@qualis/plugin-rubocop`, `@qualis/plugin-brakeman` |
 
 ルールパックは、メトリクスを実装し直すことなく、既存のアナライザー（ESLint、Roslyn、Semgrep、チーム独自の検査）を組み込みます。ルールは `supersedes: ["other-plugin:rule"]` を宣言できます。そのルールが有効で、パックの準備が成功しているあいだ、置き換えられたルールは実行されないので、同じ問題が二重に報告されることはありません。パックが `prepare` で例外を投げた場合（たとえばプロジェクトがビルドできないとき）、そのルールは警告を出して飛ばされ、置き換えられたルールは通常どおり実行されます。
 
@@ -130,6 +130,8 @@ export default () => ({ command: "dotnet", args: [fileURLToPath(new URL("./bin/M
 ```
 
 `@qualis/plugin-roslyn` はこの仕組みで動きます。モジュールは .NET 10 がインストールされているかを確認し、.NET の補助プログラムのコマンドを返すか、実行できない理由を `prepare` で説明する代替のルールパックを返します。
+
+`@qualis/plugin-rubocop` と `@qualis/plugin-brakeman` は Qualis のプロセス内にとどまり、`@qualis/plugin-api` の `runTool` を使って、`prepare` でマシンのプログラムを実行します。プログラムは `PATH` のフォルダーだけから探し、プラグインのフォルダーで実行します。分析対象プロジェクトの中では、読み込むコードを指定する設定をプログラムが読むおそれがあるためです。
 
 > [!TIP]
 > [チュートリアル：任意の言語のプラグイン](process-plugin-tutorial.html)では、完全なプロセスプラグインを Python で、メッセージを 1 つずつ追いながら作ります。Roslyn ルールパック（`plugins/roslyn/dotnet`）は C# で書かれた、より大きな例です。`@qualis/plugin-api` の `runStdioPlugin()` を使うと、どの JavaScript プラグインも同じプロトコルで提供できます。

@@ -12,6 +12,7 @@ export class ConfigDefaults {
     "@qualis/plugin-ruby",
     "@qualis/plugin-eslint",
     "@qualis/plugin-roslyn",
+    "@qualis/plugin-rubocop",
   ];
 
   /**
