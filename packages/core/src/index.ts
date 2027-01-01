@@ -2,6 +2,7 @@ export type { AnalyzeOptions, ProgressEvent } from "./analyze-options.js";
 export { Analyzer } from "./analyzer.js";
 export { ReportFingerprint } from "./report-fingerprint.js";
 export { ProjectBoundary } from "./project-boundary.js";
+export { AnalysisInputs, ProjectFiles, ReusableReport } from "./reuse/index.js";
 export { ReportWriter } from "./report-writer.js";
 export {
   ConfigDefaults,

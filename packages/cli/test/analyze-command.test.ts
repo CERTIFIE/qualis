@@ -182,7 +182,7 @@ describe("qualis analyze on a terminal", () => {
     expect(asked.out).toContain("Run it? [y/N] ");
     expect(asked.err).toContain("\r\u001b[K$ echo ran-the-tests (tests.run 1/1)\n");
 
-    const again = await runOnTerminal(["analyze", dir], []);
+    const again = await runOnTerminal(["analyze", dir, "--force"], []);
 
     expect(again.out).not.toContain("Run it?");
     expect(again.err).toContain("Trusted: remembered answer (qualis trust revoke forgets it).\n");

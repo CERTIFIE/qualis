@@ -1,7 +1,7 @@
 ---
 title: Befehlszeile
 description: Befehle und Optionen der qualis-CLI.
-source: 375f946a77c15dff
+source: 8c6f00d8a4f47b4e
 ---
 `qualis --help` zeigt eine Übersicht der Befehle, `qualis --version` die installierte Version. [Ein Repository analysieren](usage.html) zeigt die Befehle an einem Projekt.
 
@@ -14,6 +14,14 @@ qualis analyze [dir] [options]
 Analysiert das Projekt in `dir` (Standard: der aktuelle Ordner), schreibt die Berichte und wertet das Quality Gate aus.
 
 Die Ergebnisse gehen immer in den Ordner `.qualis/` des Projekts (oder nach `--output`): `report.json` ist die neueste Analyse, und `history/` enthält eine Kopie mit Zeitstempel jeder neueren Analyse, die neueste eingeschlossen. Diesen Ordner importiert die [Qualis UI](web-ui.html). Lass `.qualis/` in der `.gitignore` des Projekts stehen: `qualis init` trägt es ein.
+
+Hat sich seit der letzten Analyse nichts geändert, wiederholt `analyze` sie nicht: Es weist darauf hin, zeigt das Ergebnis erneut an und endet mit dessen Exit-Code, ohne die Tests auszuführen. Hat die letzte Analyse das Quality Gate nicht bestanden, besteht sie es auch jetzt nicht. Nichts hat sich geändert, wenn Folgendes gleich ist: die Dateien des Repositorys (außerhalb von git: des Ordners), der Commit und die Referenz für neuen Code, die Konfiguration und die Optionen, die Berichte zu Abdeckung, Tests und Lintern, die installierten Pakete, Qualis und seine Plugins. Trotzdem wird neu analysiert, wenn:
+
+- `--force` es verlangt, zum Beispiel weil die Tests von etwas außerhalb des Repositorys abhängen;
+- die Analyse in der CI läuft;
+- die letzte Analyse Fehler hatte, etwa einen fehlgeschlagenen Testbefehl oder eine Schwachstellendatenbank, die nicht geantwortet hat;
+- die Abhängigkeiten vor mehr als [`dependencies.cacheHours`](dependencies.html) Stunden geprüft wurden;
+- der Bericht geändert wurde oder von einem anderen Rechner stammt: Qualis merkt sich die eigenen Analysen in `~/.config/qualis/analyses/`, außerhalb des Repositorys.
 
 Enthält `dir` mehrere Projekte (Workspaces, mehrere `.csproj`) und sagt die Konfiguration nicht, wie der Ordner zu analysieren ist, fragt `analyze` im Terminal und endet in der CI mit 2: siehe [Mehrere Projekte in einem Ordner](several-projects.html). Als Solution analysiert erhält jedes Projekt sein eigenes `.qualis/` und das Stammverzeichnis `.qualis/solution.json`.
 
@@ -35,6 +43,7 @@ Enthält `dir` mehrere Projekte (Workspaces, mehrere `.csproj`) und sagt die Kon
 | `--include-sources` | Dateiinhalte in den Bericht einbetten (nur für Anzeigen ohne Zugriff auf den Projektordner nötig). |
 | `--no-dependencies` | Die Abhängigkeiten nicht auf bekannte Schwachstellen prüfen. |
 | `--offline` | Die Abhängigkeiten nur mit dem Cache der Sicherheitshinweise prüfen, ohne Netzwerkanfragen. |
+| `--force` | Erneut analysieren, auch wenn sich seit der letzten Analyse nichts geändert hat. |
 | `--history <n>` | In `<output>/history` aufbewahrte Analysen, die neueste eingeschlossen (Standard: `output.history`, 20); `0` schaltet den Verlauf aus. |
 | `--issues` | Vor der Zusammenfassung jeden Befund ausgeben, einen je Zeile. |
 | `--no-fail` | Auch bei nicht bestandenem Gate mit 0 enden. |

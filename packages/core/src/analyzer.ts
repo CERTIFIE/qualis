@@ -69,7 +69,7 @@ export class Analyzer {
   }
 
   /** The configuration with the caller's overrides applied, and the `tests.run` commands of the configuration file. */
-  private static resolveConfiguration(options: AnalyzeOptions): { config: ResolvedConfig; configCommands: string[] } {
+  static resolveConfiguration(options: AnalyzeOptions): { config: ResolvedConfig; configCommands: string[] } {
     const config = ConfigResolver.load(options.baseDir, options.configFile, {
       ...(options.parentConfig !== undefined && { parent: options.parentConfig }),
     });

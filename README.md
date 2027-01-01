@@ -67,6 +67,8 @@ qualis evidence   # writes a compliance evidence document (HTML and PDF) from th
 
 Keep `.qualis/` in your `.gitignore` (`qualis init` adds it). The command exits with `0` when the quality gate passes, `1` when it fails and `2` on errors, so it can stop a CI build.
 
+When nothing has changed since the latest analysis, `qualis analyze` says so and shows its result again instead of repeating it; `--force` analyzes anyway, and in CI every run is a new analysis. More: [Command line](https://certifie.github.io/qualis/cli.html)
+
 `qualis result`, `qualis validate` and `qualis evidence` take an optional report file or folder (default: the current folder). In a folder they use `report.json`, or else the one in the output folder (`output.dir` of `qualis.config.json`, default `.qualis`).
 
 **Monorepos and .NET solutions.** When the folder contains several projects (workspaces, several `.csproj`), `qualis analyze` asks once whether to analyse it as one project or as a solution with one report per project, and saves the answer in `qualis.config.json`. As a solution, each project gets its own `.qualis/` (coverage and test reports are looked up in each project's folder) and the root gets `.qualis/solution.json`. In CI, without a saved choice, it exits with `2`; `--as project|solution` and `--projects "packages/*"` decide on the command line. More: [Several projects in one folder](https://certifie.github.io/qualis/several-projects.html).

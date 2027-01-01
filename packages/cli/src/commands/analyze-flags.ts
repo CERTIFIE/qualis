@@ -25,6 +25,7 @@ export class AnalyzeFlags {
         "include-sources": { type: "boolean" },
         "no-dependencies": { type: "boolean" },
         offline: { type: "boolean" },
+        force: { type: "boolean" },
         history: { type: "string" },
         issues: { type: "boolean" },
         "no-fail": { type: "boolean" },

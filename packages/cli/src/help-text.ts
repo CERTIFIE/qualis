@@ -40,6 +40,9 @@ Options for analyze:
       --include-sources      Embed file contents in the report (for viewers)
       --no-dependencies      Do not check the dependencies for known vulnerabilities
       --offline              Check the dependencies with the advisory cache only (no network)
+      --force                Analyse again even when nothing has changed since the
+                             latest analysis, whose result is otherwise shown
+                             (never in CI, where every run is an analysis)
       --history <n>          Analyses kept in <output>/history (default: 20, 0 = off)
       --issues               Print every issue
       --no-fail              Exit with 0 even when the quality gate fails

@@ -1,7 +1,7 @@
 ---
 title: 命令行
 description: qualis CLI 的命令和选项。
-source: 375f946a77c15dff
+source: 8c6f00d8a4f47b4e
 ---
 运行 `qualis --help` 可查看命令摘要，运行 `qualis --version` 可查看已安装的版本。[分析仓库](usage.html)展示了这些命令在项目上的实际使用。
 
@@ -14,6 +14,14 @@ qualis analyze [dir] [options]
 分析 `dir`（默认：当前目录）中的项目，写出报告并评估质量门禁。
 
 结果始终写入项目的 `.qualis/` 文件夹（或 `--output`）：`report.json` 是最新的分析，`history/` 保存每次近期分析带时间戳的副本，包括最新的一次。[Qualis UI](web-ui.html) 导入的就是这个文件夹。请将 `.qualis/` 保留在项目的 `.gitignore` 中：`qualis init` 会添加它。
+
+如果自最近一次分析以来没有任何变化，`analyze` 不会重复分析：它会说明这一点，再次显示上次的结果，并以相同的退出码结束，不运行测试。如果最近一次分析没有通过质量门禁，这次同样不会通过。没有变化是指以下内容都相同：仓库中的文件（不在 git 中时为文件夹中的文件）、提交和新代码的参照、配置和选项、覆盖率、测试和 linter 的报告、已安装的包、Qualis 及其插件。以下情况仍会重新分析：
+
+- 使用了 `--force`，例如测试依赖仓库之外的内容；
+- 在 CI 中运行；
+- 最近一次分析出现过错误，例如测试命令失败，或漏洞数据库没有响应；
+- 依赖项的检查已超过 [`dependencies.cacheHours`](dependencies.html) 小时；
+- 报告被修改过，或来自另一台计算机：Qualis 把自己做过的分析记录在仓库之外的 `~/.config/qualis/analyses/` 中。
 
 当 `dir` 包含多个项目（工作区、多个 `.csproj`）而配置没有说明如何分析时，`analyze` 会在终端中询问，在 CI 中则以 2 退出：请参阅[一个文件夹中的多个项目](several-projects.html)。作为解决方案分析时，每个项目有自己的 `.qualis/`，根目录则得到 `.qualis/solution.json`。
 
@@ -35,6 +43,7 @@ qualis analyze [dir] [options]
 | `--include-sources` | 将文件内容嵌入报告（仅供无法访问项目文件夹的查看器使用）。 |
 | `--no-dependencies` | 不检查依赖是否存在已知漏洞。 |
 | `--offline` | 只用公告缓存检查依赖，不发出网络请求。 |
+| `--force` | 即使自最近一次分析以来没有任何变化，也重新分析。 |
 | `--history <n>` | `<output>/history` 中保留的分析数量，包括最新的一次（默认：`output.history`，20）；`0` 会关闭历史。 |
 | `--issues` | 在摘要之前输出所有问题，每行一个。 |
 | `--no-fail` | 即使门禁不通过也以 0 退出。 |

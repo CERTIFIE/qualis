@@ -1,7 +1,7 @@
 ---
 title: Línea de comandos
 description: Comandos y opciones de la CLI qualis.
-source: 375f946a77c15dff
+source: 8c6f00d8a4f47b4e
 ---
 Ejecuta `qualis --help` para ver un resumen de los comandos y `qualis --version` para la versión instalada. [Analizar un repositorio](usage.html) muestra los comandos en acción sobre un proyecto.
 
@@ -14,6 +14,14 @@ qualis analyze [dir] [options]
 Analiza el proyecto de `dir` (predeterminado: la carpeta actual), escribe los informes y evalúa el quality gate.
 
 Los resultados van siempre a la carpeta `.qualis/` del proyecto (o a `--output`): `report.json` es el último análisis y `history/` guarda una copia con fecha y hora de cada análisis reciente, incluido el último. Esta carpeta es la que importa [Qualis UI](web-ui.html). Mantén `.qualis/` en el `.gitignore` del proyecto: `qualis init` lo añade.
+
+Cuando nada ha cambiado desde el último análisis, `analyze` no lo repite: lo indica, muestra de nuevo ese resultado y termina con su código, sin ejecutar las pruebas. Si el último análisis no superó el quality gate, tampoco lo supera ahora. Nada ha cambiado cuando son iguales: los archivos del repositorio (de la carpeta, fuera de git), el commit y la referencia del código nuevo, la configuración y las opciones, los informes de cobertura, de pruebas y de linters, los paquetes instalados, Qualis y sus plugins. El análisis se hace de todos modos cuando:
+
+- lo pide `--force`, por ejemplo porque las pruebas dependen de algo externo al repositorio;
+- se ejecuta en la CI;
+- el último tuvo errores, como un comando de pruebas que falló o una base de datos de vulnerabilidades que no respondió;
+- las dependencias se comprobaron hace más de [`dependencies.cacheHours`](dependencies.html) horas;
+- el informe se modificó o viene de otro equipo: Qualis recuerda sus propios análisis en `~/.config/qualis/analyses/`, fuera del repositorio.
 
 Cuando `dir` contiene varios proyectos (workspaces, varios `.csproj`) y la configuración no dice cómo analizarla, `analyze` lo pregunta en un terminal y termina con 2 en la CI: consulta [Varios proyectos en una carpeta](several-projects.html). Si se analiza como solución, cada proyecto recibe su propio `.qualis/` y la raíz recibe `.qualis/solution.json`.
 
@@ -35,6 +43,7 @@ Cuando `dir` contiene varios proyectos (workspaces, varios `.csproj`) y la confi
 | `--include-sources` | Incluye el contenido de los archivos en el informe (solo hace falta para visores sin acceso a la carpeta del proyecto). |
 | `--no-dependencies` | No comprueba si las dependencias tienen vulnerabilidades conocidas. |
 | `--offline` | Comprueba las dependencias solo con la caché de avisos, sin peticiones de red. |
+| `--force` | Repite el análisis aunque nada haya cambiado desde el último. |
 | `--history <n>` | Análisis que se conservan en `<output>/history`, incluido el último (predeterminado: `output.history`, 20); `0` desactiva el historial. |
 | `--issues` | Muestra todas las incidencias, una por línea, antes del resumen. |
 | `--no-fail` | Termina con 0 aunque falle el gate. |

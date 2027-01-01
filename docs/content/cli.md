@@ -14,6 +14,14 @@ Analyzes the project in `dir` (default: the current directory), writes the repor
 
 The results always go to the project's `.qualis/` folder (or `--output`): `report.json` is the latest analysis and `history/` keeps a timestamped copy of each recent analysis, the latest included. This folder is what the [Qualis UI](web-ui.html) imports. Keep `.qualis/` in the project's `.gitignore`: `qualis init` adds it.
 
+When nothing has changed since the latest analysis, `analyze` does not repeat it: it says so, prints that result again and exits with its code, without running the tests. A latest analysis that failed the quality gate fails it again. Nothing has changed when these are the same: the files of the repository (of the folder, outside git), the commit and the new code reference, the configuration and the options, the coverage, test and linter reports, the installed packages, Qualis and its plugins. A new analysis is made anyway when:
+
+- `--force` asks for it, for example because the tests depend on something outside the repository;
+- it runs in CI;
+- the latest one had errors, such as a test command that failed or an advisory database that did not answer;
+- the dependencies were checked more than [`dependencies.cacheHours`](dependencies.html) hours ago;
+- the report was changed, or comes from another machine: Qualis remembers its own analyses in `~/.config/qualis/analyses/`, outside the repository.
+
 When `dir` contains several projects (workspaces, several `.csproj`) and the configuration does not say how to analyse it, `analyze` asks in a terminal and exits with 2 in CI: see [Several projects in one folder](several-projects.html). Analysed as a solution, each project gets its own `.qualis/` and the root gets `.qualis/solution.json`.
 
 | Option | Meaning |
@@ -34,6 +42,7 @@ When `dir` contains several projects (workspaces, several `.csproj`) and the con
 | `--include-sources` | Embed file contents in the report (only needed for viewers without access to the project folder). |
 | `--no-dependencies` | Do not check the dependencies for known vulnerabilities. |
 | `--offline` | Check the dependencies with the advisory cache only, without network requests. |
+| `--force` | Analyze again even when nothing has changed since the latest analysis. |
 | `--history <n>` | Analyses kept in `<output>/history`, the latest included (default: `output.history`, 20); `0` disables the history. |
 | `--issues` | Print every issue, one per line, before the summary. |
 | `--no-fail` | Exit with 0 even when the gate fails. |

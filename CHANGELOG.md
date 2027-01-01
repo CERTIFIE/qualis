@@ -40,6 +40,11 @@ tags and commits are not in this one.
 
 ### Changed
 
+- `qualis analyze` does not repeat an analysis when nothing has changed since
+  the latest one: not the code, the commit, the configuration, the options, the
+  reports, the installed packages, nor Qualis and its plugins. It says so and
+  shows that result again, with the same exit code and without running the
+  tests. `--force` analyses anyway; in CI every run is a new analysis.
 - With the Read theme, the card of a solution is a folder, and its projects are
   the sheets inside: they keep their place when one is chosen, and the label of
   the folder goes back to the whole solution. With more projects than sheets,
