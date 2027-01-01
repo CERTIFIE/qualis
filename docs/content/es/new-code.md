@@ -1,7 +1,7 @@
 ---
 title: Código nuevo
 description: Cómo decide Qualis qué líneas son nuevas y qué mide en ellas.
-source: 428668effc5ee384
+source: 75193f25309c753a
 ---
 El código nuevo es toda línea **añadida o modificada** desde la referencia, incluidos los cambios sin commit del árbol de trabajo. Los archivos que git aún no sigue son nuevos por completo. Las líneas eliminadas no son código nuevo.
 
@@ -9,7 +9,7 @@ El código nuevo es toda línea **añadida o modificada** desde la referencia, i
 
 | `newCode.reference` | Comportamiento |
 |---|---|
-| `"auto"` (predeterminado) | En una pull request, la rama de destino según las variables de la CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Si no, la rama predeterminada: `origin/HEAD`, luego `origin/main`, `origin/master`, `main`, `master`. En la propia rama predeterminada no hay código nuevo. |
+| `"auto"` (predeterminado) | En una pull request, la rama de destino según las variables de la CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Si no, la rama predeterminada: `origin/HEAD`, luego `origin/main`, `origin/master`, `main`, `master`. Si `origin/HEAD` no comparte ningún commit con `HEAD`, como tras reescribir el historial, vale la primera de las otras que comparta uno. En la propia rama predeterminada no hay código nuevo. |
 | `"origin/main"`, una etiqueta o un commit | Compara con esta referencia. Si no existe, el análisis falla con código de salida 2. |
 | `null` | Desactiva la detección de código nuevo. |
 

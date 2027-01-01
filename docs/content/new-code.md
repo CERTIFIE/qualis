@@ -8,7 +8,7 @@ New code is every line **added or changed** since the reference, including uncom
 
 | `newCode.reference` | Behaviour |
 |---|---|
-| `"auto"` (default) | On a pull request, the target branch from the CI variables (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Otherwise the default branch: `origin/HEAD`, then `origin/main`, `origin/master`, `main`, `master`. On the default branch itself there is no new code. |
+| `"auto"` (default) | On a pull request, the target branch from the CI variables (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Otherwise the default branch: `origin/HEAD`, then `origin/main`, `origin/master`, `main`, `master`. An `origin/HEAD` that shares no commit with `HEAD`, as after the history was rewritten, gives way to the first of the others that shares one. On the default branch itself there is no new code. |
 | `"origin/main"`, a tag or a commit | Compare with this reference. If it does not exist, the analysis fails with exit code 2. |
 | `null` | Disable new-code detection. |
 

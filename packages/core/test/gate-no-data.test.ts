@@ -250,6 +250,50 @@ describe("new-code detection in CI checkouts", () => {
     expect(detection.status !== "detected" && detection.message).toMatch(/no common commit.*shallow/);
   });
 
+  describe("with an origin/HEAD that shares no commit, as after a rewritten history", () => {
+    const withOldHead = (name: string, branch: string) => {
+      const dir = clone(name, "--branch", branch);
+
+      git(dir, "checkout", "-q", "--orphan", "old");
+      git(dir, "commit", "-q", "-m", "old history");
+      git(dir, "update-ref", "refs/remotes/origin/old", "HEAD");
+      git(dir, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/old");
+      git(dir, "checkout", "-q", branch);
+      git(dir, "branch", "-q", "-D", "old");
+
+      return dir;
+    };
+
+    it("compares with main", async () => {
+      const dir = withOldHead("old-head-feature", "feature");
+      const detection = await withEnv(NO_CI, () => detectNewCode(dir, "auto"));
+
+      expect(detection).toMatchObject({ status: "detected", baseline: { reference: "origin/main" } });
+    });
+
+    it("has no new code on main itself", async () => {
+      const dir = withOldHead("old-head-main", "main");
+      const detection = await withEnv(NO_CI, () => detectNewCode(dir, "auto"));
+
+      expect(detection).toEqual({
+        status: "reference-branch",
+        message: "HEAD is the reference branch origin/main: there is no new code",
+      });
+    });
+
+    it("says that there is no common commit when no usual branch has one", async () => {
+      const dir = withOldHead("old-head-alone", "feature");
+
+      git(dir, "update-ref", "-d", "refs/remotes/origin/main");
+      const detection = await withEnv(NO_CI, () => detectNewCode(dir, "auto"));
+
+      expect(detection).toMatchObject({
+        status: "unavailable",
+        message: "HEAD and origin/old have no common commit in the clone",
+      });
+    });
+  });
+
   it("warns in the report and keeps the gate visible; --strict (onNoData: fail) fails it", async () => {
     const dir = clone("shallow-analyze", "--depth", "1", "--branch", "feature");
 

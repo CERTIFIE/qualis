@@ -112,7 +112,7 @@ export class NewCodeDetector {
 
   /** The commit HEAD shares with the reference. */
   private async baseline(ref: string): Promise<NewCodeDetection> {
-    const base = await GitCommand.tryRun(this.cwd, ["merge-base", "HEAD", ref]);
+    const base = await this.mergeBase(ref);
 
     if (!base) {
       return {
@@ -144,16 +144,41 @@ export class NewCodeDetector {
 
     const originHead = await GitCommand.tryRun(this.cwd, ["symbolic-ref", "--quiet", "refs/remotes/origin/HEAD"]);
 
-    if (originHead) {
-      return { ref: originHead.replace(/^refs\/remotes\//, ""), source: "origin/HEAD" };
+    if (!originHead) {
+      return (
+        (await this.guess((candidate) => GitRepository.refExists(this.cwd, candidate))) ?? {
+          ref: null,
+          problem: "no default branch was found (origin/HEAD, main or master)",
+        }
+      );
     }
 
+    const ref = originHead.replace(/^refs\/remotes\//, "");
+
+    // git sets origin/HEAD when it clones and seldom updates it: it can name a branch that is no longer the default one,
+    // or an old history. In a shallow clone a missing common commit says nothing.
+    const isStale = !this.shallow && !(await this.sharesHistory(ref));
+    const other = isStale ? await this.guess((candidate) => this.sharesHistory(candidate)) : null;
+
+    return other ?? { ref, source: "origin/HEAD" };
+  }
+
+  /** The first of the usual names of a default branch that is suitable; null when none is. */
+  private async guess(isSuitable: (ref: string) => Promise<boolean>): Promise<DefaultReference | null> {
     for (const candidate of ["origin/main", "origin/master", "main", "master"]) {
-      if (await GitRepository.refExists(this.cwd, candidate)) {
+      if (await isSuitable(candidate)) {
         return { ref: candidate, source: "guess" };
       }
     }
 
-    return { ref: null, problem: "no default branch was found (origin/HEAD, main or master)" };
+    return null;
+  }
+
+  private async sharesHistory(ref: string): Promise<boolean> {
+    return (await this.mergeBase(ref)) !== null;
+  }
+
+  private async mergeBase(ref: string): Promise<string | null> {
+    return await GitCommand.tryRun(this.cwd, ["merge-base", "HEAD", ref]);
   }
 }

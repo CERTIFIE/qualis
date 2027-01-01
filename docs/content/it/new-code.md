@@ -1,7 +1,7 @@
 ---
 title: Codice nuovo
 description: Come Qualis decide quali linee sono nuove e che cosa misura su di esse.
-source: 428668effc5ee384
+source: 75193f25309c753a
 ---
 Il codice nuovo è ogni linea **aggiunta o modificata** rispetto al riferimento, comprese le modifiche non ancora in un commit nella cartella di lavoro. I file non ancora tracciati da git sono nuovi per intero. Le linee eliminate non sono codice nuovo.
 
@@ -9,7 +9,7 @@ Il codice nuovo è ogni linea **aggiunta o modificata** rispetto al riferimento,
 
 | `newCode.reference` | Comportamento |
 |---|---|
-| `"auto"` (predefinito) | In una pull request, il ramo di destinazione dalle variabili della CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Altrimenti il ramo predefinito: `origin/HEAD`, poi `origin/main`, `origin/master`, `main`, `master`. Sul ramo predefinito stesso non c'è codice nuovo. |
+| `"auto"` (predefinito) | In una pull request, il ramo di destinazione dalle variabili della CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Altrimenti il ramo predefinito: `origin/HEAD`, poi `origin/main`, `origin/master`, `main`, `master`. Se `origin/HEAD` non ha commit in comune con `HEAD`, come dopo una riscrittura della cronologia, vale il primo degli altri che ne ha uno. Sul ramo predefinito stesso non c'è codice nuovo. |
 | `"origin/main"`, un tag o un commit | Confronta con questo riferimento. Se non esiste, l'analisi fallisce con codice di uscita 2. |
 | `null` | Disattiva il rilevamento del codice nuovo. |
 
