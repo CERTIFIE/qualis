@@ -2,6 +2,7 @@ import path from "node:path";
 import { ConfigResolver } from "@qualis/core";
 import type { AnalysisRunOptions } from "../analysis-run-options.js";
 import { AnalysisRun } from "../analysis-run.js";
+import { CiEnvironment } from "../ci-environment.js";
 import { CliManifest } from "../cli-manifest.js";
 import { ExitCodes } from "../exit-codes.js";
 import { OutputOptions } from "../output-options.js";
@@ -116,6 +117,8 @@ export class AnalyzeCommand {
       output: values.output,
       history: values.history,
       quiet,
+      reuse: !CiEnvironment.detected(),
+      force: Boolean(values.force),
     };
   }
 

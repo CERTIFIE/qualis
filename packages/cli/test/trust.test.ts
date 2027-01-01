@@ -93,7 +93,7 @@ describe("qualis analyze --trust", () => {
       expect(existsSync(marker)).toBe(true);
       rmSync(marker);
       process.env["QUALIS_TRUST"] = "1";
-      expect(await main(["analyze", project, "-q", "--no-fail"])).toBe(EXIT.ok);
+      expect(await main(["analyze", project, "-q", "--no-fail", "--force"])).toBe(EXIT.ok);
       expect(existsSync(marker)).toBe(true);
       rmSync(marker);
     } finally {

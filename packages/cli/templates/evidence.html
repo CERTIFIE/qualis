@@ -1,199 +1,611 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compliance evidence – {{project.name}}</title>
-<style>
-  :root { --ink: #16202b; --muted: #56646f; --line: #d9e0e6; --soft: #f4f7f9; --brand: #185fa5; --good: #1d6b3f; --warn: #8a5a00; --bad: #a32020; }
-  * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 820px; padding: 32px 24px; color: var(--ink); background: #fff; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 2px solid var(--brand); }
-  .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 650; color: var(--brand); }
-  .brand svg { width: 26px; height: 26px; }
-  h1 { margin: 26px 0 2px; font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
-  h2 { margin: 30px 0 8px; font-size: 18px; break-after: avoid; }
-  h3 { margin: 18px 0 2px; font-size: 14.5px; break-after: avoid; }
-  p { margin: 6px 0; }
-  a { color: var(--brand); }
-  .muted, .source { color: var(--muted); }
-  .source { margin: 0 0 6px; font-size: 12.5px; break-after: avoid; }
-  code { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-  .fingerprint { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--brand); border-radius: 6px; break-inside: avoid; }
-  .fingerprint strong { display: block; }
-  .fingerprint code { display: block; margin: 4px 0 6px; font-size: 13.5px; }
-  .note { margin: 10px 0; padding: 10px 14px; border-radius: 6px; background: #fff6e2; color: #5c3d00; break-inside: avoid; }
-  dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 14px; margin: 14px 0; }
-  dt { color: var(--muted); }
-  dd { margin: 0; overflow-wrap: anywhere; }
-  .ratings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
-  .ratings div { padding: 10px 12px; border-radius: 6px; background: var(--soft); break-inside: avoid; }
-  .ratings b { display: block; font-size: 24px; line-height: 1.2; }
-  .ratings span { color: var(--muted); font-size: 12.5px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }
-  thead { display: table-header-group; }
-  tr { break-inside: avoid; }
-  th { text-align: left; font-weight: 600; color: var(--muted); }
-  th, td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
-  .requirements td:nth-child(1) { width: 17%; font-weight: 600; }
-  .requirements td:nth-child(2) { width: 28%; }
-  .requirements td:nth-child(3) { width: 14%; }
-  .evidence, .passed { color: var(--good); font-weight: 600; }
-  .partial, .no-data { color: var(--warn); font-weight: 600; }
-  .none { color: var(--muted); font-weight: 600; }
-  .failed, .critical, .blocker { color: var(--bad); font-weight: 600; }
-  ul, ol { margin: 6px 0; padding-left: 20px; }
-  li { margin: 3px 0; overflow-wrap: anywhere; }
-  footer { margin-top: 32px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-  @media (max-width: 560px) { .ratings { grid-template-columns: repeat(2, 1fr); } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 6px; } }
-  @page { size: A4; margin: 16mm 14mm 18mm; @bottom-left { content: "SHA-256 {{fingerprint.value}}"; font: 7.5pt ui-monospace, Menlo, Consolas, monospace; color: #56646f; } @bottom-right { content: counter(page) " / " counter(pages); font: 8pt system-ui, sans-serif; color: #56646f; } }
-  @media print { body { max-width: none; padding: 0; font-size: 10pt; } h1 { margin-top: 18px; } .annex { break-before: page; } }
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg>
-    {{tool.name}}
-  </div>
-  <div class="muted">Compliance evidence</div>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compliance evidence – {{project.name}}</title>
+    <style>
+      :root {
+        --ink: #16202b;
+        --muted: #56646f;
+        --line: #d9e0e6;
+        --soft: #f4f7f9;
+        --brand: #185fa5;
+        --good: #1d6b3f;
+        --warn: #8a5a00;
+        --bad: #a32020;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 820px;
+        padding: 32px 24px;
+        color: var(--ink);
+        background: #fff;
+        font:
+          14px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--brand);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 650;
+        color: var(--brand);
+      }
+      .brand svg {
+        width: 26px;
+        height: 26px;
+      }
+      h1 {
+        margin: 26px 0 2px;
+        font-size: 28px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        margin: 30px 0 8px;
+        font-size: 18px;
+        break-after: avoid;
+      }
+      h3 {
+        margin: 18px 0 2px;
+        font-size: 14.5px;
+        break-after: avoid;
+      }
+      p {
+        margin: 6px 0;
+      }
+      a {
+        color: var(--brand);
+      }
+      .muted,
+      .source {
+        color: var(--muted);
+      }
+      .source {
+        margin: 0 0 6px;
+        font-size: 12.5px;
+        break-after: avoid;
+      }
+      code {
+        font:
+          12px/1.45 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .fingerprint {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border: 1px solid var(--brand);
+        border-radius: 6px;
+        break-inside: avoid;
+      }
+      .fingerprint strong {
+        display: block;
+      }
+      .fingerprint code {
+        display: block;
+        margin: 4px 0 6px;
+        font-size: 13.5px;
+      }
+      .note {
+        margin: 10px 0;
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: #fff6e2;
+        color: #5c3d00;
+        break-inside: avoid;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 4px 14px;
+        margin: 14px 0;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .ratings {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .ratings div {
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: var(--soft);
+        break-inside: avoid;
+      }
+      .ratings b {
+        display: block;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+      .ratings span {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0;
+        font-size: 12.5px;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        break-inside: avoid;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      th,
+      td {
+        padding: 6px 10px 6px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      .requirements td:nth-child(1) {
+        width: 17%;
+        font-weight: 600;
+      }
+      .requirements td:nth-child(2) {
+        width: 28%;
+      }
+      .requirements td:nth-child(3) {
+        width: 14%;
+      }
+      .evidence,
+      .passed {
+        color: var(--good);
+        font-weight: 600;
+      }
+      .partial,
+      .no-data {
+        color: var(--warn);
+        font-weight: 600;
+      }
+      .none {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .failed,
+      .critical,
+      .blocker {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      ul,
+      ol {
+        margin: 6px 0;
+        padding-left: 20px;
+      }
+      li {
+        margin: 3px 0;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        margin-top: 32px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 560px) {
+        .ratings {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        dl {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        dd {
+          margin-bottom: 6px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 16mm 14mm 18mm;
+        @bottom-left {
+          content: "SHA-256 {{fingerprint.value}}";
+          font:
+            7.5pt ui-monospace,
+            Menlo,
+            Consolas,
+            monospace;
+          color: #56646f;
+        }
+        @bottom-right {
+          content: counter(page) " / " counter(pages);
+          font:
+            8pt system-ui,
+            sans-serif;
+          color: #56646f;
+        }
+      }
+      @media print {
+        body {
+          max-width: none;
+          padding: 0;
+          font-size: 10pt;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        .annex {
+          break-before: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"
+          />
+          <path d="M15 19l2 2l4 -4" />
+        </svg>
+        {{tool.name}}
+      </div>
+      <div class="muted">Compliance evidence</div>
+    </header>
 
-<h1>{{project.name}}</h1>
-<p class="muted">Evidence from the static analysis of the source code, for the cybersecurity requirements it bears on.</p>
+    <h1>{{project.name}}</h1>
+    <p class="muted">
+      Evidence from the static analysis of the source code, for the cybersecurity requirements it bears on.
+    </p>
 
-<dl>
-  <dt>Analysed on</dt><dd>{{analysis.date}}</dd>
-  <dt>Commit</dt><dd>{{#analysis.commit}}<code>{{analysis.commit}}</code>{{#analysis.branch}} on {{analysis.branch}}{{/analysis.branch}}{{/analysis.commit}}{{^analysis.commit}}None{{/analysis.commit}}</dd>
-  <dt>Tool</dt><dd>{{tool.name}} {{tool.version}}, <a href="{{tool.url}}">{{tool.url}}</a></dd>
-  <dt>Analysis</dt><dd><code>{{analysis.id}}</code></dd>
-</dl>
+    <dl>
+      <dt>Analysed on</dt>
+      <dd>{{analysis.date}}</dd>
+      <dt>Commit</dt>
+      <dd>
+        {{#analysis.commit}}<code>{{analysis.commit}}</code>{{#analysis.branch}} on
+        {{analysis.branch}}{{/analysis.branch}}{{/analysis.commit}}{{^analysis.commit}}None{{/analysis.commit}}
+      </dd>
+      <dt>Tool</dt>
+      <dd>{{tool.name}} {{tool.version}}, <a href="{{tool.url}}">{{tool.url}}</a></dd>
+      <dt>Analysis</dt>
+      <dd><code>{{analysis.id}}</code></dd>
+    </dl>
 
-<div class="fingerprint">
-  <strong>Fingerprint of the data ({{fingerprint.algorithm}})</strong>
-  <code>{{fingerprint.value}}</code>
-  It identifies the file report.json delivered with this document. If a single value of that file changes, the fingerprint no longer matches.
-</div>
+    <div class="fingerprint">
+      <strong>Fingerprint of the data ({{fingerprint.algorithm}})</strong>
+      <code>{{fingerprint.value}}</code>
+      It identifies the file report.json delivered with this document. If a single value of that file changes, the
+      fingerprint no longer matches.
+    </div>
 
-{{#analysis.changed}}<div class="note">The files had changes that were not committed: the analysis does not describe exactly the commit above.</div>{{/analysis.changed}}
-{{^analysis.commit}}<div class="note">The analysis is not tied to a commit: this document does not say which version of the code it is about.</div>{{/analysis.commit}}
+    {{#analysis.changed}}
+    <div class="note">
+      The files had changes that were not committed: the analysis does not describe exactly the commit above.
+    </div>
+    {{/analysis.changed}} {{^analysis.commit}}
+    <div class="note">
+      The analysis is not tied to a commit: this document does not say which version of the code it is about.
+    </div>
+    {{/analysis.commit}}
 
-<p><strong>This is not a certificate of conformity.</strong> It gathers evidence that an organisation can use in its own assessment. No accredited body issued it, and it does not state that the project or the organisation complies with a law or standard.</p>
+    <p>
+      <strong>This is not a certificate of conformity.</strong> It gathers evidence that an organisation can use in its
+      own assessment. No accredited body issued it, and it does not state that the project or the organisation complies
+      with a law or standard.
+    </p>
 
-<h2>Result of the analysis</h2>
-<div class="ratings">
-  <div><b>{{measures.security}}</b><span>Security: {{measures.vulnerabilities}} vulnerabilities, {{measures.hotspots}} hotspots to review</span></div>
-  <div><b>{{measures.reliability}}</b><span>Reliability: {{measures.bugs}} bugs</span></div>
-  <div><b>{{measures.maintainability}}</b><span>Maintainability: {{measures.codeSmells}} code smells</span></div>
-  <div><b>{{measures.coverage}}</b><span>Test coverage; tests: {{measures.tests}}</span></div>
-</div>
-<p class="muted">{{measures.files}} files, {{measures.ncloc}} lines of code, {{measures.duplication}} duplicated lines. Ratings go from A (best) to E, and follow the scales of {{tool.name}}.</p>
+    <h2>Result of the analysis</h2>
+    <div class="ratings">
+      <div>
+        <b>{{measures.security}}</b
+        ><span>Security: {{measures.vulnerabilities}} vulnerabilities, {{measures.hotspots}} hotspots to review</span>
+      </div>
+      <div><b>{{measures.reliability}}</b><span>Reliability: {{measures.bugs}} bugs</span></div>
+      <div><b>{{measures.maintainability}}</b><span>Maintainability: {{measures.codeSmells}} code smells</span></div>
+      <div><b>{{measures.coverage}}</b><span>Test coverage; tests: {{measures.tests}}</span></div>
+    </div>
+    <p class="muted">
+      {{measures.files}} files, {{measures.ncloc}} lines of code, {{measures.duplication}} duplicated lines. Ratings go
+      from A (best) to E, and follow the scales of {{tool.name}}.
+    </p>
 
-<h2>Evidence by requirement</h2>
-<p>“Evidence” means that the analysis covered the point, not that the outcome is good: the outcome is in the last column. The other requirements of these texts, such as incident handling, backups, access control and training, are outside a code analysis.</p>
-{{#frameworks}}
-<h3>{{name}}</h3>
-<p class="source"><a href="{{url}}">{{source}}</a>. Applies to: {{appliesTo}}.</p>
-<table class="requirements">
-  <thead><tr><th>Reference</th><th>Requirement, in short</th><th>Status</th><th>What this analysis shows</th></tr></thead>
-  <tbody>
-  {{#requirements}}<tr><td>{{id}}</td><td>{{topic}}</td><td class="{{status}}">{{statusLabel}}</td><td>{{text}}</td></tr>
-  {{/requirements}}
-  </tbody>
-</table>
-{{/frameworks}}
-<p class="muted">References checked on {{frameworksCheckedOn}}. The topics are summaries: the text in force prevails.</p>
+    <h2>Evidence by requirement</h2>
+    <p>
+      “Evidence” means that the analysis covered the point, not that the outcome is good: the outcome is in the last
+      column. The other requirements of these texts, such as incident handling, backups, access control and training,
+      are outside a code analysis.
+    </p>
+    {{#frameworks}}
+    <h3>{{name}}</h3>
+    <p class="source"><a href="{{url}}">{{source}}</a>. Applies to: {{appliesTo}}.</p>
+    <table class="requirements">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Requirement, in short</th>
+          <th>Status</th>
+          <th>What this analysis shows</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#requirements}}
+        <tr>
+          <td>{{id}}</td>
+          <td>{{topic}}</td>
+          <td class="{{status}}">{{statusLabel}}</td>
+          <td>{{text}}</td>
+        </tr>
+        {{/requirements}}
+      </tbody>
+    </table>
+    {{/frameworks}}
+    <p class="muted">
+      References checked on {{frameworksCheckedOn}}. The topics are summaries: the text in force prevails.
+    </p>
 
-<h2>Vulnerable dependencies</h2>
-{{^vulnerabilities.checked}}<p>No package was checked: whether the dependencies have known vulnerabilities is not known.</p>{{/vulnerabilities.checked}}
-{{#vulnerabilities.checked}}{{^vulnerabilities.open}}<p>No open known vulnerability in the {{vulnerabilities.checked}} package versions checked.</p>{{/vulnerabilities.open}}{{/vulnerabilities.checked}}
-{{#vulnerabilities.total}}<table>
-  <thead><tr><th>Vulnerability</th><th>Package</th><th>Version</th><th>Severity</th><th>Fixed in</th></tr></thead>
-  <tbody>
-  {{#vulnerabilities.open}}<tr><td>{{id}}</td><td>{{package}}</td><td>{{version}}</td><td class="{{severity}}">{{severity}}</td><td>{{fixed}}</td></tr>
-  {{/vulnerabilities.open}}
-  </tbody>
-</table>{{/vulnerabilities.total}}
-{{#vulnerabilities.more}}<p class="muted">And {{vulnerabilities.more}} more, in report.json.</p>{{/vulnerabilities.more}}
-{{#vulnerabilities.accepted}}<p>Accepted by the project: {{id}} in {{package}} {{version}}, until {{until}}. Reason: {{reason}}</p>{{/vulnerabilities.accepted}}
+    <h2>Vulnerable dependencies</h2>
+    {{^vulnerabilities.checked}}
+    <p>No package was checked: whether the dependencies have known vulnerabilities is not known.</p>
+    {{/vulnerabilities.checked}} {{#vulnerabilities.checked}}{{^vulnerabilities.open}}
+    <p>No open known vulnerability in the {{vulnerabilities.checked}} package versions checked.</p>
+    {{/vulnerabilities.open}}{{/vulnerabilities.checked}} {{#vulnerabilities.total}}
+    <table>
+      <thead>
+        <tr>
+          <th>Vulnerability</th>
+          <th>Package</th>
+          <th>Version</th>
+          <th>Severity</th>
+          <th>Fixed in</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#vulnerabilities.open}}
+        <tr>
+          <td>{{id}}</td>
+          <td>{{package}}</td>
+          <td>{{version}}</td>
+          <td class="{{severity}}">{{severity}}</td>
+          <td>{{fixed}}</td>
+        </tr>
+        {{/vulnerabilities.open}}
+      </tbody>
+    </table>
+    {{/vulnerabilities.total}} {{#vulnerabilities.more}}
+    <p class="muted">And {{vulnerabilities.more}} more, in report.json.</p>
+    {{/vulnerabilities.more}} {{#vulnerabilities.accepted}}
+    <p>Accepted by the project: {{id}} in {{package}} {{version}}, until {{until}}. Reason: {{reason}}</p>
+    {{/vulnerabilities.accepted}}
 
-<h2>Main findings in the code</h2>
-{{^findings.issues}}<p>No open vulnerability, security hotspot or bug.</p>{{/findings.issues}}
-{{#findings.total}}<table>
-  <thead><tr><th>Severity</th><th>Type</th><th>Finding</th><th>Where</th></tr></thead>
-  <tbody>
-  {{#findings.issues}}<tr><td class="{{severity}}">{{severity}}</td><td>{{type}}</td><td>{{message}}</td><td><code>{{place}}</code></td></tr>
-  {{/findings.issues}}
-  </tbody>
-</table>{{/findings.total}}
-{{#findings.more}}<p class="muted">And {{findings.more}} more, in report.json.</p>{{/findings.more}}
+    <h2>Main findings in the code</h2>
+    {{^findings.issues}}
+    <p>No open vulnerability, security hotspot or bug.</p>
+    {{/findings.issues}} {{#findings.total}}
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Type</th>
+          <th>Finding</th>
+          <th>Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#findings.issues}}
+        <tr>
+          <td class="{{severity}}">{{severity}}</td>
+          <td>{{type}}</td>
+          <td>{{message}}</td>
+          <td><code>{{place}}</code></td>
+        </tr>
+        {{/findings.issues}}
+      </tbody>
+    </table>
+    {{/findings.total}} {{#findings.more}}
+    <p class="muted">And {{findings.more}} more, in report.json.</p>
+    {{/findings.more}}
 
-<h2>Quality gate</h2>
-<p>“{{gate.name}}”: <span class="{{gate.status}}">{{gate.status}}</span>. The project chooses these conditions, and which rules run.</p>
-<table>
-  <thead><tr><th>Measure</th><th>Scope</th><th>Fails when</th><th>Value</th><th>Status</th></tr></thead>
-  <tbody>
-  {{#gate.conditions}}<tr><td>{{metric}}</td><td>{{scope}}</td><td>{{limit}}</td><td>{{actual}}</td><td class="{{status}}">{{status}}</td></tr>
-  {{/gate.conditions}}
-  </tbody>
-</table>
+    <h2>Quality gate</h2>
+    <p>
+      “{{gate.name}}”: <span class="{{gate.status}}">{{gate.status}}</span>. The project chooses these conditions, and
+      which rules run.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Measure</th>
+          <th>Scope</th>
+          <th>Fails when</th>
+          <th>Value</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#gate.conditions}}
+        <tr>
+          <td>{{metric}}</td>
+          <td>{{scope}}</td>
+          <td>{{limit}}</td>
+          <td>{{actual}}</td>
+          <td class="{{status}}">{{status}}</td>
+        </tr>
+        {{/gate.conditions}}
+      </tbody>
+    </table>
 
-<h2>Limits of this analysis</h2>
-<ul>
-  <li>The rules, the exclusions and the quality gate are those of the project’s configuration, and comments in the code can suppress an issue.</li>
-  <li>Known vulnerabilities are those published on the day of the analysis.</li>
-  {{#limits}}<li>{{text}}</li>
-  {{/limits}}
-</ul>
+    <h2>Limits of this analysis</h2>
+    <ul>
+      <li>
+        The rules, the exclusions and the quality gate are those of the project’s configuration, and comments in the
+        code can suppress an issue.
+      </li>
+      <li>Known vulnerabilities are those published on the day of the analysis.</li>
+      {{#limits}}
+      <li>{{text}}</li>
+      {{/limits}}
+    </ul>
 
-<h2>How to verify this document</h2>
-<ol>
-  <li>Take the <code>report.json</code> delivered with this document.</li>
-  <li>Install {{tool.name}} and run <code>qualis validate report.json --fingerprint {{fingerprint.value}}</code>.</li>
-  <li>With access to the repository, check out the commit above and analyse it again: the findings can be compared.</li>
-</ol>
-<p class="muted">The fingerprint is the {{fingerprint.algorithm}} of the report in canonical JSON ({{fingerprint.canonicalization}}), its own field left out, so other tools can compute it too. It proves that the data are unchanged, not who ran the analysis or when.</p>
+    <h2>How to verify this document</h2>
+    <ol>
+      <li>Take the <code>report.json</code> delivered with this document.</li>
+      <li>
+        Install {{tool.name}} and run <code>qualis validate report.json --fingerprint {{fingerprint.value}}</code>.
+      </li>
+      <li>
+        With access to the repository, check out the commit above and analyse it again: the findings can be compared.
+      </li>
+    </ol>
+    <p class="muted">
+      The fingerprint is the {{fingerprint.algorithm}} of the report in canonical JSON
+      ({{fingerprint.canonicalization}}), its own field left out, so other tools can compute it too. It proves that the
+      data are unchanged, not who ran the analysis or when.
+    </p>
 
-{{#estimate}}
-<section class="annex">
-<h2>Estimated rebuilding cost</h2>
-<p>What it could cost to write this software again from the start with a traditional team. <strong>It is not the market value of the software, and it is not evidence of compliance.</strong></p>
-{{#range}}
-<table>
-  <thead><tr><th>Method</th><th>Starts from</th><th>Person-months</th><th>Person-days</th><th>At ${{dayRate}} a day</th></tr></thead>
-  <tbody>
-  <tr><td>COCOMO II, low end</td><td>{{low.size}} executable statements</td><td>{{low.personMonths}}</td><td>{{low.days}}</td><td>${{low.cost}}</td></tr>
-  <tr><td>COCOMO II, high end</td><td>{{high.size}} lines of code</td><td>{{high.personMonths}}</td><td>{{high.days}}</td><td>${{high.cost}}</td></tr>
-  {{#history}}<tr><td>Git history, for comparison</td><td>{{commits}} commits by {{authors}} authors, {{first}} to {{last}}</td><td>–</td><td>{{days}}</td><td>${{cost}}</td></tr>{{/history}}
-  </tbody>
-</table>
-{{/range}}
-{{^range}}<p>No line of code was analysed: there is nothing to estimate.</p>{{/range}}
-{{^history}}<p class="muted">The git history is not available (no commit, a partial clone, or an analysis by an older version), so there is no comparison with the days actually worked.</p>{{/history}}
-<ul>
-  <li><strong>Method.</strong> COCOMO II.2000, Post-Architecture model: person-months = {{model.a}} × (size / 1,000)<sup>{{model.exponent}}</sup>. The exponent is {{model.b}} plus a hundredth of the sum of the scale factors ({{model.scaleFactors}}). Every factor is at its nominal rating, and a person-month is {{model.daysPerMonth}} days of 8 hours.</li>
-  <li><strong>Why a range.</strong> The model counts logical statements with their declarations. The analysis counts executable statements, which are fewer, and lines of code, which are more.</li>
-  <li><strong>Git history.</strong> A person-day is a day on which an author made at least one commit. It counts a short day as a whole one, and misses the work that left no commit.</li>
-  <li><strong>What weighs on the figures.</strong> More lines give a higher estimate even when the code is worse. Generated code, by a tool or by AI, raises it a lot: a large gap from the git history can be a sign of it. Test code is left out.</li>
-  <li><strong>The daily rate</strong> was chosen by whoever produced this document. The fingerprint covers the sizes and the history, not the rate.</li>
-</ul>
-</section>
-{{/estimate}}
+    {{#estimate}}
+    <section class="annex">
+      <h2>Estimated rebuilding cost</h2>
+      <p>
+        What it could cost to write this software again from the start with a traditional team.
+        <strong>It is not the market value of the software, and it is not evidence of compliance.</strong>
+      </p>
+      {{#range}}
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Starts from</th>
+            <th>Person-months</th>
+            <th>Person-days</th>
+            <th>At ${{dayRate}} a day</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>COCOMO II, low end</td>
+            <td>{{low.size}} executable statements</td>
+            <td>{{low.personMonths}}</td>
+            <td>{{low.days}}</td>
+            <td>${{low.cost}}</td>
+          </tr>
+          <tr>
+            <td>COCOMO II, high end</td>
+            <td>{{high.size}} lines of code</td>
+            <td>{{high.personMonths}}</td>
+            <td>{{high.days}}</td>
+            <td>${{high.cost}}</td>
+          </tr>
+          {{#history}}
+          <tr>
+            <td>Git history, for comparison</td>
+            <td>{{commits}} commits by {{authors}} authors, {{first}} to {{last}}</td>
+            <td>–</td>
+            <td>{{days}}</td>
+            <td>${{cost}}</td>
+          </tr>
+          {{/history}}
+        </tbody>
+      </table>
+      {{/range}} {{^range}}
+      <p>No line of code was analysed: there is nothing to estimate.</p>
+      {{/range}} {{^history}}
+      <p class="muted">
+        The git history is not available (no commit, a partial clone, or an analysis by an older version), so there is
+        no comparison with the days actually worked.
+      </p>
+      {{/history}}
+      <ul>
+        <li>
+          <strong>Method.</strong> COCOMO II.2000, Post-Architecture model: person-months = {{model.a}} × (size /
+          1,000)<sup>{{model.exponent}}</sup>. The exponent is {{model.b}} plus a hundredth of the sum of the scale
+          factors ({{model.scaleFactors}}). Every factor is at its nominal rating, and a person-month is
+          {{model.daysPerMonth}} days of 8 hours.
+        </li>
+        <li>
+          <strong>Why a range.</strong> The model counts logical statements with their declarations. The analysis counts
+          executable statements, which are fewer, and lines of code, which are more.
+        </li>
+        <li>
+          <strong>Git history.</strong> A person-day is a day on which an author made at least one commit. It counts a
+          short day as a whole one, and misses the work that left no commit.
+        </li>
+        <li>
+          <strong>What weighs on the figures.</strong> More lines give a higher estimate even when the code is worse.
+          Generated code, by a tool or by AI, raises it a lot: a large gap from the git history can be a sign of it.
+          Test code is left out.
+        </li>
+        <li>
+          <strong>The daily rate</strong> was chosen by whoever produced this document. The fingerprint covers the sizes
+          and the history, not the rate.
+        </li>
+      </ul>
+    </section>
+    {{/estimate}} {{#annex}}
+    <section class="annex">
+      <h2>Annex: all the issues ({{annex.total}})</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Type</th>
+            <th>Issue</th>
+            <th>Where</th>
+            <th>Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#issues}}
+          <tr>
+            <td class="{{severity}}">{{severity}}</td>
+            <td>{{type}}</td>
+            <td>{{message}}</td>
+            <td><code>{{place}}</code></td>
+            <td>{{rule}}</td>
+          </tr>
+          {{/issues}}
+        </tbody>
+      </table>
+    </section>
+    {{/annex}}
 
-{{#annex}}
-<section class="annex">
-<h2>Annex: all the issues ({{annex.total}})</h2>
-<table>
-  <thead><tr><th>Severity</th><th>Type</th><th>Issue</th><th>Where</th><th>Rule</th></tr></thead>
-  <tbody>
-  {{#issues}}<tr><td class="{{severity}}">{{severity}}</td><td>{{type}}</td><td>{{message}}</td><td><code>{{place}}</code></td><td>{{rule}}</td></tr>
-  {{/issues}}
-  </tbody>
-</table>
-</section>
-{{/annex}}
-
-<footer>Generated with {{tool.name}} {{tool.version}} · {{tool.url}}</footer>
-</body>
+    <footer>Generated with {{tool.name}} {{tool.version}} · {{tool.url}}</footer>
+  </body>
 </html>

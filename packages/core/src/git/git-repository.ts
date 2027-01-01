@@ -25,6 +25,11 @@ export class GitRepository {
     return (await GitCommand.tryRun(cwd, ["rev-parse", "--is-inside-work-tree"])) === "true";
   }
 
+  /** The root of the work tree a folder is in; null outside one. */
+  static async topLevel(cwd: string): Promise<string | null> {
+    return await GitCommand.tryRun(cwd, ["rev-parse", "--show-toplevel"]);
+  }
+
   static async isShallow(cwd: string): Promise<boolean> {
     return (await GitCommand.tryRun(cwd, ["rev-parse", "--is-shallow-repository"])) === "true";
   }

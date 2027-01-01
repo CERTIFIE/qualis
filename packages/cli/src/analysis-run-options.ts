@@ -9,4 +9,8 @@ export interface AnalysisRunOptions {
   output?: string;
   history?: string;
   quiet: boolean;
+  /** Whether the latest analysis can stand for a new one, and is remembered for the next time: not in CI. */
+  reuse: boolean;
+  /** `--force`: a new analysis even when nothing has changed. */
+  force: boolean;
 }

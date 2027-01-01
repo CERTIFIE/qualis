@@ -51,6 +51,11 @@ tags and commits are not in this one.
 
 ### Changed
 
+- `qualis analyze` does not repeat an analysis when nothing has changed since
+  the latest one: not the code, the commit, the configuration, the options, the
+  reports, the installed packages, nor Qualis and its plugins. It says so and
+  shows that result again, with the same exit code and without running the
+  tests. `--force` analyses anyway; in CI every run is a new analysis.
 - Sources in folders named `bin`, `build` and `coverage` are analysed: these
   folders were always skipped. Qualis analyses one when git tracks files in it,
   or when it is not beside the manifest of a project, and still skips build

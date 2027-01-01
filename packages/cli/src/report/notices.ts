@@ -40,6 +40,15 @@ export class Notices {
     return Notices.text(lines);
   }
 
+  /** Says that the result is the one of an earlier analysis, and how to have a new one. */
+  static reused({ analysis }: Report): string {
+    const date = new Date(analysis.finishedAt).toLocaleString();
+
+    return Notices.text([
+      Style.yellow(`Nothing has changed since the analysis of ${date}: this is its result (--force to analyse again).`),
+    ]);
+  }
+
   /** Secrets and personal data in the files of a solution that no report covers, one line for each place. */
   static uncovered(places: readonly string[]): string {
     const lines = places.map((place) => `${place}. The file belongs to no analysed project, so no report shows it.`);
