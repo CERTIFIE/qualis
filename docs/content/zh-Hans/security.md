@@ -1,7 +1,7 @@
 ---
 title: 安全模型
 description: Qualis 分析仓库时会运行和读取什么，以及如何分析您不信任的代码。
-source: 68bc20193496dd7a
+source: 3cd752280757bee3
 ---
 Qualis 读取仓库是为了度量它。读取不应让仓库控制计算机，因为通常您并没有理由信任该仓库：来自 fork 的拉取请求、为评估而下载的项目、您要审计的依赖。本页说明 Qualis 默认做什么，以及使用 `--trust` 时您允许了什么。
 
@@ -18,6 +18,8 @@ Qualis 读取仓库是为了度量它。读取不应让仓库控制计算机，�
 | 为 Roslyn 规则构建 .NET 项目 | `Directory.Build.props`/`.targets`、`.csproj` 的目标和属性函数、`nuget.config` 的源及其包中的构建文件、源生成器 | Roslyn 规则包不会启动：它会运行 `dotnet restore` 并用 MSBuild 加载项目，而 MSBuild 会运行上述所有内容。取而代之运行的是 C# 语法规则，并有警告说明。 | `dotnet restore` 和 MSBuild 加载项目，Roslyn 规则运行。 |
 
 自带的插件以及安装在 CLI 旁边的任何插件无需信任即可加载，但需要构建项目的自带插件（Roslyn）只有在项目受信任时才会构建。插件在创建时会得知项目是否受信任（`@qualis/plugin-api` 中的 `PluginFactoryContext.trustProject`），如果不受信任，则不得运行项目的代码。
+
+Ruby 规则包运行的 RuboCop 和 Brakeman 只读取项目的代码，不需要信任：它们在项目之外运行，不使用项目中可以指定要加载代码的 `.rubocop.yml` 和 `config/brakeman.yml`。
 
 您可以通过以下三种方式之一信任项目：
 

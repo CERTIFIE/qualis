@@ -86,4 +86,6 @@ The CLI depends on all the packages below, so installing it installs them too. I
 | [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby, ERB and Ruby on Rails plugin (tree-sitter, no Ruby needed). |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | Rule pack: ESLint and typescript-eslint recommended rules. |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | Rule pack: Microsoft .NET code analysis rules (CA), run by a .NET helper. |
+| [`@qualis/plugin-rubocop`]({{tree-url}}/plugins/rubocop) | `{{npm-scope}}/qualis-plugin-rubocop` | Rule pack: the cops of RuboCop, run by the installed RuboCop. |
+| [`@qualis/plugin-brakeman`]({{tree-url}}/plugins/brakeman) | `{{npm-scope}}/qualis-plugin-brakeman` | Rule pack: the security checks of Brakeman for Ruby on Rails, run by the installed Brakeman. Not enabled by default. |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html) with the `qualis-ui` command, and as a container image. Not a dependency of the CLI: install it separately. |

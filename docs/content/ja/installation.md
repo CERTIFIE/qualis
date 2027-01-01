@@ -1,7 +1,7 @@
 ---
 title: CLI のインストール
 description: qualis コマンドを npm から、グローバルに、またはプロジェクトの開発依存関係としてインストールします。
-source: d4aefe2fbff76bb1
+source: 8a214903d49db179
 ---
 ## 要件
 
@@ -87,4 +87,6 @@ CLI は以下のすべてのパッケージに依存しているため、CLI を
 | [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby、ERB、Ruby on Rails のプラグイン（tree-sitter、Ruby は不要）。 |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | ルールパック：ESLint と typescript-eslint の推奨ルール。 |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | ルールパック：Microsoft .NET のコード分析ルール（CA）。.NET の補助プログラムが実行します。 |
+| [`@qualis/plugin-rubocop`]({{tree-url}}/plugins/rubocop) | `{{npm-scope}}/qualis-plugin-rubocop` | ルールパック：RuboCop のチェック。インストール済みの RuboCop が実行します。 |
+| [`@qualis/plugin-brakeman`]({{tree-url}}/plugins/brakeman) | `{{npm-scope}}/qualis-plugin-brakeman` | ルールパック：Ruby on Rails 向けの Brakeman のセキュリティチェック。インストール済みの Brakeman が実行します。既定では無効です。 |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html)。`qualis-ui` コマンドとして、またコンテナーイメージとして提供されます。CLI の依存関係ではないため、別途インストールします。 |

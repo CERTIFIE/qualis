@@ -37,6 +37,17 @@ tags and commits are not in this one.
   `db/schema.rb` are not analysed, specs count as test code, and the
   configuration, the migrations and the Rake tasks are not expected in the
   coverage reports.
+- RuboCop: `@qualis/plugin-rubocop`, installed and enabled by default, runs the
+  RuboCop of the machine with 349 rules on errors, security, Ruby on Rails and
+  performance. It never reads the `.rubocop.yml` of the analysed project, which
+  can load code. Without RuboCop a warning says so and the other rules run.
+- Brakeman: `@qualis/plugin-brakeman`, installed but not enabled, runs the
+  Brakeman of the machine, which follows the data of a request through a Ruby on
+  Rails application, with 33 rules. Brakeman is free for non-commercial use
+  only, and is not part of Qualis.
+- `runTool` in `@qualis/plugin-api`, for the plugins that run a program of the
+  machine: it finds it only in the folders of `PATH`, and runs it out of the
+  analysed project.
 
 ### Changed
 

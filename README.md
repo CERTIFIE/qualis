@@ -96,6 +96,9 @@ The CLI comes with these plugins, installed and enabled by default:
 | `@qualis/plugin-ruby` | Ruby, ERB templates and Ruby on Rails (no Ruby needed) |
 | `@qualis/plugin-eslint` | ESLint and typescript-eslint recommended rules |
 | `@qualis/plugin-roslyn` | Microsoft .NET code analysis rules (needs the .NET SDK 10) |
+| `@qualis/plugin-rubocop` | RuboCop cops on errors, security, Rails and performance (needs RuboCop) |
+
+`@qualis/plugin-brakeman`, the security scanner for Ruby on Rails, is installed but not enabled: Brakeman is free for non-commercial use only. See [Add plugins](https://certifie.github.io/qualis/add-plugins.html#the-tools-for-ruby).
 
 To add another plugin, install it in your repository and list it in `qualis.config.json`. The `plugins` list replaces the default one, so keep the bundled plugins you still want:
 

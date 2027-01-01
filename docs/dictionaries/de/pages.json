@@ -69,6 +69,8 @@
     "csharp": "Analysiert C# mit der C#-Grammatik von tree-sitter (nur Syntax, kein semantisches Modell).",
     "eslint": "Führt die empfohlenen Regeln von ESLint und typescript-eslint aus (strenge Regeln sind verfügbar, aber standardmäßig deaktiviert).",
     "ruby": "Analysiert Ruby und ERB-Templates mit der Ruby-Grammatik von tree-sitter, mit Regeln für Ruby on Rails (nur Syntax, kein Ruby nötig).",
+    "rubocop": "Führt das auf dem Rechner installierte RuboCop aus, mit seinen Prüfungen zu Fehlern, Sicherheit, Ruby on Rails und Leistung.",
+    "brakeman": "Führt das auf dem Rechner installierte Brakeman aus, das die Daten einer Anfrage durch eine Anwendung mit Ruby on Rails verfolgt.",
     "roslyn": "Führt die .NET-Codeanalyseregeln (CA) von Microsoft mit semantischen Informationen aus den kompilierten Projekten aus.",
     "typescript": "Analysiert TypeScript und JavaScript mit der API des TypeScript-Compilers (Syntax und Typinformationen).",
     "sensitive-data": "Sucht Geheimnisse und personenbezogene Daten in den Dateien, die git nicht ignoriert, unabhängig von ihrer Sprache."

@@ -3,6 +3,8 @@ import { PluginLoader, SensitiveRules } from "@qualis/core";
 import createTypeScriptPlugin from "@qualis/plugin-typescript";
 import createCSharpPlugin from "@qualis/plugin-csharp";
 import createRubyPlugin from "@qualis/plugin-ruby";
+import createRuboCopPack from "@qualis/plugin-rubocop";
+import createBrakemanPack from "@qualis/plugin-brakeman";
 import createEslintPack from "@qualis/plugin-eslint";
 import type { IssueType, PluginManifest, RuleDefinition, Severity } from "@qualis/schema";
 import type { DocBadgeTone } from "../types/doc-tree.ts";
@@ -44,6 +46,8 @@ export const plugins = [
   await createRubyPlugin(),
   createEslintPack(),
   await roslynManifest(),
+  createRuboCopPack(),
+  createBrakemanPack(),
   SensitiveRules.MANIFEST,
 ].filter((p): p is PluginManifest => p !== undefined);
 export const allRules: DocRule[] = plugins.flatMap((p) => p.rules.map((rule) => ({ ...rule, plugin: p })));

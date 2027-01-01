@@ -1,0 +1,200 @@
+{
+  "brakeman:sql-injection": {
+    "source": "003616b8c74cafef",
+    "name": "リクエストのデータを SQL の一部にすべきではありません",
+    "description": "リクエストから来る可能性のある値を SQL に含むクエリを、アプリケーション全体で値を追跡して報告します。",
+    "rationale": "クエリの文字列に入れた値は、クエリの動作を変え、他人のデータの読み取り、変更、削除を可能にします（CWE-89）。Active Record は、`where(name: value)` や `where(\"name = ?\", value)` のように別に渡した値をエスケープします。"
+  },
+  "brakeman:command-injection": {
+    "source": "f251dd2d489c3ad0",
+    "name": "データをシェルコマンドの一部にすべきではありません",
+    "description": "アプリケーションが制御していない値を含むシステムコマンドを報告します。",
+    "rationale": "シェルは文字列全体を読むため、`;` や `$()` を含む値はサーバーで別のコマンドを実行します（CWE-78）。プログラムと引数を別々に渡せば、シェルには読まれません。"
+  },
+  "brakeman:code-injection": {
+    "source": "edfcc335dcda149c",
+    "name": "リクエストのデータをコードとして実行すべきではありません",
+    "description": "リクエストから来る可能性のある値で作られた `eval` やその仲間、ERB テンプレートを報告します。",
+    "rationale": "評価される文字列を選べる人は、サーバーで任意のコードを実行できます（CWE-95）。"
+  },
+  "brakeman:unsafe-reflection": {
+    "source": "bf11af2836e4376c",
+    "name": "リクエストのデータでクラスやメソッドを選ぶべきではありません",
+    "description": "名前がリクエストから来る可能性のある `constantize`、`send`、`method` や類似の呼び出しを報告します。",
+    "rationale": "クラスやメソッドを指定するリクエストは、公開するつもりのないコードに到達できます（CWE-470）。許可した名前の一覧を使えば、選択はアプリケーションに残ります。"
+  },
+  "brakeman:unsafe-deserialization": {
+    "source": "d44a111b36442744",
+    "name": "データを任意のオブジェクトに読み込むべきではありません",
+    "description": "リクエストのデータの `Marshal`、YAML、CSV による読み込みと、`Marshal` でシリアライズされた Cookie を報告します。",
+    "rationale": "オブジェクトのクラスを指定するデータは、読み込み中にコードを実行するように細工できます（CWE-502）。JSON は単純な値しか作りません。"
+  },
+  "brakeman:cross-site-scripting": {
+    "source": "d5b863144f6f780c",
+    "name": "ページは表示するデータをエスケープすべきです",
+    "description": "リクエストやデータベースの値が、エスケープされずにページへ届く箇所を報告します。",
+    "rationale": "エスケープされていない値のマークアップはページの一部になり、そのスクリプトはページを見ている人として動作します（CWE-79）。Rails は、`raw` や `html_safe` で無効にしない限り、`<%=` が書き出すものをエスケープします。"
+  },
+  "brakeman:unsafe-link-address": {
+    "source": "ca49a86e1880a5c3",
+    "name": "リンクのアドレスをデータから取るべきではありません",
+    "description": "アドレスがリクエストやモデルから来る可能性のある `link_to` を報告します。",
+    "rationale": "`javascript:` で始まるアドレスは、リンクをたどるとスクリプトを実行し、エスケープでは防げません（CWE-79）。アドレスが `https://` で始まることを確認してください。"
+  },
+  "brakeman:json-escaping": {
+    "source": "4074e2ea432eb683",
+    "name": "JSON は HTML の文字をエスケープすべきです",
+    "description": "JSON での HTML 文字のエスケープを無効にする設定を報告します。",
+    "rationale": "値に `</script>` を含む JSON をページ内に書くと、ページのスクリプトが閉じられ、別のスクリプトが開かれます（CWE-79）。Rails は既定でこれらの文字をエスケープします。"
+  },
+  "brakeman:reverse-tabnabbing": {
+    "source": "d7bad2d83c89cfe4",
+    "name": "新しいタブへのリンクでページへのアクセスを与えるべきではありません",
+    "description": "`target: \"_blank\"` があり、`rel: \"noopener noreferrer\"` のない `link_to` を報告します。",
+    "rationale": "古いブラウザーでは、開いたページがリンク元のページを、偽のサインイン画面などに置き換えられます（CWE-1022）。現在のブラウザーは自動的に `noopener` を適用します。"
+  },
+  "brakeman:open-redirect": {
+    "source": "abacb9127cb9f1de",
+    "name": "リクエストのデータでリダイレクト先を選ぶべきではありません",
+    "description": "アドレスがリクエストから来る可能性のある `redirect_to` を報告します。",
+    "rationale": "信頼されたサイトへのリンクが別のサイトへ導くと、そのサイトを装う人の助けになります（CWE-601）。アプリケーションのパスか、既知の一覧にあるアドレスへリダイレクトしてください。"
+  },
+  "brakeman:dynamic-render": {
+    "source": "89452c6d58bcff1c",
+    "name": "リクエストのデータでテンプレートを選ぶべきではありません",
+    "description": "テンプレートやファイルがリクエストから来る可能性のある `render` を報告します。",
+    "rationale": "テンプレートを指定するリクエストは、サーバーのファイルを表示したり、実行したりできます（CWE-22）。"
+  },
+  "brakeman:path-traversal": {
+    "source": "a0a86aef5ce7ecf7",
+    "name": "リクエストのデータでファイルを選ぶべきではありません",
+    "description": "リクエストから来る可能性のあるパスで、読み書きや送信が行われるファイルを報告します。",
+    "rationale": "値に `../` や絶対パスがあると、リクエストはアプリケーションが開けるすべてのファイルに到達します（CWE-22）。"
+  },
+  "brakeman:mass-assignment": {
+    "source": "f6f95bc57dce6ad0",
+    "name": "想定した属性だけを代入すべきです",
+    "description": "リクエストのすべてのパラメーターや、ロールなどの属性で埋められるレコードを報告します。",
+    "rationale": "リクエストにはフォームより多くのパラメーターを含められ、送信者にロールや他人のレコードを与えることができます（CWE-915）。許可するパラメーターを 1 つずつ指定してください。"
+  },
+  "brakeman:forged-requests": {
+    "source": "ac03eaebdd9c3450",
+    "name": "コントローラーは偽造されたリクエストを拒否すべきです",
+    "description": "`protect_from_forgery` のないコントローラーと、一部を除くすべてのアクションでそれや認証を省くコントローラーを報告します。",
+    "rationale": "Rails のトークンがないと、別のサイトがサインイン中の人の名前でリクエストを送れます（CWE-352）。`except` で省いたフィルターは、後から追加したアクションでも無効になります。"
+  },
+  "brakeman:http-verb-confusion": {
+    "source": "81d9bfdf12a47b02",
+    "name": "HEAD リクエストを他のリクエストと取り違えるべきではありません",
+    "description": "読み取りのリクエストと書き込みのリクエストの区別に使われた `request.get?` を報告します。",
+    "rationale": "Rails は `HEAD` リクエストに `GET` と同じように応答しますが、`request.get?` は偽になります。そのため、偽造リクエストへの保護がないまま書き込みのコードが実行されます（CWE-352）。"
+  },
+  "brakeman:session-manipulation": {
+    "source": "e50f5eed9bf9ddb4",
+    "name": "リクエストのデータでセッションのキーを選ぶべきではありません",
+    "description": "キーがリクエストから来る可能性のある `session[key]` を報告します。",
+    "rationale": "キーを選べるリクエストは、サインイン中のユーザーなど、アプリケーションが信頼する値を書き込めます（CWE-20）。"
+  },
+  "brakeman:ransack-search": {
+    "source": "74998e4981af7994",
+    "name": "検索は許可した属性に限定すべきです",
+    "description": "検索を制限していないモデルで、リクエストのパラメーターを使う Ransack の使用を報告します。",
+    "rationale": "任意の属性と関連で検索できると、リセット用トークンなど、どのページにも表示されない値を 1 文字ずつ突き止められます（CWE-200）。`ransackable_attributes` と `ransackable_associations` を定義してください。"
+  },
+  "brakeman:unscoped-find": {
+    "source": "ac0f74c722906a9c",
+    "name": "レコードはそのユーザーのものの中から探すべきです",
+    "description": "別のモデルに属するモデルで、リクエストのパラメーターによる `find` を報告します。",
+    "rationale": "アドレスにレコードの番号があると、誰でも次の番号を試せます（CWE-639）。`current_user.orders.find(id)` は、そのユーザーのレコードだけを見つけます。"
+  },
+  "brakeman:default-routes": {
+    "source": "f7f30390a04e4b81",
+    "name": "ルートはアクションを明示すべきです",
+    "description": "コントローラーのすべての公開メソッドをアクションにするルートを報告します。",
+    "rationale": "アクションとして書かれていないメソッドに、`GET` も含めて外部から到達できます（CWE-749）。"
+  },
+  "brakeman:session-settings": {
+    "source": "f050c3e3c59537ea",
+    "name": "セッションの Cookie は保護すべきです",
+    "description": "スクリプトから読めるセッション Cookie、HTTPS なしで送られるセッション Cookie、コード内のセッションの秘密鍵を報告します。",
+    "rationale": "セッションの Cookie を持つ人はそのユーザーになれ、秘密鍵を持つ人は Cookie を作れます（CWE-1004、CWE-614、CWE-798）。"
+  },
+  "brakeman:basic-auth-password": {
+    "source": "8fc7e06d774cb708",
+    "name": "Basic 認証のパスワードをコードに書くべきではありません",
+    "description": "パスワードをコードに書いた `http_basic_authenticate_with` を報告します。",
+    "rationale": "コードを読む人はパスワードを知ることができ、それはリポジトリの履歴に残ります（CWE-798）。"
+  },
+  "brakeman:hardcoded-secret": {
+    "source": "18393d28fcc36659",
+    "name": "秘密情報をコードの定数にすべきではありません",
+    "description": "`PASSWORD` や `SECRET` のような名前で、固定の文字列を持つ定数を報告します。",
+    "rationale": "コードを読む人は秘密情報を知ることができ、それはリポジトリの履歴に残ります（CWE-798）。"
+  },
+  "brakeman:detailed-exceptions": {
+    "source": "b256a09d2e61ad94",
+    "name": "本番環境ではエラーの詳細を表示すべきではありません",
+    "description": "本番環境での `consider_all_requests_local` と、例外の詳細を表示するコントローラーを報告します。",
+    "rationale": "開発用のエラーページは、アプリケーションのコード、パラメーター、設定を誰にでも見せます（CWE-209）。"
+  },
+  "brakeman:force-ssl": {
+    "source": "4a8a2ca8d993a32a",
+    "name": "本番環境では HTTPS を強制すべきです",
+    "description": "`config.force_ssl = true` のない本番環境を報告します。",
+    "rationale": "この設定がないと、アプリケーションは平文でも応答し、他人が読める経路で Cookie が送られることがあります（CWE-319）。アプリケーションの前のサーバーが同じことをしていれば不要です。"
+  },
+  "brakeman:certificate-validation": {
+    "source": "ccf166d538a9d73f",
+    "name": "接続では証明書を検証すべきです",
+    "description": "`OpenSSL::SSL::VERIFY_NONE` を使う接続を報告します。",
+    "rationale": "検証しないと、経路上の誰もがサーバーの代わりに応答できます（CWE-295）。"
+  },
+  "brakeman:weak-hash": {
+    "source": "78bee741f261bb23",
+    "name": "弱いハッシュアルゴリズムの使用は見直すべきです",
+    "description": "MD5 と SHA-1 を報告します。",
+    "rationale": "これらのアルゴリズムでは、同じハッシュになる 2 つの文字列を作ることができ、パスワードもハッシュからすぐに見つかります（CWE-328）。キャッシュのキーのように、ハッシュが保護のためでなければ問題ありません。"
+  },
+  "brakeman:weak-rsa": {
+    "source": "403c258689193828",
+    "name": "RSA には長い鍵と安全なパディングを使うべきです",
+    "description": "2048 ビットより短い RSA 鍵と、OAEP パディングを使わない暗号化を報告します。",
+    "rationale": "短い鍵は計算で求められ、古いパディングでは攻撃者がメッセージを復元できます（CWE-326）。"
+  },
+  "brakeman:regex-dos": {
+    "source": "a14a33127eedabcf",
+    "name": "リクエストのデータを正規表現にすべきではありません",
+    "description": "リクエストから来る可能性のある値で作られた正規表現を報告します。",
+    "rationale": "遅くなるように書かれた正規表現は、短い文字列でもサーバーを何分も占有します（CWE-1333）。`Regexp.escape` は値をただの文字列にします。"
+  },
+  "brakeman:validation-regex": {
+    "source": "97f58a04ab5e5f0d",
+    "name": "形式の検証は文字列全体を対象にすべきです",
+    "description": "正規表現に `^` と `$` を使う検証や、アンカーのない検証を報告します。",
+    "rationale": "Ruby では `^` と `$` が各行に一致するため、複数行の値は正しい行が 1 つあれば通ります（CWE-777）。`\\A` と `\\z` は文字列全体に一致します。"
+  },
+  "brakeman:symbol-dos": {
+    "source": "fc13dcd878244d3f",
+    "name": "リクエストのデータをシンボルにすべきではありません",
+    "description": "リクエストから来る可能性のある値から作られたシンボルを報告します。",
+    "rationale": "Ruby 2.2 より前ではシンボルが解放されず、多数のリクエストでメモリーが埋まるおそれがありました（CWE-400）。"
+  },
+  "brakeman:divide-by-zero": {
+    "source": "1e720de12c4adc1b",
+    "name": "数値をゼロで割るべきではありません",
+    "description": "整数のゼロ除算を報告します。",
+    "rationale": "整数をゼロで割ると `ZeroDivisionError` が発生します（CWE-369）。"
+  },
+  "brakeman:known-vulnerability": {
+    "source": "235b17f943dff73b",
+    "name": "Rails とその gem、Ruby に既知の脆弱性があるべきではありません",
+    "description": "公開済みの脆弱性があり、アプリケーションが影響を受ける Ruby、Rails、一部の gem のバージョンを報告します。バージョンに関する指摘は `config/application.rb` の 1 行目に表示されます。",
+    "rationale": "公開された脆弱性は、悪用の方法も公開されています（CWE-1395）。メッセージには、脆弱性とそれを修正したバージョンが示されます。Brakeman が知っているのは一部の gem だけで、その他の依存関係には専用のツールが必要です。"
+  },
+  "brakeman:unsupported-version": {
+    "source": "d56de93da8898c5e",
+    "name": "Rails と Ruby は修正が提供されているバージョンを使うべきです",
+    "description": "サポートが終了した、または終了間近の Rails と Ruby のバージョンを報告します。",
+    "rationale": "サポート終了後に見つかった脆弱性は修正されません（CWE-1104）。"
+  }
+}

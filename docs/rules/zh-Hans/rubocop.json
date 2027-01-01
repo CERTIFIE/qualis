@@ -1,0 +1,2286 @@
+{
+  "rubocop:lint-ambiguous-assignment": {
+    "source": "f6ced84aa74d8cbc",
+    "name": "检测写错的简写赋值",
+    "description": "检测写错的简写赋值。原样运行 RuboCop 的 `Lint/AmbiguousAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ambiguous-block-association": {
+    "source": "b77c2a98e443339f",
+    "name": "检测参数未加括号传入时，代码块与方法之间有歧义的关联",
+    "description": "检测参数未加括号传入时，代码块与方法之间有歧义的关联。原样运行 RuboCop 的 `Lint/AmbiguousBlockAssociation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ambiguous-operator": {
+    "source": "e2da837b8eeaa57f",
+    "name": "检测无括号方法调用的第一个参数中有歧义的运算符",
+    "description": "检测无括号方法调用的第一个参数中有歧义的运算符。原样运行 RuboCop 的 `Lint/AmbiguousOperator` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ambiguous-operator-precedence": {
+    "source": "47b115ccf166b8d2",
+    "name": "检测包含多个二元运算且优先级有歧义的表达式",
+    "description": "检测包含多个二元运算且优先级有歧义的表达式。原样运行 RuboCop 的 `Lint/AmbiguousOperatorPrecedence` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ambiguous-range": {
+    "source": "782ec86ac3789c16",
+    "name": "检测边界有歧义的范围",
+    "description": "检测边界有歧义的范围。原样运行 RuboCop 的 `Lint/AmbiguousRange` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ambiguous-regexp-literal": {
+    "source": "dfa8aefb4b419fad",
+    "name": "检测无括号方法调用的第一个参数中有歧义的正则表达式字面量",
+    "description": "检测无括号方法调用的第一个参数中有歧义的正则表达式字面量。原样运行 RuboCop 的 `Lint/AmbiguousRegexpLiteral` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-array-literal-in-regexp": {
+    "source": "7407fac9ba3e65b7",
+    "name": "检测插入到正则表达式中的数组字面量",
+    "description": "检测插入到正则表达式中的数组字面量。原样运行 RuboCop 的 `Lint/ArrayLiteralInRegexp` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-assignment-in-condition": {
+    "source": "5953e462275b3315",
+    "name": "不要在条件中使用赋值",
+    "description": "不要在条件中使用赋值。原样运行 RuboCop 的 `Lint/AssignmentInCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-big-decimal-new": {
+    "source": "277b5f7e06de2fec",
+    "name": "BigDecimal.new() 已弃用",
+    "description": "`BigDecimal.new()` 已弃用。请使用 `BigDecimal()`。原样运行 RuboCop 的 `Lint/BigDecimalNew` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-binary-operator-with-identical-operands": {
+    "source": "12598a9b18326b38",
+    "name": "检测两侧操作数相同的二元运算符",
+    "description": "检测两侧操作数相同的二元运算符。原样运行 RuboCop 的 `Lint/BinaryOperatorWithIdenticalOperands` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-boolean-symbol": {
+    "source": "e5b10af46ae463d2",
+    "name": "检测符号 :true 和 :false",
+    "description": "检测符号 `:true` 和 `:false`。原样运行 RuboCop 的 `Lint/BooleanSymbol` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-circular-argument-reference": {
+    "source": "2f02ecbad149d1b3",
+    "name": "可选参数的默认值不应引用该参数自身",
+    "description": "可选参数的默认值不应引用该参数自身。原样运行 RuboCop 的 `Lint/CircularArgumentReference` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-constant-definition-in-block": {
+    "source": "082d3d98a29c2cf9",
+    "name": "不要在代码块中定义常量",
+    "description": "不要在代码块中定义常量。原样运行 RuboCop 的 `Lint/ConstantDefinitionInBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-constant-overwritten-in-rescue": {
+    "source": "c4fe00886964b216",
+    "name": "检测使用 rescue => 时用结果覆盖异常的情况",
+    "description": "检测使用 `rescue =>` 时用结果覆盖异常的情况。原样运行 RuboCop 的 `Lint/ConstantOverwrittenInRescue` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-constant-reassignment": {
+    "source": "dc1a9442f48e40ff",
+    "name": "检测对常量的重新赋值",
+    "description": "检测对常量的重新赋值。原样运行 RuboCop 的 `Lint/ConstantReassignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-constant-resolution": {
+    "source": "46abaec8af287e41",
+    "name": "检查常量是否用 :: 完全限定",
+    "description": "检查常量是否用 `::` 完全限定。原样运行 RuboCop 的 `Lint/ConstantResolution` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-data-define-override": {
+    "source": "3efb16ba4aebaefc",
+    "name": "禁止通过 Data.define 覆盖 Data 的内置方法",
+    "description": "禁止通过 `Data.define` 覆盖 `Data` 的内置方法。原样运行 RuboCop 的 `Lint/DataDefineOverride` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-debugger": {
+    "source": "9306f1352760491f",
+    "name": "检测对调试器的调用",
+    "description": "检测对调试器的调用。原样运行 RuboCop 的 `Lint/Debugger` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与同样会读取 ERB 模板的 `ruby:no-debugger` 重叠，因此默认禁用。"
+  },
+  "rubocop:lint-deprecated-class-methods": {
+    "source": "bcc29d0de2ba8f51",
+    "name": "检测对已弃用类方法的调用",
+    "description": "检测对已弃用类方法的调用。原样运行 RuboCop 的 `Lint/DeprecatedClassMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-deprecated-constants": {
+    "source": "47a7600fec2be2d2",
+    "name": "检测已弃用的常量",
+    "description": "检测已弃用的常量。原样运行 RuboCop 的 `Lint/DeprecatedConstants` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-deprecated-open-ssl-constant": {
+    "source": "76f1a69b2c459c56",
+    "name": "不要为 OpenSSL::Cipher 和 OpenSSL::Digest 使用算法常量",
+    "description": "不要为 `OpenSSL::Cipher` 和 `OpenSSL::Digest` 使用算法常量。原样运行 RuboCop 的 `Lint/DeprecatedOpenSSLConstant` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-disjunctive-assignment-in-constructor": {
+    "source": "00d90b3ffeb5f69c",
+    "name": "在构造函数中，应优先使用普通赋值而不是条件赋值",
+    "description": "在构造函数中，应优先使用普通赋值而不是条件赋值。原样运行 RuboCop 的 `Lint/DisjunctiveAssignmentInConstructor` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-branch": {
+    "source": "1ffb36f55f46553c",
+    "name": "检查 if/unless、case-when 和 rescue 结构中没有重复的主体",
+    "description": "检查 `if/unless`、`case-when` 和 `rescue` 结构中没有重复的主体。原样运行 RuboCop 的 `Lint/DuplicateBranch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-case-condition": {
+    "source": "32ad9a06ac5aec43",
+    "name": "不要在 case 条件中重复值",
+    "description": "不要在 case 条件中重复值。原样运行 RuboCop 的 `Lint/DuplicateCaseCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-elsif-condition": {
+    "source": "00548beed383335e",
+    "name": "不要在 elsif 中重复条件",
+    "description": "不要在 `elsif` 中重复条件。原样运行 RuboCop 的 `Lint/DuplicateElsifCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-hash-key": {
+    "source": "8d70e2c1a6879b08",
+    "name": "检测哈希字面量中的重复键",
+    "description": "检测哈希字面量中的重复键。原样运行 RuboCop 的 `Lint/DuplicateHashKey` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-magic-comment": {
+    "source": "aa2da734a8e350f8",
+    "name": "检测重复的魔法注释",
+    "description": "检测重复的魔法注释。原样运行 RuboCop 的 `Lint/DuplicateMagicComment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-match-pattern": {
+    "source": "c5401d0906f0e1ab",
+    "name": "不要在 in 关键字中重复模式",
+    "description": "不要在 `in` 关键字中重复模式。原样运行 RuboCop 的 `Lint/DuplicateMatchPattern` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-methods": {
+    "source": "06794d7d05db8831",
+    "name": "检测重复的方法定义",
+    "description": "检测重复的方法定义。原样运行 RuboCop 的 `Lint/DuplicateMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-regexp-character-class-element": {
+    "source": "d500f118fd876039",
+    "name": "检测正则表达式字符类中的重复元素",
+    "description": "检测正则表达式字符类中的重复元素。原样运行 RuboCop 的 `Lint/DuplicateRegexpCharacterClassElement` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-require": {
+    "source": "7cfeaec592f5fc66",
+    "name": "检测重复的 require 和 require_relative",
+    "description": "检测重复的 `require` 和 `require_relative`。原样运行 RuboCop 的 `Lint/DuplicateRequire` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-rescue-exception": {
+    "source": "16ae43443ecff255",
+    "name": "检查 rescue 表达式中没有重复的异常",
+    "description": "检查 `rescue` 表达式中没有重复的异常。原样运行 RuboCop 的 `Lint/DuplicateRescueException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-duplicate-set-element": {
+    "source": "275f7d474327b61e",
+    "name": "检测 Set 中的重复元素",
+    "description": "检测 Set 中的重复元素。原样运行 RuboCop 的 `Lint/DuplicateSetElement` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-each-with-object-argument": {
+    "source": "f1b6fb6f22729c7f",
+    "name": "检测传给 each_with_object 的不可变参数",
+    "description": "检测传给 each_with_object 的不可变参数。原样运行 RuboCop 的 `Lint/EachWithObjectArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-else-layout": {
+    "source": "a0ced01e886b3056",
+    "name": "检测 else 块中奇怪的代码排列",
+    "description": "检测 else 块中奇怪的代码排列。原样运行 RuboCop 的 `Lint/ElseLayout` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-block": {
+    "source": "4efc2c75d5bf0d71",
+    "name": "检测没有主体的代码块",
+    "description": "检测没有主体的代码块。原样运行 RuboCop 的 `Lint/EmptyBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-class": {
+    "source": "3d6f9fe7dfab99b8",
+    "name": "检测没有主体的类和元类",
+    "description": "检测没有主体的类和元类。原样运行 RuboCop 的 `Lint/EmptyClass` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-conditional-body": {
+    "source": "8b2c70e8ff95cc5a",
+    "name": "检测没有主体的 if、elsif 和 unless 分支",
+    "description": "检测没有主体的 `if`、`elsif` 和 `unless` 分支。原样运行 RuboCop 的 `Lint/EmptyConditionalBody` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-ensure": {
+    "source": "24abf8a6cf18c266",
+    "name": "检测空的 ensure 块",
+    "description": "检测空的 ensure 块。原样运行 RuboCop 的 `Lint/EmptyEnsure` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-expression": {
+    "source": "dffa37e2e54c464d",
+    "name": "检测空表达式",
+    "description": "检测空表达式。原样运行 RuboCop 的 `Lint/EmptyExpression` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-file": {
+    "source": "376c82119b61092e",
+    "name": "要求 Ruby 源文件不为空",
+    "description": "要求 Ruby 源文件不为空。原样运行 RuboCop 的 `Lint/EmptyFile` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-in-pattern": {
+    "source": "24d9d8506dd1ddce",
+    "name": "检测没有主体的 in 模式分支",
+    "description": "检测没有主体的 `in` 模式分支。原样运行 RuboCop 的 `Lint/EmptyInPattern` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-interpolation": {
+    "source": "4697dd263e4170d2",
+    "name": "检测字符串中的空插值",
+    "description": "检测字符串中的空插值。原样运行 RuboCop 的 `Lint/EmptyInterpolation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-empty-when": {
+    "source": "6f29c15091f52699",
+    "name": "检测主体为空的 when 分支",
+    "description": "检测主体为空的 `when` 分支。原样运行 RuboCop 的 `Lint/EmptyWhen` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ensure-return": {
+    "source": "c6b88f672340ab96",
+    "name": "不要在 ensure 块中使用 return",
+    "description": "不要在 ensure 块中使用 return。原样运行 RuboCop 的 `Lint/EnsureReturn` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-return-in-ensure` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:lint-erb-new-arguments": {
+    "source": "fe68bc65b2a73298",
+    "name": "对 ERB.new 使用关键字参数 :trim_mode 和 :eoutvar",
+    "description": "对 `ERB.new` 使用关键字参数 `:trim_mode` 和 `:eoutvar`。原样运行 RuboCop 的 `Lint/ErbNewArguments` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-flip-flop": {
+    "source": "5f0bc97279d565fc",
+    "name": "检测 flip-flop 运算符",
+    "description": "检测 flip-flop 运算符。原样运行 RuboCop 的 `Lint/FlipFlop` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-float-comparison": {
+    "source": "1247357f314f629c",
+    "name": "检测浮点数的精确比较",
+    "description": "检测浮点数的精确比较。原样运行 RuboCop 的 `Lint/FloatComparison` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-float-out-of-range": {
+    "source": "aecf32eb2cfa1bd2",
+    "name": "检测 Ruby 无法表示的过大或过小的浮点数字面量",
+    "description": "检测 Ruby 无法表示的过大或过小的浮点数字面量。原样运行 RuboCop 的 `Lint/FloatOutOfRange` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-format-parameter-mismatch": {
+    "source": "87595837d5225a6f",
+    "name": "检测格式字段与 format/sprintf/% 的参数不匹配",
+    "description": "检测格式字段与 `format`/`sprintf`/`%` 的参数不匹配。原样运行 RuboCop 的 `Lint/FormatParameterMismatch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-hash-compare-by-identity": {
+    "source": "7e307179ba9ef053",
+    "name": "应优先使用 Hash#compare_by_identity，而不是用 object_id 作为键",
+    "description": "应优先使用 `Hash#compare_by_identity`，而不是用 `object_id` 作为键。原样运行 RuboCop 的 `Lint/HashCompareByIdentity` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-hash-new-with-keyword-arguments-as-default": {
+    "source": "58a31da2163350ab",
+    "name": "检测在 Hash.new 中用关键字参数作为默认值的已弃用写法",
+    "description": "检测在 `Hash.new` 中用关键字参数作为默认值的已弃用写法。原样运行 RuboCop 的 `Lint/HashNewWithKeywordArgumentsAsDefault` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-heredoc-method-call-position": {
+    "source": "f54285759e50fbe8",
+    "name": "检查接收者为 HEREDOC 的方法调用的顺序",
+    "description": "检查接收者为 HEREDOC 的方法调用的顺序。原样运行 RuboCop 的 `Lint/HeredocMethodCallPosition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-identity-comparison": {
+    "source": "c5e0db9c17b30d17",
+    "name": "比较 object_id 时，应优先使用 equal? 而不是 ==",
+    "description": "比较 `object_id` 时，应优先使用 `equal?` 而不是 `==`。原样运行 RuboCop 的 `Lint/IdentityComparison` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-implicit-string-concatenation": {
+    "source": "cc37e61e08ea4a98",
+    "name": "检测同一行上相邻的字符串字面量，它们更适合写成一个字符串",
+    "description": "检测同一行上相邻的字符串字面量，它们更适合写成一个字符串。原样运行 RuboCop 的 `Lint/ImplicitStringConcatenation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-incompatible-io-select-with-fiber-scheduler": {
+    "source": "dfef7c0ec0f5f9d5",
+    "name": "检测与 Fiber Scheduler 不兼容的 IO.select",
+    "description": "检测与 Fiber Scheduler 不兼容的 `IO.select`。原样运行 RuboCop 的 `Lint/IncompatibleIoSelectWithFiberScheduler` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ineffective-access-modifier": {
+    "source": "691648b616c7f45d",
+    "name": "检测试图用 private 或 protected 设置类方法可见性的写法，这不起作用",
+    "description": "检测试图用 `private` 或 `protected` 设置类方法可见性的写法，这不起作用。原样运行 RuboCop 的 `Lint/IneffectiveAccessModifier` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-inherit-exception": {
+    "source": "4f3aa3707e898941",
+    "name": "避免继承 Exception 类",
+    "description": "避免继承 `Exception` 类。原样运行 RuboCop 的 `Lint/InheritException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-interpolation-check": {
+    "source": "b647ee8e9cab3e2e",
+    "name": "检测单引号字符串中的插值",
+    "description": "检测单引号字符串中的插值。原样运行 RuboCop 的 `Lint/InterpolationCheck` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-it-without-arguments-in-block": {
+    "source": "b34c11536e9d8a18",
+    "name": "检查代码块中不带参数的 it 调用",
+    "description": "检查代码块中不带参数的 `it` 调用。原样运行 RuboCop 的 `Lint/ItWithoutArgumentsInBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-lambda-without-literal-block": {
+    "source": "2ca21f814dd65a85",
+    "name": "检查不带字面量代码块的 lambda 用法",
+    "description": "检查不带字面量代码块的 lambda 用法。原样运行 RuboCop 的 `Lint/LambdaWithoutLiteralBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-literal-as-condition": {
+    "source": "9599ac0839909dd3",
+    "name": "检查用作条件的字面量",
+    "description": "检查用作条件的字面量。原样运行 RuboCop 的 `Lint/LiteralAsCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-literal-assignment-in-condition": {
+    "source": "9d4898b73e25f9f9",
+    "name": "检测条件中的字面量赋值",
+    "description": "检测条件中的字面量赋值。原样运行 RuboCop 的 `Lint/LiteralAssignmentInCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-literal-in-interpolation": {
+    "source": "45c3ee14dc9b76b7",
+    "name": "检测插值中使用的字面量",
+    "description": "检测插值中使用的字面量。原样运行 RuboCop 的 `Lint/LiteralInInterpolation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-loop": {
+    "source": "f69845f09e51d324",
+    "name": "对于后置条件的循环，请使用带 break 的 Kernel#loop，而不是 begin/end/until 或 begin/end/while",
+    "description": "对于后置条件的循环，请使用带 break 的 Kernel#loop，而不是 begin/end/until 或 begin/end/while。原样运行 RuboCop 的 `Lint/Loop` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-misplaced-magic-comment": {
+    "source": "be0a5ba8aca53412",
+    "name": "检测放在 Ruby 会默默忽略的位置的魔法注释",
+    "description": "检测放在 Ruby 会默默忽略的位置的魔法注释。原样运行 RuboCop 的 `Lint/MisplacedMagicComment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-missing-cop-enable-directive": {
+    "source": "00309210ea28e364",
+    "name": "检查 # rubocop:disable 之后是否有 # rubocop:enable",
+    "description": "检查 `# rubocop:disable` 之后是否有 `# rubocop:enable`。原样运行 RuboCop 的 `Lint/MissingCopEnableDirective` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-missing-super": {
+    "source": "98746de524eb6a78",
+    "name": "检测没有调用 super 的构造函数和生命周期回调",
+    "description": "检测没有调用 `super` 的构造函数和生命周期回调。原样运行 RuboCop 的 `Lint/MissingSuper` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-mixed-case-range": {
+    "source": "829b4cd87b545876",
+    "name": "检测大小写混合的字符范围，因为它们很可能包含意外的字符",
+    "description": "检测大小写混合的字符范围，因为它们很可能包含意外的字符。原样运行 RuboCop 的 `Lint/MixedCaseRange` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-mixed-regexp-capture-types": {
+    "source": "50f8bb8cef8b3c5a",
+    "name": "不要在一个正则表达式中混用命名捕获和编号捕获",
+    "description": "不要在一个正则表达式中混用命名捕获和编号捕获。原样运行 RuboCop 的 `Lint/MixedRegexpCaptureTypes` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-multiple-comparison": {
+    "source": "603484e914c214ce",
+    "name": "使用 && 运算符比较多个值",
+    "description": "使用 `&&` 运算符比较多个值。原样运行 RuboCop 的 `Lint/MultipleComparison` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-nested-method-definition": {
+    "source": "da56cfd278072ed2",
+    "name": "不要嵌套定义方法",
+    "description": "不要嵌套定义方法。原样运行 RuboCop 的 `Lint/NestedMethodDefinition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-nested-percent-literal": {
+    "source": "8492ed69b3d18d97",
+    "name": "检测嵌套的百分号字面量",
+    "description": "检测嵌套的百分号字面量。原样运行 RuboCop 的 `Lint/NestedPercentLiteral` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-next-without-accumulator": {
+    "source": "62f2dae4c3f936ea",
+    "name": "在 reduce/inject 代码块中调用 next 时不要省略累加器",
+    "description": "在 `reduce`/`inject` 代码块中调用 `next` 时不要省略累加器。原样运行 RuboCop 的 `Lint/NextWithoutAccumulator` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-no-return-in-begin-end-blocks": {
+    "source": "2b2298f71942d57d",
+    "name": "不要在值被赋给变量的 begin..end 块中使用 return",
+    "description": "不要在值被赋给变量的 `begin..end` 块中使用 `return`。原样运行 RuboCop 的 `Lint/NoReturnInBeginEndBlocks` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-non-atomic-file-operation": {
+    "source": "efd488c7072963b6",
+    "name": "检测非原子的文件操作",
+    "description": "检测非原子的文件操作。原样运行 RuboCop 的 `Lint/NonAtomicFileOperation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-non-deterministic-require-order": {
+    "source": "239dd70efb76231e",
+    "name": "加载文件时，始终对 Dir.glob 返回的数组排序",
+    "description": "加载文件时，始终对 Dir.glob 返回的数组排序。原样运行 RuboCop 的 `Lint/NonDeterministicRequireOrder` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-non-local-exit-from-iterator": {
+    "source": "20b5f7f985aa06c3",
+    "name": "不要在迭代器中使用 return 退出方法",
+    "description": "不要在迭代器中使用 return 退出方法。原样运行 RuboCop 的 `Lint/NonLocalExitFromIterator` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-number-conversion": {
+    "source": "e91a672fa521c235",
+    "name": "检测数字转换方法的不安全用法",
+    "description": "检测数字转换方法的不安全用法。原样运行 RuboCop 的 `Lint/NumberConversion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-numbered-parameter-assignment": {
+    "source": "54786ce967c16fa0",
+    "name": "检测对编号参数的赋值",
+    "description": "检测对编号参数的赋值。原样运行 RuboCop 的 `Lint/NumberedParameterAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-numeric-operation-with-constant-result": {
+    "source": "27396487ca930052",
+    "name": "检测结果恒定的数值运算",
+    "description": "检测结果恒定的数值运算。原样运行 RuboCop 的 `Lint/NumericOperationWithConstantResult` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-or-assignment-to-constant": {
+    "source": "69de4101488e25c0",
+    "name": "检测对常量的意外条件赋值",
+    "description": "检测对常量的意外条件赋值。原样运行 RuboCop 的 `Lint/OrAssignmentToConstant` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-ordered-magic-comments": {
+    "source": "fc04214c401c9877",
+    "name": "检查魔法注释的顺序，以及没有魔法注释位于 shebang 之前",
+    "description": "检查魔法注释的顺序，以及没有魔法注释位于 shebang 之前。原样运行 RuboCop 的 `Lint/OrderedMagicComments` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-out-of-range-regexp-ref": {
+    "source": "55f404b5995240c2",
+    "name": "检测对正则表达式中不存在的捕获组的引用，因为它们始终返回 nil",
+    "description": "检测对正则表达式中不存在的捕获组的引用，因为它们始终返回 nil。原样运行 RuboCop 的 `Lint/OutOfRangeRegexpRef` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-parentheses-as-grouped-expression": {
+    "source": "0b6aada4a7e18ac7",
+    "name": "检测左括号前有空格的方法调用",
+    "description": "检测左括号前有空格的方法调用。原样运行 RuboCop 的 `Lint/ParenthesesAsGroupedExpression` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-percent-string-array": {
+    "source": "a2d12fc8e44aa7f3",
+    "name": "检测 %w/%W 字面量中多余的逗号和引号",
+    "description": "检测 %w/%W 字面量中多余的逗号和引号。原样运行 RuboCop 的 `Lint/PercentStringArray` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-percent-symbol-array": {
+    "source": "a62f31513d9ba5f8",
+    "name": "检测 %i/%I 字面量中多余的逗号和冒号",
+    "description": "检测 %i/%I 字面量中多余的逗号和冒号。原样运行 RuboCop 的 `Lint/PercentSymbolArray` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-raise-exception": {
+    "source": "721e3dcaa921324f",
+    "name": "检测抛出 Exception 类的 raise 或 fail 语句",
+    "description": "检测抛出 `Exception` 类的 `raise` 或 `fail` 语句。原样运行 RuboCop 的 `Lint/RaiseException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-rand-one": {
+    "source": "29f329ffb7970062",
+    "name": "检测 rand(1) 调用",
+    "description": "检测 `rand(1)` 调用。这类调用始终返回 `0`，很可能是错误。原样运行 RuboCop 的 `Lint/RandOne` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-cop-enable-directive": {
+    "source": "9ff48541349bf49b",
+    "name": "检测可以删除的 rubocop:enable 注释",
+    "description": "检测可以删除的 rubocop:enable 注释。原样运行 RuboCop 的 `Lint/RedundantCopEnableDirective` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-dir-glob-sort": {
+    "source": "06e3f3d0f54bff48",
+    "name": "检测对 Dir.glob 和 Dir[] 多余的 sort",
+    "description": "检测对 `Dir.glob` 和 `Dir[]` 多余的 `sort`。原样运行 RuboCop 的 `Lint/RedundantDirGlobSort` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-regexp-quantifiers": {
+    "source": "ceab06a7026205bb",
+    "name": "检测正则表达式中多余的量词",
+    "description": "检测正则表达式中多余的量词。原样运行 RuboCop 的 `Lint/RedundantRegexpQuantifiers` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-require-statement": {
+    "source": "9015b68c147fb209",
+    "name": "检测不必要的 require 语句",
+    "description": "检测不必要的 `require` 语句。原样运行 RuboCop 的 `Lint/RedundantRequireStatement` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-safe-navigation": {
+    "source": "0500068a72556898",
+    "name": "检测多余的安全导航调用",
+    "description": "检测多余的安全导航调用。原样运行 RuboCop 的 `Lint/RedundantSafeNavigation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-splat-expansion": {
+    "source": "0fd8cd2ac05ad8db",
+    "name": "检测对字面量不必要的 splat",
+    "description": "检测对字面量不必要的 splat。原样运行 RuboCop 的 `Lint/RedundantSplatExpansion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-string-coercion": {
+    "source": "c49854b014c527ca",
+    "name": "检测字符串插值中使用的 Object#to_s",
+    "description": "检测字符串插值中使用的 Object#to_s。原样运行 RuboCop 的 `Lint/RedundantStringCoercion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-type-conversion": {
+    "source": "00aa1bfdd5637ac8",
+    "name": "检测将字面量转换为相同类型的多余操作",
+    "description": "检测将字面量转换为相同类型的多余操作。原样运行 RuboCop 的 `Lint/RedundantTypeConversion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-with-index": {
+    "source": "686aa17093d99a5c",
+    "name": "检测多余的 with_index",
+    "description": "检测多余的 `with_index`。原样运行 RuboCop 的 `Lint/RedundantWithIndex` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-redundant-with-object": {
+    "source": "a0da5242fb8b9327",
+    "name": "检测多余的 with_object",
+    "description": "检测多余的 `with_object`。原样运行 RuboCop 的 `Lint/RedundantWithObject` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-refinement-import-methods": {
+    "source": "ced0c81d6078d346",
+    "name": "在 refine 块中使用 Refinement#import_methods，而不是 include 或 prepend",
+    "description": "在 `refine` 块中使用 `Refinement#import_methods`，而不是 `include` 或 `prepend`。原样运行 RuboCop 的 `Lint/RefinementImportMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-regexp-as-condition": {
+    "source": "9509fadf792dff14",
+    "name": "不要用正则表达式字面量作为条件",
+    "description": "不要用正则表达式字面量作为条件。它会隐式匹配 `$_`。原样运行 RuboCop 的 `Lint/RegexpAsCondition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-require-parentheses": {
+    "source": "3751bdf4a6dd1595",
+    "name": "在方法调用中使用括号，避免对优先级产生误解",
+    "description": "在方法调用中使用括号，避免对优先级产生误解。原样运行 RuboCop 的 `Lint/RequireParentheses` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-require-range-parentheses": {
+    "source": "3ef1c94d687aa69c",
+    "name": "当范围的结尾位于换行之后时，检查范围字面量是否放在括号中",
+    "description": "当范围的结尾位于换行之后时，检查范围字面量是否放在括号中。原样运行 RuboCop 的 `Lint/RequireRangeParentheses` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-require-relative-self-path": {
+    "source": "47328973de3ea026",
+    "name": "检测用 require_relative 加载自身的文件",
+    "description": "检测用 `require_relative` 加载自身的文件。原样运行 RuboCop 的 `Lint/RequireRelativeSelfPath` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-rescue-exception": {
+    "source": "1bc85010b8e1acd4",
+    "name": "避免捕获 Exception 类",
+    "description": "避免捕获 Exception 类。原样运行 RuboCop 的 `Lint/RescueException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-rescue-exception` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:lint-rescue-type": {
+    "source": "fc1809b76e06271c",
+    "name": "避免捕获可能导致 TypeError 的非常量",
+    "description": "避免捕获可能导致 `TypeError` 的非常量。原样运行 RuboCop 的 `Lint/RescueType` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-return-in-void-context": {
+    "source": "248007b2dc3a6985",
+    "name": "检测在值会被忽略的位置带值的 return",
+    "description": "检测在值会被忽略的位置带值的 return。原样运行 RuboCop 的 `Lint/ReturnInVoidContext` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-safe-navigation-chain": {
+    "source": "b3a6b5bdf593e662",
+    "name": "不要在安全导航运算符之后链接普通方法调用",
+    "description": "不要在安全导航运算符之后链接普通方法调用。原样运行 RuboCop 的 `Lint/SafeNavigationChain` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-safe-navigation-consistency": {
+    "source": "ad217e9e38b05967",
+    "name": "检查在 && 或 || 条件中，对同一对象的所有方法调用都一致而恰当地使用了安全导航，不多也不少",
+    "description": "检查在 `&&` 或 `||` 条件中，对同一对象的所有方法调用都一致而恰当地使用了安全导航，不多也不少。原样运行 RuboCop 的 `Lint/SafeNavigationConsistency` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-safe-navigation-with-empty": {
+    "source": "a6103a8d1f5c592b",
+    "name": "避免在条件中使用 foo&.empty?",
+    "description": "避免在条件中使用 `foo&.empty?`。原样运行 RuboCop 的 `Lint/SafeNavigationWithEmpty` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-script-permission": {
+    "source": "f48bf562219d44ab",
+    "name": "为脚本文件授予执行权限",
+    "description": "为脚本文件授予执行权限。原样运行 RuboCop 的 `Lint/ScriptPermission` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-self-assignment": {
+    "source": "ef6ac00eed9305e0",
+    "name": "检测变量对自身的赋值",
+    "description": "检测变量对自身的赋值。原样运行 RuboCop 的 `Lint/SelfAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-send-with-mixin-argument": {
+    "source": "9cb36a6dd2ebed97",
+    "name": "检测用 send 混入模块的写法",
+    "description": "检测用 `send` 混入模块的写法。原样运行 RuboCop 的 `Lint/SendWithMixinArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-shadowed-argument": {
+    "source": "271d34020773ebd4",
+    "name": "避免在使用参数之前对其重新赋值",
+    "description": "避免在使用参数之前对其重新赋值。原样运行 RuboCop 的 `Lint/ShadowedArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-shadowed-exception": {
+    "source": "89daad2e36bd0382",
+    "name": "避免在较低层级的异常之前捕获较高层级的异常",
+    "description": "避免在较低层级的异常之前捕获较高层级的异常。原样运行 RuboCop 的 `Lint/ShadowedException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-shadowing-outer-local-variable": {
+    "source": "51a43f50763c8cdc",
+    "name": "代码块的参数或局部变量不要与外部局部变量同名",
+    "description": "代码块的参数或局部变量不要与外部局部变量同名。原样运行 RuboCop 的 `Lint/ShadowingOuterLocalVariable` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-shared-mutable-default": {
+    "source": "29175f8caa2f784f",
+    "name": "检测创建 Hash 时用作默认值的可变字面量",
+    "description": "检测创建 Hash 时用作默认值的可变字面量。原样运行 RuboCop 的 `Lint/SharedMutableDefault` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-struct-new-override": {
+    "source": "ec75b95e73e8a210",
+    "name": "禁止通过 Struct.new 覆盖 Struct 的内置方法",
+    "description": "禁止通过 `Struct.new` 覆盖 `Struct` 的内置方法。原样运行 RuboCop 的 `Lint/StructNewOverride` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-suppressed-exception": {
+    "source": "ca9ea8d8765fced7",
+    "name": "不要隐藏异常",
+    "description": "不要隐藏异常。原样运行 RuboCop 的 `Lint/SuppressedException` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-empty-rescue` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:lint-suppressed-exception-in-number-conversion": {
+    "source": "f4f5d0dc619ef12d",
+    "name": "检测可能会无意中吞掉与数字转换无关的异常的情况",
+    "description": "检测可能会无意中吞掉与数字转换无关的异常的情况。原样运行 RuboCop 的 `Lint/SuppressedExceptionInNumberConversion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-symbol-conversion": {
+    "source": "64f1bb04aeb6436f",
+    "name": "检测不必要的符号转换",
+    "description": "检测不必要的符号转换。原样运行 RuboCop 的 `Lint/SymbolConversion` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-to-enum-arguments": {
+    "source": "6fbcdc94e16088a0",
+    "name": "确保为当前方法调用的 to_enum/enum_for 带有正确的参数",
+    "description": "确保为当前方法调用的 `to_enum`/`enum_for` 带有正确的参数。原样运行 RuboCop 的 `Lint/ToEnumArguments` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-to-json": {
+    "source": "060a3d33a47a681a",
+    "name": "确保 #to_json 包含一个可选参数",
+    "description": "确保 #to_json 包含一个可选参数。原样运行 RuboCop 的 `Lint/ToJSON` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-top-level-return-with-argument": {
+    "source": "865b7a75beb88155",
+    "name": "检测顶层带参数的 return 语句",
+    "description": "检测顶层带参数的 return 语句。原样运行 RuboCop 的 `Lint/TopLevelReturnWithArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-trailing-comma-in-attribute-declaration": {
+    "source": "f9397f263259efa3",
+    "name": "检测属性声明末尾的逗号",
+    "description": "检测属性声明末尾的逗号。原样运行 RuboCop 的 `Lint/TrailingCommaInAttributeDeclaration` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-triple-quotes": {
+    "source": "c36231e7c758bef3",
+    "name": "检测无用的三重引号",
+    "description": "检测无用的三重引号。原样运行 RuboCop 的 `Lint/TripleQuotes` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-underscore-prefixed-variable-name": {
+    "source": "4bf59d6f20247e70",
+    "name": "不要为会被使用的变量加前缀 _",
+    "description": "不要为会被使用的变量加前缀 `_`。原样运行 RuboCop 的 `Lint/UnderscorePrefixedVariableName` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unescaped-bracket-in-regexp": {
+    "source": "7cb5967af020340a",
+    "name": "检测正则表达式中未转义的 ]",
+    "description": "检测正则表达式中未转义的 `]`。原样运行 RuboCop 的 `Lint/UnescapedBracketInRegexp` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unexpected-block-arity": {
+    "source": "2767a561fcd0aa42",
+    "name": "查找参数少于调用方法所期望数量的代码块",
+    "description": "查找参数少于调用方法所期望数量的代码块。原样运行 RuboCop 的 `Lint/UnexpectedBlockArity` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unified-integer": {
+    "source": "e1003c4b7805c491",
+    "name": "使用 Integer，而不是 Fixnum 或 Bignum",
+    "description": "使用 Integer，而不是 Fixnum 或 Bignum。原样运行 RuboCop 的 `Lint/UnifiedInteger` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unmodified-reduce-accumulator": {
+    "source": "ed21f3525bfe7f1d",
+    "name": "检测没有在每次迭代中更新累加器的 reduce 或 inject 代码块",
+    "description": "检测没有在每次迭代中更新累加器的 `reduce` 或 `inject` 代码块。原样运行 RuboCop 的 `Lint/UnmodifiedReduceAccumulator` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unreachable-code": {
+    "source": "1ce9bc14ba79b447",
+    "name": "检测无法到达的代码",
+    "description": "检测无法到达的代码。原样运行 RuboCop 的 `Lint/UnreachableCode` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unreachable-loop": {
+    "source": "0e5785a6b9907280",
+    "name": "检测最多只会迭代一次的循环",
+    "description": "检测最多只会迭代一次的循环。原样运行 RuboCop 的 `Lint/UnreachableLoop` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unreachable-pattern-branch": {
+    "source": "718e02ccf44e9974",
+    "name": "检测位于匹配一切的模式之后、无法到达的 in 分支",
+    "description": "检测位于匹配一切的模式之后、无法到达的 `in` 分支。原样运行 RuboCop 的 `Lint/UnreachablePatternBranch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unused-block-argument": {
+    "source": "1670862f5bb9fe58",
+    "name": "检测未使用的代码块参数",
+    "description": "检测未使用的代码块参数。原样运行 RuboCop 的 `Lint/UnusedBlockArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-unused-method-argument": {
+    "source": "1af8ff0924186f63",
+    "name": "检测未使用的方法参数",
+    "description": "检测未使用的方法参数。原样运行 RuboCop 的 `Lint/UnusedMethodArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-uri-escape-unescape": {
+    "source": "b176a9bc870582f9",
+    "name": "URI.escape 方法已过时，不应使用",
+    "description": "`URI.escape` 方法已过时，不应使用。请根据具体情况改用 `CGI.escape`、`URI.encode_www_form` 或 `URI.encode_www_form_component`。`URI.unescape` 方法也已过时，不应使用。请根据具体情况改用 `CGI.unescape`、`URI.decode_www_form` 或 `URI.decode_www_form_component`。原样运行 RuboCop 的 `Lint/UriEscapeUnescape` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-uri-regexp": {
+    "source": "4d740c23396e249b",
+    "name": "使用 URI::DEFAULT_PARSER.make_regexp，而不是 URI.regexp",
+    "description": "使用 `URI::DEFAULT_PARSER.make_regexp`，而不是 `URI.regexp`。原样运行 RuboCop 的 `Lint/UriRegexp` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-access-modifier": {
+    "source": "12872235f13d3243",
+    "name": "检测无用的访问修饰符",
+    "description": "检测无用的访问修饰符。原样运行 RuboCop 的 `Lint/UselessAccessModifier` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-assignment": {
+    "source": "7b89a48e231e38c3",
+    "name": "检测对局部变量的无用赋值",
+    "description": "检测对局部变量的无用赋值。原样运行 RuboCop 的 `Lint/UselessAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-constant-scoping": {
+    "source": "1615f62e5abb2924",
+    "name": "检测可见性设置无效的常量",
+    "description": "检测可见性设置无效的常量。原样运行 RuboCop 的 `Lint/UselessConstantScoping` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-default-value-argument": {
+    "source": "40ac309a71580289",
+    "name": "检测同时带有默认值参数和代码块的 fetch 或 Array.new",
+    "description": "检测同时带有默认值参数和代码块的 `fetch` 或 `Array.new`。原样运行 RuboCop 的 `Lint/UselessDefaultValueArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-defined": {
+    "source": "38d3b510823d03b8",
+    "name": "检测以字符串和符号调用 defined? 的情况",
+    "description": "检测以字符串和符号调用 `defined?` 的情况。这类调用的结果始终为真。原样运行 RuboCop 的 `Lint/UselessDefined` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-else-without-rescue": {
+    "source": "06eb32b32fbab5a0",
+    "name": "检测没有 rescue 的 begin..end 中无用的 else",
+    "description": "检测没有 `rescue` 的 `begin..end` 中无用的 `else`。原样运行 RuboCop 的 `Lint/UselessElseWithoutRescue` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-method-definition": {
+    "source": "b6eef8edea71d7a2",
+    "name": "检测无用的方法定义",
+    "description": "检测无用的方法定义。原样运行 RuboCop 的 `Lint/UselessMethodDefinition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-numeric-operation": {
+    "source": "685c0455db25ee12",
+    "name": "检测无用的数值运算",
+    "description": "检测无用的数值运算。原样运行 RuboCop 的 `Lint/UselessNumericOperation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-or": {
+    "source": "c46ec9c6055a3ce4",
+    "name": "检测无用的 OR 表达式",
+    "description": "检测无用的 OR 表达式。原样运行 RuboCop 的 `Lint/UselessOr` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-rescue": {
+    "source": "f026fd78b726dea3",
+    "name": "检测无用的 rescue",
+    "description": "检测无用的 `rescue`。原样运行 RuboCop 的 `Lint/UselessRescue` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-ruby2-keywords": {
+    "source": "c94a1a87c1311823",
+    "name": "检测对 ruby2_keywords 的不必要使用",
+    "description": "检测对 `ruby2_keywords` 的不必要使用。原样运行 RuboCop 的 `Lint/UselessRuby2Keywords` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-setter-call": {
+    "source": "f82dd4eb0c489b5b",
+    "name": "检测对局部变量的无用 setter 调用",
+    "description": "检测对局部变量的无用 setter 调用。原样运行 RuboCop 的 `Lint/UselessSetterCall` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-useless-times": {
+    "source": "598450f138df3c38",
+    "name": "检测无用的 Integer#times 调用",
+    "description": "检测无用的 `Integer#times` 调用。原样运行 RuboCop 的 `Lint/UselessTimes` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:lint-void": {
+    "source": "cde0a783420ada9a",
+    "name": "检测在值会被忽略的位置使用的运算符、字面量、lambda 和 proc",
+    "description": "检测在值会被忽略的位置使用的运算符、字面量、lambda 和 proc。原样运行 RuboCop 的 `Lint/Void` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:security-compound-hash": {
+    "source": "e228ec1857447912",
+    "name": "检测手动组合值而不是委托给 Array#hash 的 hash 实现",
+    "description": "检测手动组合值而不是委托给 `Array#hash` 的 `hash` 实现。原样运行 RuboCop 的 `Security/CompoundHash` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:security-eval": {
+    "source": "9a0656f215d818af",
+    "name": "检测以动态参数使用 Kernel#eval 和 Binding#eval 的情况",
+    "description": "检测以动态参数使用 `Kernel#eval` 和 `Binding#eval` 的情况。原样运行 RuboCop 的 `Security/Eval` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-eval` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:security-io-methods": {
+    "source": "ecc982295d1c9f94",
+    "name": "检查 IO.read、IO.binread、IO.write、IO.binwrite、IO.foreach 和 IO.readlines 的第一个参数",
+    "description": "检查 `IO.read`、`IO.binread`、`IO.write`、`IO.binwrite`、`IO.foreach` 和 `IO.readlines` 的第一个参数。原样运行 RuboCop 的 `Security/IoMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:security-json-load": {
+    "source": "2b60268ac1cb13a4",
+    "name": "应优先使用 JSON.parse，而不是可能带来安全问题的 JSON.load",
+    "description": "应优先使用 `JSON.parse`，而不是可能带来安全问题的 `JSON.load`。原样运行 RuboCop 的 `Security/JSONLoad` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:security-marshal-load": {
+    "source": "b9c5de84b55edad2",
+    "name": "避免使用可能带来安全问题的 Marshal.load 或 Marshal.restore",
+    "description": "避免使用可能带来安全问题的 `Marshal.load` 或 `Marshal.restore`。原样运行 RuboCop 的 `Security/MarshalLoad` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-unsafe-deserialization` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:security-open": {
+    "source": "c290a0f49683e80d",
+    "name": "检测以动态数据使用 Kernel#open 和 URI.open 的情况",
+    "description": "检测以动态数据使用 `Kernel#open` 和 `URI.open` 的情况。原样运行 RuboCop 的 `Security/Open` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。"
+  },
+  "rubocop:security-yaml-load": {
+    "source": "9467a5b352c1e5cb",
+    "name": "应优先使用 YAML.safe_load，而不是可能带来安全问题的 YAML.load",
+    "description": "应优先使用 `YAML.safe_load`，而不是可能带来安全问题的 `YAML.load`。原样运行 RuboCop 的 `Security/YAMLLoad` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:no-unsafe-deserialization` 重叠，因此默认禁用；启用后会取代该规则。"
+  },
+  "rubocop:rails-action-controller-flash-before-render": {
+    "source": "c226e47bfe1829a4",
+    "name": "在 render 之前使用 flash.now，而不是 flash",
+    "description": "在 `render` 之前使用 `flash.now`，而不是 `flash`。原样运行 RuboCop 的 `Rails/ActionControllerFlashBeforeRender` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-action-controller-test-case": {
+    "source": "848bfef11e5014a0",
+    "name": "使用 ActionDispatch::IntegrationTest，而不是 ActionController::TestCase",
+    "description": "使用 `ActionDispatch::IntegrationTest`，而不是 `ActionController::TestCase`。原样运行 RuboCop 的 `Rails/ActionControllerTestCase` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-action-filter": {
+    "source": "4649994b1367be8d",
+    "name": "要求一致地使用动作过滤器方法",
+    "description": "要求一致地使用动作过滤器方法。原样运行 RuboCop 的 `Rails/ActionFilter` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-action-order": {
+    "source": "3325ee8897cacee1",
+    "name": "要求控制器动作的顺序一致",
+    "description": "要求控制器动作的顺序一致。原样运行 RuboCop 的 `Rails/ActionOrder` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-active-record-aliases": {
+    "source": "82f8752f006f23a9",
+    "name": "避免使用 Active Record 的别名：使用 update，而不是 update_attributes",
+    "description": "避免使用 Active Record 的别名：使用 `update`，而不是 `update_attributes`。使用 `update!`，而不是 `update_attributes!`。原样运行 RuboCop 的 `Rails/ActiveRecordAliases` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-active-record-callbacks-order": {
+    "source": "9fd9d61f2ac8502e",
+    "name": "按回调的执行顺序声明回调",
+    "description": "按回调的执行顺序声明回调。原样运行 RuboCop 的 `Rails/ActiveRecordCallbacksOrder` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-active-record-override": {
+    "source": "e266c031cf0a0340",
+    "name": "检测覆盖 Active Record 方法而不使用回调的情况",
+    "description": "检测覆盖 Active Record 方法而不使用回调的情况。原样运行 RuboCop 的 `Rails/ActiveRecordOverride` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-active-support-aliases": {
+    "source": "f72eee43afec1cef",
+    "name": "避免使用 ActiveSupport 为 Ruby 标准方法提供的别名：String#starts_with?、String#ends_with?、Array#append、Array#prepend",
+    "description": "避免使用 ActiveSupport 为 Ruby 标准方法提供的别名：`String#starts_with?`、`String#ends_with?`、`Array#append`、`Array#prepend`。原样运行 RuboCop 的 `Rails/ActiveSupportAliases` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-active-support-on-load": {
+    "source": "10c56133fa726da9",
+    "name": "使用 ActiveSupport.on_load(...) 修改 Rails 框架的类",
+    "description": "使用 `ActiveSupport.on_load(...)` 修改 Rails 框架的类。原样运行 RuboCop 的 `Rails/ActiveSupportOnLoad` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-add-column-index": {
+    "source": "c7cce08a321662bc",
+    "name": "Rails 迁移不会使用给定的 index 键，但也不会报错，因此看起来像是有索引",
+    "description": "Rails 迁移不会使用给定的 `index` 键，但也不会报错，因此看起来像是有索引。原样运行 RuboCop 的 `Rails/AddColumnIndex` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-after-commit-override": {
+    "source": "a59f35fa69236232",
+    "name": "要求每个模型中，以相同回调名对 after_commit（及其别名 after_create_commit、after_update_commit 和 after_destroy_commit）的调用只有一次",
+    "description": "要求每个模型中，以相同回调名对 `after_commit`（及其别名 `after_create_commit`、`after_update_commit` 和 `after_destroy_commit`）的调用只有一次。原样运行 RuboCop 的 `Rails/AfterCommitOverride` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-application-controller": {
+    "source": "68e73af6ac4992e6",
+    "name": "检查控制器是否继承 ApplicationController",
+    "description": "检查控制器是否继承 ApplicationController。原样运行 RuboCop 的 `Rails/ApplicationController` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-application-job": {
+    "source": "e1562ec06415ec71",
+    "name": "检查任务是否继承 ApplicationJob",
+    "description": "检查任务是否继承 ApplicationJob。原样运行 RuboCop 的 `Rails/ApplicationJob` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-application-mailer": {
+    "source": "8d446686bc5d3512",
+    "name": "检查邮件类是否继承 ApplicationMailer",
+    "description": "检查邮件类是否继承 ApplicationMailer。原样运行 RuboCop 的 `Rails/ApplicationMailer` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-application-record": {
+    "source": "cc74c05c9be05f9b",
+    "name": "检查模型是否继承 ApplicationRecord",
+    "description": "检查模型是否继承 ApplicationRecord。原样运行 RuboCop 的 `Rails/ApplicationRecord` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-arel-star": {
+    "source": "2ca8044f0c0b939d",
+    "name": "要求用 Arel.star 而不是 \"*\" 表示展开的列",
+    "description": "要求用 `Arel.star` 而不是 `\"*\"` 表示展开的列。原样运行 RuboCop 的 `Rails/ArelStar` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-assert-not": {
+    "source": "db8dc3a3cf6cf566",
+    "name": "使用 assert_not，而不是 assert !",
+    "description": "使用 `assert_not`，而不是 `assert !`。原样运行 RuboCop 的 `Rails/AssertNot` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-attribute-default-block-value": {
+    "source": "f178a02e3908ddc8",
+    "name": "为属性选项 default 传递方法调用时，请放在代码块中",
+    "description": "为属性选项 `default` 传递方法调用时，请放在代码块中。原样运行 RuboCop 的 `Rails/AttributeDefaultBlockValue` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-belongs-to": {
+    "source": "efcf9b862e2c2c4e",
+    "name": "对 belongs_to 关联使用 optional: true，而不是 required: false",
+    "description": "对 `belongs_to` 关联使用 `optional: true`，而不是 `required: false`。原样运行 RuboCop 的 `Rails/BelongsTo` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-blank": {
+    "source": "093bed27e5fb19c8",
+    "name": "要求使用 blank?",
+    "description": "要求使用 `blank?`。原样运行 RuboCop 的 `Rails/Blank` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-bulk-change-table": {
+    "source": "0e23566db832f659",
+    "name": "检查对表的修改是否可以合并",
+    "description": "检查对表的修改是否可以合并。原样运行 RuboCop 的 `Rails/BulkChangeTable` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-compact-blank": {
+    "source": "0b095cf4fe8ec143",
+    "name": "检查是否可以用 compact_blank 去除集合中的空值",
+    "description": "检查是否可以用 `compact_blank` 去除集合中的空值。原样运行 RuboCop 的 `Rails/CompactBlank` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-content-tag": {
+    "source": "a84ad5912b1c2976",
+    "name": "使用 tag.something，而不是 tag(:something)",
+    "description": "使用 `tag.something`，而不是 `tag(:something)`。原样运行 RuboCop 的 `Rails/ContentTag` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-create-table-with-timestamps": {
+    "source": "6d22b5a215b5412b",
+    "name": "检测创建表时不包含时间戳的迁移",
+    "description": "检测创建表时不包含时间戳的迁移。原样运行 RuboCop 的 `Rails/CreateTableWithTimestamps` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-dangerous-column-names": {
+    "source": "aefbc21d82c9bd94",
+    "name": "避免使用危险的列名",
+    "description": "避免使用危险的列名。原样运行 RuboCop 的 `Rails/DangerousColumnNames` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-date": {
+    "source": "2cf44b1d66c3501b",
+    "name": "检查日期方法的用法是否正确，例如 Date.today、Date.current 等",
+    "description": "检查日期方法的用法是否正确，例如 Date.today、Date.current 等。原样运行 RuboCop 的 `Rails/Date` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:rails-use-time-zone` 重叠，因此默认禁用；启用后会取代该规则。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-default-scope": {
+    "source": "b737c29a6bf4bb62",
+    "name": "避免使用 default_scope",
+    "description": "避免使用 `default_scope`。原样运行 RuboCop 的 `Rails/DefaultScope` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-delegate": {
+    "source": "e94205772dfb99c2",
+    "name": "应优先使用 delegate 方法进行委托",
+    "description": "应优先使用 delegate 方法进行委托。原样运行 RuboCop 的 `Rails/Delegate` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-delegate-allow-blank": {
+    "source": "1ecf02cc34fb7f54",
+    "name": "不要将 allow_blank 用作 delegate 的选项",
+    "description": "不要将 allow_blank 用作 delegate 的选项。原样运行 RuboCop 的 `Rails/DelegateAllowBlank` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-deprecated-active-model-errors-methods": {
+    "source": "5158ab7eecae733a",
+    "name": "避免直接操作 ActiveModel 的错误哈希",
+    "description": "避免直接操作 ActiveModel 的错误哈希。原样运行 RuboCop 的 `Rails/DeprecatedActiveModelErrorsMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-dot-separated-keys": {
+    "source": "f2c93d8cb2f1a495",
+    "name": "要求在 I18n 翻译方法中使用以点分隔的键，而不是 :scope 选项",
+    "description": "要求在 `I18n` 翻译方法中使用以点分隔的键，而不是 `:scope` 选项。原样运行 RuboCop 的 `Rails/DotSeparatedKeys` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-duplicate-association": {
+    "source": "c3e872241ecb60b7",
+    "name": "不要在模型中重复关联",
+    "description": "不要在模型中重复关联。原样运行 RuboCop 的 `Rails/DuplicateAssociation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-duplicate-scope": {
+    "source": "ec3a0e7744be0652",
+    "name": "多个作用域使用相同的表达式",
+    "description": "多个作用域使用相同的表达式。原样运行 RuboCop 的 `Rails/DuplicateScope` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-duration-arithmetic": {
+    "source": "9ddbc8f32f138399",
+    "name": "不要将时长与 Time.current 一起用作算术操作数",
+    "description": "不要将时长与 `Time.current` 一起用作算术操作数。原样运行 RuboCop 的 `Rails/DurationArithmetic` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-dynamic-find-by": {
+    "source": "f38717d83479a29b",
+    "name": "使用 find_by，而不是动态的 find_by_*",
+    "description": "使用 `find_by`，而不是动态的 `find_by_*`。原样运行 RuboCop 的 `Rails/DynamicFindBy` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-eager-evaluation-log-message": {
+    "source": "e5330710bd2b4285",
+    "name": "检查带插值的字符串是否以代码块传给 Rails.logger.debug",
+    "description": "检查带插值的字符串是否以代码块传给 `Rails.logger.debug`。原样运行 RuboCop 的 `Rails/EagerEvaluationLogMessage` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-enum-hash": {
+    "source": "dafa099fc079150b",
+    "name": "定义枚举时，应优先使用哈希语法而不是数组语法",
+    "description": "定义枚举时，应优先使用哈希语法而不是数组语法。原样运行 RuboCop 的 `Rails/EnumHash` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-enum-syntax": {
+    "source": "94d9d87ab82ce726",
+    "name": "定义枚举时，使用位置参数，而不是关键字参数",
+    "description": "定义枚举时，使用位置参数，而不是关键字参数。原样运行 RuboCop 的 `Rails/EnumSyntax` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-enum-uniqueness": {
+    "source": "52c22960490b877d",
+    "name": "避免在哈希语法的 enum 声明中使用重复的整数",
+    "description": "避免在哈希语法的 `enum` 声明中使用重复的整数。原样运行 RuboCop 的 `Rails/EnumUniqueness` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-env": {
+    "source": "02a0f5e539c85b66",
+    "name": "使用功能开关或配置，而不是 Rails.env",
+    "description": "使用功能开关或配置，而不是 `Rails.env`。原样运行 RuboCop 的 `Rails/Env` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-env-local": {
+    "source": "b8ababa69a31b364",
+    "name": "使用 Rails.env.local?，而不是 Rails.env.development? || Rails.env.test?",
+    "description": "使用 `Rails.env.local?`，而不是 `Rails.env.development? || Rails.env.test?`。原样运行 RuboCop 的 `Rails/EnvLocal` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-environment-comparison": {
+    "source": "d2499d5dbf0355bb",
+    "name": "应优先使用 Rails.env.production?，而不是 Rails.env == 'production'",
+    "description": "应优先使用 `Rails.env.production?`，而不是 `Rails.env == 'production'`。原样运行 RuboCop 的 `Rails/EnvironmentComparison` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-environment-variable-access": {
+    "source": "554bf6c40329345a",
+    "name": "初始化之后不要直接访问 ENV",
+    "description": "初始化之后不要直接访问 `ENV`。原样运行 RuboCop 的 `Rails/EnvironmentVariableAccess` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-exit": {
+    "source": "d2bb23fcc8ec8ccc",
+    "name": "在 Rake 文件之外的应用或库代码中，应优先使用 fail、break、return 等，而不是 exit，以避免在单元测试期间或生产环境中退出",
+    "description": "在 Rake 文件之外的应用或库代码中，应优先使用 `fail`、`break`、`return` 等，而不是 `exit`，以避免在单元测试期间或生产环境中退出。原样运行 RuboCop 的 `Rails/Exit` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-expanded-date-range": {
+    "source": "e9e8d863edc92b88",
+    "name": "检测完整写出的日期范围",
+    "description": "检测完整写出的日期范围。原样运行 RuboCop 的 `Rails/ExpandedDateRange` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-file-path": {
+    "source": "0fef25e2c4d07a07",
+    "name": "使用 Rails.root.join 拼接文件路径",
+    "description": "使用 `Rails.root.join` 拼接文件路径。原样运行 RuboCop 的 `Rails/FilePath` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-find-by": {
+    "source": "3dac83235ca298e7",
+    "name": "应优先使用 find_by，而不是 where.first",
+    "description": "应优先使用 find_by，而不是 where.first。原样运行 RuboCop 的 `Rails/FindBy` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-find-by-id": {
+    "source": "076f6bdb74dd50be",
+    "name": "需要按主键获取一条应当存在的记录时，应优先使用 find，而不是 where.take!、find_by! 和 find_by_id!",
+    "description": "需要按主键获取一条应当存在的记录时，应优先使用 `find`，而不是 `where.take!`、`find_by!` 和 `find_by_id!`。原样运行 RuboCop 的 `Rails/FindById` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-find-by-or-assignment-memoization": {
+    "source": "4460bca3db8352db",
+    "name": "避免用 ||= 记忆 find_by 的结果",
+    "description": "避免用 `||=` 记忆 `find_by` 的结果。原样运行 RuboCop 的 `Rails/FindByOrAssignmentMemoization` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-find-each": {
+    "source": "d8fa6f839a97fb61",
+    "name": "应优先使用 all.find_each，而不是 all.each",
+    "description": "应优先使用 all.find_each，而不是 all.each。原样运行 RuboCop 的 `Rails/FindEach` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-freeze-time": {
+    "source": "2fa2f14110047a14",
+    "name": "应优先使用 freeze_time，而不是以当前时间为参数的 travel_to",
+    "description": "应优先使用 `freeze_time`，而不是以当前时间为参数的 `travel_to`。原样运行 RuboCop 的 `Rails/FreezeTime` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-has-and-belongs-to-many": {
+    "source": "9dc4730a28506083",
+    "name": "应优先使用 has_many :through，而不是 has_and_belongs_to_many",
+    "description": "应优先使用 has_many :through，而不是 has_and_belongs_to_many。原样运行 RuboCop 的 `Rails/HasAndBelongsToMany` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-has-many-or-has-one-dependent": {
+    "source": "8ccb7577f64c7de5",
+    "name": "为 has_many 和 has_one 关联定义 dependent 选项",
+    "description": "为 has_many 和 has_one 关联定义 dependent 选项。原样运行 RuboCop 的 `Rails/HasManyOrHasOneDependent` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-helper-instance-variable": {
+    "source": "5841ed2fff7ecd36",
+    "name": "不要在辅助方法中使用实例变量",
+    "description": "不要在辅助方法中使用实例变量。原样运行 RuboCop 的 `Rails/HelperInstanceVariable` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-http-positional-arguments": {
+    "source": "bd1adebf8e6f6fa0",
+    "name": "在 http 方法调用中使用关键字参数，而不是位置参数",
+    "description": "在 http 方法调用中使用关键字参数，而不是位置参数。原样运行 RuboCop 的 `Rails/HttpPositionalArguments` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-http-status": {
+    "source": "f1f93174fff77247",
+    "name": "要求统一用符号或数值定义 HTTP 状态",
+    "description": "要求统一用符号或数值定义 HTTP 状态。原样运行 RuboCop 的 `Rails/HttpStatus` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-http-status-name-consistency": {
+    "source": "87c2d0fe96ee03c3",
+    "name": "要求一致地使用当前的 HTTP 状态名称",
+    "description": "要求一致地使用当前的 HTTP 状态名称。原样运行 RuboCop 的 `Rails/HttpStatusNameConsistency` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-i18n-lazy-lookup": {
+    "source": "692954b4507f8a83",
+    "name": "检测可以使用 I18n 简写查找的位置",
+    "description": "检测可以使用 I18n 简写查找的位置。原样运行 RuboCop 的 `Rails/I18nLazyLookup` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-i18n-locale-assignment": {
+    "source": "cc34da19ef913bb5",
+    "name": "应优先使用 I18n.with_locale，而不是手动修改 I18n.locale 的值",
+    "description": "应优先使用 `I18n.with_locale`，而不是手动修改 `I18n.locale` 的值。原样运行 RuboCop 的 `Rails/I18nLocaleAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-i18n-locale-texts": {
+    "source": "087965d99b5e416d",
+    "name": "要求使用 I18n 和语言文件，而不是特定语言的字符串",
+    "description": "要求使用 I18n 和语言文件，而不是特定语言的字符串。原样运行 RuboCop 的 `Rails/I18nLocaleTexts` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-ignored-columns-assignment": {
+    "source": "9fa2d3b1ef6e4ea6",
+    "name": "查找覆盖先前赋值的 ignored_columns 赋值",
+    "description": "查找覆盖先前赋值的 `ignored_columns` 赋值。原样运行 RuboCop 的 `Rails/IgnoredColumnsAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-ignored-skip-action-filter-option": {
+    "source": "e5a333bf0cae8233",
+    "name": "检查 if 和 only（或 except）没有同时用作 skip_* 动作过滤器的选项",
+    "description": "检查 `if` 和 `only`（或 `except`）没有同时用作 `skip_*` 动作过滤器的选项。原样运行 RuboCop 的 `Rails/IgnoredSkipActionFilterOption` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-index-by": {
+    "source": "59ebdf13db233885",
+    "name": "应优先使用 index_by，而不是 each_with_object、to_h 或 map",
+    "description": "应优先使用 `index_by`，而不是 `each_with_object`、`to_h` 或 `map`。原样运行 RuboCop 的 `Rails/IndexBy` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-index-with": {
+    "source": "4076748c4fd00025",
+    "name": "应优先使用 index_with，而不是 each_with_object、to_h 或 map",
+    "description": "应优先使用 `index_with`，而不是 `each_with_object`、`to_h` 或 `map`。原样运行 RuboCop 的 `Rails/IndexWith` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-inquiry": {
+    "source": "e169917f3e372e1a",
+    "name": "应优先使用 Ruby 的比较运算符，而不是 Active Support 的 Array#inquiry 和 String#inquiry",
+    "description": "应优先使用 Ruby 的比较运算符，而不是 Active Support 的 `Array#inquiry` 和 `String#inquiry`。原样运行 RuboCop 的 `Rails/Inquiry` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-inverse-of": {
+    "source": "2631b3b81aff68b1",
+    "name": "检测无法自动确定反向关联的关联",
+    "description": "检测无法自动确定反向关联的关联。原样运行 RuboCop 的 `Rails/InverseOf` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-lexically-scoped-action-filter": {
+    "source": "02cbdd3668343b52",
+    "name": "检查过滤器的 only 或 except 选项中指定的方法是否在类中明确定义",
+    "description": "检查过滤器的 `only` 或 `except` 选项中指定的方法是否在类中明确定义。原样运行 RuboCop 的 `Rails/LexicallyScopedActionFilter` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-link-to-blank": {
+    "source": "419db16ceeb32d48",
+    "name": "检查带有 target: \"_blank\" 的 link_to 是否传入了 rel: \"noopener\" 选项",
+    "description": "检查带有 `target: \"_blank\"` 的 `link_to` 是否传入了 `rel: \"noopener\"` 选项。原样运行 RuboCop 的 `Rails/LinkToBlank` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-mailer-name": {
+    "source": "6885b94ccefbdf92",
+    "name": "邮件类的名称应以 Mailer 结尾",
+    "description": "邮件类的名称应以 `Mailer` 结尾。原样运行 RuboCop 的 `Rails/MailerName` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-match-route": {
+    "source": "555f661e8ae864fa",
+    "name": "除非需要用 :via 选项将 [:get, :post, :patch, :put, :delete] 中的多种请求类型映射到同一个动作，否则不要使用 match 定义路由",
+    "description": "除非需要用 `:via` 选项将 [:get, :post, :patch, :put, :delete] 中的多种请求类型映射到同一个动作，否则不要使用 `match` 定义路由。原样运行 RuboCop 的 `Rails/MatchRoute` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-migration-class-name": {
+    "source": "cd1abcfe89533723",
+    "name": "迁移的类名应与其文件名一致",
+    "description": "迁移的类名应与其文件名一致。原样运行 RuboCop 的 `Rails/MigrationClassName` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-multiple-route-paths": {
+    "source": "7a0f467cd65b6db8",
+    "name": "检测带有多个路径的路由，这种写法已弃用，并将在 Rails 8.1 中移除",
+    "description": "检测带有多个路径的路由，这种写法已弃用，并将在 Rails 8.1 中移除。原样运行 RuboCop 的 `Rails/MultipleRoutePaths` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-negate-include": {
+    "source": "ddde883a095d867f",
+    "name": "应优先使用 collection.exclude?(obj)，而不是 !collection.include?(obj)",
+    "description": "应优先使用 `collection.exclude?(obj)`，而不是 `!collection.include?(obj)`。原样运行 RuboCop 的 `Rails/NegateInclude` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-not-null-column": {
+    "source": "851a5ab351d4d735",
+    "name": "不要向现有表添加没有默认值的 NOT NULL 列",
+    "description": "不要向现有表添加没有默认值的 NOT NULL 列。原样运行 RuboCop 的 `Rails/NotNullColumn` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-order-arguments": {
+    "source": "5a6563bf0ad9c414",
+    "name": "在 order 方法中，应优先使用符号参数而不是字符串",
+    "description": "在 `order` 方法中，应优先使用符号参数而不是字符串。原样运行 RuboCop 的 `Rails/OrderArguments` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-order-by-id": {
+    "source": "ab2ba34d88bb6a92",
+    "name": "不要用 id 列排序",
+    "description": "不要用 `id` 列排序。请使用时间戳列按时间顺序排序。原样运行 RuboCop 的 `Rails/OrderById` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-output": {
+    "source": "c243008623e6e4f0",
+    "name": "检测对 puts、print 等的调用",
+    "description": "检测对 puts、print 等的调用。原样运行 RuboCop 的 `Rails/Output` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-output-safety": {
+    "source": "6e6e01dc7d5453b7",
+    "name": "使用 html_safe 或 raw 可能带来安全风险",
+    "description": "使用 `html_safe` 或 `raw` 可能带来安全风险。原样运行 RuboCop 的 `Rails/OutputSafety` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与同样会读取 ERB 模板的 `ruby:rails-no-unescaped-output` 重叠，因此默认禁用。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-pick": {
+    "source": "e5ed01961b56fd93",
+    "name": "应优先使用 pick，而不是 pluck(...).first",
+    "description": "应优先使用 `pick`，而不是 `pluck(...).first`。原样运行 RuboCop 的 `Rails/Pick` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-pluck": {
+    "source": "8827c82e56f5ebb6",
+    "name": "应优先使用 pluck，而不是 map { ..",
+    "description": "应优先使用 `pluck`，而不是 `map { ... }`。原样运行 RuboCop 的 `Rails/Pluck` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-pluck-id": {
+    "source": "ccb345a168aa59c0",
+    "name": "使用 ids，而不是 pluck(:id) 或 pluck(primary_key)",
+    "description": "使用 `ids`，而不是 `pluck(:id)` 或 `pluck(primary_key)`。原样运行 RuboCop 的 `Rails/PluckId` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-pluck-in-where": {
+    "source": "1c7949bb7e2da4cd",
+    "name": "在 where 查询方法中使用 select，而不是 pluck",
+    "description": "在 `where` 查询方法中使用 `select`，而不是 `pluck`。原样运行 RuboCop 的 `Rails/PluckInWhere` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-pluralization-grammar": {
+    "source": "84663f1298f0d722",
+    "name": "检测使用 3.day.ago 之类方法时的语法错误",
+    "description": "检测使用 `3.day.ago` 之类方法时的语法错误。原样运行 RuboCop 的 `Rails/PluralizationGrammar` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-presence": {
+    "source": "4ac4ef799e4feb27",
+    "name": "检测可以用 Active Support 的 Object#presence 更简单地编写的代码",
+    "description": "检测可以用 Active Support 的 `Object#presence` 更简单地编写的代码。原样运行 RuboCop 的 `Rails/Presence` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-present": {
+    "source": "805f807142e34987",
+    "name": "要求使用 present?",
+    "description": "要求使用 `present?`。原样运行 RuboCop 的 `Rails/Present` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-rake-environment": {
+    "source": "1194f2b4986bcf2a",
+    "name": "将 :environment 列为所有 Rake 任务的依赖",
+    "description": "将 `:environment` 列为所有 Rake 任务的依赖。原样运行 RuboCop 的 `Rails/RakeEnvironment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-read-write-attribute": {
+    "source": "0bcb085b17dc95a2",
+    "name": "检测 read_attribute(:attr) 和 write_attribute(:attr, val)",
+    "description": "检测 read_attribute(:attr) 和 write_attribute(:attr, val)。原样运行 RuboCop 的 `Rails/ReadWriteAttribute` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redirect-back-or-to": {
+    "source": "d0b575057e832479",
+    "name": "使用 redirect_back_or_to，而不是带 fallback_location 选项的 redirect_back",
+    "description": "使用 `redirect_back_or_to`，而不是带 `fallback_location` 选项的 `redirect_back`。原样运行 RuboCop 的 `Rails/RedirectBackOrTo` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-active-record-all-method": {
+    "source": "ab84f1310c30b8a3",
+    "name": "检测作为 Active Record 查询方法接收者的多余 all",
+    "description": "检测作为 Active Record 查询方法接收者的多余 `all`。原样运行 RuboCop 的 `Rails/RedundantActiveRecordAllMethod` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-allow-nil": {
+    "source": "c8bfc541f26a8880",
+    "name": "检测模型验证中 allow_blank 为某些值时多余的 allow_nil",
+    "description": "检测模型验证中 `allow_blank` 为某些值时多余的 `allow_nil`。原样运行 RuboCop 的 `Rails/RedundantAllowNil` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-foreign-key": {
+    "source": "ae9ce9f2a9d38209",
+    "name": "检测 :foreign_key 选项多余的关联",
+    "description": "检测 `:foreign_key` 选项多余的关联。原样运行 RuboCop 的 `Rails/RedundantForeignKey` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-presence-validation-on-belongs-to": {
+    "source": "0ed2c72d05e3424d",
+    "name": "检测 belongs_to 关联上多余的存在性验证",
+    "description": "检测 belongs_to 关联上多余的存在性验证。原样运行 RuboCop 的 `Rails/RedundantPresenceValidationOnBelongsTo` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-receiver-in-with-options": {
+    "source": "c8db8df955e82140",
+    "name": "检测 with_options 中多余的接收者",
+    "description": "检测 `with_options` 中多余的接收者。原样运行 RuboCop 的 `Rails/RedundantReceiverInWithOptions` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-redundant-travel-back": {
+    "source": "76f8541cd9a87062",
+    "name": "检测多余的 travel_back 调用",
+    "description": "检测多余的 `travel_back` 调用。原样运行 RuboCop 的 `Rails/RedundantTravelBack` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-reflection-class-name": {
+    "source": "92316b92bfad85a8",
+    "name": "在定义关联时，class_name 选项的值应使用字符串",
+    "description": "在定义关联时，`class_name` 选项的值应使用字符串。原样运行 RuboCop 的 `Rails/ReflectionClassName` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-refute-methods": {
+    "source": "45379c82049cf412",
+    "name": "使用 assert_not 系列方法，而不是 refute 系列方法",
+    "description": "使用 `assert_not` 系列方法，而不是 `refute` 系列方法。原样运行 RuboCop 的 `Rails/RefuteMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-relative-date-constant": {
+    "source": "a947215fab9d854e",
+    "name": "不要将相对日期赋给常量",
+    "description": "不要将相对日期赋给常量。原样运行 RuboCop 的 `Rails/RelativeDateConstant` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-render-inline": {
+    "source": "377e3b53507b2841",
+    "name": "应优先使用模板，而不是内联渲染",
+    "description": "应优先使用模板，而不是内联渲染。原样运行 RuboCop 的 `Rails/RenderInline` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-render-plain-text": {
+    "source": "754504ba48b38fd1",
+    "name": "应优先使用 render plain:，而不是 render text:",
+    "description": "应优先使用 `render plain:`，而不是 `render text:`。原样运行 RuboCop 的 `Rails/RenderPlainText` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-request-referer": {
+    "source": "ef458456b3d3f15e",
+    "name": "对 request.referer 使用一致的写法",
+    "description": "对 request.referer 使用一致的写法。原样运行 RuboCop 的 `Rails/RequestReferer` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-require-dependency": {
+    "source": "15068b5cde72e77f",
+    "name": "在 Zeitwerk 模式下不要使用 require_dependency",
+    "description": "在 Zeitwerk 模式下不要使用 `require_dependency`。`require_dependency` 用于经典模式下的自动加载。原样运行 RuboCop 的 `Rails/RequireDependency` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-response-parsed-body": {
+    "source": "666cb447eb99d68e",
+    "name": "应优先使用 response.parsed_body，而不是自行解析 response.body",
+    "description": "应优先使用 `response.parsed_body`，而不是自行解析 `response.body`。原样运行 RuboCop 的 `Rails/ResponseParsedBody` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-reversible-migration": {
+    "source": "c34d58fe1a7758b3",
+    "name": "检查迁移的 change 方法是否可逆",
+    "description": "检查迁移的 change 方法是否可逆。原样运行 RuboCop 的 `Rails/ReversibleMigration` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-reversible-migration-method-definition": {
+    "source": "b2e6038622d1e407",
+    "name": "检查迁移是否实现了 change 方法，或同时实现了 up 和 down 方法",
+    "description": "检查迁移是否实现了 `change` 方法，或同时实现了 `up` 和 `down` 方法。原样运行 RuboCop 的 `Rails/ReversibleMigrationMethodDefinition` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-root-join-chain": {
+    "source": "4bc602cf5c3b738b",
+    "name": "使用单个 #join，而不是在 Rails.root 或 Rails.public_path 上链式调用",
+    "description": "使用单个 `#join`，而不是在 `Rails.root` 或 `Rails.public_path` 上链式调用。原样运行 RuboCop 的 `Rails/RootJoinChain` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-root-pathname-methods": {
+    "source": "0049f907d5897f2e",
+    "name": "使用 Rails.root 的 IO 方法，而不是将其传给 File",
+    "description": "使用 `Rails.root` 的 IO 方法，而不是将其传给 `File`。原样运行 RuboCop 的 `Rails/RootPathnameMethods` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-root-public-path": {
+    "source": "fbef64f37dc1eace",
+    "name": "应优先使用 Rails.public_path，而不是 Rails.root 加 'public'",
+    "description": "应优先使用 `Rails.public_path`，而不是 `Rails.root` 加 `'public'`。原样运行 RuboCop 的 `Rails/RootPublicPath` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-safe-navigation": {
+    "source": "7c471b87f68dbf57",
+    "name": "使用 Ruby 的安全导航运算符（&.），而不是 try!",
+    "description": "使用 Ruby 的安全导航运算符（`&.`），而不是 `try!`。原样运行 RuboCop 的 `Rails/SafeNavigation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-safe-navigation-with-blank": {
+    "source": "7817410edc82b38a",
+    "name": "避免在条件中使用 foo&.blank?",
+    "description": "避免在条件中使用 `foo&.blank?`。原样运行 RuboCop 的 `Rails/SafeNavigationWithBlank` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-save-bang": {
+    "source": "00561e6c5ee30a2b",
+    "name": "识别可能应当使用 Active Record 的 save! 或类似方法的情况",
+    "description": "识别可能应当使用 Active Record 的 save! 或类似方法的情况。原样运行 RuboCop 的 `Rails/SaveBang` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-schema-comment": {
+    "source": "367cf553ff4923bf",
+    "name": "要求在迁移中向数据库添加新表或新列时使用 comment 选项",
+    "description": "要求在迁移中向数据库添加新表或新列时使用 `comment` 选项。原样运行 RuboCop 的 `Rails/SchemaComment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-scope-args": {
+    "source": "1ef64595b77eb27d",
+    "name": "检查 ActiveRecord 作用域的参数",
+    "description": "检查 ActiveRecord 作用域的参数。原样运行 RuboCop 的 `Rails/ScopeArgs` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-select-map": {
+    "source": "3ae4ba156f5bc617",
+    "name": "检测将 select(:column_name) 与 map(&:column_name) 一起使用的情况",
+    "description": "检测将 `select(:column_name)` 与 `map(&:column_name)` 一起使用的情况。原样运行 RuboCop 的 `Rails/SelectMap` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-short-i18n": {
+    "source": "0c2eb84b44c11581",
+    "name": "使用 I18n 方法的简写形式：用 t 而不是 translate，用 l 而不是 localize",
+    "description": "使用 I18n 方法的简写形式：用 `t` 而不是 `translate`，用 `l` 而不是 `localize`。原样运行 RuboCop 的 `Rails/ShortI18n` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-skips-model-validations": {
+    "source": "5615fba45361523f",
+    "name": "谨慎使用会跳过模型验证的方法",
+    "description": "谨慎使用会跳过模型验证的方法。原样运行 RuboCop 的 `Rails/SkipsModelValidations` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:rails-no-skipped-validations` 重叠，因此默认禁用；启用后会取代该规则。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-squished-sql-heredocs": {
+    "source": "2cea29f33cd482ac",
+    "name": "检查 SQL 的 heredoc 是否使用 .squish",
+    "description": "检查 SQL 的 heredoc 是否使用 `.squish`。原样运行 RuboCop 的 `Rails/SquishedSQLHeredocs` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-strip-heredoc": {
+    "source": "b6d64823a8844bfc",
+    "name": "要求使用波浪号 heredoc，而不是 strip_heredoc",
+    "description": "要求使用波浪号 heredoc，而不是 `strip_heredoc`。原样运行 RuboCop 的 `Rails/StripHeredoc` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-strong-parameters-expect": {
+    "source": "50bd3c06132598bd",
+    "name": "要求使用 ActionController::Parameters#expect 作为安全处理参数的方法",
+    "description": "要求使用 `ActionController::Parameters#expect` 作为安全处理参数的方法。原样运行 RuboCop 的 `Rails/StrongParametersExpect` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-table-name-assignment": {
+    "source": "ef078a3098d84fc3",
+    "name": "不要使用 self.table_name =",
+    "description": "不要使用 `self.table_name =`。请使用 Inflections 或 `table_name_prefix`。原样运行 RuboCop 的 `Rails/TableNameAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-three-state-boolean-column": {
+    "source": "5d54edac47277840",
+    "name": "为布尔列添加默认值和 NOT NULL 约束",
+    "description": "为布尔列添加默认值和 `NOT NULL` 约束。原样运行 RuboCop 的 `Rails/ThreeStateBooleanColumn` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-time-zone": {
+    "source": "9a6ee924c75577fa",
+    "name": "检查与时区有关的方法用法是否正确",
+    "description": "检查与时区有关的方法用法是否正确。原样运行 RuboCop 的 `Rails/TimeZone` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。它与 `ruby:rails-use-time-zone` 重叠，因此默认禁用；启用后会取代该规则。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-time-zone-assignment": {
+    "source": "5502cb1ada7c0751",
+    "name": "应优先使用 Time.use_zone，而不是手动修改 Time.zone 的值",
+    "description": "应优先使用 `Time.use_zone`，而不是手动修改 `Time.zone` 的值。原样运行 RuboCop 的 `Rails/TimeZoneAssignment` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-to-formatted-s": {
+    "source": "78fb38e2d4d94ee4",
+    "name": "检查是否一致地使用 to_fs 或 to_formatted_s",
+    "description": "检查是否一致地使用 `to_fs` 或 `to_formatted_s`。原样运行 RuboCop 的 `Rails/ToFormattedS` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-to-s-with-argument": {
+    "source": "8dc7cc791346b30c",
+    "name": "识别传给 #to_s 的参数",
+    "description": "识别传给 `#to_s` 的参数。原样运行 RuboCop 的 `Rails/ToSWithArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-top-level-hash-with-indifferent-access": {
+    "source": "3c1a375b31cf19a2",
+    "name": "识别顶层的 HashWithIndifferentAccess",
+    "description": "识别顶层的 `HashWithIndifferentAccess`。原样运行 RuboCop 的 `Rails/TopLevelHashWithIndifferentAccess` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-transaction-exit-statement": {
+    "source": "271d75203af15077",
+    "name": "避免在事务块中使用 return、break 和 throw",
+    "description": "避免在事务块中使用 `return`、`break` 和 `throw`。原样运行 RuboCop 的 `Rails/TransactionExitStatement` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-uniq-before-pluck": {
+    "source": "fb4c9c6ff99e9bab",
+    "name": "应优先在 pluck 之前使用 uniq 或 distinct",
+    "description": "应优先在 pluck 之前使用 uniq 或 distinct。原样运行 RuboCop 的 `Rails/UniqBeforePluck` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-unique-validation-without-index": {
+    "source": "3a42dda0113550c8",
+    "name": "唯一性验证应在数据库列上有唯一索引",
+    "description": "唯一性验证应在数据库列上有唯一索引。原样运行 RuboCop 的 `Rails/UniqueValidationWithoutIndex` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-unknown-env": {
+    "source": "7529a0e14a334c7f",
+    "name": "使用正确的环境名称",
+    "description": "使用正确的环境名称。原样运行 RuboCop 的 `Rails/UnknownEnv` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-unused-ignored-columns": {
+    "source": "16c08041db6fa544",
+    "name": "从 ignored_columns 中移除不存在的列",
+    "description": "从 `ignored_columns` 中移除不存在的列。原样运行 RuboCop 的 `Rails/UnusedIgnoredColumns` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-unused-render-content": {
+    "source": "632f30750d5144f5",
+    "name": "不要为状态码不带内容的响应指定正文",
+    "description": "不要为状态码不带内容的响应指定正文。原样运行 RuboCop 的 `Rails/UnusedRenderContent` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-validation": {
+    "source": "6902b2d1ca4b0a38",
+    "name": "使用 validates :attribute 加验证哈希的写法",
+    "description": "使用 validates :attribute 加验证哈希的写法。原样运行 RuboCop 的 `Rails/Validation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-equals": {
+    "source": "180c4bdbf457ba60",
+    "name": "将条件以哈希形式传给 where 和 where.not，而不是手动拼接 SQL",
+    "description": "将条件以哈希形式传给 `where` 和 `where.not`，而不是手动拼接 SQL。原样运行 RuboCop 的 `Rails/WhereEquals` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-exists": {
+    "source": "402d7dbf8b9a5f54",
+    "name": "应优先使用 exists?(...)，而不是 where(...).exists?",
+    "description": "应优先使用 `exists?(...)`，而不是 `where(...).exists?`。原样运行 RuboCop 的 `Rails/WhereExists` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-missing": {
+    "source": "8ca5afca84124555",
+    "name": "使用 where.missing(...) 查找缺少关联的记录",
+    "description": "使用 `where.missing(...)` 查找缺少关联的记录。原样运行 RuboCop 的 `Rails/WhereMissing` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-not": {
+    "source": "7775926c62ec1120",
+    "name": "使用 where.not(...)，而不是在 where 中手动拼接否定的 SQL",
+    "description": "使用 `where.not(...)`，而不是在 `where` 中手动拼接否定的 SQL。原样运行 RuboCop 的 `Rails/WhereNot` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-not-with-multiple-conditions": {
+    "source": "db170c69d6a1df7a",
+    "name": "不要在有多个条件时使用 where.not(...)",
+    "description": "不要在有多个条件时使用 `where.not(...)`。原样运行 RuboCop 的 `Rails/WhereNotWithMultipleConditions` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:rails-where-range": {
+    "source": "7c67f5ce2df4bac0",
+    "name": "在 where 中使用范围，而不是手动拼接 SQL",
+    "description": "在 `where` 中使用范围，而不是手动拼接 SQL。原样运行 RuboCop 的 `Rails/WhereRange` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-rails`，并且只检查 Ruby on Rails 应用的文件。"
+  },
+  "rubocop:performance-ancestors-include": {
+    "source": "8f0c9233e35cba4e",
+    "name": "使用 A <= B，而不是 A.ancestors.include?(B)",
+    "description": "使用 `A <= B`，而不是 `A.ancestors.include?(B)`。原样运行 RuboCop 的 `Performance/AncestorsInclude` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-array-semi-infinite-range-slice": {
+    "source": "897a274d1829db6f",
+    "name": "识别可以用 Array#take 和 Array#drop 替换的半无限范围数组切片",
+    "description": "识别可以用 `Array#take` 和 `Array#drop` 替换的半无限范围数组切片。原样运行 RuboCop 的 `Performance/ArraySemiInfiniteRangeSlice` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-big-decimal-with-numeric-argument": {
+    "source": "f25f588009d3fe27",
+    "name": "将数字字面量转换为字符串后再传给 BigDecimal",
+    "description": "将数字字面量转换为字符串后再传给 `BigDecimal`。原样运行 RuboCop 的 `Performance/BigDecimalWithNumericArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-bind-call": {
+    "source": "429e152673224456",
+    "name": "使用 bind_call(obj, args, ...)，而不是 bind(obj).call(args, ...)",
+    "description": "使用 `bind_call(obj, args, ...)`，而不是 `bind(obj).call(args, ...)`。原样运行 RuboCop 的 `Performance/BindCall` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-block-given-with-explicit-block": {
+    "source": "bc14121bed031d62",
+    "name": "明确检查代码块参数，而不是使用 block_given?",
+    "description": "明确检查代码块参数，而不是使用 `block_given?`。原样运行 RuboCop 的 `Performance/BlockGivenWithExplicitBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-caller": {
+    "source": "56ffd1854f3334d7",
+    "name": "使用 caller(n..n)，而不是 caller",
+    "description": "使用 `caller(n..n)`，而不是 `caller`。原样运行 RuboCop 的 `Performance/Caller` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-case-when-splat": {
+    "source": "eb14b6a746a453a4",
+    "name": "将带 splat 的 when 条件移到 when 分支的末尾可以提高性能",
+    "description": "将带 splat 的 `when` 条件移到 `when` 分支的末尾可以提高性能。原样运行 RuboCop 的 `Performance/CaseWhenSplat` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-casecmp": {
+    "source": "f3ed1877d655e699",
+    "name": "使用 casecmp，而不是 downcase ==、upcase ==、== downcase 或 == upcase",
+    "description": "使用 `casecmp`，而不是 `downcase ==`、`upcase ==`、`== downcase` 或 `== upcase`。原样运行 RuboCop 的 `Performance/Casecmp` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-chain-array-allocation": {
+    "source": "e1455a64c3ec3f21",
+    "name": "不要链接会分配新数组的方法，而应修改现有数组",
+    "description": "不要链接会分配新数组的方法，而应修改现有数组。原样运行 RuboCop 的 `Performance/ChainArrayAllocation` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-collection-literal-in-loop": {
+    "source": "a4c2892cdeb5ee84",
+    "name": "将数组和哈希字面量移出循环，放入局部变量或常量",
+    "description": "将数组和哈希字面量移出循环，放入局部变量或常量。原样运行 RuboCop 的 `Performance/CollectionLiteralInLoop` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-compare-with-block": {
+    "source": "9978b956856fb2f9",
+    "name": "使用 sort_by(&:foo)，而不是 sort { |a, b| a.foo <=> b.foo }",
+    "description": "使用 `sort_by(&:foo)`，而不是 `sort { |a, b| a.foo <=> b.foo }`。原样运行 RuboCop 的 `Performance/CompareWithBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-concurrent-monotonic-time": {
+    "source": "fef5f4e2a046755c",
+    "name": "使用 Process.clock_gettime(Process::CLOCK_MONOTONIC)，而不是 Concurrent.monotonic_time",
+    "description": "使用 `Process.clock_gettime(Process::CLOCK_MONOTONIC)`，而不是 `Concurrent.monotonic_time`。原样运行 RuboCop 的 `Performance/ConcurrentMonotonicTime` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-constant-regexp": {
+    "source": "6a3d36ad6cd4bc0d",
+    "name": "查找动态部分全部为常量的正则表达式",
+    "description": "查找动态部分全部为常量的正则表达式。原样运行 RuboCop 的 `Performance/ConstantRegexp` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-count": {
+    "source": "dd1d052cad1d9e20",
+    "name": "使用 count，而不是 {select,find_all,filter,reject}...{size,count,length}",
+    "description": "使用 `count`，而不是 `{select,find_all,filter,reject}...{size,count,length}`。原样运行 RuboCop 的 `Performance/Count` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-delete-prefix": {
+    "source": "e9a15faf021ac04b",
+    "name": "使用 delete_prefix，而不是 gsub",
+    "description": "使用 `delete_prefix`，而不是 `gsub`。原样运行 RuboCop 的 `Performance/DeletePrefix` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-delete-suffix": {
+    "source": "128e39d422811a65",
+    "name": "使用 delete_suffix，而不是 gsub",
+    "description": "使用 `delete_suffix`，而不是 `gsub`。原样运行 RuboCop 的 `Performance/DeleteSuffix` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-detect": {
+    "source": "89fa3e0f3408ebbb",
+    "name": "使用 detect，而不是 select.first、find_all.first、filter.first、select.last、find_all.last 和 filter.last",
+    "description": "使用 `detect`，而不是 `select.first`、`find_all.first`、`filter.first`、`select.last`、`find_all.last` 和 `filter.last`。原样运行 RuboCop 的 `Performance/Detect` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-double-start-end-with": {
+    "source": "5ff750b3658fa3ad",
+    "name": "使用 str.{start,end}_with?(x, ..., y, ...)，而不是 str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)",
+    "description": "使用 `str.{start,end}_with?(x, ..., y, ...)`，而不是 `str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)`。原样运行 RuboCop 的 `Performance/DoubleStartEndWith` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-end-with": {
+    "source": "5d753a08fd5b3217",
+    "name": "使用 end_with?，而不是锚定到字符串末尾的正则匹配",
+    "description": "使用 `end_with?`，而不是锚定到字符串末尾的正则匹配。原样运行 RuboCop 的 `Performance/EndWith` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-fixed-size": {
+    "source": "463e9a4be6e7726f",
+    "name": "除了在常量中，不要计算大小固定的对象的大小",
+    "description": "除了在常量中，不要计算大小固定的对象的大小。原样运行 RuboCop 的 `Performance/FixedSize` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-flat-map": {
+    "source": "a1df499e920c111e",
+    "name": "使用 Enumerable#flat_map，而不是 Enumerable#map...Array#flatten(1) 或 Enumerable#collect..Array#flatten(1)",
+    "description": "使用 `Enumerable#flat_map`，而不是 `Enumerable#map...Array#flatten(1)` 或 `Enumerable#collect..Array#flatten(1)`。原样运行 RuboCop 的 `Performance/FlatMap` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-inefficient-hash-search": {
+    "source": "5e3455c89b56f091",
+    "name": "使用 key? 或 value?，而不是 keys.include? 或 values.include?",
+    "description": "使用 `key?` 或 `value?`，而不是 `keys.include?` 或 `values.include?`。原样运行 RuboCop 的 `Performance/InefficientHashSearch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-io-readlines": {
+    "source": "35b8418ace5b59ce",
+    "name": "使用 IO.each_line（IO#each_line），而不是 IO.readlines（IO#readlines）",
+    "description": "使用 `IO.each_line`（`IO#each_line`），而不是 `IO.readlines`（`IO#readlines`）。原样运行 RuboCop 的 `Performance/IoReadlines` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-map-compact": {
+    "source": "5f833942b6f72d82",
+    "name": "使用 filter_map，而不是 collection.map(&:do_something).compact",
+    "description": "使用 `filter_map`，而不是 `collection.map(&:do_something).compact`。原样运行 RuboCop 的 `Performance/MapCompact` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-map-method-chain": {
+    "source": "9fea5428c0208438",
+    "name": "检查 map 方法是否用在调用链中",
+    "description": "检查 `map` 方法是否用在调用链中。原样运行 RuboCop 的 `Performance/MapMethodChain` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-method-object-as-block": {
+    "source": "0c8819dc8fd73387",
+    "name": "使用明确的代码块，而不是将方法对象作为代码块传递",
+    "description": "使用明确的代码块，而不是将方法对象作为代码块传递。原样运行 RuboCop 的 `Performance/MethodObjectAsBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-open-struct": {
+    "source": "9480aee68c97e098",
+    "name": "使用 Struct，而不是 OpenStruct",
+    "description": "使用 `Struct`，而不是 `OpenStruct`。原样运行 RuboCop 的 `Performance/OpenStruct` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-range-include": {
+    "source": "d891f0ae0f209371",
+    "name": "使用 Range#cover?，而不是 Range#include?（或 Range#member?）",
+    "description": "使用 `Range#cover?`，而不是 `Range#include?`（或 `Range#member?`）。原样运行 RuboCop 的 `Performance/RangeInclude` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-block-call": {
+    "source": "c1e04346daae91df",
+    "name": "使用 yield，而不是 block.call",
+    "description": "使用 `yield`，而不是 `block.call`。原样运行 RuboCop 的 `Performance/RedundantBlockCall` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-equality-comparison-block": {
+    "source": "b66c57b40cf66071",
+    "name": "检测仅用 === 或类似方法进行比较的 Enumerable#all?、Enumerable#any?、Enumerable#one? 或 Enumerable#none? 代码块",
+    "description": "检测仅用 `===` 或类似方法进行比较的 `Enumerable#all?`、`Enumerable#any?`、`Enumerable#one?` 或 `Enumerable#none?` 代码块。原样运行 RuboCop 的 `Performance/RedundantEqualityComparisonBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-match": {
+    "source": "75ae9d445ff6cb34",
+    "name": "在不需要返回的 MatchData 时，使用 =~，而不是 String#match 或 Regexp#match",
+    "description": "在不需要返回的 `MatchData` 时，使用 `=~`，而不是 `String#match` 或 `Regexp#match`。原样运行 RuboCop 的 `Performance/RedundantMatch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-merge": {
+    "source": "b35d49c68df2ef80",
+    "name": "只有一个键值对时，使用 Hash#[]=，而不是 Hash#merge!",
+    "description": "只有一个键值对时，使用 Hash#[]=，而不是 Hash#merge!。原样运行 RuboCop 的 `Performance/RedundantMerge` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-sort-block": {
+    "source": "09d032faf9ac2fbd",
+    "name": "使用 sort，而不是 sort { |a, b| a <=> b }",
+    "description": "使用 `sort`，而不是 `sort { |a, b| a <=> b }`。原样运行 RuboCop 的 `Performance/RedundantSortBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-split-regexp-argument": {
+    "source": "07d64390b113df93",
+    "name": "识别 split 的参数可以从固定的正则表达式替换为字符串的位置",
+    "description": "识别 `split` 的参数可以从固定的正则表达式替换为字符串的位置。原样运行 RuboCop 的 `Performance/RedundantSplitRegexpArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-redundant-string-chars": {
+    "source": "12df75b3c015dd3f",
+    "name": "检测多余的 String#chars",
+    "description": "检测多余的 `String#chars`。原样运行 RuboCop 的 `Performance/RedundantStringChars` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-regexp-match": {
+    "source": "2b3b28e8bfab0704",
+    "name": "不使用 MatchData 时，使用 match?，而不是 Regexp#match、String#match、Symbol#match、Regexp#=== 或 =~",
+    "description": "不使用 `MatchData` 时，使用 `match?`，而不是 `Regexp#match`、`String#match`、`Symbol#match`、`Regexp#===` 或 `=~`。原样运行 RuboCop 的 `Performance/RegexpMatch` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-reverse-each": {
+    "source": "e186612d7812c165",
+    "name": "使用 reverse_each，而不是 reverse.each",
+    "description": "使用 `reverse_each`，而不是 `reverse.each`。原样运行 RuboCop 的 `Performance/ReverseEach` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-reverse-first": {
+    "source": "05284fd67ff8e3e9",
+    "name": "使用 last(n).reverse，而不是 reverse.first(n)",
+    "description": "使用 `last(n).reverse`，而不是 `reverse.first(n)`。原样运行 RuboCop 的 `Performance/ReverseFirst` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-select-map": {
+    "source": "b62f5c530705a59e",
+    "name": "使用 filter_map，而不是 ary.select(&:foo).map(&:bar)",
+    "description": "使用 `filter_map`，而不是 `ary.select(&:foo).map(&:bar)`。原样运行 RuboCop 的 `Performance/SelectMap` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-size": {
+    "source": "6f305db97bcd20e2",
+    "name": "计算 Array 和 Hash 的元素数量时，使用 size，而不是 count",
+    "description": "计算 `Array` 和 `Hash` 的元素数量时，使用 `size`，而不是 `count`。原样运行 RuboCop 的 `Performance/Size` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-sort-reverse": {
+    "source": "2920ae80475ebdf3",
+    "name": "使用 sort.reverse，而不是 sort { |a, b| b <=> a }",
+    "description": "使用 `sort.reverse`，而不是 `sort { |a, b| b <=> a }`。原样运行 RuboCop 的 `Performance/SortReverse` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-squeeze": {
+    "source": "3dcdfbc6f2e786e3",
+    "name": "使用 squeeze('a')，而不是 gsub(/a+/, 'a')",
+    "description": "使用 `squeeze('a')`，而不是 `gsub(/a+/, 'a')`。原样运行 RuboCop 的 `Performance/Squeeze` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-start-with": {
+    "source": "5f673175008dd8ad",
+    "name": "使用 start_with?，而不是锚定到字符串开头的正则匹配",
+    "description": "使用 `start_with?`，而不是锚定到字符串开头的正则匹配。原样运行 RuboCop 的 `Performance/StartWith` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-string-bytesize": {
+    "source": "68f8ae5520602957",
+    "name": "使用 String#bytesize，而不是计算字节数组的大小",
+    "description": "使用 `String#bytesize`，而不是计算字节数组的大小。原样运行 RuboCop 的 `Performance/StringBytesize` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-string-identifier-argument": {
+    "source": "433b134166d90842",
+    "name": "标识符参数应使用符号，而不是字符串",
+    "description": "标识符参数应使用符号，而不是字符串。原样运行 RuboCop 的 `Performance/StringIdentifierArgument` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-string-include": {
+    "source": "1e1b4121abc92947",
+    "name": "使用 String#include?，而不是只含普通文本的正则匹配",
+    "description": "使用 `String#include?`，而不是只含普通文本的正则匹配。原样运行 RuboCop 的 `Performance/StringInclude` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-string-replacement": {
+    "source": "a1cce242a043af3a",
+    "name": "替换相同数量的字符时，使用 tr，而不是 gsub",
+    "description": "替换相同数量的字符时，使用 `tr`，而不是 `gsub`。删除字符时，使用 `delete`，而不是 `gsub`。原样运行 RuboCop 的 `Performance/StringReplacement` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-sum": {
+    "source": "783f84359ed9a462",
+    "name": "使用 sum，而不是自定义的数组求和",
+    "description": "使用 `sum`，而不是自定义的数组求和。原样运行 RuboCop 的 `Performance/Sum` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-times-map": {
+    "source": "42ba8900d89e8bcb",
+    "name": "检测对 .times.map 的调用",
+    "description": "检测对 .times.map 的调用。原样运行 RuboCop 的 `Performance/TimesMap` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-unfreeze-string": {
+    "source": "23eb490719de42ad",
+    "name": "使用一元加号获得未冻结的字符串字面量",
+    "description": "使用一元加号获得未冻结的字符串字面量。原样运行 RuboCop 的 `Performance/UnfreezeString` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-uri-default-parser": {
+    "source": "a9844fc6bc6f03c8",
+    "name": "使用 URI::DEFAULT_PARSER，而不是 URI::Parser.new",
+    "description": "使用 `URI::DEFAULT_PARSER`，而不是 `URI::Parser.new`。原样运行 RuboCop 的 `Performance/UriDefaultParser` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  },
+  "rubocop:performance-zip-without-block": {
+    "source": "6068fd2c667e4fd7",
+    "name": "检测 map { |id| [id] }，并建议替换为 zip",
+    "description": "检测 `map { |id| [id] }`，并建议替换为 `zip`。原样运行 RuboCop 的 `Performance/ZipWithoutBlock` cop。",
+    "rationale": "此 cop 由 RuboCop 项目定义和维护，链接的页面中说明了它检测的问题、选项和示例。",
+    "exceptions": "需要 gem `rubocop-performance`。"
+  }
+}

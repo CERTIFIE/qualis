@@ -1,7 +1,7 @@
 ---
 title: Modello di sicurezza
 description: Che cosa Qualis esegue e legge quando analizza un repository, e come analizzare codice di cui non ti fidi.
-source: 68bc20193496dd7a
+source: 3cd752280757bee3
 ---
 Qualis legge un repository per misurarlo. Leggerlo non deve dare al repository il controllo della macchina, perché di solito il repository non è tuo e non puoi darlo per attendibile: una pull request da un fork, un progetto scaricato per valutarlo, una dipendenza da esaminare. Questa pagina dice che cosa fa Qualis per impostazione predefinita e che cosa permetti con `--trust`.
 
@@ -18,6 +18,8 @@ Cinque cose in un repository sono codice che Qualis potrebbe eseguire:
 | La build di un progetto .NET, per le regole Roslyn | `Directory.Build.props`/`.targets`, target e funzioni di proprietà del `.csproj`, feed di `nuget.config` e file di build dei loro pacchetti, generatori di sorgenti | Il pacchetto di regole Roslyn non parte: eseguirebbe `dotnet restore` e caricherebbe i progetti con MSBuild, che esegue tutto questo. Al suo posto vengono eseguite le regole sintattiche per C#, e un avviso lo dice. | `dotnet restore` e MSBuild caricano i progetti, e le regole Roslyn vengono eseguite. |
 
 I plugin inclusi e quelli installati accanto alla CLI non richiedono attendibilità per essere caricati, ma un plugin incluso che dovrebbe compilare il progetto (Roslyn) lo compila solo se il progetto è attendibile. Un plugin sa se il progetto è attendibile quando viene creato (`PluginFactoryContext.trustProject` in `@qualis/plugin-api`), e in caso contrario non deve eseguire il codice del progetto.
+
+RuboCop e Brakeman, eseguiti dai pacchetti per Ruby, leggono soltanto il codice del progetto e non richiedono fiducia: sono eseguiti fuori dal progetto, senza i suoi `.rubocop.yml` e `config/brakeman.yml`, che possono indicare codice da caricare.
 
 Puoi considerare attendibile un progetto in uno di tre modi:
 

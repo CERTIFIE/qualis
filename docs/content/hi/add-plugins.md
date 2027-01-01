@@ -1,9 +1,9 @@
 ---
 title: प्लगइन जोड़ें
 description: qualis कमांड के साथ आने वाले प्लगइन, उनके विकल्प, और दूसरे प्लगइन इंस्टॉल और चालू करने का तरीका।
-source: 4d27fc19302190fe
+source: 38d2578c91356ba1
 ---
-प्लगइन Qualis को कोई भाषा सिखाते हैं, या किसी भाषा में नियम जोड़ते हैं। CLI के साथ पाँच प्लगइन आते हैं, जो इंस्टॉल और डिफ़ॉल्ट रूप से चालू होते हैं: अगर आपका कोड TypeScript, JavaScript, C# या Ruby में है, तो कुछ करने की ज़रूरत नहीं।
+प्लगइन Qualis को कोई भाषा सिखाते हैं, या किसी भाषा में नियम जोड़ते हैं। CLI के साथ छह प्लगइन आते हैं, जो इंस्टॉल और डिफ़ॉल्ट रूप से चालू होते हैं: अगर आपका कोड TypeScript, JavaScript, C# या Ruby में है, तो कुछ करने की ज़रूरत नहीं।
 
 ## साथ आए प्लगइन
 
@@ -14,6 +14,8 @@ source: 4d27fc19302190fe
 | `@qualis/plugin-ruby` | भाषा | Ruby (`.rb .rake .gemspec .ru`) और ERB टेम्पलेट (`.erb`), tree-sitter से: Ruby की ज़रूरत नहीं। इसके Ruby on Rails के नियम वहाँ चलते हैं जहाँ प्रोजेक्ट Rails का उपयोग करता है |
 | `@qualis/plugin-eslint` | नियम पैक | TypeScript और JavaScript में ESLint और typescript-eslint के अनुशंसित नियम जोड़ता है |
 | `@qualis/plugin-roslyn` | नियम पैक | C# में Microsoft .NET कोड विश्लेषण नियम (CA) जोड़ता है; .NET SDK 10 चाहिए |
+| `@qualis/plugin-rubocop` | नियम पैक | Ruby में RuboCop की त्रुटि, सुरक्षा, Ruby on Rails और प्रदर्शन से जुड़ी जाँचें जोड़ता है; [RuboCop](#the-tools-for-ruby) चाहिए |
+| `@qualis/plugin-brakeman` | नियम पैक | Ruby on Rails एप्लिकेशन में Brakeman की सुरक्षा जाँचें जोड़ता है; **डिफ़ॉल्ट रूप से चालू नहीं**, [Brakeman](#the-tools-for-ruby) चाहिए |
 
 **भाषा** प्लगइन अपने एक्सटेंशन वाली फ़ाइलें सँभालता है और उन्हें मापता है; **नियम पैक** किसी मौजूदा एनालाइज़र के नियम भाषा प्लगइन की फ़ाइलों में जोड़ता है। हर प्लगइन के नियम [नियम](rules/index.html) में हैं। अपना प्लगइन लिखने के लिए [प्लगइन लिखें](plugins.html) और उसके ट्यूटोरियल देखें।
 
@@ -58,6 +60,8 @@ qualis rules
 | `@qualis/plugin-ruby` | `rails`: `true` या `false` हर फ़ाइल में Ruby on Rails के नियम चालू या बंद करता है। डिफ़ॉल्ट रूप से वे तब चलते हैं जब फ़ाइल के फ़ोल्डर या उससे ऊपर के किसी फ़ोल्डर का `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` या `*.gemspec` `rails` या `railties` का नाम लेता है, और तब जब प्रोजेक्ट में इनमें से कोई फ़ाइल नहीं है। |
 | `@qualis/plugin-eslint` | `typeChecked`: typescript-eslint के टाइप पर आधारित नियम चलाएँ (डिफ़ॉल्ट: जब प्रोजेक्ट के रूट में `tsconfig.json` मौजूद हो)। `dependencyCheck`: `false` अनुपस्थित निर्भरताओं की जाँच बंद करता है (नीचे देखें)। |
 | `@qualis/plugin-roslyn` | `solution` या `projects`: क्या लोड करना है (डिफ़ॉल्ट: रूट में मौजूद `.slnx`/`.sln`, नहीं तो हर `.csproj`)। `restore`: `false` उन प्रोजेक्ट का स्वचालित `dotnet restore` छोड़ देता है जो कभी रिस्टोर नहीं हुए (रिस्टोर 10 मिनट बाद रुक जाता है)। `timeoutMinutes`: पूरा विश्लेषण कितनी देर चल सकता है (डिफ़ॉल्ट 30); लोड होने वाली चीज़ें विश्लेषित फ़ोल्डर के अंदर होनी चाहिए। |
+| `@qualis/plugin-rubocop` | `timeoutMinutes`: RuboCop कितनी देर चल सकता है (डिफ़ॉल्ट 10)। |
+| `@qualis/plugin-brakeman` | `confidence`: Brakeman को कितना निश्चित होना चाहिए, `high`, `medium` (डिफ़ॉल्ट) या `weak`। `timeoutMinutes`: हर एप्लिकेशन पर वह कितनी देर चल सकता है (डिफ़ॉल्ट 15)। |
 
 ```json title="qualis.config.json"
 {
@@ -67,6 +71,30 @@ qualis rules
   ]
 }
 ```
+
+## Ruby के टूल
+
+Ruby के पैक मशीन पर इंस्टॉल टूल चलाते हैं, जिसे `PATH` के फ़ोल्डरों में खोजा जाता है:
+
+```bash
+gem install rubocop rubocop-rails rubocop-performance
+gem install brakeman
+```
+
+- **RuboCop** 1.72 या बाद का। वह या उसका कोई एक्सटेंशन न हो, तो एक चेतावनी यह बताती है और बाकी नियम चलते हैं। कोड की शैली की जाँचें शामिल नहीं हैं। जो जाँचें `@qualis/plugin-ruby` के किसी नियम वाली ही समस्या खोजती हैं, वे शुरू में बंद रहती हैं; किसी एक को चालू करने पर वह उस नियम की जगह लेती है।
+- **Brakeman** अनुरोध के डेटा को एप्लिकेशन में कंट्रोलर से क्वेरी या पेज तक ट्रैक करता है। यह [गैर-व्यावसायिक उपयोग के लिए मुफ़्त](https://github.com/presidentbeef/brakeman) है और Qualis का हिस्सा नहीं है: देख लें कि इसका लाइसेंस आपके लिए ठीक है, इसे इंस्टॉल करें और प्लगइन को सूची में जोड़ें।
+
+```json title="qualis.config.json"
+{
+  "plugins": [
+    "@qualis/plugin-ruby",
+    "@qualis/plugin-rubocop",
+    { "module": "@qualis/plugin-brakeman", "options": { "confidence": "high" } }
+  ]
+}
+```
+
+दोनों में से कोई टूल अपना कॉन्फ़िगरेशन विश्लेषित प्रोजेक्ट से नहीं पढ़ता, क्योंकि `.rubocop.yml` और `config/brakeman.yml` लोड किए जाने वाले कोड का नाम ले सकते हैं: नियमों को `qualis.config.json` में चालू और बंद करें। `# rubocop:disable` टिप्पणियाँ और `config/brakeman.ignore` में स्वीकार की गई चेतावनियाँ मानी जाती हैं। प्रोजेक्ट का कॉन्फ़िगरेशन इस्तेमाल करने के लिए टूल को ख़ुद चलाएँ और [उसकी रिपोर्ट आयात करें](external-issues.html)।
 
 ## पहले निर्भरताएँ इंस्टॉल करें
 
