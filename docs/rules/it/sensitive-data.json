@@ -53,5 +53,19 @@
     "description": "Segnala gli indirizzi email di persone e, su una riga che parla di telefoni, i numeri di telefono internazionali.",
     "rationale": "Un repository viene copiato a ogni sviluppatore, pipeline e fornitore, e conserva ogni versione: i dati personali che contiene non si possono limitare a chi ne ha bisogno, correggere o cancellare, come chiede il GDPR (articoli 5, 17 e 25). Usa dati inventati negli esempi e nei test, e tieni i dati reali nei sistemi che li proteggono.",
     "exceptions": "Gli indirizzi di una funzione (info@, support@), i domini di esempio, i lockfile, le righe che citano un autore e i file in cui un progetto indica i suoi contatti (README, LICENSE, `package.json`…) vengono ignorati."
+  },
+  "sensitive-data:secret-in-history": {
+    "source": "1d53c0412e2d00b8",
+    "name": "I segreti tolti dai file dovrebbero essere revocati",
+    "description": "Segnala le chiavi private, i token, le password e i file di segreti presenti nei commit che precedono la revisione analizzata, quando i file non li contengono più. Ogni valore viene segnalato una volta sola, nell'ultima versione di un file che lo conteneva. Le regole sui file decidono che cosa si cerca: una regola disattivata, o che esclude un percorso, non vale nemmeno per la cronologia.",
+    "rationale": "Chi può leggere il repository, o una sua copia, può usare ciò che contiene, e togliere il file non lo toglie dalla cronologia di git: un segreto finito in un commit va revocato e sostituito.",
+    "exceptions": "Un segreto revocato è innocuo: accettalo indicando il percorso del suo file nell'`exclude` di questa regola."
+  },
+  "sensitive-data:personal-data-in-history": {
+    "source": "89bc727ad2e47a0e",
+    "name": "I dati personali dovrebbero essere tolti dalla cronologia di git",
+    "description": "Segnala i file che contenevano dati personali nei commit che precedono la revisione analizzata e non li contengono più. Ogni file viene segnalato una volta sola, nella sua ultima versione che conteneva i dati.",
+    "rationale": "Un repository viene copiato a ogni sviluppatore, pipeline e fornitore, e conserva ogni versione: i dati personali che contiene non si possono limitare a chi ne ha bisogno, correggere o cancellare, come chiede il GDPR (articoli 5, 17 e 25). Usa dati inventati negli esempi e nei test, e tieni i dati reali nei sistemi che li proteggono.",
+    "exceptions": "Solo riscrivere la cronologia cancella i dati. Quando non sono di persone reali, accettali indicando il percorso del file nell'`exclude` di questa regola."
   }
 }

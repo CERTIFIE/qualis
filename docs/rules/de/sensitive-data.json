@@ -53,5 +53,19 @@
     "description": "Meldet E-Mail-Adressen von Personen und, in einer Zeile, in der es um Telefone geht, internationale Telefonnummern.",
     "rationale": "Ein Repository wird an alle Entwickler, Pipelines und Lieferanten kopiert und bewahrt jede Version auf: Personenbezogene Daten darin lassen sich nicht auf diejenigen beschränken, die sie brauchen, und weder berichtigen noch löschen, wie es die DSGVO verlangt (Artikel 5, 17 und 25). Verwende erfundene Daten in Beispielen und Tests und belasse echte Daten in den Systemen, die sie schützen.",
     "exceptions": "Funktionsadressen (info@, support@), Beispieldomains, Lockfiles, Zeilen, die einen Autor nennen, und Dateien, in denen ein Projekt seine Kontakte angibt (README, LICENSE, `package.json`…), werden ignoriert."
+  },
+  "sensitive-data:secret-in-history": {
+    "source": "1d53c0412e2d00b8",
+    "name": "Aus den Dateien entfernte Geheimnisse sollten widerrufen werden",
+    "description": "Meldet die privaten Schlüssel, Tokens, Passwörter und Dateien mit Geheimnissen in den Commits vor der analysierten Revision, wenn die Dateien sie nicht mehr enthalten. Jeder Wert wird einmal gemeldet, in der letzten Version einer Datei, die ihn enthielt. Die Regeln für die Dateien bestimmen, wonach gesucht wird: Eine Regel, die ausgeschaltet ist oder einen Pfad ausschließt, gilt auch für die Historie nicht.",
+    "rationale": "Wer das Repository oder eine Kopie davon lesen kann, kann verwenden, was es enthält, und das Entfernen der Datei entfernt sie nicht aus der git-Historie: Ein Geheimnis, das in einen Commit gelangt ist, muss widerrufen und ersetzt werden.",
+    "exceptions": "Ein widerrufenes Geheimnis ist harmlos: Akzeptiere es, indem du den Pfad seiner Datei im `exclude` dieser Regel angibst."
+  },
+  "sensitive-data:personal-data-in-history": {
+    "source": "89bc727ad2e47a0e",
+    "name": "Personenbezogene Daten sollten aus der git-Historie entfernt werden",
+    "description": "Meldet die Dateien, die in den Commits vor der analysierten Revision personenbezogene Daten enthielten und es jetzt nicht mehr tun. Jede Datei wird einmal gemeldet, in ihrer letzten Version mit den Daten.",
+    "rationale": "Ein Repository wird an alle Entwickler, Pipelines und Lieferanten kopiert und bewahrt jede Version auf: Personenbezogene Daten darin lassen sich nicht auf diejenigen beschränken, die sie brauchen, und weder berichtigen noch löschen, wie es die DSGVO verlangt (Artikel 5, 17 und 25). Verwende erfundene Daten in Beispielen und Tests und belasse echte Daten in den Systemen, die sie schützen.",
+    "exceptions": "Nur das Umschreiben der Historie löscht die Daten. Wenn sie nicht von echten Personen stammen, akzeptiere sie, indem du den Pfad der Datei im `exclude` dieser Regel angibst."
   }
 }

@@ -12,7 +12,7 @@ The `exclude` patterns of the [configuration](configuration.html#files) are resp
 
 ## What is found
 
-Eight rules, on by default:
+Ten rules, on by default:
 
 | Rule | What it finds | Type |
 | --- | --- | --- |
@@ -24,8 +24,26 @@ Eight rules, on by default:
 | [`sensitive-data:personal-identifier`](rules/sensitive-data/personal-identifier.html) | Tax codes, IBANs, payment cards, with their check digits | Security hotspot, critical |
 | [`sensitive-data:personal-record`](rules/sensitive-data/personal-record.html) | Names and postal addresses in records, tables and SQL | Security hotspot, major |
 | [`sensitive-data:contact-data`](rules/sensitive-data/contact-data.html) | Emails and telephone numbers of people | Security hotspot, minor |
+| [`sensitive-data:secret-in-history`](rules/sensitive-data/secret-in-history.html) | Secrets in old commits that the files no longer contain | Security hotspot, critical |
+| [`sensitive-data:personal-data-in-history`](rules/sensitive-data/personal-data-in-history.html) | The same for personal data | Security hotspot, major |
 
 A vulnerability here is critical or worse, so it fails the default [quality gate](quality-gate.html). A hotspot is to review, because only a person can tell real data from invented data: it fails the gate when it is on new code. Personal data makes one issue for each file, with the number of values.
+
+## The git history
+
+Removing a secret from a file leaves it in the commits that had it. Two rules read the older versions of the files, up to the current commit, and report what the files of today no longer contain: each secret once, and one issue for each file that held personal data. The issue names the commit and the line.
+
+A secret of the past is a hotspot and not a vulnerability, because only you can know whether it was revoked. It is new code, and fails the default gate, only when it was committed after the [new-code reference](new-code.html). Once it is revoked, accept it with the `exclude` of the rule:
+
+```json title="qualis.config.json"
+{
+  "rules": {
+    "sensitive-data:secret-in-history": { "exclude": ["deploy/old.yml"] }
+  }
+}
+```
+
+The rules on the files decide what is looked for: one that is off, or excludes a path, does not apply to the history either. Certificates are not looked for there. A `qualis-ignore` comment counts in the version of the file that has it.
 
 ## The values stay out of the report
 
@@ -56,7 +74,7 @@ A `qualis-ignore-next-line` comment [suppresses an issue](configuration.html#sup
 
 ## Limits
 
-- The git history is not read: only the files as they are now.
+- Of the git history, only the commits behind the current one are read, not the other branches, and at most 256 MB of old versions, from the most recent. A shallow clone has only a part of the history: in a pipeline, [fetch all of it](new-code.html#ci-checkouts). A warning says when something was not read.
 - A name in free text is not recognised, only in a field, a column or an element that says what it is.
 - A password without a telling name, or made of a single word, can be missed.
 - In a [solution](several-projects.html), the files that belong to no project (a `.env` in the root) are in no report: the command prints a security warning for each finding, which does not change the quality gate.

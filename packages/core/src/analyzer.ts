@@ -146,9 +146,7 @@ export class Analyzer {
     const external = await AnalysisContext.timed(ctx, "external issues", () => ExternalPhase.run(ctx, run));
     const analyzed = IssuesPhase.collectIssues(ctx, run, external, newCode.changed);
 
-    const sensitive = await AnalysisContext.timed(ctx, "files", () =>
-      SensitivePhase.run(ctx, run, analyzed, newCode.changed),
-    );
+    const sensitive = await AnalysisContext.timed(ctx, "files", () => SensitivePhase.run(ctx, run, analyzed, newCode));
 
     analyzed.sort((a, b) => Strings.compare(a.file.path, b.file.path));
 

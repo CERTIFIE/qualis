@@ -26,6 +26,15 @@ export class SensitiveScanner {
 
   /** What the file holds, in the order of the text, without what its `qualis-ignore` comments accept. */
   static scan(file: SensitiveFile): SensitiveFinding[] {
+    const accepted = SensitiveScanner.suppressions(file);
+
+    return SensitiveScanner.find(file).filter(({ rule, start }) => {
+      return !accepted.isSuppressed(`${SensitiveRules.PLUGIN_ID}:${rule}`, file.lines.lineOf(start));
+    });
+  }
+
+  /** What the file holds, in the order of the text, accepted or not. */
+  static find(file: SensitiveFile): SensitiveFinding[] {
     const found: SensitiveFinding[] = [];
 
     for (const finding of SensitiveScanner.DETECTORS.flatMap((detector) => detector.find(file))) {
@@ -36,13 +45,7 @@ export class SensitiveScanner {
       }
     }
 
-    const accepted = SensitiveScanner.suppressions(file);
-
-    return found
-      .filter(({ rule, start }) => {
-        return !accepted.isSuppressed(`${SensitiveRules.PLUGIN_ID}:${rule}`, file.lines.lineOf(start));
-      })
-      .sort((a, b) => a.start - b.start);
+    return found.sort((a, b) => a.start - b.start);
   }
 
   /** The directives of any line: how a comment is written depends on the language of the file. */

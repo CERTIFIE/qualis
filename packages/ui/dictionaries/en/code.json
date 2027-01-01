@@ -186,6 +186,7 @@
     "missing": "<code>{path}</code> is not in the project folder any more, and the report does not embed the source. Issues and coverage are listed by line below.",
     "noFolder": "This project has no folder to read the file from and the report does not embed the source. Analyse it with <code>--include-sources</code> to see the code here.",
     "noIssues": "This file has no issues.",
+    "notAnalysed": "<code>{path}</code> is not part of the analysed code: the report knows only its issues, and the content is not shown because it may hold secrets.",
     "notCovered": "Not covered",
     "partial": "Partial",
     "partialLines": {

@@ -8,6 +8,8 @@ import { SensitiveReferences } from "./sensitive-references.js";
  */
 export class SensitiveRules {
   static readonly PLUGIN_ID = "sensitive-data";
+  static readonly SECRET_IN_HISTORY = "sensitive-data:secret-in-history";
+  static readonly PERSONAL_IN_HISTORY = "sensitive-data:personal-data-in-history";
 
   /** Any text: the rules are not about a language. */
   private static readonly LANGUAGES = ["text"];
@@ -137,6 +139,35 @@ export class SensitiveRules {
     },
   ];
 
+  /** The files as they were: what was found in the past asks for a check that only a person can do. */
+  private static readonly HISTORY: readonly RuleDefinition[] = [
+    {
+      ...SensitiveRules.SECRET_FACTS,
+      id: SensitiveRules.SECRET_IN_HISTORY,
+      name: "Secrets removed from the files should be revoked",
+      type: "security-hotspot",
+      severity: "critical",
+      tags: ["secrets", "git-history", "cwe-540"],
+      scope: "all",
+      description:
+        "Reports the private keys, tokens, passwords and files that hold secrets in the commits behind the analysed revision, when the files no longer contain them. Each value is reported once, in the last version of a file that had it. The rules on the files decide what is looked for: one that is off, or excludes a path, does not apply to the history either.",
+      exceptions:
+        "A secret that was revoked is harmless: accept it by listing the path of its file in the `exclude` of this rule.",
+      references: [SensitiveReferences.CWE_540, SensitiveReferences.SECRETS_CHEAT_SHEET],
+    },
+    {
+      ...SensitiveRules.PERSONAL_FACTS,
+      id: SensitiveRules.PERSONAL_IN_HISTORY,
+      name: "Personal data should be removed from the git history",
+      severity: "major",
+      tags: ["personal-data", "gdpr", "git-history", "cwe-359"],
+      description:
+        "Reports the files that held personal data in the commits behind the analysed revision and no longer do. Each file is reported once, in its last version that had the data.",
+      exceptions:
+        "Only rewriting the history erases the data. When they are not of real people, accept them by listing the path of the file in the `exclude` of this rule.",
+    },
+  ];
+
   /** The rules in the form of the manifest of a plugin. */
   static readonly MANIFEST: PluginManifest = {
     apiVersion: 1,
@@ -146,8 +177,13 @@ export class SensitiveRules {
     description: "Looks for secrets and personal data in the files git does not ignore, whatever their language.",
     version: CoreVersion.VALUE,
     languages: [{ id: "text", name: "Text", extensions: [] }],
-    rules: [...SensitiveRules.SECRETS, ...SensitiveRules.PERSONAL_DATA],
+    rules: [...SensitiveRules.SECRETS, ...SensitiveRules.PERSONAL_DATA, ...SensitiveRules.HISTORY],
   };
+
+  /** The rule that reports in the history what a rule finds in the files. */
+  static historyRule(rule: string): string {
+    return SensitiveRules.isPersonal(rule) ? SensitiveRules.PERSONAL_IN_HISTORY : SensitiveRules.SECRET_IN_HISTORY;
+  }
 
   /** Whether a rule is about personal data: its findings in a file are one issue, because a table can hold thousands. */
   static isPersonal(rule: string): boolean {

@@ -1,7 +1,7 @@
 ---
 title: 机密信息和个人数据
 description: 在 git 未忽略的文件中查找密钥、密码和真实人员的数据。
-source: d48a5d0a1cef441f
+source: c99c15606a5283aa
 ---
 `qualis analyze` 在仓库中查找机密（API 密钥、私钥、密码、证书）和个人数据（税号、银行账户、姓名、地址、电子邮件）。两者都不应进入版本控制：拥有仓库副本的人也就拥有了它们，而且文件删除后 git 历史仍会保留它们。
 
@@ -13,7 +13,7 @@ git 未忽略的所有文件，不论其语言：git 跟踪的文件（即使 `.
 
 ## 能找到什么
 
-八条规则，默认启用：
+十条规则，默认启用：
 
 | 规则 | 查找内容 | 类型 |
 | --- | --- | --- |
@@ -25,8 +25,26 @@ git 未忽略的所有文件，不论其语言：git 跟踪的文件（即使 `.
 | [`sensitive-data:personal-identifier`](rules/sensitive-data/personal-identifier.html) | 税号、IBAN、支付卡，并验证其校验位 | Security hotspot，严重 |
 | [`sensitive-data:personal-record`](rules/sensitive-data/personal-record.html) | 记录、表格和 SQL 中的姓名和邮政地址 | Security hotspot，主要 |
 | [`sensitive-data:contact-data`](rules/sensitive-data/contact-data.html) | 人员的电子邮件和电话号码 | Security hotspot，次要 |
+| [`sensitive-data:secret-in-history`](rules/sensitive-data/secret-in-history.html) | 旧提交中存在、而文件中已不存在的机密 | Security hotspot，严重 |
+| [`sensitive-data:personal-data-in-history`](rules/sensitive-data/personal-data-in-history.html) | 个人数据同理 | Security hotspot，主要 |
 
 这里的漏洞为严重或更高级别，因此会使默认的 [quality gate](quality-gate.html) 失败。hotspot 需要审查，因为只有人才能分辨真实数据和虚构数据：当它位于新代码中时会使 gate 失败。个人数据每个文件产生一个问题，并附上值的数量。
+
+## git 历史
+
+从文件中删除机密后，它仍留在曾包含它的提交中。有两条规则会读取截至当前提交的文件旧版本，并报告如今的文件中已不存在的内容：每个机密只报告一次，每个曾包含个人数据的文件产生一个问题。问题会指明提交和行号。
+
+过去的机密是 hotspot 而不是漏洞，因为只有您知道它是否已被吊销。只有当它的提交晚于[新代码参考点](new-code.html)时，它才算新代码并使默认 gate 失败。吊销之后，用该规则的 `exclude` 接受它：
+
+```json title="qualis.config.json"
+{
+  "rules": {
+    "sensitive-data:secret-in-history": { "exclude": ["deploy/old.yml"] }
+  }
+}
+```
+
+查找什么由针对文件的规则决定：已关闭的规则，或排除了某个路径的规则，同样不适用于历史。历史中不查找证书。`qualis-ignore` 注释在包含它的文件版本中有效。
 
 ## 值不会进入报告
 
@@ -57,7 +75,7 @@ git 未忽略的所有文件，不论其语言：git 跟踪的文件（即使 `.
 
 ## 限制
 
-- 不读取 git 历史：只读取文件现在的内容。
+- 对于 git 历史，只读取当前提交之前的提交，不读取其他分支，并且从最新版本开始最多读取 256 MB 的旧版本。浅克隆只包含部分历史：在流水线中请[获取完整历史](new-code.html#ci-checkouts)。有内容未被读取时会给出警告。
 - 自由文本中的姓名无法识别，只能识别在表明其含义的字段、列或元素中的姓名。
 - 没有明显名称的密码，或仅由一个单词组成的密码，可能会被漏掉。
 - 在[解决方案](several-projects.html)中，不属于任何项目的文件（根目录中的 `.env`）不在任何报告中：命令会为每个结果打印一条安全警告，它不会改变 quality gate。

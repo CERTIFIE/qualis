@@ -1,7 +1,7 @@
 ---
 title: Geheimnisse und personenbezogene Daten
 description: Findet Schlüssel, Passwörter und Daten echter Personen in den Dateien, die git nicht ignoriert.
-source: d48a5d0a1cef441f
+source: c99c15606a5283aa
 ---
 `qualis analyze` sucht im Repository nach Geheimnissen (API-Schlüssel, private Schlüssel, Passwörter, Zertifikate) und personenbezogenen Daten (Steuernummern, Bankkonten, Namen, Adressen, E-Mails). Beides gehört nicht in die Versionsverwaltung: Wer eine Kopie des Repositorys hat, hat auch sie, und die git-Historie bewahrt sie auf, wenn die Datei längst weg ist.
 
@@ -13,7 +13,7 @@ Die `exclude`-Muster der [Konfiguration](configuration.html#files) werden beacht
 
 ## Was gefunden wird
 
-Acht Regeln, standardmäßig aktiviert:
+Zehn Regeln, standardmäßig aktiviert:
 
 | Regel | Was sie findet | Typ |
 | --- | --- | --- |
@@ -25,8 +25,26 @@ Acht Regeln, standardmäßig aktiviert:
 | [`sensitive-data:personal-identifier`](rules/sensitive-data/personal-identifier.html) | Steuernummern, IBANs, Zahlungskarten, mit ihren Prüfziffern | Security Hotspot, kritisch |
 | [`sensitive-data:personal-record`](rules/sensitive-data/personal-record.html) | Namen und Postanschriften in Datensätzen, Tabellen und SQL | Security Hotspot, hoch |
 | [`sensitive-data:contact-data`](rules/sensitive-data/contact-data.html) | E-Mails und Telefonnummern von Personen | Security Hotspot, gering |
+| [`sensitive-data:secret-in-history`](rules/sensitive-data/secret-in-history.html) | Geheimnisse in alten Commits, die die Dateien nicht mehr enthalten | Security Hotspot, kritisch |
+| [`sensitive-data:personal-data-in-history`](rules/sensitive-data/personal-data-in-history.html) | Dasselbe für personenbezogene Daten | Security Hotspot, hoch |
 
 Eine Schwachstelle ist hier kritisch oder schlimmer und lässt daher das Standard-[Quality Gate](quality-gate.html) scheitern. Ein Hotspot ist zu prüfen, weil nur ein Mensch echte von erfundenen Daten unterscheiden kann: Er lässt das Gate scheitern, wenn er in neuem Code liegt. Personenbezogene Daten ergeben eine Meldung pro Datei, mit der Anzahl der Werte.
+
+## Die git-Historie
+
+Wird ein Geheimnis aus einer Datei entfernt, bleibt es in den Commits, die es enthielten. Zwei Regeln lesen die älteren Versionen der Dateien bis zum aktuellen Commit und melden, was die heutigen Dateien nicht mehr enthalten: jedes Geheimnis einmal und eine Meldung für jede Datei, die personenbezogene Daten enthielt. Die Meldung nennt den Commit und die Zeile.
+
+Ein Geheimnis der Vergangenheit ist ein Hotspot und keine Schwachstelle, weil nur du wissen kannst, ob es widerrufen wurde. Es ist neuer Code und lässt das Standard-Gate nur dann scheitern, wenn sein Commit nach der [Referenz für neuen Code](new-code.html) liegt. Sobald es widerrufen ist, akzeptiere es mit dem `exclude` der Regel:
+
+```json title="qualis.config.json"
+{
+  "rules": {
+    "sensitive-data:secret-in-history": { "exclude": ["deploy/old.yml"] }
+  }
+}
+```
+
+Die Regeln für die Dateien bestimmen, wonach gesucht wird: Eine Regel, die ausgeschaltet ist oder einen Pfad ausschließt, gilt auch für die Historie nicht. Zertifikate werden dort nicht gesucht. Ein `qualis-ignore`-Kommentar zählt in der Version der Datei, die ihn enthält.
 
 ## Die Werte bleiben aus dem Bericht heraus
 
@@ -57,7 +75,7 @@ Ein Kommentar `qualis-ignore-next-line` [unterdrückt eine Meldung](configuratio
 
 ## Grenzen
 
-- Die git-Historie wird nicht gelesen: nur die Dateien, wie sie jetzt sind.
+- Von der git-Historie werden nur die Commits vor dem aktuellen gelesen, nicht die anderen Branches, und höchstens 256 MB alter Versionen, beginnend mit den neuesten. Ein flacher Klon enthält nur einen Teil der Historie: [Hole in einer Pipeline die ganze](new-code.html#ci-checkouts). Eine Warnung sagt, wenn etwas nicht gelesen wurde.
 - Ein Name in Freitext wird nicht erkannt, nur in einem Feld, einer Spalte oder einem Element, das sagt, was er ist.
 - Ein Passwort ohne aussagekräftigen Namen oder aus einem einzigen Wort kann übersehen werden.
 - In einer [Solution](several-projects.html) stehen Dateien, die zu keinem Projekt gehören (eine `.env` im Stammordner), in keinem Bericht: Der Befehl gibt für jeden Fund eine Sicherheitswarnung aus, die das Quality Gate nicht ändert.

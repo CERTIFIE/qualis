@@ -53,5 +53,19 @@
     "description": "Informa de las direcciones de correo de personas y, en una línea que habla de teléfonos, de los números de teléfono internacionales.",
     "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
     "exceptions": "Se ignoran las direcciones de una función (info@, support@), los dominios de ejemplo, los lockfiles, las líneas que citan a un autor y los archivos donde un proyecto indica sus contactos (README, LICENSE, `package.json`…)."
+  },
+  "sensitive-data:secret-in-history": {
+    "source": "1d53c0412e2d00b8",
+    "name": "Los secretos quitados de los archivos deberían revocarse",
+    "description": "Informa de las claves privadas, los tokens, las contraseñas y los archivos de secretos que están en los commits anteriores a la revisión analizada, cuando los archivos ya no los contienen. Cada valor se informa una sola vez, en la última versión de un archivo que lo tenía. Las reglas sobre los archivos deciden qué se busca: una que esté desactivada, o que excluya una ruta, tampoco se aplica al historial.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Un secreto revocado es inofensivo: acéptalo indicando la ruta de su archivo en el `exclude` de esta regla."
+  },
+  "sensitive-data:personal-data-in-history": {
+    "source": "89bc727ad2e47a0e",
+    "name": "Los datos personales deberían eliminarse del historial de git",
+    "description": "Informa de los archivos que tenían datos personales en los commits anteriores a la revisión analizada y ya no los tienen. Cada archivo se informa una sola vez, en su última versión que tenía los datos.",
+    "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
+    "exceptions": "Solo reescribir el historial borra los datos. Cuando no son de personas reales, acéptalos indicando la ruta del archivo en el `exclude` de esta regla."
   }
 }

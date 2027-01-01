@@ -18,6 +18,11 @@ tags and commits are not in this one.
   values never enter the report, and are hidden in the sources it includes.
   Keys, tokens and passwords are vulnerabilities, which fail the default
   quality gate; the others are security hotspots to review.
+- Secrets and personal data in the git history: two rules report what older
+  commits still hold and the files no longer do, with the commit to look at.
+  A secret that was only removed from its file must be revoked too.
+- The web UI has a page for a file with issues that is not analysed code, such
+  as a `.env`. It lists the issues and does not show the content.
 
 ## [2.0.0] - 2026-12-31
 

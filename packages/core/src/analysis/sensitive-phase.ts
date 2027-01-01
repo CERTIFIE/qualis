@@ -1,9 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
 import { CHARACTERISTIC_BY_TYPE, type ActiveRule, type Issue, type TextRange } from "@qualis/schema";
-import { stripBom } from "@qualis/plugin-api";
-import { ConfigDefaults } from "../config/config-defaults.js";
-import type { ResolvedConfig } from "../config/resolved-config.js";
 import type { DiscoveredFile } from "../discovered-file.js";
 import { FileDiscovery } from "../file-discovery.js";
 import { GitRepository } from "../git/git-repository.js";
@@ -11,11 +7,12 @@ import { SensitiveFile } from "../sensitive/sensitive-file.js";
 import type { SensitiveFinding } from "../sensitive/sensitive-finding.js";
 import { SensitiveRules } from "../sensitive/sensitive-rules.js";
 import { SensitiveScanner } from "../sensitive/sensitive-scanner.js";
+import { HistoryPhase } from "./history-phase.js";
 import type { AnalyzedFile } from "./issues-phase.js";
 import { PluginsPhase, type PluginRun } from "./plugins-phase.js";
 import type { RunContext } from "./run-context.js";
-
-type Changed = Map<string, number[] | "all"> | null;
+import type { NewCode } from "./setup-phase.js";
+import { VersionedFiles } from "./versioned-files.js";
 
 /** The secrets and the personal data found in the files. */
 export type SensitiveIssues = {
@@ -30,9 +27,6 @@ export type SensitiveIssues = {
  * also when `.gitignore` names them, and the new ones it does not ignore.
  */
 export class SensitivePhase {
-  /** Excluded from the analysis of the code, because it is not written by hand; what is in the repository counts here. */
-  private static readonly NOT_VERSIONED = ["**/node_modules/**", "**/.git/**", "**/.qualis/**"];
-
   /** The rule of the language plugins on the credentials assigned to variables. */
   private static readonly CODE_RULE = /^[a-z][a-z0-9-]*:no-hardcoded-credentials$/;
 
@@ -40,7 +34,7 @@ export class SensitivePhase {
     ctx: RunContext,
     run: PluginRun,
     analyzed: AnalyzedFile[],
-    changed: Changed,
+    { changed, baseline }: Pick<NewCode, "changed" | "baseline">,
   ): Promise<SensitiveIssues> {
     const result: SensitiveIssues = { issues: [], values: SensitivePhase.codeValues(analyzed) };
     const active = [...run.rules.active.values()].filter((r) => r.plugin === SensitiveRules.PLUGIN_ID);
@@ -62,11 +56,13 @@ export class SensitivePhase {
     const byPath = new Map(analyzed.map((a) => [a.file.path, a]));
     const isTest = FileDiscovery.matcher(ctx.config.testSources);
 
-    for (const found of await SensitivePhase.files(ctx)) {
+    const files = await SensitivePhase.files(ctx);
+
+    for (const found of files) {
       const code = byPath.get(found.path);
       const file = new SensitiveFile(
         found.path,
-        code?.content ?? (await SensitivePhase.textOf(found)),
+        code?.content ?? (await VersionedFiles.textOf(found)),
         code !== undefined,
       );
       const rules = active.filter(
@@ -81,34 +77,13 @@ export class SensitivePhase {
       }
     }
 
+    result.issues.push(...(await HistoryPhase.run(ctx, run, files, baseline?.baseRevision ?? null)));
+
     return result;
   }
 
-  /** The files git does not ignore under a folder, less the ones `exclude` names. */
-  static async discover(baseDir: string, config: ResolvedConfig) {
-    const builtIn = new Set(ConfigDefaults.BUILT_IN_EXCLUDES);
-
-    return await FileDiscovery.discover(baseDir, {
-      include: ["**/*"],
-      exclude: [...SensitivePhase.NOT_VERSIONED, ...config.exclude.filter((pattern) => !builtIn.has(pattern))],
-      respectGitignore: true,
-    });
-  }
-
-  /** The text of a file; empty for a binary one, which is judged by its name. */
-  static async textOf(file: DiscoveredFile): Promise<string> {
-    const content = await readFile(file.absolutePath);
-
-    // UTF-16 with its byte order mark, as some Windows tools write it.
-    if (content[0] === 0xff && content[1] === 0xfe) {
-      return stripBom(content.toString("utf16le"));
-    }
-
-    return content.subarray(0, 8000).includes(0) ? "" : stripBom(content.toString("utf8"));
-  }
-
   private static async files(ctx: RunContext): Promise<DiscoveredFile[]> {
-    const { files, skipped } = await SensitivePhase.discover(ctx.baseDir, ctx.config);
+    const { files, skipped } = await VersionedFiles.discover(ctx.baseDir, ctx.config);
     const large = skipped.filter((s) => !s.outside).map((s) => s.path);
 
     if (large.length > 0) {

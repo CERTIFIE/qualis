@@ -1,7 +1,7 @@
 ---
 title: Segreti e dati personali
 description: Trova chiavi, password e dati di persone reali nei file che git non ignora.
-source: d48a5d0a1cef441f
+source: c99c15606a5283aa
 ---
 `qualis analyze` cerca segreti (chiavi API, chiavi private, password, certificati) e dati personali (codici fiscali, conti bancari, nomi, indirizzi, email) nel repository. Né gli uni né gli altri devono stare nel controllo di versione: chi ha una copia del repository ha anche loro, e la cronologia di git li conserva dopo che il file è sparito.
 
@@ -13,7 +13,7 @@ I modelli `exclude` della [configurazione](configuration.html#files) vengono ris
 
 ## Che cosa viene trovato
 
-Otto regole, attive in modo predefinito:
+Dieci regole, attive in modo predefinito:
 
 | Regola | Che cosa trova | Tipo |
 | --- | --- | --- |
@@ -25,8 +25,26 @@ Otto regole, attive in modo predefinito:
 | [`sensitive-data:personal-identifier`](rules/sensitive-data/personal-identifier.html) | Codici fiscali, IBAN, carte di pagamento, con i loro caratteri di controllo | Security hotspot, critico |
 | [`sensitive-data:personal-record`](rules/sensitive-data/personal-record.html) | Nomi e indirizzi postali in record, tabelle e SQL | Security hotspot, maggiore |
 | [`sensitive-data:contact-data`](rules/sensitive-data/contact-data.html) | Email e numeri di telefono di persone | Security hotspot, minore |
+| [`sensitive-data:secret-in-history`](rules/sensitive-data/secret-in-history.html) | Segreti nei vecchi commit che i file non contengono più | Security hotspot, critico |
+| [`sensitive-data:personal-data-in-history`](rules/sensitive-data/personal-data-in-history.html) | Lo stesso per i dati personali | Security hotspot, maggiore |
 
 Qui una vulnerabilità è critica o peggio, quindi fa fallire il [quality gate](quality-gate.html) predefinito. Un hotspot è da rivedere, perché solo una persona può distinguere i dati reali da quelli inventati: fa fallire il gate quando è sul nuovo codice. I dati personali producono una segnalazione per ogni file, con il numero dei valori.
+
+## La cronologia di git
+
+Togliere un segreto da un file lo lascia nei commit che lo avevano. Due regole leggono le versioni precedenti dei file, fino al commit attuale, e segnalano ciò che i file di oggi non contengono più: ogni segreto una volta sola, e una segnalazione per ogni file che conteneva dati personali. La segnalazione indica il commit e la riga.
+
+Un segreto del passato è un hotspot e non una vulnerabilità, perché solo tu puoi sapere se è stato revocato. È nuovo codice, e fa fallire il gate predefinito, solo quando il suo commit è successivo al [riferimento del nuovo codice](new-code.html). Una volta revocato, accettalo con l'`exclude` della regola:
+
+```json title="qualis.config.json"
+{
+  "rules": {
+    "sensitive-data:secret-in-history": { "exclude": ["deploy/old.yml"] }
+  }
+}
+```
+
+Le regole sui file decidono che cosa si cerca: una regola disattivata, o che esclude un percorso, non vale nemmeno per la cronologia. I certificati non vi vengono cercati. Un commento `qualis-ignore` vale nella versione del file che lo contiene.
 
 ## I valori restano fuori dal report
 
@@ -57,7 +75,7 @@ Un commento `qualis-ignore-next-line` [sopprime una segnalazione](configuration.
 
 ## Limiti
 
-- La cronologia di git non viene letta: solo i file come sono adesso.
+- Della cronologia di git si leggono solo i commit che precedono quello attuale, non gli altri branch, e al massimo 256 MB di vecchie versioni, a partire dalle più recenti. Un clone superficiale contiene solo una parte della cronologia: in una pipeline, [scaricala tutta](new-code.html#ci-checkouts). Un avviso dice quando qualcosa non è stato letto.
 - Un nome nel testo libero non viene riconosciuto, solo in un campo, una colonna o un elemento che dice che cos'è.
 - Una password senza un nome che la indichi, o fatta di una sola parola, può sfuggire.
 - In una [soluzione](several-projects.html), i file che non appartengono a nessun progetto (un `.env` nella radice) non sono in nessun report: il comando stampa un avviso di sicurezza per ogni risultato, che non cambia il quality gate.

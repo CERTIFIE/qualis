@@ -1,6 +1,6 @@
 # Qualis
 
-Qualis is an open source static code analyzer. You run the `qualis` command in a repository: it checks **security**, **reliability** and **maintainability**, reads your **test results** and **coverage**, finds **duplicated code**, looks for **secrets and personal data** in the files git does not ignore, and tells you whether the code passes a **quality gate**. Every rule comes from an official source (CWE, OWASP, NIST, MDN, Microsoft Learn, …).
+Qualis is an open source static code analyzer. You run the `qualis` command in a repository: it checks **security**, **reliability** and **maintainability**, reads your **test results** and **coverage**, finds **duplicated code**, looks for **secrets and personal data** in the files git does not ignore and in the git history, and tells you whether the code passes a **quality gate**. Every rule comes from an official source (CWE, OWASP, NIST, MDN, Microsoft Learn, …).
 
 The results are printed in the terminal and saved as JSON in the `.qualis/` folder of the repository, so you can open them in **Qualis UI** or use them in your own tools and web pages.
 
