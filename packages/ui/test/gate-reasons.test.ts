@@ -30,6 +30,10 @@ describe("why a quality gate fails", () => {
     expect(lineOf(failed({ metric: "debtRatio" }))).toBe("No debt ratio data");
   });
 
+  it("does not stop on a reason without anything missing", () => {
+    expect(() => reasons.line([{ missing: [], condition: null }])).not.toThrow();
+  });
+
   it("counts, with the limit when it is not zero", () => {
     expect(lineOf(newIssues(1))).toBe("1 new issue");
     expect(lineOf(newIssues(1200))).toBe("1,200 new issues");

@@ -96,7 +96,7 @@ export class GateReasons {
     const { t } = this.i18n;
     const names = sources
       .map((source) => t(`gate.source.${source}`))
-      .reduce((first, next) => t("gate.or", { first, next }));
+      .reduce((first, next) => (first ? t("gate.or", { first, next }) : next), "");
     const text = t("gate.noDataOf", { sources: names });
 
     return { text, kind: text };
