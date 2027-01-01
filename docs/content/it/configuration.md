@@ -1,7 +1,7 @@
 ---
 title: Configurazione
 description: Il file qualis.config.json: file, plugin, regole, report, codice nuovo, quality gate e output.
-source: 979353e7652723ee
+source: f3e0b90d03104f84
 ---
 Qualis legge `qualis.config.json` (o `.qualis.json`) dalla radice del progetto. Ogni campo è facoltativo; `qualis init` scrive un file di partenza. Il file è validato con [config.schema.json](schemas/config.schema.json), e un file non valido ferma l'analisi con codice di uscita 2.
 
@@ -40,7 +40,9 @@ In una cartella che contiene più progetti (un monorepo con workspace, una soluz
 | `exclude` | `[]` | Altri modelli da saltare. |
 | `respectGitignore` | `true` | Dentro una cartella di lavoro git si considerano solo i file tracciati o non ignorati da git. |
 
-Questi modelli sono sempre esclusi: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. I file oltre 2 MB sono saltati ed elencati nella diagnostica del report. Un file è analizzato solo se un plugin gestisce la sua estensione.
+Questi modelli sono sempre esclusi: `node_modules`, `.git`, `.qualis`, `dist`, `out`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. I file oltre 2 MB sono saltati ed elencati nella diagnostica del report. Un file è analizzato solo se un plugin gestisce la sua estensione.
+
+Le cartelle di nome `bin`, `build` e `coverage` possono contenere sorgenti oppure ciò che scrivono gli strumenti, quindi Qualis le valuta una per una. Analizza la cartella quando git traccia dei file al suo interno, o quando non si trova nella radice del progetto né accanto a un manifesto (`package.json`, `*.csproj`, `Gemfile`…), come `src/coverage`. Fuori da git vale solo il secondo caso. In queste cartelle le source map, gli assembly (`*.dll`) e i report di copertura (`lcov.info`…) indicano un output: ciò che sta accanto o sotto di loro viene saltato, anche quando è nel repository. Per saltare un altro output che tieni in git, come un bundle senza source map, aggiungilo a `exclude`.
 
 ### Codice di test
 

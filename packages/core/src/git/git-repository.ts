@@ -64,6 +64,13 @@ export class GitRepository {
     return [...new Set(out.split("\0").filter(Boolean))];
   }
 
+  /** Lists the files git tracks, relative to `cwd`. */
+  static async trackedFiles(cwd: string): Promise<string[]> {
+    const out = await GitCommand.run(cwd, ["ls-files", "-z", "--cached"]);
+
+    return [...new Set(out.split("\0").filter(Boolean))];
+  }
+
   static async refExists(cwd: string, ref: string): Promise<boolean> {
     return (await GitCommand.tryRun(cwd, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`])) !== null;
   }

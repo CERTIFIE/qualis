@@ -16,6 +16,7 @@ export class VersionedFiles {
       include: ["**/*"],
       exclude: VersionedFiles.excluded(config),
       respectGitignore: true,
+      withOutputs: true,
     });
   }
 

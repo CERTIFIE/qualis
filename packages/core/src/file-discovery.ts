@@ -4,15 +4,22 @@ import fg from "fast-glob";
 import picomatch from "picomatch";
 import type { DiscoveredFile } from "./discovered-file.js";
 import { GitRepository } from "./git/git-repository.js";
+import { OutputFolders } from "./output-folders.js";
 import { PosixPaths } from "./posix-paths.js";
 import type { SkippedFile } from "./skipped-file.js";
 
 /** What the files of a project are listed with. */
-export type DiscoveryOptions = { include: string[]; exclude: string[]; respectGitignore: boolean };
+export type DiscoveryOptions = {
+  include: string[];
+  exclude: string[];
+  respectGitignore: boolean;
+  /** Lists the files in folders of build outputs and reports too (see OutputFolders). */
+  withOutputs?: boolean;
+};
 
 /**
  * Lists the files of a project that match `include` and not `exclude`. Inside a git work tree with
- * `respectGitignore`, files ignored by git are skipped.
+ * `respectGitignore`, files ignored by git are skipped. Build outputs and reports are skipped, unless asked for.
  *
  * Only regular files inside the project are returned: a symbolic link is followed only when its target is
  * inside `baseDir` too, so a committed link (to `~/.ssh/id_rsa`, `/proc/self/environ`…) cannot bring a file
@@ -38,12 +45,14 @@ export class FileDiscovery {
     const isIncluded = FileDiscovery.matcher(options.include);
     const isExcluded = FileDiscovery.matcher(options.exclude);
     const candidates = await FileDiscovery.candidates(baseDir, options);
+    const outputs = options.withOutputs ? null : await OutputFolders.of(baseDir);
     const files: DiscoveredFile[] = [];
     const skipped: SkippedFile[] = [];
     const realBase = await realpath(baseDir);
 
     for (const rel of candidates.sort()) {
-      const found = isIncluded(rel) && !isExcluded(rel) ? await FileDiscovery.check(baseDir, realBase, rel) : null;
+      const isListed = isIncluded(rel) && !isExcluded(rel) && !outputs?.has(rel);
+      const found = isListed ? await FileDiscovery.check(baseDir, realBase, rel) : null;
 
       if (found && "reason" in found) {
         skipped.push(found);

@@ -207,7 +207,8 @@ export class InputsPhase {
 
     const check = await DependencyChecker.check({
       baseDir,
-      exclude: config.exclude,
+      // A manifest in these folders is often a copy made by a build.
+      exclude: [...config.exclude, "**/bin/**", "**/build/**", "**/coverage/**"],
       options: config.dependencies,
       ...(options.fetch && { fetch: options.fetch }),
       ...(options.clock && { clock: options.clock }),
