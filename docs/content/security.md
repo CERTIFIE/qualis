@@ -83,7 +83,7 @@ Qualis UI has no login: it shows the projects of its folders, and their code, to
 - It listens on `127.0.0.1` by default (`qualis-ui start`, `pnpm ui`). Listening on another address (`--host 0.0.0.0`, `QUALIS_HOST`) gives everyone on the network the same access.
 - It answers only requests for `localhost`, a loopback or IP address, or a name listed in `QUALIS_ALLOWED_HOSTS`. This stops DNS rebinding, where a web page re-points its own name to your computer to read the UI.
 - Requests other than reading must come from the UI's own origin, so another web page cannot send them (cross-site request forgery).
-- It runs only its own scripts (a Content-Security-Policy with a nonce per request).
+- It runs only its own scripts (a Content-Security-Policy with a nonce per request). The documents of the [compliance evidence](compliance-evidence.html) come from the project, so they are shown in a frame that runs no script and loads nothing.
 - Its pages cannot be framed by another site.
 - `pnpm ui` in a checkout rebuilds the UI when its sources are newer than the build, so that an old build without these protections is not served.
 

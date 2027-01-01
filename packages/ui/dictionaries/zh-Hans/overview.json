@@ -168,6 +168,29 @@
     "variable": "变量",
     "where": "位置"
   },
+  "evidence": {
+    "back": "回到更早",
+    "backShort": "后退",
+    "commit": "提交 {revision}",
+    "data": "指纹所对应的分析数据",
+    "dates": "证据日期",
+    "document": "{name} 的证据，{date}",
+    "forward": "前往更新",
+    "forwardShort": "前进",
+    "howTo": "用左右方向键、时间线上的日期或后面的文档在时间中移动。最前面的文档可以滚动。",
+    "latest": "最新",
+    "none": "还没有证据",
+    "noneHint": "在分析之后运行 <code>qualis evidence</code>：它写入 <code>.qualis/evidence/</code> 的文档会显示在这里，之前的文档保留在它后面。",
+    "onlyPdf": "这份证据没有网页：请下载 PDF。",
+    "open": "打开",
+    "overTime": "证据的时间线",
+    "pdf": "下载 PDF",
+    "pdfShort": "PDF",
+    "place": "第 {place} 份，共 {total} 份",
+    "unreadable": {
+      "other": "有 {count} 份证据未显示：无法读取其 report.json。"
+    }
+  },
   "history": {
     "activity": "活动",
     "coverage": "覆盖率",

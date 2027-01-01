@@ -1,3 +1,6 @@
+import path from "node:path";
+import { EvidenceFolders } from "./evidence-folders";
+import type { EvidenceView } from "./evidence-view";
 import type { LoadedReport } from "./loaded-report";
 import { ProjectHistory } from "./project-history";
 import { ProjectSources } from "./project-sources";
@@ -73,6 +76,30 @@ export class ProjectStore {
     return report && { project, analysis, report };
   }
 
+  /** The compliance evidence of some projects, newest first; the one whose report cannot be read is left out. */
+  async evidence(projects: readonly ProjectView[]): Promise<EvidenceView[]> {
+    const views: EvidenceView[] = [];
+
+    for (const project of projects) {
+      for (const { id, folder, hasPage, hasPdf } of project.evidence) {
+        const report = await this.cache.summary(path.join(folder, EvidenceFolders.REPORT));
+
+        if (report && !("problem" in report)) {
+          const { finishedAt, revision, gate } = report;
+
+          views.push({ id, hasPage, hasPdf, project: project.key, name: project.name, finishedAt, revision, gate });
+        }
+      }
+    }
+
+    return views.sort((a, b) => b.finishedAt.localeCompare(a.finishedAt) || a.name.localeCompare(b.name));
+  }
+
+  /** The projects whose evidence a solution shows: its own, and its folder when it was analysed as one project too. */
+  static evidenceProjects(solution: RegisteredSolution, projects: readonly ProjectView[]): ProjectView[] {
+    return projects.filter((p) => solution.projects.includes(p.key) || p.folder === solution.folder);
+  }
+
   private async read(): Promise<Snapshot> {
     const { projects: found, solutions } = await this.sources.read();
     const seen = new Set<string>();
@@ -105,7 +132,11 @@ export class ProjectStore {
       member.solution = { id: solution.id, name: solution.name };
     }
 
-    return { ...solution, latest: members.map(ProjectStore.latest).sort().at(-1) || null };
+    return {
+      ...solution,
+      latest: members.map(ProjectStore.latest).sort().at(-1) || null,
+      evidence: ProjectStore.evidenceProjects(solution, projects).reduce((sum, p) => sum + p.evidence.length, 0),
+    };
   }
 
   /** When the latest analysis of a project finished (ISO); empty when it has none. */

@@ -168,6 +168,29 @@
     "variable": "変数",
     "where": "場所"
   },
+  "evidence": {
+    "back": "過去へ戻る",
+    "backShort": "戻る",
+    "commit": "コミット {revision}",
+    "data": "フィンガープリントの対象である解析データ",
+    "dates": "証跡の日付",
+    "document": "{name} の証跡、{date}",
+    "forward": "新しい方へ進む",
+    "forwardShort": "進む",
+    "howTo": "左右の矢印キー、タイムラインの日付、または奥のシートで時間を移動できます。手前の文書はスクロールできます。",
+    "latest": "最新",
+    "none": "証跡はまだありません",
+    "noneHint": "解析の後に <code>qualis evidence</code> を実行してください。<code>.qualis/evidence/</code> に書き出された文書がここに表示され、以前のものはその後ろに残ります。",
+    "onlyPdf": "この証跡にはウェブページがありません。PDF をダウンロードしてください。",
+    "open": "開く",
+    "overTime": "証跡の履歴",
+    "pdf": "PDF をダウンロード",
+    "pdfShort": "PDF",
+    "place": "{total} 件中 {place} 件目",
+    "unreadable": {
+      "other": "{count} 件の証跡は表示されていません。report.json を読み取れません。"
+    }
+  },
   "history": {
     "activity": "アクティビティ",
     "coverage": "カバレッジ",

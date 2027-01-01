@@ -1,7 +1,7 @@
 ---
 title: Compliance-Nachweise
 description: Ein Dokument für Kunden und Prüfer, durch einen Fingerabdruck an die Daten der Analyse gebunden, mit den Berührungspunkten zu NIS2 und anderen Regelwerken.
-source: 33712c436176d19c
+source: a9cce867990684a4
 ---
 `qualis evidence` macht aus der neuesten Analyse ein Dokument, das du Kunden oder Prüfern geben kannst: das Ergebnis, was es zu den Anforderungen von NIS2 und anderen Texten zeigt, die Grenzen der Analyse und den SHA-256-Fingerabdruck der Daten, aus denen es stammt.
 
@@ -18,6 +18,12 @@ Der Befehl schreibt einen Ordner in `.qualis/evidence/`, der nach dem Fingerabdr
 | `report.json` | Die Daten, zu denen der Fingerabdruck gehört. Liefere sie mit dem Dokument aus. |
 
 Das PDF braucht Chrome, Chromium oder Edge auf dem Rechner. `QUALIS_BROWSER=<program>` nennt einen Browser, den Qualis nicht findet; mit `--format html` geht es ohne. Die Optionen stehen unter [Befehlszeile](cli.html#qualis-evidence).
+
+## Nachweise im Zeitverlauf ansehen
+
+Eine spätere Analyse überschreibt nie einen Nachweis: Jeder hat seinen eigenen Ordner. Hat ein Projekt Nachweise, zeigt [Qualis UI](web-ui.html) eine Seite **Nachweise** mit dem neuesten Dokument vorn und den früheren dahinter. Beim Zurückgehen in der Zeit, mit den Schaltflächen, den Pfeiltasten links und rechts oder einem Datum auf der Zeitachse, kommt jedes nach vorn. Von dort kannst du das Dokument öffnen und das PDF und `report.json` herunterladen.
+
+Die Seite Nachweise einer Solution zeigt die Dokumente aller ihrer Projekte auf einer Zeitachse. Nachweise, die mit `--output` an einen anderen Ort geschrieben wurden, findet die UI nicht.
 
 ## Was es beweist und was nicht
 

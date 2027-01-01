@@ -1,7 +1,7 @@
 ---
 title: 安全模型
 description: Qualis 分析仓库时会运行和读取什么，以及如何分析您不信任的代码。
-source: 3cd752280757bee3
+source: ff328e2a5ffec498
 ---
 Qualis 读取仓库是为了度量它。读取不应让仓库控制计算机，因为通常您并没有理由信任该仓库：来自 fork 的拉取请求、为评估而下载的项目、您要审计的依赖。本页说明 Qualis 默认做什么，以及使用 `--trust` 时您允许了什么。
 
@@ -84,7 +84,7 @@ Qualis UI 没有登录功能：任何能访问它的人都能看到其文件夹�
 - 它默认监听 `127.0.0.1`（`qualis-ui start`、`pnpm ui`）。监听其他地址（`--host 0.0.0.0`、`QUALIS_HOST`）会让网络上的所有人获得同样的访问权限。
 - 它只响应针对 `localhost`、回环或 IP 地址，或 `QUALIS_ALLOWED_HOSTS` 中所列名称的请求。这可以阻止 DNS 重绑定，即网页将自己的名称重新指向您的计算机以读取 UI。
 - 读取以外的请求必须来自 UI 自己的源，因此其他网页无法发送它们（跨站请求伪造）。
-- 它只运行自己的脚本（Content-Security-Policy，每个请求一个 nonce）。
+- 它只运行自己的脚本（Content-Security-Policy，每个请求一个 nonce）。[合规证据](compliance-evidence.html)的文档来自项目，因此显示在一个不运行任何脚本、也不加载任何内容的框架中。
 - 其他网站无法用框架嵌入它的页面。
 - 在检出的仓库中，当 UI 的源代码比构建更新时，`pnpm ui` 会重新构建 UI，这样就不会提供没有这些保护的旧构建。
 

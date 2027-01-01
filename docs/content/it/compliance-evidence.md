@@ -1,7 +1,7 @@
 ---
 title: Prove di compliance
 description: Un documento per clienti e auditor, legato da un'impronta ai dati dell'analisi, con i punti di contatto con la NIS2 e altri quadri normativi.
-source: 33712c436176d19c
+source: a9cce867990684a4
 ---
 `qualis evidence` trasforma l'ultima analisi in un documento da dare a un cliente o a un auditor: il risultato, ciò che mostra rispetto ai requisiti della NIS2 e di altri testi, i limiti dell'analisi e l'impronta SHA-256 dei dati da cui proviene.
 
@@ -18,6 +18,12 @@ Scrive una cartella in `.qualis/evidence/`, con il nome dell'impronta:
 | `report.json` | I dati a cui si riferisce l'impronta. Consegnalo insieme al documento. |
 
 Per il PDF serve Chrome, Chromium o Edge sul computer. `QUALIS_BROWSER=<program>` ne indica uno che Qualis non trova; con `--format html` non serve. Le opzioni sono in [Riga di comando](cli.html#qualis-evidence).
+
+## Sfogliare le evidenze nel tempo
+
+Un'analisi successiva non sovrascrive mai un'evidenza: ognuna ha la propria cartella. Quando un progetto ne ha, [Qualis UI](web-ui.html) mostra una pagina **Evidenze** con l'ultimo documento davanti e i precedenti dietro. Tornando indietro nel tempo, con i pulsanti, le frecce sinistra e destra o una data sulla linea, ognuno viene avanti. Da lì puoi aprire il documento e scaricare il PDF e `report.json`.
+
+La pagina Evidenze di una soluzione mette i documenti di tutti i suoi progetti su un'unica linea. La UI non trova le evidenze scritte altrove con `--output`.
 
 ## Che cosa prova, e che cosa no
 

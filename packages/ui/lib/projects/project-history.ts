@@ -1,6 +1,7 @@
 import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import type { AnalysisSummary } from "./analysis-summary";
+import { EvidenceFolders } from "./evidence-folders";
 import type { ProjectView } from "./project-view";
 import type { RegisteredProject } from "./registered-project";
 import type { ReportCache } from "./report-cache";
@@ -29,6 +30,13 @@ export class ProjectHistory {
       }
     }
 
+    const evidence = await EvidenceFolders.list(project.folder);
+
+    // Their reports stay in the cache between two scans.
+    for (const { folder } of evidence) {
+      seen.add(path.join(folder, EvidenceFolders.REPORT));
+    }
+
     const analyses = [...byId.values()].sort(ProjectHistory.newestFirst);
 
     return {
@@ -37,6 +45,7 @@ export class ProjectHistory {
       solution: null,
       folder: project.folder,
       analyses,
+      evidence,
       diagnostics,
     };
   }

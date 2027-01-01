@@ -14,7 +14,7 @@ export class DemoUi {
   }
 
   /** Call it before importing the UI: lib/workspace.ts reads the folder when it loads. */
-  static async start(options: { edgeCases?: boolean } = {}): Promise<DemoUi> {
+  static async start(options: { edgeCases?: boolean; evidence?: boolean } = {}): Promise<DemoUi> {
     const root = await realpath(await mkdtemp(path.join(tmpdir(), "qualis-demo-")));
 
     const workspace = new DemoWorkspace(root);
@@ -23,6 +23,10 @@ export class DemoUi {
 
     if (options.edgeCases) {
       workspace.addEdgeCases();
+    }
+
+    if (options.evidence) {
+      workspace.addEvidence();
     }
 
     vi.stubEnv("QUALIS_FOLDERS", "");

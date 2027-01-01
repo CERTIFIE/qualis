@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "same-origin" },
         ],
       },
+      // The UI shows the pages of the compliance evidence in frames of its own.
+      { source: "/api/evidence/:path*", headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] },
     ]);
   },
 };

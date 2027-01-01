@@ -184,6 +184,30 @@
     "variable": "Variable",
     "where": "Wo"
   },
+  "evidence": {
+    "back": "Zurück in der Zeit",
+    "backShort": "Zurück",
+    "commit": "Commit {revision}",
+    "data": "Die Analysedaten, zu denen der Fingerabdruck gehört",
+    "dates": "Daten der Nachweise",
+    "document": "Nachweis von {name}, {date}",
+    "forward": "Vorwärts in der Zeit",
+    "forwardShort": "Vor",
+    "howTo": "Durch die Zeit geht es mit den Pfeiltasten links und rechts, mit einem Datum auf der Zeitachse oder mit einem Blatt weiter hinten. Das vordere Dokument lässt sich scrollen.",
+    "latest": "Neuester",
+    "none": "Noch keine Nachweise",
+    "noneHint": "Führe nach einer Analyse <code>qualis evidence</code> aus: Das Dokument, das der Befehl in <code>.qualis/evidence/</code> schreibt, erscheint hier, und die früheren bleiben dahinter.",
+    "onlyPdf": "Dieser Nachweis hat keine Webseite: Lade das PDF herunter.",
+    "open": "Öffnen",
+    "overTime": "Nachweise im Zeitverlauf",
+    "pdf": "PDF herunterladen",
+    "pdfShort": "PDF",
+    "place": "{place} von {total}",
+    "unreadable": {
+      "one": "{count} Nachweis wird nicht angezeigt: Seine report.json ist nicht lesbar.",
+      "other": "{count} Nachweise werden nicht angezeigt: Ihre report.json ist nicht lesbar."
+    }
+  },
   "history": {
     "activity": "Aktivität",
     "coverage": "Abdeckung",

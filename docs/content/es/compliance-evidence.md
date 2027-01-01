@@ -1,7 +1,7 @@
 ---
 title: Evidencias de cumplimiento
 description: Un documento para clientes y auditores, vinculado por una huella a los datos del análisis, con los puntos de contacto con NIS2 y otros marcos.
-source: 33712c436176d19c
+source: a9cce867990684a4
 ---
 `qualis evidence` convierte el último análisis en un documento que puedes entregar a un cliente o a un auditor: el resultado, lo que muestra respecto a los requisitos de NIS2 y otros textos, los límites del análisis y la huella SHA-256 de los datos de los que procede.
 
@@ -18,6 +18,12 @@ Escribe una carpeta en `.qualis/evidence/`, con el nombre de la huella:
 | `report.json` | Los datos a los que corresponde la huella. Entrégalo junto con el documento. |
 
 El PDF necesita Chrome, Chromium o Edge en el equipo. `QUALIS_BROWSER=<program>` indica uno que Qualis no encuentra; con `--format html` no hace falta. Las opciones están en [Línea de comandos](cli.html#qualis-evidence).
+
+## Recorrer las evidencias en el tiempo
+
+Un análisis posterior nunca sobrescribe una evidencia: cada una tiene su propia carpeta. Cuando un proyecto tiene alguna, [Qualis UI](web-ui.html) muestra una página **Evidencias** con el último documento delante y los anteriores detrás. Al ir atrás en el tiempo, con los botones, las flechas izquierda y derecha o una fecha de la línea, cada uno pasa adelante. Desde ahí puedes abrir el documento y descargar el PDF y `report.json`.
+
+La página Evidencias de una solución pone los documentos de todos sus proyectos en una sola línea. La UI no encuentra las evidencias escritas en otro lugar con `--output`.
 
 ## Qué prueba y qué no
 

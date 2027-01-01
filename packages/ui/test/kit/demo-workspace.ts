@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Report } from "@qualis/schema";
 import { coverage, file, fn, issue, report, rule } from "./demo-report.ts";
@@ -53,6 +53,44 @@ export class DemoWorkspace {
         issues: paths.map((name) => issue(smell, name, 1)),
       }),
     ]);
+  }
+
+  /**
+   * Adds compliance evidence: four to the shop, the second latest only as PDF, the third with a report that cannot be
+   * read; one to each project of the platform. Also what is no evidence: a folder without a document, a link.
+   */
+  addEvidence(): void {
+    const revision = "0123456789abcdef0123456789abcdef01234567";
+    const shop = (day: string) => shopReport(`2026-11-${day}T10:00:00.000Z`, revision, { passed: day === "24" });
+
+    this.evidence("web-shop", "aaaa00000010", shop("10"));
+    this.evidence("web-shop", "aaaa00000017", "{ not json");
+    this.evidence("web-shop", "aaaa00000024", shop("24"), ["pdf"]);
+    this.evidence("web-shop", "aaaa00000030", shop("30"));
+    this.put("web-shop/.qualis/evidence/no-document/report.json", "{}");
+    symlinkSync("aaaa00000030", path.join(this.root, "web-shop/.qualis/evidence/linked"));
+
+    for (const [folder, day] of [
+      ["api", "20"],
+      ["worker", "21"],
+    ] as const) {
+      const one = report({
+        key: folder,
+        name: folder,
+        finishedAt: `2026-11-${day}T08:00:00.000Z`,
+        files: [file("a.ts", 9)],
+      });
+
+      this.evidence(`platform/${folder}`, `bbbb000000${day}`, one);
+    }
+  }
+
+  private evidence(folder: string, id: string, data: Report | string, formats = ["html", "pdf"]): void {
+    this.put(`${folder}/.qualis/evidence/${id}/report.json`, data);
+
+    for (const format of formats) {
+      this.put(`${folder}/.qualis/evidence/${id}/evidence.${format}`, `<h1>${id} as ${format}</h1>`);
+    }
   }
 
   private put(name: string, content: string | Buffer | object): void {
