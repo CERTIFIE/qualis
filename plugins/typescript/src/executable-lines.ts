@@ -1,78 +1,76 @@
 import ts from "typescript";
 import type { LineIndex } from "@qualis/plugin-api";
+import { skipParens } from "./syntax.js";
 
-/** `class A extends B<T>`: the heritage expression is evaluated at run time. */
-const isBaseClass = (node: ts.TypeNode) =>
-  ts.isExpressionWithTypeArguments(node) &&
-  ts.isHeritageClause(node.parent) &&
-  node.parent.token === ts.SyntaxKind.ExtendsKeyword &&
-  ts.isClassLike(node.parent.parent);
+/** The statements that coverage tools count; a block, a declaration and an import are not among them. */
+const STATEMENTS: ReadonlySet<ts.SyntaxKind> = new Set([
+  ts.SyntaxKind.ExpressionStatement,
+  ts.SyntaxKind.IfStatement,
+  ts.SyntaxKind.DoStatement,
+  ts.SyntaxKind.WhileStatement,
+  ts.SyntaxKind.ForStatement,
+  ts.SyntaxKind.ForInStatement,
+  ts.SyntaxKind.ForOfStatement,
+  ts.SyntaxKind.ContinueStatement,
+  ts.SyntaxKind.BreakStatement,
+  ts.SyntaxKind.ReturnStatement,
+  ts.SyntaxKind.WithStatement,
+  ts.SyntaxKind.SwitchStatement,
+  ts.SyntaxKind.LabeledStatement,
+  ts.SyntaxKind.ThrowStatement,
+  ts.SyntaxKind.TryStatement,
+  ts.SyntaxKind.DebuggerStatement,
+]);
 
-const isTypeDeclaration = (node: ts.Node) =>
-  ts.isInterfaceDeclaration(node) ||
-  ts.isTypeAliasDeclaration(node) ||
-  ts.isTypeParameterDeclaration(node) ||
-  ts.isIndexSignatureDeclaration(node);
+/** Whether a node is marked `declare`: what it holds exists for the type checker only. */
+const isAmbient = (node: ts.Node) =>
+  ts.canHaveModifiers(node) && (ts.getModifiers(node) ?? []).some(({ kind }) => kind === ts.SyntaxKind.DeclareKeyword);
 
-/** Whether a node is marked `declare`, or is an abstract member: it has no body (an abstract class is a class). */
-function isAmbient(node: ts.Node): boolean {
-  const modifiers = ts.canHaveModifiers(node) ? (ts.getModifiers(node) ?? []) : [];
+const isStrictDirective = (node: ts.Node) =>
+  ts.isExpressionStatement(node) && ts.isStringLiteral(node.expression) && node.expression.text === "use strict";
 
-  return modifiers.some(
-    ({ kind }) =>
-      kind === ts.SyntaxKind.DeclareKeyword || (kind === ts.SyntaxKind.AbstractKeyword && !ts.isClassDeclaration(node)),
-  );
-}
-
-const isOverload = (node: ts.Node) =>
-  (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node) || ts.isConstructorDeclaration(node)) && !node.body;
-
-/** True for a node that exists only for the type checker and is erased from the JavaScript output. */
-function isTypeOnly(node: ts.Node): boolean {
-  if (ts.isImportDeclaration(node)) {
-    return node.importClause?.phaseModifier === ts.SyntaxKind.TypeKeyword;
+/** The part of a node that a coverage tool counts as a statement, if any. */
+function countedPart(node: ts.Node): ts.Node | undefined {
+  if (ts.isVariableDeclaration(node) || ts.isPropertyDeclaration(node)) {
+    return node.initializer;
   }
 
-  if (
-    ts.isImportEqualsDeclaration(node) ||
-    ts.isExportDeclaration(node) ||
-    ts.isImportSpecifier(node) ||
-    ts.isExportSpecifier(node)
-  ) {
-    return node.isTypeOnly;
+  if (ts.isArrowFunction(node)) {
+    return ts.isBlock(node.body) ? undefined : skipParens(node.body);
   }
 
-  if (ts.isTypeNode(node)) {
-    return !isBaseClass(node);
+  // `constructor(private readonly x: X)` assigns the field.
+  if (ts.isParameter(node)) {
+    return ts.isParameterPropertyDeclaration(node, node.parent) ? node : undefined;
   }
 
-  return isTypeDeclaration(node) || isAmbient(node) || isOverload(node);
+  return STATEMENTS.has(node.kind) && !isStrictDirective(node) ? node : undefined;
 }
 
 /**
- * Lines with code that runs: lines with at least one token outside type-only constructs (interfaces, type aliases,
- * annotations, `declare`, overload signatures, type-only imports and exports). A file of declarations only has none,
- * so it does not count as uncovered code when it is missing from the coverage reports.
+ * The lines a coverage tool based on statements (Istanbul, Vitest) lists for a file: the first line of each statement,
+ * of the value of each variable and class field, of each parameter that is a field too, and of the expression an arrow
+ * function returns. Imports, types,
+ * signatures, closing braces and the other lines of a statement are not counted, so a file of declarations only has
+ * none and does not count as uncovered code when it is missing from the coverage reports.
  */
-export function executableLines(sf: ts.SourceFile, leaves: ts.Node[], lines: LineIndex): number[] {
-  const typeOnly = new Map<ts.Node, boolean>();
-  const erased = (node: ts.Node): boolean => {
-    let cached = typeOnly.get(node);
-
-    if (cached === undefined) {
-      cached = node !== sf && (isTypeOnly(node) || erased(node.parent));
-      typeOnly.set(node, cached);
-    }
-
-    return cached;
-  };
+export function executableLines(sf: ts.SourceFile, lines: LineIndex): number[] {
   const out = new Set<number>();
-
-  for (const leaf of leaves) {
-    if (!erased(leaf)) {
-      out.add(lines.lineOf(leaf.getStart(sf)));
+  const visit = (node: ts.Node): void => {
+    if (isAmbient(node)) {
+      return;
     }
-  }
+
+    const counted = countedPart(node);
+
+    if (counted) {
+      out.add(lines.lineOf(counted.getStart(sf)));
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  visit(sf);
 
   return [...out].sort((a, b) => a - b);
 }

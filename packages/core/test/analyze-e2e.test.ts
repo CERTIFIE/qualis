@@ -119,9 +119,9 @@ describe("analyze (end to end) (1 of 3)", () => {
   });
 
   it("imports coverage and test results", () => {
-    // run.ts is in the report (2 lines); math.ts and copy.ts (18 lines of code each) are not,
+    // run.ts is in the report (2 lines); math.ts and copy.ts (16 lines with a statement each) are not,
     // so they count as not covered. C# and INI files are not measured: no report covers them.
-    expect(report.measures.overall.coverage).toMatchObject({ linesToCover: 38, coveredLines: 1 });
+    expect(report.measures.overall.coverage).toMatchObject({ linesToCover: 34, coveredLines: 1 });
 
     expect(report.files.find((f) => f.path === "src/run.ts")!.coverage).toEqual({
       coveredLines: [1],
@@ -165,7 +165,7 @@ describe("analyze (end to end) (2 of 3)", () => {
       trustProject: true,
     });
 
-    expect(excluded.measures.overall.coverage).toMatchObject({ linesToCover: 20, coveredLines: 1 });
+    expect(excluded.measures.overall.coverage).toMatchObject({ linesToCover: 18, coveredLines: 1 });
     expect(excluded.files.find((f) => f.path === "src/copy.ts")!.coverage).toBeUndefined();
   }, 120_000);
 

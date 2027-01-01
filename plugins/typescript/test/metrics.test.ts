@@ -129,6 +129,6 @@ describe("executable lines", () => {
       "export interface Options {\n  size: number;\n}\nexport function area(\n  options: Options,\n): number {\n  return options.size * options.size;\n}\nexport class Box extends Base<number> {}\ndeclare class Base<T> {}\n",
     );
 
-    expect(code.executableLines).toEqual([4, 5, 6, 7, 8, 9]);
+    expect(code.executableLines).toEqual([7]);
   });
 });

@@ -135,7 +135,7 @@ describe("lines and tokens", () => {
     expect(cpdTokens?.map((t) => t.image)).toEqual(["one", "(", ")", ";", "export", "{", "d", "}", ";"]);
   });
 
-  it("knows the lines that exist for the type checker only", async () => {
+  it("counts no line of imports, types and signatures", async () => {
     const { executableLines } = await analyze([
       'import type { A } from "a";',
       'import { type B, c } from "b";',
@@ -163,6 +163,44 @@ describe("lines and tokens", () => {
       "type R = 1;",
     ]);
 
-    expect(executableLines).toEqual([2, 4, 6, 8, 11, 14, 15, 19, 20, 21, 22]);
+    expect(executableLines).toEqual([]);
+  });
+
+  it("counts the lines a coverage tool based on statements counts", async () => {
+    const { executableLines } = await analyze([
+      '"use strict";',
+      "export const total = (items: Item[]) =>",
+      "  items.reduce((sum, item) => sum + item.price, 0);",
+      "export class Cart {",
+      "  private items: Item[];",
+      "  static readonly LIMIT = 10;",
+      "  constructor(",
+      "    plain: string,",
+      "    private readonly owner: string,",
+      "  ) {}",
+      "  add(",
+      "    item: Item,",
+      "  ) {",
+      "    if (this.items.length < Cart.LIMIT) {",
+      "      this.items.push({",
+      "        ...item,",
+      "      });",
+      "    } else {",
+      '      throw new Error("full");',
+      "    }",
+      "  }",
+      "}",
+      "let empty: string;",
+      "const rows = [1, 2].map((n) => {",
+      "  return n;",
+      "});",
+      "declare namespace N {",
+      "  const hidden = 1;",
+      "}",
+      "for (const row of rows) console.log(row);",
+      "export default rows;",
+    ]);
+
+    expect(executableLines).toEqual([2, 3, 6, 9, 14, 15, 19, 24, 25, 30]);
   });
 });

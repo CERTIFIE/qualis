@@ -1,7 +1,7 @@
 ---
 title: Copertura e test
 description: Importa la copertura del codice (LCOV, Cobertura, OpenCover, JaCoCo, Clover, Go) e i risultati dei test (JUnit XML, TRX).
-source: 2be169140f6cc6cd
+source: fc96eb2e6a6ed3fb
 ---
 Qualis legge i report prodotti dal tuo strumento di test. Configurali con `coverage.reports` e `tests.reports` (modelli glob) oppure con `--coverage` e `--tests`. Qualis può anche eseguire i test da sé prima dell'analisi, con i comandi elencati in [`tests.run`](#run-the-tests-before-the-analysis).
 
@@ -80,7 +80,7 @@ La copertura conta solo per i file analizzati, quindi quella di Java, Kotlin, PH
 Gli strumenti di test di solito riportano solo i file caricati dai test: una pagina o un modulo che nessun test importa non compare affatto, e ignorarlo gonfierebbe la copertura. Per impostazione predefinita (`coverage.missingFiles: "uncovered"`) Qualis conta quindi come **non coperto** ogni file sorgente analizzato che nessun report nomina. Le sue linee da coprire sono quelle che uno strumento di copertura strumenterebbe, quando il plugin di linguaggio le fornisce (`executableLines`), altrimenti le sue linee di codice. Vale solo per i linguaggi presenti in almeno un report: un progetto con copertura TypeScript e senza copertura .NET non è penalizzato per i suoi file C#. Nel report questi file hanno `coverage.notInReports: true`.
 
 > [!NOTE]
-> Le linee da coprire di un file assente sono una stima. Il plugin C# conta le istruzioni, le parentesi graffe dei corpi dei metodi, i corpi di espressione e gli inizializzatori, come coverlet; su un progetto reale il risultato era entro il 6% delle linee strumentate da coverlet, e le interfacce non contano alcuna linea. Il plugin TypeScript usa le linee di codice, che corrispondono da vicino alla copertura basata su V8 (Node.js, c8) e sono più di quelle della copertura basata sulle istruzioni (Istanbul). Il plugin Ruby segna le linee che segnerebbe il modulo `Coverage` di Ruby. Per valori esatti configura il tuo strumento di test in modo che riporti tutti i file sorgente (per esempio `coverage.include` di Vitest, `--all` di c8), oppure imposta `coverage.missingFiles` a `"ignore"` per escludere questi file.
+> Le linee da coprire di un file assente sono una stima. Il plugin C# conta le istruzioni, le parentesi graffe dei corpi dei metodi, i corpi di espressione e gli inizializzatori, come coverlet; su un progetto reale il risultato era entro il 6% delle linee strumentate da coverlet, e le interfacce non contano alcuna linea. Il plugin TypeScript conta la prima linea di ogni istruzione, come Istanbul e Vitest; Node.js e c8 riportano ogni linea, quindi accanto ai loro report un file assente pesa meno di uno presente. Il plugin Ruby segna le linee che segnerebbe il modulo `Coverage` di Ruby. Per valori esatti configura il tuo strumento di test in modo che riporti tutti i file sorgente (per esempio `coverage.include` di Vitest, `--all` di c8), oppure imposta `coverage.missingFiles` a `"ignore"` per escludere questi file.
 
 Dal codice di test ([`tests.sources`](configuration.html#test-code)) non ci si aspetta mai copertura: è escluso dai report e dai file assenti. Altri file si escludono con `coverage.exclude`; l'elenco predefinito contiene `**/*.d.ts`, `**/*.config.{js,cjs,mjs,ts,cts,mts}`, `**/*.{gemspec,rake,ru}`, `**/config/{application,boot,environment,importmap,puma,routes}.rb`, `**/config/{environments,initializers}/**/*.rb` e `**/db/{migrate/**/*,seeds}.rb`. Impostare `coverage.exclude` sostituisce questo elenco.
 

@@ -51,6 +51,11 @@ tags and commits are not in this one.
 
 ### Changed
 
+- The TypeScript and JavaScript files that no coverage report names count as not
+  covered only the lines where a statement starts, as Istanbul and Vitest count
+  them, and no longer every line of code: imports, braces and the other lines of
+  a statement are left out. The coverage of a project with such files rises, and
+  files without statements no longer count.
 - With `"newCode": { "reference": "auto" }`, an `origin/HEAD` that shares no commit
   with `HEAD` gives way to `origin/main`, `origin/master`, `main` or `master`.
   git sets it when it clones and does not update it, so after the history was
