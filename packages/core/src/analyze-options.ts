@@ -32,7 +32,7 @@ export interface AnalyzeOptions {
     onNoData?: NoDataPolicy;
     /**
      * Policy when neither `onNoData` nor `qualityGate.onNoData` sets one (default `warn`); the CLI passes `fail` in
-     * CI, so that a pipeline never passes on data it does not have unless its configuration says so.
+     * CI. Missing test results and coverage only warn whatever it says: a project may have no tests.
      */
     onNoDataDefault?: NoDataPolicy;
   };

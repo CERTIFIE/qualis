@@ -30,8 +30,8 @@ What such a condition does is set by `onNoData`, for the whole gate or per condi
 
 | `onNoData` | Effect |
 |---|---|
-| `"warn"` (default outside CI) | The condition stays **no-data** and does not fail the gate; the summary and the diagnostics warn that it was not evaluated. |
-| `"fail"` (default in CI) | The condition **fails**, and with it the gate. In CI a missing report is a broken pipeline. |
+| `"warn"` (default outside CI, and everywhere for missing tests and coverage) | The condition stays **no-data** and does not fail the gate; the summary and the diagnostics warn that it was not evaluated. |
+| `"fail"` (default in CI for the other conditions) | The condition **fails**, and with it the gate. |
 | `"ignore"` | The condition stays **no-data**, without a warning. |
 
 ```json title="qualis.config.json"
@@ -46,13 +46,13 @@ What such a condition does is set by `onNoData`, for the whole gate or per condi
 }
 ```
 
-`qualis analyze --strict` applies `"fail"` to every condition without its own `onNoData`, without changing the configuration. In CI (the `CI` variable set, as on GitHub Actions, GitLab and most services, or Azure Pipelines, Jenkins, TeamCity, Buildkite) this is the default when the configuration sets no `qualityGate.onNoData`: nobody reads the warnings of a pipeline that passes. `--no-strict` keeps `"warn"` there.
+`qualis analyze --strict` applies `"fail"` to every condition without its own `onNoData`, without changing the configuration. In CI (the `CI` variable set, as on GitHub Actions, GitLab and most services, or Azure Pipelines, Jenkins, TeamCity, Buildkite) this is the default when the configuration sets no `qualityGate.onNoData`: nobody reads the warnings of a pipeline that passes. Missing test results and coverage are the exception: they only warn in CI too, because a project may have no tests. With `--strict` or `"onNoData": "fail"` they fail the gate. `--no-strict` keeps `"warn"` there.
 
 `--quiet` does not hide what was not measured: it still prints the conditions without data, the analysis errors (files not analysed) and the security warnings on stderr.
 
 Some conditions do not apply to an analysis, and are never failed for lack of data: new-code conditions on the reference branch itself (there is no new code to judge) or with new-code detection disabled, and new-code coverage or duplication when the change adds no line of code.
 
-A coverage or test report given on the command line (`--coverage`, `--tests`) that matches no file stops the analysis with exit code 2: the pipeline asked for that file. A pattern of the configuration (`coverage.reports`, `tests.reports`) that matches no file gives no data instead, because the same configuration also serves runs without tests (a developer's machine): in CI, where `"fail"` is the default, the gate fails on it.
+A coverage or test report given on the command line (`--coverage`, `--tests`) that matches no file stops the analysis with exit code 2: the pipeline asked for that file. A pattern of the configuration (`coverage.reports`, `tests.reports`) that matches no file gives no data instead, because the same configuration also serves runs without tests (a developer's machine): the gate fails on it only with `--strict` or `"onNoData": "fail"`, also in CI.
 
 ## Custom gate
 

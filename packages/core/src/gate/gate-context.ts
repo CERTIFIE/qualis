@@ -4,6 +4,11 @@ import type { NoDataPolicy } from "@qualis/schema";
 export interface GateContext {
   /** Policy for the conditions without data that overrides `qualityGate.onNoData` (e.g. `--strict`). */
   onNoData?: NoDataPolicy;
+  /**
+   * Policy when neither `onNoData` nor the gate sets one (default `warn`; `fail` in CI). It does not apply to missing
+   * test results and coverage, which then only warn.
+   */
+  onNoDataDefault?: NoDataPolicy;
   /** Why there is no new code, when there is none. */
   newCode?: { status: "disabled" | "reference-branch" | "unavailable"; message: string } | null;
   /** Why there is no coverage, when there is none. */

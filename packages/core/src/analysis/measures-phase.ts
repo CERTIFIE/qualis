@@ -172,7 +172,8 @@ export class MeasuresPhase {
   ): QualityGateResult {
     const o = ctx.overrides;
     const result = QualityGate.evaluate(ctx.config.qualityGate, overall, newCode, {
-      onNoData: o.onNoData ?? ctx.config.qualityGate.onNoData ?? o.onNoDataDefault ?? "warn",
+      ...(o.onNoData && { onNoData: o.onNoData }),
+      ...(o.onNoDataDefault && { onNoDataDefault: o.onNoDataDefault }),
       newCode: status,
       coverage: coverage.missing,
       tests: missingTests,
@@ -183,18 +184,24 @@ export class MeasuresPhase {
     });
     const unchecked = result.conditions.filter((c) => c.reason !== undefined && c.onNoData !== "ignore");
 
-    if (unchecked.length > 0) {
-      const list = unchecked
-        .map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`)
-        .join("; ");
-      const failing = unchecked.filter((c) => c.onNoData === "fail").length;
+    const list = (conditions: typeof unchecked) =>
+      conditions.map((c) => `${c.metric} (${c.scope === "new" ? "new code" : "overall"}): ${c.reason}`).join("; ");
+    const failing = unchecked.filter((c) => c.onNoData === "fail");
+    const warned = unchecked.filter((c) => c.onNoData === "warn");
 
+    if (failing.length > 0) {
       ctx.diag(
         "warning",
         "quality-gate",
-        failing > 0
-          ? `${failing} condition(s) without data fail the gate: ${list}`
-          : `${unchecked.length} condition(s) were not evaluated for lack of data and do not fail the gate: ${list}. Set qualityGate.onNoData to "fail" (or run with --strict) to fail it`,
+        `${failing.length} condition(s) without data fail the gate: ${list(failing)}`,
+      );
+    }
+
+    if (warned.length > 0) {
+      ctx.diag(
+        "warning",
+        "quality-gate",
+        `${warned.length} condition(s) were not evaluated for lack of data and do not fail the gate: ${list(warned)}. Set qualityGate.onNoData to "fail" (or run with --strict) to fail it`,
       );
     }
 
