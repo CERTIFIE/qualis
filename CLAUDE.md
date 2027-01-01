@@ -168,3 +168,7 @@ pnpm docs:build       # the documentation site in docs/site
   but without their reports, does not fail it (`"onNoData": "warn"` on the two `coverage` conditions and on
   `testFailures`). Every other condition without data still fails it, and so do failed tests and a coverage below the
   thresholds. Asked for by Lorenzo, the owner, on 2027-01-01.
+- **New code that cannot be determined only warns in the gate of `qualis.config.json`**: outside git, in a shallow
+  clone or without the branch to compare with, the conditions on the new code (`issues`, `securityHotspots`,
+  `duplicatedLinesDensity`) do not fail it (`"onNoData": "warn"`). When the new code is known they fail as before.
+  Approved by Lorenzo, the owner, on 2027-01-01.

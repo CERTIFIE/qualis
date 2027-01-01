@@ -16,8 +16,8 @@ afterEach(() => {
   }
 });
 
-/** The conditions on tests and coverage for a project with these files and the configuration of this repository. */
-async function testConditions(files: Record<string, string>): Promise<string[]> {
+/** The conditions without data, or failed, for a project with these files and the configuration of this repository. */
+async function openConditions(files: Record<string, string>): Promise<string[]> {
   const dir = mkdtempSync(path.join(tmpdir(), "qualis-own-gate-"));
 
   projects.push(dir);
@@ -35,7 +35,7 @@ async function testConditions(files: Record<string, string>): Promise<string[]> 
   });
 
   return report.qualityGate.conditions
-    .filter(({ metric }) => metric === "coverage" || metric === "testFailures")
+    .filter(({ status }) => status !== "passed")
     .map((c) => [c.metric, c.scope, c.status, c.onNoData].filter(Boolean).join(" "));
 }
 
@@ -43,16 +43,19 @@ describe("the quality gate of this repository", () => {
   it.each([
     ["has no tests", SOURCE],
     ["has tests but no reports of them", { ...SOURCE, ...TEST }],
-  ])("only warns when a project %s", async (_, files) => {
-    expect(await testConditions(files)).toEqual([
+  ])("only warns when a project is not in git and %s", async (_, files) => {
+    expect(await openConditions(files)).toEqual([
+      "issues new no-data warn",
+      "securityHotspots new no-data warn",
       "coverage new no-data warn",
+      "duplicatedLinesDensity new no-data warn",
       "coverage overall no-data warn",
       "testFailures overall no-data warn",
     ]);
   });
 
   it("fails on a failed test and on a low coverage", async () => {
-    const conditions = await testConditions({
+    const conditions = await openConditions({
       ...SOURCE,
       ...TEST,
       "coverage/lcov.info": "SF:src/half.ts\nDA:1,0\nend_of_record\n",

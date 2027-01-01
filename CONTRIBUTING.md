@@ -52,7 +52,7 @@ To use your checkout as the `qualis` command in any folder, run `npm install --g
 
 ### The quality gate of this repository
 
-The gate of `qualis.config.json` only warns when a project has no tests, or when the reports of its tests and of their coverage are missing (`"onNoData": "warn"` on those conditions). Any other condition without data fails it. The reports are not in git: in a fresh checkout, write them first, or the tests and the coverage are not checked:
+The gate of `qualis.config.json` only warns when a project has no tests, when the reports of its tests and of their coverage are missing, or when the new code cannot be determined, for example outside git (`"onNoData": "warn"` on those conditions). Any other condition without data fails it. The reports are not in git: in a fresh checkout, write them first, or the tests and the coverage are not checked:
 
 ```bash
 pnpm test:coverage  # coverage/lcov.info and reports/junit.xml, then the part of each project in its own folder
