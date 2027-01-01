@@ -62,13 +62,15 @@
     "sources": "Fonti",
     "ui-install": "Installare Qualis UI",
     "usage": "Analizzare un repository",
-    "web-ui": "Usare Qualis UI"
+    "web-ui": "Usare Qualis UI",
+    "sensitive-data": "Segreti e dati personali"
   },
   "plugin": {
     "csharp": "Analizza il C# con la grammatica C# di tree-sitter (solo sintassi, senza modello semantico).",
     "eslint": "Esegue le regole consigliate di ESLint e typescript-eslint (quelle strict sono disponibili, disattivate in modo predefinito).",
     "roslyn": "Esegue le regole di analisi del codice .NET di Microsoft (CA) con le informazioni semantiche dei progetti compilati.",
-    "typescript": "Analizza TypeScript e JavaScript con l'API del compilatore TypeScript (sintassi e informazioni sui tipi)."
+    "typescript": "Analizza TypeScript e JavaScript con l'API del compilatore TypeScript (sintassi e informazioni sui tipi).",
+    "sensitive-data": "Cerca segreti e dati personali nei file che git non ignora, in qualunque linguaggio siano."
   },
   "rule": {
     "configuration": "Configurazione",

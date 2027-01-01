@@ -62,13 +62,15 @@
     "sources": "出典",
     "ui-install": "Qualis UI のインストール",
     "usage": "リポジトリを解析する",
-    "web-ui": "Qualis UI を使う"
+    "web-ui": "Qualis UI を使う",
+    "sensitive-data": "シークレットと個人データ"
   },
   "plugin": {
     "csharp": "tree-sitter の C# 文法で C# を解析します（構文のみ、セマンティックモデルなし）。",
     "eslint": "ESLint と typescript-eslint の推奨ルールを実行します（strict ルールも利用できますが、既定では無効です）。",
     "roslyn": "コンパイル済みプロジェクトのセマンティック情報を使って、Microsoft の .NET コード分析ルール（CA）を実行します。",
-    "typescript": "TypeScript コンパイラー API で TypeScript と JavaScript を解析します（構文と型情報）。"
+    "typescript": "TypeScript コンパイラー API で TypeScript と JavaScript を解析します（構文と型情報）。",
+    "sensitive-data": "git が無視しないファイルから、言語を問わずシークレットと個人データを探します。"
   },
   "rule": {
     "configuration": "設定",

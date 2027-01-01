@@ -9,7 +9,8 @@ export type SourceResult =
   | { mode: "embedded"; text: string }
   | { mode: "disk" | "disk-unverified" | "changed"; text: string; path: string }
   | { mode: "missing"; path: string; reason: MissingReason }
-  | { mode: "no-folder" };
+  | { mode: "no-folder" }
+  | { mode: "not-analysed" };
 
 /**
  * Where the file view gets the code from: the source embedded in the report, or the file in the project folder,

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { FileReport, Issue, NewCodeMeasures, OverallMeasures, QualityGateResult } from "@qualis/schema";
+import type { FileReport, Issue, NewCodeMeasures, OverallMeasures, QualityGateResult, TextRange } from "@qualis/schema";
 import { CoverageSummary } from "../coverage/index.js";
 import type { DependencyCheck } from "../dependencies/index.js";
 import type { DuplicationResult } from "../duplication/index.js";
@@ -7,6 +7,7 @@ import { QualityGate } from "../gate/quality-gate.js";
 import { FunctionMeasures } from "../metrics/function-measures.js";
 import { IssueRatings } from "../metrics/issue-ratings.js";
 import { MeasureMath } from "../metrics/measure-math.js";
+import { SourceMask } from "../sensitive/source-mask.js";
 import { TestReports, TestSummary } from "../tests/index.js";
 import type { RunContext } from "./run-context.js";
 import type { CoverageInput } from "./inputs-phase.js";
@@ -206,6 +207,7 @@ export class MeasuresPhase {
     analyzed: AnalyzedFile[],
     duplication: Duplication,
     coverage: CoverageInput,
+    secrets: ReadonlyMap<string, TextRange[]> = new Map(),
   ): FileReport[] {
     return analyzed.map((a) => {
       const m = a.analysis.measures;
@@ -249,7 +251,7 @@ export class MeasuresPhase {
       }
 
       if (ctx.config.output.includeSources) {
-        report.source = a.content;
+        report.source = SourceMask.hide(a.content, secrets.get(a.file.path) ?? []);
       }
 
       return report;

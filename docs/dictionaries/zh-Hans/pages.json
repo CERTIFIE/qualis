@@ -62,13 +62,15 @@
     "sources": "来源",
     "ui-install": "安装 Qualis UI",
     "usage": "分析仓库",
-    "web-ui": "使用 Qualis UI"
+    "web-ui": "使用 Qualis UI",
+    "sensitive-data": "机密信息和个人数据"
   },
   "plugin": {
     "csharp": "使用 tree-sitter 的 C# 语法分析 C#（仅语法，无语义模型）。",
     "eslint": "运行 ESLint 和 typescript-eslint 的推荐规则（也提供严格规则，默认禁用）。",
     "roslyn": "利用已编译项目的语义信息运行 Microsoft 的 .NET 代码分析规则（CA）。",
-    "typescript": "使用 TypeScript 编译器 API 分析 TypeScript 和 JavaScript（语法和类型信息）。"
+    "typescript": "使用 TypeScript 编译器 API 分析 TypeScript 和 JavaScript（语法和类型信息）。",
+    "sensitive-data": "在 git 未忽略的文件中查找机密信息和个人数据，不论其语言。"
   },
   "rule": {
     "configuration": "配置",

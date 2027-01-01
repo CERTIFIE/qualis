@@ -180,6 +180,7 @@
     "missing": "<code>{path}</code> 已不在项目文件夹中，且报告未嵌入源代码。问题和覆盖率按行列在下方。",
     "noFolder": "此项目没有可读取文件的文件夹，且报告未嵌入源代码。使用 <code>--include-sources</code> 进行分析即可在此查看代码。",
     "noIssues": "此文件没有问题。",
+    "notAnalysed": "<code>{path}</code> 不属于被分析的代码：报告只记录了它的问题，其内容可能包含机密，因此不予显示。",
     "notCovered": "未覆盖",
     "partial": "部分覆盖",
     "partialLines": {
