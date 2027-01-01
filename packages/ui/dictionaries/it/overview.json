@@ -184,6 +184,30 @@
     "variable": "Variabile",
     "where": "Dove"
   },
+  "evidence": {
+    "back": "Indietro nel tempo",
+    "backShort": "Indietro",
+    "commit": "commit {revision}",
+    "data": "I dati dell'analisi a cui si riferisce l'impronta",
+    "dates": "Date delle evidenze",
+    "document": "Evidenza di {name}, {date}",
+    "forward": "Avanti nel tempo",
+    "forwardShort": "Avanti",
+    "howTo": "Ti sposti nel tempo con le frecce sinistra e destra, con una data sulla linea o con un foglio più indietro. Il documento davanti si scorre.",
+    "latest": "Ultima",
+    "none": "Ancora nessuna evidenza",
+    "noneHint": "Esegui <code>qualis evidence</code> dopo un'analisi: il documento che scrive in <code>.qualis/evidence/</code> compare qui, e i precedenti restano dietro.",
+    "onlyPdf": "Questa evidenza non ha una pagina web: scarica il PDF.",
+    "open": "Apri",
+    "overTime": "Evidenze nel tempo",
+    "pdf": "Scarica il PDF",
+    "pdfShort": "PDF",
+    "place": "{place} di {total}",
+    "unreadable": {
+      "one": "{count} evidenza non è mostrata: il suo report.json non si può leggere.",
+      "other": "{count} evidenze non sono mostrate: i loro report.json non si possono leggere."
+    }
+  },
   "history": {
     "activity": "Attività",
     "coverage": "Copertura",

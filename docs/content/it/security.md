@@ -1,7 +1,7 @@
 ---
 title: Modello di sicurezza
 description: Che cosa Qualis esegue e legge quando analizza un repository, e come analizzare codice di cui non ti fidi.
-source: 3cd752280757bee3
+source: ff328e2a5ffec498
 ---
 Qualis legge un repository per misurarlo. Leggerlo non deve dare al repository il controllo della macchina, perché di solito il repository non è tuo e non puoi darlo per attendibile: una pull request da un fork, un progetto scaricato per valutarlo, una dipendenza da esaminare. Questa pagina dice che cosa fa Qualis per impostazione predefinita e che cosa permetti con `--trust`.
 
@@ -84,7 +84,7 @@ Qualis UI non ha login: mostra i progetti delle sue cartelle, con il loro codice
 - È in ascolto su `127.0.0.1` per impostazione predefinita (`qualis-ui start`, `pnpm ui`). Metterla in ascolto su un altro indirizzo (`--host 0.0.0.0`, `QUALIS_HOST`) dà lo stesso accesso a tutti sulla rete.
 - Risponde solo alle richieste per `localhost`, un indirizzo di loopback o IP, o un nome elencato in `QUALIS_ALLOWED_HOSTS`. Questo blocca il DNS rebinding, in cui una pagina web fa puntare il proprio nome al tuo computer per leggere la UI.
 - Le richieste diverse dalla lettura devono venire dall'origine della UI stessa, quindi un'altra pagina web non può inviarle (cross-site request forgery).
-- Esegue solo i propri script (una Content-Security-Policy con un nonce per richiesta).
+- Esegue solo i propri script (una Content-Security-Policy con un nonce per richiesta). I documenti delle [evidenze di conformità](compliance-evidence.html) vengono dal progetto, quindi sono mostrati in un riquadro che non esegue script e non carica nulla.
 - Le sue pagine non possono essere incorniciate da un altro sito.
 - `pnpm ui` in una copia del repository ricompila la UI quando i sorgenti sono più recenti della build, così non viene servita una vecchia build senza queste protezioni.
 

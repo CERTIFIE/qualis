@@ -7,9 +7,9 @@ import { ChevronRight, CircleX } from "@/lib/icons";
 import { GateStatus } from "@/components/shared/lib/gate-status";
 import { HeaderField } from "@/components/shared/HeaderField";
 import type { GateSummary } from "@/types/gate-summary";
-import type { SolutionView } from "@/lib/projects/solution-view";
-import type { SolutionMetrics } from "@/types/solution-metrics";
+import type { SolutionHeaderProps } from "./types/solution-header-props";
 import { SolutionChips } from "./components/SolutionChips";
+import { SolutionTabs } from "./components/SolutionTabs";
 import { useI18n } from "#i18n";
 import { Rich } from "@/components/shared/Rich";
 import type { I18n } from "@/lib/i18n/i18n";
@@ -27,14 +27,14 @@ function gateText({ status, failed, analysed }: GateSummary, { t }: I18n): strin
 }
 
 /** The top of the page of a solution: its name, its facts and the gates of its projects. */
-export function SolutionHeader({ solution, metrics }: { solution: SolutionView; metrics: SolutionMetrics }) {
+export function SolutionHeader({ solution, metrics, active = "overview" }: SolutionHeaderProps) {
   const i18n = useI18n();
   const { t } = i18n;
   const { gate } = metrics;
   const { className, icon: Icon } = GateStatus.PILL[gate.status];
 
   return (
-    <PageBand>
+    <PageBand tabs={solution.evidence > 0 && <SolutionTabs solution={solution} active={active} />}>
       <Trail>
         <Link href="/projects">{t("page.projects")}</Link>
         <ChevronRight aria-hidden className="size-3" />

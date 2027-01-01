@@ -1,4 +1,5 @@
 import type { AnalysisSummary } from "./analysis-summary";
+import type { EvidenceEntry } from "./evidence-entry";
 import type { StoreDiagnostic } from "./store-diagnostic";
 
 /** A project with its analyses. */
@@ -10,5 +11,7 @@ export interface ProjectView {
   folder: string;
   /** Newest first. */
   analyses: AnalysisSummary[];
+  /** Its compliance evidence, in no order. */
+  evidence: EvidenceEntry[];
   diagnostics: StoreDiagnostic[];
 }

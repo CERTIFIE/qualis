@@ -23,7 +23,7 @@ export function ReadProjectHeader({ project, analysis, report, active, analysisP
   return (
     <PageBand
       tabs={
-        report && <ProjectTabsBar project={project.key} report={report} active={active} analysisParam={analysisParam} />
+        report && <ProjectTabsBar project={project} report={report} active={active} analysisParam={analysisParam} />
       }
     >
       <ProjectTrail project={project} />

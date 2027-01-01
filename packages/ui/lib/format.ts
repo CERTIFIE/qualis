@@ -59,6 +59,10 @@ export class Format {
     return this.locale.day(iso);
   }
 
+  dayAndYear(iso: string): string {
+    return this.locale.dayAndYear(iso);
+  }
+
   /** "5 min ago", "3 h ago", "2 days ago". */
   ago(iso: string, now = Date.now()): string {
     const minutes = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));

@@ -44,12 +44,13 @@ export async function HeroFrame({ theme, children }: { theme: ThemeChoice; child
       rail={
         <Suspense>
           <Rail
-            projects={projects.map(({ key, name, analyses: [latest] }) => ({
+            projects={projects.map(({ key, name, analyses: [latest], evidence }) => ({
               key,
               name,
               issues: latest?.issues ?? null,
               hasDependencies: latest?.hasDependencies ?? false,
               hasEnvironment: latest?.hasEnvironment ?? false,
+              evidence: evidence.length,
             }))}
             solutions={solutions.map(({ id, name }) => ({ id, name }))}
           />

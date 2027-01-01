@@ -47,6 +47,11 @@ export class LocaleFormat {
     return this.date(iso, { day: "numeric", month: "short" });
   }
 
+  /** `30 Dec 2026`. */
+  dayAndYear(iso: string): string {
+    return this.date(iso, { day: "numeric", month: "short", year: "numeric" });
+  }
+
   /** Rounded as `toFixed` does, on the value the computer holds. */
   private static rounded(value: number, digits: number): number {
     return Number(value.toFixed(digits));

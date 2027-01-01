@@ -6,4 +6,6 @@ export interface RailProject {
   issues: number | null;
   hasDependencies: boolean;
   hasEnvironment: boolean;
+  /** How much compliance evidence it has. */
+  evidence: number;
 }

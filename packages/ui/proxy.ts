@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
   }
 
   // Next.js reads the policy of the request to give its scripts the nonce; the browser reads the response's.
-  const policy = ContentSecurityPolicy.forNonce(ContentSecurityPolicy.nonce(), process.env.NODE_ENV === "development");
+  const policy = ContentSecurityPolicy.of(request.nextUrl.pathname, process.env.NODE_ENV === "development");
   const headers = new Headers(request.headers);
 
   headers.set("content-security-policy", policy);

@@ -184,6 +184,30 @@
     "variable": "Variable",
     "where": "Dónde"
   },
+  "evidence": {
+    "back": "Atrás en el tiempo",
+    "backShort": "Atrás",
+    "commit": "commit {revision}",
+    "data": "Los datos del análisis a los que corresponde la huella",
+    "dates": "Fechas de las evidencias",
+    "document": "Evidencia de {name}, {date}",
+    "forward": "Adelante en el tiempo",
+    "forwardShort": "Adelante",
+    "howTo": "Recorre el tiempo con las flechas izquierda y derecha, con una fecha de la línea o con una hoja de más atrás. El documento de delante se desplaza.",
+    "latest": "Última",
+    "none": "Todavía no hay evidencias",
+    "noneHint": "Ejecuta <code>qualis evidence</code> después de un análisis: el documento que escribe en <code>.qualis/evidence/</code> aparece aquí, y los anteriores quedan detrás.",
+    "onlyPdf": "Esta evidencia no tiene página web: descarga el PDF.",
+    "open": "Abrir",
+    "overTime": "Evidencias en el tiempo",
+    "pdf": "Descargar el PDF",
+    "pdfShort": "PDF",
+    "place": "{place} de {total}",
+    "unreadable": {
+      "one": "{count} evidencia no se muestra: su report.json no se puede leer.",
+      "other": "{count} evidencias no se muestran: sus report.json no se pueden leer."
+    }
+  },
   "history": {
     "activity": "Actividad",
     "coverage": "Cobertura",

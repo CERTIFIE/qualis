@@ -79,6 +79,9 @@ tags and commits are not in this one.
 
 ### Added
 
+- The web UI has an Evidence page for the projects and the solutions with
+  compliance evidence: the latest document is in front and the earlier ones
+  behind it, and each comes forward as you go back in time.
 - `qualis evidence`: a document for clients and auditors, as HTML and PDF, with
   what the analysis shows for NIS2, the Cyber Resilience Act, DORA and ISO/IEC
   27001, its limits and the fingerprint of its data. `--estimate` adds the

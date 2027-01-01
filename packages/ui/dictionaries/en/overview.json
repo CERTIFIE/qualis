@@ -179,6 +179,30 @@
     "variable": "Variable",
     "where": "Where"
   },
+  "evidence": {
+    "back": "Back in time",
+    "backShort": "Back",
+    "commit": "commit {revision}",
+    "data": "The data of the analysis the fingerprint is of",
+    "dates": "Dates of the evidence",
+    "document": "Evidence of {name}, {date}",
+    "forward": "Forward in time",
+    "forwardShort": "Forward",
+    "howTo": "Go through time with the left and right arrow keys, a date on the line or a sheet further back. The document in front scrolls.",
+    "latest": "Latest",
+    "none": "No evidence yet",
+    "noneHint": "Run <code>qualis evidence</code> after an analysis: the document it writes in <code>.qualis/evidence/</code> appears here, and the earlier ones stay behind it.",
+    "onlyPdf": "This evidence has no web page: download its PDF.",
+    "open": "Open",
+    "overTime": "Evidence over time",
+    "pdf": "Download the PDF",
+    "pdfShort": "PDF",
+    "place": "{place} of {total}",
+    "unreadable": {
+      "one": "{count} evidence is not shown: its report.json cannot be read.",
+      "other": "{count} pieces of evidence are not shown: their report.json cannot be read."
+    }
+  },
   "history": {
     "activity": "Activity",
     "coverage": "Coverage",

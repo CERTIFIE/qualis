@@ -18,6 +18,12 @@ It writes a folder in `.qualis/evidence/`, named after the fingerprint:
 
 The PDF needs Chrome, Chromium or Edge on the computer. `QUALIS_BROWSER=<program>` names one that Qualis does not find; `--format html` does without. The options are in [Command line](cli.html#qualis-evidence).
 
+## Browse the evidence over time
+
+Evidence is never overwritten by a later analysis: each one has a folder of its own. When a project has some, [Qualis UI](web-ui.html) shows an **Evidence** page with the latest document in front and the earlier ones behind it. Going back in time, with the buttons, the left and right arrow keys or a date on the line, brings each of them forward. From there you can open the document and download the PDF and `report.json`.
+
+The Evidence page of a solution puts the documents of all its projects on one line. The UI does not find evidence written elsewhere with `--output`.
+
 ## What it proves, and what it does not
 
 The document is **not a certificate of conformity**, and no accredited body issues it. It gathers evidence for an assessment that someone else makes. The fingerprint proves that `report.json` has not changed since the document was made. It does not prove who ran the analysis, or when.

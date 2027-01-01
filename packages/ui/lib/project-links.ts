@@ -16,8 +16,13 @@ export class ProjectLinks {
     return text ? `${path}?${text}` : path;
   }
 
-  /** URL of the dashboard of a solution. */
-  static toSolution(id: string): string {
-    return `/s/${encodeURIComponent(id)}`;
+  /** URL of the dashboard of a solution, or of another of its pages. */
+  static toSolution(id: string, page = ""): string {
+    return ["/s", encodeURIComponent(id), page].filter(Boolean).join("/");
+  }
+
+  /** URL of a file of a compliance evidence. */
+  static toEvidence(project: string, id: string, file: string): string {
+    return `/api/evidence/${encodeURIComponent(project)}/${encodeURIComponent(id)}/${file}`;
   }
 }
