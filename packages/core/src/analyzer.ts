@@ -4,6 +4,7 @@ import {
   REPORT_SCHEMA_VERSION,
   type ActiveRule,
   type EnvironmentReport,
+  type Issue,
   type PluginInfo,
   type Report,
 } from "@qualis/schema";
@@ -18,6 +19,7 @@ import { MeasuresPhase } from "./analysis/measures-phase.js";
 import { PluginsPhase, type PluginRun } from "./analysis/plugins-phase.js";
 import type { RunContext } from "./analysis/run-context.js";
 import { SensitivePhase, type SensitiveIssues } from "./analysis/sensitive-phase.js";
+import { SourceTextPhase } from "./analysis/source-text-phase.js";
 import { SetupPhase, type CommandRun, type NewCode } from "./analysis/setup-phase.js";
 import type { AnalyzeOptions } from "./analyze-options.js";
 import { ConfigResolver } from "./config/config-resolver.js";
@@ -37,6 +39,8 @@ type FileResults = {
   analyzed: AnalyzedFile[];
   environment: EnvironmentReport;
   sensitive: SensitiveIssues;
+  /** Issues on the characters of the files that no language plugin analyses. */
+  textIssues: Issue[];
 };
 
 /** What the phases after the files give the report. */
@@ -158,10 +162,13 @@ export class Analyzer {
     const analyzed = IssuesPhase.collectIssues(ctx, run, external, newCode.changed);
 
     const sensitive = await AnalysisContext.timed(ctx, "files", () => SensitivePhase.run(ctx, run, analyzed, newCode));
+    const textIssues = await AnalysisContext.timed(ctx, "files", () =>
+      SourceTextPhase.run(ctx, run, analyzed, newCode.changed),
+    );
 
     analyzed.sort((a, b) => Strings.compare(a.file.path, b.file.path));
 
-    return { pluginInfos, run, external, analyzed, environment, sensitive };
+    return { pluginInfos, run, external, analyzed, environment, sensitive, textIssues };
   }
 
   /** Duplication, coverage, tests, dependencies and measures. */
@@ -208,11 +215,11 @@ export class Analyzer {
 
   private measure(files: FileResults, found: Omit<Findings, "measures">, newCode: NewCode) {
     const { ctx } = this;
-    const { analyzed, run, sensitive } = files;
+    const { analyzed, run, sensitive, textIssues } = files;
     const { duplication, coverage, tests, dependencies } = found;
     const inputs = {
       analyzed,
-      issues: [...analyzed.flatMap((a) => a.issues), ...sensitive.issues, ...dependencies.issues],
+      issues: [...analyzed.flatMap((a) => a.issues), ...sensitive.issues, ...textIssues, ...dependencies.issues],
       duplication,
       coverage,
       tests: tests.results,

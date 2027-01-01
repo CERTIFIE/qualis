@@ -73,7 +73,8 @@
     "brakeman": "Führt das auf dem Rechner installierte Brakeman aus, das die Daten einer Anfrage durch eine Anwendung mit Ruby on Rails verfolgt.",
     "roslyn": "Führt die .NET-Codeanalyseregeln (CA) von Microsoft mit semantischen Informationen aus den kompilierten Projekten aus.",
     "typescript": "Analysiert TypeScript und JavaScript mit der API des TypeScript-Compilers (Syntax und Typinformationen).",
-    "sensitive-data": "Sucht Geheimnisse und personenbezogene Daten in den Dateien, die git nicht ignoriert, unabhängig von ihrer Sprache."
+    "sensitive-data": "Sucht Geheimnisse und personenbezogene Daten in den Dateien, die git nicht ignoriert, unabhängig von ihrer Sprache.",
+    "source-text": "Sucht unsichtbare Zeichen, die verändern, wie die Dateien gelesen werden, unabhängig von ihrer Sprache."
   },
   "rule": {
     "configuration": "Konfiguration",

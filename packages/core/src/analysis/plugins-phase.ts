@@ -8,6 +8,7 @@ import type { RuleResolution } from "../rule-resolution.js";
 import { RuleResolver } from "../rule-resolver.js";
 import type { RunContext } from "./run-context.js";
 import { SensitiveRules } from "../sensitive/sensitive-rules.js";
+import { SourceTextRules } from "../source-text/source-text-rules.js";
 import type { SkippedFile } from "../skipped-file.js";
 import { LinterRules } from "../linters/linter-rules.js";
 import { PluginRunner } from "./plugin-runner.js";
@@ -172,7 +173,7 @@ export class PluginsPhase {
     const rulePacks = plugins.filter((p) => PluginChecks.kindOf(p.manifest) === "rule-pack");
 
     const rules = RuleResolver.resolve(
-      [...plugins.map((p) => p.manifest), SensitiveRules.MANIFEST],
+      [...plugins.map((p) => p.manifest), SensitiveRules.MANIFEST, SourceTextRules.MANIFEST],
       config.rules,
       await LinterRules.load(baseDir, ctx.options.trustProject ?? false),
     );

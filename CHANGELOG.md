@@ -48,6 +48,10 @@ tags and commits are not in this one.
 - `runTool` in `@qualis/plugin-api`, for the plugins that run a program of the
   machine: it finds it only in the folders of `PATH`, and runs it out of the
   analysed project.
+- Invisible characters: the rule `source-text:bidirectional-characters` reports
+  the Unicode control characters that show a line in a different order than the
+  one it is read in, in text files of any language. They can hide malicious code
+  from a review ("Trojan Source", CVE-2021-42574). It is a security hotspot.
 
 ### Changed
 

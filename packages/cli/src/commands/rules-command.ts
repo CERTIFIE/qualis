@@ -5,6 +5,7 @@ import {
   PluginLoader,
   RuleResolver,
   SensitiveRules,
+  SourceTextRules,
   type ResolvedConfig,
   type RuleResolution,
 } from "@qualis/core";
@@ -73,7 +74,7 @@ export class RulesCommand {
       await plugin.dispose();
     }
 
-    return [...manifests, SensitiveRules.MANIFEST];
+    return [...manifests, SensitiveRules.MANIFEST, SourceTextRules.MANIFEST];
   }
 
   private static json(manifests: readonly PluginManifest[], active: ActiveRules): string {

@@ -73,7 +73,8 @@
     "brakeman": "マシンにインストールされた Brakeman を実行します。Brakeman は、リクエストのデータを Ruby on Rails アプリケーション全体で追跡します。",
     "roslyn": "コンパイル済みプロジェクトのセマンティック情報を使って、Microsoft の .NET コード分析ルール（CA）を実行します。",
     "typescript": "TypeScript コンパイラー API で TypeScript と JavaScript を解析します（構文と型情報）。",
-    "sensitive-data": "git が無視しないファイルから、言語を問わずシークレットと個人データを探します。"
+    "sensitive-data": "git が無視しないファイルから、言語を問わずシークレットと個人データを探します。",
+    "source-text": "言語を問わず、ファイルの読まれ方を変える見えない文字を探します。"
   },
   "rule": {
     "configuration": "設定",

@@ -1,0 +1,9 @@
+{
+  "source-text:bidirectional-characters": {
+    "source": "b4ae0533a069db4f",
+    "name": "Unsichtbare Zeichen sollten die Reihenfolge des Codes nicht ändern",
+    "description": "Meldet die bidirektionalen Steuerzeichen von Unicode in jeder Textdatei: Einbettungen und Überschreibungen (U+202A bis U+202E) und Isolierungen (U+2066 bis U+2069). Eine Meldung pro Zeile nennt die Zeichen, die sie enthält.",
+    "rationale": "Diese Zeichen sind unsichtbar und weisen Editoren und Review-Werkzeuge an, den Text in einer anderen Reihenfolge anzuzeigen, während der Compiler ihn in der Reihenfolge der Datei liest. Code kann dann wie ein Kommentar oder eine Zeichenkette aussehen und umgekehrt, sodass beim Review etwas anderes freigegeben wird, als ausgeführt wird: der als „Trojan Source“ bekannte Angriff (CVE-2021-42574).",
+    "exceptions": "Die Richtungszeichen (U+200E, U+200F und U+061C) werden ignoriert, weil sie keine anderen Zeichen umordnen. Ein Text auf Arabisch oder Hebräisch kann die Zeichen brauchen: Schreibe sie im Code als Escape-Sequenzen (`\\u2067`) und führe die Übersetzungsdateien im `exclude` dieser Regel auf."
+  }
+}
