@@ -2,7 +2,7 @@
 title: Report format
 description: The structure of report.json, published as a JSON Schema so that anyone can build a viewer.
 ---
-`report.json` is the only interface between the analyzer and the tools that display its results. The analyzer writes it to the project's `.qualis/` folder, with a copy of each recent analysis in `.qualis/history/`. It is described by [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) and versioned with `schemaVersion` (currently `1.0.0`): fields may be added in minor versions, never removed or changed. TypeScript types are exported by `@qualis/schema`, and `qualis validate` checks any file.
+`report.json` is the only interface between the analyzer and the tools that display its results. The analyzer writes it to the project's `.qualis/` folder, with a copy of each recent analysis in `.qualis/history/`. It is described by [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) and versioned with `schemaVersion` (currently `1.1.0`): fields may be added in minor versions, never removed or changed. TypeScript types are exported by `@qualis/schema`, and `qualis validate` checks any file.
 
 All paths are relative to the project root and use forward slashes. Lines and columns are 1-based, columns are UTF-16 code units and `endColumn` is exclusive, as in SARIF.
 
@@ -24,6 +24,7 @@ All paths are relative to the project root and use forward slashes. Lines and co
 | `tests` | Imported test suites, or `null`. |
 | `coverageReports` | Coverage reports that were read. |
 | `externalIssueReports` | External issue reports that were read, when any. |
+| `environment` | The [environment variables](environment-variables.html) the production code needs: `variables` (`name`, `hasDefault`, `isNew` and `references`, each with `path` and `line`) and `unnamedReads`, the places that read the environment without writing a name. Never a value. Absent in reports of older versions. |
 | `diagnostics` | Warnings and errors of the analysis (unparseable files, unknown rules, unmatched coverage paths…). |
 | `fingerprint` | SHA-256 of the rest of the report (see below). Absent in reports of older versions. |
 

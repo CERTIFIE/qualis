@@ -1,11 +1,11 @@
 import type { Report } from "@qualis/schema";
 import { ProjectLinks } from "@/lib/project-links";
 
-export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies";
+export type ProjectTab = "overview" | "issues" | "code" | "rules" | "dependencies" | "environment";
 
 /** The tabs under the header of a project. */
 export class ProjectTabs {
-  /** The tabs of an analysis with their counts; Dependencies only when they were analysed. */
+  /** The tabs of an analysis with their counts; Dependencies and Environment only when they were analysed. */
   static of(
     project: string,
     report: Report,
@@ -23,6 +23,10 @@ export class ProjectTabs {
       const count = report.dependencies.vulnerabilities.filter((v) => !v.ignored).length;
 
       tabs.push({ tab: "dependencies", href: link("dependencies"), count });
+    }
+
+    if (report.environment) {
+      tabs.push({ tab: "environment", href: link("environment"), count: report.environment.variables.length });
     }
 
     return tabs;

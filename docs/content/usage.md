@@ -68,6 +68,7 @@ Report: .qualis/history/20261105T204734603Z.json
 
 - A gate condition shows **✓** when it passed, **✗** when it failed and **–** when there is no data. Conditions on new code have no data on the default branch, where nothing is new, or without git; see [New code](new-code.html).
 - The ratings go from A (best) to E. [Ratings and technical debt](ratings.html) explains how they are computed.
+- The last list is the [environment variables](environment-variables.html) the code reads, with the ones the new code adds: make sure that they all have a value before you deploy.
 - The exit code tells scripts the outcome: `0` the gate passed, `1` it failed, `2` the analysis could not run.
 
 ## See the issues

@@ -43,6 +43,7 @@
     "coverage-and-tests": "Покрытие и тесты",
     "dependencies": "Уязвимые зависимости",
     "duplications": "Дублирование",
+    "environment-variables": "Переменные окружения",
     "external-issues": "Внешние замечания",
     "index": "Что такое Qualis",
     "installation": "Установить CLI",

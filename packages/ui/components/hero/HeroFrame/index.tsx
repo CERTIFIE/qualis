@@ -49,6 +49,7 @@ export async function HeroFrame({ theme, children }: { theme: ThemeChoice; child
               name,
               issues: latest?.issues ?? null,
               hasDependencies: latest?.hasDependencies ?? false,
+              hasEnvironment: latest?.hasEnvironment ?? false,
             }))}
             solutions={solutions.map(({ id, name }) => ({ id, name }))}
           />

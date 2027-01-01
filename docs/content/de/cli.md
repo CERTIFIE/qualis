@@ -1,7 +1,7 @@
 ---
 title: Befehlszeile
 description: Befehle und Optionen der qualis-CLI.
-source: d4c357dc1d8c2567
+source: 375f946a77c15dff
 ---
 `qualis --help` zeigt eine Übersicht der Befehle, `qualis --version` die installierte Version. [Ein Repository analysieren](usage.html) zeigt die Befehle an einem Projekt.
 
@@ -126,7 +126,7 @@ Gibt das Ergebnis der neuesten Analyse aus, ohne sie erneut auszuführen: das Qu
 |---|---|
 | `-c, --config <file>` | Konfigurationsdatei, aus der `output.dir` gelesen wird. |
 | `--issues` | Jeden Befund ausgeben. |
-| `--json` | Projekt, Analyse, Quality Gate und Messwerte als JSON ausgeben. |
+| `--json` | Projekt, Analyse, Quality Gate, Messwerte und Umgebungsvariablen als JSON ausgeben. |
 | `--no-fail` | Auch bei nicht bestandenem Quality Gate mit `0` enden. |
 
 Endet mit `1`, wenn das Quality Gate der Analyse nicht bestanden ist. So kann ein CI-Schritt einen Bericht prüfen, den ein früherer Schritt geschrieben hat.

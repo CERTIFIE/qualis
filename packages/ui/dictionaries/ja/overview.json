@@ -146,6 +146,28 @@
     },
     "value": "重複行 {density}"
   },
+  "environment": {
+    "added": {
+      "other": "新しいコードで {count} 件追加"
+    },
+    "copy": "名前をコピー",
+    "count": {
+      "other": "環境変数 {count} 件"
+    },
+    "default": "既定値",
+    "inCode": "コード内にあり",
+    "makeSure": "デプロイ先の環境で、すべてに値が設定されていることを確認してください。",
+    "new": "新規",
+    "noDefault": "なし",
+    "none": "環境変数なし",
+    "noneHelp": "コードが名前を指定して読み取る環境変数はありません。",
+    "notSearched": "環境変数は未検索",
+    "olderReport": "このレポートは、環境変数を検索しないバージョンの Qualis で作成されました。解析をもう一度実行してください。",
+    "unnamed": "名前を書かずに読み取り",
+    "unnamedHelp": "ここではコードが名前を計算するか、環境全体を読み取っています。必要な変数を手作業で確認してください。",
+    "variable": "変数",
+    "where": "場所"
+  },
   "history": {
     "activity": "アクティビティ",
     "coverage": "カバレッジ",

@@ -43,6 +43,7 @@
     "coverage-and-tests": "Coverage and tests",
     "dependencies": "Vulnerable dependencies",
     "duplications": "Duplications",
+    "environment-variables": "Environment variables",
     "external-issues": "External issues",
     "index": "What is Qualis",
     "installation": "Install the CLI",

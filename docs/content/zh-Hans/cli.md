@@ -1,7 +1,7 @@
 ---
 title: 命令行
 description: qualis CLI 的命令和选项。
-source: d4c357dc1d8c2567
+source: 375f946a77c15dff
 ---
 运行 `qualis --help` 可查看命令摘要，运行 `qualis --version` 可查看已安装的版本。[分析仓库](usage.html)展示了这些命令在项目上的实际使用。
 
@@ -126,7 +126,7 @@ qualis result --json
 |---|---|
 | `-c, --config <file>` | 用于查找 `output.dir` 的配置文件。 |
 | `--issues` | 输出所有问题。 |
-| `--json` | 以 JSON 输出项目、分析、质量门禁和度量。 |
+| `--json` | 以 JSON 输出项目、分析、质量门禁、度量和环境变量。 |
 | `--no-fail` | 即使质量门禁不通过也以 `0` 退出。 |
 
 分析的质量门禁不通过时以 `1` 退出，因此 CI 步骤可以检查之前步骤写出的报告。

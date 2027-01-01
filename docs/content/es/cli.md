@@ -1,7 +1,7 @@
 ---
 title: Línea de comandos
 description: Comandos y opciones de la CLI qualis.
-source: d4c357dc1d8c2567
+source: 375f946a77c15dff
 ---
 Ejecuta `qualis --help` para ver un resumen de los comandos y `qualis --version` para la versión instalada. [Analizar un repositorio](usage.html) muestra los comandos en acción sobre un proyecto.
 
@@ -126,7 +126,7 @@ Muestra el resultado del último análisis sin volver a ejecutarlo: el quality g
 |---|---|
 | `-c, --config <file>` | Archivo de configuración usado para encontrar `output.dir`. |
 | `--issues` | Muestra todas las incidencias. |
-| `--json` | Muestra el proyecto, el análisis, el quality gate y las medidas en JSON. |
+| `--json` | Muestra el proyecto, el análisis, el quality gate, las medidas y las variables de entorno en JSON. |
 | `--no-fail` | Termina con `0` aunque el quality gate no se supere. |
 
 Termina con `1` cuando el quality gate del análisis no se supera, de modo que un paso de la CI puede comprobar un informe escrito por un paso anterior.

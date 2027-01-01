@@ -1,9 +1,9 @@
 ---
 title: Formato del report
 description: La struttura di report.json, pubblicata come JSON Schema perché chiunque possa costruire un visualizzatore.
-source: 48b5ad6b84f774ac
+source: 31f422df05ff6476
 ---
-`report.json` è l'unica interfaccia tra l'analizzatore e gli strumenti che ne mostrano i risultati. L'analizzatore lo scrive nella cartella `.qualis/` del progetto, con una copia di ogni analisi recente in `.qualis/history/`. È descritto da [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) e versionato con `schemaVersion` (ora `1.0.0`): nelle versioni minori si possono aggiungere campi, mai toglierli o cambiarli. I tipi TypeScript sono esportati da `@qualis/schema`, e `qualis validate` controlla qualunque file.
+`report.json` è l'unica interfaccia tra l'analizzatore e gli strumenti che ne mostrano i risultati. L'analizzatore lo scrive nella cartella `.qualis/` del progetto, con una copia di ogni analisi recente in `.qualis/history/`. È descritto da [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) e versionato con `schemaVersion` (ora `1.1.0`): nelle versioni minori si possono aggiungere campi, mai toglierli o cambiarli. I tipi TypeScript sono esportati da `@qualis/schema`, e `qualis validate` controlla qualunque file.
 
 Tutti i percorsi sono relativi alla radice del progetto e usano la barra normale (non quella rovesciata). Righe e colonne partono da 1, le colonne sono unità di codice UTF-16 ed `endColumn` è esclusa, come in SARIF.
 
@@ -25,6 +25,7 @@ Tutti i percorsi sono relativi alla radice del progetto e usano la barra normale
 | `tests` | Suite di test importate, o `null`. |
 | `coverageReports` | Report di copertura letti. |
 | `externalIssueReports` | Report di segnalazioni esterne letti, se ce ne sono. |
+| `environment` | Le [variabili d'ambiente](environment-variables.html) che servono al codice di produzione: `variables` (`name`, `hasDefault`, `isNew` e `references`, ciascuno con `path` e `line`) e `unnamedReads`, i punti che leggono l'ambiente senza scrivere un nome. Mai un valore. Assente nei report delle versioni precedenti. |
 | `diagnostics` | Avvisi ed errori dell'analisi (file non interpretabili, regole sconosciute, percorsi di copertura senza corrispondenza…). |
 | `fingerprint` | SHA-256 del resto del report (vedi sotto). Assente nei report delle versioni precedenti. |
 

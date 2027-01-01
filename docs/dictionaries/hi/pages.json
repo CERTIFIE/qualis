@@ -43,6 +43,7 @@
     "coverage-and-tests": "कवरेज और टेस्ट",
     "dependencies": "असुरक्षित निर्भरताएँ",
     "duplications": "दोहराव",
+    "environment-variables": "एनवायरनमेंट वेरिएबल",
     "external-issues": "बाहरी समस्याएँ",
     "index": "Qualis क्या है",
     "installation": "CLI इंस्टॉल करें",

@@ -55,6 +55,7 @@ export {
   Target,
   SquareTerminal as Terminal,
   TriangleAlert,
+  Variable,
   Wrench,
   X,
 } from "lucide-react";

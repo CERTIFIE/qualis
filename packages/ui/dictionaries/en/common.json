@@ -138,6 +138,7 @@
     "dependencies": "Dependencies",
     "docs": "Docs",
     "documentation": "Documentation",
+    "environment": "Environment",
     "footer": "Open report format · any tool can read the same report.json",
     "home": "Qualis home",
     "issues": "Issues",

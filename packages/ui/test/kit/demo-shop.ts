@@ -1,4 +1,4 @@
-import type { ActiveRule, DependencyReport, Issue, Report } from "@qualis/schema";
+import type { ActiveRule, DependencyReport, EnvironmentReport, Issue, Report } from "@qualis/schema";
 import { counts, coverage, file, fn, issue, report, rule, sha256 } from "./demo-report.ts";
 
 // The project with every kind of data: "Web shop". Its files are written to disk by demo-workspace.ts.
@@ -174,6 +174,22 @@ const FILES = [
   ),
 ];
 
+const ENVIRONMENT: EnvironmentReport = {
+  variables: [
+    { name: "PORT", hasDefault: true, isNew: false, references: [{ path: "index.ts", line: 3 }] },
+    {
+      name: "SHOP_DATABASE_URL",
+      hasDefault: false,
+      isNew: true,
+      references: [
+        { path: "src/cart/total.ts", line: 7 },
+        { path: ".env.example", line: 1 },
+      ],
+    },
+  ],
+  unnamedReads: [{ path: "index.ts", line: 9 }],
+};
+
 const DEPENDENCIES: DependencyReport = {
   manifests: [
     { path: "pnpm-lock.yaml", ecosystem: "npm", kind: "pnpm lockfile", packages: 120 },
@@ -325,6 +341,7 @@ export function shopReport(
     more: {
       coverageReports: ["coverage/lcov.info", "server/coverage.xml"],
       dependencies: DEPENDENCIES,
+      environment: ENVIRONMENT,
       duplications: [
         {
           id: "dup-1",

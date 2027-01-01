@@ -160,6 +160,30 @@
     },
     "value": "Doppelte Zeilen {density}"
   },
+  "environment": {
+    "added": {
+      "one": "{count} durch den neuen Code hinzugefügt",
+      "other": "{count} durch den neuen Code hinzugefügt"
+    },
+    "copy": "Namen kopieren",
+    "count": {
+      "one": "{count} Umgebungsvariable",
+      "other": "{count} Umgebungsvariablen"
+    },
+    "default": "Standardwert",
+    "inCode": "im Code",
+    "makeSure": "Stelle sicher, dass alle in der Zielumgebung des Deployments einen Wert haben.",
+    "new": "Neu",
+    "noDefault": "keiner",
+    "none": "Keine Umgebungsvariablen",
+    "noneHelp": "Der Code liest keine Umgebungsvariable über ihren Namen.",
+    "notSearched": "Umgebungsvariablen nicht gesucht",
+    "olderReport": "Dieser Bericht stammt von einer Qualis-Version, die nicht nach ihnen gesucht hat: Führe die Analyse erneut aus.",
+    "unnamed": "Ohne ausgeschriebenen Namen gelesen",
+    "unnamedHelp": "Hier berechnet der Code den Namen oder liest die ganze Umgebung: Prüfe von Hand, welche Variablen er braucht.",
+    "variable": "Variable",
+    "where": "Wo"
+  },
   "history": {
     "activity": "Aktivität",
     "coverage": "Abdeckung",

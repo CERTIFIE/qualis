@@ -12,6 +12,7 @@ export interface AnalysisSummary extends MemberLatest {
   files: number;
   hasNewCode: boolean;
   hasDependencies: boolean;
+  hasEnvironment: boolean;
   projectKey: string;
   projectName: string;
 }

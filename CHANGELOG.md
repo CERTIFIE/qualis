@@ -11,6 +11,11 @@ tags and commits are not in this one.
 
 ### Added
 
+- The environment variables to set before a deploy: the summary of `qualis
+  analyze` and `qualis result`, and a new Environment tab in the web UI, list the
+  ones the production code reads, with the places that read them, whether the
+  code has a default and which ones the new code adds. The report has them in
+  `environment` (schema 1.1.0), by name only: a value never enters it.
 - Secrets and personal data: eight rules look for private keys, API tokens,
   passwords, files such as `.env` and key stores, certificates, tax codes,
   IBANs, cards, names, addresses, emails and telephones in every file git does

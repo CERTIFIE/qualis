@@ -125,7 +125,7 @@ Prints the result of the latest analysis without running it again: the quality g
 |---|---|
 | `-c, --config <file>` | Configuration file used to find `output.dir`. |
 | `--issues` | Print every issue. |
-| `--json` | Print the project, analysis, quality gate and measures as JSON. |
+| `--json` | Print the project, analysis, quality gate, measures and environment variables as JSON. |
 | `--no-fail` | Exit with `0` even when the quality gate failed. |
 
 It exits with `1` when the quality gate of the analysis failed, so a CI step can check a report written by an earlier step.

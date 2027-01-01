@@ -49,8 +49,8 @@ export class ResultCommand {
     }
 
     if (options.json) {
-      const { project, analysis, qualityGate, measures } = report;
-      const result = { report: shown, project, analysis, qualityGate, measures };
+      const { project, analysis, qualityGate, measures, environment } = report;
+      const result = { report: shown, project, analysis, qualityGate, measures, environment };
 
       process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     } else {

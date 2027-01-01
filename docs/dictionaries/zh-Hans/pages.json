@@ -43,6 +43,7 @@
     "coverage-and-tests": "覆盖率和测试",
     "dependencies": "有漏洞的依赖",
     "duplications": "重复",
+    "environment-variables": "环境变量",
     "external-issues": "外部问题",
     "index": "什么是 Qualis",
     "installation": "安装 CLI",
