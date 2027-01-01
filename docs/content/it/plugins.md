@@ -1,7 +1,7 @@
 ---
 title: Scrivere un plugin
 description: Che cosa serve e i passi per scrivere un plugin di Qualis, come modulo JavaScript o come programma in qualunque linguaggio, e il protocollo completo.
-source: 4e6a5cb89027d965
+source: 3777be7e2f2324a3
 ---
 Un plugin dichiara i linguaggi e le regole che supporta e, per ogni file, restituisce segnalazioni (e, se è un plugin di linguaggio, misure). Tutto il resto (rilevamento delle duplicazioni, copertura, test, codice nuovo, valutazioni, quality gate, report) lo fa il core, quindi un plugin resta piccolo.
 
@@ -34,7 +34,7 @@ In entrambi i casi ogni regola ha bisogno di almeno un riferimento a una fonte u
 | Tipo | Possiede file | Restituisce | Esempi |
 |---|---|---|---|
 | `language` (predefinito) | sì: i file con le sue estensioni | segnalazioni e misure | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`, `@qualis/plugin-ruby` |
-| `rule-pack` | no: riceve i file dei linguaggi che elenca, posseduti da plugin di linguaggio | solo segnalazioni | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
+| `rule-pack` | no: riceve i file dei linguaggi che elenca, posseduti da plugin di linguaggio | solo segnalazioni | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn`, `@qualis/plugin-rubocop`, `@qualis/plugin-brakeman` |
 
 Un pacchetto di regole integra un analizzatore esistente (ESLint, Roslyn, Semgrep, i controlli di un team) senza reimplementare le metriche. Una regola può dichiarare `supersedes: ["other-plugin:rule"]`: finché è attiva e il suo pacchetto si è preparato correttamente, la regola sostituita non viene eseguita, così lo stesso problema non viene riportato due volte. Quando un pacchetto solleva un'eccezione in `prepare` (per esempio perché il progetto non compila), le sue regole vengono saltate con un avviso e quelle sostituite vengono eseguite come al solito.
 
@@ -130,6 +130,8 @@ export default () => ({ command: "dotnet", args: [fileURLToPath(new URL("./bin/M
 ```
 
 `@qualis/plugin-roslyn` funziona così: il suo modulo controlla che .NET 10 sia installato e restituisce il comando del suo programma .NET di supporto, o un pacchetto di regole sostitutivo che spiega in `prepare` perché non può essere eseguito.
+
+`@qualis/plugin-rubocop` e `@qualis/plugin-brakeman` restano nel processo di Qualis ed eseguono in `prepare` un programma della macchina, con `runTool` di `@qualis/plugin-api`. Il programma è cercato solo nelle cartelle di `PATH` ed eseguito in una cartella del plugin: nel progetto analizzato un programma potrebbe leggere impostazioni che indicano codice da caricare.
 
 > [!TIP]
 > [Tutorial: plugin in qualsiasi linguaggio](process-plugin-tutorial.html) costruisce un plugin completo in Python in un processo separato, messaggio per messaggio. Il pacchetto di regole Roslyn (`plugins/roslyn/dotnet`) è un esempio più grande in C#, e `runStdioPlugin()` di `@qualis/plugin-api` serve qualunque plugin JavaScript con lo stesso protocollo.

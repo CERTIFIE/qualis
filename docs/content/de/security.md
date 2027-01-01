@@ -1,7 +1,7 @@
 ---
 title: Sicherheitsmodell
 description: Was Qualis beim Analysieren eines Repositorys ausführt und liest, und wie du Code analysierst, dem du nicht vertraust.
-source: 68bc20193496dd7a
+source: 3cd752280757bee3
 ---
 Qualis liest ein Repository, um es zu messen. Das Lesen darf dem Repository keine Kontrolle über den Rechner geben, denn meist kannst du ihm nicht ohne Weiteres vertrauen: ein Pull Request aus einem Fork, ein zur Bewertung heruntergeladenes Projekt, eine Abhängigkeit, die du prüfst. Diese Seite sagt, was Qualis standardmäßig tut und was du mit `--trust` erlaubst.
 
@@ -18,6 +18,8 @@ Fünf Dinge in einem Repository sind Code, den Qualis ausführen könnte:
 | Der Build eines .NET-Projekts für die Roslyn-Regeln | `Directory.Build.props`/`.targets`, Targets und Eigenschaftsfunktionen der `.csproj`, Feeds aus `nuget.config` und die Build-Dateien ihrer Pakete, Quellgeneratoren | Das Roslyn-Regelpaket startet nicht: Es würde `dotnet restore` ausführen und die Projekte mit MSBuild laden, das all dies ausführt. Stattdessen laufen die syntaktischen C#-Regeln, und eine Warnung sagt das. | `dotnet restore` und MSBuild laden die Projekte, und die Roslyn-Regeln laufen. |
 
 Die mitgelieferten Plugins und jedes neben der CLI installierte Plugin brauchen zum Laden kein Vertrauen. Ein mitgeliefertes Plugin, das das Projekt bauen müsste (Roslyn), baut es aber nur, wenn das Projekt vertrauenswürdig ist. Ein Plugin erfährt beim Erstellen, ob das Projekt vertrauenswürdig ist (`PluginFactoryContext.trustProject` in `@qualis/plugin-api`), und darf andernfalls den Code des Projekts nicht ausführen.
+
+RuboCop und Brakeman, die von den Paketen für Ruby ausgeführt werden, lesen den Code des Projekts nur und brauchen kein Vertrauen: Sie laufen außerhalb des Projekts, ohne dessen `.rubocop.yml` und `config/brakeman.yml`, die zu ladenden Code nennen können.
 
 Einem Projekt vertraust du auf eine von drei Arten:
 

@@ -1,0 +1,200 @@
+{
+  "brakeman:sql-injection": {
+    "source": "003616b8c74cafef",
+    "name": "请求中的数据不应成为 SQL 的一部分",
+    "description": "报告 SQL 中含有可能来自请求的值的查询，并在整个应用中追踪该值。",
+    "rationale": "放入查询文本中的值可以改变查询的行为：读取、修改或删除他人的数据（CWE-89）。Active Record 会转义单独传入的值，例如 `where(name: value)` 或 `where(\"name = ?\", value)`。"
+  },
+  "brakeman:command-injection": {
+    "source": "f251dd2d489c3ad0",
+    "name": "数据不应成为 shell 命令的一部分",
+    "description": "报告含有应用无法控制的值的系统命令。",
+    "rationale": "shell 会读取整段文本，因此含有 `;` 或 `$()` 的值会在服务器上运行其他命令（CWE-78）。如果程序和参数分开传入，就不会由 shell 读取。"
+  },
+  "brakeman:code-injection": {
+    "source": "edfcc335dcda149c",
+    "name": "请求中的数据不应作为代码运行",
+    "description": "报告用可能来自请求的值构建的 `eval` 及类似方法，以及 ERB 模板。",
+    "rationale": "能决定被求值文本的人，可以在服务器上运行任意代码（CWE-95）。"
+  },
+  "brakeman:unsafe-reflection": {
+    "source": "bf11af2836e4376c",
+    "name": "请求中的数据不应决定类或方法",
+    "description": "报告名称可能来自请求的 `constantize`、`send`、`method` 及类似调用。",
+    "rationale": "指定类或方法的请求可以触及从未打算公开的代码（CWE-470）。使用允许名称的列表，可以让选择权留在应用中。"
+  },
+  "brakeman:unsafe-deserialization": {
+    "source": "d44a111b36442744",
+    "name": "数据不应加载为任意对象",
+    "description": "报告用 `Marshal`、YAML 和 CSV 加载请求数据的情况，以及用 `Marshal` 序列化的 Cookie。",
+    "rationale": "能指定对象所属类的数据，可以被精心构造为在加载时运行代码（CWE-502）。JSON 只会产生普通的值。"
+  },
+  "brakeman:cross-site-scripting": {
+    "source": "d5b863144f6f780c",
+    "name": "页面应转义所显示的数据",
+    "description": "报告来自请求或数据库、未经转义就进入页面的值。",
+    "rationale": "未转义的值中的标记会成为页面的一部分，其脚本会以查看页面的人的身份运行（CWE-79）。Rails 会转义 `<%=` 输出的内容，除非用 `raw` 或 `html_safe` 关闭。"
+  },
+  "brakeman:unsafe-link-address": {
+    "source": "ca49a86e1880a5c3",
+    "name": "链接的地址不应取自数据",
+    "description": "报告地址可能来自请求或模型的 `link_to`。",
+    "rationale": "以 `javascript:` 开头的地址会在点击链接时运行脚本，转义无法阻止（CWE-79）。请检查地址是否以 `https://` 开头。"
+  },
+  "brakeman:json-escaping": {
+    "source": "4074e2ea432eb683",
+    "name": "JSON 应转义 HTML 字符",
+    "description": "报告关闭 JSON 中 HTML 字符转义的设置。",
+    "rationale": "写在页面中的 JSON 如果某个值含有 `</script>`，就会关闭页面的脚本并打开另一个脚本（CWE-79）。Rails 默认会转义这些字符。"
+  },
+  "brakeman:reverse-tabnabbing": {
+    "source": "d7bad2d83c89cfe4",
+    "name": "指向新标签页的链接不应提供对页面的访问",
+    "description": "报告带有 `target: \"_blank\"` 但没有 `rel: \"noopener noreferrer\"` 的 `link_to`。",
+    "rationale": "在旧浏览器中，打开的页面可以替换原来含有链接的页面，例如换成假的登录页（CWE-1022）。当前的浏览器会自动应用 `noopener`。"
+  },
+  "brakeman:open-redirect": {
+    "source": "abacb9127cb9f1de",
+    "name": "请求中的数据不应决定重定向的目标",
+    "description": "报告地址可能来自请求的 `redirect_to`。",
+    "rationale": "指向可信网站却跳转到其他网站的链接，会帮助冒充该网站的人（CWE-601）。请重定向到应用内的路径，或已知列表中的地址。"
+  },
+  "brakeman:dynamic-render": {
+    "source": "89452c6d58bcff1c",
+    "name": "请求中的数据不应决定模板",
+    "description": "报告模板或文件可能来自请求的 `render`。",
+    "rationale": "指定模板的请求可以显示服务器上的文件，或运行其中之一（CWE-22）。"
+  },
+  "brakeman:path-traversal": {
+    "source": "a0a86aef5ce7ecf7",
+    "name": "请求中的数据不应决定文件",
+    "description": "报告用可能来自请求的路径读取、写入或发送的文件。",
+    "rationale": "如果值中含有 `../` 或绝对路径，请求就能触及应用可以打开的任何文件（CWE-22）。"
+  },
+  "brakeman:mass-assignment": {
+    "source": "f6f95bc57dce6ad0",
+    "name": "只应赋值预期的属性",
+    "description": "报告用请求的全部参数或角色之类的属性填充的记录。",
+    "rationale": "请求可以携带比表单更多的参数，并让发送者获得某个角色或他人的记录（CWE-915）。请逐一列出允许的参数。"
+  },
+  "brakeman:forged-requests": {
+    "source": "ac03eaebdd9c3450",
+    "name": "控制器应拒绝伪造的请求",
+    "description": "报告没有 `protect_from_forgery` 的控制器，以及除少数动作外都跳过它或跳过身份验证的控制器。",
+    "rationale": "没有 Rails 的令牌，其他网站就能以已登录者的名义发送请求（CWE-352）。用 `except` 跳过的过滤器，对之后新增的动作也不生效。"
+  },
+  "brakeman:http-verb-confusion": {
+    "source": "81d9bfdf12a47b02",
+    "name": "不应将 HEAD 请求误认为其他请求",
+    "description": "报告用 `request.get?` 区分读取请求和写入请求的情况。",
+    "rationale": "Rails 像响应 `GET` 一样响应 `HEAD` 请求，但此时 `request.get?` 为假：写入的代码会运行，却没有针对伪造请求的保护（CWE-352）。"
+  },
+  "brakeman:session-manipulation": {
+    "source": "e50f5eed9bf9ddb4",
+    "name": "请求中的数据不应决定会话的键",
+    "description": "报告键可能来自请求的 `session[key]`。",
+    "rationale": "能选择键的请求可以写入应用所信任的内容，例如已登录的用户（CWE-20）。"
+  },
+  "brakeman:ransack-search": {
+    "source": "74998e4981af7994",
+    "name": "搜索应限于允许的属性",
+    "description": "报告在未限制搜索的模型上用请求参数使用 Ransack 的情况。",
+    "rationale": "按任意属性和关联搜索，可以让人逐个字母地查出任何页面都不显示的值，例如重置令牌（CWE-200）。请定义 `ransackable_attributes` 和 `ransackable_associations`。"
+  },
+  "brakeman:unscoped-find": {
+    "source": "ac0f74c722906a9c",
+    "name": "应在用户自己的记录中查找记录",
+    "description": "报告在从属于其他模型的模型上，按请求参数调用 `find` 的情况。",
+    "rationale": "地址中有记录编号时，任何人都可以尝试下一个编号（CWE-639）。`current_user.orders.find(id)` 只会找到该用户的记录。"
+  },
+  "brakeman:default-routes": {
+    "source": "f7f30390a04e4b81",
+    "name": "路由应指明其动作",
+    "description": "报告将控制器的每个公共方法都变成动作的路由。",
+    "rationale": "未打算作为动作的方法可以从外部访问，用 `GET` 也可以（CWE-749）。"
+  },
+  "brakeman:session-settings": {
+    "source": "f050c3e3c59537ea",
+    "name": "会话 Cookie 应受到保护",
+    "description": "报告脚本可以读取或不经 HTTPS 传输的会话 Cookie，以及代码中的会话密钥。",
+    "rationale": "拥有会话 Cookie 的人就是该用户，拥有密钥的人则可以制作 Cookie（CWE-1004、CWE-614、CWE-798）。"
+  },
+  "brakeman:basic-auth-password": {
+    "source": "8fc7e06d774cb708",
+    "name": "基本身份验证的密码不应写在代码中",
+    "description": "报告密码写在代码中的 `http_basic_authenticate_with`。",
+    "rationale": "阅读代码的人都会知道密码，而且密码会保留在仓库的历史中（CWE-798）。"
+  },
+  "brakeman:hardcoded-secret": {
+    "source": "18393d28fcc36659",
+    "name": "机密不应是代码中的常量",
+    "description": "报告名称类似 `PASSWORD` 或 `SECRET` 且为固定文本的常量。",
+    "rationale": "阅读代码的人都会知道该机密，而且它会保留在仓库的历史中（CWE-798）。"
+  },
+  "brakeman:detailed-exceptions": {
+    "source": "b256a09d2e61ad94",
+    "name": "生产环境不应显示错误详情",
+    "description": "报告生产环境中的 `consider_all_requests_local`，以及显示详细异常的控制器。",
+    "rationale": "开发用的错误页面会向任何人显示应用的代码、参数和设置（CWE-209）。"
+  },
+  "brakeman:force-ssl": {
+    "source": "4a8a2ca8d993a32a",
+    "name": "生产环境应强制使用 HTTPS",
+    "description": "报告没有 `config.force_ssl = true` 的生产环境。",
+    "rationale": "没有此设置时，应用也会以明文响应，Cookie 可能经过他人能读取的地方（CWE-319）。如果应用前面的服务器已经这样做，则不需要。"
+  },
+  "brakeman:certificate-validation": {
+    "source": "ccf166d538a9d73f",
+    "name": "连接应验证证书",
+    "description": "报告使用 `OpenSSL::SSL::VERIFY_NONE` 的连接。",
+    "rationale": "不进行验证时，途中的任何人都可以代替服务器响应（CWE-295）。"
+  },
+  "brakeman:weak-hash": {
+    "source": "78bee741f261bb23",
+    "name": "应审查弱哈希算法的使用",
+    "description": "报告 MD5 和 SHA-1。",
+    "rationale": "对于这些算法，可以构造出哈希相同的两段文本，也能很快由哈希找出密码（CWE-328）。在哈希不用于保护的地方（例如缓存的键）则没有损失。"
+  },
+  "brakeman:weak-rsa": {
+    "source": "403c258689193828",
+    "name": "RSA 应使用长密钥和安全的填充",
+    "description": "报告短于 2048 位的 RSA 密钥，以及不使用 OAEP 填充的加密。",
+    "rationale": "短密钥可以被计算出来，较旧的填充方式会让攻击者恢复消息（CWE-326）。"
+  },
+  "brakeman:regex-dos": {
+    "source": "a14a33127eedabcf",
+    "name": "请求中的数据不应成为正则表达式",
+    "description": "报告用可能来自请求的值构建的正则表达式。",
+    "rationale": "故意写得很慢的表达式，只需一段短文本就能让服务器忙上几分钟（CWE-1333）。`Regexp.escape` 会将值变为普通文本。"
+  },
+  "brakeman:validation-regex": {
+    "source": "97f58a04ab5e5f0d",
+    "name": "格式验证应匹配整个文本",
+    "description": "报告表达式使用 `^` 和 `$` 或没有锚点的验证。",
+    "rationale": "在 Ruby 中，`^` 和 `$` 会在每一行匹配，因此多行的值只要有一行正确就能通过（CWE-777）。`\\A` 和 `\\z` 匹配整个文本。"
+  },
+  "brakeman:symbol-dos": {
+    "source": "fc13dcd878244d3f",
+    "name": "请求中的数据不应成为符号",
+    "description": "报告由可能来自请求的值生成的符号。",
+    "rationale": "在 Ruby 2.2 之前，符号从不释放，大量请求可能会占满内存（CWE-400）。"
+  },
+  "brakeman:divide-by-zero": {
+    "source": "1e720de12c4adc1b",
+    "name": "数字不应除以零",
+    "description": "报告整数除以零的运算。",
+    "rationale": "整数除以零会抛出 `ZeroDivisionError`（CWE-369）。"
+  },
+  "brakeman:known-vulnerability": {
+    "source": "235b17f943dff73b",
+    "name": "Rails、其 gem 和 Ruby 不应有已知漏洞",
+    "description": "报告存在已公开漏洞且应用会受其影响的 Ruby、Rails 及其部分 gem 的版本。与版本有关的问题显示在 `config/application.rb` 的第一行。",
+    "rationale": "已公开漏洞的利用方法也是公开的（CWE-1395）。消息会指出漏洞以及修复它的版本。Brakeman 只了解部分 gem：其他依赖需要专门的工具。"
+  },
+  "brakeman:unsupported-version": {
+    "source": "d56de93da8898c5e",
+    "name": "Rails 和 Ruby 应使用仍能获得修复的版本",
+    "description": "报告支持已结束或即将结束的 Rails 和 Ruby 版本。",
+    "rationale": "支持结束后发现的漏洞不会得到修复（CWE-1104）。"
+  }
+}

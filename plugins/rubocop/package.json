@@ -1,0 +1,25 @@
+{
+  "name": "@qualis/plugin-rubocop",
+  "version": "0.1.1",
+  "description": "Qualis rule pack running the cops of RuboCop, rubocop-rails and rubocop-performance on Ruby files.",
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "cops.json"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@qualis/plugin-api": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

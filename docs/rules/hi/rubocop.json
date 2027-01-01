@@ -1,0 +1,2286 @@
+{
+  "rubocop:lint-ambiguous-assignment": {
+    "source": "f6ced84aa74d8cbc",
+    "name": "ग़लत लिखे गए संक्षिप्त असाइनमेंट खोजता है",
+    "description": "ग़लत लिखे गए संक्षिप्त असाइनमेंट खोजता है। RuboCop का `Lint/AmbiguousAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ambiguous-block-association": {
+    "source": "b77c2a98e443339f",
+    "name": "पैरामीटर बिना कोष्ठक के दिए जाने पर ब्लॉक और मेथड का अस्पष्ट जुड़ाव खोजता है",
+    "description": "पैरामीटर बिना कोष्ठक के दिए जाने पर ब्लॉक और मेथड का अस्पष्ट जुड़ाव खोजता है। RuboCop का `Lint/AmbiguousBlockAssociation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ambiguous-operator": {
+    "source": "e2da837b8eeaa57f",
+    "name": "बिना कोष्ठक वाली मेथड कॉल के पहले आर्ग्युमेंट में अस्पष्ट ऑपरेटर खोजता है",
+    "description": "बिना कोष्ठक वाली मेथड कॉल के पहले आर्ग्युमेंट में अस्पष्ट ऑपरेटर खोजता है। RuboCop का `Lint/AmbiguousOperator` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ambiguous-operator-precedence": {
+    "source": "47b115ccf166b8d2",
+    "name": "अस्पष्ट प्राथमिकता वाली कई द्विआधारी संक्रियाओं के एक्सप्रेशन खोजता है",
+    "description": "अस्पष्ट प्राथमिकता वाली कई द्विआधारी संक्रियाओं के एक्सप्रेशन खोजता है। RuboCop का `Lint/AmbiguousOperatorPrecedence` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ambiguous-range": {
+    "source": "782ec86ac3789c16",
+    "name": "अस्पष्ट सीमाओं वाली रेंज खोजता है",
+    "description": "अस्पष्ट सीमाओं वाली रेंज खोजता है। RuboCop का `Lint/AmbiguousRange` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ambiguous-regexp-literal": {
+    "source": "dfa8aefb4b419fad",
+    "name": "बिना कोष्ठक वाली मेथड कॉल के पहले आर्ग्युमेंट में अस्पष्ट रेगुलर एक्सप्रेशन खोजता है",
+    "description": "बिना कोष्ठक वाली मेथड कॉल के पहले आर्ग्युमेंट में अस्पष्ट रेगुलर एक्सप्रेशन खोजता है। RuboCop का `Lint/AmbiguousRegexpLiteral` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-array-literal-in-regexp": {
+    "source": "7407fac9ba3e65b7",
+    "name": "रेगुलर एक्सप्रेशन में इंटरपोलेट किया गया ऐरे लिटरल खोजता है",
+    "description": "रेगुलर एक्सप्रेशन में इंटरपोलेट किया गया ऐरे लिटरल खोजता है। RuboCop का `Lint/ArrayLiteralInRegexp` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-assignment-in-condition": {
+    "source": "5953e462275b3315",
+    "name": "शर्तों में असाइनमेंट का उपयोग न करें",
+    "description": "शर्तों में असाइनमेंट का उपयोग न करें। RuboCop का `Lint/AssignmentInCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-big-decimal-new": {
+    "source": "277b5f7e06de2fec",
+    "name": "BigDecimal.new() अप्रचलित है",
+    "description": "`BigDecimal.new()` अप्रचलित है। `BigDecimal()` का उपयोग करें। RuboCop का `Lint/BigDecimalNew` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-binary-operator-with-identical-operands": {
+    "source": "12598a9b18326b38",
+    "name": "एक जैसे ऑपरेंड वाले द्विआधारी ऑपरेटर खोजता है",
+    "description": "एक जैसे ऑपरेंड वाले द्विआधारी ऑपरेटर खोजता है। RuboCop का `Lint/BinaryOperatorWithIdenticalOperands` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-boolean-symbol": {
+    "source": "e5b10af46ae463d2",
+    "name": "सिंबल :true और :false खोजता है",
+    "description": "सिंबल `:true` और `:false` खोजता है। RuboCop का `Lint/BooleanSymbol` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-circular-argument-reference": {
+    "source": "2f02ecbad149d1b3",
+    "name": "वैकल्पिक आर्ग्युमेंट के डिफ़ॉल्ट मान में उसी आर्ग्युमेंट का उल्लेख नहीं होना चाहिए",
+    "description": "वैकल्पिक आर्ग्युमेंट के डिफ़ॉल्ट मान में उसी आर्ग्युमेंट का उल्लेख नहीं होना चाहिए। RuboCop का `Lint/CircularArgumentReference` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-constant-definition-in-block": {
+    "source": "082d3d98a29c2cf9",
+    "name": "ब्लॉक के भीतर कॉन्स्टेंट परिभाषित न करें",
+    "description": "ब्लॉक के भीतर कॉन्स्टेंट परिभाषित न करें। RuboCop का `Lint/ConstantDefinitionInBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-constant-overwritten-in-rescue": {
+    "source": "c4fe00886964b216",
+    "name": "rescue => के उपयोग से एक्सेप्शन का उसके परिणाम से अधिलेखित होना खोजता है",
+    "description": "`rescue =>` के उपयोग से एक्सेप्शन का उसके परिणाम से अधिलेखित होना खोजता है। RuboCop का `Lint/ConstantOverwrittenInRescue` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-constant-reassignment": {
+    "source": "dc1a9442f48e40ff",
+    "name": "कॉन्स्टेंट को दोबारा दिए गए मान खोजता है",
+    "description": "कॉन्स्टेंट को दोबारा दिए गए मान खोजता है। RuboCop का `Lint/ConstantReassignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-constant-resolution": {
+    "source": "46abaec8af287e41",
+    "name": "जाँचता है कि कॉन्स्टेंट :: से पूरी तरह निर्दिष्ट हों",
+    "description": "जाँचता है कि कॉन्स्टेंट `::` से पूरी तरह निर्दिष्ट हों। RuboCop का `Lint/ConstantResolution` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-data-define-override": {
+    "source": "3efb16ba4aebaefc",
+    "name": "Data.define के ज़रिए Data की अंतर्निहित मेथड को ओवरराइड करना रोकता है",
+    "description": "`Data.define` के ज़रिए `Data` की अंतर्निहित मेथड को ओवरराइड करना रोकता है। RuboCop का `Lint/DataDefineOverride` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-debugger": {
+    "source": "9306f1352760491f",
+    "name": "डीबगर की कॉल खोजता है",
+    "description": "डीबगर की कॉल खोजता है। RuboCop का `Lint/Debugger` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-debugger` से मिलता-जुलता है, जो ERB टेम्पलेट भी पढ़ता है, इसलिए यह डिफ़ॉल्ट रूप से बंद है।"
+  },
+  "rubocop:lint-deprecated-class-methods": {
+    "source": "bcc29d0de2ba8f51",
+    "name": "अप्रचलित क्लास मेथड की कॉल खोजता है",
+    "description": "अप्रचलित क्लास मेथड की कॉल खोजता है। RuboCop का `Lint/DeprecatedClassMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-deprecated-constants": {
+    "source": "47a7600fec2be2d2",
+    "name": "अप्रचलित कॉन्स्टेंट खोजता है",
+    "description": "अप्रचलित कॉन्स्टेंट खोजता है। RuboCop का `Lint/DeprecatedConstants` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-deprecated-open-ssl-constant": {
+    "source": "76f1a69b2c459c56",
+    "name": "OpenSSL::Cipher और OpenSSL::Digest के लिए एल्गोरिदम के कॉन्स्टेंट का उपयोग न करें",
+    "description": "`OpenSSL::Cipher` और `OpenSSL::Digest` के लिए एल्गोरिदम के कॉन्स्टेंट का उपयोग न करें। RuboCop का `Lint/DeprecatedOpenSSLConstant` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-disjunctive-assignment-in-constructor": {
+    "source": "00d90b3ffeb5f69c",
+    "name": "कंस्ट्रक्टर में सशर्त असाइनमेंट की जगह सादा असाइनमेंट बेहतर है",
+    "description": "कंस्ट्रक्टर में सशर्त असाइनमेंट की जगह सादा असाइनमेंट बेहतर है। RuboCop का `Lint/DisjunctiveAssignmentInConstructor` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-branch": {
+    "source": "1ffb36f55f46553c",
+    "name": "जाँचता है कि if/unless, case-when और rescue में दोहराए गए हिस्से न हों",
+    "description": "जाँचता है कि `if/unless`, `case-when` और `rescue` में दोहराए गए हिस्से न हों। RuboCop का `Lint/DuplicateBranch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-case-condition": {
+    "source": "32ad9a06ac5aec43",
+    "name": "case की शर्तों में मान न दोहराएँ",
+    "description": "case की शर्तों में मान न दोहराएँ। RuboCop का `Lint/DuplicateCaseCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-elsif-condition": {
+    "source": "00548beed383335e",
+    "name": "elsif में शर्तें न दोहराएँ",
+    "description": "`elsif` में शर्तें न दोहराएँ। RuboCop का `Lint/DuplicateElsifCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-hash-key": {
+    "source": "8d70e2c1a6879b08",
+    "name": "हैश लिटरल में दोहराई गई कुंजियाँ खोजता है",
+    "description": "हैश लिटरल में दोहराई गई कुंजियाँ खोजता है। RuboCop का `Lint/DuplicateHashKey` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-magic-comment": {
+    "source": "aa2da734a8e350f8",
+    "name": "दोहराई गई मैजिक टिप्पणियाँ खोजता है",
+    "description": "दोहराई गई मैजिक टिप्पणियाँ खोजता है। RuboCop का `Lint/DuplicateMagicComment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-match-pattern": {
+    "source": "c5401d0906f0e1ab",
+    "name": "in कीवर्ड में पैटर्न न दोहराएँ",
+    "description": "`in` कीवर्ड में पैटर्न न दोहराएँ। RuboCop का `Lint/DuplicateMatchPattern` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-methods": {
+    "source": "06794d7d05db8831",
+    "name": "दोहराई गई मेथड परिभाषाएँ खोजता है",
+    "description": "दोहराई गई मेथड परिभाषाएँ खोजता है। RuboCop का `Lint/DuplicateMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-regexp-character-class-element": {
+    "source": "d500f118fd876039",
+    "name": "रेगुलर एक्सप्रेशन की कैरेक्टर क्लास में दोहराए गए तत्व खोजता है",
+    "description": "रेगुलर एक्सप्रेशन की कैरेक्टर क्लास में दोहराए गए तत्व खोजता है। RuboCop का `Lint/DuplicateRegexpCharacterClassElement` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-require": {
+    "source": "7cfeaec592f5fc66",
+    "name": "दोहराए गए require और require_relative खोजता है",
+    "description": "दोहराए गए `require` और `require_relative` खोजता है। RuboCop का `Lint/DuplicateRequire` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-rescue-exception": {
+    "source": "16ae43443ecff255",
+    "name": "जाँचता है कि rescue एक्सप्रेशन में एक्सेप्शन दोहराए न गए हों",
+    "description": "जाँचता है कि `rescue` एक्सप्रेशन में एक्सेप्शन दोहराए न गए हों। RuboCop का `Lint/DuplicateRescueException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-duplicate-set-element": {
+    "source": "275f7d474327b61e",
+    "name": "Set में दोहराए गए तत्व खोजता है",
+    "description": "Set में दोहराए गए तत्व खोजता है। RuboCop का `Lint/DuplicateSetElement` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-each-with-object-argument": {
+    "source": "f1b6fb6f22729c7f",
+    "name": "each_with_object को दिया गया अपरिवर्तनीय आर्ग्युमेंट खोजता है",
+    "description": "each_with_object को दिया गया अपरिवर्तनीय आर्ग्युमेंट खोजता है। RuboCop का `Lint/EachWithObjectArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-else-layout": {
+    "source": "a0ced01e886b3056",
+    "name": "else ब्लॉक में कोड की अजीब व्यवस्था खोजता है",
+    "description": "else ब्लॉक में कोड की अजीब व्यवस्था खोजता है। RuboCop का `Lint/ElseLayout` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-block": {
+    "source": "4efc2c75d5bf0d71",
+    "name": "बिना बॉडी वाले ब्लॉक खोजता है",
+    "description": "बिना बॉडी वाले ब्लॉक खोजता है। RuboCop का `Lint/EmptyBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-class": {
+    "source": "3d6f9fe7dfab99b8",
+    "name": "बिना बॉडी वाली क्लास और मेटाक्लास खोजता है",
+    "description": "बिना बॉडी वाली क्लास और मेटाक्लास खोजता है। RuboCop का `Lint/EmptyClass` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-conditional-body": {
+    "source": "8b2c70e8ff95cc5a",
+    "name": "बिना बॉडी वाली if, elsif और unless शाखाएँ खोजता है",
+    "description": "बिना बॉडी वाली `if`, `elsif` और `unless` शाखाएँ खोजता है। RuboCop का `Lint/EmptyConditionalBody` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-ensure": {
+    "source": "24abf8a6cf18c266",
+    "name": "ख़ाली ensure ब्लॉक खोजता है",
+    "description": "ख़ाली ensure ब्लॉक खोजता है। RuboCop का `Lint/EmptyEnsure` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-expression": {
+    "source": "dffa37e2e54c464d",
+    "name": "ख़ाली एक्सप्रेशन खोजता है",
+    "description": "ख़ाली एक्सप्रेशन खोजता है। RuboCop का `Lint/EmptyExpression` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-file": {
+    "source": "376c82119b61092e",
+    "name": "अपेक्षा करता है कि Ruby की सोर्स फ़ाइलें ख़ाली न हों",
+    "description": "अपेक्षा करता है कि Ruby की सोर्स फ़ाइलें ख़ाली न हों। RuboCop का `Lint/EmptyFile` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-in-pattern": {
+    "source": "24d9d8506dd1ddce",
+    "name": "बिना बॉडी वाली in पैटर्न शाखाएँ खोजता है",
+    "description": "बिना बॉडी वाली `in` पैटर्न शाखाएँ खोजता है। RuboCop का `Lint/EmptyInPattern` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-interpolation": {
+    "source": "4697dd263e4170d2",
+    "name": "स्ट्रिंग में ख़ाली इंटरपोलेशन खोजता है",
+    "description": "स्ट्रिंग में ख़ाली इंटरपोलेशन खोजता है। RuboCop का `Lint/EmptyInterpolation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-empty-when": {
+    "source": "6f29c15091f52699",
+    "name": "ख़ाली बॉडी वाली when शाखाएँ खोजता है",
+    "description": "ख़ाली बॉडी वाली `when` शाखाएँ खोजता है। RuboCop का `Lint/EmptyWhen` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ensure-return": {
+    "source": "c6b88f672340ab96",
+    "name": "ensure ब्लॉक में return का उपयोग न करें",
+    "description": "ensure ब्लॉक में return का उपयोग न करें। RuboCop का `Lint/EnsureReturn` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-return-in-ensure` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:lint-erb-new-arguments": {
+    "source": "fe68bc65b2a73298",
+    "name": "ERB.new के लिए कीवर्ड आर्ग्युमेंट :trim_mode और :eoutvar का उपयोग करें",
+    "description": "`ERB.new` के लिए कीवर्ड आर्ग्युमेंट `:trim_mode` और `:eoutvar` का उपयोग करें। RuboCop का `Lint/ErbNewArguments` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-flip-flop": {
+    "source": "5f0bc97279d565fc",
+    "name": "फ़्लिप-फ़्लॉप खोजता है",
+    "description": "फ़्लिप-फ़्लॉप खोजता है। RuboCop का `Lint/FlipFlop` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-float-comparison": {
+    "source": "1247357f314f629c",
+    "name": "फ़्लोटिंग पॉइंट संख्याओं की सटीक तुलना खोजता है",
+    "description": "फ़्लोटिंग पॉइंट संख्याओं की सटीक तुलना खोजता है। RuboCop का `Lint/FloatComparison` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-float-out-of-range": {
+    "source": "aecf32eb2cfa1bd2",
+    "name": "ऐसे फ़्लोटिंग पॉइंट लिटरल खोजता है जो Ruby के लिए बहुत बड़े या बहुत छोटे हैं",
+    "description": "ऐसे फ़्लोटिंग पॉइंट लिटरल खोजता है जो Ruby के लिए बहुत बड़े या बहुत छोटे हैं। RuboCop का `Lint/FloatOutOfRange` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-format-parameter-mismatch": {
+    "source": "87595837d5225a6f",
+    "name": "format/sprintf/% के फ़ॉर्मैट फ़ील्ड और आर्ग्युमेंट का बेमेल खोजता है",
+    "description": "`format`/`sprintf`/`%` के फ़ॉर्मैट फ़ील्ड और आर्ग्युमेंट का बेमेल खोजता है। RuboCop का `Lint/FormatParameterMismatch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-hash-compare-by-identity": {
+    "source": "7e307179ba9ef053",
+    "name": "कुंजी के रूप में object_id की जगह Hash#compare_by_identity का उपयोग करें",
+    "description": "कुंजी के रूप में `object_id` की जगह `Hash#compare_by_identity` का उपयोग करें। RuboCop का `Lint/HashCompareByIdentity` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-hash-new-with-keyword-arguments-as-default": {
+    "source": "58a31da2163350ab",
+    "name": "Hash.new में डिफ़ॉल्ट मान के रूप में कीवर्ड आर्ग्युमेंट का अप्रचलित उपयोग खोजता है",
+    "description": "`Hash.new` में डिफ़ॉल्ट मान के रूप में कीवर्ड आर्ग्युमेंट का अप्रचलित उपयोग खोजता है। RuboCop का `Lint/HashNewWithKeywordArgumentsAsDefault` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-heredoc-method-call-position": {
+    "source": "f54285759e50fbe8",
+    "name": "उन मेथड कॉल का क्रम जाँचता है जिनका रिसीवर HEREDOC है",
+    "description": "उन मेथड कॉल का क्रम जाँचता है जिनका रिसीवर HEREDOC है। RuboCop का `Lint/HeredocMethodCallPosition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-identity-comparison": {
+    "source": "c5e0db9c17b30d17",
+    "name": "object_id की तुलना में == की जगह equal? का उपयोग करें",
+    "description": "`object_id` की तुलना में `==` की जगह `equal?` का उपयोग करें। RuboCop का `Lint/IdentityComparison` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-implicit-string-concatenation": {
+    "source": "cc37e61e08ea4a98",
+    "name": "एक ही पंक्ति में पास-पास लिखे स्ट्रिंग लिटरल खोजता है, जिन्हें एक ही लिटरल में लिखना बेहतर है",
+    "description": "एक ही पंक्ति में पास-पास लिखे स्ट्रिंग लिटरल खोजता है, जिन्हें एक ही लिटरल में लिखना बेहतर है। RuboCop का `Lint/ImplicitStringConcatenation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-incompatible-io-select-with-fiber-scheduler": {
+    "source": "dfef7c0ec0f5f9d5",
+    "name": "Fiber Scheduler के साथ असंगत IO.select खोजता है",
+    "description": "Fiber Scheduler के साथ असंगत `IO.select` खोजता है। RuboCop का `Lint/IncompatibleIoSelectWithFiberScheduler` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ineffective-access-modifier": {
+    "source": "691648b616c7f45d",
+    "name": "private या protected से क्लास मेथड की विज़िबिलिटी तय करने की कोशिशें खोजता है, जो काम नहीं करतीं",
+    "description": "`private` या `protected` से क्लास मेथड की विज़िबिलिटी तय करने की कोशिशें खोजता है, जो काम नहीं करतीं। RuboCop का `Lint/IneffectiveAccessModifier` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-inherit-exception": {
+    "source": "4f3aa3707e898941",
+    "name": "Exception क्लास से इनहेरिट करने से बचें",
+    "description": "`Exception` क्लास से इनहेरिट करने से बचें। RuboCop का `Lint/InheritException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-interpolation-check": {
+    "source": "b647ee8e9cab3e2e",
+    "name": "सिंगल कोट वाली स्ट्रिंग में इंटरपोलेशन खोजता है",
+    "description": "सिंगल कोट वाली स्ट्रिंग में इंटरपोलेशन खोजता है। RuboCop का `Lint/InterpolationCheck` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-it-without-arguments-in-block": {
+    "source": "b34c11536e9d8a18",
+    "name": "ब्लॉक में बिना आर्ग्युमेंट वाली it कॉल जाँचता है",
+    "description": "ब्लॉक में बिना आर्ग्युमेंट वाली `it` कॉल जाँचता है। RuboCop का `Lint/ItWithoutArgumentsInBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-lambda-without-literal-block": {
+    "source": "2ca21f814dd65a85",
+    "name": "लिटरल ब्लॉक के बिना lambda का उपयोग जाँचता है",
+    "description": "लिटरल ब्लॉक के बिना lambda का उपयोग जाँचता है। RuboCop का `Lint/LambdaWithoutLiteralBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-literal-as-condition": {
+    "source": "9599ac0839909dd3",
+    "name": "शर्तों में इस्तेमाल किए गए लिटरल जाँचता है",
+    "description": "शर्तों में इस्तेमाल किए गए लिटरल जाँचता है। RuboCop का `Lint/LiteralAsCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-literal-assignment-in-condition": {
+    "source": "9d4898b73e25f9f9",
+    "name": "शर्तों में लिटरल का असाइनमेंट खोजता है",
+    "description": "शर्तों में लिटरल का असाइनमेंट खोजता है। RuboCop का `Lint/LiteralAssignmentInCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-literal-in-interpolation": {
+    "source": "45c3ee14dc9b76b7",
+    "name": "इंटरपोलेशन में इस्तेमाल किए गए लिटरल खोजता है",
+    "description": "इंटरपोलेशन में इस्तेमाल किए गए लिटरल खोजता है। RuboCop का `Lint/LiteralInInterpolation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-loop": {
+    "source": "f69845f09e51d324",
+    "name": "अंत में शर्त वाले लूप के लिए begin/end/until या begin/end/while की जगह break के साथ Kernel#loop का उपयोग करें",
+    "description": "अंत में शर्त वाले लूप के लिए begin/end/until या begin/end/while की जगह break के साथ Kernel#loop का उपयोग करें। RuboCop का `Lint/Loop` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-misplaced-magic-comment": {
+    "source": "be0a5ba8aca53412",
+    "name": "ऐसी जगह रखी मैजिक टिप्पणियाँ खोजता है जहाँ Ruby उन्हें चुपचाप अनदेखा करता है",
+    "description": "ऐसी जगह रखी मैजिक टिप्पणियाँ खोजता है जहाँ Ruby उन्हें चुपचाप अनदेखा करता है। RuboCop का `Lint/MisplacedMagicComment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-missing-cop-enable-directive": {
+    "source": "00309210ea28e364",
+    "name": "# rubocop:disable के बाद # rubocop:enable की जाँच करता है",
+    "description": "`# rubocop:disable` के बाद `# rubocop:enable` की जाँच करता है। RuboCop का `Lint/MissingCopEnableDirective` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-missing-super": {
+    "source": "98746de524eb6a78",
+    "name": "ऐसे कंस्ट्रक्टर और लाइफ़साइकल कॉलबैक खोजता है जो super को कॉल नहीं करते",
+    "description": "ऐसे कंस्ट्रक्टर और लाइफ़साइकल कॉलबैक खोजता है जो `super` को कॉल नहीं करते। RuboCop का `Lint/MissingSuper` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-mixed-case-range": {
+    "source": "829b4cd87b545876",
+    "name": "बड़े और छोटे अक्षरों वाली मिश्रित रेंज खोजता है, क्योंकि उनमें अक्सर अनचाहे कैरेक्टर होते हैं",
+    "description": "बड़े और छोटे अक्षरों वाली मिश्रित रेंज खोजता है, क्योंकि उनमें अक्सर अनचाहे कैरेक्टर होते हैं। RuboCop का `Lint/MixedCaseRange` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-mixed-regexp-capture-types": {
+    "source": "50f8bb8cef8b3c5a",
+    "name": "एक रेगुलर एक्सप्रेशन में नाम वाले और संख्या वाले कैप्चर न मिलाएँ",
+    "description": "एक रेगुलर एक्सप्रेशन में नाम वाले और संख्या वाले कैप्चर न मिलाएँ। RuboCop का `Lint/MixedRegexpCaptureTypes` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-multiple-comparison": {
+    "source": "603484e914c214ce",
+    "name": "कई मानों की तुलना के लिए && ऑपरेटर का उपयोग करें",
+    "description": "कई मानों की तुलना के लिए `&&` ऑपरेटर का उपयोग करें। RuboCop का `Lint/MultipleComparison` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-nested-method-definition": {
+    "source": "da56cfd278072ed2",
+    "name": "मेथड के भीतर मेथड परिभाषित न करें",
+    "description": "मेथड के भीतर मेथड परिभाषित न करें। RuboCop का `Lint/NestedMethodDefinition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-nested-percent-literal": {
+    "source": "8492ed69b3d18d97",
+    "name": "एक-दूसरे के भीतर लिखे प्रतिशत लिटरल खोजता है",
+    "description": "एक-दूसरे के भीतर लिखे प्रतिशत लिटरल खोजता है। RuboCop का `Lint/NestedPercentLiteral` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-next-without-accumulator": {
+    "source": "62f2dae4c3f936ea",
+    "name": "reduce/inject ब्लॉक में next कॉल करते समय एक्युमुलेटर न छोड़ें",
+    "description": "`reduce`/`inject` ब्लॉक में `next` कॉल करते समय एक्युमुलेटर न छोड़ें। RuboCop का `Lint/NextWithoutAccumulator` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-no-return-in-begin-end-blocks": {
+    "source": "2b2298f71942d57d",
+    "name": "जिस begin..end ब्लॉक का मान असाइन होता है, उसमें return का उपयोग न करें",
+    "description": "जिस `begin..end` ब्लॉक का मान असाइन होता है, उसमें `return` का उपयोग न करें। RuboCop का `Lint/NoReturnInBeginEndBlocks` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-non-atomic-file-operation": {
+    "source": "efd488c7072963b6",
+    "name": "फ़ाइलों पर ग़ैर-एटॉमिक संक्रियाएँ खोजता है",
+    "description": "फ़ाइलों पर ग़ैर-एटॉमिक संक्रियाएँ खोजता है। RuboCop का `Lint/NonAtomicFileOperation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-non-deterministic-require-order": {
+    "source": "239dd70efb76231e",
+    "name": "फ़ाइलें लोड करते समय Dir.glob से मिले ऐरे को हमेशा क्रम में लगाएँ",
+    "description": "फ़ाइलें लोड करते समय Dir.glob से मिले ऐरे को हमेशा क्रम में लगाएँ। RuboCop का `Lint/NonDeterministicRequireOrder` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-non-local-exit-from-iterator": {
+    "source": "20b5f7f985aa06c3",
+    "name": "मेथड से बाहर निकलने के लिए इटरेटर में return का उपयोग न करें",
+    "description": "मेथड से बाहर निकलने के लिए इटरेटर में return का उपयोग न करें। RuboCop का `Lint/NonLocalExitFromIterator` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-number-conversion": {
+    "source": "e91a672fa521c235",
+    "name": "संख्या में बदलने वाली मेथड का असुरक्षित उपयोग खोजता है",
+    "description": "संख्या में बदलने वाली मेथड का असुरक्षित उपयोग खोजता है। RuboCop का `Lint/NumberConversion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-numbered-parameter-assignment": {
+    "source": "54786ce967c16fa0",
+    "name": "संख्या वाले पैरामीटर को दिया गया मान खोजता है",
+    "description": "संख्या वाले पैरामीटर को दिया गया मान खोजता है। RuboCop का `Lint/NumberedParameterAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-numeric-operation-with-constant-result": {
+    "source": "27396487ca930052",
+    "name": "ऐसी संख्यात्मक संक्रियाएँ खोजता है जिनका परिणाम स्थिर रहता है",
+    "description": "ऐसी संख्यात्मक संक्रियाएँ खोजता है जिनका परिणाम स्थिर रहता है। RuboCop का `Lint/NumericOperationWithConstantResult` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-or-assignment-to-constant": {
+    "source": "69de4101488e25c0",
+    "name": "कॉन्स्टेंट पर अनचाहा सशर्त असाइनमेंट खोजता है",
+    "description": "कॉन्स्टेंट पर अनचाहा सशर्त असाइनमेंट खोजता है। RuboCop का `Lint/OrAssignmentToConstant` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-ordered-magic-comments": {
+    "source": "fc04214c401c9877",
+    "name": "मैजिक टिप्पणियों का सही क्रम जाँचता है, और यह कि कोई shebang से पहले न हो",
+    "description": "मैजिक टिप्पणियों का सही क्रम जाँचता है, और यह कि कोई shebang से पहले न हो। RuboCop का `Lint/OrderedMagicComments` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-out-of-range-regexp-ref": {
+    "source": "55f404b5995240c2",
+    "name": "रेगुलर एक्सप्रेशन में मौजूद न होने वाले कैप्चर के संदर्भ खोजता है, क्योंकि वे हमेशा nil देते हैं",
+    "description": "रेगुलर एक्सप्रेशन में मौजूद न होने वाले कैप्चर के संदर्भ खोजता है, क्योंकि वे हमेशा nil देते हैं। RuboCop का `Lint/OutOfRangeRegexpRef` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-parentheses-as-grouped-expression": {
+    "source": "0b6aada4a7e18ac7",
+    "name": "शुरुआती कोष्ठक से पहले स्पेस वाली मेथड कॉल खोजता है",
+    "description": "शुरुआती कोष्ठक से पहले स्पेस वाली मेथड कॉल खोजता है। RuboCop का `Lint/ParenthesesAsGroupedExpression` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-percent-string-array": {
+    "source": "a2d12fc8e44aa7f3",
+    "name": "%w/%W लिटरल में अनचाहे कॉमा और उद्धरण चिह्न खोजता है",
+    "description": "%w/%W लिटरल में अनचाहे कॉमा और उद्धरण चिह्न खोजता है। RuboCop का `Lint/PercentStringArray` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-percent-symbol-array": {
+    "source": "a62f31513d9ba5f8",
+    "name": "%i/%I लिटरल में अनचाहे कॉमा और कोलन खोजता है",
+    "description": "%i/%I लिटरल में अनचाहे कॉमा और कोलन खोजता है। RuboCop का `Lint/PercentSymbolArray` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-raise-exception": {
+    "source": "721e3dcaa921324f",
+    "name": "ऐसे raise या fail खोजता है जो Exception क्लास उठाते हैं",
+    "description": "ऐसे `raise` या `fail` खोजता है जो `Exception` क्लास उठाते हैं। RuboCop का `Lint/RaiseException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-rand-one": {
+    "source": "29f329ffb7970062",
+    "name": "rand(1) कॉल खोजता है",
+    "description": "`rand(1)` कॉल खोजता है। ऐसी कॉल हमेशा `0` लौटाती है और संभवतः ग़लती है। RuboCop का `Lint/RandOne` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-cop-enable-directive": {
+    "source": "9ff48541349bf49b",
+    "name": "हटाई जा सकने वाली rubocop:enable टिप्पणियाँ खोजता है",
+    "description": "हटाई जा सकने वाली rubocop:enable टिप्पणियाँ खोजता है। RuboCop का `Lint/RedundantCopEnableDirective` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-dir-glob-sort": {
+    "source": "06e3f3d0f54bff48",
+    "name": "Dir.glob और Dir[] पर अनावश्यक sort खोजता है",
+    "description": "`Dir.glob` और `Dir[]` पर अनावश्यक `sort` खोजता है। RuboCop का `Lint/RedundantDirGlobSort` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-regexp-quantifiers": {
+    "source": "ceab06a7026205bb",
+    "name": "रेगुलर एक्सप्रेशन में अनावश्यक क्वांटिफ़ायर खोजता है",
+    "description": "रेगुलर एक्सप्रेशन में अनावश्यक क्वांटिफ़ायर खोजता है। RuboCop का `Lint/RedundantRegexpQuantifiers` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-require-statement": {
+    "source": "9015b68c147fb209",
+    "name": "अनावश्यक require खोजता है",
+    "description": "अनावश्यक `require` खोजता है। RuboCop का `Lint/RedundantRequireStatement` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-safe-navigation": {
+    "source": "0500068a72556898",
+    "name": "सुरक्षित नेविगेशन वाली अनावश्यक कॉल खोजता है",
+    "description": "सुरक्षित नेविगेशन वाली अनावश्यक कॉल खोजता है। RuboCop का `Lint/RedundantSafeNavigation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-splat-expansion": {
+    "source": "0fd8cd2ac05ad8db",
+    "name": "लिटरल पर अनावश्यक splat खोजता है",
+    "description": "लिटरल पर अनावश्यक splat खोजता है। RuboCop का `Lint/RedundantSplatExpansion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-string-coercion": {
+    "source": "c49854b014c527ca",
+    "name": "स्ट्रिंग इंटरपोलेशन में Object#to_s का उपयोग खोजता है",
+    "description": "स्ट्रिंग इंटरपोलेशन में Object#to_s का उपयोग खोजता है। RuboCop का `Lint/RedundantStringCoercion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-type-conversion": {
+    "source": "00aa1bfdd5637ac8",
+    "name": "लिटरल को उसी टाइप में अनावश्यक रूप से बदलना खोजता है",
+    "description": "लिटरल को उसी टाइप में अनावश्यक रूप से बदलना खोजता है। RuboCop का `Lint/RedundantTypeConversion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-with-index": {
+    "source": "686aa17093d99a5c",
+    "name": "अनावश्यक with_index खोजता है",
+    "description": "अनावश्यक `with_index` खोजता है। RuboCop का `Lint/RedundantWithIndex` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-redundant-with-object": {
+    "source": "a0da5242fb8b9327",
+    "name": "अनावश्यक with_object खोजता है",
+    "description": "अनावश्यक `with_object` खोजता है। RuboCop का `Lint/RedundantWithObject` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-refinement-import-methods": {
+    "source": "ced0c81d6078d346",
+    "name": "refine ब्लॉक में include या prepend की जगह Refinement#import_methods का उपयोग करें",
+    "description": "`refine` ब्लॉक में `include` या `prepend` की जगह `Refinement#import_methods` का उपयोग करें। RuboCop का `Lint/RefinementImportMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-regexp-as-condition": {
+    "source": "9509fadf792dff14",
+    "name": "रेगुलर एक्सप्रेशन लिटरल को शर्त के रूप में इस्तेमाल न करें",
+    "description": "रेगुलर एक्सप्रेशन लिटरल को शर्त के रूप में इस्तेमाल न करें। उसका मिलान अपने-आप `$_` से होता है। RuboCop का `Lint/RegexpAsCondition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-require-parentheses": {
+    "source": "3751bdf4a6dd1595",
+    "name": "प्राथमिकता को लेकर भ्रम से बचने के लिए मेथड कॉल में कोष्ठक लगाएँ",
+    "description": "प्राथमिकता को लेकर भ्रम से बचने के लिए मेथड कॉल में कोष्ठक लगाएँ। RuboCop का `Lint/RequireParentheses` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-require-range-parentheses": {
+    "source": "3ef1c94d687aa69c",
+    "name": "जाँचता है कि रेंज का अंत नई पंक्ति पर होने पर रेंज लिटरल कोष्ठक में हो",
+    "description": "जाँचता है कि रेंज का अंत नई पंक्ति पर होने पर रेंज लिटरल कोष्ठक में हो। RuboCop का `Lint/RequireRangeParentheses` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-require-relative-self-path": {
+    "source": "47328973de3ea026",
+    "name": "ऐसी फ़ाइलें खोजता है जो require_relative से ख़ुद को ही लोड करती हैं",
+    "description": "ऐसी फ़ाइलें खोजता है जो `require_relative` से ख़ुद को ही लोड करती हैं। RuboCop का `Lint/RequireRelativeSelfPath` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-rescue-exception": {
+    "source": "1bc85010b8e1acd4",
+    "name": "Exception क्लास को rescue करने से बचें",
+    "description": "Exception क्लास को rescue करने से बचें। RuboCop का `Lint/RescueException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-rescue-exception` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:lint-rescue-type": {
+    "source": "fc1809b76e06271c",
+    "name": "ऐसी चीज़ को rescue करने से बचें जो कॉन्स्टेंट नहीं है और TypeError का कारण बन सकती है",
+    "description": "ऐसी चीज़ को rescue करने से बचें जो कॉन्स्टेंट नहीं है और `TypeError` का कारण बन सकती है। RuboCop का `Lint/RescueType` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-return-in-void-context": {
+    "source": "248007b2dc3a6985",
+    "name": "ऐसी जगह मान के साथ return खोजता है जहाँ मान अनदेखा होता है",
+    "description": "ऐसी जगह मान के साथ return खोजता है जहाँ मान अनदेखा होता है। RuboCop का `Lint/ReturnInVoidContext` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-safe-navigation-chain": {
+    "source": "b3a6b5bdf593e662",
+    "name": "सुरक्षित नेविगेशन ऑपरेटर के बाद सामान्य मेथड कॉल न जोड़ें",
+    "description": "सुरक्षित नेविगेशन ऑपरेटर के बाद सामान्य मेथड कॉल न जोड़ें। RuboCop का `Lint/SafeNavigationChain` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-safe-navigation-consistency": {
+    "source": "ad217e9e38b05967",
+    "name": "जाँचता है कि && या || वाली शर्त में एक ही ऑब्जेक्ट की सभी मेथड कॉल पर सुरक्षित नेविगेशन एक समान और उचित हो, न ज़्यादा, न कम",
+    "description": "जाँचता है कि `&&` या `||` वाली शर्त में एक ही ऑब्जेक्ट की सभी मेथड कॉल पर सुरक्षित नेविगेशन एक समान और उचित हो, न ज़्यादा, न कम। RuboCop का `Lint/SafeNavigationConsistency` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-safe-navigation-with-empty": {
+    "source": "a6103a8d1f5c592b",
+    "name": "शर्तों में foo&.empty? से बचें",
+    "description": "शर्तों में `foo&.empty?` से बचें। RuboCop का `Lint/SafeNavigationWithEmpty` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-script-permission": {
+    "source": "f48bf562219d44ab",
+    "name": "स्क्रिप्ट फ़ाइल को चलाने की अनुमति दें",
+    "description": "स्क्रिप्ट फ़ाइल को चलाने की अनुमति दें। RuboCop का `Lint/ScriptPermission` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-self-assignment": {
+    "source": "ef6ac00eed9305e0",
+    "name": "वेरिएबल को ख़ुद उसी का असाइनमेंट खोजता है",
+    "description": "वेरिएबल को ख़ुद उसी का असाइनमेंट खोजता है। RuboCop का `Lint/SelfAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-send-with-mixin-argument": {
+    "source": "9cb36a6dd2ebed97",
+    "name": "मॉड्यूल जोड़ने के लिए send का उपयोग खोजता है",
+    "description": "मॉड्यूल जोड़ने के लिए `send` का उपयोग खोजता है। RuboCop का `Lint/SendWithMixinArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-shadowed-argument": {
+    "source": "271d34020773ebd4",
+    "name": "आर्ग्युमेंट का उपयोग करने से पहले उन्हें नया मान देने से बचें",
+    "description": "आर्ग्युमेंट का उपयोग करने से पहले उन्हें नया मान देने से बचें। RuboCop का `Lint/ShadowedArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-shadowed-exception": {
+    "source": "89daad2e36bd0382",
+    "name": "विशिष्ट एक्सेप्शन से पहले ज़्यादा सामान्य एक्सेप्शन को rescue करने से बचें",
+    "description": "विशिष्ट एक्सेप्शन से पहले ज़्यादा सामान्य एक्सेप्शन को rescue करने से बचें। RuboCop का `Lint/ShadowedException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-shadowing-outer-local-variable": {
+    "source": "51a43f50763c8cdc",
+    "name": "ब्लॉक के आर्ग्युमेंट या लोकल वेरिएबल को बाहरी लोकल वेरिएबल वाला नाम न दें",
+    "description": "ब्लॉक के आर्ग्युमेंट या लोकल वेरिएबल को बाहरी लोकल वेरिएबल वाला नाम न दें। RuboCop का `Lint/ShadowingOuterLocalVariable` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-shared-mutable-default": {
+    "source": "29175f8caa2f784f",
+    "name": "Hash बनाते समय डिफ़ॉल्ट मान के रूप में दिए गए परिवर्तनीय लिटरल खोजता है",
+    "description": "Hash बनाते समय डिफ़ॉल्ट मान के रूप में दिए गए परिवर्तनीय लिटरल खोजता है। RuboCop का `Lint/SharedMutableDefault` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-struct-new-override": {
+    "source": "ec75b95e73e8a210",
+    "name": "Struct.new के ज़रिए Struct की अंतर्निहित मेथड को ओवरराइड करना रोकता है",
+    "description": "`Struct.new` के ज़रिए `Struct` की अंतर्निहित मेथड को ओवरराइड करना रोकता है। RuboCop का `Lint/StructNewOverride` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-suppressed-exception": {
+    "source": "ca9ea8d8765fced7",
+    "name": "एक्सेप्शन को न दबाएँ",
+    "description": "एक्सेप्शन को न दबाएँ। RuboCop का `Lint/SuppressedException` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-empty-rescue` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:lint-suppressed-exception-in-number-conversion": {
+    "source": "f4f5d0dc619ef12d",
+    "name": "ऐसी जगहें खोजता है जहाँ संख्या में बदलने से असंबंधित एक्सेप्शन अनजाने में दब सकते हैं",
+    "description": "ऐसी जगहें खोजता है जहाँ संख्या में बदलने से असंबंधित एक्सेप्शन अनजाने में दब सकते हैं। RuboCop का `Lint/SuppressedExceptionInNumberConversion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-symbol-conversion": {
+    "source": "64f1bb04aeb6436f",
+    "name": "सिंबल में अनावश्यक बदलाव खोजता है",
+    "description": "सिंबल में अनावश्यक बदलाव खोजता है। RuboCop का `Lint/SymbolConversion` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-to-enum-arguments": {
+    "source": "6fbcdc94e16088a0",
+    "name": "सुनिश्चित करता है कि मौजूदा मेथड के लिए कॉल किए गए to_enum/enum_for के आर्ग्युमेंट सही हों",
+    "description": "सुनिश्चित करता है कि मौजूदा मेथड के लिए कॉल किए गए `to_enum`/`enum_for` के आर्ग्युमेंट सही हों। RuboCop का `Lint/ToEnumArguments` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-to-json": {
+    "source": "060a3d33a47a681a",
+    "name": "सुनिश्चित करता है कि #to_json में एक वैकल्पिक आर्ग्युमेंट हो",
+    "description": "सुनिश्चित करता है कि #to_json में एक वैकल्पिक आर्ग्युमेंट हो। RuboCop का `Lint/ToJSON` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-top-level-return-with-argument": {
+    "source": "865b7a75beb88155",
+    "name": "सबसे ऊपरी स्तर पर आर्ग्युमेंट वाला return खोजता है",
+    "description": "सबसे ऊपरी स्तर पर आर्ग्युमेंट वाला return खोजता है। RuboCop का `Lint/TopLevelReturnWithArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-trailing-comma-in-attribute-declaration": {
+    "source": "f9397f263259efa3",
+    "name": "एट्रिब्यूट की घोषणा के अंत में लगे कॉमा खोजता है",
+    "description": "एट्रिब्यूट की घोषणा के अंत में लगे कॉमा खोजता है। RuboCop का `Lint/TrailingCommaInAttributeDeclaration` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-triple-quotes": {
+    "source": "c36231e7c758bef3",
+    "name": "बेकार तिहरे उद्धरण चिह्न खोजता है",
+    "description": "बेकार तिहरे उद्धरण चिह्न खोजता है। RuboCop का `Lint/TripleQuotes` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-underscore-prefixed-variable-name": {
+    "source": "4bf59d6f20247e70",
+    "name": "इस्तेमाल होने वाले वेरिएबल के नाम में _ उपसर्ग न लगाएँ",
+    "description": "इस्तेमाल होने वाले वेरिएबल के नाम में `_` उपसर्ग न लगाएँ। RuboCop का `Lint/UnderscorePrefixedVariableName` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unescaped-bracket-in-regexp": {
+    "source": "7cb5967af020340a",
+    "name": "रेगुलर एक्सप्रेशन में बिना एस्केप किया ] खोजता है",
+    "description": "रेगुलर एक्सप्रेशन में बिना एस्केप किया `]` खोजता है। RuboCop का `Lint/UnescapedBracketInRegexp` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unexpected-block-arity": {
+    "source": "2767a561fcd0aa42",
+    "name": "ऐसे ब्लॉक ढूँढता है जिनमें कॉल करने वाली मेथड की अपेक्षा से कम आर्ग्युमेंट हैं",
+    "description": "ऐसे ब्लॉक ढूँढता है जिनमें कॉल करने वाली मेथड की अपेक्षा से कम आर्ग्युमेंट हैं। RuboCop का `Lint/UnexpectedBlockArity` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unified-integer": {
+    "source": "e1003c4b7805c491",
+    "name": "Fixnum या Bignum की जगह Integer का उपयोग करें",
+    "description": "Fixnum या Bignum की जगह Integer का उपयोग करें। RuboCop का `Lint/UnifiedInteger` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unmodified-reduce-accumulator": {
+    "source": "ed21f3525bfe7f1d",
+    "name": "ऐसे reduce या inject ब्लॉक खोजता है जो हर चक्र में एक्युमुलेटर नहीं बदलते",
+    "description": "ऐसे `reduce` या `inject` ब्लॉक खोजता है जो हर चक्र में एक्युमुलेटर नहीं बदलते। RuboCop का `Lint/UnmodifiedReduceAccumulator` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unreachable-code": {
+    "source": "1ce9bc14ba79b447",
+    "name": "ऐसा कोड खोजता है जिस तक पहुँचा नहीं जा सकता",
+    "description": "ऐसा कोड खोजता है जिस तक पहुँचा नहीं जा सकता। RuboCop का `Lint/UnreachableCode` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unreachable-loop": {
+    "source": "0e5785a6b9907280",
+    "name": "ऐसे लूप खोजता है जो ज़्यादा से ज़्यादा एक बार चलते हैं",
+    "description": "ऐसे लूप खोजता है जो ज़्यादा से ज़्यादा एक बार चलते हैं। RuboCop का `Lint/UnreachableLoop` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unreachable-pattern-branch": {
+    "source": "718e02ccf44e9974",
+    "name": "सब कुछ स्वीकारने वाले पैटर्न के बाद की ऐसी in शाखाएँ खोजता है जिन तक पहुँचा नहीं जा सकता",
+    "description": "सब कुछ स्वीकारने वाले पैटर्न के बाद की ऐसी `in` शाखाएँ खोजता है जिन तक पहुँचा नहीं जा सकता। RuboCop का `Lint/UnreachablePatternBranch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unused-block-argument": {
+    "source": "1670862f5bb9fe58",
+    "name": "ब्लॉक के इस्तेमाल न हुए आर्ग्युमेंट खोजता है",
+    "description": "ब्लॉक के इस्तेमाल न हुए आर्ग्युमेंट खोजता है। RuboCop का `Lint/UnusedBlockArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-unused-method-argument": {
+    "source": "1af8ff0924186f63",
+    "name": "मेथड के इस्तेमाल न हुए आर्ग्युमेंट खोजता है",
+    "description": "मेथड के इस्तेमाल न हुए आर्ग्युमेंट खोजता है। RuboCop का `Lint/UnusedMethodArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-uri-escape-unescape": {
+    "source": "b176a9bc870582f9",
+    "name": "URI.escape मेथड पुरानी हो चुकी है और उसका उपयोग नहीं करना चाहिए",
+    "description": "`URI.escape` मेथड पुरानी हो चुकी है और उसका उपयोग नहीं करना चाहिए। ज़रूरत के अनुसार `CGI.escape`, `URI.encode_www_form` या `URI.encode_www_form_component` का उपयोग करें। `URI.unescape` मेथड भी पुरानी हो चुकी है और उसका उपयोग नहीं करना चाहिए। ज़रूरत के अनुसार `CGI.unescape`, `URI.decode_www_form` या `URI.decode_www_form_component` का उपयोग करें। RuboCop का `Lint/UriEscapeUnescape` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-uri-regexp": {
+    "source": "4d740c23396e249b",
+    "name": "URI.regexp की जगह URI::DEFAULT_PARSER.make_regexp का उपयोग करें",
+    "description": "`URI.regexp` की जगह `URI::DEFAULT_PARSER.make_regexp` का उपयोग करें। RuboCop का `Lint/UriRegexp` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-access-modifier": {
+    "source": "12872235f13d3243",
+    "name": "बेकार एक्सेस मॉडिफ़ायर खोजता है",
+    "description": "बेकार एक्सेस मॉडिफ़ायर खोजता है। RuboCop का `Lint/UselessAccessModifier` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-assignment": {
+    "source": "7b89a48e231e38c3",
+    "name": "लोकल वेरिएबल में बेकार असाइनमेंट खोजता है",
+    "description": "लोकल वेरिएबल में बेकार असाइनमेंट खोजता है। RuboCop का `Lint/UselessAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-constant-scoping": {
+    "source": "1615f62e5abb2924",
+    "name": "ऐसे कॉन्स्टेंट खोजता है जिनकी विज़िबिलिटी का कोई असर नहीं होता",
+    "description": "ऐसे कॉन्स्टेंट खोजता है जिनकी विज़िबिलिटी का कोई असर नहीं होता। RuboCop का `Lint/UselessConstantScoping` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-default-value-argument": {
+    "source": "40ac309a71580289",
+    "name": "डिफ़ॉल्ट मान और ब्लॉक दोनों के साथ fetch या Array.new का उपयोग खोजता है",
+    "description": "डिफ़ॉल्ट मान और ब्लॉक दोनों के साथ `fetch` या `Array.new` का उपयोग खोजता है। RuboCop का `Lint/UselessDefaultValueArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-defined": {
+    "source": "38d3b510823d03b8",
+    "name": "स्ट्रिंग और सिंबल के साथ defined? की कॉल खोजता है",
+    "description": "स्ट्रिंग और सिंबल के साथ `defined?` की कॉल खोजता है। ऐसी कॉल का परिणाम हमेशा सत्य होता है। RuboCop का `Lint/UselessDefined` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-else-without-rescue": {
+    "source": "06eb32b32fbab5a0",
+    "name": "rescue के बिना begin..end में बेकार else खोजता है",
+    "description": "`rescue` के बिना `begin..end` में बेकार `else` खोजता है। RuboCop का `Lint/UselessElseWithoutRescue` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-method-definition": {
+    "source": "b6eef8edea71d7a2",
+    "name": "बेकार मेथड परिभाषाएँ खोजता है",
+    "description": "बेकार मेथड परिभाषाएँ खोजता है। RuboCop का `Lint/UselessMethodDefinition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-numeric-operation": {
+    "source": "685c0455db25ee12",
+    "name": "बेकार संख्यात्मक संक्रियाएँ खोजता है",
+    "description": "बेकार संख्यात्मक संक्रियाएँ खोजता है। RuboCop का `Lint/UselessNumericOperation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-or": {
+    "source": "c46ec9c6055a3ce4",
+    "name": "बेकार OR एक्सप्रेशन खोजता है",
+    "description": "बेकार OR एक्सप्रेशन खोजता है। RuboCop का `Lint/UselessOr` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-rescue": {
+    "source": "f026fd78b726dea3",
+    "name": "बेकार rescue खोजता है",
+    "description": "बेकार `rescue` खोजता है। RuboCop का `Lint/UselessRescue` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-ruby2-keywords": {
+    "source": "c94a1a87c1311823",
+    "name": "ruby2_keywords का अनावश्यक उपयोग खोजता है",
+    "description": "`ruby2_keywords` का अनावश्यक उपयोग खोजता है। RuboCop का `Lint/UselessRuby2Keywords` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-setter-call": {
+    "source": "f82dd4eb0c489b5b",
+    "name": "लोकल वेरिएबल पर सेटर की बेकार कॉल खोजता है",
+    "description": "लोकल वेरिएबल पर सेटर की बेकार कॉल खोजता है। RuboCop का `Lint/UselessSetterCall` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-useless-times": {
+    "source": "598450f138df3c38",
+    "name": "Integer#times की बेकार कॉल खोजता है",
+    "description": "`Integer#times` की बेकार कॉल खोजता है। RuboCop का `Lint/UselessTimes` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:lint-void": {
+    "source": "cde0a783420ada9a",
+    "name": "ऐसी जगह इस्तेमाल हुए ऑपरेटर, लिटरल, lambda और proc खोजता है जहाँ मान अनदेखा होता है",
+    "description": "ऐसी जगह इस्तेमाल हुए ऑपरेटर, लिटरल, lambda और proc खोजता है जहाँ मान अनदेखा होता है। RuboCop का `Lint/Void` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:security-compound-hash": {
+    "source": "e228ec1857447912",
+    "name": "hash के ऐसे कार्यान्वयन खोजता है जो Array#hash को सौंपने के बजाय मानों को ख़ुद मिलाते हैं",
+    "description": "`hash` के ऐसे कार्यान्वयन खोजता है जो `Array#hash` को सौंपने के बजाय मानों को ख़ुद मिलाते हैं। RuboCop का `Security/CompoundHash` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:security-eval": {
+    "source": "9a0656f215d818af",
+    "name": "डायनैमिक आर्ग्युमेंट के साथ Kernel#eval और Binding#eval का उपयोग खोजता है",
+    "description": "डायनैमिक आर्ग्युमेंट के साथ `Kernel#eval` और `Binding#eval` का उपयोग खोजता है। RuboCop का `Security/Eval` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-eval` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:security-io-methods": {
+    "source": "ecc982295d1c9f94",
+    "name": "IO.read, IO.binread, IO.write, IO.binwrite, IO.foreach और IO.readlines का पहला आर्ग्युमेंट जाँचता है",
+    "description": "`IO.read`, `IO.binread`, `IO.write`, `IO.binwrite`, `IO.foreach` और `IO.readlines` का पहला आर्ग्युमेंट जाँचता है। RuboCop का `Security/IoMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:security-json-load": {
+    "source": "2b60268ac1cb13a4",
+    "name": "JSON.load की जगह JSON.parse का उपयोग करें, क्योंकि उससे सुरक्षा समस्याएँ हो सकती हैं",
+    "description": "`JSON.load` की जगह `JSON.parse` का उपयोग करें, क्योंकि उससे सुरक्षा समस्याएँ हो सकती हैं। RuboCop का `Security/JSONLoad` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:security-marshal-load": {
+    "source": "b9c5de84b55edad2",
+    "name": "Marshal.load या Marshal.restore से बचें, क्योंकि उनसे सुरक्षा समस्याएँ हो सकती हैं",
+    "description": "`Marshal.load` या `Marshal.restore` से बचें, क्योंकि उनसे सुरक्षा समस्याएँ हो सकती हैं। RuboCop का `Security/MarshalLoad` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-unsafe-deserialization` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:security-open": {
+    "source": "c290a0f49683e80d",
+    "name": "डायनैमिक डेटा के साथ Kernel#open और URI.open का उपयोग खोजता है",
+    "description": "डायनैमिक डेटा के साथ `Kernel#open` और `URI.open` का उपयोग खोजता है। RuboCop का `Security/Open` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।"
+  },
+  "rubocop:security-yaml-load": {
+    "source": "9467a5b352c1e5cb",
+    "name": "YAML.load की जगह YAML.safe_load का उपयोग करें, क्योंकि उससे सुरक्षा समस्याएँ हो सकती हैं",
+    "description": "`YAML.load` की जगह `YAML.safe_load` का उपयोग करें, क्योंकि उससे सुरक्षा समस्याएँ हो सकती हैं। RuboCop का `Security/YAMLLoad` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:no-unsafe-deserialization` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।"
+  },
+  "rubocop:rails-action-controller-flash-before-render": {
+    "source": "c226e47bfe1829a4",
+    "name": "render से पहले flash की जगह flash.now का उपयोग करें",
+    "description": "`render` से पहले `flash` की जगह `flash.now` का उपयोग करें। RuboCop का `Rails/ActionControllerFlashBeforeRender` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-action-controller-test-case": {
+    "source": "848bfef11e5014a0",
+    "name": "ActionController::TestCase की जगह ActionDispatch::IntegrationTest का उपयोग करें",
+    "description": "`ActionController::TestCase` की जगह `ActionDispatch::IntegrationTest` का उपयोग करें। RuboCop का `Rails/ActionControllerTestCase` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-action-filter": {
+    "source": "4649994b1367be8d",
+    "name": "एक्शन फ़िल्टर की मेथड का एक समान उपयोग अपेक्षित करता है",
+    "description": "एक्शन फ़िल्टर की मेथड का एक समान उपयोग अपेक्षित करता है। RuboCop का `Rails/ActionFilter` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-action-order": {
+    "source": "3325ee8897cacee1",
+    "name": "कंट्रोलर के एक्शन का एक समान क्रम अपेक्षित करता है",
+    "description": "कंट्रोलर के एक्शन का एक समान क्रम अपेक्षित करता है। RuboCop का `Rails/ActionOrder` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-active-record-aliases": {
+    "source": "82f8752f006f23a9",
+    "name": "Active Record के उपनामों से बचें: update_attributes की जगह update का उपयोग करें",
+    "description": "Active Record के उपनामों से बचें: `update_attributes` की जगह `update` का उपयोग करें। `update_attributes!` की जगह `update!` का उपयोग करें। RuboCop का `Rails/ActiveRecordAliases` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-active-record-callbacks-order": {
+    "source": "9fd9d61f2ac8502e",
+    "name": "कॉलबैक उसी क्रम में घोषित करें जिसमें वे चलेंगे",
+    "description": "कॉलबैक उसी क्रम में घोषित करें जिसमें वे चलेंगे। RuboCop का `Rails/ActiveRecordCallbacksOrder` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-active-record-override": {
+    "source": "e266c031cf0a0340",
+    "name": "कॉलबैक की जगह Active Record की मेथड को ओवरराइड करना खोजता है",
+    "description": "कॉलबैक की जगह Active Record की मेथड को ओवरराइड करना खोजता है। RuboCop का `Rails/ActiveRecordOverride` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-active-support-aliases": {
+    "source": "f72eee43afec1cef",
+    "name": "Ruby की मानक मेथड के ActiveSupport उपनामों से बचें: String#starts_with?, String#ends_with?, Array#append, Array#prepend",
+    "description": "Ruby की मानक मेथड के ActiveSupport उपनामों से बचें: `String#starts_with?`, `String#ends_with?`, `Array#append`, `Array#prepend`। RuboCop का `Rails/ActiveSupportAliases` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-active-support-on-load": {
+    "source": "10c56133fa726da9",
+    "name": "Rails फ़्रेमवर्क की क्लास बदलने के लिए ActiveSupport.on_load(...) का उपयोग करें",
+    "description": "Rails फ़्रेमवर्क की क्लास बदलने के लिए `ActiveSupport.on_load(...)` का उपयोग करें। RuboCop का `Rails/ActiveSupportOnLoad` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-add-column-index": {
+    "source": "c7cce08a321662bc",
+    "name": "Rails के माइग्रेशन index कुंजी का उपयोग नहीं करते, पर त्रुटि भी नहीं देते, इसलिए लगता है कि इंडेक्स मौजूद है",
+    "description": "Rails के माइग्रेशन `index` कुंजी का उपयोग नहीं करते, पर त्रुटि भी नहीं देते, इसलिए लगता है कि इंडेक्स मौजूद है। RuboCop का `Rails/AddColumnIndex` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-after-commit-override": {
+    "source": "a59f35fa69236232",
+    "name": "अपेक्षा करता है कि हर मॉडल में एक ही कॉलबैक नाम के साथ after_commit (और उसके उपनाम after_create_commit, after_update_commit और after_destroy_commit) की केवल एक कॉल हो",
+    "description": "अपेक्षा करता है कि हर मॉडल में एक ही कॉलबैक नाम के साथ `after_commit` (और उसके उपनाम `after_create_commit`, `after_update_commit` और `after_destroy_commit`) की केवल एक कॉल हो। RuboCop का `Rails/AfterCommitOverride` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-application-controller": {
+    "source": "68e73af6ac4992e6",
+    "name": "जाँचता है कि कंट्रोलर ApplicationController से इनहेरिट करें",
+    "description": "जाँचता है कि कंट्रोलर ApplicationController से इनहेरिट करें। RuboCop का `Rails/ApplicationController` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-application-job": {
+    "source": "e1562ec06415ec71",
+    "name": "जाँचता है कि जॉब ApplicationJob से इनहेरिट करें",
+    "description": "जाँचता है कि जॉब ApplicationJob से इनहेरिट करें। RuboCop का `Rails/ApplicationJob` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-application-mailer": {
+    "source": "8d446686bc5d3512",
+    "name": "जाँचता है कि मेलर ApplicationMailer से इनहेरिट करें",
+    "description": "जाँचता है कि मेलर ApplicationMailer से इनहेरिट करें। RuboCop का `Rails/ApplicationMailer` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-application-record": {
+    "source": "cc74c05c9be05f9b",
+    "name": "जाँचता है कि मॉडल ApplicationRecord से इनहेरिट करें",
+    "description": "जाँचता है कि मॉडल ApplicationRecord से इनहेरिट करें। RuboCop का `Rails/ApplicationRecord` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-arel-star": {
+    "source": "2ca8044f0c0b939d",
+    "name": "सभी कॉलम के लिए \"*\" की जगह Arel.star अपेक्षित करता है",
+    "description": "सभी कॉलम के लिए `\"*\"` की जगह `Arel.star` अपेक्षित करता है। RuboCop का `Rails/ArelStar` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-assert-not": {
+    "source": "db8dc3a3cf6cf566",
+    "name": "assert ! की जगह assert_not का उपयोग करें",
+    "description": "`assert !` की जगह `assert_not` का उपयोग करें। RuboCop का `Rails/AssertNot` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-attribute-default-block-value": {
+    "source": "f178a02e3908ddc8",
+    "name": "एट्रिब्यूट के विकल्प default के लिए मेथड कॉल ब्लॉक में दें",
+    "description": "एट्रिब्यूट के विकल्प `default` के लिए मेथड कॉल ब्लॉक में दें। RuboCop का `Rails/AttributeDefaultBlockValue` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-belongs-to": {
+    "source": "efcf9b862e2c2c4e",
+    "name": "belongs_to संबंधों के लिए required: false की जगह optional: true का उपयोग करें",
+    "description": "`belongs_to` संबंधों के लिए `required: false` की जगह `optional: true` का उपयोग करें। RuboCop का `Rails/BelongsTo` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-blank": {
+    "source": "093bed27e5fb19c8",
+    "name": "blank? का उपयोग अपेक्षित करता है",
+    "description": "`blank?` का उपयोग अपेक्षित करता है। RuboCop का `Rails/Blank` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-bulk-change-table": {
+    "source": "0e23566db832f659",
+    "name": "जाँचता है कि टेबल के बदलाव एक साथ किए जा सकते हैं या नहीं",
+    "description": "जाँचता है कि टेबल के बदलाव एक साथ किए जा सकते हैं या नहीं। RuboCop का `Rails/BulkChangeTable` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-compact-blank": {
+    "source": "0b095cf4fe8ec143",
+    "name": "जाँचता है कि compact_blank से संग्रह के ख़ाली मान हटाए जा सकते हैं या नहीं",
+    "description": "जाँचता है कि `compact_blank` से संग्रह के ख़ाली मान हटाए जा सकते हैं या नहीं। RuboCop का `Rails/CompactBlank` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-content-tag": {
+    "source": "a84ad5912b1c2976",
+    "name": "tag(:something) की जगह tag.something का उपयोग करें",
+    "description": "`tag(:something)` की जगह `tag.something` का उपयोग करें। RuboCop का `Rails/ContentTag` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-create-table-with-timestamps": {
+    "source": "6d22b5a215b5412b",
+    "name": "ऐसे माइग्रेशन खोजता है जो टाइमस्टैम्प के बिना टेबल बनाते हैं",
+    "description": "ऐसे माइग्रेशन खोजता है जो टाइमस्टैम्प के बिना टेबल बनाते हैं। RuboCop का `Rails/CreateTableWithTimestamps` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-dangerous-column-names": {
+    "source": "aefbc21d82c9bd94",
+    "name": "कॉलम के ख़तरनाक नामों से बचें",
+    "description": "कॉलम के ख़तरनाक नामों से बचें। RuboCop का `Rails/DangerousColumnNames` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-date": {
+    "source": "2cf44b1d66c3501b",
+    "name": "Date.today, Date.current जैसी तारीख़ वाली मेथड का सही उपयोग जाँचता है",
+    "description": "Date.today, Date.current जैसी तारीख़ वाली मेथड का सही उपयोग जाँचता है। RuboCop का `Rails/Date` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:rails-use-time-zone` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-default-scope": {
+    "source": "b737c29a6bf4bb62",
+    "name": "default_scope के उपयोग से बचें",
+    "description": "`default_scope` के उपयोग से बचें। RuboCop का `Rails/DefaultScope` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-delegate": {
+    "source": "e94205772dfb99c2",
+    "name": "डेलिगेशन के लिए delegate मेथड का उपयोग करें",
+    "description": "डेलिगेशन के लिए delegate मेथड का उपयोग करें। RuboCop का `Rails/Delegate` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-delegate-allow-blank": {
+    "source": "1ecf02cc34fb7f54",
+    "name": "delegate के विकल्प के रूप में allow_blank का उपयोग न करें",
+    "description": "delegate के विकल्प के रूप में allow_blank का उपयोग न करें। RuboCop का `Rails/DelegateAllowBlank` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-deprecated-active-model-errors-methods": {
+    "source": "5158ab7eecae733a",
+    "name": "ActiveModel के त्रुटि हैश को सीधे बदलने से बचें",
+    "description": "ActiveModel के त्रुटि हैश को सीधे बदलने से बचें। RuboCop का `Rails/DeprecatedActiveModelErrorsMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-dot-separated-keys": {
+    "source": "f2c93d8cb2f1a495",
+    "name": "I18n की अनुवाद मेथड में :scope विकल्प की जगह बिंदु से अलग की गई कुंजियाँ अपेक्षित करता है",
+    "description": "`I18n` की अनुवाद मेथड में `:scope` विकल्प की जगह बिंदु से अलग की गई कुंजियाँ अपेक्षित करता है। RuboCop का `Rails/DotSeparatedKeys` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-duplicate-association": {
+    "source": "c3e872241ecb60b7",
+    "name": "मॉडल में एसोसिएशन न दोहराएँ",
+    "description": "मॉडल में एसोसिएशन न दोहराएँ। RuboCop का `Rails/DuplicateAssociation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-duplicate-scope": {
+    "source": "ec3a0e7744be0652",
+    "name": "कई स्कोप में एक ही एक्सप्रेशन है",
+    "description": "कई स्कोप में एक ही एक्सप्रेशन है। RuboCop का `Rails/DuplicateScope` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-duration-arithmetic": {
+    "source": "9ddbc8f32f138399",
+    "name": "Time.current के साथ गणितीय ऑपरेंड के रूप में अवधि का उपयोग न करें",
+    "description": "`Time.current` के साथ गणितीय ऑपरेंड के रूप में अवधि का उपयोग न करें। RuboCop का `Rails/DurationArithmetic` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-dynamic-find-by": {
+    "source": "f38717d83479a29b",
+    "name": "डायनैमिक find_by_* की जगह find_by का उपयोग करें",
+    "description": "डायनैमिक `find_by_*` की जगह `find_by` का उपयोग करें। RuboCop का `Rails/DynamicFindBy` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-eager-evaluation-log-message": {
+    "source": "e5330710bd2b4285",
+    "name": "जाँचता है कि इंटरपोलेट की गई स्ट्रिंग Rails.logger.debug को ब्लॉक में दी जाएँ",
+    "description": "जाँचता है कि इंटरपोलेट की गई स्ट्रिंग `Rails.logger.debug` को ब्लॉक में दी जाएँ। RuboCop का `Rails/EagerEvaluationLogMessage` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-enum-hash": {
+    "source": "dafa099fc079150b",
+    "name": "enum परिभाषित करते समय ऐरे सिंटैक्स की जगह हैश सिंटैक्स का उपयोग करें",
+    "description": "enum परिभाषित करते समय ऐरे सिंटैक्स की जगह हैश सिंटैक्स का उपयोग करें। RuboCop का `Rails/EnumHash` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-enum-syntax": {
+    "source": "94d9d87ab82ce726",
+    "name": "enum परिभाषित करते समय कीवर्ड आर्ग्युमेंट की जगह क्रम वाले आर्ग्युमेंट का उपयोग करें",
+    "description": "enum परिभाषित करते समय कीवर्ड आर्ग्युमेंट की जगह क्रम वाले आर्ग्युमेंट का उपयोग करें। RuboCop का `Rails/EnumSyntax` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-enum-uniqueness": {
+    "source": "52c22960490b877d",
+    "name": "हैश सिंटैक्स वाली enum घोषणा में दोहराए गए पूर्णांकों से बचें",
+    "description": "हैश सिंटैक्स वाली `enum` घोषणा में दोहराए गए पूर्णांकों से बचें। RuboCop का `Rails/EnumUniqueness` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-env": {
+    "source": "02a0f5e539c85b66",
+    "name": "Rails.env की जगह फ़ीचर फ़्लैग या कॉन्फ़िगरेशन का उपयोग करें",
+    "description": "`Rails.env` की जगह फ़ीचर फ़्लैग या कॉन्फ़िगरेशन का उपयोग करें। RuboCop का `Rails/Env` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-env-local": {
+    "source": "b8ababa69a31b364",
+    "name": "Rails.env.development? || Rails.env.test? की जगह Rails.env.local? का उपयोग करें",
+    "description": "`Rails.env.development? || Rails.env.test?` की जगह `Rails.env.local?` का उपयोग करें। RuboCop का `Rails/EnvLocal` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-environment-comparison": {
+    "source": "d2499d5dbf0355bb",
+    "name": "Rails.env == 'production' की जगह Rails.env.production? का उपयोग करें",
+    "description": "`Rails.env == 'production'` की जगह `Rails.env.production?` का उपयोग करें। RuboCop का `Rails/EnvironmentComparison` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-environment-variable-access": {
+    "source": "554bf6c40329345a",
+    "name": "आरंभ होने के बाद ENV का सीधा उपयोग न करें",
+    "description": "आरंभ होने के बाद `ENV` का सीधा उपयोग न करें। RuboCop का `Rails/EnvironmentVariableAccess` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-exit": {
+    "source": "d2bb23fcc8ec8ccc",
+    "name": "Rake फ़ाइलों के बाहर एप्लिकेशन या लाइब्रेरी के कोड में exit की जगह fail, break, return आदि का उपयोग करें, ताकि यूनिट टेस्ट के दौरान या प्रोडक्शन में प्रोग्राम बंद न हो",
+    "description": "Rake फ़ाइलों के बाहर एप्लिकेशन या लाइब्रेरी के कोड में `exit` की जगह `fail`, `break`, `return` आदि का उपयोग करें, ताकि यूनिट टेस्ट के दौरान या प्रोडक्शन में प्रोग्राम बंद न हो। RuboCop का `Rails/Exit` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-expanded-date-range": {
+    "source": "e9e8d863edc92b88",
+    "name": "विस्तार से लिखी गई तारीख़ों की रेंज खोजता है",
+    "description": "विस्तार से लिखी गई तारीख़ों की रेंज खोजता है। RuboCop का `Rails/ExpandedDateRange` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-file-path": {
+    "source": "0fef25e2c4d07a07",
+    "name": "फ़ाइल पाथ जोड़ने के लिए Rails.root.join का उपयोग करें",
+    "description": "फ़ाइल पाथ जोड़ने के लिए `Rails.root.join` का उपयोग करें। RuboCop का `Rails/FilePath` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-find-by": {
+    "source": "3dac83235ca298e7",
+    "name": "where.first की जगह find_by का उपयोग करें",
+    "description": "where.first की जगह find_by का उपयोग करें। RuboCop का `Rails/FindBy` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-find-by-id": {
+    "source": "076f6bdb74dd50be",
+    "name": "प्राइमरी की से कोई एक रिकॉर्ड लाना हो जिसके मिलने की अपेक्षा हो, तो where.take!, find_by! और find_by_id! की जगह find का उपयोग करें",
+    "description": "प्राइमरी की से कोई एक रिकॉर्ड लाना हो जिसके मिलने की अपेक्षा हो, तो `where.take!`, `find_by!` और `find_by_id!` की जगह `find` का उपयोग करें। RuboCop का `Rails/FindById` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-find-by-or-assignment-memoization": {
+    "source": "4460bca3db8352db",
+    "name": "find_by के परिणामों को ||= से मेमोइज़ करने से बचें",
+    "description": "`find_by` के परिणामों को `||=` से मेमोइज़ करने से बचें। RuboCop का `Rails/FindByOrAssignmentMemoization` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-find-each": {
+    "source": "d8fa6f839a97fb61",
+    "name": "all.each की जगह all.find_each का उपयोग करें",
+    "description": "all.each की जगह all.find_each का उपयोग करें। RuboCop का `Rails/FindEach` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-freeze-time": {
+    "source": "2fa2f14110047a14",
+    "name": "मौजूदा समय वाले आर्ग्युमेंट के साथ travel_to की जगह freeze_time का उपयोग करें",
+    "description": "मौजूदा समय वाले आर्ग्युमेंट के साथ `travel_to` की जगह `freeze_time` का उपयोग करें। RuboCop का `Rails/FreezeTime` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-has-and-belongs-to-many": {
+    "source": "9dc4730a28506083",
+    "name": "has_and_belongs_to_many की जगह has_many :through का उपयोग करें",
+    "description": "has_and_belongs_to_many की जगह has_many :through का उपयोग करें। RuboCop का `Rails/HasAndBelongsToMany` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-has-many-or-has-one-dependent": {
+    "source": "8ccb7577f64c7de5",
+    "name": "has_many और has_one एसोसिएशन में dependent विकल्प तय करें",
+    "description": "has_many और has_one एसोसिएशन में dependent विकल्प तय करें। RuboCop का `Rails/HasManyOrHasOneDependent` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-helper-instance-variable": {
+    "source": "5841ed2fff7ecd36",
+    "name": "हेल्पर में इंस्टेंस वेरिएबल का उपयोग न करें",
+    "description": "हेल्पर में इंस्टेंस वेरिएबल का उपयोग न करें। RuboCop का `Rails/HelperInstanceVariable` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-http-positional-arguments": {
+    "source": "bd1adebf8e6f6fa0",
+    "name": "http मेथड की कॉल में क्रम वाले आर्ग्युमेंट की जगह कीवर्ड आर्ग्युमेंट का उपयोग करें",
+    "description": "http मेथड की कॉल में क्रम वाले आर्ग्युमेंट की जगह कीवर्ड आर्ग्युमेंट का उपयोग करें। RuboCop का `Rails/HttpPositionalArguments` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-http-status": {
+    "source": "f1f93174fff77247",
+    "name": "HTTP स्टेटस को एक समान रूप से सिंबल या संख्या से बताना अपेक्षित करता है",
+    "description": "HTTP स्टेटस को एक समान रूप से सिंबल या संख्या से बताना अपेक्षित करता है। RuboCop का `Rails/HttpStatus` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-http-status-name-consistency": {
+    "source": "87c2d0fe96ee03c3",
+    "name": "HTTP स्टेटस के मौजूदा नामों का एक समान उपयोग अपेक्षित करता है",
+    "description": "HTTP स्टेटस के मौजूदा नामों का एक समान उपयोग अपेक्षित करता है। RuboCop का `Rails/HttpStatusNameConsistency` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-i18n-lazy-lookup": {
+    "source": "692954b4507f8a83",
+    "name": "ऐसी जगहें खोजता है जहाँ I18n की संक्षिप्त खोज का उपयोग हो सकता है",
+    "description": "ऐसी जगहें खोजता है जहाँ I18n की संक्षिप्त खोज का उपयोग हो सकता है। RuboCop का `Rails/I18nLazyLookup` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-i18n-locale-assignment": {
+    "source": "cc34da19ef913bb5",
+    "name": "I18n.locale का मान ख़ुद बदलने की जगह I18n.with_locale का उपयोग करें",
+    "description": "`I18n.locale` का मान ख़ुद बदलने की जगह `I18n.with_locale` का उपयोग करें। RuboCop का `Rails/I18nLocaleAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-i18n-locale-texts": {
+    "source": "087965d99b5e416d",
+    "name": "किसी एक भाषा की स्ट्रिंग की जगह I18n और लोकेल फ़ाइलें अपेक्षित करता है",
+    "description": "किसी एक भाषा की स्ट्रिंग की जगह I18n और लोकेल फ़ाइलें अपेक्षित करता है। RuboCop का `Rails/I18nLocaleTexts` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-ignored-columns-assignment": {
+    "source": "9fa2d3b1ef6e4ea6",
+    "name": "ignored_columns के ऐसे असाइनमेंट ढूँढता है जो पिछले असाइनमेंट को मिटा देते हैं",
+    "description": "`ignored_columns` के ऐसे असाइनमेंट ढूँढता है जो पिछले असाइनमेंट को मिटा देते हैं। RuboCop का `Rails/IgnoredColumnsAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-ignored-skip-action-filter-option": {
+    "source": "e5a333bf0cae8233",
+    "name": "जाँचता है कि skip_* एक्शन फ़िल्टर में if और only (या except) विकल्प साथ-साथ इस्तेमाल न हों",
+    "description": "जाँचता है कि `skip_*` एक्शन फ़िल्टर में `if` और `only` (या `except`) विकल्प साथ-साथ इस्तेमाल न हों। RuboCop का `Rails/IgnoredSkipActionFilterOption` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-index-by": {
+    "source": "59ebdf13db233885",
+    "name": "each_with_object, to_h या map की जगह index_by का उपयोग करें",
+    "description": "`each_with_object`, `to_h` या `map` की जगह `index_by` का उपयोग करें। RuboCop का `Rails/IndexBy` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-index-with": {
+    "source": "4076748c4fd00025",
+    "name": "each_with_object, to_h या map की जगह index_with का उपयोग करें",
+    "description": "`each_with_object`, `to_h` या `map` की जगह `index_with` का उपयोग करें। RuboCop का `Rails/IndexWith` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-inquiry": {
+    "source": "e169917f3e372e1a",
+    "name": "Active Support के Array#inquiry और String#inquiry की जगह Ruby के तुलना ऑपरेटर का उपयोग करें",
+    "description": "Active Support के `Array#inquiry` और `String#inquiry` की जगह Ruby के तुलना ऑपरेटर का उपयोग करें। RuboCop का `Rails/Inquiry` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-inverse-of": {
+    "source": "2631b3b81aff68b1",
+    "name": "ऐसे एसोसिएशन खोजता है जिनका विपरीत अपने-आप तय नहीं हो सकता",
+    "description": "ऐसे एसोसिएशन खोजता है जिनका विपरीत अपने-आप तय नहीं हो सकता। RuboCop का `Rails/InverseOf` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-lexically-scoped-action-filter": {
+    "source": "02cbdd3668343b52",
+    "name": "जाँचता है कि फ़िल्टर के only या except विकल्प में बताई गई मेथड क्लास में परिभाषित हों",
+    "description": "जाँचता है कि फ़िल्टर के `only` या `except` विकल्प में बताई गई मेथड क्लास में परिभाषित हों। RuboCop का `Rails/LexicallyScopedActionFilter` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-link-to-blank": {
+    "source": "419db16ceeb32d48",
+    "name": "जाँचता है कि target: \"_blank\" वाले link_to को rel: \"noopener\" विकल्प दिया गया हो",
+    "description": "जाँचता है कि `target: \"_blank\"` वाले `link_to` को `rel: \"noopener\"` विकल्प दिया गया हो। RuboCop का `Rails/LinkToBlank` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-mailer-name": {
+    "source": "6885b94ccefbdf92",
+    "name": "मेलर का नाम Mailer पर समाप्त होना चाहिए",
+    "description": "मेलर का नाम `Mailer` पर समाप्त होना चाहिए। RuboCop का `Rails/MailerName` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-match-route": {
+    "source": "555f661e8ae864fa",
+    "name": "रूट परिभाषित करने के लिए match का उपयोग न करें, जब तक कि :via विकल्प से [:get, :post, :patch, :put, :delete] में से कई तरह के अनुरोध एक ही एक्शन तक न पहुँचाने हों",
+    "description": "रूट परिभाषित करने के लिए `match` का उपयोग न करें, जब तक कि `:via` विकल्प से [:get, :post, :patch, :put, :delete] में से कई तरह के अनुरोध एक ही एक्शन तक न पहुँचाने हों। RuboCop का `Rails/MatchRoute` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-migration-class-name": {
+    "source": "cd1abcfe89533723",
+    "name": "माइग्रेशन की क्लास का नाम उसकी फ़ाइल के नाम से मेल खाना चाहिए",
+    "description": "माइग्रेशन की क्लास का नाम उसकी फ़ाइल के नाम से मेल खाना चाहिए। RuboCop का `Rails/MigrationClassName` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-multiple-route-paths": {
+    "source": "7a0f467cd65b6db8",
+    "name": "कई पाथ वाले रूट खोजता है, जो अप्रचलित हैं और Rails 8.1 में हटा दिए जाएँगे",
+    "description": "कई पाथ वाले रूट खोजता है, जो अप्रचलित हैं और Rails 8.1 में हटा दिए जाएँगे। RuboCop का `Rails/MultipleRoutePaths` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-negate-include": {
+    "source": "ddde883a095d867f",
+    "name": "!collection.include?(obj) की जगह collection.exclude?(obj) का उपयोग करें",
+    "description": "`!collection.include?(obj)` की जगह `collection.exclude?(obj)` का उपयोग करें। RuboCop का `Rails/NegateInclude` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-not-null-column": {
+    "source": "851a5ab351d4d735",
+    "name": "मौजूदा टेबल में बिना डिफ़ॉल्ट मान वाला NOT NULL कॉलम न जोड़ें",
+    "description": "मौजूदा टेबल में बिना डिफ़ॉल्ट मान वाला NOT NULL कॉलम न जोड़ें। RuboCop का `Rails/NotNullColumn` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-order-arguments": {
+    "source": "5a6563bf0ad9c414",
+    "name": "order मेथड में स्ट्रिंग की जगह सिंबल आर्ग्युमेंट का उपयोग करें",
+    "description": "`order` मेथड में स्ट्रिंग की जगह सिंबल आर्ग्युमेंट का उपयोग करें। RuboCop का `Rails/OrderArguments` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-order-by-id": {
+    "source": "ab2ba34d88bb6a92",
+    "name": "क्रम के लिए id कॉलम का उपयोग न करें",
+    "description": "क्रम के लिए `id` कॉलम का उपयोग न करें। समय के क्रम के लिए टाइमस्टैम्प कॉलम का उपयोग करें। RuboCop का `Rails/OrderById` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-output": {
+    "source": "c243008623e6e4f0",
+    "name": "puts, print आदि की कॉल खोजता है",
+    "description": "puts, print आदि की कॉल खोजता है। RuboCop का `Rails/Output` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-output-safety": {
+    "source": "6e6e01dc7d5453b7",
+    "name": "html_safe या raw का उपयोग सुरक्षा जोखिम हो सकता है",
+    "description": "`html_safe` या `raw` का उपयोग सुरक्षा जोखिम हो सकता है। RuboCop का `Rails/OutputSafety` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:rails-no-unescaped-output` से मिलता-जुलता है, जो ERB टेम्पलेट भी पढ़ता है, इसलिए यह डिफ़ॉल्ट रूप से बंद है।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-pick": {
+    "source": "e5ed01961b56fd93",
+    "name": "pluck(...).first की जगह pick का उपयोग करें",
+    "description": "`pluck(...).first` की जगह `pick` का उपयोग करें। RuboCop का `Rails/Pick` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-pluck": {
+    "source": "8827c82e56f5ebb6",
+    "name": "map { ..",
+    "description": "`map { ... }` की जगह `pluck` का उपयोग करें। RuboCop का `Rails/Pluck` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-pluck-id": {
+    "source": "ccb345a168aa59c0",
+    "name": "pluck(:id) या pluck(primary_key) की जगह ids का उपयोग करें",
+    "description": "`pluck(:id)` या `pluck(primary_key)` की जगह `ids` का उपयोग करें। RuboCop का `Rails/PluckId` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-pluck-in-where": {
+    "source": "1c7949bb7e2da4cd",
+    "name": "where क्वेरी मेथड में pluck की जगह select का उपयोग करें",
+    "description": "`where` क्वेरी मेथड में `pluck` की जगह `select` का उपयोग करें। RuboCop का `Rails/PluckInWhere` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-pluralization-grammar": {
+    "source": "84663f1298f0d722",
+    "name": "3.day.ago जैसी मेथड में ग़लत व्याकरण खोजता है",
+    "description": "`3.day.ago` जैसी मेथड में ग़लत व्याकरण खोजता है। RuboCop का `Rails/PluralizationGrammar` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-presence": {
+    "source": "4ac4ef799e4feb27",
+    "name": "ऐसा कोड खोजता है जिसे Active Support के Object#presence से ज़्यादा आसानी से लिखा जा सकता है",
+    "description": "ऐसा कोड खोजता है जिसे Active Support के `Object#presence` से ज़्यादा आसानी से लिखा जा सकता है। RuboCop का `Rails/Presence` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-present": {
+    "source": "805f807142e34987",
+    "name": "present? का उपयोग अपेक्षित करता है",
+    "description": "`present?` का उपयोग अपेक्षित करता है। RuboCop का `Rails/Present` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-rake-environment": {
+    "source": "1194f2b4986bcf2a",
+    "name": "सभी Rake टास्क की निर्भरता में :environment शामिल करें",
+    "description": "सभी Rake टास्क की निर्भरता में `:environment` शामिल करें। RuboCop का `Rails/RakeEnvironment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-read-write-attribute": {
+    "source": "0bcb085b17dc95a2",
+    "name": "read_attribute(:attr) और write_attribute(:attr, val) खोजता है",
+    "description": "read_attribute(:attr) और write_attribute(:attr, val) खोजता है। RuboCop का `Rails/ReadWriteAttribute` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redirect-back-or-to": {
+    "source": "d0b575057e832479",
+    "name": "fallback_location विकल्प वाले redirect_back की जगह redirect_back_or_to का उपयोग करें",
+    "description": "`fallback_location` विकल्प वाले `redirect_back` की जगह `redirect_back_or_to` का उपयोग करें। RuboCop का `Rails/RedirectBackOrTo` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-active-record-all-method": {
+    "source": "ab84f1310c30b8a3",
+    "name": "Active Record की क्वेरी मेथड के रिसीवर के रूप में अनावश्यक all खोजता है",
+    "description": "Active Record की क्वेरी मेथड के रिसीवर के रूप में अनावश्यक `all` खोजता है। RuboCop का `Rails/RedundantActiveRecordAllMethod` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-allow-nil": {
+    "source": "c8bfc541f26a8880",
+    "name": "मॉडल के वैलिडेशन में allow_blank के कुछ मान होने पर allow_nil का अनावश्यक उपयोग खोजता है",
+    "description": "मॉडल के वैलिडेशन में `allow_blank` के कुछ मान होने पर `allow_nil` का अनावश्यक उपयोग खोजता है। RuboCop का `Rails/RedundantAllowNil` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-foreign-key": {
+    "source": "ae9ce9f2a9d38209",
+    "name": "ऐसे एसोसिएशन खोजता है जिनमें :foreign_key विकल्प अनावश्यक है",
+    "description": "ऐसे एसोसिएशन खोजता है जिनमें `:foreign_key` विकल्प अनावश्यक है। RuboCop का `Rails/RedundantForeignKey` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-presence-validation-on-belongs-to": {
+    "source": "0ed2c72d05e3424d",
+    "name": "belongs_to एसोसिएशन पर अनावश्यक उपस्थिति वैलिडेशन खोजता है",
+    "description": "belongs_to एसोसिएशन पर अनावश्यक उपस्थिति वैलिडेशन खोजता है। RuboCop का `Rails/RedundantPresenceValidationOnBelongsTo` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-receiver-in-with-options": {
+    "source": "c8db8df955e82140",
+    "name": "with_options में अनावश्यक रिसीवर खोजता है",
+    "description": "`with_options` में अनावश्यक रिसीवर खोजता है। RuboCop का `Rails/RedundantReceiverInWithOptions` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-redundant-travel-back": {
+    "source": "76f8541cd9a87062",
+    "name": "travel_back की अनावश्यक कॉल खोजता है",
+    "description": "`travel_back` की अनावश्यक कॉल खोजता है। RuboCop का `Rails/RedundantTravelBack` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-reflection-class-name": {
+    "source": "92316b92bfad85a8",
+    "name": "एसोसिएशन की परिभाषा में class_name विकल्प का मान स्ट्रिंग रखें",
+    "description": "एसोसिएशन की परिभाषा में `class_name` विकल्प का मान स्ट्रिंग रखें। RuboCop का `Rails/ReflectionClassName` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-refute-methods": {
+    "source": "45379c82049cf412",
+    "name": "refute मेथड की जगह assert_not मेथड का उपयोग करें",
+    "description": "`refute` मेथड की जगह `assert_not` मेथड का उपयोग करें। RuboCop का `Rails/RefuteMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-relative-date-constant": {
+    "source": "a947215fab9d854e",
+    "name": "कॉन्स्टेंट को सापेक्ष तारीख़ न दें",
+    "description": "कॉन्स्टेंट को सापेक्ष तारीख़ न दें। RuboCop का `Rails/RelativeDateConstant` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-render-inline": {
+    "source": "377e3b53507b2841",
+    "name": "इनलाइन रेंडरिंग की जगह टेम्पलेट का उपयोग करें",
+    "description": "इनलाइन रेंडरिंग की जगह टेम्पलेट का उपयोग करें। RuboCop का `Rails/RenderInline` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-render-plain-text": {
+    "source": "754504ba48b38fd1",
+    "name": "render text: की जगह render plain: का उपयोग करें",
+    "description": "`render text:` की जगह `render plain:` का उपयोग करें। RuboCop का `Rails/RenderPlainText` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-request-referer": {
+    "source": "ef458456b3d3f15e",
+    "name": "request.referer के लिए एक समान सिंटैक्स का उपयोग करें",
+    "description": "request.referer के लिए एक समान सिंटैक्स का उपयोग करें। RuboCop का `Rails/RequestReferer` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-require-dependency": {
+    "source": "15068b5cde72e77f",
+    "name": "Zeitwerk मोड में require_dependency का उपयोग न करें",
+    "description": "Zeitwerk मोड में `require_dependency` का उपयोग न करें। `require_dependency` क्लासिक मोड में अपने-आप लोड करने के लिए है। RuboCop का `Rails/RequireDependency` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-response-parsed-body": {
+    "source": "666cb447eb99d68e",
+    "name": "response.body को ख़ुद पार्स करने की जगह response.parsed_body का उपयोग करें",
+    "description": "`response.body` को ख़ुद पार्स करने की जगह `response.parsed_body` का उपयोग करें। RuboCop का `Rails/ResponseParsedBody` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-reversible-migration": {
+    "source": "c34d58fe1a7758b3",
+    "name": "जाँचता है कि माइग्रेशन की change मेथड उलटी जा सकती है या नहीं",
+    "description": "जाँचता है कि माइग्रेशन की change मेथड उलटी जा सकती है या नहीं। RuboCop का `Rails/ReversibleMigration` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-reversible-migration-method-definition": {
+    "source": "b2e6038622d1e407",
+    "name": "जाँचता है कि माइग्रेशन में change मेथड हो, या up और down दोनों मेथड हों",
+    "description": "जाँचता है कि माइग्रेशन में `change` मेथड हो, या `up` और `down` दोनों मेथड हों। RuboCop का `Rails/ReversibleMigrationMethodDefinition` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-root-join-chain": {
+    "source": "4bc602cf5c3b738b",
+    "name": "Rails.root या Rails.public_path पर शृंखला बनाने की जगह एक ही #join का उपयोग करें",
+    "description": "`Rails.root` या `Rails.public_path` पर शृंखला बनाने की जगह एक ही `#join` का उपयोग करें। RuboCop का `Rails/RootJoinChain` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-root-pathname-methods": {
+    "source": "0049f907d5897f2e",
+    "name": "Rails.root को File में देने की जगह उसकी IO मेथड का उपयोग करें",
+    "description": "`Rails.root` को `File` में देने की जगह उसकी IO मेथड का उपयोग करें। RuboCop का `Rails/RootPathnameMethods` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-root-public-path": {
+    "source": "fbef64f37dc1eace",
+    "name": "'public' के साथ Rails.root की जगह Rails.public_path का उपयोग करें",
+    "description": "`'public'` के साथ `Rails.root` की जगह `Rails.public_path` का उपयोग करें। RuboCop का `Rails/RootPublicPath` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-safe-navigation": {
+    "source": "7c471b87f68dbf57",
+    "name": "try! की जगह Ruby के सुरक्षित नेविगेशन ऑपरेटर (&.) का उपयोग करें",
+    "description": "`try!` की जगह Ruby के सुरक्षित नेविगेशन ऑपरेटर (`&.`) का उपयोग करें। RuboCop का `Rails/SafeNavigation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-safe-navigation-with-blank": {
+    "source": "7817410edc82b38a",
+    "name": "शर्तों में foo&.blank? से बचें",
+    "description": "शर्तों में `foo&.blank?` से बचें। RuboCop का `Rails/SafeNavigationWithBlank` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-save-bang": {
+    "source": "00561e6c5ee30a2b",
+    "name": "ऐसे संभावित मामले खोजता है जहाँ Active Record की save! या मिलती-जुलती मेथड का उपयोग होना चाहिए",
+    "description": "ऐसे संभावित मामले खोजता है जहाँ Active Record की save! या मिलती-जुलती मेथड का उपयोग होना चाहिए। RuboCop का `Rails/SaveBang` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-schema-comment": {
+    "source": "367cf553ff4923bf",
+    "name": "माइग्रेशन से डेटाबेस में नई टेबल या कॉलम जोड़ते समय comment विकल्प अपेक्षित करता है",
+    "description": "माइग्रेशन से डेटाबेस में नई टेबल या कॉलम जोड़ते समय `comment` विकल्प अपेक्षित करता है। RuboCop का `Rails/SchemaComment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-scope-args": {
+    "source": "1ef64595b77eb27d",
+    "name": "ActiveRecord स्कोप के आर्ग्युमेंट जाँचता है",
+    "description": "ActiveRecord स्कोप के आर्ग्युमेंट जाँचता है। RuboCop का `Rails/ScopeArgs` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-select-map": {
+    "source": "3ae4ba156f5bc617",
+    "name": "map(&:column_name) के साथ select(:column_name) का उपयोग खोजता है",
+    "description": "`map(&:column_name)` के साथ `select(:column_name)` का उपयोग खोजता है। RuboCop का `Rails/SelectMap` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-short-i18n": {
+    "source": "0c2eb84b44c11581",
+    "name": "I18n मेथड के छोटे रूप का उपयोग करें: translate की जगह t और localize की जगह l",
+    "description": "I18n मेथड के छोटे रूप का उपयोग करें: `translate` की जगह `t` और `localize` की जगह `l`। RuboCop का `Rails/ShortI18n` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-skips-model-validations": {
+    "source": "5615fba45361523f",
+    "name": "मॉडल के वैलिडेशन छोड़ने वाली मेथड का उपयोग सावधानी से करें",
+    "description": "मॉडल के वैलिडेशन छोड़ने वाली मेथड का उपयोग सावधानी से करें। RuboCop का `Rails/SkipsModelValidations` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:rails-no-skipped-validations` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-squished-sql-heredocs": {
+    "source": "2cea29f33cd482ac",
+    "name": "जाँचता है कि SQL वाले heredoc में .squish का उपयोग हो",
+    "description": "जाँचता है कि SQL वाले heredoc में `.squish` का उपयोग हो। RuboCop का `Rails/SquishedSQLHeredocs` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-strip-heredoc": {
+    "source": "b6d64823a8844bfc",
+    "name": "strip_heredoc की जगह लहरदार heredoc अपेक्षित करता है",
+    "description": "`strip_heredoc` की जगह लहरदार heredoc अपेक्षित करता है। RuboCop का `Rails/StripHeredoc` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-strong-parameters-expect": {
+    "source": "50bd3c06132598bd",
+    "name": "पैरामीटर को सुरक्षित रूप से संभालने की मेथड के रूप में ActionController::Parameters#expect अपेक्षित करता है",
+    "description": "पैरामीटर को सुरक्षित रूप से संभालने की मेथड के रूप में `ActionController::Parameters#expect` अपेक्षित करता है। RuboCop का `Rails/StrongParametersExpect` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-table-name-assignment": {
+    "source": "ef078a3098d84fc3",
+    "name": "self.table_name = का उपयोग न करें",
+    "description": "`self.table_name =` का उपयोग न करें। Inflections या `table_name_prefix` का उपयोग करें। RuboCop का `Rails/TableNameAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-three-state-boolean-column": {
+    "source": "5d54edac47277840",
+    "name": "बूलियन कॉलम में डिफ़ॉल्ट मान और NOT NULL कंस्ट्रेंट जोड़ें",
+    "description": "बूलियन कॉलम में डिफ़ॉल्ट मान और `NOT NULL` कंस्ट्रेंट जोड़ें। RuboCop का `Rails/ThreeStateBooleanColumn` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-time-zone": {
+    "source": "9a6ee924c75577fa",
+    "name": "समय क्षेत्र वाली मेथड का सही उपयोग जाँचता है",
+    "description": "समय क्षेत्र वाली मेथड का सही उपयोग जाँचता है। RuboCop का `Rails/TimeZone` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं। यह `ruby:rails-use-time-zone` से मिलता-जुलता है, इसलिए डिफ़ॉल्ट रूप से बंद है; चालू करने पर यह उस नियम की जगह ले लेता है।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-time-zone-assignment": {
+    "source": "5502cb1ada7c0751",
+    "name": "Time.zone का मान ख़ुद बदलने की जगह Time.use_zone का उपयोग करें",
+    "description": "`Time.zone` का मान ख़ुद बदलने की जगह `Time.use_zone` का उपयोग करें। RuboCop का `Rails/TimeZoneAssignment` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-to-formatted-s": {
+    "source": "78fb38e2d4d94ee4",
+    "name": "to_fs या to_formatted_s का एक समान उपयोग जाँचता है",
+    "description": "`to_fs` या `to_formatted_s` का एक समान उपयोग जाँचता है। RuboCop का `Rails/ToFormattedS` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-to-s-with-argument": {
+    "source": "8dc7cc791346b30c",
+    "name": "#to_s को दिया गया कोई भी आर्ग्युमेंट खोजता है",
+    "description": "`#to_s` को दिया गया कोई भी आर्ग्युमेंट खोजता है। RuboCop का `Rails/ToSWithArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-top-level-hash-with-indifferent-access": {
+    "source": "3c1a375b31cf19a2",
+    "name": "सबसे ऊपरी स्तर का HashWithIndifferentAccess खोजता है",
+    "description": "सबसे ऊपरी स्तर का `HashWithIndifferentAccess` खोजता है। RuboCop का `Rails/TopLevelHashWithIndifferentAccess` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-transaction-exit-statement": {
+    "source": "271d75203af15077",
+    "name": "ट्रांज़ैक्शन ब्लॉक में return, break और throw से बचें",
+    "description": "ट्रांज़ैक्शन ब्लॉक में `return`, `break` और `throw` से बचें। RuboCop का `Rails/TransactionExitStatement` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-uniq-before-pluck": {
+    "source": "fb4c9c6ff99e9bab",
+    "name": "pluck से पहले uniq या distinct का उपयोग करें",
+    "description": "pluck से पहले uniq या distinct का उपयोग करें। RuboCop का `Rails/UniqBeforePluck` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-unique-validation-without-index": {
+    "source": "3a42dda0113550c8",
+    "name": "अद्वितीयता वैलिडेशन के लिए डेटाबेस कॉलम पर यूनीक इंडेक्स होना चाहिए",
+    "description": "अद्वितीयता वैलिडेशन के लिए डेटाबेस कॉलम पर यूनीक इंडेक्स होना चाहिए। RuboCop का `Rails/UniqueValidationWithoutIndex` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-unknown-env": {
+    "source": "7529a0e14a334c7f",
+    "name": "एनवायरनमेंट के सही नाम का उपयोग करें",
+    "description": "एनवायरनमेंट के सही नाम का उपयोग करें। RuboCop का `Rails/UnknownEnv` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-unused-ignored-columns": {
+    "source": "16c08041db6fa544",
+    "name": "जो कॉलम मौजूद नहीं हैं, उन्हें ignored_columns से हटाएँ",
+    "description": "जो कॉलम मौजूद नहीं हैं, उन्हें `ignored_columns` से हटाएँ। RuboCop का `Rails/UnusedIgnoredColumns` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-unused-render-content": {
+    "source": "632f30750d5144f5",
+    "name": "जिस स्टेटस कोड में सामग्री नहीं होती, उसके रिस्पॉन्स की बॉडी न दें",
+    "description": "जिस स्टेटस कोड में सामग्री नहीं होती, उसके रिस्पॉन्स की बॉडी न दें। RuboCop का `Rails/UnusedRenderContent` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-validation": {
+    "source": "6902b2d1ca4b0a38",
+    "name": "validates :attribute के साथ वैलिडेशन के हैश का उपयोग करें",
+    "description": "validates :attribute के साथ वैलिडेशन के हैश का उपयोग करें। RuboCop का `Rails/Validation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-equals": {
+    "source": "180c4bdbf457ba60",
+    "name": "SQL ख़ुद बनाने की जगह where और where.not को शर्तें हैश में दें",
+    "description": "SQL ख़ुद बनाने की जगह `where` और `where.not` को शर्तें हैश में दें। RuboCop का `Rails/WhereEquals` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-exists": {
+    "source": "402d7dbf8b9a5f54",
+    "name": "where(...).exists? की जगह exists?(...) का उपयोग करें",
+    "description": "`where(...).exists?` की जगह `exists?(...)` का उपयोग करें। RuboCop का `Rails/WhereExists` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-missing": {
+    "source": "8ca5afca84124555",
+    "name": "जिन रिकॉर्ड का संबंध मौजूद नहीं है, उन्हें खोजने के लिए where.missing(...) का उपयोग करें",
+    "description": "जिन रिकॉर्ड का संबंध मौजूद नहीं है, उन्हें खोजने के लिए `where.missing(...)` का उपयोग करें। RuboCop का `Rails/WhereMissing` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-not": {
+    "source": "7775926c62ec1120",
+    "name": "where में नकारात्मक SQL ख़ुद बनाने की जगह where.not(...) का उपयोग करें",
+    "description": "`where` में नकारात्मक SQL ख़ुद बनाने की जगह `where.not(...)` का उपयोग करें। RuboCop का `Rails/WhereNot` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-not-with-multiple-conditions": {
+    "source": "db170c69d6a1df7a",
+    "name": "कई शर्तों के साथ where.not(...) का उपयोग न करें",
+    "description": "कई शर्तों के साथ `where.not(...)` का उपयोग न करें। RuboCop का `Rails/WhereNotWithMultipleConditions` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:rails-where-range": {
+    "source": "7c67f5ce2df4bac0",
+    "name": "SQL ख़ुद बनाने की जगह where में रेंज का उपयोग करें",
+    "description": "SQL ख़ुद बनाने की जगह `where` में रेंज का उपयोग करें। RuboCop का `Rails/WhereRange` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-rails` gem चाहिए, और यह केवल Ruby on Rails एप्लिकेशन की फ़ाइलें देखता है।"
+  },
+  "rubocop:performance-ancestors-include": {
+    "source": "8f0c9233e35cba4e",
+    "name": "A.ancestors.include?(B) की जगह A <= B का उपयोग करें",
+    "description": "`A.ancestors.include?(B)` की जगह `A <= B` का उपयोग करें। RuboCop का `Performance/AncestorsInclude` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-array-semi-infinite-range-slice": {
+    "source": "897a274d1829db6f",
+    "name": "अर्ध-अनंत रेंज वाले ऐसे ऐरे हिस्से खोजता है जिनकी जगह Array#take और Array#drop ले सकते हैं",
+    "description": "अर्ध-अनंत रेंज वाले ऐसे ऐरे हिस्से खोजता है जिनकी जगह `Array#take` और `Array#drop` ले सकते हैं। RuboCop का `Performance/ArraySemiInfiniteRangeSlice` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-big-decimal-with-numeric-argument": {
+    "source": "f25f588009d3fe27",
+    "name": "संख्या लिटरल को BigDecimal को देने से पहले स्ट्रिंग में बदलें",
+    "description": "संख्या लिटरल को `BigDecimal` को देने से पहले स्ट्रिंग में बदलें। RuboCop का `Performance/BigDecimalWithNumericArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-bind-call": {
+    "source": "429e152673224456",
+    "name": "bind(obj).call(args, ...) की जगह bind_call(obj, args, ...) का उपयोग करें",
+    "description": "`bind(obj).call(args, ...)` की जगह `bind_call(obj, args, ...)` का उपयोग करें। RuboCop का `Performance/BindCall` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-block-given-with-explicit-block": {
+    "source": "bc14121bed031d62",
+    "name": "block_given? की जगह ब्लॉक आर्ग्युमेंट को स्पष्ट रूप से जाँचें",
+    "description": "`block_given?` की जगह ब्लॉक आर्ग्युमेंट को स्पष्ट रूप से जाँचें। RuboCop का `Performance/BlockGivenWithExplicitBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-caller": {
+    "source": "56ffd1854f3334d7",
+    "name": "caller की जगह caller(n..n) का उपयोग करें",
+    "description": "`caller` की जगह `caller(n..n)` का उपयोग करें। RuboCop का `Performance/Caller` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-case-when-splat": {
+    "source": "eb14b6a746a453a4",
+    "name": "splat वाली when शर्तों को when शाखाओं के अंत में रखने से प्रदर्शन बेहतर हो सकता है",
+    "description": "splat वाली `when` शर्तों को `when` शाखाओं के अंत में रखने से प्रदर्शन बेहतर हो सकता है। RuboCop का `Performance/CaseWhenSplat` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-casecmp": {
+    "source": "f3ed1877d655e699",
+    "name": "downcase ==, upcase ==, == downcase या == upcase की जगह casecmp का उपयोग करें",
+    "description": "`downcase ==`, `upcase ==`, `== downcase` या `== upcase` की जगह `casecmp` का उपयोग करें। RuboCop का `Performance/Casecmp` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-chain-array-allocation": {
+    "source": "e1455a64c3ec3f21",
+    "name": "नए ऐरे बनाने वाली मेथड की शृंखला की जगह मौजूदा ऐरे को बदलें",
+    "description": "नए ऐरे बनाने वाली मेथड की शृंखला की जगह मौजूदा ऐरे को बदलें। RuboCop का `Performance/ChainArrayAllocation` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-collection-literal-in-loop": {
+    "source": "a4c2892cdeb5ee84",
+    "name": "ऐरे और हैश लिटरल को लूप से बाहर लोकल वेरिएबल या कॉन्स्टेंट में रखें",
+    "description": "ऐरे और हैश लिटरल को लूप से बाहर लोकल वेरिएबल या कॉन्स्टेंट में रखें। RuboCop का `Performance/CollectionLiteralInLoop` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-compare-with-block": {
+    "source": "9978b956856fb2f9",
+    "name": "sort { |a, b| a.foo <=> b.foo } की जगह sort_by(&:foo) का उपयोग करें",
+    "description": "`sort { |a, b| a.foo <=> b.foo }` की जगह `sort_by(&:foo)` का उपयोग करें। RuboCop का `Performance/CompareWithBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-concurrent-monotonic-time": {
+    "source": "fef5f4e2a046755c",
+    "name": "Concurrent.monotonic_time की जगह Process.clock_gettime(Process::CLOCK_MONOTONIC) का उपयोग करें",
+    "description": "`Concurrent.monotonic_time` की जगह `Process.clock_gettime(Process::CLOCK_MONOTONIC)` का उपयोग करें। RuboCop का `Performance/ConcurrentMonotonicTime` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-constant-regexp": {
+    "source": "6a3d36ad6cd4bc0d",
+    "name": "ऐसे रेगुलर एक्सप्रेशन खोजता है जिनके सभी डायनैमिक हिस्से कॉन्स्टेंट हैं",
+    "description": "ऐसे रेगुलर एक्सप्रेशन खोजता है जिनके सभी डायनैमिक हिस्से कॉन्स्टेंट हैं। RuboCop का `Performance/ConstantRegexp` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-count": {
+    "source": "dd1d052cad1d9e20",
+    "name": "{select,find_all,filter,reject}...{size,count,length} की जगह count का उपयोग करें",
+    "description": "`{select,find_all,filter,reject}...{size,count,length}` की जगह `count` का उपयोग करें। RuboCop का `Performance/Count` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-delete-prefix": {
+    "source": "e9a15faf021ac04b",
+    "name": "gsub की जगह delete_prefix का उपयोग करें",
+    "description": "`gsub` की जगह `delete_prefix` का उपयोग करें। RuboCop का `Performance/DeletePrefix` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-delete-suffix": {
+    "source": "128e39d422811a65",
+    "name": "gsub की जगह delete_suffix का उपयोग करें",
+    "description": "`gsub` की जगह `delete_suffix` का उपयोग करें। RuboCop का `Performance/DeleteSuffix` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-detect": {
+    "source": "89fa3e0f3408ebbb",
+    "name": "select.first, find_all.first, filter.first, select.last, find_all.last और filter.last की जगह detect का उपयोग करें",
+    "description": "`select.first`, `find_all.first`, `filter.first`, `select.last`, `find_all.last` और `filter.last` की जगह `detect` का उपयोग करें। RuboCop का `Performance/Detect` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-double-start-end-with": {
+    "source": "5ff750b3658fa3ad",
+    "name": "str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...) की जगह str.{start,end}_with?(x, ..., y, ...) का उपयोग करें",
+    "description": "`str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)` की जगह `str.{start,end}_with?(x, ..., y, ...)` का उपयोग करें। RuboCop का `Performance/DoubleStartEndWith` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-end-with": {
+    "source": "5d753a08fd5b3217",
+    "name": "स्ट्रिंग के अंत से बँधे रेगुलर एक्सप्रेशन की जगह end_with? का उपयोग करें",
+    "description": "स्ट्रिंग के अंत से बँधे रेगुलर एक्सप्रेशन की जगह `end_with?` का उपयोग करें। RuboCop का `Performance/EndWith` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-fixed-size": {
+    "source": "463e9a4be6e7726f",
+    "name": "स्थिर आकार वाले ऑब्जेक्ट का आकार न निकालें, सिवाय कॉन्स्टेंट में",
+    "description": "स्थिर आकार वाले ऑब्जेक्ट का आकार न निकालें, सिवाय कॉन्स्टेंट में। RuboCop का `Performance/FixedSize` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-flat-map": {
+    "source": "a1df499e920c111e",
+    "name": "Enumerable#map...Array#flatten(1) या Enumerable#collect..Array#flatten(1) की जगह Enumerable#flat_map का उपयोग करें",
+    "description": "`Enumerable#map...Array#flatten(1)` या `Enumerable#collect..Array#flatten(1)` की जगह `Enumerable#flat_map` का उपयोग करें। RuboCop का `Performance/FlatMap` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-inefficient-hash-search": {
+    "source": "5e3455c89b56f091",
+    "name": "keys.include? या values.include? की जगह key? या value? का उपयोग करें",
+    "description": "`keys.include?` या `values.include?` की जगह `key?` या `value?` का उपयोग करें। RuboCop का `Performance/InefficientHashSearch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-io-readlines": {
+    "source": "35b8418ace5b59ce",
+    "name": "IO.readlines (IO#readlines) की जगह IO.each_line (IO#each_line) का उपयोग करें",
+    "description": "`IO.readlines` (`IO#readlines`) की जगह `IO.each_line` (`IO#each_line`) का उपयोग करें। RuboCop का `Performance/IoReadlines` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-map-compact": {
+    "source": "5f833942b6f72d82",
+    "name": "collection.map(&:do_something).compact की जगह filter_map का उपयोग करें",
+    "description": "`collection.map(&:do_something).compact` की जगह `filter_map` का उपयोग करें। RuboCop का `Performance/MapCompact` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-map-method-chain": {
+    "source": "9fea5428c0208438",
+    "name": "जाँचता है कि map मेथड किसी शृंखला में इस्तेमाल हुई है या नहीं",
+    "description": "जाँचता है कि `map` मेथड किसी शृंखला में इस्तेमाल हुई है या नहीं। RuboCop का `Performance/MapMethodChain` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-method-object-as-block": {
+    "source": "0c8819dc8fd73387",
+    "name": "मेथड ऑब्जेक्ट को ब्लॉक के रूप में देने की जगह स्पष्ट ब्लॉक का उपयोग करें",
+    "description": "मेथड ऑब्जेक्ट को ब्लॉक के रूप में देने की जगह स्पष्ट ब्लॉक का उपयोग करें। RuboCop का `Performance/MethodObjectAsBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-open-struct": {
+    "source": "9480aee68c97e098",
+    "name": "OpenStruct की जगह Struct का उपयोग करें",
+    "description": "`OpenStruct` की जगह `Struct` का उपयोग करें। RuboCop का `Performance/OpenStruct` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-range-include": {
+    "source": "d891f0ae0f209371",
+    "name": "Range#include? (या Range#member?) की जगह Range#cover? का उपयोग करें",
+    "description": "`Range#include?` (या `Range#member?`) की जगह `Range#cover?` का उपयोग करें। RuboCop का `Performance/RangeInclude` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-block-call": {
+    "source": "c1e04346daae91df",
+    "name": "block.call की जगह yield का उपयोग करें",
+    "description": "`block.call` की जगह `yield` का उपयोग करें। RuboCop का `Performance/RedundantBlockCall` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-equality-comparison-block": {
+    "source": "b66c57b40cf66071",
+    "name": "Enumerable#all?, Enumerable#any?, Enumerable#one? या Enumerable#none? के ऐसे ब्लॉक खोजता है जो केवल === या मिलती-जुलती मेथड से तुलना करते हैं",
+    "description": "`Enumerable#all?`, `Enumerable#any?`, `Enumerable#one?` या `Enumerable#none?` के ऐसे ब्लॉक खोजता है जो केवल `===` या मिलती-जुलती मेथड से तुलना करते हैं। RuboCop का `Performance/RedundantEqualityComparisonBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-match": {
+    "source": "75ae9d445ff6cb34",
+    "name": "जहाँ लौटाए गए MatchData की ज़रूरत न हो, वहाँ String#match या Regexp#match की जगह =~ का उपयोग करें",
+    "description": "जहाँ लौटाए गए `MatchData` की ज़रूरत न हो, वहाँ `String#match` या `Regexp#match` की जगह `=~` का उपयोग करें। RuboCop का `Performance/RedundantMatch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-merge": {
+    "source": "b35d49c68df2ef80",
+    "name": "केवल एक कुंजी-मान जोड़ी के साथ Hash#merge! की जगह Hash#[]= का उपयोग करें",
+    "description": "केवल एक कुंजी-मान जोड़ी के साथ Hash#merge! की जगह Hash#[]= का उपयोग करें। RuboCop का `Performance/RedundantMerge` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-sort-block": {
+    "source": "09d032faf9ac2fbd",
+    "name": "sort { |a, b| a <=> b } की जगह sort का उपयोग करें",
+    "description": "`sort { |a, b| a <=> b }` की जगह `sort` का उपयोग करें। RuboCop का `Performance/RedundantSortBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-split-regexp-argument": {
+    "source": "07d64390b113df93",
+    "name": "ऐसी जगहें खोजता है जहाँ split का आर्ग्युमेंट स्थिर रेगुलर एक्सप्रेशन की जगह स्ट्रिंग हो सकता है",
+    "description": "ऐसी जगहें खोजता है जहाँ `split` का आर्ग्युमेंट स्थिर रेगुलर एक्सप्रेशन की जगह स्ट्रिंग हो सकता है। RuboCop का `Performance/RedundantSplitRegexpArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-redundant-string-chars": {
+    "source": "12df75b3c015dd3f",
+    "name": "अनावश्यक String#chars खोजता है",
+    "description": "अनावश्यक `String#chars` खोजता है। RuboCop का `Performance/RedundantStringChars` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-regexp-match": {
+    "source": "2b3b28e8bfab0704",
+    "name": "MatchData का उपयोग न होने पर Regexp#match, String#match, Symbol#match, Regexp#=== या =~ की जगह match? का उपयोग करें",
+    "description": "`MatchData` का उपयोग न होने पर `Regexp#match`, `String#match`, `Symbol#match`, `Regexp#===` या `=~` की जगह `match?` का उपयोग करें। RuboCop का `Performance/RegexpMatch` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-reverse-each": {
+    "source": "e186612d7812c165",
+    "name": "reverse.each की जगह reverse_each का उपयोग करें",
+    "description": "`reverse.each` की जगह `reverse_each` का उपयोग करें। RuboCop का `Performance/ReverseEach` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-reverse-first": {
+    "source": "05284fd67ff8e3e9",
+    "name": "reverse.first(n) की जगह last(n).reverse का उपयोग करें",
+    "description": "`reverse.first(n)` की जगह `last(n).reverse` का उपयोग करें। RuboCop का `Performance/ReverseFirst` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-select-map": {
+    "source": "b62f5c530705a59e",
+    "name": "ary.select(&:foo).map(&:bar) की जगह filter_map का उपयोग करें",
+    "description": "`ary.select(&:foo).map(&:bar)` की जगह `filter_map` का उपयोग करें। RuboCop का `Performance/SelectMap` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-size": {
+    "source": "6f305db97bcd20e2",
+    "name": "Array और Hash के तत्व गिनने के लिए count की जगह size का उपयोग करें",
+    "description": "`Array` और `Hash` के तत्व गिनने के लिए `count` की जगह `size` का उपयोग करें। RuboCop का `Performance/Size` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-sort-reverse": {
+    "source": "2920ae80475ebdf3",
+    "name": "sort { |a, b| b <=> a } की जगह sort.reverse का उपयोग करें",
+    "description": "`sort { |a, b| b <=> a }` की जगह `sort.reverse` का उपयोग करें। RuboCop का `Performance/SortReverse` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-squeeze": {
+    "source": "3dcdfbc6f2e786e3",
+    "name": "gsub(/a+/, 'a') की जगह squeeze('a') का उपयोग करें",
+    "description": "`gsub(/a+/, 'a')` की जगह `squeeze('a')` का उपयोग करें। RuboCop का `Performance/Squeeze` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-start-with": {
+    "source": "5f673175008dd8ad",
+    "name": "स्ट्रिंग की शुरुआत से बँधे रेगुलर एक्सप्रेशन की जगह start_with? का उपयोग करें",
+    "description": "स्ट्रिंग की शुरुआत से बँधे रेगुलर एक्सप्रेशन की जगह `start_with?` का उपयोग करें। RuboCop का `Performance/StartWith` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-string-bytesize": {
+    "source": "68f8ae5520602957",
+    "name": "बाइट ऐरे का आकार निकालने की जगह String#bytesize का उपयोग करें",
+    "description": "बाइट ऐरे का आकार निकालने की जगह `String#bytesize` का उपयोग करें। RuboCop का `Performance/StringBytesize` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-string-identifier-argument": {
+    "source": "433b134166d90842",
+    "name": "पहचान वाले आर्ग्युमेंट में स्ट्रिंग की जगह सिंबल का उपयोग करें",
+    "description": "पहचान वाले आर्ग्युमेंट में स्ट्रिंग की जगह सिंबल का उपयोग करें। RuboCop का `Performance/StringIdentifierArgument` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-string-include": {
+    "source": "1e1b4121abc92947",
+    "name": "केवल सादे टेक्स्ट वाले रेगुलर एक्सप्रेशन की जगह String#include? का उपयोग करें",
+    "description": "केवल सादे टेक्स्ट वाले रेगुलर एक्सप्रेशन की जगह `String#include?` का उपयोग करें। RuboCop का `Performance/StringInclude` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-string-replacement": {
+    "source": "a1cce242a043af3a",
+    "name": "उतने ही कैरेक्टर बदलते समय gsub की जगह tr का उपयोग करें",
+    "description": "उतने ही कैरेक्टर बदलते समय `gsub` की जगह `tr` का उपयोग करें। कैरेक्टर हटाते समय `gsub` की जगह `delete` का उपयोग करें। RuboCop का `Performance/StringReplacement` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-sum": {
+    "source": "783f84359ed9a462",
+    "name": "ऐरे का जोड़ ख़ुद निकालने की जगह sum का उपयोग करें",
+    "description": "ऐरे का जोड़ ख़ुद निकालने की जगह `sum` का उपयोग करें। RuboCop का `Performance/Sum` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-times-map": {
+    "source": "42ba8900d89e8bcb",
+    "name": ".times.map की कॉल खोजता है",
+    "description": ".times.map की कॉल खोजता है। RuboCop का `Performance/TimesMap` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-unfreeze-string": {
+    "source": "23eb490719de42ad",
+    "name": "बदली जा सकने वाली स्ट्रिंग लिटरल पाने के लिए यूनरी प्लस का उपयोग करें",
+    "description": "बदली जा सकने वाली स्ट्रिंग लिटरल पाने के लिए यूनरी प्लस का उपयोग करें। RuboCop का `Performance/UnfreezeString` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-uri-default-parser": {
+    "source": "a9844fc6bc6f03c8",
+    "name": "URI::Parser.new की जगह URI::DEFAULT_PARSER का उपयोग करें",
+    "description": "`URI::Parser.new` की जगह `URI::DEFAULT_PARSER` का उपयोग करें। RuboCop का `Performance/UriDefaultParser` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  },
+  "rubocop:performance-zip-without-block": {
+    "source": "6068fd2c667e4fd7",
+    "name": "map { |id| [id] } खोजता है और उसे zip से बदलने का सुझाव देता है",
+    "description": "`map { |id| [id] }` खोजता है और उसे `zip` से बदलने का सुझाव देता है। RuboCop का `Performance/ZipWithoutBlock` cop बिना किसी बदलाव के चलाता है।",
+    "rationale": "यह cop RuboCop प्रोजेक्ट ने परिभाषित किया है और वही इसका रखरखाव करता है। लिंक किए गए पेज पर इसकी पकड़ी जाने वाली समस्या, विकल्प और उदाहरण दिए गए हैं।",
+    "exceptions": "इसके लिए `rubocop-performance` gem चाहिए।"
+  }
+}

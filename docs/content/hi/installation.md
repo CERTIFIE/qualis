@@ -1,7 +1,7 @@
 ---
 title: CLI इंस्टॉल करें
 description: qualis कमांड को npm से इंस्टॉल करें, ग्लोबल रूप से या किसी प्रोजेक्ट की डेवलपमेंट निर्भरता के रूप में।
-source: d4aefe2fbff76bb1
+source: 8a214903d49db179
 ---
 ## आवश्यकताएँ
 
@@ -87,4 +87,6 @@ CLI नीचे दिए सभी पैकेज पर निर्भर �
 | [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby, ERB और Ruby on Rails का प्लगइन (tree-sitter, Ruby की ज़रूरत नहीं)। |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | नियम पैक: ESLint और typescript-eslint के अनुशंसित नियम। |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | नियम पैक: Microsoft .NET कोड विश्लेषण नियम (CA), जिन्हें एक .NET सहायक प्रोग्राम चलाता है। |
+| [`@qualis/plugin-rubocop`]({{tree-url}}/plugins/rubocop) | `{{npm-scope}}/qualis-plugin-rubocop` | नियम पैक: RuboCop की जाँचें, जिन्हें इंस्टॉल RuboCop चलाता है। |
+| [`@qualis/plugin-brakeman`]({{tree-url}}/plugins/brakeman) | `{{npm-scope}}/qualis-plugin-brakeman` | नियम पैक: Ruby on Rails के लिए Brakeman की सुरक्षा जाँचें, जिन्हें इंस्टॉल Brakeman चलाता है। डिफ़ॉल्ट रूप से चालू नहीं। |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html), `qualis-ui` कमांड के साथ और कंटेनर इमेज के रूप में। यह CLI की निर्भरता नहीं है: इसे अलग से इंस्टॉल करें। |

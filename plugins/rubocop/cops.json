@@ -1,0 +1,2290 @@
+[
+  {
+    "name": "Lint/AmbiguousAssignment",
+    "gem": "rubocop",
+    "description": "Checks for mistyped shorthand assignments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AmbiguousBlockAssociation",
+    "gem": "rubocop",
+    "description": "Checks for ambiguous block association with method when param passed without parentheses",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AmbiguousOperator",
+    "gem": "rubocop",
+    "description": "Checks for ambiguous operators in the first argument of a method invocation without parentheses",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AmbiguousOperatorPrecedence",
+    "gem": "rubocop",
+    "description": "Checks for expressions containing multiple binary operations with ambiguous precedence",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AmbiguousRange",
+    "gem": "rubocop",
+    "description": "Checks for ranges with ambiguous boundaries",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AmbiguousRegexpLiteral",
+    "gem": "rubocop",
+    "description": "Checks for ambiguous regexp literals in the first argument of a method invocation without parentheses",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ArrayLiteralInRegexp",
+    "gem": "rubocop",
+    "description": "Checks for an array literal interpolated inside a regexp",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/AssignmentInCondition",
+    "gem": "rubocop",
+    "description": "Don't use assignment in conditions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/BigDecimalNew",
+    "gem": "rubocop",
+    "description": "`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/BinaryOperatorWithIdenticalOperands",
+    "gem": "rubocop",
+    "description": "Checks for places where binary operator has identical operands",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/BooleanSymbol",
+    "gem": "rubocop",
+    "description": "Checks for `:true` and `:false` symbols",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/CircularArgumentReference",
+    "gem": "rubocop",
+    "description": "Default values in optional keyword arguments and optional ordinal arguments should not refer back to the name of the argument",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ConstantDefinitionInBlock",
+    "gem": "rubocop",
+    "description": "Do not define constants within a block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ConstantOverwrittenInRescue",
+    "gem": "rubocop",
+    "description": "Checks for overwriting an exception with an exception result by use `rescue =>`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ConstantReassignment",
+    "gem": "rubocop",
+    "description": "Checks for constant reassignments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ConstantResolution",
+    "gem": "rubocop",
+    "description": "Checks that constants are fully qualified with `::`",
+    "onByDefault": false
+  },
+  {
+    "name": "Lint/DataDefineOverride",
+    "gem": "rubocop",
+    "description": "Disallow overriding the `Data` built-in methods via `Data.define`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/Debugger",
+    "gem": "rubocop",
+    "description": "Checks for debugger calls",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DeprecatedClassMethods",
+    "gem": "rubocop",
+    "description": "Checks for deprecated class method calls",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DeprecatedConstants",
+    "gem": "rubocop",
+    "description": "Checks for deprecated constants",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DeprecatedOpenSSLConstant",
+    "gem": "rubocop",
+    "description": "Don't use algorithm constants for `OpenSSL::Cipher` and `OpenSSL::Digest`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DisjunctiveAssignmentInConstructor",
+    "gem": "rubocop",
+    "description": "In constructor, plain assignment is preferred over disjunctive",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateBranch",
+    "gem": "rubocop",
+    "description": "Checks that there are no repeated bodies within `if/unless`, `case-when` and `rescue` constructs",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateCaseCondition",
+    "gem": "rubocop",
+    "description": "Do not repeat values in case conditionals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateElsifCondition",
+    "gem": "rubocop",
+    "description": "Do not repeat conditions used in if `elsif`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateHashKey",
+    "gem": "rubocop",
+    "description": "Checks for duplicate keys in hash literals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateMagicComment",
+    "gem": "rubocop",
+    "description": "Checks for duplicated magic comments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateMatchPattern",
+    "gem": "rubocop",
+    "description": "Do not repeat patterns in `in` keywords",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateMethods",
+    "gem": "rubocop",
+    "description": "Checks for duplicate method definitions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateRegexpCharacterClassElement",
+    "gem": "rubocop",
+    "description": "Checks for duplicate elements in Regexp character classes",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateRequire",
+    "gem": "rubocop",
+    "description": "Checks for duplicate `require`s and `require_relative`s",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateRescueException",
+    "gem": "rubocop",
+    "description": "Checks that there are no repeated exceptions used in `rescue` expressions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/DuplicateSetElement",
+    "gem": "rubocop",
+    "description": "Checks for duplicate elements in Set",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EachWithObjectArgument",
+    "gem": "rubocop",
+    "description": "Checks for immutable argument given to each_with_object",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ElseLayout",
+    "gem": "rubocop",
+    "description": "Checks for odd code arrangement in an else block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyBlock",
+    "gem": "rubocop",
+    "description": "Checks for blocks without a body",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyClass",
+    "gem": "rubocop",
+    "description": "Checks for classes and metaclasses without a body",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyConditionalBody",
+    "gem": "rubocop",
+    "description": "Checks for the presence of `if`, `elsif` and `unless` branches without a body",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyEnsure",
+    "gem": "rubocop",
+    "description": "Checks for empty ensure block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyExpression",
+    "gem": "rubocop",
+    "description": "Checks for empty expressions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyFile",
+    "gem": "rubocop",
+    "description": "Enforces that Ruby source files are not empty",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyInPattern",
+    "gem": "rubocop",
+    "description": "Checks for the presence of `in` pattern branches without a body",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyInterpolation",
+    "gem": "rubocop",
+    "description": "Checks for empty string interpolation",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EmptyWhen",
+    "gem": "rubocop",
+    "description": "Checks for `when` branches with empty bodies",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/EnsureReturn",
+    "gem": "rubocop",
+    "description": "Do not use return in an ensure block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ErbNewArguments",
+    "gem": "rubocop",
+    "description": "Use `:trim_mode` and `:eoutvar` keyword arguments to `ERB.new`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/FlipFlop",
+    "gem": "rubocop",
+    "description": "Checks for flip-flops",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/FloatComparison",
+    "gem": "rubocop",
+    "description": "Checks for the presence of precise comparison of floating point numbers",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/FloatOutOfRange",
+    "gem": "rubocop",
+    "description": "Catches floating-point literals too large or small for Ruby to represent",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/FormatParameterMismatch",
+    "gem": "rubocop",
+    "description": "Checks for a mismatch between the format fields and the arguments to `format`/`sprintf`/`%`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/HashCompareByIdentity",
+    "gem": "rubocop",
+    "description": "Prefer using `Hash#compare_by_identity` than using `object_id` for keys",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/HashNewWithKeywordArgumentsAsDefault",
+    "gem": "rubocop",
+    "description": "Checks for the deprecated use of keyword arguments for hash default in `Hash.new`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/HeredocMethodCallPosition",
+    "gem": "rubocop",
+    "description": "Checks for the ordering of a method call where the receiver of the call is a HEREDOC",
+    "onByDefault": false
+  },
+  {
+    "name": "Lint/IdentityComparison",
+    "gem": "rubocop",
+    "description": "Prefer `equal?` over `==` when comparing `object_id`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ImplicitStringConcatenation",
+    "gem": "rubocop",
+    "description": "Checks for adjacent string literals on the same line, which could better be represented as a single string literal",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/IncompatibleIoSelectWithFiberScheduler",
+    "gem": "rubocop",
+    "description": "Checks for `IO.select` that is incompatible with Fiber Scheduler",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/IneffectiveAccessModifier",
+    "gem": "rubocop",
+    "description": "Checks for attempts to use `private` or `protected` to set the visibility of a class method, which does not work",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/InheritException",
+    "gem": "rubocop",
+    "description": "Avoid inheriting from the `Exception` class",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/InterpolationCheck",
+    "gem": "rubocop",
+    "description": "Checks for interpolation in a single quoted string",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ItWithoutArgumentsInBlock",
+    "gem": "rubocop",
+    "description": "Checks uses of `it` calls without arguments in block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/LambdaWithoutLiteralBlock",
+    "gem": "rubocop",
+    "description": "Checks uses of lambda without a literal block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/LiteralAsCondition",
+    "gem": "rubocop",
+    "description": "Checks of literals used in conditions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/LiteralAssignmentInCondition",
+    "gem": "rubocop",
+    "description": "Checks for literal assignments in the conditions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/LiteralInInterpolation",
+    "gem": "rubocop",
+    "description": "Checks for literals used in interpolation",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/Loop",
+    "gem": "rubocop",
+    "description": "Use Kernel#loop with break rather than begin/end/until or begin/end/while for post-loop tests",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MisplacedMagicComment",
+    "gem": "rubocop",
+    "description": "Checks for magic comments placed where Ruby silently ignores them",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MissingCopEnableDirective",
+    "gem": "rubocop",
+    "description": "Checks for a `# rubocop:enable` after `# rubocop:disable`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MissingSuper",
+    "gem": "rubocop",
+    "description": "Checks for the presence of constructors and lifecycle callbacks without calls to `super`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MixedCaseRange",
+    "gem": "rubocop",
+    "description": "Checks for mixed-case character ranges since they include likely unintended characters",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MixedRegexpCaptureTypes",
+    "gem": "rubocop",
+    "description": "Do not mix named captures and numbered captures in a Regexp literal",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/MultipleComparison",
+    "gem": "rubocop",
+    "description": "Use `&&` operator to compare multiple values",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NestedMethodDefinition",
+    "gem": "rubocop",
+    "description": "Do not use nested method definitions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NestedPercentLiteral",
+    "gem": "rubocop",
+    "description": "Checks for nested percent literals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NextWithoutAccumulator",
+    "gem": "rubocop",
+    "description": "Do not omit the accumulator when calling `next` in a `reduce`/`inject` block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NoReturnInBeginEndBlocks",
+    "gem": "rubocop",
+    "description": "Do not `return` inside `begin..end` blocks in assignment contexts",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NonAtomicFileOperation",
+    "gem": "rubocop",
+    "description": "Checks for non-atomic file operations",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NonDeterministicRequireOrder",
+    "gem": "rubocop",
+    "description": "Always sort arrays returned by Dir.glob when requiring files",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NonLocalExitFromIterator",
+    "gem": "rubocop",
+    "description": "Do not use return in iterator to cause non-local exit",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NumberConversion",
+    "gem": "rubocop",
+    "description": "Checks unsafe usage of number conversion methods",
+    "onByDefault": false
+  },
+  {
+    "name": "Lint/NumberedParameterAssignment",
+    "gem": "rubocop",
+    "description": "Checks for uses of numbered parameter assignment",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/NumericOperationWithConstantResult",
+    "gem": "rubocop",
+    "description": "Checks for numeric operations with constant results",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/OrAssignmentToConstant",
+    "gem": "rubocop",
+    "description": "Checks unintended or-assignment to constant",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/OrderedMagicComments",
+    "gem": "rubocop",
+    "description": "Checks the proper ordering of magic comments and whether a magic comment is not placed before a shebang",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/OutOfRangeRegexpRef",
+    "gem": "rubocop",
+    "description": "Checks for out of range reference for Regexp because it always returns nil",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ParenthesesAsGroupedExpression",
+    "gem": "rubocop",
+    "description": "Checks for method calls with a space before the opening parenthesis",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/PercentStringArray",
+    "gem": "rubocop",
+    "description": "Checks for unwanted commas and quotes in %w/%W literals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/PercentSymbolArray",
+    "gem": "rubocop",
+    "description": "Checks for unwanted commas and colons in %i/%I literals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RaiseException",
+    "gem": "rubocop",
+    "description": "Checks for `raise` or `fail` statements which are raising `Exception` class",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RandOne",
+    "gem": "rubocop",
+    "description": "Checks for `rand(1)` calls. Such calls always return `0` and most likely a mistake",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantCopEnableDirective",
+    "gem": "rubocop",
+    "description": "Checks for rubocop:enable comments that can be removed",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantDirGlobSort",
+    "gem": "rubocop",
+    "description": "Checks for redundant `sort` method to `Dir.glob` and `Dir[]`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantRegexpQuantifiers",
+    "gem": "rubocop",
+    "description": "Checks for redundant quantifiers in Regexps",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantRequireStatement",
+    "gem": "rubocop",
+    "description": "Checks for unnecessary `require` statement",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantSafeNavigation",
+    "gem": "rubocop",
+    "description": "Checks for redundant safe navigation calls",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantSplatExpansion",
+    "gem": "rubocop",
+    "description": "Checks for splat unnecessarily being called on literals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantStringCoercion",
+    "gem": "rubocop",
+    "description": "Checks for Object#to_s usage in string interpolation",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantTypeConversion",
+    "gem": "rubocop",
+    "description": "Checks for redundantly converting a literal to the same type",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantWithIndex",
+    "gem": "rubocop",
+    "description": "Checks for redundant `with_index`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RedundantWithObject",
+    "gem": "rubocop",
+    "description": "Checks for redundant `with_object`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RefinementImportMethods",
+    "gem": "rubocop",
+    "description": "Use `Refinement#import_methods` when using `include` or `prepend` in `refine` block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RegexpAsCondition",
+    "gem": "rubocop",
+    "description": "Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RequireParentheses",
+    "gem": "rubocop",
+    "description": "Use parentheses in the method call to avoid confusion about precedence",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RequireRangeParentheses",
+    "gem": "rubocop",
+    "description": "Checks that a range literal is enclosed in parentheses when the end of the range is at a line break",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RequireRelativeSelfPath",
+    "gem": "rubocop",
+    "description": "Checks for uses a file requiring itself with `require_relative`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RescueException",
+    "gem": "rubocop",
+    "description": "Avoid rescuing the Exception class",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/RescueType",
+    "gem": "rubocop",
+    "description": "Avoid rescuing from non constants that could result in a `TypeError`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ReturnInVoidContext",
+    "gem": "rubocop",
+    "description": "Checks for return in void context",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SafeNavigationChain",
+    "gem": "rubocop",
+    "description": "Do not chain ordinary method call after safe navigation operator",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SafeNavigationConsistency",
+    "gem": "rubocop",
+    "description": "Check to make sure that if safe navigation is used in an `&&` or `||` condition, consistent and appropriate safe navigation, without excess or deficiency, is used for all method calls on the same object",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SafeNavigationWithEmpty",
+    "gem": "rubocop",
+    "description": "Avoid `foo&.empty?` in conditionals",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ScriptPermission",
+    "gem": "rubocop",
+    "description": "Grant script file execute permission",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SelfAssignment",
+    "gem": "rubocop",
+    "description": "Checks for self-assignments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SendWithMixinArgument",
+    "gem": "rubocop",
+    "description": "Checks for `send` method when using mixin",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ShadowedArgument",
+    "gem": "rubocop",
+    "description": "Avoid reassigning arguments before they were used",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ShadowedException",
+    "gem": "rubocop",
+    "description": "Avoid rescuing a higher level exception before a lower level exception",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ShadowingOuterLocalVariable",
+    "gem": "rubocop",
+    "description": "Do not use the same name as outer local variable for block arguments or block local variables",
+    "onByDefault": false
+  },
+  {
+    "name": "Lint/SharedMutableDefault",
+    "gem": "rubocop",
+    "description": "Checks for mutable literals used as default arguments during Hash initialization",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/StructNewOverride",
+    "gem": "rubocop",
+    "description": "Disallow overriding the `Struct` built-in methods via `Struct.new`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SuppressedException",
+    "gem": "rubocop",
+    "description": "Don't suppress exceptions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SuppressedExceptionInNumberConversion",
+    "gem": "rubocop",
+    "description": "Checks for cases where exceptions unrelated to the numeric constructors may be unintentionally swallowed",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/SymbolConversion",
+    "gem": "rubocop",
+    "description": "Checks for unnecessary symbol conversions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ToEnumArguments",
+    "gem": "rubocop",
+    "description": "Ensures that `to_enum`/`enum_for`, called for the current method, has correct arguments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/ToJSON",
+    "gem": "rubocop",
+    "description": "Ensure #to_json includes an optional argument",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/TopLevelReturnWithArgument",
+    "gem": "rubocop",
+    "description": "Detects top level return statements with argument",
+    "onByDefault": true,
+    "Exclude": [
+      "**/*.jb"
+    ]
+  },
+  {
+    "name": "Lint/TrailingCommaInAttributeDeclaration",
+    "gem": "rubocop",
+    "description": "Checks for trailing commas in attribute declarations",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/TripleQuotes",
+    "gem": "rubocop",
+    "description": "Checks for useless triple quote constructs",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnderscorePrefixedVariableName",
+    "gem": "rubocop",
+    "description": "Do not use prefix `_` for a variable that is used",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnescapedBracketInRegexp",
+    "gem": "rubocop",
+    "description": "Checks for unescaped literal `]` in Regexp",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnexpectedBlockArity",
+    "gem": "rubocop",
+    "description": "Looks for blocks that have fewer arguments that the calling method expects",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnifiedInteger",
+    "gem": "rubocop",
+    "description": "Use Integer instead of Fixnum or Bignum",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnmodifiedReduceAccumulator",
+    "gem": "rubocop",
+    "description": "Checks for `reduce` or `inject` blocks that do not update the accumulator each iteration",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnreachableCode",
+    "gem": "rubocop",
+    "description": "Checks for unreachable code",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnreachableLoop",
+    "gem": "rubocop",
+    "description": "Checks for loops that will have at most one iteration",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnreachablePatternBranch",
+    "gem": "rubocop",
+    "description": "Checks for unreachable `in` pattern branches after an unconditional catch-all pattern",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnusedBlockArgument",
+    "gem": "rubocop",
+    "description": "Checks for unused block arguments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UnusedMethodArgument",
+    "gem": "rubocop",
+    "description": "Checks for unused method arguments",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UriEscapeUnescape",
+    "gem": "rubocop",
+    "description": "`URI.escape` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case. Also `URI.unescape` method is obsolete and should not be used. Instead, use `CGI.unescape`, `URI.decode_www_form` or `URI.decode_www_form_component` depending on your specific use case",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UriRegexp",
+    "gem": "rubocop",
+    "description": "Use `URI::DEFAULT_PARSER.make_regexp` instead of `URI.regexp`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessAccessModifier",
+    "gem": "rubocop",
+    "description": "Checks for useless access modifiers",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessAssignment",
+    "gem": "rubocop",
+    "description": "Checks for useless assignment to a local variable",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessConstantScoping",
+    "gem": "rubocop",
+    "description": "Checks for useless constant scoping",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessDefaultValueArgument",
+    "gem": "rubocop",
+    "description": "Checks for usage of `fetch` or `Array.new` with default value argument and block",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessDefined",
+    "gem": "rubocop",
+    "description": "Checks for calls to `defined?` with strings and symbols. The result of such a call will always be truthy",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessElseWithoutRescue",
+    "gem": "rubocop",
+    "description": "Checks for useless `else` in `begin..end` without `rescue`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessMethodDefinition",
+    "gem": "rubocop",
+    "description": "Checks for useless method definitions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessNumericOperation",
+    "gem": "rubocop",
+    "description": "Checks for useless numeric operations",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessOr",
+    "gem": "rubocop",
+    "description": "Checks for useless OR expressions",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessRescue",
+    "gem": "rubocop",
+    "description": "Checks for useless `rescue`s",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessRuby2Keywords",
+    "gem": "rubocop",
+    "description": "Finds unnecessary uses of `ruby2_keywords`",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessSetterCall",
+    "gem": "rubocop",
+    "description": "Checks for useless setter call to a local variable",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/UselessTimes",
+    "gem": "rubocop",
+    "description": "Checks for useless `Integer#times` calls",
+    "onByDefault": true
+  },
+  {
+    "name": "Lint/Void",
+    "gem": "rubocop",
+    "description": "Checks for operators, literals, lambdas, and procs used in void context",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/CompoundHash",
+    "gem": "rubocop",
+    "description": "Checks for `hash` implementations that combine values manually instead of delegating to `Array#hash`",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/Eval",
+    "gem": "rubocop",
+    "description": "Checks for the use of `Kernel#eval` and `Binding#eval` with dynamic arguments",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/IoMethods",
+    "gem": "rubocop",
+    "description": "Checks for the first argument to `IO.read`, `IO.binread`, `IO.write`, `IO.binwrite`, `IO.foreach`, and `IO.readlines`",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/JSONLoad",
+    "gem": "rubocop",
+    "description": "Prefer usage of `JSON.parse` over `JSON.load` due to potential security issues",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/MarshalLoad",
+    "gem": "rubocop",
+    "description": "Avoid using of `Marshal.load` or `Marshal.restore` due to potential security issues",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/Open",
+    "gem": "rubocop",
+    "description": "Checks for the use of `Kernel#open` and `URI.open` with dynamic data",
+    "onByDefault": true
+  },
+  {
+    "name": "Security/YAMLLoad",
+    "gem": "rubocop",
+    "description": "Prefer usage of `YAML.safe_load` over `YAML.load` due to potential security issues",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ActionControllerFlashBeforeRender",
+    "gem": "rubocop-rails",
+    "description": "Use `flash.now` instead of `flash` before `render`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ActionControllerTestCase",
+    "gem": "rubocop-rails",
+    "description": "Use `ActionDispatch::IntegrationTest` instead of `ActionController::TestCase`",
+    "onByDefault": true,
+    "Include": [
+      "**/test/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ActionFilter",
+    "gem": "rubocop-rails",
+    "description": "Enforces consistent use of action filter methods",
+    "onByDefault": false,
+    "Include": [
+      "**/app/controllers/**/*.rb",
+      "**/app/mailers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ActionOrder",
+    "gem": "rubocop-rails",
+    "description": "Enforce consistent ordering of controller actions",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ActiveRecordAliases",
+    "gem": "rubocop-rails",
+    "description": "Avoid Active Record aliases: Use `update` instead of `update_attributes`. Use `update!` instead of `update_attributes!`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ActiveRecordCallbacksOrder",
+    "gem": "rubocop-rails",
+    "description": "Order callback declarations in the order in which they will be executed",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ActiveRecordOverride",
+    "gem": "rubocop-rails",
+    "description": "Check for overriding Active Record methods instead of using callbacks",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ActiveSupportAliases",
+    "gem": "rubocop-rails",
+    "description": "Avoid ActiveSupport aliases of standard ruby methods: `String#starts_with?`, `String#ends_with?`, `Array#append`, `Array#prepend`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ActiveSupportOnLoad",
+    "gem": "rubocop-rails",
+    "description": "Use `ActiveSupport.on_load(...)` to patch Rails framework classes",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/AddColumnIndex",
+    "gem": "rubocop-rails",
+    "description": "Rails migrations don't make use of a given `index` key, but also doesn't given an error when it's used, so it makes it seem like an index might be used",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/AfterCommitOverride",
+    "gem": "rubocop-rails",
+    "description": "Enforces that there is only one call to `after_commit` (and its aliases - `after_create_commit`, `after_update_commit`, and `after_destroy_commit`) with the same callback name per model",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ApplicationController",
+    "gem": "rubocop-rails",
+    "description": "Check that controllers subclass ApplicationController",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ApplicationJob",
+    "gem": "rubocop-rails",
+    "description": "Check that jobs subclass ApplicationJob",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ApplicationMailer",
+    "gem": "rubocop-rails",
+    "description": "Check that mailers subclass ApplicationMailer",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ApplicationRecord",
+    "gem": "rubocop-rails",
+    "description": "Check that models subclass ApplicationRecord",
+    "onByDefault": true,
+    "Exclude": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ArelStar",
+    "gem": "rubocop-rails",
+    "description": "Enforces `Arel.star` instead of `\"*\"` for expanded columns",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/AssertNot",
+    "gem": "rubocop-rails",
+    "description": "Use `assert_not` instead of `assert !`",
+    "onByDefault": true,
+    "Include": [
+      "**/test/**/*"
+    ]
+  },
+  {
+    "name": "Rails/AttributeDefaultBlockValue",
+    "gem": "rubocop-rails",
+    "description": "Pass method call in block for attribute option `default`",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*"
+    ]
+  },
+  {
+    "name": "Rails/BelongsTo",
+    "gem": "rubocop-rails",
+    "description": "Use `optional: true` instead of `required: false` for `belongs_to` relations",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Blank",
+    "gem": "rubocop-rails",
+    "description": "Enforces use of `blank?`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/BulkChangeTable",
+    "gem": "rubocop-rails",
+    "description": "Check whether alter queries are combinable",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/CompactBlank",
+    "gem": "rubocop-rails",
+    "description": "Checks if collection can be blank-compacted with `compact_blank`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ContentTag",
+    "gem": "rubocop-rails",
+    "description": "Use `tag.something` instead of `tag(:something)`",
+    "onByDefault": true,
+    "Exclude": [
+      "**/app/models/**/*.rb",
+      "**/config/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/CreateTableWithTimestamps",
+    "gem": "rubocop-rails",
+    "description": "Checks the migration for which timestamps are not included when creating a new table",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ],
+    "Exclude": [
+      "**/db/**/*_create_active_storage_tables.active_storage.rb",
+      "**/db/**/*_create_active_storage_variant_records.active_storage.rb"
+    ]
+  },
+  {
+    "name": "Rails/DangerousColumnNames",
+    "gem": "rubocop-rails",
+    "description": "Avoid dangerous column names",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/Date",
+    "gem": "rubocop-rails",
+    "description": "Checks the correct usage of date aware methods, such as Date.today, Date.current etc",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DefaultScope",
+    "gem": "rubocop-rails",
+    "description": "Avoid use of `default_scope`",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/Delegate",
+    "gem": "rubocop-rails",
+    "description": "Prefer delegate method for delegations",
+    "onByDefault": true,
+    "Exclude": [
+      "**/app/controllers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/DelegateAllowBlank",
+    "gem": "rubocop-rails",
+    "description": "Do not use allow_blank as an option to delegate",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DeprecatedActiveModelErrorsMethods",
+    "gem": "rubocop-rails",
+    "description": "Avoid manipulating ActiveModel errors hash directly",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DotSeparatedKeys",
+    "gem": "rubocop-rails",
+    "description": "Enforces the use of dot-separated keys instead of `:scope` options in `I18n` translation methods",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DuplicateAssociation",
+    "gem": "rubocop-rails",
+    "description": "Don't repeat associations in a model",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DuplicateScope",
+    "gem": "rubocop-rails",
+    "description": "Multiple scopes share this same expression",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DurationArithmetic",
+    "gem": "rubocop-rails",
+    "description": "Do not use duration as arithmetic operand with `Time.current`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/DynamicFindBy",
+    "gem": "rubocop-rails",
+    "description": "Use `find_by` instead of dynamic `find_by_*`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/EagerEvaluationLogMessage",
+    "gem": "rubocop-rails",
+    "description": "Checks that blocks are used for interpolated strings passed to `Rails.logger.debug`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/EnumHash",
+    "gem": "rubocop-rails",
+    "description": "Prefer hash syntax over array syntax when defining enums",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/EnumSyntax",
+    "gem": "rubocop-rails",
+    "description": "Use positional arguments over keyword arguments when defining enums",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb",
+      "**/lib/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/EnumUniqueness",
+    "gem": "rubocop-rails",
+    "description": "Avoid duplicate integers in hash-syntax `enum` declaration",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/Env",
+    "gem": "rubocop-rails",
+    "description": "Use Feature Flags or config instead of `Rails.env`",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/EnvLocal",
+    "gem": "rubocop-rails",
+    "description": "Use `Rails.env.local?` instead of `Rails.env.development? || Rails.env.test?`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/EnvironmentComparison",
+    "gem": "rubocop-rails",
+    "description": "Favor `Rails.env.production?` over `Rails.env == 'production'`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/EnvironmentVariableAccess",
+    "gem": "rubocop-rails",
+    "description": "Do not access `ENV` directly after initialization",
+    "onByDefault": false,
+    "Include": [
+      "**/app/**/*.rb",
+      "**/config/initializers/**/*.rb",
+      "**/lib/**/*.rb"
+    ],
+    "Exclude": [
+      "**/lib/**/*.rake"
+    ]
+  },
+  {
+    "name": "Rails/Exit",
+    "gem": "rubocop-rails",
+    "description": "Favor `fail`, `break`, `return`, etc. over `exit` in application or library code outside of Rake files to avoid exits during unit testing or running in production",
+    "onByDefault": true,
+    "Include": [
+      "**/app/**/*.rb",
+      "**/config/**/*.rb",
+      "**/lib/**/*.rb"
+    ],
+    "Exclude": [
+      "**/lib/**/*.rake"
+    ]
+  },
+  {
+    "name": "Rails/ExpandedDateRange",
+    "gem": "rubocop-rails",
+    "description": "Checks for expanded date range",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FilePath",
+    "gem": "rubocop-rails",
+    "description": "Use `Rails.root.join` for file path joining",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FindBy",
+    "gem": "rubocop-rails",
+    "description": "Prefer find_by over where.first",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FindById",
+    "gem": "rubocop-rails",
+    "description": "Favor the use of `find` over `where.take!`, `find_by!`, and `find_by_id!` when you need to retrieve a single record by primary key when you expect it to be found",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FindByOrAssignmentMemoization",
+    "gem": "rubocop-rails",
+    "description": "Avoid memoizing `find_by` results with `||=`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FindEach",
+    "gem": "rubocop-rails",
+    "description": "Prefer all.find_each over all.each",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/FreezeTime",
+    "gem": "rubocop-rails",
+    "description": "Prefer `freeze_time` over `travel_to` with an argument of the current time",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/HasAndBelongsToMany",
+    "gem": "rubocop-rails",
+    "description": "Prefer has_many :through to has_and_belongs_to_many",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/HasManyOrHasOneDependent",
+    "gem": "rubocop-rails",
+    "description": "Define the dependent option to the has_many and has_one associations",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/HelperInstanceVariable",
+    "gem": "rubocop-rails",
+    "description": "Do not use instance variables in helpers",
+    "onByDefault": true,
+    "Include": [
+      "**/app/helpers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/HttpPositionalArguments",
+    "gem": "rubocop-rails",
+    "description": "Use keyword arguments instead of positional arguments in http method calls",
+    "onByDefault": true,
+    "Include": [
+      "**/spec/**/*",
+      "**/test/**/*"
+    ]
+  },
+  {
+    "name": "Rails/HttpStatus",
+    "gem": "rubocop-rails",
+    "description": "Enforces use of symbolic or numeric value to define HTTP status",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/HttpStatusNameConsistency",
+    "gem": "rubocop-rails",
+    "description": "Enforces consistency by using the current HTTP status names",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/I18nLazyLookup",
+    "gem": "rubocop-rails",
+    "description": "Checks for places where I18n \"lazy\" lookup can be used",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/I18nLocaleAssignment",
+    "gem": "rubocop-rails",
+    "description": "Prefer the usage of `I18n.with_locale` instead of manually updating `I18n.locale` value",
+    "onByDefault": true,
+    "Include": [
+      "**/spec/**/*.rb",
+      "**/test/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/I18nLocaleTexts",
+    "gem": "rubocop-rails",
+    "description": "Enforces use of I18n and locale files instead of locale specific strings",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/IgnoredColumnsAssignment",
+    "gem": "rubocop-rails",
+    "description": "Looks for assignments of `ignored_columns` that override previous assignments",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/IgnoredSkipActionFilterOption",
+    "gem": "rubocop-rails",
+    "description": "Checks that `if` and `only` (or `except`) are not used together as options of `skip_*` action filter",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb",
+      "**/app/mailers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/IndexBy",
+    "gem": "rubocop-rails",
+    "description": "Prefer `index_by` over `each_with_object`, `to_h`, or `map`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/IndexWith",
+    "gem": "rubocop-rails",
+    "description": "Prefer `index_with` over `each_with_object`, `to_h`, or `map`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Inquiry",
+    "gem": "rubocop-rails",
+    "description": "Prefer Ruby's comparison operators over Active Support's `Array#inquiry` and `String#inquiry`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/InverseOf",
+    "gem": "rubocop-rails",
+    "description": "Checks for associations where the inverse cannot be determined automatically",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/LexicallyScopedActionFilter",
+    "gem": "rubocop-rails",
+    "description": "Checks that methods specified in the filter's `only` or `except` options are explicitly defined in the class",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb",
+      "**/app/mailers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/LinkToBlank",
+    "gem": "rubocop-rails",
+    "description": "Checks that `link_to` with a `target: \"_blank\"` have a `rel: \"noopener\"` option passed to them",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/MailerName",
+    "gem": "rubocop-rails",
+    "description": "Mailer should end with `Mailer` suffix",
+    "onByDefault": true,
+    "Include": [
+      "**/app/mailers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/MatchRoute",
+    "gem": "rubocop-rails",
+    "description": "Don't use `match` to define any routes unless there is a need to map multiple request types among [:get, :post, :patch, :put, :delete] to a single action using the `:via` option",
+    "onByDefault": true,
+    "Include": [
+      "**/config/routes.rb",
+      "**/config/routes/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/MigrationClassName",
+    "gem": "rubocop-rails",
+    "description": "The class name of the migration should match its file name",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/MultipleRoutePaths",
+    "gem": "rubocop-rails",
+    "description": "Checks for mapping a route with multiple paths, which is deprecated and will be removed in Rails 8.1",
+    "onByDefault": true,
+    "Include": [
+      "**/config/routes.rb",
+      "**/config/routes/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/NegateInclude",
+    "gem": "rubocop-rails",
+    "description": "Prefer `collection.exclude?(obj)` over `!collection.include?(obj)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/NotNullColumn",
+    "gem": "rubocop-rails",
+    "description": "Do not add a NOT NULL column without a default value to existing tables",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/OrderArguments",
+    "gem": "rubocop-rails",
+    "description": "Prefer symbol arguments over strings in `order` method",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/OrderById",
+    "gem": "rubocop-rails",
+    "description": "Do not use the `id` column for ordering. Use a timestamp column to order chronologically",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/Output",
+    "gem": "rubocop-rails",
+    "description": "Checks for calls to puts, print, etc",
+    "onByDefault": true,
+    "Include": [
+      "**/app/**/*.rb",
+      "**/config/**/*.rb",
+      "**/db/**/*.rb",
+      "**/lib/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/OutputSafety",
+    "gem": "rubocop-rails",
+    "description": "The use of `html_safe` or `raw` may be a security risk",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Pick",
+    "gem": "rubocop-rails",
+    "description": "Prefer `pick` over `pluck(...).first`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Pluck",
+    "gem": "rubocop-rails",
+    "description": "Prefer `pluck` over `map { ... }`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/PluckId",
+    "gem": "rubocop-rails",
+    "description": "Use `ids` instead of `pluck(:id)` or `pluck(primary_key)`",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/PluckInWhere",
+    "gem": "rubocop-rails",
+    "description": "Use `select` instead of `pluck` in `where` query methods",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/PluralizationGrammar",
+    "gem": "rubocop-rails",
+    "description": "Checks for incorrect grammar when using methods like `3.day.ago`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Presence",
+    "gem": "rubocop-rails",
+    "description": "Checks code that can be written more easily using `Object#presence` defined by Active Support",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Present",
+    "gem": "rubocop-rails",
+    "description": "Enforces use of `present?`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RakeEnvironment",
+    "gem": "rubocop-rails",
+    "description": "Include `:environment` as a dependency for all Rake tasks",
+    "onByDefault": true,
+    "Include": [
+      "**/Rakefile",
+      "**/*.rake"
+    ],
+    "Exclude": [
+      "**/lib/capistrano/tasks/**/*.rake"
+    ]
+  },
+  {
+    "name": "Rails/ReadWriteAttribute",
+    "gem": "rubocop-rails",
+    "description": "Checks for read_attribute(:attr) and write_attribute(:attr, val)",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/RedirectBackOrTo",
+    "gem": "rubocop-rails",
+    "description": "Use `redirect_back_or_to` instead of `redirect_back` with `fallback_location` option",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RedundantActiveRecordAllMethod",
+    "gem": "rubocop-rails",
+    "description": "Detect redundant `all` used as a receiver for Active Record query methods",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RedundantAllowNil",
+    "gem": "rubocop-rails",
+    "description": "Finds redundant use of `allow_nil` when `allow_blank` is set to certain values in model validations",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/RedundantForeignKey",
+    "gem": "rubocop-rails",
+    "description": "Checks for associations where the `:foreign_key` option is redundant",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RedundantPresenceValidationOnBelongsTo",
+    "gem": "rubocop-rails",
+    "description": "Checks for redundant presence validation on belongs_to association",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RedundantReceiverInWithOptions",
+    "gem": "rubocop-rails",
+    "description": "Checks for redundant receiver in `with_options`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RedundantTravelBack",
+    "gem": "rubocop-rails",
+    "description": "Checks for redundant `travel_back` calls",
+    "onByDefault": true,
+    "Include": [
+      "**/spec/**/*.rb",
+      "**/test/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ReflectionClassName",
+    "gem": "rubocop-rails",
+    "description": "Use a string for `class_name` option value in the definition of a reflection",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RefuteMethods",
+    "gem": "rubocop-rails",
+    "description": "Use `assert_not` methods instead of `refute` methods",
+    "onByDefault": true,
+    "Include": [
+      "**/test/**/*"
+    ]
+  },
+  {
+    "name": "Rails/RelativeDateConstant",
+    "gem": "rubocop-rails",
+    "description": "Do not assign relative date to constants",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RenderInline",
+    "gem": "rubocop-rails",
+    "description": "Prefer using a template over inline rendering",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RenderPlainText",
+    "gem": "rubocop-rails",
+    "description": "Prefer `render plain:` over `render text:`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RequestReferer",
+    "gem": "rubocop-rails",
+    "description": "Use consistent syntax for request.referer",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RequireDependency",
+    "gem": "rubocop-rails",
+    "description": "Do not use `require_dependency` when running in Zeitwerk mode. `require_dependency` is for autoloading in classic mode",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/ResponseParsedBody",
+    "gem": "rubocop-rails",
+    "description": "Prefer `response.parsed_body` to custom parsing logic for `response.body`",
+    "onByDefault": true,
+    "Include": [
+      "**/spec/controllers/**/*.rb",
+      "**/spec/requests/**/*.rb",
+      "**/test/controllers/**/*.rb",
+      "**/test/integration/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ReversibleMigration",
+    "gem": "rubocop-rails",
+    "description": "Checks whether the change method of the migration file is reversible",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ReversibleMigrationMethodDefinition",
+    "gem": "rubocop-rails",
+    "description": "Checks whether the migration implements either a `change` method or both an `up` and a `down` method",
+    "onByDefault": false,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/RootJoinChain",
+    "gem": "rubocop-rails",
+    "description": "Use a single `#join` instead of chaining on `Rails.root` or `Rails.public_path`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RootPathnameMethods",
+    "gem": "rubocop-rails",
+    "description": "Use `Rails.root` IO methods instead of passing it to `File`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/RootPublicPath",
+    "gem": "rubocop-rails",
+    "description": "Favor `Rails.public_path` over `Rails.root` with `'public'`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/SafeNavigation",
+    "gem": "rubocop-rails",
+    "description": "Use Ruby's safe navigation operator (`&.`) instead of `try!`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/SafeNavigationWithBlank",
+    "gem": "rubocop-rails",
+    "description": "Avoid `foo&.blank?` in conditionals",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/SaveBang",
+    "gem": "rubocop-rails",
+    "description": "Identifies possible cases where Active Record save! or related should be used",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/SchemaComment",
+    "gem": "rubocop-rails",
+    "description": "Enforces the use of the `comment` option when adding a new table or column to the database during a migration",
+    "onByDefault": false
+  },
+  {
+    "name": "Rails/ScopeArgs",
+    "gem": "rubocop-rails",
+    "description": "Checks the arguments of ActiveRecord scopes",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/SelectMap",
+    "gem": "rubocop-rails",
+    "description": "Checks for uses of `select(:column_name)` with `map(&:column_name)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ShortI18n",
+    "gem": "rubocop-rails",
+    "description": "Use the short form of the I18n methods: `t` instead of `translate` and `l` instead of `localize`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/SkipsModelValidations",
+    "gem": "rubocop-rails",
+    "description": "Use methods that skips model validations with caution",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/SquishedSQLHeredocs",
+    "gem": "rubocop-rails",
+    "description": "Checks SQL heredocs to use `.squish`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/StripHeredoc",
+    "gem": "rubocop-rails",
+    "description": "Enforces the use of squiggly heredoc over `strip_heredoc`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/StrongParametersExpect",
+    "gem": "rubocop-rails",
+    "description": "Enforces the use of `ActionController::Parameters#expect` as a method for strong parameter handling",
+    "onByDefault": true,
+    "Include": [
+      "**/app/controllers/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/TableNameAssignment",
+    "gem": "rubocop-rails",
+    "description": "Do not use `self.table_name =`. Use Inflections or `table_name_prefix` instead",
+    "onByDefault": false,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ThreeStateBooleanColumn",
+    "gem": "rubocop-rails",
+    "description": "Add a default value and a `NOT NULL` constraint to boolean columns",
+    "onByDefault": true,
+    "Include": [
+      "**/db/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/TimeZone",
+    "gem": "rubocop-rails",
+    "description": "Checks the correct usage of time zone aware methods",
+    "onByDefault": true,
+    "Exclude": [
+      "**/*.gemspec"
+    ]
+  },
+  {
+    "name": "Rails/TimeZoneAssignment",
+    "gem": "rubocop-rails",
+    "description": "Prefer the usage of `Time.use_zone` instead of manually updating `Time.zone` value",
+    "onByDefault": true,
+    "Include": [
+      "**/spec/**/*.rb",
+      "**/test/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/ToFormattedS",
+    "gem": "rubocop-rails",
+    "description": "Checks for consistent uses of `to_fs` or `to_formatted_s`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/ToSWithArgument",
+    "gem": "rubocop-rails",
+    "description": "Identifies passing any argument to `#to_s`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/TopLevelHashWithIndifferentAccess",
+    "gem": "rubocop-rails",
+    "description": "Identifies top-level `HashWithIndifferentAccess`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/TransactionExitStatement",
+    "gem": "rubocop-rails",
+    "description": "Avoid the usage of `return`, `break` and `throw` in transaction blocks",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/UniqBeforePluck",
+    "gem": "rubocop-rails",
+    "description": "Prefer the use of uniq or distinct before pluck",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/UniqueValidationWithoutIndex",
+    "gem": "rubocop-rails",
+    "description": "Uniqueness validation should have a unique index on the database column",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/UnknownEnv",
+    "gem": "rubocop-rails",
+    "description": "Use correct environment name",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/UnusedIgnoredColumns",
+    "gem": "rubocop-rails",
+    "description": "Remove a column that does not exist from `ignored_columns`",
+    "onByDefault": false,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/UnusedRenderContent",
+    "gem": "rubocop-rails",
+    "description": "Do not specify body content for a response with a non-content status code",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/Validation",
+    "gem": "rubocop-rails",
+    "description": "Use validates :attribute, hash of validations",
+    "onByDefault": true,
+    "Include": [
+      "**/app/models/**/*.rb"
+    ]
+  },
+  {
+    "name": "Rails/WhereEquals",
+    "gem": "rubocop-rails",
+    "description": "Pass conditions to `where` and `where.not` as a hash instead of manually constructing SQL",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/WhereExists",
+    "gem": "rubocop-rails",
+    "description": "Prefer `exists?(...)` over `where(...).exists?`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/WhereMissing",
+    "gem": "rubocop-rails",
+    "description": "Use `where.missing(...)` to find missing relationship records",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/WhereNot",
+    "gem": "rubocop-rails",
+    "description": "Use `where.not(...)` instead of manually constructing negated SQL in `where`",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/WhereNotWithMultipleConditions",
+    "gem": "rubocop-rails",
+    "description": "Do not use `where.not(...)` with multiple conditions",
+    "onByDefault": true
+  },
+  {
+    "name": "Rails/WhereRange",
+    "gem": "rubocop-rails",
+    "description": "Use ranges in `where` instead of manually constructing SQL",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/AncestorsInclude",
+    "gem": "rubocop-performance",
+    "description": "Use `A <= B` instead of `A.ancestors.include?(B)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ArraySemiInfiniteRangeSlice",
+    "gem": "rubocop-performance",
+    "description": "Identifies places where slicing arrays with semi-infinite ranges can be replaced by `Array#take` and `Array#drop`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/BigDecimalWithNumericArgument",
+    "gem": "rubocop-performance",
+    "description": "Convert numeric literal to string and pass it to `BigDecimal`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/BindCall",
+    "gem": "rubocop-performance",
+    "description": "Use `bind_call(obj, args, ...)` instead of `bind(obj).call(args, ...)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/BlockGivenWithExplicitBlock",
+    "gem": "rubocop-performance",
+    "description": "Check block argument explicitly instead of using `block_given?`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/Caller",
+    "gem": "rubocop-performance",
+    "description": "Use `caller(n..n)` instead of `caller`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/CaseWhenSplat",
+    "gem": "rubocop-performance",
+    "description": "Reordering `when` conditions with a splat to the end of the `when` branches can improve performance",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/Casecmp",
+    "gem": "rubocop-performance",
+    "description": "Use `casecmp` rather than `downcase ==`, `upcase ==`, `== downcase`, or `== upcase`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/ChainArrayAllocation",
+    "gem": "rubocop-performance",
+    "description": "Instead of chaining array methods that allocate new arrays, mutate an existing array",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/CollectionLiteralInLoop",
+    "gem": "rubocop-performance",
+    "description": "Extract Array and Hash literals outside of loops into local variables or constants",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/CompareWithBlock",
+    "gem": "rubocop-performance",
+    "description": "Use `sort_by(&:foo)` instead of `sort { |a, b| a.foo <=> b.foo }`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ConcurrentMonotonicTime",
+    "gem": "rubocop-performance",
+    "description": "Use `Process.clock_gettime(Process::CLOCK_MONOTONIC)` instead of `Concurrent.monotonic_time`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ConstantRegexp",
+    "gem": "rubocop-performance",
+    "description": "Finds regular expressions with dynamic components that are all constants",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/Count",
+    "gem": "rubocop-performance",
+    "description": "Use `count` instead of `{select,find_all,filter,reject}...{size,count,length}`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/DeletePrefix",
+    "gem": "rubocop-performance",
+    "description": "Use `delete_prefix` instead of `gsub`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/DeleteSuffix",
+    "gem": "rubocop-performance",
+    "description": "Use `delete_suffix` instead of `gsub`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/Detect",
+    "gem": "rubocop-performance",
+    "description": "Use `detect` instead of `select.first`, `find_all.first`, `filter.first`, `select.last`, `find_all.last`, and `filter.last`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/DoubleStartEndWith",
+    "gem": "rubocop-performance",
+    "description": "Use `str.{start,end}_with?(x, ..., y, ...)` instead of `str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/EndWith",
+    "gem": "rubocop-performance",
+    "description": "Use `end_with?` instead of a regex match anchored to the end of a string",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/FixedSize",
+    "gem": "rubocop-performance",
+    "description": "Do not compute the size of statically sized objects except in constants",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/FlatMap",
+    "gem": "rubocop-performance",
+    "description": "Use `Enumerable#flat_map` instead of `Enumerable#map...Array#flatten(1)` or `Enumerable#collect..Array#flatten(1)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/InefficientHashSearch",
+    "gem": "rubocop-performance",
+    "description": "Use `key?` or `value?` instead of `keys.include?` or `values.include?`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/IoReadlines",
+    "gem": "rubocop-performance",
+    "description": "Use `IO.each_line` (`IO#each_line`) instead of `IO.readlines` (`IO#readlines`)",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/MapCompact",
+    "gem": "rubocop-performance",
+    "description": "Use `filter_map` instead of `collection.map(&:do_something).compact`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/MapMethodChain",
+    "gem": "rubocop-performance",
+    "description": "Checks if the `map` method is used in a chain",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/MethodObjectAsBlock",
+    "gem": "rubocop-performance",
+    "description": "Use block explicitly instead of block-passing a method object",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/OpenStruct",
+    "gem": "rubocop-performance",
+    "description": "Use `Struct` instead of `OpenStruct`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/RangeInclude",
+    "gem": "rubocop-performance",
+    "description": "Use `Range#cover?` instead of `Range#include?` (or `Range#member?`)",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantBlockCall",
+    "gem": "rubocop-performance",
+    "description": "Use `yield` instead of `block.call`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantEqualityComparisonBlock",
+    "gem": "rubocop-performance",
+    "description": "Checks for uses `Enumerable#all?`, `Enumerable#any?`, `Enumerable#one?`, or `Enumerable#none?` are compared with `===` or similar methods in block",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantMatch",
+    "gem": "rubocop-performance",
+    "description": "Use `=~` instead of `String#match` or `Regexp#match` in a context where the returned `MatchData` is not needed",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantMerge",
+    "gem": "rubocop-performance",
+    "description": "Use Hash#[]=, rather than Hash#merge! with a single key-value pair",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantSortBlock",
+    "gem": "rubocop-performance",
+    "description": "Use `sort` instead of `sort { |a, b| a <=> b }`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantSplitRegexpArgument",
+    "gem": "rubocop-performance",
+    "description": "Identifies places where `split` argument can be replaced from a deterministic regexp to a string",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RedundantStringChars",
+    "gem": "rubocop-performance",
+    "description": "Checks for redundant `String#chars`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/RegexpMatch",
+    "gem": "rubocop-performance",
+    "description": "Use `match?` instead of `Regexp#match`, `String#match`, `Symbol#match`, `Regexp#===`, or `=~` when `MatchData` is not used",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ReverseEach",
+    "gem": "rubocop-performance",
+    "description": "Use `reverse_each` instead of `reverse.each`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ReverseFirst",
+    "gem": "rubocop-performance",
+    "description": "Use `last(n).reverse` instead of `reverse.first(n)`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/SelectMap",
+    "gem": "rubocop-performance",
+    "description": "Use `filter_map` instead of `ary.select(&:foo).map(&:bar)`",
+    "onByDefault": false
+  },
+  {
+    "name": "Performance/Size",
+    "gem": "rubocop-performance",
+    "description": "Use `size` instead of `count` for counting the number of elements in `Array` and `Hash`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/SortReverse",
+    "gem": "rubocop-performance",
+    "description": "Use `sort.reverse` instead of `sort { |a, b| b <=> a }`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/Squeeze",
+    "gem": "rubocop-performance",
+    "description": "Use `squeeze('a')` instead of `gsub(/a+/, 'a')`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/StartWith",
+    "gem": "rubocop-performance",
+    "description": "Use `start_with?` instead of a regex match anchored to the beginning of a string",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/StringBytesize",
+    "gem": "rubocop-performance",
+    "description": "Use `String#bytesize` instead of calculating the size of the bytes array",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/StringIdentifierArgument",
+    "gem": "rubocop-performance",
+    "description": "Use symbol identifier argument instead of string identifier argument",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/StringInclude",
+    "gem": "rubocop-performance",
+    "description": "Use `String#include?` instead of a regex match with literal-only pattern",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/StringReplacement",
+    "gem": "rubocop-performance",
+    "description": "Use `tr` instead of `gsub` when you are replacing the same number of characters. Use `delete` instead of `gsub` when you are deleting characters",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/Sum",
+    "gem": "rubocop-performance",
+    "description": "Use `sum` instead of a custom array summation",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/TimesMap",
+    "gem": "rubocop-performance",
+    "description": "Checks for .times.map calls",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/UnfreezeString",
+    "gem": "rubocop-performance",
+    "description": "Use unary plus to get an unfrozen string literal",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/UriDefaultParser",
+    "gem": "rubocop-performance",
+    "description": "Use `URI::DEFAULT_PARSER` instead of `URI::Parser.new`",
+    "onByDefault": true
+  },
+  {
+    "name": "Performance/ZipWithoutBlock",
+    "gem": "rubocop-performance",
+    "description": "Checks for `map { |id| [id] }` and suggests replacing it with `zip`",
+    "onByDefault": true
+  }
+]

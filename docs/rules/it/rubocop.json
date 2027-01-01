@@ -1,0 +1,2286 @@
+{
+  "rubocop:lint-ambiguous-assignment": {
+    "source": "f6ced84aa74d8cbc",
+    "name": "Segnala le assegnazioni abbreviate scritte male",
+    "description": "Segnala le assegnazioni abbreviate scritte male. Esegue la cop `Lint/AmbiguousAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ambiguous-block-association": {
+    "source": "b77c2a98e443339f",
+    "name": "Segnala l'associazione ambigua di un blocco a un metodo quando il parametro è passato senza parentesi",
+    "description": "Segnala l'associazione ambigua di un blocco a un metodo quando il parametro è passato senza parentesi. Esegue la cop `Lint/AmbiguousBlockAssociation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ambiguous-operator": {
+    "source": "e2da837b8eeaa57f",
+    "name": "Segnala gli operatori ambigui nel primo argomento di una chiamata senza parentesi",
+    "description": "Segnala gli operatori ambigui nel primo argomento di una chiamata senza parentesi. Esegue la cop `Lint/AmbiguousOperator` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ambiguous-operator-precedence": {
+    "source": "47b115ccf166b8d2",
+    "name": "Segnala le espressioni con più operazioni binarie di precedenza ambigua",
+    "description": "Segnala le espressioni con più operazioni binarie di precedenza ambigua. Esegue la cop `Lint/AmbiguousOperatorPrecedence` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ambiguous-range": {
+    "source": "782ec86ac3789c16",
+    "name": "Segnala gli intervalli con estremi ambigui",
+    "description": "Segnala gli intervalli con estremi ambigui. Esegue la cop `Lint/AmbiguousRange` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ambiguous-regexp-literal": {
+    "source": "dfa8aefb4b419fad",
+    "name": "Segnala le espressioni regolari ambigue nel primo argomento di una chiamata senza parentesi",
+    "description": "Segnala le espressioni regolari ambigue nel primo argomento di una chiamata senza parentesi. Esegue la cop `Lint/AmbiguousRegexpLiteral` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-array-literal-in-regexp": {
+    "source": "7407fac9ba3e65b7",
+    "name": "Segnala gli array letterali interpolati in un'espressione regolare",
+    "description": "Segnala gli array letterali interpolati in un'espressione regolare. Esegue la cop `Lint/ArrayLiteralInRegexp` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-assignment-in-condition": {
+    "source": "5953e462275b3315",
+    "name": "Non usare assegnazioni nelle condizioni",
+    "description": "Non usare assegnazioni nelle condizioni. Esegue la cop `Lint/AssignmentInCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-big-decimal-new": {
+    "source": "277b5f7e06de2fec",
+    "name": "BigDecimal.new() è deprecato",
+    "description": "`BigDecimal.new()` è deprecato. Usare `BigDecimal()`. Esegue la cop `Lint/BigDecimalNew` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-binary-operator-with-identical-operands": {
+    "source": "12598a9b18326b38",
+    "name": "Segnala gli operatori binari con i due operandi identici",
+    "description": "Segnala gli operatori binari con i due operandi identici. Esegue la cop `Lint/BinaryOperatorWithIdenticalOperands` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-boolean-symbol": {
+    "source": "e5b10af46ae463d2",
+    "name": "Segnala i simboli :true e :false",
+    "description": "Segnala i simboli `:true` e `:false`. Esegue la cop `Lint/BooleanSymbol` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-circular-argument-reference": {
+    "source": "2f02ecbad149d1b3",
+    "name": "I valori predefiniti degli argomenti facoltativi non devono fare riferimento all'argomento stesso",
+    "description": "I valori predefiniti degli argomenti facoltativi non devono fare riferimento all'argomento stesso. Esegue la cop `Lint/CircularArgumentReference` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-constant-definition-in-block": {
+    "source": "082d3d98a29c2cf9",
+    "name": "Non definire costanti dentro un blocco",
+    "description": "Non definire costanti dentro un blocco. Esegue la cop `Lint/ConstantDefinitionInBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-constant-overwritten-in-rescue": {
+    "source": "c4fe00886964b216",
+    "name": "Segnala chi sovrascrive un'eccezione con il suo risultato usando rescue =>",
+    "description": "Segnala chi sovrascrive un'eccezione con il suo risultato usando `rescue =>`. Esegue la cop `Lint/ConstantOverwrittenInRescue` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-constant-reassignment": {
+    "source": "dc1a9442f48e40ff",
+    "name": "Segnala le costanti assegnate di nuovo",
+    "description": "Segnala le costanti assegnate di nuovo. Esegue la cop `Lint/ConstantReassignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-constant-resolution": {
+    "source": "46abaec8af287e41",
+    "name": "Controlla che le costanti siano qualificate per intero con ::",
+    "description": "Controlla che le costanti siano qualificate per intero con `::`. Esegue la cop `Lint/ConstantResolution` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-data-define-override": {
+    "source": "3efb16ba4aebaefc",
+    "name": "Vieta di ridefinire i metodi predefiniti di Data con Data.define",
+    "description": "Vieta di ridefinire i metodi predefiniti di `Data` con `Data.define`. Esegue la cop `Lint/DataDefineOverride` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-debugger": {
+    "source": "9306f1352760491f",
+    "name": "Segnala le chiamate al debugger",
+    "description": "Segnala le chiamate al debugger. Esegue la cop `Lint/Debugger` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-debugger`, che legge anche i template ERB, quindi è disattivata in modo predefinito."
+  },
+  "rubocop:lint-deprecated-class-methods": {
+    "source": "bcc29d0de2ba8f51",
+    "name": "Segnala le chiamate a metodi di classe deprecati",
+    "description": "Segnala le chiamate a metodi di classe deprecati. Esegue la cop `Lint/DeprecatedClassMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-deprecated-constants": {
+    "source": "47a7600fec2be2d2",
+    "name": "Segnala le costanti deprecate",
+    "description": "Segnala le costanti deprecate. Esegue la cop `Lint/DeprecatedConstants` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-deprecated-open-ssl-constant": {
+    "source": "76f1a69b2c459c56",
+    "name": "Non usare le costanti degli algoritmi per OpenSSL::Cipher e OpenSSL::Digest",
+    "description": "Non usare le costanti degli algoritmi per `OpenSSL::Cipher` e `OpenSSL::Digest`. Esegue la cop `Lint/DeprecatedOpenSSLConstant` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-disjunctive-assignment-in-constructor": {
+    "source": "00d90b3ffeb5f69c",
+    "name": "Nel costruttore è preferibile un'assegnazione semplice a una condizionale",
+    "description": "Nel costruttore è preferibile un'assegnazione semplice a una condizionale. Esegue la cop `Lint/DisjunctiveAssignmentInConstructor` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-branch": {
+    "source": "1ffb36f55f46553c",
+    "name": "Controlla che non ci siano corpi ripetuti nei costrutti if/unless, case-when e rescue",
+    "description": "Controlla che non ci siano corpi ripetuti nei costrutti `if/unless`, `case-when` e `rescue`. Esegue la cop `Lint/DuplicateBranch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-case-condition": {
+    "source": "32ad9a06ac5aec43",
+    "name": "Non ripetere i valori nelle condizioni di un case",
+    "description": "Non ripetere i valori nelle condizioni di un case. Esegue la cop `Lint/DuplicateCaseCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-elsif-condition": {
+    "source": "00548beed383335e",
+    "name": "Non ripetere le condizioni usate negli elsif",
+    "description": "Non ripetere le condizioni usate negli `elsif`. Esegue la cop `Lint/DuplicateElsifCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-hash-key": {
+    "source": "8d70e2c1a6879b08",
+    "name": "Segnala le chiavi ripetute negli hash letterali",
+    "description": "Segnala le chiavi ripetute negli hash letterali. Esegue la cop `Lint/DuplicateHashKey` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-magic-comment": {
+    "source": "aa2da734a8e350f8",
+    "name": "Segnala i commenti magici ripetuti",
+    "description": "Segnala i commenti magici ripetuti. Esegue la cop `Lint/DuplicateMagicComment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-match-pattern": {
+    "source": "c5401d0906f0e1ab",
+    "name": "Non ripetere i pattern nelle parole chiave in",
+    "description": "Non ripetere i pattern nelle parole chiave `in`. Esegue la cop `Lint/DuplicateMatchPattern` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-methods": {
+    "source": "06794d7d05db8831",
+    "name": "Segnala le definizioni ripetute dello stesso metodo",
+    "description": "Segnala le definizioni ripetute dello stesso metodo. Esegue la cop `Lint/DuplicateMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-regexp-character-class-element": {
+    "source": "d500f118fd876039",
+    "name": "Segnala gli elementi ripetuti nelle classi di caratteri delle espressioni regolari",
+    "description": "Segnala gli elementi ripetuti nelle classi di caratteri delle espressioni regolari. Esegue la cop `Lint/DuplicateRegexpCharacterClassElement` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-require": {
+    "source": "7cfeaec592f5fc66",
+    "name": "Segnala i require e require_relative ripetuti",
+    "description": "Segnala i `require` e `require_relative` ripetuti. Esegue la cop `Lint/DuplicateRequire` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-rescue-exception": {
+    "source": "16ae43443ecff255",
+    "name": "Controlla che non ci siano eccezioni ripetute nelle espressioni rescue",
+    "description": "Controlla che non ci siano eccezioni ripetute nelle espressioni `rescue`. Esegue la cop `Lint/DuplicateRescueException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-duplicate-set-element": {
+    "source": "275f7d474327b61e",
+    "name": "Segnala gli elementi ripetuti in un Set",
+    "description": "Segnala gli elementi ripetuti in un Set. Esegue la cop `Lint/DuplicateSetElement` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-each-with-object-argument": {
+    "source": "f1b6fb6f22729c7f",
+    "name": "Segnala gli argomenti immutabili passati a each_with_object",
+    "description": "Segnala gli argomenti immutabili passati a each_with_object. Esegue la cop `Lint/EachWithObjectArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-else-layout": {
+    "source": "a0ced01e886b3056",
+    "name": "Segnala le disposizioni insolite del codice in un blocco else",
+    "description": "Segnala le disposizioni insolite del codice in un blocco else. Esegue la cop `Lint/ElseLayout` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-block": {
+    "source": "4efc2c75d5bf0d71",
+    "name": "Segnala i blocchi senza corpo",
+    "description": "Segnala i blocchi senza corpo. Esegue la cop `Lint/EmptyBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-class": {
+    "source": "3d6f9fe7dfab99b8",
+    "name": "Segnala le classi e le metaclassi senza corpo",
+    "description": "Segnala le classi e le metaclassi senza corpo. Esegue la cop `Lint/EmptyClass` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-conditional-body": {
+    "source": "8b2c70e8ff95cc5a",
+    "name": "Segnala i rami if, elsif e unless senza corpo",
+    "description": "Segnala i rami `if`, `elsif` e `unless` senza corpo. Esegue la cop `Lint/EmptyConditionalBody` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-ensure": {
+    "source": "24abf8a6cf18c266",
+    "name": "Segnala i blocchi ensure vuoti",
+    "description": "Segnala i blocchi ensure vuoti. Esegue la cop `Lint/EmptyEnsure` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-expression": {
+    "source": "dffa37e2e54c464d",
+    "name": "Segnala le espressioni vuote",
+    "description": "Segnala le espressioni vuote. Esegue la cop `Lint/EmptyExpression` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-file": {
+    "source": "376c82119b61092e",
+    "name": "Richiede che i file sorgente Ruby non siano vuoti",
+    "description": "Richiede che i file sorgente Ruby non siano vuoti. Esegue la cop `Lint/EmptyFile` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-in-pattern": {
+    "source": "24d9d8506dd1ddce",
+    "name": "Segnala i rami di pattern in senza corpo",
+    "description": "Segnala i rami di pattern `in` senza corpo. Esegue la cop `Lint/EmptyInPattern` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-interpolation": {
+    "source": "4697dd263e4170d2",
+    "name": "Segnala le interpolazioni vuote nelle stringhe",
+    "description": "Segnala le interpolazioni vuote nelle stringhe. Esegue la cop `Lint/EmptyInterpolation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-empty-when": {
+    "source": "6f29c15091f52699",
+    "name": "Segnala i rami when con il corpo vuoto",
+    "description": "Segnala i rami `when` con il corpo vuoto. Esegue la cop `Lint/EmptyWhen` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ensure-return": {
+    "source": "c6b88f672340ab96",
+    "name": "Non usare return in un blocco ensure",
+    "description": "Non usare return in un blocco ensure. Esegue la cop `Lint/EnsureReturn` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-return-in-ensure`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:lint-erb-new-arguments": {
+    "source": "fe68bc65b2a73298",
+    "name": "Usare gli argomenti per nome :trim_mode e :eoutvar con ERB.new",
+    "description": "Usare gli argomenti per nome `:trim_mode` e `:eoutvar` con `ERB.new`. Esegue la cop `Lint/ErbNewArguments` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-flip-flop": {
+    "source": "5f0bc97279d565fc",
+    "name": "Segnala i flip-flop",
+    "description": "Segnala i flip-flop. Esegue la cop `Lint/FlipFlop` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-float-comparison": {
+    "source": "1247357f314f629c",
+    "name": "Segnala i confronti esatti tra numeri in virgola mobile",
+    "description": "Segnala i confronti esatti tra numeri in virgola mobile. Esegue la cop `Lint/FloatComparison` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-float-out-of-range": {
+    "source": "aecf32eb2cfa1bd2",
+    "name": "Trova i numeri in virgola mobile troppo grandi o troppo piccoli per Ruby",
+    "description": "Trova i numeri in virgola mobile troppo grandi o troppo piccoli per Ruby. Esegue la cop `Lint/FloatOutOfRange` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-format-parameter-mismatch": {
+    "source": "87595837d5225a6f",
+    "name": "Segnala le differenze tra i campi del formato e gli argomenti di format/sprintf/%",
+    "description": "Segnala le differenze tra i campi del formato e gli argomenti di `format`/`sprintf`/`%`. Esegue la cop `Lint/FormatParameterMismatch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-hash-compare-by-identity": {
+    "source": "7e307179ba9ef053",
+    "name": "Preferire Hash#compare_by_identity all'uso di object_id come chiave",
+    "description": "Preferire `Hash#compare_by_identity` all'uso di `object_id` come chiave. Esegue la cop `Lint/HashCompareByIdentity` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-hash-new-with-keyword-arguments-as-default": {
+    "source": "58a31da2163350ab",
+    "name": "Segnala l'uso deprecato degli argomenti per nome come valore predefinito in Hash.new",
+    "description": "Segnala l'uso deprecato degli argomenti per nome come valore predefinito in `Hash.new`. Esegue la cop `Lint/HashNewWithKeywordArgumentsAsDefault` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-heredoc-method-call-position": {
+    "source": "f54285759e50fbe8",
+    "name": "Controlla l'ordine delle chiamate a un metodo il cui ricevente è un HEREDOC",
+    "description": "Controlla l'ordine delle chiamate a un metodo il cui ricevente è un HEREDOC. Esegue la cop `Lint/HeredocMethodCallPosition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-identity-comparison": {
+    "source": "c5e0db9c17b30d17",
+    "name": "Preferire equal? a == nel confronto di object_id",
+    "description": "Preferire `equal?` a `==` nel confronto di `object_id`. Esegue la cop `Lint/IdentityComparison` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-implicit-string-concatenation": {
+    "source": "cc37e61e08ea4a98",
+    "name": "Segnala le stringhe letterali vicine sulla stessa linea, che sarebbe meglio scrivere come una sola",
+    "description": "Segnala le stringhe letterali vicine sulla stessa linea, che sarebbe meglio scrivere come una sola. Esegue la cop `Lint/ImplicitStringConcatenation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-incompatible-io-select-with-fiber-scheduler": {
+    "source": "dfef7c0ec0f5f9d5",
+    "name": "Segnala gli IO.select incompatibili con il Fiber Scheduler",
+    "description": "Segnala gli `IO.select` incompatibili con il Fiber Scheduler. Esegue la cop `Lint/IncompatibleIoSelectWithFiberScheduler` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ineffective-access-modifier": {
+    "source": "691648b616c7f45d",
+    "name": "Segnala i tentativi di impostare con private o protected la visibilità di un metodo di classe, che non hanno effetto",
+    "description": "Segnala i tentativi di impostare con `private` o `protected` la visibilità di un metodo di classe, che non hanno effetto. Esegue la cop `Lint/IneffectiveAccessModifier` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-inherit-exception": {
+    "source": "4f3aa3707e898941",
+    "name": "Evitare di ereditare dalla classe Exception",
+    "description": "Evitare di ereditare dalla classe `Exception`. Esegue la cop `Lint/InheritException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-interpolation-check": {
+    "source": "b647ee8e9cab3e2e",
+    "name": "Segnala l'interpolazione in una stringa tra apici singoli",
+    "description": "Segnala l'interpolazione in una stringa tra apici singoli. Esegue la cop `Lint/InterpolationCheck` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-it-without-arguments-in-block": {
+    "source": "b34c11536e9d8a18",
+    "name": "Controlla le chiamate a it senza argomenti in un blocco",
+    "description": "Controlla le chiamate a `it` senza argomenti in un blocco. Esegue la cop `Lint/ItWithoutArgumentsInBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-lambda-without-literal-block": {
+    "source": "2ca21f814dd65a85",
+    "name": "Controlla gli usi di lambda senza un blocco letterale",
+    "description": "Controlla gli usi di lambda senza un blocco letterale. Esegue la cop `Lint/LambdaWithoutLiteralBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-literal-as-condition": {
+    "source": "9599ac0839909dd3",
+    "name": "Controlla i letterali usati nelle condizioni",
+    "description": "Controlla i letterali usati nelle condizioni. Esegue la cop `Lint/LiteralAsCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-literal-assignment-in-condition": {
+    "source": "9d4898b73e25f9f9",
+    "name": "Segnala le assegnazioni di letterali nelle condizioni",
+    "description": "Segnala le assegnazioni di letterali nelle condizioni. Esegue la cop `Lint/LiteralAssignmentInCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-literal-in-interpolation": {
+    "source": "45c3ee14dc9b76b7",
+    "name": "Segnala i letterali usati nelle interpolazioni",
+    "description": "Segnala i letterali usati nelle interpolazioni. Esegue la cop `Lint/LiteralInInterpolation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-loop": {
+    "source": "f69845f09e51d324",
+    "name": "Usare Kernel#loop con break al posto di begin/end/until o begin/end/while per i cicli con la condizione in fondo",
+    "description": "Usare Kernel#loop con break al posto di begin/end/until o begin/end/while per i cicli con la condizione in fondo. Esegue la cop `Lint/Loop` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-misplaced-magic-comment": {
+    "source": "be0a5ba8aca53412",
+    "name": "Segnala i commenti magici messi dove Ruby li ignora senza dirlo",
+    "description": "Segnala i commenti magici messi dove Ruby li ignora senza dirlo. Esegue la cop `Lint/MisplacedMagicComment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-missing-cop-enable-directive": {
+    "source": "00309210ea28e364",
+    "name": "Cerca un # rubocop:enable dopo # rubocop:disable",
+    "description": "Cerca un `# rubocop:enable` dopo `# rubocop:disable`. Esegue la cop `Lint/MissingCopEnableDirective` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-missing-super": {
+    "source": "98746de524eb6a78",
+    "name": "Segnala i costruttori e i callback del ciclo di vita che non chiamano super",
+    "description": "Segnala i costruttori e i callback del ciclo di vita che non chiamano `super`. Esegue la cop `Lint/MissingSuper` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-mixed-case-range": {
+    "source": "829b4cd87b545876",
+    "name": "Segnala gli intervalli di caratteri tra maiuscole e minuscole, perché di solito comprendono caratteri non voluti",
+    "description": "Segnala gli intervalli di caratteri tra maiuscole e minuscole, perché di solito comprendono caratteri non voluti. Esegue la cop `Lint/MixedCaseRange` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-mixed-regexp-capture-types": {
+    "source": "50f8bb8cef8b3c5a",
+    "name": "Non mescolare gruppi con nome e gruppi numerati in un'espressione regolare",
+    "description": "Non mescolare gruppi con nome e gruppi numerati in un'espressione regolare. Esegue la cop `Lint/MixedRegexpCaptureTypes` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-multiple-comparison": {
+    "source": "603484e914c214ce",
+    "name": "Usare l'operatore && per confrontare più valori",
+    "description": "Usare l'operatore `&&` per confrontare più valori. Esegue la cop `Lint/MultipleComparison` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-nested-method-definition": {
+    "source": "da56cfd278072ed2",
+    "name": "Non definire metodi dentro altri metodi",
+    "description": "Non definire metodi dentro altri metodi. Esegue la cop `Lint/NestedMethodDefinition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-nested-percent-literal": {
+    "source": "8492ed69b3d18d97",
+    "name": "Segnala i letterali con il percento annidati",
+    "description": "Segnala i letterali con il percento annidati. Esegue la cop `Lint/NestedPercentLiteral` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-next-without-accumulator": {
+    "source": "62f2dae4c3f936ea",
+    "name": "Non omettere l'accumulatore quando si chiama next in un blocco reduce/inject",
+    "description": "Non omettere l'accumulatore quando si chiama `next` in un blocco `reduce`/`inject`. Esegue la cop `Lint/NextWithoutAccumulator` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-no-return-in-begin-end-blocks": {
+    "source": "2b2298f71942d57d",
+    "name": "Non usare return dentro un blocco begin..end di cui si assegna il valore",
+    "description": "Non usare `return` dentro un blocco `begin..end` di cui si assegna il valore. Esegue la cop `Lint/NoReturnInBeginEndBlocks` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-non-atomic-file-operation": {
+    "source": "efd488c7072963b6",
+    "name": "Segnala le operazioni non atomiche sui file",
+    "description": "Segnala le operazioni non atomiche sui file. Esegue la cop `Lint/NonAtomicFileOperation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-non-deterministic-require-order": {
+    "source": "239dd70efb76231e",
+    "name": "Ordinare sempre gli array restituiti da Dir.glob quando si caricano i file",
+    "description": "Ordinare sempre gli array restituiti da Dir.glob quando si caricano i file. Esegue la cop `Lint/NonDeterministicRequireOrder` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-non-local-exit-from-iterator": {
+    "source": "20b5f7f985aa06c3",
+    "name": "Non usare return in un iteratore per uscire dal metodo",
+    "description": "Non usare return in un iteratore per uscire dal metodo. Esegue la cop `Lint/NonLocalExitFromIterator` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-number-conversion": {
+    "source": "e91a672fa521c235",
+    "name": "Segnala gli usi non sicuri dei metodi di conversione in numero",
+    "description": "Segnala gli usi non sicuri dei metodi di conversione in numero. Esegue la cop `Lint/NumberConversion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-numbered-parameter-assignment": {
+    "source": "54786ce967c16fa0",
+    "name": "Segnala le assegnazioni a un parametro numerato",
+    "description": "Segnala le assegnazioni a un parametro numerato. Esegue la cop `Lint/NumberedParameterAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-numeric-operation-with-constant-result": {
+    "source": "27396487ca930052",
+    "name": "Segnala le operazioni numeriche con un risultato costante",
+    "description": "Segnala le operazioni numeriche con un risultato costante. Esegue la cop `Lint/NumericOperationWithConstantResult` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-or-assignment-to-constant": {
+    "source": "69de4101488e25c0",
+    "name": "Segnala le assegnazioni condizionali non volute a una costante",
+    "description": "Segnala le assegnazioni condizionali non volute a una costante. Esegue la cop `Lint/OrAssignmentToConstant` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-ordered-magic-comments": {
+    "source": "fc04214c401c9877",
+    "name": "Controlla l'ordine dei commenti magici, e che nessuno preceda lo shebang",
+    "description": "Controlla l'ordine dei commenti magici, e che nessuno preceda lo shebang. Esegue la cop `Lint/OrderedMagicComments` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-out-of-range-regexp-ref": {
+    "source": "55f404b5995240c2",
+    "name": "Segnala i riferimenti a gruppi che l'espressione regolare non ha, perché danno sempre nil",
+    "description": "Segnala i riferimenti a gruppi che l'espressione regolare non ha, perché danno sempre nil. Esegue la cop `Lint/OutOfRangeRegexpRef` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-parentheses-as-grouped-expression": {
+    "source": "0b6aada4a7e18ac7",
+    "name": "Segnala le chiamate a un metodo con uno spazio prima della parentesi",
+    "description": "Segnala le chiamate a un metodo con uno spazio prima della parentesi. Esegue la cop `Lint/ParenthesesAsGroupedExpression` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-percent-string-array": {
+    "source": "a2d12fc8e44aa7f3",
+    "name": "Segnala le virgole e gli apici non voluti nei letterali %w/%W",
+    "description": "Segnala le virgole e gli apici non voluti nei letterali %w/%W. Esegue la cop `Lint/PercentStringArray` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-percent-symbol-array": {
+    "source": "a62f31513d9ba5f8",
+    "name": "Segnala le virgole e i due punti non voluti nei letterali %i/%I",
+    "description": "Segnala le virgole e i due punti non voluti nei letterali %i/%I. Esegue la cop `Lint/PercentSymbolArray` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-raise-exception": {
+    "source": "721e3dcaa921324f",
+    "name": "Segnala i raise o fail che sollevano la classe Exception",
+    "description": "Segnala i `raise` o `fail` che sollevano la classe `Exception`. Esegue la cop `Lint/RaiseException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-rand-one": {
+    "source": "29f329ffb7970062",
+    "name": "Segnala le chiamate rand(1)",
+    "description": "Segnala le chiamate `rand(1)`. Restituiscono sempre `0` e sono probabilmente un errore. Esegue la cop `Lint/RandOne` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-cop-enable-directive": {
+    "source": "9ff48541349bf49b",
+    "name": "Segnala i commenti rubocop:enable che si possono togliere",
+    "description": "Segnala i commenti rubocop:enable che si possono togliere. Esegue la cop `Lint/RedundantCopEnableDirective` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-dir-glob-sort": {
+    "source": "06e3f3d0f54bff48",
+    "name": "Segnala i sort superflui su Dir.glob e Dir[]",
+    "description": "Segnala i `sort` superflui su `Dir.glob` e `Dir[]`. Esegue la cop `Lint/RedundantDirGlobSort` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-regexp-quantifiers": {
+    "source": "ceab06a7026205bb",
+    "name": "Segnala i quantificatori superflui nelle espressioni regolari",
+    "description": "Segnala i quantificatori superflui nelle espressioni regolari. Esegue la cop `Lint/RedundantRegexpQuantifiers` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-require-statement": {
+    "source": "9015b68c147fb209",
+    "name": "Segnala i require non necessari",
+    "description": "Segnala i `require` non necessari. Esegue la cop `Lint/RedundantRequireStatement` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-safe-navigation": {
+    "source": "0500068a72556898",
+    "name": "Segnala le chiamate superflue con la navigazione sicura",
+    "description": "Segnala le chiamate superflue con la navigazione sicura. Esegue la cop `Lint/RedundantSafeNavigation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-splat-expansion": {
+    "source": "0fd8cd2ac05ad8db",
+    "name": "Segnala lo splat usato senza motivo su un letterale",
+    "description": "Segnala lo splat usato senza motivo su un letterale. Esegue la cop `Lint/RedundantSplatExpansion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-string-coercion": {
+    "source": "c49854b014c527ca",
+    "name": "Segnala l'uso di Object#to_s nell'interpolazione delle stringhe",
+    "description": "Segnala l'uso di Object#to_s nell'interpolazione delle stringhe. Esegue la cop `Lint/RedundantStringCoercion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-type-conversion": {
+    "source": "00aa1bfdd5637ac8",
+    "name": "Segnala la conversione superflua di un letterale nel suo stesso tipo",
+    "description": "Segnala la conversione superflua di un letterale nel suo stesso tipo. Esegue la cop `Lint/RedundantTypeConversion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-with-index": {
+    "source": "686aa17093d99a5c",
+    "name": "Segnala i with_index superflui",
+    "description": "Segnala i `with_index` superflui. Esegue la cop `Lint/RedundantWithIndex` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-redundant-with-object": {
+    "source": "a0da5242fb8b9327",
+    "name": "Segnala i with_object superflui",
+    "description": "Segnala i `with_object` superflui. Esegue la cop `Lint/RedundantWithObject` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-refinement-import-methods": {
+    "source": "ced0c81d6078d346",
+    "name": "Usare Refinement#import_methods al posto di include o prepend in un blocco refine",
+    "description": "Usare `Refinement#import_methods` al posto di `include` o `prepend` in un blocco `refine`. Esegue la cop `Lint/RefinementImportMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-regexp-as-condition": {
+    "source": "9509fadf792dff14",
+    "name": "Non usare un'espressione regolare letterale come condizione",
+    "description": "Non usare un'espressione regolare letterale come condizione. Viene confrontata implicitamente con `$_`. Esegue la cop `Lint/RegexpAsCondition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-require-parentheses": {
+    "source": "3751bdf4a6dd1595",
+    "name": "Usare le parentesi nella chiamata al metodo per evitare dubbi sulla precedenza",
+    "description": "Usare le parentesi nella chiamata al metodo per evitare dubbi sulla precedenza. Esegue la cop `Lint/RequireParentheses` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-require-range-parentheses": {
+    "source": "3ef1c94d687aa69c",
+    "name": "Controlla che un intervallo letterale sia tra parentesi quando il suo estremo finale è dopo un a capo",
+    "description": "Controlla che un intervallo letterale sia tra parentesi quando il suo estremo finale è dopo un a capo. Esegue la cop `Lint/RequireRangeParentheses` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-require-relative-self-path": {
+    "source": "47328973de3ea026",
+    "name": "Segnala i file che caricano sé stessi con require_relative",
+    "description": "Segnala i file che caricano sé stessi con `require_relative`. Esegue la cop `Lint/RequireRelativeSelfPath` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-rescue-exception": {
+    "source": "1bc85010b8e1acd4",
+    "name": "Evitare di intercettare la classe Exception",
+    "description": "Evitare di intercettare la classe Exception. Esegue la cop `Lint/RescueException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-rescue-exception`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:lint-rescue-type": {
+    "source": "fc1809b76e06271c",
+    "name": "Evitare di intercettare ciò che non è una costante e potrebbe causare un TypeError",
+    "description": "Evitare di intercettare ciò che non è una costante e potrebbe causare un `TypeError`. Esegue la cop `Lint/RescueType` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-return-in-void-context": {
+    "source": "248007b2dc3a6985",
+    "name": "Segnala i return con un valore dove il valore è ignorato",
+    "description": "Segnala i return con un valore dove il valore è ignorato. Esegue la cop `Lint/ReturnInVoidContext` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-safe-navigation-chain": {
+    "source": "b3a6b5bdf593e662",
+    "name": "Non concatenare una chiamata normale dopo l'operatore di navigazione sicura",
+    "description": "Non concatenare una chiamata normale dopo l'operatore di navigazione sicura. Esegue la cop `Lint/SafeNavigationChain` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-safe-navigation-consistency": {
+    "source": "ad217e9e38b05967",
+    "name": "Controlla che in una condizione con && o || la navigazione sicura sia usata in modo coerente, senza eccessi né mancanze, per tutte le chiamate sullo stesso oggetto",
+    "description": "Controlla che in una condizione con `&&` o `||` la navigazione sicura sia usata in modo coerente, senza eccessi né mancanze, per tutte le chiamate sullo stesso oggetto. Esegue la cop `Lint/SafeNavigationConsistency` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-safe-navigation-with-empty": {
+    "source": "a6103a8d1f5c592b",
+    "name": "Evitare foo&.empty? nelle condizioni",
+    "description": "Evitare `foo&.empty?` nelle condizioni. Esegue la cop `Lint/SafeNavigationWithEmpty` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-script-permission": {
+    "source": "f48bf562219d44ab",
+    "name": "Dare il permesso di esecuzione ai file di script",
+    "description": "Dare il permesso di esecuzione ai file di script. Esegue la cop `Lint/ScriptPermission` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-self-assignment": {
+    "source": "ef6ac00eed9305e0",
+    "name": "Segnala le assegnazioni di una variabile a sé stessa",
+    "description": "Segnala le assegnazioni di una variabile a sé stessa. Esegue la cop `Lint/SelfAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-send-with-mixin-argument": {
+    "source": "9cb36a6dd2ebed97",
+    "name": "Segnala l'uso di send per includere un modulo",
+    "description": "Segnala l'uso di `send` per includere un modulo. Esegue la cop `Lint/SendWithMixinArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-shadowed-argument": {
+    "source": "271d34020773ebd4",
+    "name": "Evitare di riassegnare gli argomenti prima di averli usati",
+    "description": "Evitare di riassegnare gli argomenti prima di averli usati. Esegue la cop `Lint/ShadowedArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-shadowed-exception": {
+    "source": "89daad2e36bd0382",
+    "name": "Evitare di intercettare un'eccezione più generale prima di una più specifica",
+    "description": "Evitare di intercettare un'eccezione più generale prima di una più specifica. Esegue la cop `Lint/ShadowedException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-shadowing-outer-local-variable": {
+    "source": "51a43f50763c8cdc",
+    "name": "Non dare agli argomenti o alle variabili locali di un blocco il nome di una variabile locale esterna",
+    "description": "Non dare agli argomenti o alle variabili locali di un blocco il nome di una variabile locale esterna. Esegue la cop `Lint/ShadowingOuterLocalVariable` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-shared-mutable-default": {
+    "source": "29175f8caa2f784f",
+    "name": "Segnala i letterali modificabili usati come valore predefinito nella creazione di un Hash",
+    "description": "Segnala i letterali modificabili usati come valore predefinito nella creazione di un Hash. Esegue la cop `Lint/SharedMutableDefault` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-struct-new-override": {
+    "source": "ec75b95e73e8a210",
+    "name": "Vieta di ridefinire i metodi predefiniti di Struct con Struct.new",
+    "description": "Vieta di ridefinire i metodi predefiniti di `Struct` con `Struct.new`. Esegue la cop `Lint/StructNewOverride` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-suppressed-exception": {
+    "source": "ca9ea8d8765fced7",
+    "name": "Non nascondere le eccezioni",
+    "description": "Non nascondere le eccezioni. Esegue la cop `Lint/SuppressedException` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-empty-rescue`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:lint-suppressed-exception-in-number-conversion": {
+    "source": "f4f5d0dc619ef12d",
+    "name": "Segnala dove si rischia di nascondere eccezioni che non riguardano la conversione in numero",
+    "description": "Segnala dove si rischia di nascondere eccezioni che non riguardano la conversione in numero. Esegue la cop `Lint/SuppressedExceptionInNumberConversion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-symbol-conversion": {
+    "source": "64f1bb04aeb6436f",
+    "name": "Segnala le conversioni in simbolo non necessarie",
+    "description": "Segnala le conversioni in simbolo non necessarie. Esegue la cop `Lint/SymbolConversion` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-to-enum-arguments": {
+    "source": "6fbcdc94e16088a0",
+    "name": "Controlla che to_enum/enum_for, chiamati per il metodo corrente, abbiano gli argomenti corretti",
+    "description": "Controlla che `to_enum`/`enum_for`, chiamati per il metodo corrente, abbiano gli argomenti corretti. Esegue la cop `Lint/ToEnumArguments` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-to-json": {
+    "source": "060a3d33a47a681a",
+    "name": "Controlla che #to_json abbia un argomento facoltativo",
+    "description": "Controlla che #to_json abbia un argomento facoltativo. Esegue la cop `Lint/ToJSON` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-top-level-return-with-argument": {
+    "source": "865b7a75beb88155",
+    "name": "Trova i return con un argomento al livello più esterno",
+    "description": "Trova i return con un argomento al livello più esterno. Esegue la cop `Lint/TopLevelReturnWithArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-trailing-comma-in-attribute-declaration": {
+    "source": "f9397f263259efa3",
+    "name": "Segnala le virgole finali nelle dichiarazioni di attributi",
+    "description": "Segnala le virgole finali nelle dichiarazioni di attributi. Esegue la cop `Lint/TrailingCommaInAttributeDeclaration` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-triple-quotes": {
+    "source": "c36231e7c758bef3",
+    "name": "Segnala le triple virgolette inutili",
+    "description": "Segnala le triple virgolette inutili. Esegue la cop `Lint/TripleQuotes` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-underscore-prefixed-variable-name": {
+    "source": "4bf59d6f20247e70",
+    "name": "Non usare il prefisso _ per una variabile che viene usata",
+    "description": "Non usare il prefisso `_` per una variabile che viene usata. Esegue la cop `Lint/UnderscorePrefixedVariableName` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unescaped-bracket-in-regexp": {
+    "source": "7cb5967af020340a",
+    "name": "Segnala il carattere ] senza escape nelle espressioni regolari",
+    "description": "Segnala il carattere `]` senza escape nelle espressioni regolari. Esegue la cop `Lint/UnescapedBracketInRegexp` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unexpected-block-arity": {
+    "source": "2767a561fcd0aa42",
+    "name": "Cerca i blocchi con meno argomenti di quelli che il metodo chiamante si aspetta",
+    "description": "Cerca i blocchi con meno argomenti di quelli che il metodo chiamante si aspetta. Esegue la cop `Lint/UnexpectedBlockArity` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unified-integer": {
+    "source": "e1003c4b7805c491",
+    "name": "Usare Integer al posto di Fixnum o Bignum",
+    "description": "Usare Integer al posto di Fixnum o Bignum. Esegue la cop `Lint/UnifiedInteger` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unmodified-reduce-accumulator": {
+    "source": "ed21f3525bfe7f1d",
+    "name": "Segnala i blocchi reduce o inject che non aggiornano l'accumulatore a ogni iterazione",
+    "description": "Segnala i blocchi `reduce` o `inject` che non aggiornano l'accumulatore a ogni iterazione. Esegue la cop `Lint/UnmodifiedReduceAccumulator` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unreachable-code": {
+    "source": "1ce9bc14ba79b447",
+    "name": "Segnala il codice irraggiungibile",
+    "description": "Segnala il codice irraggiungibile. Esegue la cop `Lint/UnreachableCode` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unreachable-loop": {
+    "source": "0e5785a6b9907280",
+    "name": "Segnala i cicli che fanno al massimo un'iterazione",
+    "description": "Segnala i cicli che fanno al massimo un'iterazione. Esegue la cop `Lint/UnreachableLoop` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unreachable-pattern-branch": {
+    "source": "718e02ccf44e9974",
+    "name": "Segnala i rami di pattern in irraggiungibili perché dopo uno che accetta tutto",
+    "description": "Segnala i rami di pattern `in` irraggiungibili perché dopo uno che accetta tutto. Esegue la cop `Lint/UnreachablePatternBranch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unused-block-argument": {
+    "source": "1670862f5bb9fe58",
+    "name": "Segnala gli argomenti di un blocco non usati",
+    "description": "Segnala gli argomenti di un blocco non usati. Esegue la cop `Lint/UnusedBlockArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-unused-method-argument": {
+    "source": "1af8ff0924186f63",
+    "name": "Segnala gli argomenti di un metodo non usati",
+    "description": "Segnala gli argomenti di un metodo non usati. Esegue la cop `Lint/UnusedMethodArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-uri-escape-unescape": {
+    "source": "b176a9bc870582f9",
+    "name": "Il metodo URI.escape è obsoleto e non va usato",
+    "description": "Il metodo `URI.escape` è obsoleto e non va usato. Usare invece `CGI.escape`, `URI.encode_www_form` o `URI.encode_www_form_component`, secondo il caso. Anche il metodo `URI.unescape` è obsoleto e non va usato. Usare invece `CGI.unescape`, `URI.decode_www_form` o `URI.decode_www_form_component`, secondo il caso. Esegue la cop `Lint/UriEscapeUnescape` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-uri-regexp": {
+    "source": "4d740c23396e249b",
+    "name": "Usare URI::DEFAULT_PARSER.make_regexp al posto di URI.regexp",
+    "description": "Usare `URI::DEFAULT_PARSER.make_regexp` al posto di `URI.regexp`. Esegue la cop `Lint/UriRegexp` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-access-modifier": {
+    "source": "12872235f13d3243",
+    "name": "Segnala i modificatori di accesso inutili",
+    "description": "Segnala i modificatori di accesso inutili. Esegue la cop `Lint/UselessAccessModifier` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-assignment": {
+    "source": "7b89a48e231e38c3",
+    "name": "Segnala le assegnazioni inutili a una variabile locale",
+    "description": "Segnala le assegnazioni inutili a una variabile locale. Esegue la cop `Lint/UselessAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-constant-scoping": {
+    "source": "1615f62e5abb2924",
+    "name": "Segnala le costanti con una visibilità senza effetto",
+    "description": "Segnala le costanti con una visibilità senza effetto. Esegue la cop `Lint/UselessConstantScoping` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-default-value-argument": {
+    "source": "40ac309a71580289",
+    "name": "Segnala l'uso di fetch o Array.new con un valore predefinito e un blocco insieme",
+    "description": "Segnala l'uso di `fetch` o `Array.new` con un valore predefinito e un blocco insieme. Esegue la cop `Lint/UselessDefaultValueArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-defined": {
+    "source": "38d3b510823d03b8",
+    "name": "Segnala le chiamate a defined? con stringhe e simboli",
+    "description": "Segnala le chiamate a `defined?` con stringhe e simboli. Il risultato di queste chiamate è sempre vero. Esegue la cop `Lint/UselessDefined` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-else-without-rescue": {
+    "source": "06eb32b32fbab5a0",
+    "name": "Segnala gli else inutili in begin..end senza rescue",
+    "description": "Segnala gli `else` inutili in `begin..end` senza `rescue`. Esegue la cop `Lint/UselessElseWithoutRescue` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-method-definition": {
+    "source": "b6eef8edea71d7a2",
+    "name": "Segnala le definizioni di metodi inutili",
+    "description": "Segnala le definizioni di metodi inutili. Esegue la cop `Lint/UselessMethodDefinition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-numeric-operation": {
+    "source": "685c0455db25ee12",
+    "name": "Segnala le operazioni numeriche inutili",
+    "description": "Segnala le operazioni numeriche inutili. Esegue la cop `Lint/UselessNumericOperation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-or": {
+    "source": "c46ec9c6055a3ce4",
+    "name": "Segnala gli OR inutili",
+    "description": "Segnala gli OR inutili. Esegue la cop `Lint/UselessOr` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-rescue": {
+    "source": "f026fd78b726dea3",
+    "name": "Segnala i rescue inutili",
+    "description": "Segnala i `rescue` inutili. Esegue la cop `Lint/UselessRescue` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-ruby2-keywords": {
+    "source": "c94a1a87c1311823",
+    "name": "Trova gli usi non necessari di ruby2_keywords",
+    "description": "Trova gli usi non necessari di `ruby2_keywords`. Esegue la cop `Lint/UselessRuby2Keywords` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-setter-call": {
+    "source": "f82dd4eb0c489b5b",
+    "name": "Segnala le chiamate inutili a un setter di una variabile locale",
+    "description": "Segnala le chiamate inutili a un setter di una variabile locale. Esegue la cop `Lint/UselessSetterCall` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-useless-times": {
+    "source": "598450f138df3c38",
+    "name": "Segnala le chiamate inutili a Integer#times",
+    "description": "Segnala le chiamate inutili a `Integer#times`. Esegue la cop `Lint/UselessTimes` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:lint-void": {
+    "source": "cde0a783420ada9a",
+    "name": "Segnala operatori, letterali, lambda e proc usati dove il valore è ignorato",
+    "description": "Segnala operatori, letterali, lambda e proc usati dove il valore è ignorato. Esegue la cop `Lint/Void` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:security-compound-hash": {
+    "source": "e228ec1857447912",
+    "name": "Segnala le implementazioni di hash che combinano i valori a mano invece di affidarsi a Array#hash",
+    "description": "Segnala le implementazioni di `hash` che combinano i valori a mano invece di affidarsi a `Array#hash`. Esegue la cop `Security/CompoundHash` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:security-eval": {
+    "source": "9a0656f215d818af",
+    "name": "Segnala l'uso di Kernel#eval e Binding#eval con argomenti dinamici",
+    "description": "Segnala l'uso di `Kernel#eval` e `Binding#eval` con argomenti dinamici. Esegue la cop `Security/Eval` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-eval`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:security-io-methods": {
+    "source": "ecc982295d1c9f94",
+    "name": "Controlla il primo argomento di IO.read, IO.binread, IO.write, IO.binwrite, IO.foreach e IO.readlines",
+    "description": "Controlla il primo argomento di `IO.read`, `IO.binread`, `IO.write`, `IO.binwrite`, `IO.foreach` e `IO.readlines`. Esegue la cop `Security/IoMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:security-json-load": {
+    "source": "2b60268ac1cb13a4",
+    "name": "Preferire JSON.parse a JSON.load, che può causare problemi di sicurezza",
+    "description": "Preferire `JSON.parse` a `JSON.load`, che può causare problemi di sicurezza. Esegue la cop `Security/JSONLoad` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:security-marshal-load": {
+    "source": "b9c5de84b55edad2",
+    "name": "Evitare Marshal.load o Marshal.restore, che possono causare problemi di sicurezza",
+    "description": "Evitare `Marshal.load` o `Marshal.restore`, che possono causare problemi di sicurezza. Esegue la cop `Security/MarshalLoad` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-unsafe-deserialization`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:security-open": {
+    "source": "c290a0f49683e80d",
+    "name": "Segnala l'uso di Kernel#open e URI.open con dati dinamici",
+    "description": "Segnala l'uso di `Kernel#open` e `URI.open` con dati dinamici. Esegue la cop `Security/Open` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi."
+  },
+  "rubocop:security-yaml-load": {
+    "source": "9467a5b352c1e5cb",
+    "name": "Preferire YAML.safe_load a YAML.load, che può causare problemi di sicurezza",
+    "description": "Preferire `YAML.safe_load` a `YAML.load`, che può causare problemi di sicurezza. Esegue la cop `Security/YAMLLoad` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:no-unsafe-deserialization`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola."
+  },
+  "rubocop:rails-action-controller-flash-before-render": {
+    "source": "c226e47bfe1829a4",
+    "name": "Usare flash.now al posto di flash prima di render",
+    "description": "Usare `flash.now` al posto di `flash` prima di `render`. Esegue la cop `Rails/ActionControllerFlashBeforeRender` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-action-controller-test-case": {
+    "source": "848bfef11e5014a0",
+    "name": "Usare ActionDispatch::IntegrationTest al posto di ActionController::TestCase",
+    "description": "Usare `ActionDispatch::IntegrationTest` al posto di `ActionController::TestCase`. Esegue la cop `Rails/ActionControllerTestCase` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-action-filter": {
+    "source": "4649994b1367be8d",
+    "name": "Richiede un uso coerente dei metodi per i filtri delle azioni",
+    "description": "Richiede un uso coerente dei metodi per i filtri delle azioni. Esegue la cop `Rails/ActionFilter` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-action-order": {
+    "source": "3325ee8897cacee1",
+    "name": "Richiede un ordine coerente delle azioni di un controller",
+    "description": "Richiede un ordine coerente delle azioni di un controller. Esegue la cop `Rails/ActionOrder` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-active-record-aliases": {
+    "source": "82f8752f006f23a9",
+    "name": "Evitare gli alias di Active Record: usare update al posto di update_attributes",
+    "description": "Evitare gli alias di Active Record: usare `update` al posto di `update_attributes`. Usare `update!` al posto di `update_attributes!`. Esegue la cop `Rails/ActiveRecordAliases` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-active-record-callbacks-order": {
+    "source": "9fd9d61f2ac8502e",
+    "name": "Dichiarare i callback nell'ordine in cui saranno eseguiti",
+    "description": "Dichiarare i callback nell'ordine in cui saranno eseguiti. Esegue la cop `Rails/ActiveRecordCallbacksOrder` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-active-record-override": {
+    "source": "e266c031cf0a0340",
+    "name": "Segnala chi ridefinisce i metodi di Active Record invece di usare i callback",
+    "description": "Segnala chi ridefinisce i metodi di Active Record invece di usare i callback. Esegue la cop `Rails/ActiveRecordOverride` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-active-support-aliases": {
+    "source": "f72eee43afec1cef",
+    "name": "Evitare gli alias di ActiveSupport dei metodi standard di Ruby: String#starts_with?, String#ends_with?, Array#append, Array#prepend",
+    "description": "Evitare gli alias di ActiveSupport dei metodi standard di Ruby: `String#starts_with?`, `String#ends_with?`, `Array#append`, `Array#prepend`. Esegue la cop `Rails/ActiveSupportAliases` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-active-support-on-load": {
+    "source": "10c56133fa726da9",
+    "name": "Usare ActiveSupport.on_load(...) per modificare le classi del framework Rails",
+    "description": "Usare `ActiveSupport.on_load(...)` per modificare le classi del framework Rails. Esegue la cop `Rails/ActiveSupportOnLoad` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-add-column-index": {
+    "source": "c7cce08a321662bc",
+    "name": "Le migrazioni di Rails non usano la chiave index, ma non danno nemmeno un errore, e così sembra che un indice ci sia",
+    "description": "Le migrazioni di Rails non usano la chiave `index`, ma non danno nemmeno un errore, e così sembra che un indice ci sia. Esegue la cop `Rails/AddColumnIndex` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-after-commit-override": {
+    "source": "a59f35fa69236232",
+    "name": "Richiede che ci sia una sola chiamata a after_commit (e ai suoi alias after_create_commit, after_update_commit e after_destroy_commit) con lo stesso nome di callback in ogni modello",
+    "description": "Richiede che ci sia una sola chiamata a `after_commit` (e ai suoi alias `after_create_commit`, `after_update_commit` e `after_destroy_commit`) con lo stesso nome di callback in ogni modello. Esegue la cop `Rails/AfterCommitOverride` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-application-controller": {
+    "source": "68e73af6ac4992e6",
+    "name": "Controlla che i controller ereditino da ApplicationController",
+    "description": "Controlla che i controller ereditino da ApplicationController. Esegue la cop `Rails/ApplicationController` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-application-job": {
+    "source": "e1562ec06415ec71",
+    "name": "Controlla che i job ereditino da ApplicationJob",
+    "description": "Controlla che i job ereditino da ApplicationJob. Esegue la cop `Rails/ApplicationJob` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-application-mailer": {
+    "source": "8d446686bc5d3512",
+    "name": "Controlla che i mailer ereditino da ApplicationMailer",
+    "description": "Controlla che i mailer ereditino da ApplicationMailer. Esegue la cop `Rails/ApplicationMailer` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-application-record": {
+    "source": "cc74c05c9be05f9b",
+    "name": "Controlla che i modelli ereditino da ApplicationRecord",
+    "description": "Controlla che i modelli ereditino da ApplicationRecord. Esegue la cop `Rails/ApplicationRecord` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-arel-star": {
+    "source": "2ca8044f0c0b939d",
+    "name": "Richiede Arel.star al posto di \"*\" per le colonne espanse",
+    "description": "Richiede `Arel.star` al posto di `\"*\"` per le colonne espanse. Esegue la cop `Rails/ArelStar` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-assert-not": {
+    "source": "db8dc3a3cf6cf566",
+    "name": "Usare assert_not al posto di assert !",
+    "description": "Usare `assert_not` al posto di `assert !`. Esegue la cop `Rails/AssertNot` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-attribute-default-block-value": {
+    "source": "f178a02e3908ddc8",
+    "name": "Passare in un blocco la chiamata a un metodo per l'opzione default di un attributo",
+    "description": "Passare in un blocco la chiamata a un metodo per l'opzione `default` di un attributo. Esegue la cop `Rails/AttributeDefaultBlockValue` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-belongs-to": {
+    "source": "efcf9b862e2c2c4e",
+    "name": "Usare optional: true al posto di required: false per le relazioni belongs_to",
+    "description": "Usare `optional: true` al posto di `required: false` per le relazioni `belongs_to`. Esegue la cop `Rails/BelongsTo` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-blank": {
+    "source": "093bed27e5fb19c8",
+    "name": "Richiede l'uso di blank?",
+    "description": "Richiede l'uso di `blank?`. Esegue la cop `Rails/Blank` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-bulk-change-table": {
+    "source": "0e23566db832f659",
+    "name": "Controlla se le modifiche a una tabella si possono riunire",
+    "description": "Controlla se le modifiche a una tabella si possono riunire. Esegue la cop `Rails/BulkChangeTable` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-compact-blank": {
+    "source": "0b095cf4fe8ec143",
+    "name": "Controlla se una collezione si può ripulire dai valori vuoti con compact_blank",
+    "description": "Controlla se una collezione si può ripulire dai valori vuoti con `compact_blank`. Esegue la cop `Rails/CompactBlank` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-content-tag": {
+    "source": "a84ad5912b1c2976",
+    "name": "Usare tag.something al posto di tag(:something)",
+    "description": "Usare `tag.something` al posto di `tag(:something)`. Esegue la cop `Rails/ContentTag` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-create-table-with-timestamps": {
+    "source": "6d22b5a215b5412b",
+    "name": "Segnala le migrazioni che creano una tabella senza i timestamp",
+    "description": "Segnala le migrazioni che creano una tabella senza i timestamp. Esegue la cop `Rails/CreateTableWithTimestamps` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-dangerous-column-names": {
+    "source": "aefbc21d82c9bd94",
+    "name": "Evitare i nomi di colonna pericolosi",
+    "description": "Evitare i nomi di colonna pericolosi. Esegue la cop `Rails/DangerousColumnNames` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-date": {
+    "source": "2cf44b1d66c3501b",
+    "name": "Controlla l'uso corretto dei metodi sulle date, come Date.today, Date.current e simili",
+    "description": "Controlla l'uso corretto dei metodi sulle date, come Date.today, Date.current e simili. Esegue la cop `Rails/Date` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:rails-use-time-zone`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-default-scope": {
+    "source": "b737c29a6bf4bb62",
+    "name": "Evitare l'uso di default_scope",
+    "description": "Evitare l'uso di `default_scope`. Esegue la cop `Rails/DefaultScope` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-delegate": {
+    "source": "e94205772dfb99c2",
+    "name": "Preferire il metodo delegate per le deleghe",
+    "description": "Preferire il metodo delegate per le deleghe. Esegue la cop `Rails/Delegate` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-delegate-allow-blank": {
+    "source": "1ecf02cc34fb7f54",
+    "name": "Non usare allow_blank come opzione di delegate",
+    "description": "Non usare allow_blank come opzione di delegate. Esegue la cop `Rails/DelegateAllowBlank` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-deprecated-active-model-errors-methods": {
+    "source": "5158ab7eecae733a",
+    "name": "Evitare di modificare direttamente l'hash degli errori di ActiveModel",
+    "description": "Evitare di modificare direttamente l'hash degli errori di ActiveModel. Esegue la cop `Rails/DeprecatedActiveModelErrorsMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-dot-separated-keys": {
+    "source": "f2c93d8cb2f1a495",
+    "name": "Richiede chiavi separate da punti al posto delle opzioni :scope nei metodi di traduzione di I18n",
+    "description": "Richiede chiavi separate da punti al posto delle opzioni `:scope` nei metodi di traduzione di `I18n`. Esegue la cop `Rails/DotSeparatedKeys` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-duplicate-association": {
+    "source": "c3e872241ecb60b7",
+    "name": "Non ripetere le associazioni in un modello",
+    "description": "Non ripetere le associazioni in un modello. Esegue la cop `Rails/DuplicateAssociation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-duplicate-scope": {
+    "source": "ec3a0e7744be0652",
+    "name": "Più scope hanno la stessa espressione",
+    "description": "Più scope hanno la stessa espressione. Esegue la cop `Rails/DuplicateScope` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-duration-arithmetic": {
+    "source": "9ddbc8f32f138399",
+    "name": "Non usare una durata come operando aritmetico con Time.current",
+    "description": "Non usare una durata come operando aritmetico con `Time.current`. Esegue la cop `Rails/DurationArithmetic` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-dynamic-find-by": {
+    "source": "f38717d83479a29b",
+    "name": "Usare find_by al posto dei metodi dinamici find_by_*",
+    "description": "Usare `find_by` al posto dei metodi dinamici `find_by_*`. Esegue la cop `Rails/DynamicFindBy` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-eager-evaluation-log-message": {
+    "source": "e5330710bd2b4285",
+    "name": "Controlla che le stringhe interpolate siano passate a Rails.logger.debug con un blocco",
+    "description": "Controlla che le stringhe interpolate siano passate a `Rails.logger.debug` con un blocco. Esegue la cop `Rails/EagerEvaluationLogMessage` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-enum-hash": {
+    "source": "dafa099fc079150b",
+    "name": "Preferire la sintassi con hash a quella con array nella definizione degli enum",
+    "description": "Preferire la sintassi con hash a quella con array nella definizione degli enum. Esegue la cop `Rails/EnumHash` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-enum-syntax": {
+    "source": "94d9d87ab82ce726",
+    "name": "Usare argomenti posizionali al posto di quelli per nome nella definizione degli enum",
+    "description": "Usare argomenti posizionali al posto di quelli per nome nella definizione degli enum. Esegue la cop `Rails/EnumSyntax` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-enum-uniqueness": {
+    "source": "52c22960490b877d",
+    "name": "Evitare gli interi ripetuti nelle dichiarazioni enum con la sintassi hash",
+    "description": "Evitare gli interi ripetuti nelle dichiarazioni `enum` con la sintassi hash. Esegue la cop `Rails/EnumUniqueness` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-env": {
+    "source": "02a0f5e539c85b66",
+    "name": "Usare i feature flag o la configurazione al posto di Rails.env",
+    "description": "Usare i feature flag o la configurazione al posto di `Rails.env`. Esegue la cop `Rails/Env` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-env-local": {
+    "source": "b8ababa69a31b364",
+    "name": "Usare Rails.env.local? al posto di Rails.env.development? || Rails.env.test?",
+    "description": "Usare `Rails.env.local?` al posto di `Rails.env.development? || Rails.env.test?`. Esegue la cop `Rails/EnvLocal` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-environment-comparison": {
+    "source": "d2499d5dbf0355bb",
+    "name": "Preferire Rails.env.production? a Rails.env == 'production'",
+    "description": "Preferire `Rails.env.production?` a `Rails.env == 'production'`. Esegue la cop `Rails/EnvironmentComparison` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-environment-variable-access": {
+    "source": "554bf6c40329345a",
+    "name": "Non accedere direttamente a ENV dopo l'inizializzazione",
+    "description": "Non accedere direttamente a `ENV` dopo l'inizializzazione. Esegue la cop `Rails/EnvironmentVariableAccess` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-exit": {
+    "source": "d2bb23fcc8ec8ccc",
+    "name": "Preferire fail, break, return e simili a exit nel codice dell'applicazione o di una libreria fuori dai file Rake, per evitare uscite durante i test o in produzione",
+    "description": "Preferire `fail`, `break`, `return` e simili a `exit` nel codice dell'applicazione o di una libreria fuori dai file Rake, per evitare uscite durante i test o in produzione. Esegue la cop `Rails/Exit` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-expanded-date-range": {
+    "source": "e9e8d863edc92b88",
+    "name": "Segnala gli intervalli di date scritti per esteso",
+    "description": "Segnala gli intervalli di date scritti per esteso. Esegue la cop `Rails/ExpandedDateRange` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-file-path": {
+    "source": "0fef25e2c4d07a07",
+    "name": "Usare Rails.root.join per comporre i percorsi dei file",
+    "description": "Usare `Rails.root.join` per comporre i percorsi dei file. Esegue la cop `Rails/FilePath` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-find-by": {
+    "source": "3dac83235ca298e7",
+    "name": "Preferire find_by a where.first",
+    "description": "Preferire find_by a where.first. Esegue la cop `Rails/FindBy` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-find-by-id": {
+    "source": "076f6bdb74dd50be",
+    "name": "Preferire find a where.take!, find_by! e find_by_id! per recuperare con la chiave primaria un solo record che si sa esistere",
+    "description": "Preferire `find` a `where.take!`, `find_by!` e `find_by_id!` per recuperare con la chiave primaria un solo record che si sa esistere. Esegue la cop `Rails/FindById` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-find-by-or-assignment-memoization": {
+    "source": "4460bca3db8352db",
+    "name": "Evitare di memorizzare i risultati di find_by con ||=",
+    "description": "Evitare di memorizzare i risultati di `find_by` con `||=`. Esegue la cop `Rails/FindByOrAssignmentMemoization` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-find-each": {
+    "source": "d8fa6f839a97fb61",
+    "name": "Preferire all.find_each a all.each",
+    "description": "Preferire all.find_each a all.each. Esegue la cop `Rails/FindEach` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-freeze-time": {
+    "source": "2fa2f14110047a14",
+    "name": "Preferire freeze_time a travel_to con l'ora corrente come argomento",
+    "description": "Preferire `freeze_time` a `travel_to` con l'ora corrente come argomento. Esegue la cop `Rails/FreezeTime` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-has-and-belongs-to-many": {
+    "source": "9dc4730a28506083",
+    "name": "Preferire has_many :through a has_and_belongs_to_many",
+    "description": "Preferire has_many :through a has_and_belongs_to_many. Esegue la cop `Rails/HasAndBelongsToMany` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-has-many-or-has-one-dependent": {
+    "source": "8ccb7577f64c7de5",
+    "name": "Definire l'opzione dependent nelle associazioni has_many e has_one",
+    "description": "Definire l'opzione dependent nelle associazioni has_many e has_one. Esegue la cop `Rails/HasManyOrHasOneDependent` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-helper-instance-variable": {
+    "source": "5841ed2fff7ecd36",
+    "name": "Non usare variabili d'istanza negli helper",
+    "description": "Non usare variabili d'istanza negli helper. Esegue la cop `Rails/HelperInstanceVariable` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-http-positional-arguments": {
+    "source": "bd1adebf8e6f6fa0",
+    "name": "Usare argomenti per nome al posto di quelli posizionali nelle chiamate ai metodi http",
+    "description": "Usare argomenti per nome al posto di quelli posizionali nelle chiamate ai metodi http. Esegue la cop `Rails/HttpPositionalArguments` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-http-status": {
+    "source": "f1f93174fff77247",
+    "name": "Richiede di definire gli stati HTTP con un simbolo o con un numero, in modo coerente",
+    "description": "Richiede di definire gli stati HTTP con un simbolo o con un numero, in modo coerente. Esegue la cop `Rails/HttpStatus` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-http-status-name-consistency": {
+    "source": "87c2d0fe96ee03c3",
+    "name": "Richiede in modo coerente i nomi attuali degli stati HTTP",
+    "description": "Richiede in modo coerente i nomi attuali degli stati HTTP. Esegue la cop `Rails/HttpStatusNameConsistency` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-i18n-lazy-lookup": {
+    "source": "692954b4507f8a83",
+    "name": "Segnala dove si può usare la ricerca abbreviata di I18n",
+    "description": "Segnala dove si può usare la ricerca abbreviata di I18n. Esegue la cop `Rails/I18nLazyLookup` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-i18n-locale-assignment": {
+    "source": "cc34da19ef913bb5",
+    "name": "Preferire I18n.with_locale alla modifica manuale del valore di I18n.locale",
+    "description": "Preferire `I18n.with_locale` alla modifica manuale del valore di `I18n.locale`. Esegue la cop `Rails/I18nLocaleAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-i18n-locale-texts": {
+    "source": "087965d99b5e416d",
+    "name": "Richiede I18n e i file delle lingue al posto di testi scritti in una lingua",
+    "description": "Richiede I18n e i file delle lingue al posto di testi scritti in una lingua. Esegue la cop `Rails/I18nLocaleTexts` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-ignored-columns-assignment": {
+    "source": "9fa2d3b1ef6e4ea6",
+    "name": "Cerca le assegnazioni di ignored_columns che sovrascrivono quelle precedenti",
+    "description": "Cerca le assegnazioni di `ignored_columns` che sovrascrivono quelle precedenti. Esegue la cop `Rails/IgnoredColumnsAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-ignored-skip-action-filter-option": {
+    "source": "e5a333bf0cae8233",
+    "name": "Controlla che if e only (o except) non siano usati insieme come opzioni di un filtro skip_*",
+    "description": "Controlla che `if` e `only` (o `except`) non siano usati insieme come opzioni di un filtro `skip_*`. Esegue la cop `Rails/IgnoredSkipActionFilterOption` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-index-by": {
+    "source": "59ebdf13db233885",
+    "name": "Preferire index_by a each_with_object, to_h o map",
+    "description": "Preferire `index_by` a `each_with_object`, `to_h` o `map`. Esegue la cop `Rails/IndexBy` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-index-with": {
+    "source": "4076748c4fd00025",
+    "name": "Preferire index_with a each_with_object, to_h o map",
+    "description": "Preferire `index_with` a `each_with_object`, `to_h` o `map`. Esegue la cop `Rails/IndexWith` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-inquiry": {
+    "source": "e169917f3e372e1a",
+    "name": "Preferire gli operatori di confronto di Ruby a Array#inquiry e String#inquiry di Active Support",
+    "description": "Preferire gli operatori di confronto di Ruby a `Array#inquiry` e `String#inquiry` di Active Support. Esegue la cop `Rails/Inquiry` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-inverse-of": {
+    "source": "2631b3b81aff68b1",
+    "name": "Segnala le associazioni di cui non si può determinare da soli l'inversa",
+    "description": "Segnala le associazioni di cui non si può determinare da soli l'inversa. Esegue la cop `Rails/InverseOf` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-lexically-scoped-action-filter": {
+    "source": "02cbdd3668343b52",
+    "name": "Controlla che i metodi indicati nelle opzioni only o except di un filtro siano definiti nella classe",
+    "description": "Controlla che i metodi indicati nelle opzioni `only` o `except` di un filtro siano definiti nella classe. Esegue la cop `Rails/LexicallyScopedActionFilter` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-link-to-blank": {
+    "source": "419db16ceeb32d48",
+    "name": "Controlla che ai link_to con target: \"_blank\" sia passata l'opzione rel: \"noopener\"",
+    "description": "Controlla che ai `link_to` con `target: \"_blank\"` sia passata l'opzione `rel: \"noopener\"`. Esegue la cop `Rails/LinkToBlank` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-mailer-name": {
+    "source": "6885b94ccefbdf92",
+    "name": "Il nome di un mailer deve finire con Mailer",
+    "description": "Il nome di un mailer deve finire con `Mailer`. Esegue la cop `Rails/MailerName` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-match-route": {
+    "source": "555f661e8ae864fa",
+    "name": "Non usare match per definire le rotte, a meno che più tipi di richiesta tra [:get, :post, :patch, :put, :delete] debbano portare a una sola azione con l'opzione :via",
+    "description": "Non usare `match` per definire le rotte, a meno che più tipi di richiesta tra [:get, :post, :patch, :put, :delete] debbano portare a una sola azione con l'opzione `:via`. Esegue la cop `Rails/MatchRoute` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-migration-class-name": {
+    "source": "cd1abcfe89533723",
+    "name": "Il nome della classe di una migrazione deve corrispondere a quello del file",
+    "description": "Il nome della classe di una migrazione deve corrispondere a quello del file. Esegue la cop `Rails/MigrationClassName` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-multiple-route-paths": {
+    "source": "7a0f467cd65b6db8",
+    "name": "Segnala le rotte con più percorsi, deprecate e da togliere in Rails 8.1",
+    "description": "Segnala le rotte con più percorsi, deprecate e da togliere in Rails 8.1. Esegue la cop `Rails/MultipleRoutePaths` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-negate-include": {
+    "source": "ddde883a095d867f",
+    "name": "Preferire collection.exclude?(obj) a !collection.include?(obj)",
+    "description": "Preferire `collection.exclude?(obj)` a `!collection.include?(obj)`. Esegue la cop `Rails/NegateInclude` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-not-null-column": {
+    "source": "851a5ab351d4d735",
+    "name": "Non aggiungere a una tabella esistente una colonna NOT NULL senza un valore predefinito",
+    "description": "Non aggiungere a una tabella esistente una colonna NOT NULL senza un valore predefinito. Esegue la cop `Rails/NotNullColumn` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-order-arguments": {
+    "source": "5a6563bf0ad9c414",
+    "name": "Preferire i simboli alle stringhe come argomenti del metodo order",
+    "description": "Preferire i simboli alle stringhe come argomenti del metodo `order`. Esegue la cop `Rails/OrderArguments` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-order-by-id": {
+    "source": "ab2ba34d88bb6a92",
+    "name": "Non ordinare con la colonna id",
+    "description": "Non ordinare con la colonna `id`. Usare una colonna timestamp per l'ordine cronologico. Esegue la cop `Rails/OrderById` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-output": {
+    "source": "c243008623e6e4f0",
+    "name": "Segnala le chiamate a puts, print e simili",
+    "description": "Segnala le chiamate a puts, print e simili. Esegue la cop `Rails/Output` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-output-safety": {
+    "source": "6e6e01dc7d5453b7",
+    "name": "L'uso di html_safe o raw può essere un rischio per la sicurezza",
+    "description": "L'uso di `html_safe` o `raw` può essere un rischio per la sicurezza. Esegue la cop `Rails/OutputSafety` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:rails-no-unescaped-output`, che legge anche i template ERB, quindi è disattivata in modo predefinito.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-pick": {
+    "source": "e5ed01961b56fd93",
+    "name": "Preferire pick a pluck(...).first",
+    "description": "Preferire `pick` a `pluck(...).first`. Esegue la cop `Rails/Pick` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-pluck": {
+    "source": "8827c82e56f5ebb6",
+    "name": "Preferire pluck a map { ..",
+    "description": "Preferire `pluck` a `map { ... }`. Esegue la cop `Rails/Pluck` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-pluck-id": {
+    "source": "ccb345a168aa59c0",
+    "name": "Usare ids al posto di pluck(:id) o pluck(primary_key)",
+    "description": "Usare `ids` al posto di `pluck(:id)` o `pluck(primary_key)`. Esegue la cop `Rails/PluckId` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-pluck-in-where": {
+    "source": "1c7949bb7e2da4cd",
+    "name": "Usare select al posto di pluck nei metodi di query where",
+    "description": "Usare `select` al posto di `pluck` nei metodi di query `where`. Esegue la cop `Rails/PluckInWhere` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-pluralization-grammar": {
+    "source": "84663f1298f0d722",
+    "name": "Segnala la grammatica sbagliata nei metodi come 3.day.ago",
+    "description": "Segnala la grammatica sbagliata nei metodi come `3.day.ago`. Esegue la cop `Rails/PluralizationGrammar` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-presence": {
+    "source": "4ac4ef799e4feb27",
+    "name": "Segnala il codice che si scrive più facilmente con Object#presence di Active Support",
+    "description": "Segnala il codice che si scrive più facilmente con `Object#presence` di Active Support. Esegue la cop `Rails/Presence` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-present": {
+    "source": "805f807142e34987",
+    "name": "Richiede l'uso di present?",
+    "description": "Richiede l'uso di `present?`. Esegue la cop `Rails/Present` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-rake-environment": {
+    "source": "1194f2b4986bcf2a",
+    "name": "Indicare :environment come dipendenza di tutti i task Rake",
+    "description": "Indicare `:environment` come dipendenza di tutti i task Rake. Esegue la cop `Rails/RakeEnvironment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-read-write-attribute": {
+    "source": "0bcb085b17dc95a2",
+    "name": "Segnala read_attribute(:attr) e write_attribute(:attr, val)",
+    "description": "Segnala read_attribute(:attr) e write_attribute(:attr, val). Esegue la cop `Rails/ReadWriteAttribute` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redirect-back-or-to": {
+    "source": "d0b575057e832479",
+    "name": "Usare redirect_back_or_to al posto di redirect_back con l'opzione fallback_location",
+    "description": "Usare `redirect_back_or_to` al posto di `redirect_back` con l'opzione `fallback_location`. Esegue la cop `Rails/RedirectBackOrTo` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-active-record-all-method": {
+    "source": "ab84f1310c30b8a3",
+    "name": "Trova gli all superflui come riceventi dei metodi di query di Active Record",
+    "description": "Trova gli `all` superflui come riceventi dei metodi di query di Active Record. Esegue la cop `Rails/RedundantActiveRecordAllMethod` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-allow-nil": {
+    "source": "c8bfc541f26a8880",
+    "name": "Trova gli usi superflui di allow_nil quando allow_blank ha certi valori nelle validazioni dei modelli",
+    "description": "Trova gli usi superflui di `allow_nil` quando `allow_blank` ha certi valori nelle validazioni dei modelli. Esegue la cop `Rails/RedundantAllowNil` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-foreign-key": {
+    "source": "ae9ce9f2a9d38209",
+    "name": "Segnala le associazioni in cui l'opzione :foreign_key è superflua",
+    "description": "Segnala le associazioni in cui l'opzione `:foreign_key` è superflua. Esegue la cop `Rails/RedundantForeignKey` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-presence-validation-on-belongs-to": {
+    "source": "0ed2c72d05e3424d",
+    "name": "Segnala le validazioni di presenza superflue sulle associazioni belongs_to",
+    "description": "Segnala le validazioni di presenza superflue sulle associazioni belongs_to. Esegue la cop `Rails/RedundantPresenceValidationOnBelongsTo` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-receiver-in-with-options": {
+    "source": "c8db8df955e82140",
+    "name": "Segnala i riceventi superflui in with_options",
+    "description": "Segnala i riceventi superflui in `with_options`. Esegue la cop `Rails/RedundantReceiverInWithOptions` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-redundant-travel-back": {
+    "source": "76f8541cd9a87062",
+    "name": "Segnala le chiamate superflue a travel_back",
+    "description": "Segnala le chiamate superflue a `travel_back`. Esegue la cop `Rails/RedundantTravelBack` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-reflection-class-name": {
+    "source": "92316b92bfad85a8",
+    "name": "Usare una stringa come valore dell'opzione class_name nella definizione di un'associazione",
+    "description": "Usare una stringa come valore dell'opzione `class_name` nella definizione di un'associazione. Esegue la cop `Rails/ReflectionClassName` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-refute-methods": {
+    "source": "45379c82049cf412",
+    "name": "Usare i metodi assert_not al posto dei metodi refute",
+    "description": "Usare i metodi `assert_not` al posto dei metodi `refute`. Esegue la cop `Rails/RefuteMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-relative-date-constant": {
+    "source": "a947215fab9d854e",
+    "name": "Non assegnare una data relativa a una costante",
+    "description": "Non assegnare una data relativa a una costante. Esegue la cop `Rails/RelativeDateConstant` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-render-inline": {
+    "source": "377e3b53507b2841",
+    "name": "Preferire un template al rendering scritto nel codice",
+    "description": "Preferire un template al rendering scritto nel codice. Esegue la cop `Rails/RenderInline` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-render-plain-text": {
+    "source": "754504ba48b38fd1",
+    "name": "Preferire render plain: a render text:",
+    "description": "Preferire `render plain:` a `render text:`. Esegue la cop `Rails/RenderPlainText` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-request-referer": {
+    "source": "ef458456b3d3f15e",
+    "name": "Usare una sintassi coerente per request.referer",
+    "description": "Usare una sintassi coerente per request.referer. Esegue la cop `Rails/RequestReferer` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-require-dependency": {
+    "source": "15068b5cde72e77f",
+    "name": "Non usare require_dependency con la modalità Zeitwerk",
+    "description": "Non usare `require_dependency` con la modalità Zeitwerk. `require_dependency` serve per l'autoload in modalità classica. Esegue la cop `Rails/RequireDependency` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-response-parsed-body": {
+    "source": "666cb447eb99d68e",
+    "name": "Preferire response.parsed_body a una lettura propria di response.body",
+    "description": "Preferire `response.parsed_body` a una lettura propria di `response.body`. Esegue la cop `Rails/ResponseParsedBody` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-reversible-migration": {
+    "source": "c34d58fe1a7758b3",
+    "name": "Controlla se il metodo change di una migrazione è reversibile",
+    "description": "Controlla se il metodo change di una migrazione è reversibile. Esegue la cop `Rails/ReversibleMigration` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-reversible-migration-method-definition": {
+    "source": "b2e6038622d1e407",
+    "name": "Controlla se la migrazione ha un metodo change oppure sia up sia down",
+    "description": "Controlla se la migrazione ha un metodo `change` oppure sia `up` sia `down`. Esegue la cop `Rails/ReversibleMigrationMethodDefinition` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-root-join-chain": {
+    "source": "4bc602cf5c3b738b",
+    "name": "Usare un solo #join invece di concatenarli su Rails.root o Rails.public_path",
+    "description": "Usare un solo `#join` invece di concatenarli su `Rails.root` o `Rails.public_path`. Esegue la cop `Rails/RootJoinChain` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-root-pathname-methods": {
+    "source": "0049f907d5897f2e",
+    "name": "Usare i metodi di IO di Rails.root invece di passarlo a File",
+    "description": "Usare i metodi di IO di `Rails.root` invece di passarlo a `File`. Esegue la cop `Rails/RootPathnameMethods` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-root-public-path": {
+    "source": "fbef64f37dc1eace",
+    "name": "Preferire Rails.public_path a Rails.root con 'public'",
+    "description": "Preferire `Rails.public_path` a `Rails.root` con `'public'`. Esegue la cop `Rails/RootPublicPath` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-safe-navigation": {
+    "source": "7c471b87f68dbf57",
+    "name": "Usare l'operatore di navigazione sicura di Ruby (&.) al posto di try!",
+    "description": "Usare l'operatore di navigazione sicura di Ruby (`&.`) al posto di `try!`. Esegue la cop `Rails/SafeNavigation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-safe-navigation-with-blank": {
+    "source": "7817410edc82b38a",
+    "name": "Evitare foo&.blank? nelle condizioni",
+    "description": "Evitare `foo&.blank?` nelle condizioni. Esegue la cop `Rails/SafeNavigationWithBlank` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-save-bang": {
+    "source": "00561e6c5ee30a2b",
+    "name": "Trova i casi in cui si dovrebbe usare save! o un metodo simile di Active Record",
+    "description": "Trova i casi in cui si dovrebbe usare save! o un metodo simile di Active Record. Esegue la cop `Rails/SaveBang` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-schema-comment": {
+    "source": "367cf553ff4923bf",
+    "name": "Richiede l'opzione comment quando una migrazione aggiunge una tabella o una colonna al database",
+    "description": "Richiede l'opzione `comment` quando una migrazione aggiunge una tabella o una colonna al database. Esegue la cop `Rails/SchemaComment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-scope-args": {
+    "source": "1ef64595b77eb27d",
+    "name": "Controlla gli argomenti degli scope di ActiveRecord",
+    "description": "Controlla gli argomenti degli scope di ActiveRecord. Esegue la cop `Rails/ScopeArgs` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-select-map": {
+    "source": "3ae4ba156f5bc617",
+    "name": "Segnala gli usi di select(:column_name) con map(&:column_name)",
+    "description": "Segnala gli usi di `select(:column_name)` con `map(&:column_name)`. Esegue la cop `Rails/SelectMap` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-short-i18n": {
+    "source": "0c2eb84b44c11581",
+    "name": "Usare la forma breve dei metodi di I18n: t al posto di translate e l al posto di localize",
+    "description": "Usare la forma breve dei metodi di I18n: `t` al posto di `translate` e `l` al posto di `localize`. Esegue la cop `Rails/ShortI18n` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-skips-model-validations": {
+    "source": "5615fba45361523f",
+    "name": "Usare con cautela i metodi che saltano le validazioni dei modelli",
+    "description": "Usare con cautela i metodi che saltano le validazioni dei modelli. Esegue la cop `Rails/SkipsModelValidations` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:rails-no-skipped-validations`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-squished-sql-heredocs": {
+    "source": "2cea29f33cd482ac",
+    "name": "Controlla che gli heredoc con SQL usino .squish",
+    "description": "Controlla che gli heredoc con SQL usino `.squish`. Esegue la cop `Rails/SquishedSQLHeredocs` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-strip-heredoc": {
+    "source": "b6d64823a8844bfc",
+    "name": "Richiede l'heredoc ondulato al posto di strip_heredoc",
+    "description": "Richiede l'heredoc ondulato al posto di `strip_heredoc`. Esegue la cop `Rails/StripHeredoc` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-strong-parameters-expect": {
+    "source": "50bd3c06132598bd",
+    "name": "Richiede ActionController::Parameters#expect come metodo per trattare i parametri in modo sicuro",
+    "description": "Richiede `ActionController::Parameters#expect` come metodo per trattare i parametri in modo sicuro. Esegue la cop `Rails/StrongParametersExpect` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-table-name-assignment": {
+    "source": "ef078a3098d84fc3",
+    "name": "Non usare self.table_name =",
+    "description": "Non usare `self.table_name =`. Usare le Inflections o `table_name_prefix`. Esegue la cop `Rails/TableNameAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-three-state-boolean-column": {
+    "source": "5d54edac47277840",
+    "name": "Dare alle colonne booleane un valore predefinito e un vincolo NOT NULL",
+    "description": "Dare alle colonne booleane un valore predefinito e un vincolo `NOT NULL`. Esegue la cop `Rails/ThreeStateBooleanColumn` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-time-zone": {
+    "source": "9a6ee924c75577fa",
+    "name": "Controlla l'uso corretto dei metodi che tengono conto del fuso orario",
+    "description": "Controlla l'uso corretto dei metodi che tengono conto del fuso orario. Esegue la cop `Rails/TimeZone` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi. Si sovrappone a `ruby:rails-use-time-zone`, quindi è disattivata in modo predefinito; quando è attivata sostituisce quella regola.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-time-zone-assignment": {
+    "source": "5502cb1ada7c0751",
+    "name": "Preferire Time.use_zone alla modifica manuale del valore di Time.zone",
+    "description": "Preferire `Time.use_zone` alla modifica manuale del valore di `Time.zone`. Esegue la cop `Rails/TimeZoneAssignment` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-to-formatted-s": {
+    "source": "78fb38e2d4d94ee4",
+    "name": "Controlla l'uso coerente di to_fs o to_formatted_s",
+    "description": "Controlla l'uso coerente di `to_fs` o `to_formatted_s`. Esegue la cop `Rails/ToFormattedS` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-to-s-with-argument": {
+    "source": "8dc7cc791346b30c",
+    "name": "Trova gli argomenti passati a #to_s",
+    "description": "Trova gli argomenti passati a `#to_s`. Esegue la cop `Rails/ToSWithArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-top-level-hash-with-indifferent-access": {
+    "source": "3c1a375b31cf19a2",
+    "name": "Trova gli HashWithIndifferentAccess al livello più esterno",
+    "description": "Trova gli `HashWithIndifferentAccess` al livello più esterno. Esegue la cop `Rails/TopLevelHashWithIndifferentAccess` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-transaction-exit-statement": {
+    "source": "271d75203af15077",
+    "name": "Evitare return, break e throw nei blocchi di transazione",
+    "description": "Evitare `return`, `break` e `throw` nei blocchi di transazione. Esegue la cop `Rails/TransactionExitStatement` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-uniq-before-pluck": {
+    "source": "fb4c9c6ff99e9bab",
+    "name": "Preferire uniq o distinct prima di pluck",
+    "description": "Preferire uniq o distinct prima di pluck. Esegue la cop `Rails/UniqBeforePluck` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-unique-validation-without-index": {
+    "source": "3a42dda0113550c8",
+    "name": "La validazione di unicità dovrebbe avere un indice univoco sulla colonna del database",
+    "description": "La validazione di unicità dovrebbe avere un indice univoco sulla colonna del database. Esegue la cop `Rails/UniqueValidationWithoutIndex` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-unknown-env": {
+    "source": "7529a0e14a334c7f",
+    "name": "Usare il nome corretto dell'ambiente",
+    "description": "Usare il nome corretto dell'ambiente. Esegue la cop `Rails/UnknownEnv` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-unused-ignored-columns": {
+    "source": "16c08041db6fa544",
+    "name": "Togliere da ignored_columns le colonne che non esistono",
+    "description": "Togliere da `ignored_columns` le colonne che non esistono. Esegue la cop `Rails/UnusedIgnoredColumns` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-unused-render-content": {
+    "source": "632f30750d5144f5",
+    "name": "Non indicare il contenuto di una risposta il cui stato non ne prevede",
+    "description": "Non indicare il contenuto di una risposta il cui stato non ne prevede. Esegue la cop `Rails/UnusedRenderContent` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-validation": {
+    "source": "6902b2d1ca4b0a38",
+    "name": "Usare validates :attribute, seguito da un hash di validazioni",
+    "description": "Usare validates :attribute, seguito da un hash di validazioni. Esegue la cop `Rails/Validation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-equals": {
+    "source": "180c4bdbf457ba60",
+    "name": "Passare le condizioni a where e where.not come hash invece di comporre l'SQL a mano",
+    "description": "Passare le condizioni a `where` e `where.not` come hash invece di comporre l'SQL a mano. Esegue la cop `Rails/WhereEquals` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-exists": {
+    "source": "402d7dbf8b9a5f54",
+    "name": "Preferire exists?(...) a where(...).exists?",
+    "description": "Preferire `exists?(...)` a `where(...).exists?`. Esegue la cop `Rails/WhereExists` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-missing": {
+    "source": "8ca5afca84124555",
+    "name": "Usare where.missing(...) per trovare i record a cui manca una relazione",
+    "description": "Usare `where.missing(...)` per trovare i record a cui manca una relazione. Esegue la cop `Rails/WhereMissing` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-not": {
+    "source": "7775926c62ec1120",
+    "name": "Usare where.not(...) invece di comporre a mano un SQL negato in where",
+    "description": "Usare `where.not(...)` invece di comporre a mano un SQL negato in `where`. Esegue la cop `Rails/WhereNot` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-not-with-multiple-conditions": {
+    "source": "db170c69d6a1df7a",
+    "name": "Non usare where.not(...) con più condizioni",
+    "description": "Non usare `where.not(...)` con più condizioni. Esegue la cop `Rails/WhereNotWithMultipleConditions` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:rails-where-range": {
+    "source": "7c67f5ce2df4bac0",
+    "name": "Usare gli intervalli in where invece di comporre l'SQL a mano",
+    "description": "Usare gli intervalli in `where` invece di comporre l'SQL a mano. Esegue la cop `Rails/WhereRange` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-rails` e guarda solo i file di un'applicazione Ruby on Rails."
+  },
+  "rubocop:performance-ancestors-include": {
+    "source": "8f0c9233e35cba4e",
+    "name": "Usare A <= B al posto di A.ancestors.include?(B)",
+    "description": "Usare `A <= B` al posto di `A.ancestors.include?(B)`. Esegue la cop `Performance/AncestorsInclude` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-array-semi-infinite-range-slice": {
+    "source": "897a274d1829db6f",
+    "name": "Trova le parti di array prese con intervalli semi-infiniti, che si possono scrivere con Array#take e Array#drop",
+    "description": "Trova le parti di array prese con intervalli semi-infiniti, che si possono scrivere con `Array#take` e `Array#drop`. Esegue la cop `Performance/ArraySemiInfiniteRangeSlice` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-big-decimal-with-numeric-argument": {
+    "source": "f25f588009d3fe27",
+    "name": "Convertire il numero letterale in stringa prima di passarlo a BigDecimal",
+    "description": "Convertire il numero letterale in stringa prima di passarlo a `BigDecimal`. Esegue la cop `Performance/BigDecimalWithNumericArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-bind-call": {
+    "source": "429e152673224456",
+    "name": "Usare bind_call(obj, args, ...) al posto di bind(obj).call(args, ...)",
+    "description": "Usare `bind_call(obj, args, ...)` al posto di `bind(obj).call(args, ...)`. Esegue la cop `Performance/BindCall` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-block-given-with-explicit-block": {
+    "source": "bc14121bed031d62",
+    "name": "Controllare l'argomento del blocco in modo esplicito invece di usare block_given?",
+    "description": "Controllare l'argomento del blocco in modo esplicito invece di usare `block_given?`. Esegue la cop `Performance/BlockGivenWithExplicitBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-caller": {
+    "source": "56ffd1854f3334d7",
+    "name": "Usare caller(n..n) al posto di caller",
+    "description": "Usare `caller(n..n)` al posto di `caller`. Esegue la cop `Performance/Caller` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-case-when-splat": {
+    "source": "eb14b6a746a453a4",
+    "name": "Spostare in fondo ai rami when le condizioni when con uno splat può migliorare le prestazioni",
+    "description": "Spostare in fondo ai rami `when` le condizioni `when` con uno splat può migliorare le prestazioni. Esegue la cop `Performance/CaseWhenSplat` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-casecmp": {
+    "source": "f3ed1877d655e699",
+    "name": "Usare casecmp al posto di downcase ==, upcase ==, == downcase o == upcase",
+    "description": "Usare `casecmp` al posto di `downcase ==`, `upcase ==`, `== downcase` o `== upcase`. Esegue la cop `Performance/Casecmp` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-chain-array-allocation": {
+    "source": "e1455a64c3ec3f21",
+    "name": "Invece di concatenare metodi che creano nuovi array, modificare un array esistente",
+    "description": "Invece di concatenare metodi che creano nuovi array, modificare un array esistente. Esegue la cop `Performance/ChainArrayAllocation` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-collection-literal-in-loop": {
+    "source": "a4c2892cdeb5ee84",
+    "name": "Portare gli array e gli hash letterali fuori dai cicli, in variabili locali o costanti",
+    "description": "Portare gli array e gli hash letterali fuori dai cicli, in variabili locali o costanti. Esegue la cop `Performance/CollectionLiteralInLoop` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-compare-with-block": {
+    "source": "9978b956856fb2f9",
+    "name": "Usare sort_by(&:foo) al posto di sort { |a, b| a.foo <=> b.foo }",
+    "description": "Usare `sort_by(&:foo)` al posto di `sort { |a, b| a.foo <=> b.foo }`. Esegue la cop `Performance/CompareWithBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-concurrent-monotonic-time": {
+    "source": "fef5f4e2a046755c",
+    "name": "Usare Process.clock_gettime(Process::CLOCK_MONOTONIC) al posto di Concurrent.monotonic_time",
+    "description": "Usare `Process.clock_gettime(Process::CLOCK_MONOTONIC)` al posto di `Concurrent.monotonic_time`. Esegue la cop `Performance/ConcurrentMonotonicTime` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-constant-regexp": {
+    "source": "6a3d36ad6cd4bc0d",
+    "name": "Trova le espressioni regolari le cui parti dinamiche sono tutte costanti",
+    "description": "Trova le espressioni regolari le cui parti dinamiche sono tutte costanti. Esegue la cop `Performance/ConstantRegexp` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-count": {
+    "source": "dd1d052cad1d9e20",
+    "name": "Usare count al posto di {select,find_all,filter,reject}...{size,count,length}",
+    "description": "Usare `count` al posto di `{select,find_all,filter,reject}...{size,count,length}`. Esegue la cop `Performance/Count` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-delete-prefix": {
+    "source": "e9a15faf021ac04b",
+    "name": "Usare delete_prefix al posto di gsub",
+    "description": "Usare `delete_prefix` al posto di `gsub`. Esegue la cop `Performance/DeletePrefix` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-delete-suffix": {
+    "source": "128e39d422811a65",
+    "name": "Usare delete_suffix al posto di gsub",
+    "description": "Usare `delete_suffix` al posto di `gsub`. Esegue la cop `Performance/DeleteSuffix` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-detect": {
+    "source": "89fa3e0f3408ebbb",
+    "name": "Usare detect al posto di select.first, find_all.first, filter.first, select.last, find_all.last e filter.last",
+    "description": "Usare `detect` al posto di `select.first`, `find_all.first`, `filter.first`, `select.last`, `find_all.last` e `filter.last`. Esegue la cop `Performance/Detect` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-double-start-end-with": {
+    "source": "5ff750b3658fa3ad",
+    "name": "Usare str.{start,end}_with?(x, ..., y, ...) al posto di str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)",
+    "description": "Usare `str.{start,end}_with?(x, ..., y, ...)` al posto di `str.{start,end}_with?(x, ...) || str.{start,end}_with?(y, ...)`. Esegue la cop `Performance/DoubleStartEndWith` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-end-with": {
+    "source": "5d753a08fd5b3217",
+    "name": "Usare end_with? al posto di un'espressione regolare ancorata alla fine della stringa",
+    "description": "Usare `end_with?` al posto di un'espressione regolare ancorata alla fine della stringa. Esegue la cop `Performance/EndWith` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-fixed-size": {
+    "source": "463e9a4be6e7726f",
+    "name": "Non calcolare la dimensione di oggetti di dimensione fissa, tranne che nelle costanti",
+    "description": "Non calcolare la dimensione di oggetti di dimensione fissa, tranne che nelle costanti. Esegue la cop `Performance/FixedSize` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-flat-map": {
+    "source": "a1df499e920c111e",
+    "name": "Usare Enumerable#flat_map al posto di Enumerable#map...Array#flatten(1) o Enumerable#collect..Array#flatten(1)",
+    "description": "Usare `Enumerable#flat_map` al posto di `Enumerable#map...Array#flatten(1)` o `Enumerable#collect..Array#flatten(1)`. Esegue la cop `Performance/FlatMap` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-inefficient-hash-search": {
+    "source": "5e3455c89b56f091",
+    "name": "Usare key? o value? al posto di keys.include? o values.include?",
+    "description": "Usare `key?` o `value?` al posto di `keys.include?` o `values.include?`. Esegue la cop `Performance/InefficientHashSearch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-io-readlines": {
+    "source": "35b8418ace5b59ce",
+    "name": "Usare IO.each_line (IO#each_line) al posto di IO.readlines (IO#readlines)",
+    "description": "Usare `IO.each_line` (`IO#each_line`) al posto di `IO.readlines` (`IO#readlines`). Esegue la cop `Performance/IoReadlines` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-map-compact": {
+    "source": "5f833942b6f72d82",
+    "name": "Usare filter_map al posto di collection.map(&:do_something).compact",
+    "description": "Usare `filter_map` al posto di `collection.map(&:do_something).compact`. Esegue la cop `Performance/MapCompact` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-map-method-chain": {
+    "source": "9fea5428c0208438",
+    "name": "Controlla se il metodo map è usato in una catena",
+    "description": "Controlla se il metodo `map` è usato in una catena. Esegue la cop `Performance/MapMethodChain` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-method-object-as-block": {
+    "source": "0c8819dc8fd73387",
+    "name": "Usare un blocco esplicito invece di passare come blocco un oggetto metodo",
+    "description": "Usare un blocco esplicito invece di passare come blocco un oggetto metodo. Esegue la cop `Performance/MethodObjectAsBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-open-struct": {
+    "source": "9480aee68c97e098",
+    "name": "Usare Struct al posto di OpenStruct",
+    "description": "Usare `Struct` al posto di `OpenStruct`. Esegue la cop `Performance/OpenStruct` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-range-include": {
+    "source": "d891f0ae0f209371",
+    "name": "Usare Range#cover? al posto di Range#include? (o Range#member?)",
+    "description": "Usare `Range#cover?` al posto di `Range#include?` (o `Range#member?`). Esegue la cop `Performance/RangeInclude` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-block-call": {
+    "source": "c1e04346daae91df",
+    "name": "Usare yield al posto di block.call",
+    "description": "Usare `yield` al posto di `block.call`. Esegue la cop `Performance/RedundantBlockCall` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-equality-comparison-block": {
+    "source": "b66c57b40cf66071",
+    "name": "Segnala i blocchi di Enumerable#all?, Enumerable#any?, Enumerable#one? o Enumerable#none? che confrontano soltanto con === o metodi simili",
+    "description": "Segnala i blocchi di `Enumerable#all?`, `Enumerable#any?`, `Enumerable#one?` o `Enumerable#none?` che confrontano soltanto con `===` o metodi simili. Esegue la cop `Performance/RedundantEqualityComparisonBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-match": {
+    "source": "75ae9d445ff6cb34",
+    "name": "Usare =~ al posto di String#match o Regexp#match dove il MatchData restituito non serve",
+    "description": "Usare `=~` al posto di `String#match` o `Regexp#match` dove il `MatchData` restituito non serve. Esegue la cop `Performance/RedundantMatch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-merge": {
+    "source": "b35d49c68df2ef80",
+    "name": "Usare Hash#[]= al posto di Hash#merge! con una sola coppia chiave-valore",
+    "description": "Usare Hash#[]= al posto di Hash#merge! con una sola coppia chiave-valore. Esegue la cop `Performance/RedundantMerge` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-sort-block": {
+    "source": "09d032faf9ac2fbd",
+    "name": "Usare sort al posto di sort { |a, b| a <=> b }",
+    "description": "Usare `sort` al posto di `sort { |a, b| a <=> b }`. Esegue la cop `Performance/RedundantSortBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-split-regexp-argument": {
+    "source": "07d64390b113df93",
+    "name": "Trova dove l'argomento di split può essere una stringa al posto di un'espressione regolare costante",
+    "description": "Trova dove l'argomento di `split` può essere una stringa al posto di un'espressione regolare costante. Esegue la cop `Performance/RedundantSplitRegexpArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-redundant-string-chars": {
+    "source": "12df75b3c015dd3f",
+    "name": "Segnala i String#chars superflui",
+    "description": "Segnala i `String#chars` superflui. Esegue la cop `Performance/RedundantStringChars` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-regexp-match": {
+    "source": "2b3b28e8bfab0704",
+    "name": "Usare match? al posto di Regexp#match, String#match, Symbol#match, Regexp#=== o =~ quando MatchData non viene usato",
+    "description": "Usare `match?` al posto di `Regexp#match`, `String#match`, `Symbol#match`, `Regexp#===` o `=~` quando `MatchData` non viene usato. Esegue la cop `Performance/RegexpMatch` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-reverse-each": {
+    "source": "e186612d7812c165",
+    "name": "Usare reverse_each al posto di reverse.each",
+    "description": "Usare `reverse_each` al posto di `reverse.each`. Esegue la cop `Performance/ReverseEach` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-reverse-first": {
+    "source": "05284fd67ff8e3e9",
+    "name": "Usare last(n).reverse al posto di reverse.first(n)",
+    "description": "Usare `last(n).reverse` al posto di `reverse.first(n)`. Esegue la cop `Performance/ReverseFirst` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-select-map": {
+    "source": "b62f5c530705a59e",
+    "name": "Usare filter_map al posto di ary.select(&:foo).map(&:bar)",
+    "description": "Usare `filter_map` al posto di `ary.select(&:foo).map(&:bar)`. Esegue la cop `Performance/SelectMap` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-size": {
+    "source": "6f305db97bcd20e2",
+    "name": "Usare size al posto di count per contare gli elementi di Array e Hash",
+    "description": "Usare `size` al posto di `count` per contare gli elementi di `Array` e `Hash`. Esegue la cop `Performance/Size` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-sort-reverse": {
+    "source": "2920ae80475ebdf3",
+    "name": "Usare sort.reverse al posto di sort { |a, b| b <=> a }",
+    "description": "Usare `sort.reverse` al posto di `sort { |a, b| b <=> a }`. Esegue la cop `Performance/SortReverse` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-squeeze": {
+    "source": "3dcdfbc6f2e786e3",
+    "name": "Usare squeeze('a') al posto di gsub(/a+/, 'a')",
+    "description": "Usare `squeeze('a')` al posto di `gsub(/a+/, 'a')`. Esegue la cop `Performance/Squeeze` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-start-with": {
+    "source": "5f673175008dd8ad",
+    "name": "Usare start_with? al posto di un'espressione regolare ancorata all'inizio della stringa",
+    "description": "Usare `start_with?` al posto di un'espressione regolare ancorata all'inizio della stringa. Esegue la cop `Performance/StartWith` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-string-bytesize": {
+    "source": "68f8ae5520602957",
+    "name": "Usare String#bytesize invece di calcolare la dimensione dell'array dei byte",
+    "description": "Usare `String#bytesize` invece di calcolare la dimensione dell'array dei byte. Esegue la cop `Performance/StringBytesize` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-string-identifier-argument": {
+    "source": "433b134166d90842",
+    "name": "Usare un simbolo al posto di una stringa come identificatore passato per argomento",
+    "description": "Usare un simbolo al posto di una stringa come identificatore passato per argomento. Esegue la cop `Performance/StringIdentifierArgument` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-string-include": {
+    "source": "1e1b4121abc92947",
+    "name": "Usare String#include? al posto di un'espressione regolare fatta solo di testo",
+    "description": "Usare `String#include?` al posto di un'espressione regolare fatta solo di testo. Esegue la cop `Performance/StringInclude` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-string-replacement": {
+    "source": "a1cce242a043af3a",
+    "name": "Usare tr al posto di gsub quando si sostituisce lo stesso numero di caratteri",
+    "description": "Usare `tr` al posto di `gsub` quando si sostituisce lo stesso numero di caratteri. Usare `delete` al posto di `gsub` quando si cancellano caratteri. Esegue la cop `Performance/StringReplacement` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-sum": {
+    "source": "783f84359ed9a462",
+    "name": "Usare sum al posto di una somma scritta a mano",
+    "description": "Usare `sum` al posto di una somma scritta a mano. Esegue la cop `Performance/Sum` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-times-map": {
+    "source": "42ba8900d89e8bcb",
+    "name": "Segnala le chiamate a .times.map",
+    "description": "Segnala le chiamate a .times.map. Esegue la cop `Performance/TimesMap` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-unfreeze-string": {
+    "source": "23eb490719de42ad",
+    "name": "Usare il più unario per avere una stringa letterale modificabile",
+    "description": "Usare il più unario per avere una stringa letterale modificabile. Esegue la cop `Performance/UnfreezeString` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-uri-default-parser": {
+    "source": "a9844fc6bc6f03c8",
+    "name": "Usare URI::DEFAULT_PARSER al posto di URI::Parser.new",
+    "description": "Usare `URI::DEFAULT_PARSER` al posto di `URI::Parser.new`. Esegue la cop `Performance/UriDefaultParser` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  },
+  "rubocop:performance-zip-without-block": {
+    "source": "6068fd2c667e4fd7",
+    "name": "Segnala i map { |id| [id] } e suggerisce di sostituirli con zip",
+    "description": "Segnala i `map { |id| [id] }` e suggerisce di sostituirli con `zip`. Esegue la cop `Performance/ZipWithoutBlock` di RuboCop senza modifiche.",
+    "rationale": "Questa cop è definita e mantenuta dal progetto RuboCop, che nella pagina collegata documenta il problema che rileva, le sue opzioni e gli esempi.",
+    "exceptions": "Richiede la gem `rubocop-performance`."
+  }
+}

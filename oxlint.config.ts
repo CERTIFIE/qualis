@@ -140,9 +140,11 @@ export default defineConfig({
               noImport(
                 "@qualis/cli",
                 "@qualis/ui",
+                "@qualis/plugin-brakeman",
                 "@qualis/plugin-csharp",
                 "@qualis/plugin-eslint",
                 "@qualis/plugin-roslyn",
+                "@qualis/plugin-rubocop",
                 "@qualis/plugin-ruby",
                 "@qualis/plugin-typescript",
               ),

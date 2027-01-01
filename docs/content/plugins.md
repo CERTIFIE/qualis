@@ -33,7 +33,7 @@ In both cases every rule needs at least one reference to an official source, and
 | Kind | Owns files | Returns | Examples |
 |---|---|---|---|
 | `language` (default) | yes: the files with its extensions | issues and measures | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`, `@qualis/plugin-ruby` |
-| `rule-pack` | no: it receives the files of the languages it lists, owned by language plugins | issues only | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
+| `rule-pack` | no: it receives the files of the languages it lists, owned by language plugins | issues only | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn`, `@qualis/plugin-rubocop`, `@qualis/plugin-brakeman` |
 
 A rule pack wraps an existing analyzer (ESLint, Roslyn, Semgrep, a team's own checks) without re-implementing metrics. A rule may declare `supersedes: ["other-plugin:rule"]`: while it is enabled and its pack prepared successfully, the superseded rule does not run, so the same problem is not reported twice. When a pack throws in `prepare` (for example because the project does not build), its rules are skipped with a warning and the superseded rules run as usual.
 
@@ -129,6 +129,8 @@ export default () => ({ command: "dotnet", args: [fileURLToPath(new URL("./bin/M
 ```
 
 `@qualis/plugin-roslyn` works this way: its module checks that .NET 10 is installed and returns the command of its .NET helper, or a stand-in rule pack that explains in `prepare` why it cannot run.
+
+`@qualis/plugin-rubocop` and `@qualis/plugin-brakeman` stay in the process of Qualis and run a program of the machine in `prepare`, with `runTool` from `@qualis/plugin-api`. It looks for the program only in the folders of `PATH`, and runs it in a folder of the plugin: in the analysed project a program could read settings that name code to load.
 
 > [!TIP]
 > [Tutorial: a plugin in any language](process-plugin-tutorial.html) builds a complete process plugin in Python, message by message. The Roslyn rule pack (`plugins/roslyn/dotnet`) is a larger one in C#, and `runStdioPlugin()` from `@qualis/plugin-api` serves any JavaScript plugin over the same protocol.
