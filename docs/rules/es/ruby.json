@@ -1,0 +1,215 @@
+{
+  "ruby:no-eval": {
+    "source": "996303e0fd1b64a1",
+    "name": "eval no debe ejecutar código construido en tiempo de ejecución",
+    "description": "Notifica `eval`, `Kernel.eval` y `binding.eval` cuando su código no es un texto constante.",
+    "rationale": "`eval` ejecuta un texto como código Ruby con todos los permisos del programa. La guía de seguridad de Ruby dice que nunca se le debe pasar una entrada controlada por el usuario: quien pueda influir en ese texto ejecuta código en el servidor (CWE-95). `public_send`, un hash de lambdas o un analizador para los datos casi siempre lo sustituyen."
+  },
+  "ruby:no-command-injection": {
+    "source": "e09339b8bf65e9f5",
+    "name": "No se deben insertar valores en los comandos de la shell",
+    "description": "Notifica los comandos que interpolan o concatenan un valor variable: las comillas invertidas y `%x()`, y el único texto que se pasa a `system`, `exec`, `spawn`, `IO.popen` o a los métodos de `Open3`.",
+    "rationale": "Un comando dado como un solo texto lo lee una shell, así que un valor que contenga `;`, `|` o `$()` ejecuta otros comandos (CWE-78). Ruby documenta estos métodos como expuestos a la inyección de comandos. Si el programa y sus argumentos se dan por separado, ninguna shell los lee; OWASP lo señala como defensa principal.",
+    "exceptions": "Se ignoran los valores constantes, los números (`to_i`) y los valores escapados con `Shellwords.escape` o `shellescape`. No se sigue un comando guardado en una variable."
+  },
+  "ruby:no-unsafe-deserialization": {
+    "source": "d3ff5f0e6133874d",
+    "name": "Los datos no se deben cargar con Marshal ni con YAML no seguro",
+    "description": "Notifica `Marshal.load`, `Marshal.restore`, y `unsafe_load` y `unsafe_load_file` de `YAML` y `Psych`.",
+    "rationale": "Estos métodos crean objetos de cualquier clase que indiquen los datos, y unos datos manipulados pueden convertirlo en ejecución de código (CWE-502). La guía de seguridad de Ruby dice que nunca se debe usar `Marshal.load` con datos que no son de confianza. `JSON.parse` y `YAML.safe_load` solo dan valores simples.",
+    "exceptions": "Se ignora `Marshal.load(Marshal.dump(object))`, una copia profunda de un objeto del propio programa."
+  },
+  "ruby:no-weak-hash": {
+    "source": "0f754f08921e8460",
+    "name": "Se debe revisar el uso de algoritmos de hash débiles",
+    "description": "Notifica MD4, MD5, SHA-1 y RIPEMD-160 usados a través de `Digest` u `OpenSSL::Digest`.",
+    "rationale": "Es posible producir a propósito dos contenidos con el mismo MD5 o SHA-1, así que estos hashes no protegen firmas, tokens ni la integridad (CWE-328). El NIST pide usar las familias SHA-2 o SHA-3. Para las contraseñas usa un hash lento, como bcrypt con `has_secure_password`.",
+    "exceptions": "Una clave de caché, un ETag o una suma de verificación que exige un formato externo son aceptables: por eso la regla notifica un hotspot que revisar. Márcalo con `# qualis-ignore-next-line ruby:no-weak-hash -- reason`."
+  },
+  "ruby:no-weak-cipher": {
+    "source": "6caab353673b5467",
+    "name": "No se deben usar cifrados rotos ni el modo ECB",
+    "description": "Notifica `OpenSSL::Cipher` creado con DES, triple DES, RC2, RC4, Blowfish, CAST5, IDEA o SEED, o en modo ECB.",
+    "rationale": "Estos cifrados están rotos o son demasiado débiles, y NIST SP 800-131A prohíbe triple DES para cifrar después de 2023. ECB cifra bloques iguales en bloques iguales y muestra los patrones del contenido: la documentación de Ruby dice que nunca se debe usar y que se prefiera un modo autenticado como GCM (CWE-327)."
+  },
+  "ruby:no-certificate-validation-bypass": {
+    "source": "48ee56ea6e71dcb5",
+    "name": "No se debe desactivar la validación del certificado del servidor",
+    "description": "Notifica `OpenSSL::SSL::VERIFY_NONE` y las opciones `verify_ssl: false` y `ssl: { verify: false }` de los clientes HTTP.",
+    "rationale": "Sin validación, el cliente acepta cualquier certificado, así que quien pueda interceptar el tráfico puede leerlo y cambiarlo haciéndose pasar por el servidor (CWE-295). Para confiar en una autoridad interna, da su certificado al cliente con `ca_file`.",
+    "exceptions": "Se ignoran las comparaciones con `VERIFY_NONE`."
+  },
+  "ruby:no-hardcoded-credentials": {
+    "source": "f05f1b61dd647fc1",
+    "name": "Las contraseñas y claves no se deben escribir en el código",
+    "description": "Notifica los textos de al menos cuatro caracteres sin espacios dados a una variable, constante, atributo, opción o parámetro cuyo nombre termina en password, secret, api_key, access_token, private_key y similares.",
+    "rationale": "Una credencial en el código es visible para cualquiera que pueda leer el repositorio y su historial, y cambiarla exige publicar una versión (CWE-798). Guárdala en una variable de entorno, en un almacén de secretos o, en Rails, en las credenciales cifradas.",
+    "exceptions": "Se ignoran los marcadores de posición (`***`, `<password>`) y los valores iguales al nombre."
+  },
+  "ruby:no-debugger": {
+    "source": "65f3db6bb8a0c552",
+    "name": "Los puntos de interrupción del depurador no deben llegar al repositorio",
+    "description": "Notifica `binding.pry`, `binding.irb`, `binding.break`, `byebug` y `debugger`, también en las plantillas ERB.",
+    "rationale": "Un punto de interrupción olvidado en el código detiene el proceso que llega a él: una petición o un trabajo se queda bloqueado hasta que se agota el tiempo, y donde hay una consola conectada da el control total de la aplicación. MITRE clasifica el código de depuración que queda activo como CWE-489."
+  },
+  "ruby:no-rescue-exception": {
+    "source": "31e2a9066f1935ee",
+    "name": "No se debe capturar Exception",
+    "description": "Notifica `rescue Exception` cuando su código no vuelve a lanzar la excepción.",
+    "rationale": "`Exception` es también la clase padre de `Interrupt`, `SystemExit`, `NoMemoryError` y `SyntaxError`. Capturarla impide que funcionen Ctrl+C y `exit` y oculta los fallos del propio proceso (CWE-396). Un `rescue` sin clase captura `StandardError`, que es lo que un programa puede tratar.",
+    "exceptions": "Se ignora un `rescue` que llama a `raise`, para limpiar y dejar que el error siga su curso."
+  },
+  "ruby:no-empty-rescue": {
+    "source": "d09ed8f54cdf2186",
+    "name": "Las excepciones no se deben ignorar en silencio",
+    "description": "Notifica las cláusulas `rescue` que no contienen código ni un comentario.",
+    "rationale": "Un `rescue` vacío oculta el fallo: el programa continúa en un estado que nadie ha comprobado y se pierde la causa (CWE-1069, CWE-390).",
+    "exceptions": "Se ignora `rescue LoadError`, usado para cargar una biblioteca solo cuando está instalada. Un comentario que diga por qué se puede ignorar el error, o un valor como `nil`, indica que es intencionado."
+  },
+  "ruby:no-return-in-ensure": {
+    "source": "a8797662f33d8598",
+    "name": "ensure no debe contener return",
+    "description": "Notifica `return` dentro de una cláusula `ensure`.",
+    "rationale": "`ensure` se ejecuta también mientras una excepción está saliendo. Un `return` explícito ahí descarta la excepción y sustituye el valor del método, así que quien llama ve un éxito que no ocurrió (CWE-584)."
+  },
+  "ruby:no-compare-nan": {
+    "source": "404dd474419bd9e1",
+    "name": "NaN se debe comprobar con nan?",
+    "description": "Notifica las comparaciones `==` y `!=` con `Float::NAN`.",
+    "rationale": "`NaN` no es igual a ningún número, y la documentación de Ruby dice que incluso `Float::NAN == Float::NAN` depende de la implementación: la comparación no indica si un valor es `NaN`. `Float#nan?` sí."
+  },
+  "ruby:cognitive-complexity": {
+    "source": "bbd3d9797110fffd",
+    "name": "Los métodos deben ser fáciles de seguir",
+    "description": "Notifica los métodos y lambdas cuya complejidad cognitiva supera `max` (15 de forma predeterminada). Cada `if`, `unless`, `elsif`, `else`, bucle, `case`, `rescue`, `?:`, secuencia del mismo operador lógico y llamada recursiva cuesta 1; todos salvo `elsif`, `else`, los operadores y la recursión cuestan 1 más por cada estructura o bloque en el que se encuentran.",
+    "rationale": "La complejidad cognitiva mide lo difícil que es entender el código, no cuántos caminos hay que probar: un `case` plano es fácil de leer, tres condiciones anidadas no. Su autora concluyó que coincide con el juicio de los desarrolladores mejor que la complejidad ciclomática (Campbell, TechDebt 2018).",
+    "params": {
+      "max": "Máxima complejidad cognitiva aceptada por método."
+    }
+  },
+  "ruby:function-complexity": {
+    "source": "6b8f643c5566f4f1",
+    "name": "Los métodos deben tener pocos caminos independientes",
+    "description": "Notifica los métodos y lambdas cuya complejidad ciclomática de McCabe supera `max` (10 de forma predeterminada). La complejidad es 1 más uno por cada `if`, `unless`, `elsif`, `?:`, bucle, valor de un `when`, patrón de un `in`, `rescue`, `&&`, `||`, `and`, `or`, `&&=` y `||=`.",
+    "rationale": "La complejidad ciclomática cuenta los caminos independientes de un método y, por tanto, el número mínimo de pruebas que los cubren (McCabe, 1976). NIST SP 500-235 recomienda 10 como máximo; MITRE recoge un valor excesivo como una debilidad (CWE-1121).",
+    "params": {
+      "max": "Máxima complejidad ciclomática aceptada por método."
+    }
+  },
+  "ruby:too-many-parameters": {
+    "source": "96c45a278b2eba6e",
+    "name": "Los métodos deben recibir una lista corta de parámetros",
+    "description": "Notifica los métodos y lambdas que declaran más de `max` parámetros (7 de forma predeterminada), incluidos los parámetros con nombre y el del bloque.",
+    "rationale": "Una lista larga de parámetros hace que las llamadas sean difíciles de leer y propensas a errores, y a menudo indica un método con demasiadas tareas. MITRE la recoge como una debilidad (CWE-1064) e ISO/IEC 5055 (OMG ASCQM) fija el límite en 7.",
+    "params": {
+      "max": "Máximo número de parámetros aceptado."
+    }
+  },
+  "ruby:file-too-long": {
+    "source": "522454c917dfb0ad",
+    "name": "Los archivos deben ser cortos",
+    "description": "Notifica los archivos con más de `max` líneas de código, sin contar comentarios (1000 de forma predeterminada).",
+    "rationale": "Un archivo muy grande tiende a mezclar varias tareas y es más difícil de entender, revisar y cambiar. MITRE lo recoge como una debilidad (CWE-1080) e ISO/IEC 5055 (OMG ASCQM) fija el límite en 1000 líneas de código.",
+    "params": {
+      "max": "Máximo número de líneas de código aceptado."
+    }
+  },
+  "ruby:todo-comment": {
+    "source": "208e992325296cf9",
+    "name": "Se debe hacer un seguimiento de las marcas de tareas en los comentarios",
+    "description": "Notifica los comentarios que contienen `TODO`, `FIXME`, `XXX` o `HACK`.",
+    "rationale": "Estas marcas señalan carencias o defectos conocidos que quedaron en el código. MITRE las recoge como Suspicious Comment (CWE-546): el trabajo sin terminar se debe registrar y completar, no olvidar."
+  },
+  "ruby:commented-out-code": {
+    "source": "ba024576f001cddd",
+    "name": "Se debe eliminar el código comentado",
+    "description": "Notifica los comentarios en líneas propias cuyo texto completo es código Ruby: asignaciones, definiciones, condiciones, llamadas sobre un objeto.",
+    "rationale": "El código comentado distrae a quien lee y se queda obsoleto, mientras que el control de versiones ya conserva las versiones anteriores. MITRE recoge una cantidad excesiva como una debilidad (CWE-1085) e ISO/IEC 5055 (OMG ASCQM) la mide.",
+    "exceptions": "Se ignoran los comentarios que mezclan texto y código, como los ejemplos de un comentario de documentación."
+  },
+  "ruby:rails-no-sql-injection": {
+    "source": "dd2a64fb15e1b793",
+    "name": "No se deben insertar datos en el SQL de Active Record",
+    "description": "Notifica el SQL que se pasa a Active Record (`where`, `order`, `joins`, `find_by_sql`, `execute` y similares) cuando una variable se interpola o concatena donde SQL espera un valor: entre comillas, o después de una comparación, `IN (`, `LIKE`, `BETWEEN`, `LIMIT` u `OFFSET`.",
+    "rationale": "Rails escapa los valores de las condiciones escritas como hash y de los marcadores de posición, no los escritos en el texto: un valor manipulado cambia la consulta y puede leer o borrar cualquier dato. La guía de seguridad de Rails pide `where(name: name)` o `where(\"name = ?\", name)` (CWE-89).",
+    "exceptions": "Se ignoran las constantes, los números (`to_i`), `quote`, `sanitize_sql` y los nombres de tabla de los modelos. Los nombres y fragmentos de SQL los notifica `ruby:rails-dynamic-sql-review`. No se sigue un texto guardado en una variable."
+  },
+  "ruby:rails-dynamic-sql-review": {
+    "source": "a06b7a3831c64614",
+    "name": "Se debe revisar el SQL construido en tiempo de ejecución",
+    "description": "Notifica el SQL que se pasa a Active Record e inserta nombres o fragmentos variables: columnas, tablas, sentidos de una ordenación, condiciones generadas.",
+    "rationale": "Un marcador de posición no puede contener el nombre de una columna ni un trozo de SQL, así que a veces es necesario insertarlos. Sigue siendo una inyección si un usuario puede influir en ellos (CWE-89): comprueba que cada uno procede de una lista de valores permitidos.",
+    "exceptions": "Marca un caso revisado con `# qualis-ignore-next-line ruby:rails-dynamic-sql-review -- reason`."
+  },
+  "ruby:rails-no-mass-assignment": {
+    "source": "391b123e27c81bb6",
+    "name": "Los parámetros se deben permitir uno por uno",
+    "description": "Notifica `permit!`, que permite todos los parámetros de la petición.",
+    "rationale": "Con `permit!` una petición puede asignar cualquier atributo del modelo, también los que el formulario no muestra, como `admin` o `user_id`. MITRE describe la debilidad, conocida como asignación masiva, como CWE-915."
+  },
+  "ruby:rails-no-open-redirect": {
+    "source": "cc637d3252a7cbdd",
+    "name": "Las redirecciones no deben ir adonde diga la petición",
+    "description": "Notifica `redirect_to` y `redirect_back_or_to` cuando la dirección es un parámetro de la petición.",
+    "rationale": "Un enlace a tu sitio que lleva a otro es una herramienta para el phishing (CWE-601). Las versiones recientes de Rails rechazan otros hosts, salvo que la aplicación lo desactive o pase `allow_other_host: true`; la guía de seguridad de Rails pide comprobar la dirección con una lista.",
+    "exceptions": "Se ignoran las llamadas con `allow_other_host: false` y las direcciones comprobadas con `url_from`."
+  },
+  "ruby:rails-no-dynamic-render": {
+    "source": "a04357ba65fb97b5",
+    "name": "Las peticiones no deben elegir la plantilla que se muestra",
+    "description": "Notifica `render` cuando un parámetro de la petición es, en todo o en parte, el nombre de la plantilla, el parcial, el layout o el archivo, y `render inline:` con un texto que no es constante.",
+    "rationale": "Una petición que elige la plantilla puede mostrar páginas que no debería, o archivos del servidor con `file:` (CWE-22). `inline:` ejecuta su texto como ERB, así que un valor insertado ahí es código Ruby (CWE-95). La guía de Rails advierte de ambos."
+  },
+  "ruby:rails-no-unsafe-reflection": {
+    "source": "12a772a655daff99",
+    "name": "Las peticiones no deben elegir la clase ni el método que se usa",
+    "description": "Notifica `constantize`, `safe_constantize`, `const_get`, `send`, `public_send` y `__send__` cuando el nombre procede de un parámetro de la petición.",
+    "rationale": "Quien escribe el nombre elige qué código de la aplicación y de sus gemas se ejecuta (CWE-470). La guía de seguridad de Ruby dice que nunca se debe llamar a `send` con un nombre que da un usuario. Un hash de los valores aceptados a las clases hace lo mismo con seguridad."
+  },
+  "ruby:rails-no-path-traversal": {
+    "source": "d6b0b952f46090b5",
+    "name": "Las peticiones no deben elegir los archivos que se leen o escriben",
+    "description": "Notifica `send_file` y los métodos de `File`, `IO`, `Dir`, `Pathname` y `FileUtils` cuando un parámetro de la petición es, en todo o en parte, la ruta.",
+    "rationale": "Un parámetro que contiene `../` sale de la carpeta prevista y llega a la configuración, las claves o el código (CWE-22). La guía de seguridad de Rails pide comprobar que el archivo está en la carpeta esperada, o guardar los nombres en la base de datos.",
+    "exceptions": "Se acepta `File.basename(params[:name])`, que elimina las carpetas."
+  },
+  "ruby:rails-no-csrf-bypass": {
+    "source": "d7a96b6a45bc1cba",
+    "name": "Se debe revisar la desactivación de la protección contra peticiones falsificadas",
+    "description": "Notifica `skip_forgery_protection`, `skip_before_action :verify_authenticity_token` y `allow_forgery_protection = false` fuera del entorno de pruebas.",
+    "rationale": "Sin el token de autenticidad, otro sitio puede hacer que el navegador de un usuario con la sesión iniciada envíe peticiones que cambian datos (CWE-352).",
+    "exceptions": "Una API o un webhook que no usa las cookies del navegador para reconocer a quien llama no necesita el token: por eso la regla notifica un hotspot que revisar."
+  },
+  "ruby:rails-no-unescaped-output": {
+    "source": "3ebb03596d22ade0",
+    "name": "Se debe revisar el HTML escrito sin escapar",
+    "description": "Notifica `html_safe`, `raw` y la etiqueta ERB `<%==` sobre un valor que no es constante.",
+    "rationale": "Rails escapa lo que escribe una vista, y estos tres lo desactivan: un valor escrito por un usuario puede entonces ejecutar un script en el navegador de quien abra la página (CWE-79). La guía de Rails dice que `html_safe` no escapa nada, solo afirma que el texto es seguro.",
+    "exceptions": "Se ignoran los textos constantes y los valores que pasan por `sanitize`, `h`, `safe_join`, `content_tag` o las traducciones, y también las plantillas de texto sin formato (`.text.erb`)."
+  },
+  "ruby:rails-anchored-format": {
+    "source": "13973569478291aa",
+    "name": "Las validaciones de formato deben comprobar todo el texto",
+    "description": "Notifica `validates … format:` y `validates_format_of` con una expresión regular que usa `^` o `$`.",
+    "rationale": "En Ruby `^` y `$` coinciden con el principio y el final de una línea, no del texto: `javascript:alert(1)` seguido de un salto de línea y una dirección válida supera la comprobación (CWE-777). `\\A` y `\\z` coinciden con el texto completo."
+  },
+  "ruby:rails-no-disabled-ssl": {
+    "source": "71b6603ae5af8167",
+    "name": "No se debe desactivar HTTPS",
+    "description": "Notifica `config.force_ssl = false` fuera de los entornos de desarrollo y de pruebas.",
+    "rationale": "Con HTTP la cookie de sesión y los datos viajan sin cifrar, y quien esté en la red puede leerlos (CWE-319). `force_ssl` redirige a HTTPS, marca las cookies como seguras y envía la cabecera Strict-Transport-Security."
+  },
+  "ruby:rails-no-skipped-validations": {
+    "source": "88f8ebcb3be82281",
+    "name": "Los registros se deben guardar con sus validaciones",
+    "description": "Notifica los métodos que escriben en la base de datos sin validaciones, como `update_column`, `update_all`, `insert_all`, `toggle!` y `save(validate: false)`.",
+    "rationale": "Estos métodos pueden guardar un registro que el modelo considera no válido. La guía de Rails los enumera y pide usarlos con precaución. Son la herramienta adecuada para las actualizaciones masivas y las migraciones, así que la regla está desactivada de forma predeterminada."
+  },
+  "ruby:rails-use-time-zone": {
+    "source": "34a07d7f6af17e38",
+    "name": "Las fechas y horas deben usar la zona horaria de la aplicación",
+    "description": "Notifica `Time.now`, `DateTime.now` y `Date.today`.",
+    "rationale": "Usan la zona horaria del servidor, no la de `config.time_zone`: cerca de la medianoche `Date.today` y `Date.current` son días distintos, y el resultado cambia según la máquina. `Time.current` y `Date.current` usan la zona de la aplicación.",
+    "exceptions": "Se ignoran `Time.now.utc`, `Time.now.to_i` y similares, que no dependen de la zona."
+  }
+}

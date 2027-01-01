@@ -161,7 +161,7 @@ export class RuleMarkdown {
     }
 
     const { t } = this.edition;
-    const lang = rule.plugin.id === "csharp" ? "csharp" : "ts";
+    const lang = ["csharp", "ruby"].includes(rule.plugin.id) ? rule.plugin.id : "ts";
     // The components of the documentation know the two titles, colour them and write them in the language of the page.
     const fence = (title: string, code: string | undefined) =>
       code ? "```" + `${lang} title="${title}"\n${code}\n` + "```\n\n" : "";

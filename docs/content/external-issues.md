@@ -2,7 +2,7 @@
 title: External issues
 description: Import the issues of the linters and analyzers a project already runs (SARIF, ESLint JSON).
 ---
-Qualis can add the findings of other tools to its own: the project's ESLint with its own configuration and plugins, the .NET compiler and analyzers, Semgrep, Ruff, golangci-lint, CodeQL or any tool that writes SARIF. Qualis does not run these tools: it reads the reports they produce, as it does for coverage. Configure them with `externalIssues.reports` (glob patterns) or with `--external`.
+Qualis can add the findings of other tools to its own: the project's ESLint with its own configuration and plugins, the .NET compiler and analyzers, Semgrep, Ruff, RuboCop, Brakeman, golangci-lint, CodeQL or any tool that writes SARIF. Qualis does not run these tools: it reads the reports they produce, as it does for coverage. Configure them with `externalIssues.reports` (glob patterns) or with `--external`.
 
 ```json
 {

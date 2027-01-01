@@ -52,7 +52,7 @@ In a solution each project is analyzed in its own folder, so each one needs its 
 
 | Format | Produced by |
 |---|---|
-| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, many others |
+| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, SimpleCov (simplecov-lcov), many others |
 | Cobertura XML | coverlet / `dotnet test --collect "XPlat Code Coverage"`, Python coverage.py, many others |
 | OpenCover XML | coverlet with `Format=opencover`, OpenCover, AltCover |
 | JaCoCo XML (`jacoco.xml`) | JaCoCo with Maven (`jacoco:report`) or Gradle (`jacocoTestReport`, XML enabled), Kotlin and other JVM languages |
@@ -79,9 +79,9 @@ Coverage counts only for analyzed files, so Java, Kotlin, PHP or Go coverage nee
 Test runners usually report only the files the tests loaded: a page or module that no test imports does not appear at all, and ignoring it would overstate the coverage. By default (`coverage.missingFiles: "uncovered"`) Qualis therefore counts every analyzed source file that no report mentions as **not covered**. Its lines to cover are the lines a coverage tool would instrument when the language plugin provides them (`executableLines`), otherwise its lines of code. This applies only to the languages that appear in at least one report: a project with TypeScript coverage and no .NET coverage is not penalised for its C# files. In the report these files have `coverage.notInReports: true`.
 
 > [!NOTE]
-> The lines to cover of a missing file are an estimate. The C# plugin counts statements, the braces of method bodies, expression bodies and initializers, like coverlet; on a real project the result was within 6% of the lines coverlet instrumented, and interfaces count no lines. The TypeScript plugin uses the lines of code, which match V8-based coverage (Node.js, c8) closely and are higher than statement-based coverage (Istanbul). Configure your test runner to report all source files (for example Vitest's `coverage.include`, c8's `--all`) for exact values, or set `coverage.missingFiles` to `"ignore"` to leave such files out.
+> The lines to cover of a missing file are an estimate. The C# plugin counts statements, the braces of method bodies, expression bodies and initializers, like coverlet; on a real project the result was within 6% of the lines coverlet instrumented, and interfaces count no lines. The TypeScript plugin uses the lines of code, which match V8-based coverage (Node.js, c8) closely and are higher than statement-based coverage (Istanbul). The Ruby plugin marks the lines that Ruby's own `Coverage` module would. Configure your test runner to report all source files (for example Vitest's `coverage.include`, c8's `--all`) for exact values, or set `coverage.missingFiles` to `"ignore"` to leave such files out.
 
-Test code ([`tests.sources`](configuration.html#test-code)) is never expected to be covered: it is left out of the reports and of the missing files. Other files are excluded with `coverage.exclude`; the default list holds `**/*.d.ts` and `**/*.config.{js,cjs,mjs,ts,cts,mts}`. Setting `coverage.exclude` replaces this list.
+Test code ([`tests.sources`](configuration.html#test-code)) is never expected to be covered: it is left out of the reports and of the missing files. Other files are excluded with `coverage.exclude`; the default list holds `**/*.d.ts`, `**/*.config.{js,cjs,mjs,ts,cts,mts}`, `**/*.{gemspec,rake,ru}`, `**/config/{application,boot,environment,importmap,puma,routes}.rb`, `**/config/{environments,initializers}/**/*.rb` and `**/db/{migrate/**/*,seeds}.rb`. Setting `coverage.exclude` replaces this list.
 
 OpenCover reports count *sequence points* (statements) rather than lines: Qualis marks every line a sequence point spans with its visit count, and counts each branch point as one condition of its line. Generated files (for example the `obj/` output of source generators) are not part of the analysis, so they are left out of the totals; this is why the coverage can differ slightly from the summary written in the OpenCover file.
 

@@ -35,7 +35,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-Qualis finds the languages by file extension (TypeScript, JavaScript and C# with the bundled plugins), skips the files ignored by git and analyzes the rest. No configuration is needed for the first run.
+Qualis finds the languages by file extension (TypeScript, JavaScript, C# and Ruby with the bundled plugins), skips the files ignored by git and analyzes the rest. No configuration is needed for the first run.
 
 ## Read the summary
 

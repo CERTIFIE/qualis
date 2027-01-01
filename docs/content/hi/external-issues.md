@@ -1,9 +1,9 @@
 ---
 title: बाहरी समस्याएँ
 description: प्रोजेक्ट में पहले से चल रहे लिंटर और एनालाइज़र की समस्याएँ आयात करें (SARIF, ESLint JSON)।
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis अपने परिणामों में दूसरे टूल के परिणाम जोड़ सकता है: अपने कॉन्फ़िगरेशन और प्लगइन वाला प्रोजेक्ट का ESLint, .NET कंपाइलर और एनालाइज़र, Semgrep, Ruff, golangci-lint, CodeQL या SARIF लिखने वाला कोई भी टूल। Qualis इन टूल को नहीं चलाता: कवरेज की तरह ही वह इनकी बनाई रिपोर्ट पढ़ता है। इन्हें `externalIssues.reports` (glob पैटर्न) या `--external` से कॉन्फ़िगर करें।
+Qualis अपने परिणामों में दूसरे टूल के परिणाम जोड़ सकता है: अपने कॉन्फ़िगरेशन और प्लगइन वाला प्रोजेक्ट का ESLint, .NET कंपाइलर और एनालाइज़र, Semgrep, Ruff, RuboCop, Brakeman, golangci-lint, CodeQL या SARIF लिखने वाला कोई भी टूल। Qualis इन टूल को नहीं चलाता: कवरेज की तरह ही वह इनकी बनाई रिपोर्ट पढ़ता है। इन्हें `externalIssues.reports` (glob पैटर्न) या `--external` से कॉन्फ़िगर करें।
 
 ```json
 {

@@ -15,7 +15,7 @@ export class SourceLines {
   };
 
   static of(text: string, { file, issues, duplications }: FileView, i18n: I18n): SourceLine[] {
-    const tokens = Tokenizer.tokenize(text.replace(/\n$/, "").split("\n"));
+    const tokens = Tokenizer.tokenize(text.replace(/\n$/, "").split("\n"), file.language);
     const coverage = SourceLines.coverage(file.coverage, i18n);
     const newLines = new Set(file.newLines);
 

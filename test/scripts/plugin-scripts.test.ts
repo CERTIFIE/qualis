@@ -6,17 +6,20 @@ let checkout: FakeCheckout;
 afterEach(() => checkout.remove());
 
 describe("copy-grammar.mjs", () => {
-  it("copies the grammar and its license into the plugin", () => {
-    const module = "plugins/csharp/node_modules/tree-sitter-c-sharp";
+  it.each([
+    ["csharp", "tree-sitter-c-sharp", "tree-sitter-c_sharp.wasm"],
+    ["ruby", "tree-sitter-ruby", "tree-sitter-ruby.wasm"],
+  ])("copies the grammar and its license into the %s plugin", (plugin, grammar, wasm) => {
+    const module = `plugins/${plugin}/node_modules/${grammar}`;
 
-    checkout = new FakeCheckout("plugins/csharp/scripts");
-    checkout.write(`${module}/package.json`, { name: "tree-sitter-c-sharp" });
-    checkout.write(`${module}/tree-sitter-c_sharp.wasm`, "wasm");
+    checkout = new FakeCheckout(`plugins/${plugin}/scripts`);
+    checkout.write(`${module}/package.json`, { name: grammar });
+    checkout.write(`${module}/${wasm}`, "wasm");
     checkout.write(`${module}/LICENSE`, "MIT");
 
-    expect(checkout.run("plugins/csharp/scripts/copy-grammar.mjs")).toEqual({ status: 0, stdout: "", stderr: "" });
-    expect(checkout.read("plugins/csharp/grammar/tree-sitter-c_sharp.wasm")).toBe("wasm");
-    expect(checkout.read("plugins/csharp/grammar/LICENSE")).toBe("MIT");
+    expect(checkout.run(`plugins/${plugin}/scripts/copy-grammar.mjs`)).toEqual({ status: 0, stdout: "", stderr: "" });
+    expect(checkout.read(`plugins/${plugin}/grammar/${wasm}`)).toBe("wasm");
+    expect(checkout.read(`plugins/${plugin}/grammar/LICENSE`)).toBe("MIT");
   });
 });
 

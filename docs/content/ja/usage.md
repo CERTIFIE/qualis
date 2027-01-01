@@ -1,7 +1,7 @@
 ---
 title: リポジトリを解析する
 description: リポジトリを準備し、qualis analyze を実行して、ターミナルと .qualis フォルダーで結果を読みます。
-source: 7e5c1e3ba17b8f46
+source: 2b5c5e9d44dca54e
 ---
 このページでは、リポジトリの最初の解析から、結果を活用できるようになるまでを説明します。すべてのオプションは[コマンドライン](cli.html)にあります。
 
@@ -36,7 +36,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-Qualis はファイルの拡張子から言語を見分け（同梱プラグインでは TypeScript、JavaScript、C#）、git が無視するファイルを飛ばして、残りを解析します。最初の実行に設定は不要です。
+Qualis はファイルの拡張子から言語を見分け（同梱プラグインでは TypeScript、JavaScript、C#、Ruby）、git が無視するファイルを飛ばして、残りを解析します。最初の実行に設定は不要です。
 
 ## 要約を読む
 

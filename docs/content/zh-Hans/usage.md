@@ -1,7 +1,7 @@
 ---
 title: 分析仓库
 description: 设置仓库，运行 qualis analyze，在终端和 .qualis 文件夹中查看结果。
-source: 7e5c1e3ba17b8f46
+source: 2b5c5e9d44dca54e
 ---
 本页带您从仓库的第一次分析走到可以使用的结果。所有选项都列在[命令行](cli.html)中。
 
@@ -36,7 +36,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-Qualis 按文件扩展名识别语言（自带插件支持 TypeScript、JavaScript 和 C#），跳过 git 忽略的文件，分析其余文件。首次运行不需要任何配置。
+Qualis 按文件扩展名识别语言（自带插件支持 TypeScript、JavaScript、C# 和 Ruby），跳过 git 忽略的文件，分析其余文件。首次运行不需要任何配置。
 
 ## 阅读摘要
 

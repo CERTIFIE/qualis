@@ -1,7 +1,7 @@
 ---
 title: Duplikate
 description: Wie duplizierter Code erkannt und gemessen wird.
-source: 8d80ad4eae62326a
+source: 888c0500fed9e77c
 ---
 Duplizierter Code ist eine Schwäche der Wartbarkeit (CWE-1041, Use of Redundant Code): Eine Korrektur an einer Kopie wird in den anderen leicht vergessen.
 
@@ -9,7 +9,7 @@ Duplizierter Code ist eine Schwäche der Wartbarkeit (CWE-1041, Use of Redundant
 
 Qualis findet **Klone vom Typ 1** nach der Klassifikation von Roy und Cordy: identische Codefragmente, unabhängig von Layout und Kommentaren.
 
-1. Jedes Plugin wandelt eine Datei in eine Folge von Tokens um. Kommentare und Leerraum sind keine Tokens; Import-Deklarationen (TypeScript) und `using`-Direktiven (C#) bleiben außen vor, weil ähnliche Importlisten keine Duplikate sind.
+1. Jedes Plugin wandelt eine Datei in eine Folge von Tokens um. Kommentare und Leerraum sind keine Tokens; Import-Deklarationen (TypeScript), `using`-Direktiven (C#) und `require`-Zeilen (Ruby) bleiben außen vor, weil ähnliche Importlisten keine Duplikate sind.
 2. Der Kern bildet über alle Dateien den Hash jedes Fensters von `minTokens` aufeinanderfolgenden Tokens (rollierender Hash nach Karp-Rabin).
 3. Übereinstimmende Fenster werden zu den längsten gemeinsamen Blöcken erweitert und Token für Token überprüft.
 4. Ein Block wird gemeldet, wenn er mindestens `minTokens` Tokens hat (Standard 100) und sich an jeder Fundstelle über mindestens `minLines` Zeilen erstreckt (Standard 10). Fundstellen, die sich in derselben Datei überlappen, werden verworfen.

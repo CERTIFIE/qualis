@@ -1,7 +1,7 @@
 ---
 title: Instalar la CLI
 description: Instala el comando qualis desde npm, de forma global o como dependencia de desarrollo de un proyecto.
-source: 67317e73e295a1c6
+source: d4aefe2fbff76bb1
 ---
 ## Requisitos
 
@@ -84,6 +84,7 @@ La CLI depende de todos los paquetes siguientes, así que al instalarla se insta
 | [`@qualis/plugin-api`]({{tree-url}}/packages/plugin-api) | `{{npm-scope}}/qualis-plugin-api` | Contrato y utilidades para [escribir plugins](plugins.html). |
 | [`@qualis/plugin-typescript`]({{tree-url}}/plugins/typescript) | `{{npm-scope}}/qualis-plugin-typescript` | Plugin de TypeScript y JavaScript. |
 | [`@qualis/plugin-csharp`]({{tree-url}}/plugins/csharp) | `{{npm-scope}}/qualis-plugin-csharp` | Plugin de C# (tree-sitter, sin necesidad de .NET). |
+| [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Plugin de Ruby, ERB y Ruby on Rails (tree-sitter, sin necesidad de Ruby). |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | Paquete de reglas: reglas recomendadas de ESLint y typescript-eslint. |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | Paquete de reglas: reglas de análisis de código de Microsoft .NET (CA), ejecutadas por un programa auxiliar de .NET. |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html) con el comando `qualis-ui`, y como imagen de contenedor. No es una dependencia de la CLI: se instala aparte. |

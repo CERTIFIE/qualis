@@ -1,9 +1,9 @@
 ---
 title: 添加插件
 description: qualis 命令自带的插件、它们的选项，以及如何安装和启用其他插件。
-source: f974265bd6a72e08
+source: 4d27fc19302190fe
 ---
-插件让 Qualis 支持一种语言，或为某种语言添加规则。CLI 自带四个插件，已安装并默认启用：如果您的代码是 TypeScript、JavaScript 或 C#，则无需任何操作。
+插件让 Qualis 支持一种语言，或为某种语言添加规则。CLI 自带五个插件，已安装并默认启用：如果您的代码是 TypeScript、JavaScript、C# 或 Ruby，则无需任何操作。
 
 ## 自带的插件
 
@@ -11,6 +11,7 @@ source: f974265bd6a72e08
 |---|---|---|
 | `@qualis/plugin-typescript` | 语言 | TypeScript 和 JavaScript（`.ts .tsx .mts .cts .js .jsx .mjs .cjs`），含类型信息 |
 | `@qualis/plugin-csharp` | 语言 | C#（`.cs`），使用 tree-sitter：不需要 .NET |
+| `@qualis/plugin-ruby` | 语言 | Ruby（`.rb .rake .gemspec .ru`）和 ERB 模板（`.erb`），使用 tree-sitter：不需要 Ruby。其 Ruby on Rails 规则在项目使用 Rails 的地方运行 |
 | `@qualis/plugin-eslint` | 规则包 | 为 TypeScript 和 JavaScript 添加 ESLint 和 typescript-eslint 的推荐规则 |
 | `@qualis/plugin-roslyn` | 规则包 | 为 C# 添加 Microsoft .NET 代码分析规则（CA）；需要 .NET SDK 10 |
 
@@ -54,6 +55,7 @@ qualis rules
 | 插件 | 选项 |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`：TypeScript 配置的路径（默认 `tsconfig.json`）。`typeCheck`：`false` 会禁用依赖类型的规则。 |
+| `@qualis/plugin-ruby` | `rails`: `true` 或 `false` 为所有文件启用或禁用 Ruby on Rails 规则。默认情况下，当文件所在文件夹或其上级文件夹中的 `Gemfile`、`Gemfile.lock`、`gems.rb`、`gems.locked` 或 `*.gemspec` 提到 `rails` 或 `railties` 时，以及项目中没有这些文件时，规则会运行。 |
 | `@qualis/plugin-eslint` | `typeChecked`：运行 typescript-eslint 中依赖类型的规则（默认：项目根目录中存在 `tsconfig.json` 时）。`dependencyCheck`：`false` 会关闭对缺失依赖的检查（见下文）。 |
 | `@qualis/plugin-roslyn` | `solution` 或 `projects`：要加载的内容（默认：根目录中的 `.slnx`/`.sln`，否则为每个 `.csproj`）。`restore`：`false` 会跳过对从未还原过的项目自动执行 `dotnet restore`（还原会在 10 分钟后停止）。`timeoutMinutes`：整个分析允许的时长（默认 30）；加载目标必须位于被分析的文件夹内。 |
 

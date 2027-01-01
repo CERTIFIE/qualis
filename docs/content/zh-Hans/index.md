@@ -1,7 +1,7 @@
 ---
 title: 什么是 Qualis
 description: Qualis 是一款开放的静态代码分析器：规则注明来源，指标面向人，报告格式开放，语言可通过插件扩展。
-source: d28d6ba1ed98d9b5
+source: 0108127c2e12b587
 ---
 Qualis 分析仓库的源代码，为团队回答一个问题：**这次更改是否足够好，可以发布**？它检查安全性、可靠性和可维护性，读取测试结果和覆盖率，查找重复代码，并评估决定构建成败的质量门禁。每条规则都来自官方来源。
 
@@ -10,7 +10,7 @@ Qualis 分析仓库的源代码，为团队回答一个问题：**这次更改�
 | 部分 | 作用 | 是否需要？ |
 |---|---|---|
 | **Qualis CLI** | `qualis` 命令。它分析仓库，输出结果，并以 JSON 形式保存到 `.qualis/`。 | 是 |
-| **插件** | 让 CLI 支持一种语言。已包含 TypeScript、JavaScript 和 C#。 | 已包含；需要时再添加其他插件 |
+| **插件** | 让 CLI 支持一种语言。已包含 TypeScript、JavaScript、C# 和 Ruby。 | 已包含；需要时再添加其他插件 |
 | **Qualis UI** | 展示各仓库结果的 Web 应用：质量门禁、问题、代码、覆盖率、历史。 | 可选 |
 
 ## 从零到得到结果
@@ -42,7 +42,7 @@ Report: .qualis/report.json
 ## 功能
 
 ```features
-有来源的规则 | {{rule-count}} 条适用于 TypeScript、JavaScript 和 C# 的规则：源自 CWE、OWASP、NIST、MDN 和 Microsoft Learn 的 Qualis 规则，以及 ESLint、typescript-eslint 和 Microsoft .NET 分析器。
+有来源的规则 | {{rule-count}} 条适用于 TypeScript、JavaScript、C# 和 Ruby 的规则：源自 CWE、OWASP、NIST、MDN 和 Microsoft Learn 的 Qualis 规则，以及 ESLint、typescript-eslint 和 Microsoft .NET 分析器。
 面向人的指标 | 每个函数的圈复杂度和认知复杂度、嵌套、Halstead 以及可维护性指数，并指出应最先查看的热点。
 质量门禁 | 针对评级、覆盖率、重复和测试的条件。门禁未通过时以代码 1 退出并停止构建。
 新代码 | 自参考分支以来新增或更改的行单独计量，因此门禁评判的是这次更改。

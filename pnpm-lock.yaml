@@ -74,6 +74,9 @@ importers:
       '@qualis/plugin-roslyn':
         specifier: workspace:*
         version: link:../plugins/roslyn
+      '@qualis/plugin-ruby':
+        specifier: workspace:*
+        version: link:../plugins/ruby
       '@qualis/plugin-typescript':
         specifier: workspace:*
         version: link:../plugins/typescript
@@ -131,6 +134,9 @@ importers:
       '@qualis/plugin-roslyn':
         specifier: workspace:*
         version: link:../../plugins/roslyn
+      '@qualis/plugin-ruby':
+        specifier: workspace:*
+        version: link:../../plugins/ruby
       '@qualis/plugin-typescript':
         specifier: workspace:*
         version: link:../../plugins/typescript
@@ -303,6 +309,19 @@ importers:
       '@qualis/core':
         specifier: workspace:*
         version: link:../../packages/core
+
+  plugins/ruby:
+    dependencies:
+      '@qualis/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      web-tree-sitter:
+        specifier: ^0.27.2
+        version: 0.27.2
+    devDependencies:
+      tree-sitter-ruby:
+        specifier: 0.23.1
+        version: 0.23.1
 
   plugins/typescript:
     dependencies:
@@ -2390,6 +2409,14 @@ packages:
       tree-sitter:
         optional: true
 
+  tree-sitter-ruby@0.23.1:
+    resolution: {integrity: sha512-d9/RXgWjR6HanN7wTYhS5bpBQLz1VkH048Vm3CodPGyJVnamXMGb8oEhDypVCBq4QnHui9sTXuJBBP3WtCw5RA==}
+    peerDependencies:
+      tree-sitter: ^0.21.1
+    peerDependenciesMeta:
+      tree-sitter:
+        optional: true
+
   ts-api-utils@2.5.0:
     resolution: {integrity: sha512-OJ/ibxhPlqrMM0UiNHJ/0CKQkoKF243/AEmplt3qpRgkW8VG7IfOS41h7V8TjITqdByHzrjcS/2si+y4lIh8NA==}
     engines: {node: '>=18.12'}
@@ -4303,6 +4330,11 @@ snapshots:
       punycode: 2.3.1
 
   tree-sitter-c-sharp@0.24.0:
+    dependencies:
+      node-addon-api: 8.9.2
+      node-gyp-build: 4.8.4
+
+  tree-sitter-ruby@0.23.1:
     dependencies:
       node-addon-api: 8.9.2
       node-gyp-build: 4.8.4

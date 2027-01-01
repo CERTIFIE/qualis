@@ -1,0 +1,215 @@
+{
+  "ruby:no-eval": {
+    "source": "996303e0fd1b64a1",
+    "name": "eval sollte keinen zur Laufzeit zusammengesetzten Code ausführen",
+    "description": "Meldet `eval`, `Kernel.eval` und `binding.eval`, wenn ihr Code kein konstanter Text ist.",
+    "rationale": "`eval` führt einen Text als Ruby-Code mit allen Rechten des Programms aus. Der Sicherheitsleitfaden von Ruby sagt, dass man ihm nie Eingaben übergeben soll, die Benutzer bestimmen: Wer diesen Text beeinflussen kann, führt Code auf dem Server aus (CWE-95). `public_send`, ein Hash aus Lambdas oder ein Parser für die Daten ersetzen es fast immer."
+  },
+  "ruby:no-command-injection": {
+    "source": "e09339b8bf65e9f5",
+    "name": "Werte sollten nicht in Shell-Befehle eingefügt werden",
+    "description": "Meldet Befehle, die einen variablen Wert interpolieren oder verketten: Backticks und `%x()` sowie den einzigen Text, der an `system`, `exec`, `spawn`, `IO.popen` oder die Methoden von `Open3` übergeben wird.",
+    "rationale": "Ein Befehl, der als ein Text übergeben wird, wird von einer Shell gelesen; ein Wert mit `;`, `|` oder `$()` führt also andere Befehle aus (CWE-78). Ruby dokumentiert diese Methoden als anfällig für Command Injection. Werden das Programm und seine Argumente getrennt übergeben, liest sie keine Shell; OWASP nennt das als vorrangigen Schutz.",
+    "exceptions": "Konstante Werte, Zahlen (`to_i`) und mit `Shellwords.escape` oder `shellescape` maskierte Werte werden ignoriert. Ein Befehl, der in einer Variablen steht, wird nicht verfolgt."
+  },
+  "ruby:no-unsafe-deserialization": {
+    "source": "d3ff5f0e6133874d",
+    "name": "Daten sollten nicht mit Marshal oder unsicherem YAML geladen werden",
+    "description": "Meldet `Marshal.load`, `Marshal.restore` sowie `unsafe_load` und `unsafe_load_file` von `YAML` und `Psych`.",
+    "rationale": "Diese Methoden erzeugen Objekte jeder Klasse, die in den Daten steht, und präparierte Daten können daraus die Ausführung von Code machen (CWE-502). Der Sicherheitsleitfaden von Ruby sagt, dass `Marshal.load` nie auf nicht vertrauenswürdige Daten angewendet werden soll. `JSON.parse` und `YAML.safe_load` liefern nur einfache Werte.",
+    "exceptions": "`Marshal.load(Marshal.dump(object))`, eine tiefe Kopie eines eigenen Objekts des Programms, wird ignoriert."
+  },
+  "ruby:no-weak-hash": {
+    "source": "0f754f08921e8460",
+    "name": "Die Verwendung schwacher Hash-Algorithmen sollte geprüft werden",
+    "description": "Meldet MD4, MD5, SHA-1 und RIPEMD-160, die über `Digest` oder `OpenSSL::Digest` verwendet werden.",
+    "rationale": "Zwei Inhalte mit demselben MD5 oder SHA-1 lassen sich absichtlich erzeugen, daher schützen diese Hashes weder Signaturen noch Token noch die Integrität (CWE-328). Das NIST verlangt, die Familien SHA-2 oder SHA-3 zu verwenden. Für Passwörter nimm einen langsamen Hash wie bcrypt mit `has_secure_password`.",
+    "exceptions": "Ein Cache-Schlüssel, ein ETag oder eine Prüfsumme, die ein externes Format verlangt, ist in Ordnung: Deshalb meldet die Regel einen Hotspot zur Prüfung. Markiere ihn mit `# qualis-ignore-next-line ruby:no-weak-hash -- reason`."
+  },
+  "ruby:no-weak-cipher": {
+    "source": "6caab353673b5467",
+    "name": "Gebrochene Chiffren und der ECB-Modus sollten nicht verwendet werden",
+    "description": "Meldet `OpenSSL::Cipher`, das mit DES, Triple DES, RC2, RC4, Blowfish, CAST5, IDEA oder SEED oder im ECB-Modus erzeugt wird.",
+    "rationale": "Diese Chiffren sind gebrochen oder zu schwach, und NIST SP 800-131A verbietet Triple DES zur Verschlüsselung nach 2023. ECB verschlüsselt gleiche Blöcke zu gleichen Blöcken und zeigt die Muster des Inhalts: Die Dokumentation von Ruby sagt, dass man es nie verwenden und einen authentifizierten Modus wie GCM vorziehen soll (CWE-327)."
+  },
+  "ruby:no-certificate-validation-bypass": {
+    "source": "48ee56ea6e71dcb5",
+    "name": "Die Prüfung des Serverzertifikats sollte nicht ausgeschaltet werden",
+    "description": "Meldet `OpenSSL::SSL::VERIFY_NONE` und die Optionen `verify_ssl: false` und `ssl: { verify: false }` der HTTP-Clients.",
+    "rationale": "Ohne Prüfung akzeptiert der Client jedes Zertifikat; wer den Datenverkehr abfangen kann, kann ihn also lesen und ändern und sich dabei als der Server ausgeben (CWE-295). Um einer internen Zertifizierungsstelle zu vertrauen, gib dem Client ihr Zertifikat mit `ca_file`.",
+    "exceptions": "Vergleiche mit `VERIFY_NONE` werden ignoriert."
+  },
+  "ruby:no-hardcoded-credentials": {
+    "source": "f05f1b61dd647fc1",
+    "name": "Passwörter und Schlüssel sollten nicht im Code stehen",
+    "description": "Meldet Texte mit mindestens vier Zeichen ohne Leerzeichen, die einer Variablen, einer Konstanten, einem Attribut, einer Option oder einem Parameter gegeben werden, deren Name auf password, secret, api_key, access_token, private_key oder Ähnliches endet.",
+    "rationale": "Zugangsdaten im Code sind für alle sichtbar, die das Repository und seinen Verlauf lesen können, und lassen sich nur mit einer neuen Version ändern (CWE-798). Bewahre sie in einer Umgebungsvariablen, in einem Geheimnisspeicher oder, in Rails, in den verschlüsselten Credentials auf.",
+    "exceptions": "Platzhalter (`***`, `<password>`) und Werte, die dem Namen gleichen, werden ignoriert."
+  },
+  "ruby:no-debugger": {
+    "source": "65f3db6bb8a0c552",
+    "name": "Haltepunkte des Debuggers sollten nicht ins Repository gelangen",
+    "description": "Meldet `binding.pry`, `binding.irb`, `binding.break`, `byebug` und `debugger`, auch in ERB-Templates.",
+    "rationale": "Ein im Code vergessener Haltepunkt hält den Prozess an, der ihn erreicht: Eine Anfrage oder ein Job hängt, bis die Zeit abläuft, und wo eine Konsole angeschlossen ist, gibt er die volle Kontrolle über die Anwendung. MITRE stuft aktiv gebliebenen Debug-Code als CWE-489 ein."
+  },
+  "ruby:no-rescue-exception": {
+    "source": "31e2a9066f1935ee",
+    "name": "Exception sollte nicht abgefangen werden",
+    "description": "Meldet `rescue Exception`, wenn dessen Code die Ausnahme nicht erneut auslöst.",
+    "rationale": "`Exception` ist auch die Oberklasse von `Interrupt`, `SystemExit`, `NoMemoryError` und `SyntaxError`. Sie abzufangen verhindert, dass Strg+C und `exit` funktionieren, und verbirgt Fehler des Prozesses selbst (CWE-396). Ein `rescue` ohne Klasse fängt `StandardError` ab, also das, was ein Programm behandeln kann.",
+    "exceptions": "Ein `rescue`, das `raise` aufruft, um aufzuräumen und den Fehler weiterzugeben, wird ignoriert."
+  },
+  "ruby:no-empty-rescue": {
+    "source": "d09ed8f54cdf2186",
+    "name": "Ausnahmen sollten nicht stillschweigend ignoriert werden",
+    "description": "Meldet `rescue`-Klauseln, die weder Code noch einen Kommentar enthalten.",
+    "rationale": "Ein leeres `rescue` verbirgt den Fehlschlag: Das Programm läuft in einem Zustand weiter, den niemand geprüft hat, und die Ursache geht verloren (CWE-1069, CWE-390).",
+    "exceptions": "`rescue LoadError`, mit dem eine Bibliothek nur geladen wird, wenn sie installiert ist, wird ignoriert. Ein Kommentar, der sagt, warum der Fehler ignoriert werden darf, oder ein Wert wie `nil` kennzeichnet es als beabsichtigt."
+  },
+  "ruby:no-return-in-ensure": {
+    "source": "a8797662f33d8598",
+    "name": "ensure sollte kein return enthalten",
+    "description": "Meldet `return` innerhalb einer `ensure`-Klausel.",
+    "rationale": "`ensure` läuft auch, während eine Ausnahme nach außen gegeben wird. Ein ausdrückliches `return` an dieser Stelle verwirft die Ausnahme und ersetzt den Wert der Methode; der Aufrufer sieht also einen Erfolg, den es nicht gab (CWE-584)."
+  },
+  "ruby:no-compare-nan": {
+    "source": "404dd474419bd9e1",
+    "name": "NaN sollte mit nan? geprüft werden",
+    "description": "Meldet Vergleiche mit `==` und `!=` mit `Float::NAN`.",
+    "rationale": "`NaN` ist keiner Zahl gleich, und die Dokumentation von Ruby sagt, dass selbst `Float::NAN == Float::NAN` von der Implementierung abhängt: Der Vergleich sagt nicht, ob ein Wert `NaN` ist. `Float#nan?` tut es."
+  },
+  "ruby:cognitive-complexity": {
+    "source": "bbd3d9797110fffd",
+    "name": "Methoden sollten leicht nachzuvollziehen sein",
+    "description": "Meldet Methoden und Lambdas, deren kognitive Komplexität `max` übersteigt (Standard 15). Jedes `if`, `unless`, `elsif`, `else`, jede Schleife, jedes `case`, `rescue`, `?:`, jede Folge desselben logischen Operators und jeder rekursive Aufruf kostet 1; alle außer `elsif`, `else`, Operatoren und Rekursion kosten 1 mehr für jede Struktur oder jeden Block, in dem sie stehen.",
+    "rationale": "Kognitive Komplexität misst, wie schwer Code zu verstehen ist, und nicht, wie viele Pfade zu testen sind: Ein flaches `case` liest sich leicht, drei verschachtelte Bedingungen nicht. Ihre Autorin stellte fest, dass sie besser mit dem Urteil von Entwicklern übereinstimmt als die zyklomatische Komplexität (Campbell, TechDebt 2018).",
+    "params": {
+      "max": "Höchste akzeptierte kognitive Komplexität je Methode."
+    }
+  },
+  "ruby:function-complexity": {
+    "source": "6b8f643c5566f4f1",
+    "name": "Methoden sollten wenige unabhängige Pfade haben",
+    "description": "Meldet Methoden und Lambdas, deren zyklomatische Komplexität nach McCabe `max` übersteigt (Standard 10). Die Komplexität ist 1 plus eins für jedes `if`, `unless`, `elsif`, `?:`, jede Schleife, jeden Wert eines `when`, jedes Muster eines `in`, jedes `rescue`, `&&`, `||`, `and`, `or`, `&&=` und `||=`.",
+    "rationale": "Zyklomatische Komplexität zählt die unabhängigen Pfade durch eine Methode und damit die kleinste Zahl von Tests, die sie abdecken (McCabe, 1976). NIST SP 500-235 empfiehlt höchstens 10; MITRE führt einen übermäßigen Wert als Schwäche (CWE-1121).",
+    "params": {
+      "max": "Höchste akzeptierte zyklomatische Komplexität je Methode."
+    }
+  },
+  "ruby:too-many-parameters": {
+    "source": "96c45a278b2eba6e",
+    "name": "Methoden sollten eine kurze Parameterliste haben",
+    "description": "Meldet Methoden und Lambdas, die mehr als `max` Parameter deklarieren (Standard 7), Schlüsselwort- und Blockparameter eingeschlossen.",
+    "rationale": "Eine lange Parameterliste macht Aufrufe schwer lesbar und fehleranfällig und deutet oft auf eine Methode mit zu vielen Aufgaben hin. MITRE führt sie als Schwäche (CWE-1064), und ISO/IEC 5055 (OMG ASCQM) setzt die Grenze bei 7.",
+    "params": {
+      "max": "Höchste akzeptierte Zahl von Parametern."
+    }
+  },
+  "ruby:file-too-long": {
+    "source": "522454c917dfb0ad",
+    "name": "Dateien sollten kurz bleiben",
+    "description": "Meldet Dateien mit mehr als `max` Codezeilen ohne Kommentare (Standard 1000).",
+    "rationale": "Eine sehr große Datei vermischt oft mehrere Aufgaben und ist schwerer zu verstehen, zu prüfen und zu ändern. MITRE führt sie als Schwäche (CWE-1080), und ISO/IEC 5055 (OMG ASCQM) setzt die Grenze bei 1000 Codezeilen.",
+    "params": {
+      "max": "Höchste akzeptierte Zahl von Codezeilen."
+    }
+  },
+  "ruby:todo-comment": {
+    "source": "208e992325296cf9",
+    "name": "Aufgabenmarkierungen in Kommentaren sollten nachverfolgt werden",
+    "description": "Meldet Kommentare, die `TODO`, `FIXME`, `XXX` oder `HACK` enthalten.",
+    "rationale": "Solche Markierungen weisen auf bekannte Lücken oder Fehler hin, die im Code geblieben sind. MITRE führt sie als Suspicious Comment (CWE-546): Die unfertige Arbeit sollte nachverfolgt und erledigt statt vergessen werden."
+  },
+  "ruby:commented-out-code": {
+    "source": "ba024576f001cddd",
+    "name": "Auskommentierter Code sollte entfernt werden",
+    "description": "Meldet Kommentare auf eigenen Zeilen, deren gesamter Text Ruby-Code ist: Zuweisungen, Definitionen, Bedingungen, Aufrufe auf einem Objekt.",
+    "rationale": "Auskommentierter Code lenkt beim Lesen ab und veraltet, während die Versionsverwaltung die alten Fassungen bereits aufbewahrt. MITRE führt eine übermäßige Menge davon als Schwäche (CWE-1085), und ISO/IEC 5055 (OMG ASCQM) misst sie.",
+    "exceptions": "Kommentare, die Text und Code mischen, etwa die Beispiele eines Dokumentationskommentars, werden ignoriert."
+  },
+  "ruby:rails-no-sql-injection": {
+    "source": "dd2a64fb15e1b793",
+    "name": "Daten sollten nicht in das SQL von Active Record eingefügt werden",
+    "description": "Meldet SQL, das an Active Record übergeben wird (`where`, `order`, `joins`, `find_by_sql`, `execute` und Ähnliches), wenn eine Variable dort interpoliert oder verkettet wird, wo SQL einen Wert erwartet: in Anführungszeichen oder nach einem Vergleich, `IN (`, `LIKE`, `BETWEEN`, `LIMIT` oder `OFFSET`.",
+    "rationale": "Rails maskiert die Werte von Hash-Bedingungen und von Platzhaltern, nicht die in den Text geschriebenen: Ein präparierter Wert ändert die Abfrage und kann beliebige Daten lesen oder löschen. Der Sicherheitsleitfaden von Rails verlangt `where(name: name)` oder `where(\"name = ?\", name)` (CWE-89).",
+    "exceptions": "Konstanten, Zahlen (`to_i`), `quote`, `sanitize_sql` und die Tabellennamen der Modelle werden ignoriert. Namen und Teile von SQL meldet `ruby:rails-dynamic-sql-review`. Ein Text, der in einer Variablen steht, wird nicht verfolgt."
+  },
+  "ruby:rails-dynamic-sql-review": {
+    "source": "a06b7a3831c64614",
+    "name": "Zur Laufzeit zusammengesetztes SQL sollte geprüft werden",
+    "description": "Meldet an Active Record übergebenes SQL, das variable Namen oder Teile einfügt: Spalten, Tabellen, Sortierrichtungen, erzeugte Bedingungen.",
+    "rationale": "Ein Platzhalter kann weder den Namen einer Spalte noch ein Stück SQL aufnehmen, daher ist das Einfügen manchmal nötig. Es bleibt eine Injection, wenn Benutzer sie beeinflussen können (CWE-89): Prüfe, dass jeder Teil aus einer Liste erlaubter Werte stammt.",
+    "exceptions": "Markiere eine geprüfte Stelle mit `# qualis-ignore-next-line ruby:rails-dynamic-sql-review -- reason`."
+  },
+  "ruby:rails-no-mass-assignment": {
+    "source": "391b123e27c81bb6",
+    "name": "Parameter sollten einzeln erlaubt werden",
+    "description": "Meldet `permit!`, das jeden Parameter der Anfrage erlaubt.",
+    "rationale": "Mit `permit!` kann eine Anfrage jedes Attribut des Modells setzen, auch solche, die das Formular nicht zeigt, etwa `admin` oder `user_id`. MITRE beschreibt die als Mass Assignment bekannte Schwachstelle als CWE-915."
+  },
+  "ruby:rails-no-open-redirect": {
+    "source": "cc637d3252a7cbdd",
+    "name": "Weiterleitungen sollten nicht dorthin führen, wohin die Anfrage will",
+    "description": "Meldet `redirect_to` und `redirect_back_or_to`, wenn die Adresse ein Parameter der Anfrage ist.",
+    "rationale": "Ein Link auf deine Website, der zu einer anderen führt, ist ein Werkzeug für Phishing (CWE-601). Neuere Versionen von Rails lehnen andere Hosts ab, sofern die Anwendung das nicht ausschaltet oder `allow_other_host: true` übergibt; der Sicherheitsleitfaden von Rails verlangt, die Adresse gegen eine Liste zu prüfen.",
+    "exceptions": "Aufrufe mit `allow_other_host: false` und mit `url_from` geprüfte Adressen werden ignoriert."
+  },
+  "ruby:rails-no-dynamic-render": {
+    "source": "a04357ba65fb97b5",
+    "name": "Anfragen sollten nicht das angezeigte Template auswählen",
+    "description": "Meldet `render`, wenn ein Parameter der Anfrage ganz oder teilweise den Namen des Templates, des Partials, des Layouts oder der Datei bildet, und `render inline:` mit einem nicht konstanten Text.",
+    "rationale": "Eine Anfrage, die das Template auswählt, kann Seiten zeigen, die sie nicht zeigen soll, oder mit `file:` Dateien des Servers (CWE-22). `inline:` führt seinen Text als ERB aus; ein dort eingefügter Wert ist also Ruby-Code (CWE-95). Der Rails-Leitfaden warnt vor beidem."
+  },
+  "ruby:rails-no-unsafe-reflection": {
+    "source": "12a772a655daff99",
+    "name": "Anfragen sollten nicht die verwendete Klasse oder Methode auswählen",
+    "description": "Meldet `constantize`, `safe_constantize`, `const_get`, `send`, `public_send` und `__send__`, wenn der Name aus einem Parameter der Anfrage stammt.",
+    "rationale": "Wer den Namen schreibt, wählt, welcher Code der Anwendung und ihrer Gems läuft (CWE-470). Der Sicherheitsleitfaden von Ruby sagt, dass `send` nie mit einem von Benutzern gelieferten Namen aufgerufen werden soll. Ein Hash von den erlaubten Werten zu den Klassen leistet dasselbe auf sichere Weise."
+  },
+  "ruby:rails-no-path-traversal": {
+    "source": "d6b0b952f46090b5",
+    "name": "Anfragen sollten nicht auswählen, welche Dateien gelesen oder geschrieben werden",
+    "description": "Meldet `send_file` und die Methoden von `File`, `IO`, `Dir`, `Pathname` und `FileUtils`, wenn ein Parameter der Anfrage ganz oder teilweise den Pfad bildet.",
+    "rationale": "Ein Parameter mit `../` verlässt den vorgesehenen Ordner und erreicht die Konfiguration, die Schlüssel oder den Code (CWE-22). Der Sicherheitsleitfaden von Rails verlangt, zu prüfen, dass die Datei im erwarteten Ordner liegt, oder die Namen in der Datenbank zu halten.",
+    "exceptions": "`File.basename(params[:name])`, das die Ordner entfernt, wird akzeptiert."
+  },
+  "ruby:rails-no-csrf-bypass": {
+    "source": "d7a96b6a45bc1cba",
+    "name": "Das Ausschalten des Schutzes vor gefälschten Anfragen sollte geprüft werden",
+    "description": "Meldet `skip_forgery_protection`, `skip_before_action :verify_authenticity_token` und `allow_forgery_protection = false` außerhalb der Testumgebung.",
+    "rationale": "Ohne das Authentizitätstoken kann eine andere Website den Browser eines angemeldeten Benutzers dazu bringen, Anfragen zu senden, die Daten ändern (CWE-352).",
+    "exceptions": "Eine API oder ein Webhook, der die Cookies des Browsers nicht verwendet, um den Aufrufer zu erkennen, braucht das Token nicht: Deshalb meldet die Regel einen Hotspot zur Prüfung."
+  },
+  "ruby:rails-no-unescaped-output": {
+    "source": "3ebb03596d22ade0",
+    "name": "Ohne Maskierung ausgegebenes HTML sollte geprüft werden",
+    "description": "Meldet `html_safe`, `raw` und das ERB-Tag `<%==` auf einem nicht konstanten Wert.",
+    "rationale": "Rails maskiert, was eine View ausgibt, und diese drei schalten das aus: Ein von einem Benutzer geschriebener Wert kann dann im Browser jeder Person, die die Seite öffnet, ein Skript ausführen (CWE-79). Der Rails-Leitfaden sagt, dass `html_safe` nichts maskiert, sondern nur behauptet, dass der Text sicher ist.",
+    "exceptions": "Konstante Texte und Werte, die durch `sanitize`, `h`, `safe_join`, `content_tag` oder die Übersetzungen gehen, werden ignoriert, ebenso Templates für reinen Text (`.text.erb`)."
+  },
+  "ruby:rails-anchored-format": {
+    "source": "13973569478291aa",
+    "name": "Formatvalidierungen sollten den ganzen Text prüfen",
+    "description": "Meldet `validates … format:` und `validates_format_of` mit einem regulären Ausdruck, der `^` oder `$` verwendet.",
+    "rationale": "In Ruby stehen `^` und `$` für Anfang und Ende einer Zeile, nicht des Textes: `javascript:alert(1)`, gefolgt von einem Zeilenumbruch und einer gültigen Adresse, besteht die Prüfung (CWE-777). `\\A` und `\\z` erfassen den ganzen Text."
+  },
+  "ruby:rails-no-disabled-ssl": {
+    "source": "71b6603ae5af8167",
+    "name": "HTTPS sollte nicht ausgeschaltet werden",
+    "description": "Meldet `config.force_ssl = false` außerhalb der Entwicklungs- und Testumgebung.",
+    "rationale": "Über HTTP werden das Sitzungscookie und die Daten im Klartext übertragen, und wer im Netzwerk ist, kann sie lesen (CWE-319). `force_ssl` leitet auf HTTPS um, markiert die Cookies als sicher und sendet den Header Strict-Transport-Security."
+  },
+  "ruby:rails-no-skipped-validations": {
+    "source": "88f8ebcb3be82281",
+    "name": "Datensätze sollten mit ihren Validierungen gespeichert werden",
+    "description": "Meldet die Methoden, die ohne Validierungen in die Datenbank schreiben, etwa `update_column`, `update_all`, `insert_all`, `toggle!` und `save(validate: false)`.",
+    "rationale": "Diese Methoden können einen Datensatz speichern, den das Modell als ungültig ansieht. Der Rails-Leitfaden zählt sie auf und verlangt, sie mit Vorsicht zu verwenden. Für Massenänderungen und Migrationen sind sie das richtige Werkzeug, daher ist die Regel standardmäßig ausgeschaltet."
+  },
+  "ruby:rails-use-time-zone": {
+    "source": "34a07d7f6af17e38",
+    "name": "Datum und Uhrzeit sollten die Zeitzone der Anwendung verwenden",
+    "description": "Meldet `Time.now`, `DateTime.now` und `Date.today`.",
+    "rationale": "Sie verwenden die Zeitzone des Servers, nicht die von `config.time_zone`: Um Mitternacht sind `Date.today` und `Date.current` verschiedene Tage, und das Ergebnis ändert sich mit dem Rechner. `Time.current` und `Date.current` verwenden die Zeitzone der Anwendung.",
+    "exceptions": "`Time.now.utc`, `Time.now.to_i` und Ähnliches, das nicht von der Zeitzone abhängt, wird ignoriert."
+  }
+}

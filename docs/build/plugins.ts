@@ -2,6 +2,7 @@
 import { PluginLoader, SensitiveRules } from "@qualis/core";
 import createTypeScriptPlugin from "@qualis/plugin-typescript";
 import createCSharpPlugin from "@qualis/plugin-csharp";
+import createRubyPlugin from "@qualis/plugin-ruby";
 import createEslintPack from "@qualis/plugin-eslint";
 import type { IssueType, PluginManifest, RuleDefinition, Severity } from "@qualis/schema";
 import type { DocBadgeTone } from "../types/doc-tree.ts";
@@ -40,6 +41,7 @@ export async function roslynManifest(): Promise<PluginManifest | undefined> {
 export const plugins = [
   createTypeScriptPlugin(),
   await createCSharpPlugin(),
+  await createRubyPlugin(),
   createEslintPack(),
   await roslynManifest(),
   SensitiveRules.MANIFEST,

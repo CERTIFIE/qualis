@@ -1,9 +1,9 @@
 ---
 title: 外部の指摘
 description: プロジェクトですでに使っているリンターやアナライザーの指摘を取り込みます（SARIF、ESLint JSON）。
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis は、ほかのツールの検出結果を自身のものに加えられます。独自の設定とプラグインを使うプロジェクトの ESLint、.NET のコンパイラーとアナライザー、Semgrep、Ruff、golangci-lint、CodeQL、そのほか SARIF を書き出すあらゆるツールです。Qualis はこれらのツールを実行しません。カバレッジと同じように、出力されたレポートを読み取ります。`externalIssues.reports`（glob パターン）または `--external` で設定します。
+Qualis は、ほかのツールの検出結果を自身のものに加えられます。独自の設定とプラグインを使うプロジェクトの ESLint、.NET のコンパイラーとアナライザー、Semgrep、Ruff、RuboCop、Brakeman、golangci-lint、CodeQL、そのほか SARIF を書き出すあらゆるツールです。Qualis はこれらのツールを実行しません。カバレッジと同じように、出力されたレポートを読み取ります。`externalIssues.reports`（glob パターン）または `--external` で設定します。
 
 ```json
 {

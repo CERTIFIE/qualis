@@ -1,9 +1,9 @@
 ---
 title: 外部问题
 description: 导入项目已在使用的 linter 和分析器的问题（SARIF、ESLint JSON）。
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis 可以把其他工具的结果加入自己的结果：使用自身配置和插件的项目 ESLint、.NET 编译器和分析器、Semgrep、Ruff、golangci-lint、CodeQL，或任何能写出 SARIF 的工具。Qualis 不运行这些工具：与覆盖率一样，它读取它们生成的报告。用 `externalIssues.reports`（glob 模式）或 `--external` 进行配置。
+Qualis 可以把其他工具的结果加入自己的结果：使用自身配置和插件的项目 ESLint、.NET 编译器和分析器、Semgrep、Ruff、RuboCop、Brakeman、golangci-lint、CodeQL，或任何能写出 SARIF 的工具。Qualis 不运行这些工具：与覆盖率一样，它读取它们生成的报告。用 `externalIssues.reports`（glob 模式）或 `--external` 进行配置。
 
 ```json
 {

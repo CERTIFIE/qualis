@@ -29,6 +29,14 @@ tags and commits are not in this one.
 - The web UI has a page for a file with issues that is not analysed code, such
   as a `.env`. It lists the issues and does not show the content.
 - The Read theme can be light, dark or like the system, as Hero.
+- Ruby and Ruby on Rails: `@qualis/plugin-ruby`, installed and enabled by
+  default, analyses Ruby files and ERB templates, without Ruby installed. It has
+  the size, complexity and duplication measures of the other languages, 18 rules
+  for Ruby and 13 for Ruby on Rails, which run where the project uses Rails (the
+  option `rails` decides otherwise). Installed gems (`vendor/bundle`) and
+  `db/schema.rb` are not analysed, specs count as test code, and the
+  configuration, the migrations and the Rake tasks are not expected in the
+  coverage reports.
 
 ### Changed
 

@@ -1,7 +1,7 @@
 ---
 title: Che cos'è Qualis
 description: Qualis è un analizzatore statico di codice aperto, con regole che citano le fonti, metriche pensate per le persone, un formato di report aperto e linguaggi aggiungibili come plugin.
-source: d28d6ba1ed98d9b5
+source: 0108127c2e12b587
 ---
 Qualis analizza il codice sorgente di un repository e risponde a una domanda per il team: **questa modifica è abbastanza buona per essere rilasciata?** Controlla sicurezza, affidabilità e manutenibilità, legge i risultati dei test e la copertura, trova il codice duplicato e valuta un quality gate che fa passare o fallire la build. Ogni regola deriva da una fonte ufficiale.
 
@@ -10,7 +10,7 @@ Qualis analizza il codice sorgente di un repository e risponde a una domanda per
 | Parte | Che cosa fa | Ti serve? |
 |---|---|---|
 | **Qualis CLI** | Il comando `qualis`. Analizza un repository, stampa i risultati e li salva come JSON in `.qualis/`. | Sì |
-| **Plugin** | Insegnano un linguaggio alla CLI. TypeScript, JavaScript e C# sono inclusi. | Inclusi; aggiungine altri quando ti servono |
+| **Plugin** | Insegnano un linguaggio alla CLI. TypeScript, JavaScript, C# e Ruby sono inclusi. | Inclusi; aggiungine altri quando ti servono |
 | **Qualis UI** | Un'applicazione web che mostra i risultati dei tuoi repository: quality gate, segnalazioni, codice, copertura, storico. | Facoltativa |
 
 ## Da zero ai risultati
@@ -42,7 +42,7 @@ Report: .qualis/report.json
 ## Funzionalità
 
 ```features
-Regole con le fonti | {{rule-count}} regole per TypeScript, JavaScript e C#: regole di Qualis derivate da CWE, OWASP, NIST, MDN e Microsoft Learn, più gli analizzatori ESLint, typescript-eslint e Microsoft .NET.
+Regole con le fonti | {{rule-count}} regole per TypeScript, JavaScript, C# e Ruby: regole di Qualis derivate da CWE, OWASP, NIST, MDN e Microsoft Learn, più gli analizzatori ESLint, typescript-eslint e Microsoft .NET.
 Metriche per le persone | Complessità ciclomatica e cognitiva, annidamento, Halstead e indice di manutenibilità per ogni funzione, con gli hotspot da guardare per primi.
 Quality gate | Condizioni su valutazioni, copertura, duplicazioni e test. Un gate non superato termina con il codice 1 e ferma la build.
 Codice nuovo | Le righe aggiunte o modificate rispetto al ramo di riferimento sono misurate a parte, così il gate giudica la modifica.

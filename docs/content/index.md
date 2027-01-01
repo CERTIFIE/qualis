@@ -9,7 +9,7 @@ Qualis analyzes the source code of a repository and answers one question for a t
 | Part | What it does | Do you need it? |
 |---|---|---|
 | **Qualis CLI** | The `qualis` command. It analyzes a repository, prints the results and saves them as JSON in `.qualis/`. | Yes |
-| **Plugins** | Teach the CLI a language. TypeScript, JavaScript and C# are included. | Included; add more when you need them |
+| **Plugins** | Teach the CLI a language. TypeScript, JavaScript, C# and Ruby are included. | Included; add more when you need them |
 | **Qualis UI** | A web application that shows the results of your repositories: quality gate, issues, code, coverage, history. | Optional |
 
 ## From zero to results
@@ -41,7 +41,7 @@ Report: .qualis/report.json
 ## Features
 
 ```features
-Sourced rules | {{rule-count}} rules for TypeScript, JavaScript and C#: Qualis rules sourced from CWE, OWASP, NIST, MDN and Microsoft Learn, plus the ESLint, typescript-eslint and Microsoft .NET analyzers.
+Sourced rules | {{rule-count}} rules for TypeScript, JavaScript, C# and Ruby: Qualis rules sourced from CWE, OWASP, NIST, MDN and Microsoft Learn, plus the ESLint, typescript-eslint and Microsoft .NET analyzers.
 Human metrics | Cyclomatic and cognitive complexity, nesting, Halstead and the maintainability index for every function, with the hotspots to look at first.
 Quality gate | Conditions on ratings, coverage, duplications and tests. A failed gate exits with code 1 and stops the build.
 New code | Lines added or changed since the reference branch are measured on their own, so the gate judges the change.

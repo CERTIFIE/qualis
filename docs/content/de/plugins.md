@@ -1,7 +1,7 @@
 ---
 title: Ein Plugin schreiben
 description: Was du brauchst und die Schritte zu einem Qualis-Plugin, als JavaScript-Modul oder als Programm in beliebiger Sprache, und das vollständige Protokoll.
-source: 3a4c946cbea9dd3c
+source: 4e6a5cb89027d965
 ---
 Ein Plugin deklariert die Sprachen und Regeln, die es unterstützt, und gibt für jede Datei Befunde zurück (und, als Sprach-Plugin, Messwerte). Alles andere (Erkennung von Duplikaten, Abdeckung, Tests, neuer Code, Bewertungen, Quality Gate, Bericht) erledigt der Core, deshalb bleibt ein Plugin klein.
 
@@ -33,7 +33,7 @@ In beiden Fällen braucht jede Regel mindestens einen Verweis auf eine offiziell
 
 | Art | Für Dateien zuständig | Gibt zurück | Beispiele |
 |---|---|---|---|
-| `language` (Standard) | ja: die Dateien mit seinen Endungen | Befunde und Messwerte | `@qualis/plugin-typescript`, `@qualis/plugin-csharp` |
+| `language` (Standard) | ja: die Dateien mit seinen Endungen | Befunde und Messwerte | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`, `@qualis/plugin-ruby` |
 | `rule-pack` | nein: Es erhält die Dateien der Sprachen, die es nennt; zuständig sind Sprach-Plugins | nur Befunde | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
 
 Ein Regelpaket bindet einen vorhandenen Analysator ein (ESLint, Roslyn, Semgrep, die eigenen Prüfungen eines Teams), ohne Metriken neu zu implementieren. Eine Regel kann `supersedes: ["other-plugin:rule"]` deklarieren: Solange sie eingeschaltet ist und ihr Paket erfolgreich vorbereitet wurde, läuft die ersetzte Regel nicht, sodass dasselbe Problem nicht zweimal gemeldet wird. Wirft ein Paket in `prepare` eine Ausnahme (zum Beispiel, weil das Projekt nicht baut), werden seine Regeln mit einer Warnung übersprungen, und die ersetzten Regeln laufen wie gewohnt.

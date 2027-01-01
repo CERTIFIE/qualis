@@ -1,7 +1,7 @@
 ---
 title: Konfiguration
 description: Die Datei qualis.config.json: Dateien, Plugins, Regeln, Berichte, neuer Code, Quality Gate und Ausgabe.
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis liest `qualis.config.json` (oder `.qualis.json`) aus dem Stammverzeichnis des Projekts. Jedes Feld ist optional; `qualis init` schreibt eine Ausgangsdatei. Die Datei wird gegen [config.schema.json](schemas/config.schema.json) validiert, und eine ungültige Datei beendet die Analyse mit Exit-Code 2.
 
@@ -40,7 +40,7 @@ In einem Ordner mit mehreren Projekten (ein Monorepo mit Workspaces, eine .NET-S
 | `exclude` | `[]` | Weitere Muster, die übersprungen werden. |
 | `respectGitignore` | `true` | In einem git-Arbeitsverzeichnis werden nur Dateien berücksichtigt, die git verfolgt oder nicht ignoriert. |
 
-Diese Muster sind immer ausgeschlossen: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`. Dateien über 2 MB werden übersprungen und in den Diagnosen des Berichts aufgeführt. Eine Datei wird nur analysiert, wenn ein Plugin ihre Endung verarbeitet.
+Diese Muster sind immer ausgeschlossen: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Dateien über 2 MB werden übersprungen und in den Diagnosen des Berichts aufgeführt. Eine Datei wird nur analysiert, wenn ein Plugin ihre Endung verarbeitet.
 
 ### Testcode
 
@@ -48,7 +48,7 @@ Diese Muster sind immer ausgeschlossen: `node_modules`, `.git`, `.qualis`, `dist
 
 | Feld | Standard | Bedeutung |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | Muster für Testcode. Ersetzt die Standardliste; `[]` behandelt jede Datei als Produktivcode. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Muster für Testcode. Ersetzt die Standardliste; `[]` behandelt jede Datei als Produktivcode. |
 
 Die Standardwerte lassen Ordner wie `testing/` aus, die Testhilfen, aber auch Produktivcode enthalten können (eine Dokumentationsseite, eine ausgelieferte `*.Testing`-Bibliothek). Füge sie hinzu, wenn sie Testcode sind:
 
@@ -179,10 +179,10 @@ Alle Schwellen, die Qualis standardmäßig anwendet, und wo du sie änderst. Die
 
 | Schwelle | Standard | Ändern mit |
 |---|---|---|
-| Kognitive Komplexität einer Funktion | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| Zyklomatische Komplexität einer Funktion (Regel standardmäßig ausgeschaltet) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| Parameter einer Funktion | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| Codezeilen einer Datei | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| Kognitive Komplexität einer Funktion | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| Zyklomatische Komplexität einer Funktion (Regel standardmäßig ausgeschaltet) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| Parameter einer Funktion | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| Codezeilen einer Datei | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | Duplizierter Block | 100 Tokens, 10 Zeilen | `duplication.minTokens`, `duplication.minLines` |
 | Wartbarkeitsbewertung: Grenzen der Schuldenquote für A, B, C, D | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | Entwicklungskosten einer Zeile, für die Schuldenquote | 30 Min. | `ratings.developmentCostMinutesPerLine` |

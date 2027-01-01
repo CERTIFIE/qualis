@@ -1,7 +1,7 @@
 ---
 title: Was ist Qualis
 description: Qualis ist ein offener statischer Codeanalysator mit Regeln samt Quellen, Metriken für Menschen, einem offenen Berichtsformat und Sprachen als Plugins.
-source: d28d6ba1ed98d9b5
+source: 0108127c2e12b587
 ---
 Qualis analysiert den Quellcode eines Repositorys und beantwortet eine Frage für das Team: **Ist diese Änderung gut genug zum Ausliefern?** Es prüft Sicherheit, Zuverlässigkeit und Wartbarkeit, liest Testergebnisse und Abdeckung, findet duplizierten Code und wertet ein Quality Gate aus, das den Build bestehen oder scheitern lässt. Jede Regel stammt aus einer offiziellen Quelle.
 
@@ -10,7 +10,7 @@ Qualis analysiert den Quellcode eines Repositorys und beantwortet eine Frage fü
 | Teil | Was er tut | Brauchst du ihn? |
 |---|---|---|
 | **Qualis CLI** | Der Befehl `qualis`. Er analysiert ein Repository, gibt die Ergebnisse aus und speichert sie als JSON in `.qualis/`. | Ja |
-| **Plugins** | Bringen der CLI eine Sprache bei. TypeScript, JavaScript und C# sind enthalten. | Enthalten; füge weitere hinzu, wenn du sie brauchst |
+| **Plugins** | Bringen der CLI eine Sprache bei. TypeScript, JavaScript, C# und Ruby sind enthalten. | Enthalten; füge weitere hinzu, wenn du sie brauchst |
 | **Qualis UI** | Eine Webanwendung, die die Ergebnisse deiner Repositorys zeigt: Quality Gate, Befunde, Code, Abdeckung, Verlauf. | Optional |
 
 ## Von null zu Ergebnissen
@@ -42,7 +42,7 @@ Report: .qualis/report.json
 ## Funktionen
 
 ```features
-Regeln mit Quellen | {{rule-count}} Regeln für TypeScript, JavaScript und C#: Qualis-Regeln auf Grundlage von CWE, OWASP, NIST, MDN und Microsoft Learn, dazu die Analysatoren ESLint, typescript-eslint und Microsoft .NET.
+Regeln mit Quellen | {{rule-count}} Regeln für TypeScript, JavaScript, C# und Ruby: Qualis-Regeln auf Grundlage von CWE, OWASP, NIST, MDN und Microsoft Learn, dazu die Analysatoren ESLint, typescript-eslint und Microsoft .NET.
 Metriken für Menschen | Zyklomatische und kognitive Komplexität, Verschachtelung, Halstead und Wartbarkeitsindex für jede Funktion, mit den Brennpunkten, die man zuerst ansehen sollte.
 Quality Gate | Bedingungen für Bewertungen, Abdeckung, Duplikate und Tests. Ein nicht bestandenes Gate endet mit Code 1 und stoppt den Build.
 Neuer Code | Zeilen, die seit dem Referenz-Branch hinzugefügt oder geändert wurden, werden für sich gemessen, damit das Gate die Änderung beurteilt.

@@ -39,7 +39,7 @@ In a folder that contains several projects (a monorepo with workspaces, a .NET s
 | `exclude` | `[]` | Additional patterns to skip. |
 | `respectGitignore` | `true` | Inside a git work tree, only files tracked or not ignored by git are considered. |
 
-These patterns are always excluded: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`. Files larger than 2 MB are skipped and listed in the report diagnostics. A file is analyzed only if a plugin handles its extension.
+These patterns are always excluded: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Files larger than 2 MB are skipped and listed in the report diagnostics. A file is analyzed only if a plugin handles its extension.
 
 ### Test code
 
@@ -47,7 +47,7 @@ These patterns are always excluded: `node_modules`, `.git`, `.qualis`, `dist`, `
 
 | Field | Default | Meaning |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | Patterns of test code. Replaces the default list; `[]` treats every file as production code. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patterns of test code. Replaces the default list; `[]` treats every file as production code. |
 
 The defaults leave out folders such as `testing/`, which can hold test helpers but also production code (a documentation route, a `*.Testing` library shipped to consumers). Add them when they are test code:
 
@@ -178,10 +178,10 @@ Every threshold Qualis applies by default, and where to change it. The defaults 
 
 | Threshold | Default | Change it with |
 |---|---|---|
-| Cognitive complexity of a function | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| Cyclomatic complexity of a function (rule off by default) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| Parameters of a function | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| Lines of code of a file | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| Cognitive complexity of a function | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| Cyclomatic complexity of a function (rule off by default) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| Parameters of a function | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| Lines of code of a file | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | Duplicated block | 100 tokens, 10 lines | `duplication.minTokens`, `duplication.minLines` |
 | Maintainability rating: debt ratio limits of A, B, C, D | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | Development cost of a line, for the debt ratio | 30 min | `ratings.developmentCostMinutesPerLine` |

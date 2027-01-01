@@ -1,0 +1,215 @@
+{
+  "ruby:no-eval": {
+    "source": "996303e0fd1b64a1",
+    "name": "eval 不应执行在运行时拼接的代码",
+    "description": "报告代码不是常量文本的 `eval`、`Kernel.eval` 和 `binding.eval`。",
+    "rationale": "`eval` 以程序的全部权限将文本作为 Ruby 代码执行。Ruby 安全指南指出，绝不要把用户可控的输入传给它：能够影响该文本的人就能在服务器上执行代码（CWE-95）。`public_send`、由 lambda 组成的哈希或数据解析器几乎总能取代它。"
+  },
+  "ruby:no-command-injection": {
+    "source": "e09339b8bf65e9f5",
+    "name": "不应将值插入 shell 命令",
+    "description": "报告插值或拼接了变量值的命令：反引号和 `%x()`，以及传给 `system`、`exec`、`spawn`、`IO.popen` 或 `Open3` 各方法的唯一文本。",
+    "rationale": "以单个文本给出的命令由 shell 读取，因此包含 `;`、`|` 或 `$()` 的值会执行其他命令（CWE-78）。Ruby 文档说明这些方法存在命令注入风险。将程序与其参数分开传递，就不会有 shell 读取它们；OWASP 将此列为主要防御措施。",
+    "exceptions": "常量值、数字（`to_i`）以及用 `Shellwords.escape` 或 `shellescape` 转义的值会被忽略。不会追踪保存在变量中的命令。"
+  },
+  "ruby:no-unsafe-deserialization": {
+    "source": "d3ff5f0e6133874d",
+    "name": "不应使用 Marshal 或不安全的 YAML 加载数据",
+    "description": "报告 `Marshal.load`、`Marshal.restore`，以及 `YAML` 和 `Psych` 的 `unsafe_load` 与 `unsafe_load_file`。",
+    "rationale": "这些方法会创建数据所指定的任意类的对象，精心构造的数据可以借此执行代码（CWE-502）。Ruby 安全指南指出，绝不要对不受信任的数据使用 `Marshal.load`。`JSON.parse` 和 `YAML.safe_load` 只返回简单的值。",
+    "exceptions": "`Marshal.load(Marshal.dump(object))` 是对程序自身对象的深拷贝，会被忽略。"
+  },
+  "ruby:no-weak-hash": {
+    "source": "0f754f08921e8460",
+    "name": "应审查弱哈希算法的使用",
+    "description": "报告通过 `Digest` 或 `OpenSSL::Digest` 使用的 MD4、MD5、SHA-1 和 RIPEMD-160。",
+    "rationale": "可以有意构造出 MD5 或 SHA-1 相同的两份内容，因此这些哈希无法保护签名、令牌或完整性（CWE-328）。NIST 要求使用 SHA-2 或 SHA-3 系列。密码请使用慢哈希，例如通过 `has_secure_password` 使用 bcrypt。",
+    "exceptions": "缓存键、ETag 或外部格式要求的校验和是可以接受的：因此该规则报告的是需要审查的热点。请用 `# qualis-ignore-next-line ruby:no-weak-hash -- reason` 标记。"
+  },
+  "ruby:no-weak-cipher": {
+    "source": "6caab353673b5467",
+    "name": "不应使用已被攻破的加密算法和 ECB 模式",
+    "description": "报告使用 DES、三重 DES、RC2、RC4、Blowfish、CAST5、IDEA 或 SEED 创建，或采用 ECB 模式的 `OpenSSL::Cipher`。",
+    "rationale": "这些加密算法已被攻破或过于薄弱，NIST SP 800-131A 禁止在 2023 年之后使用三重 DES 加密。ECB 会把相同的块加密成相同的块，暴露内容的规律：Ruby 文档指出绝不要使用它，而应优先选择 GCM 等带认证的模式（CWE-327）。"
+  },
+  "ruby:no-certificate-validation-bypass": {
+    "source": "48ee56ea6e71dcb5",
+    "name": "不应禁用服务器证书验证",
+    "description": "报告 `OpenSSL::SSL::VERIFY_NONE`，以及 HTTP 客户端的选项 `verify_ssl: false` 和 `ssl: { verify: false }`。",
+    "rationale": "不做验证时，客户端接受任何证书，因此能够拦截流量的人可以冒充服务器读取和修改流量（CWE-295）。若要信任内部证书颁发机构，请通过 `ca_file` 将其证书提供给客户端。",
+    "exceptions": "与 `VERIFY_NONE` 的比较会被忽略。"
+  },
+  "ruby:no-hardcoded-credentials": {
+    "source": "f05f1b61dd647fc1",
+    "name": "不应在代码中写入密码和密钥",
+    "description": "报告赋给变量、常量、属性、选项或参数的至少四个字符且不含空格的文本，这些名称以 password、secret、api_key、access_token、private_key 等结尾。",
+    "rationale": "代码中的凭据对所有能够读取仓库及其历史记录的人都是可见的，而更换它需要发布新版本（CWE-798）。请将其保存在环境变量、机密存储中，或者在 Rails 中保存在加密的 credentials 里。",
+    "exceptions": "占位符（`***`、`<password>`）以及与名称相同的值会被忽略。"
+  },
+  "ruby:no-debugger": {
+    "source": "65f3db6bb8a0c552",
+    "name": "不应提交调试器断点",
+    "description": "报告 `binding.pry`、`binding.irb`、`binding.break`、`byebug` 和 `debugger`，包括 ERB 模板中的。",
+    "rationale": "遗留在代码中的断点会让执行到它的进程停住：请求或任务会一直挂起直到超时，而在连接了控制台的地方，它会交出对应用程序的完全控制。MITRE 将仍处于启用状态的调试代码归类为 CWE-489。"
+  },
+  "ruby:no-rescue-exception": {
+    "source": "31e2a9066f1935ee",
+    "name": "不应捕获 Exception",
+    "description": "报告代码没有重新抛出异常的 `rescue Exception`。",
+    "rationale": "`Exception` 也是 `Interrupt`、`SystemExit`、`NoMemoryError` 和 `SyntaxError` 的父类。捕获它会使 Ctrl+C 和 `exit` 失效，并掩盖进程自身的故障（CWE-396）。不指定类的 `rescue` 捕获 `StandardError`，也就是程序能够处理的异常。",
+    "exceptions": "调用 `raise` 以便清理并让错误继续传播的 `rescue` 会被忽略。"
+  },
+  "ruby:no-empty-rescue": {
+    "source": "d09ed8f54cdf2186",
+    "name": "不应悄悄忽略异常",
+    "description": "报告既不包含代码也不包含注释的 `rescue` 子句。",
+    "rationale": "空的 `rescue` 会掩盖失败：程序在无人检查过的状态下继续运行，而原因已经丢失（CWE-1069、CWE-390）。",
+    "exceptions": "用于仅在已安装时加载某个库的 `rescue LoadError` 会被忽略。说明为何可以忽略错误的注释，或 `nil` 这样的值，表示这是有意为之。"
+  },
+  "ruby:no-return-in-ensure": {
+    "source": "a8797662f33d8598",
+    "name": "ensure 中不应有 return",
+    "description": "报告 `ensure` 子句中的 `return`。",
+    "rationale": "异常向外传播时 `ensure` 也会执行。此处显式的 `return` 会丢弃异常并替换方法的返回值，于是调用方看到的是并未发生的成功（CWE-584）。"
+  },
+  "ruby:no-compare-nan": {
+    "source": "404dd474419bd9e1",
+    "name": "应使用 nan? 检查 NaN",
+    "description": "报告与 `Float::NAN` 进行的 `==` 和 `!=` 比较。",
+    "rationale": "`NaN` 不等于任何数，Ruby 文档指出，就连 `Float::NAN == Float::NAN` 也取决于实现：比较无法说明一个值是否为 `NaN`。`Float#nan?` 可以。"
+  },
+  "ruby:cognitive-complexity": {
+    "source": "bbd3d9797110fffd",
+    "name": "方法应易于理解",
+    "description": "报告认知复杂度超过 `max`（默认 15）的方法和 lambda。每个 `if`、`unless`、`elsif`、`else`、循环、`case`、`rescue`、`?:`、相同逻辑运算符的序列以及递归调用计 1；除 `elsif`、`else`、运算符和递归外，每处于一层结构或块中，就再多计 1。",
+    "rationale": "认知复杂度度量的是代码有多难理解，而不是有多少条路径需要测试：扁平的 `case` 很容易阅读，三层嵌套条件则不然。其作者发现，与圈复杂度相比，它与开发者的判断更加一致（Campbell，TechDebt 2018）。",
+    "params": {
+      "max": "每个方法可接受的最高认知复杂度。"
+    }
+  },
+  "ruby:function-complexity": {
+    "source": "6b8f643c5566f4f1",
+    "name": "方法应只有少量独立路径",
+    "description": "报告 McCabe 圈复杂度超过 `max`（默认 10）的方法和 lambda。复杂度为 1，再加上每个 `if`、`unless`、`elsif`、`?:`、循环、`when` 的每个值、`in` 模式、`rescue`、`&&`、`||`、`and`、`or`、`&&=` 和 `||=` 各加一。",
+    "rationale": "圈复杂度统计穿过方法的独立路径，因此也就是覆盖这些路径的最少测试数量（McCabe，1976）。NIST SP 500-235 建议最多为 10；MITRE 将过高的值列为弱点（CWE-1121）。",
+    "params": {
+      "max": "每个方法可接受的最高圈复杂度。"
+    }
+  },
+  "ruby:too-many-parameters": {
+    "source": "96c45a278b2eba6e",
+    "name": "方法的参数列表应当简短",
+    "description": "报告声明的参数多于 `max` 个（默认 7）的方法和 lambda，关键字参数和块参数也计算在内。",
+    "rationale": "冗长的参数列表使调用难以阅读且容易出错，往往说明方法承担了过多任务。MITRE 将其列为弱点（CWE-1064），ISO/IEC 5055（OMG ASCQM）将上限定为 7。",
+    "params": {
+      "max": "可接受的最大参数数量。"
+    }
+  },
+  "ruby:file-too-long": {
+    "source": "522454c917dfb0ad",
+    "name": "文件应保持简短",
+    "description": "报告非注释代码行多于 `max` 行（默认 1000）的文件。",
+    "rationale": "非常大的文件往往混合了多种任务，更难理解、审查和修改。MITRE 将其列为弱点（CWE-1080），ISO/IEC 5055（OMG ASCQM）将上限定为 1000 行代码。",
+    "params": {
+      "max": "可接受的最大代码行数。"
+    }
+  },
+  "ruby:todo-comment": {
+    "source": "208e992325296cf9",
+    "name": "应跟踪注释中的任务标记",
+    "description": "报告包含 `TODO`、`FIXME`、`XXX` 或 `HACK` 的注释。",
+    "rationale": "这类标记指出了遗留在代码中的已知不足或缺陷。MITRE 将其列为 Suspicious Comment（CWE-546）：未完成的工作应当加以跟踪和完成，而不是被遗忘。"
+  },
+  "ruby:commented-out-code": {
+    "source": "ba024576f001cddd",
+    "name": "应删除被注释掉的代码",
+    "description": "报告独占一行且全文都是 Ruby 代码的注释：赋值、定义、条件、对对象的调用。",
+    "rationale": "被注释掉的代码会分散读者的注意力并且会过时，而版本控制已经保存了旧版本。MITRE 将其数量过多列为弱点（CWE-1085），ISO/IEC 5055（OMG ASCQM）则对其进行度量。",
+    "exceptions": "混合文字与代码的注释（例如文档注释中的示例）会被忽略。"
+  },
+  "ruby:rails-no-sql-injection": {
+    "source": "dd2a64fb15e1b793",
+    "name": "不应将数据插入 Active Record 的 SQL",
+    "description": "报告传给 Active Record 的 SQL（`where`、`order`、`joins`、`find_by_sql`、`execute` 等）中，在 SQL 期望值的位置插值或拼接变量的情况：引号之内，或者比较、`IN (`、`LIKE`、`BETWEEN`、`LIMIT` 或 `OFFSET` 之后。",
+    "rationale": "Rails 会转义哈希条件和占位符的值，但不会转义直接写入文本的值：精心构造的值会改变查询，可以读取或删除任何数据。Rails 安全指南要求使用 `where(name: name)` 或 `where(\"name = ?\", name)`（CWE-89）。",
+    "exceptions": "常量、数字（`to_i`）、`quote`、`sanitize_sql` 以及模型的表名会被忽略。SQL 的名称和片段由 `ruby:rails-dynamic-sql-review` 报告。不会追踪保存在变量中的文本。"
+  },
+  "ruby:rails-dynamic-sql-review": {
+    "source": "a06b7a3831c64614",
+    "name": "应审查在运行时拼接的 SQL",
+    "description": "报告传给 Active Record 且插入了可变名称或片段的 SQL：列、表、排序方向、生成的条件。",
+    "rationale": "占位符不能容纳列名或一段 SQL，因此有时必须插入它们。如果用户能够影响它们，这仍然是注入（CWE-89）：请检查每一项都来自允许值的列表。",
+    "exceptions": "请用 `# qualis-ignore-next-line ruby:rails-dynamic-sql-review -- reason` 标记已审查的位置。"
+  },
+  "ruby:rails-no-mass-assignment": {
+    "source": "391b123e27c81bb6",
+    "name": "应逐个允许参数",
+    "description": "报告允许请求所有参数的 `permit!`。",
+    "rationale": "使用 `permit!` 时，请求可以设置模型的任意属性，包括表单未显示的属性，例如 `admin` 或 `user_id`。MITRE 将这一称为批量赋值的弱点描述为 CWE-915。"
+  },
+  "ruby:rails-no-open-redirect": {
+    "source": "cc637d3252a7cbdd",
+    "name": "重定向的目标不应由请求决定",
+    "description": "报告地址为请求参数的 `redirect_to` 和 `redirect_back_or_to`。",
+    "rationale": "指向您的网站却通往另一个网站的链接是网络钓鱼的工具（CWE-601）。较新版本的 Rails 会拒绝其他主机，除非应用程序关闭此功能或传入 `allow_other_host: true`；Rails 安全指南要求用列表核对地址。",
+    "exceptions": "带有 `allow_other_host: false` 的调用以及用 `url_from` 检查过的地址会被忽略。"
+  },
+  "ruby:rails-no-dynamic-render": {
+    "source": "a04357ba65fb97b5",
+    "name": "请求不应选择要渲染的模板",
+    "description": "报告请求参数构成模板、局部模板、布局或文件名称的全部或一部分的 `render`，以及文本不是常量的 `render inline:`。",
+    "rationale": "能够选择模板的请求可以显示不该显示的页面，或者通过 `file:` 显示服务器上的文件（CWE-22）。`inline:` 将其文本作为 ERB 执行，因此插入其中的值就是 Ruby 代码（CWE-95）。Rails 指南对两者都提出了警告。"
+  },
+  "ruby:rails-no-unsafe-reflection": {
+    "source": "12a772a655daff99",
+    "name": "请求不应选择要使用的类或方法",
+    "description": "报告名称来自请求参数的 `constantize`、`safe_constantize`、`const_get`、`send`、`public_send` 和 `__send__`。",
+    "rationale": "写下名称的人可以选择执行应用程序及其 gem 中的哪段代码（CWE-470）。Ruby 安全指南指出，绝不要用用户提供的名称调用 `send`。用一个从可接受的值到类的哈希可以安全地实现同样的功能。"
+  },
+  "ruby:rails-no-path-traversal": {
+    "source": "d6b0b952f46090b5",
+    "name": "请求不应选择要读写的文件",
+    "description": "报告请求参数构成路径的全部或一部分的 `send_file`，以及 `File`、`IO`、`Dir`、`Pathname` 和 `FileUtils` 的方法。",
+    "rationale": "包含 `../` 的参数会离开预定的文件夹，触及配置、密钥或代码（CWE-22）。Rails 安全指南要求检查文件位于预期的文件夹中，或者将名称保存在数据库里。",
+    "exceptions": "`File.basename(params[:name])` 会去掉文件夹，因此可以接受。"
+  },
+  "ruby:rails-no-csrf-bypass": {
+    "source": "d7a96b6a45bc1cba",
+    "name": "应审查对伪造请求防护的关闭",
+    "description": "报告测试环境之外的 `skip_forgery_protection`、`skip_before_action :verify_authenticity_token` 和 `allow_forgery_protection = false`。",
+    "rationale": "没有真实性令牌时，其他网站可以让已登录用户的浏览器发送修改数据的请求（CWE-352）。",
+    "exceptions": "不使用浏览器 cookie 识别调用方的 API 或 webhook 不需要该令牌：因此该规则报告的是需要审查的热点。"
+  },
+  "ruby:rails-no-unescaped-output": {
+    "source": "3ebb03596d22ade0",
+    "name": "应审查未经转义输出的 HTML",
+    "description": "报告作用于非常量值的 `html_safe`、`raw` 和 ERB 标签 `<%==`。",
+    "rationale": "Rails 会转义视图输出的内容，而这三者会关闭转义：用户写入的值便可以在打开页面的人的浏览器中运行脚本（CWE-79）。Rails 指南指出，`html_safe` 不做任何转义，只是断言文本是安全的。",
+    "exceptions": "常量文本以及经过 `sanitize`、`h`、`safe_join`、`content_tag` 或翻译的值会被忽略，纯文本模板（`.text.erb`）也会被忽略。"
+  },
+  "ruby:rails-anchored-format": {
+    "source": "13973569478291aa",
+    "name": "格式验证应匹配整个文本",
+    "description": "报告正则表达式使用了 `^` 或 `$` 的 `validates … format:` 和 `validates_format_of`。",
+    "rationale": "在 Ruby 中，`^` 和 `$` 匹配一行的开头和结尾，而不是整个文本的：`javascript:alert(1)` 后接换行和一个有效地址即可通过检查（CWE-777）。`\\A` 和 `\\z` 匹配整个文本。"
+  },
+  "ruby:rails-no-disabled-ssl": {
+    "source": "71b6603ae5af8167",
+    "name": "不应关闭 HTTPS",
+    "description": "报告开发和测试环境之外的 `config.force_ssl = false`。",
+    "rationale": "通过 HTTP 时，会话 cookie 和数据以明文传输，网络上的任何人都可以读取（CWE-319）。`force_ssl` 会重定向到 HTTPS，将 cookie 标记为安全，并发送 Strict-Transport-Security 标头。"
+  },
+  "ruby:rails-no-skipped-validations": {
+    "source": "88f8ebcb3be82281",
+    "name": "保存记录时应执行其验证",
+    "description": "报告不经验证就写入数据库的方法，例如 `update_column`、`update_all`、`insert_all`、`toggle!` 和 `save(validate: false)`。",
+    "rationale": "这些方法可以保存模型认为无效的记录。Rails 指南列出了它们，并要求谨慎使用。它们适合批量更新和迁移，因此该规则默认禁用。"
+  },
+  "ruby:rails-use-time-zone": {
+    "source": "34a07d7f6af17e38",
+    "name": "日期和时间应使用应用程序的时区",
+    "description": "报告 `Time.now`、`DateTime.now` 和 `Date.today`。",
+    "rationale": "它们使用服务器的时区，而不是 `config.time_zone` 的时区：午夜前后 `Date.today` 和 `Date.current` 是不同的日期，结果也会随机器而变。`Time.current` 和 `Date.current` 使用应用程序的时区。",
+    "exceptions": "`Time.now.utc`、`Time.now.to_i` 等不依赖时区的写法会被忽略。"
+  }
+}

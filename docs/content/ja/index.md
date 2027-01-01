@@ -1,7 +1,7 @@
 ---
 title: Qualis とは
 description: Qualis は、出典の明示されたルール、人のためのメトリクス、公開されたレポート形式、追加できる言語を備えた、オープンな静的コード解析ツールです。
-source: d28d6ba1ed98d9b5
+source: 0108127c2e12b587
 ---
 Qualis はリポジトリのソースコードを解析し、チームの 1 つの問いに答えます：**この変更はリリースできる品質でしょうか**。 セキュリティ、信頼性、保守性を調べ、テスト結果とカバレッジを読み取り、重複したコードを見つけ、ビルドの成否を決める品質ゲートを評価します。すべてのルールは公式の情報源に基づいています。
 
@@ -10,7 +10,7 @@ Qualis はリポジトリのソースコードを解析し、チームの 1 つ�
 | 構成要素 | 役割 | 必要ですか？ |
 |---|---|---|
 | **Qualis CLI** | `qualis` コマンドです。リポジトリを解析し、結果を表示して、`.qualis/` に JSON として保存します。 | はい |
-| **プラグイン** | CLI に言語を追加します。TypeScript、JavaScript、C# は同梱されています。 | 同梱済み。必要になったら追加します |
+| **プラグイン** | CLI に言語を追加します。TypeScript、JavaScript、C#、Ruby は同梱されています。 | 同梱済み。必要になったら追加します |
 | **Qualis UI** | リポジトリの結果（品質ゲート、指摘、コード、カバレッジ、履歴）を表示する Web アプリケーションです。 | 任意 |
 
 ## ゼロから結果まで
@@ -42,7 +42,7 @@ Report: .qualis/report.json
 ## 特長
 
 ```features
-出典のあるルール | TypeScript、JavaScript、C# 向けの {{rule-count}} 件のルール。CWE、OWASP、NIST、MDN、Microsoft Learn を出典とする Qualis のルールに加え、ESLint、typescript-eslint、Microsoft .NET のアナライザーを含みます。
+出典のあるルール | TypeScript、JavaScript、C#、Ruby 向けの {{rule-count}} 件のルール。CWE、OWASP、NIST、MDN、Microsoft Learn を出典とする Qualis のルールに加え、ESLint、typescript-eslint、Microsoft .NET のアナライザーを含みます。
 人のためのメトリクス | すべての関数について、循環的複雑度と認知的複雑度、ネスト、Halstead、保守性指数を示し、最初に見るべき箇所を挙げます。
 品質ゲート | 評価、カバレッジ、重複、テストに対する条件です。不合格のゲートはコード 1 で終了し、ビルドを止めます。
 新しいコード | 基準ブランチ以降に追加・変更された行を別に測定するので、ゲートは変更そのものを判定します。

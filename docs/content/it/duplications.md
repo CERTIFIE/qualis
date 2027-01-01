@@ -1,7 +1,7 @@
 ---
 title: Duplicazioni
 description: Come si rileva e si misura il codice duplicato.
-source: 8d80ad4eae62326a
+source: 888c0500fed9e77c
 ---
 Il codice duplicato è una debolezza di manutenibilità (CWE-1041, Use of Redundant Code): una correzione applicata a una copia si dimentica facilmente nelle altre.
 
@@ -9,7 +9,7 @@ Il codice duplicato è una debolezza di manutenibilità (CWE-1041, Use of Redund
 
 Qualis trova i **cloni di tipo 1** nella classificazione di Roy e Cordy: frammenti di codice identici, ignorando impaginazione e commenti.
 
-1. Ogni plugin trasforma un file in un flusso di token. Commenti e spazi non sono token; le dichiarazioni di importazione (TypeScript) e le direttive `using` (C#) sono escluse, perché elenchi di importazioni simili non sono duplicazione.
+1. Ogni plugin trasforma un file in un flusso di token. Commenti e spazi non sono token; le dichiarazioni di importazione (TypeScript), le direttive `using` (C#) e le righe `require` (Ruby) sono escluse, perché elenchi di importazioni simili non sono duplicazione.
 2. Il nucleo calcola l'hash di ogni finestra di `minTokens` token consecutivi (hash scorrevole di Karp-Rabin) su tutti i file.
 3. Le finestre corrispondenti sono estese ai blocchi comuni più lunghi e verificate token per token.
 4. Un blocco è riportato quando ha almeno `minTokens` token (predefinito 100) e si estende per almeno `minLines` linee (predefinito 10) in ogni occorrenza. Le occorrenze che si sovrappongono nello stesso file sono scartate.

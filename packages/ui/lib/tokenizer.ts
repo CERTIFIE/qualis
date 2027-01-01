@@ -2,10 +2,20 @@
 export type TokenKind = "k" | "s" | "c" | "n" | "t" | "f" | null;
 export type Segment = { text: string; kind: TokenKind };
 
+/** What tells the languages apart: their keywords, how comments look, and the quotes that go over more lines. */
+type Syntax = {
+  keywords: ReadonlySet<string>;
+  /** The start of a comment that goes to the end of the line. */
+  lineComment: RegExp;
+  blockComment: { start: RegExp; end: string };
+  /** The quote of a text over more lines; the other quotes end on their line. */
+  template: string | null;
+};
+
 /**
- * A small tokenizer for TypeScript, JavaScript and C#: keywords, strings, comments, numbers, types and calls. It only
- * colours text; it does not need to be a parser. It goes through a file line by line and remembers the comment or the
- * template a line leaves open.
+ * A small tokenizer for TypeScript, JavaScript, C# and Ruby: keywords, strings, comments, numbers, types and calls. It
+ * only colours text; it does not need to be a parser. It goes through a file line by line and remembers the comment or
+ * the template a line leaves open. In an ERB template it colours the code in the tags.
  */
 export class Tokenizer {
   private static readonly KEYWORDS = new Set(
@@ -17,13 +27,55 @@ export class Tokenizer {
     ).split(" "),
   );
 
+  private static readonly RUBY_KEYWORDS = new Set(
+    (
+      "alias and begin break case class def defined do else elsif end ensure extend false for if in include loop module next nil not or " +
+      "prepend private protected public raise redo require require_relative rescue retry return self super then true undef unless until " +
+      "when while yield attr_accessor attr_reader attr_writer lambda proc"
+    ).split(" "),
+  );
+
+  private static readonly C_LIKE: Syntax = {
+    keywords: Tokenizer.KEYWORDS,
+    lineComment: /^\/\//,
+    blockComment: { start: /^\/\*/, end: "*/" },
+    template: "`",
+  };
+
+  private static readonly RUBY: Syntax = {
+    keywords: Tokenizer.RUBY_KEYWORDS,
+    lineComment: /^#/,
+    blockComment: { start: /^=begin\b/, end: "=end" },
+    template: null,
+  };
+
   /** What the previous lines left open. */
   private open: "comment" | "template" | null = null;
+  /** Whether a tag of an ERB template goes on from the previous line. */
+  private isInTag = false;
 
-  static tokenize(lines: readonly string[]): Segment[][] {
-    const tokenizer = new Tokenizer();
+  private constructor(private readonly syntax: Syntax) {}
 
-    return lines.map((line) => tokenizer.line(line));
+  static tokenize(lines: readonly string[], language?: string): Segment[][] {
+    const tokenizer = new Tokenizer(language === "ruby" || language === "erb" ? Tokenizer.RUBY : Tokenizer.C_LIKE);
+
+    return lines.map((line) => (language === "erb" ? tokenizer.template(line) : tokenizer.line(line)));
+  }
+
+  /** A line of an ERB template: the code between `<%` and `%>` is coloured, the text around it is not. */
+  private template(line: string): Segment[] {
+    return line
+      .split(/(<%[=-]*|-?%>)/)
+      .filter((part) => part !== "")
+      .flatMap((part) => {
+        if (/^<%[=-]*$|^-?%>$/.test(part)) {
+          this.isInTag = part.startsWith("<");
+
+          return [{ text: part, kind: "k" as const }];
+        }
+
+        return this.isInTag ? this.line(part) : [{ text: part, kind: null }];
+      });
   }
 
   private line(line: string): Segment[] {
@@ -43,14 +95,16 @@ export class Tokenizer {
   /** The segment that starts at a position; it is never empty. */
   private next(line: string, at: number): Segment {
     if (this.open === "comment") {
-      return { text: this.untilClosed(line, line.indexOf("*/", at), at, 2), kind: "c" };
+      const { end } = this.syntax.blockComment;
+
+      return { text: this.untilClosed(line, line.indexOf(end, at), at, end.length), kind: "c" };
     }
 
     if (this.open === "template") {
       return { text: this.untilClosed(line, Tokenizer.quote(line, at, "`"), at, 1), kind: "s" };
     }
 
-    return this.comment(line, at) ?? this.text(line, at) ?? Tokenizer.word(line, at) ?? Tokenizer.other(line, at);
+    return this.comment(line, at) ?? this.text(line, at) ?? this.word(line, at) ?? Tokenizer.other(line, at);
   }
 
   /** The text up to the end of what is open, or the rest of the line when it goes on (`end` is -1). */
@@ -65,29 +119,33 @@ export class Tokenizer {
   }
 
   private comment(line: string, at: number): Segment | null {
-    if (line.startsWith("//", at)) {
-      return { text: line.slice(at), kind: "c" };
+    const rest = line.slice(at);
+
+    if (this.syntax.lineComment.test(rest)) {
+      return { text: rest, kind: "c" };
     }
 
-    if (line.startsWith("/*", at)) {
-      this.open = "comment";
+    const [start] = this.syntax.blockComment.start.exec(rest) ?? [];
 
-      return { text: "/*", kind: "c" };
+    if (start === undefined) {
+      return null;
     }
 
-    return null;
+    this.open = "comment";
+
+    return { text: start, kind: "c" };
   }
 
   private text(line: string, at: number): Segment | null {
     const quote = line.charAt(at);
 
-    if (quote === "`") {
+    if (quote === this.syntax.template) {
       this.open = "template";
 
       return { text: quote, kind: "s" };
     }
 
-    if (quote !== '"' && quote !== "'") {
+    if (!['"', "'", "`"].includes(quote)) {
       return null;
     }
 
@@ -107,14 +165,14 @@ export class Tokenizer {
     return at < line.length ? at : -1;
   }
 
-  private static word(line: string, at: number): Segment | null {
+  private word(line: string, at: number): Segment | null {
     const [word] = /^[A-Za-z_$][\w$]*/.exec(line.slice(at)) ?? [];
 
-    return word ? { text: word, kind: Tokenizer.wordKind(word, line[at + word.length]) } : null;
+    return word ? { text: word, kind: this.wordKind(word, line[at + word.length]) } : null;
   }
 
-  private static wordKind(word: string, next: string | undefined): TokenKind {
-    if (Tokenizer.KEYWORDS.has(word)) {
+  private wordKind(word: string, next: string | undefined): TokenKind {
+    if (this.syntax.keywords.has(word)) {
       return "k";
     }
 
@@ -134,7 +192,7 @@ export class Tokenizer {
       return { text: number, kind: "n" };
     }
 
-    const length = rest.slice(1).search(/[A-Za-z_$0-9"'`/]/);
+    const length = rest.slice(1).search(/[A-Za-z_$0-9"'`/#]/);
 
     return { text: length < 0 ? rest : rest.slice(0, length + 1), kind: null };
   }

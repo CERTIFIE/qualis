@@ -32,7 +32,7 @@ In both cases every rule needs at least one reference to an official source, and
 
 | Kind | Owns files | Returns | Examples |
 |---|---|---|---|
-| `language` (default) | yes: the files with its extensions | issues and measures | `@qualis/plugin-typescript`, `@qualis/plugin-csharp` |
+| `language` (default) | yes: the files with its extensions | issues and measures | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`, `@qualis/plugin-ruby` |
 | `rule-pack` | no: it receives the files of the languages it lists, owned by language plugins | issues only | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
 
 A rule pack wraps an existing analyzer (ESLint, Roslyn, Semgrep, a team's own checks) without re-implementing metrics. A rule may declare `supersedes: ["other-plugin:rule"]`: while it is enabled and its pack prepared successfully, the superseded rule does not run, so the same problem is not reported twice. When a pack throws in `prepare` (for example because the project does not build), its rules are skipped with a warning and the superseded rules run as usual.

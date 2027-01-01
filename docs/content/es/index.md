@@ -1,7 +1,7 @@
 ---
 title: Qué es Qualis
 description: Qualis es un analizador estático de código abierto, con reglas que citan sus fuentes, métricas pensadas para las personas, un formato de informe abierto y lenguajes que se añaden como plugins.
-source: d28d6ba1ed98d9b5
+source: 0108127c2e12b587
 ---
 Qualis analiza el código fuente de un repositorio y responde a una pregunta para el equipo: **¿este cambio es lo bastante bueno para publicarse?** Comprueba la seguridad, la fiabilidad y la mantenibilidad, lee los resultados de las pruebas y la cobertura, encuentra el código duplicado y evalúa un quality gate que hace pasar o fallar la compilación. Cada regla procede de una fuente oficial.
 
@@ -10,7 +10,7 @@ Qualis analiza el código fuente de un repositorio y responde a una pregunta par
 | Parte | Qué hace | ¿La necesitas? |
 |---|---|---|
 | **Qualis CLI** | El comando `qualis`. Analiza un repositorio, muestra los resultados y los guarda como JSON en `.qualis/`. | Sí |
-| **Plugins** | Enseñan un lenguaje a la CLI. TypeScript, JavaScript y C# están incluidos. | Incluidos; añade otros cuando los necesites |
+| **Plugins** | Enseñan un lenguaje a la CLI. TypeScript, JavaScript, C# y Ruby están incluidos. | Incluidos; añade otros cuando los necesites |
 | **Qualis UI** | Una aplicación web que muestra los resultados de tus repositorios: quality gate, incidencias, código, cobertura, historial. | Opcional |
 
 ## De cero a los resultados
@@ -42,7 +42,7 @@ Report: .qualis/report.json
 ## Características
 
 ```features
-Reglas con fuentes | {{rule-count}} reglas para TypeScript, JavaScript y C#: reglas de Qualis basadas en CWE, OWASP, NIST, MDN y Microsoft Learn, además de los analizadores ESLint, typescript-eslint y Microsoft .NET.
+Reglas con fuentes | {{rule-count}} reglas para TypeScript, JavaScript, C# y Ruby: reglas de Qualis basadas en CWE, OWASP, NIST, MDN y Microsoft Learn, además de los analizadores ESLint, typescript-eslint y Microsoft .NET.
 Métricas para personas | Complejidad ciclomática y cognitiva, anidamiento, Halstead e índice de mantenibilidad de cada función, con los puntos críticos que conviene mirar primero.
 Quality gate | Condiciones sobre calificaciones, cobertura, duplicaciones y pruebas. Un gate no superado termina con el código 1 y detiene la compilación.
 Código nuevo | Las líneas añadidas o modificadas desde la rama de referencia se miden aparte, para que el gate juzgue el cambio.

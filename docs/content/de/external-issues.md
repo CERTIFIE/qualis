@@ -1,9 +1,9 @@
 ---
 title: Externe Befunde
 description: Die Befunde der Linter und Analysatoren importieren, die ein Projekt bereits verwendet (SARIF, ESLint JSON).
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis kann seinen eigenen Ergebnissen die anderer Werkzeuge hinzufügen: das ESLint des Projekts mit eigener Konfiguration und eigenen Plugins, den .NET-Compiler und die .NET-Analysatoren, Semgrep, Ruff, golangci-lint, CodeQL oder jedes Werkzeug, das SARIF schreibt. Qualis führt diese Werkzeuge nicht aus: Es liest die Berichte, die sie erzeugen, wie bei der Abdeckung. Konfiguriere sie mit `externalIssues.reports` (Glob-Muster) oder mit `--external`.
+Qualis kann seinen eigenen Ergebnissen die anderer Werkzeuge hinzufügen: das ESLint des Projekts mit eigener Konfiguration und eigenen Plugins, den .NET-Compiler und die .NET-Analysatoren, Semgrep, Ruff, RuboCop, Brakeman, golangci-lint, CodeQL oder jedes Werkzeug, das SARIF schreibt. Qualis führt diese Werkzeuge nicht aus: Es liest die Berichte, die sie erzeugen, wie bei der Abdeckung. Konfiguriere sie mit `externalIssues.reports` (Glob-Muster) oder mit `--external`.
 
 ```json
 {

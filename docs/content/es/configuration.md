@@ -1,7 +1,7 @@
 ---
 title: Configuración
 description: El archivo qualis.config.json: archivos, plugins, reglas, informes, código nuevo, quality gate y salida.
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis lee `qualis.config.json` (o `.qualis.json`) de la raíz del proyecto. Todos los campos son opcionales; `qualis init` escribe un archivo inicial. El archivo se valida con [config.schema.json](schemas/config.schema.json), y un archivo no válido detiene el análisis con código de salida 2.
 
@@ -40,7 +40,7 @@ En una carpeta que contiene varios proyectos (un monorepo con workspaces, una so
 | `exclude` | `[]` | Patrones adicionales que se omiten. |
 | `respectGitignore` | `true` | Dentro de un árbol de trabajo de git solo se consideran los archivos que git sigue o no ignora. |
 
-Estos patrones se excluyen siempre: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`. Los archivos de más de 2 MB se omiten y se enumeran en los diagnósticos del informe. Un archivo solo se analiza si un plugin gestiona su extensión.
+Estos patrones se excluyen siempre: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Los archivos de más de 2 MB se omiten y se enumeran en los diagnósticos del informe. Un archivo solo se analiza si un plugin gestiona su extensión.
 
 ### Código de pruebas
 
@@ -48,7 +48,7 @@ Estos patrones se excluyen siempre: `node_modules`, `.git`, `.qualis`, `dist`, `
 
 | Campo | Predeterminado | Significado |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | Patrones del código de pruebas. Sustituye la lista predeterminada; `[]` trata todos los archivos como código de producción. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patrones del código de pruebas. Sustituye la lista predeterminada; `[]` trata todos los archivos como código de producción. |
 
 Los valores predeterminados dejan fuera carpetas como `testing/`, que pueden contener utilidades de pruebas pero también código de producción (una página de documentación, una biblioteca `*.Testing` que se distribuye a los usuarios). Añádelas cuando sean código de pruebas:
 
@@ -179,10 +179,10 @@ Todos los umbrales que Qualis aplica de forma predeterminada y dónde cambiarlos
 
 | Umbral | Predeterminado | Se cambia con |
 |---|---|---|
-| Complejidad cognitiva de una función | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| Complejidad ciclomática de una función (regla desactivada de forma predeterminada) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| Parámetros de una función | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| Líneas de código de un archivo | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| Complejidad cognitiva de una función | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| Complejidad ciclomática de una función (regla desactivada de forma predeterminada) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| Parámetros de una función | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| Líneas de código de un archivo | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | Bloque duplicado | 100 tokens, 10 líneas | `duplication.minTokens`, `duplication.minLines` |
 | Calificación de mantenibilidad: límites de la ratio de deuda de A, B, C, D | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | Coste de desarrollo de una línea, para la ratio de deuda | 30 min | `ratings.developmentCostMinutesPerLine` |

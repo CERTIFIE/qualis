@@ -22,7 +22,7 @@ The results are printed in the terminal and saved as JSON in the `.qualis/` fold
 Qualis has three parts, and you only need the first one:
 
 - **Qualis CLI** (the `qualis` command) analyzes a repository and writes the results.
-- **Plugins** teach it languages. TypeScript, JavaScript and C# are included; anyone can write more, in any language.
+- **Plugins** teach it languages. TypeScript, JavaScript, C# and Ruby are included; anyone can write more, in any language.
 - **Qualis UI** (optional) is a web application that shows the results of your repositories: quality gate, issues, code, coverage and history.
 
 A typical path:
@@ -93,6 +93,7 @@ The CLI comes with these plugins, installed and enabled by default:
 |---|---|
 | `@qualis/plugin-typescript` | TypeScript and JavaScript |
 | `@qualis/plugin-csharp` | C# (no .NET needed) |
+| `@qualis/plugin-ruby` | Ruby, ERB templates and Ruby on Rails (no Ruby needed) |
 | `@qualis/plugin-eslint` | ESLint and typescript-eslint recommended rules |
 | `@qualis/plugin-roslyn` | Microsoft .NET code analysis rules (needs the .NET SDK 10) |
 

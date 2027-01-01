@@ -1,7 +1,7 @@
 ---
 title: 配置
 description: qualis.config.json 文件：文件、插件、规则、报告、新代码、质量门禁和输出。
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。所有字段都是可选的；`qualis init` 会写出一个起始文件。该文件会按 [config.schema.json](schemas/config.schema.json) 验证，无效的文件会使分析以退出代码 2 停止。
 
@@ -40,7 +40,7 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 | `exclude` | `[]` | 要跳过的其他模式。 |
 | `respectGitignore` | `true` | 在 git 工作树中，只考虑被 git 跟踪或未被忽略的文件。 |
 
-以下模式始终被排除：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`。大于 2 MB 的文件会被跳过，并列在报告的诊断信息中。只有当某个插件处理文件的扩展名时，该文件才会被分析。
+以下模式始终被排除：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。大于 2 MB 的文件会被跳过，并列在报告的诊断信息中。只有当某个插件处理文件的扩展名时，该文件才会被分析。
 
 ### 测试代码
 
@@ -48,7 +48,7 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | 测试代码的模式。替换默认列表；`[]` 会把每个文件都视为生产代码。 |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | 测试代码的模式。替换默认列表；`[]` 会把每个文件都视为生产代码。 |
 
 默认值不包括 `testing/` 之类的文件夹，其中可能有测试辅助代码，但也可能有生产代码（文档页面、发布给用户的 `*.Testing` 库）。如果它们是测试代码，请添加：
 
@@ -179,10 +179,10 @@ Qualis 默认应用的所有阈值以及更改它们的位置。默认值遵循�
 
 | 阈值 | 默认值 | 更改方式 |
 |---|---|---|
-| 函数的认知复杂度 | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| 函数的圈复杂度（规则默认关闭） | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| 函数的参数 | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| 文件的代码行数 | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| 函数的认知复杂度 | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| 函数的圈复杂度（规则默认关闭） | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| 函数的参数 | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| 文件的代码行数 | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | 重复块 | 100 个词法单元，10 行 | `duplication.minTokens`, `duplication.minLines` |
 | 可维护性评级：A、B、C、D 的债务比率上限 | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | 用于债务比率的每行开发成本 | 30 分钟 | `ratings.developmentCostMinutesPerLine` |

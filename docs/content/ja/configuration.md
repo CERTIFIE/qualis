@@ -1,7 +1,7 @@
 ---
 title: 設定
 description: qualis.config.json ファイル：ファイル、プラグイン、ルール、レポート、新しいコード、品質ゲート、出力。
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis は、プロジェクトのルートから `qualis.config.json`（または `.qualis.json`）を読み取ります。すべての項目は任意で、`qualis init` でひな形を作成できます。ファイルは [config.schema.json](schemas/config.schema.json) で検証され、無効なファイルがあると解析は終了コード 2 で停止します。
 
@@ -40,7 +40,7 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 | `exclude` | `[]` | 飛ばす対象に加えるパターン。 |
 | `respectGitignore` | `true` | git の作業ツリーの中では、git が追跡しているか、無視していないファイルだけが対象になります。 |
 
-次のパターンは常に除外されます：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`。2 MB を超えるファイルは飛ばされ、レポートの診断に一覧が出ます。ファイルは、その拡張子を扱うプラグインがある場合にだけ解析されます。
+次のパターンは常に除外されます：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。2 MB を超えるファイルは飛ばされ、レポートの診断に一覧が出ます。ファイルは、その拡張子を扱うプラグインがある場合にだけ解析されます。
 
 ### テストコード
 
@@ -48,7 +48,7 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 
 | フィールド | 既定値 | 意味 |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | テストコードのパターン。既定の一覧を置き換えます。`[]` にすると、すべてのファイルを製品コードとして扱います。 |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | テストコードのパターン。既定の一覧を置き換えます。`[]` にすると、すべてのファイルを製品コードとして扱います。 |
 
 既定では、`testing/` のように、テスト用の補助コードだけでなく製品コード（ドキュメントのページ、利用者に配布される `*.Testing` ライブラリ）も含みうるフォルダーは対象にしていません。テストコードである場合は追加してください：
 
@@ -179,10 +179,10 @@ Qualis が既定で適用するすべてのしきい値と、その変更場所�
 
 | しきい値 | 既定値 | 変更に使う設定 |
 |---|---|---|
-| 関数の認知的複雑度 | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| 関数の循環的複雑度（ルールは既定でオフ） | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| 関数のパラメーター | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| ファイルのコード行数 | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| 関数の認知的複雑度 | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| 関数の循環的複雑度（ルールは既定でオフ） | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| 関数のパラメーター | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| ファイルのコード行数 | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | 重複ブロック | 100 トークン、10 行 | `duplication.minTokens`, `duplication.minLines` |
 | 保守性評価：A、B、C、D の負債比率の上限 | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | 負債比率に使う 1 行あたりの開発コスト | 30 分 | `ratings.developmentCostMinutesPerLine` |

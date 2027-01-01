@@ -1,7 +1,7 @@
 ---
 title: Abdeckung und Tests
 description: Codeabdeckung (LCOV, Cobertura, OpenCover, JaCoCo, Clover, Go) und Testergebnisse (JUnit XML, TRX) importieren.
-source: daa2ba5b5daa7597
+source: 2be169140f6cc6cd
 ---
 Qualis liest die Berichte, die dein Test-Runner erzeugt. Konfiguriere sie mit `coverage.reports` und `tests.reports` (Glob-Muster) oder mit `--coverage` und `--tests`. Qualis kann die Tests vor der Analyse auch selbst ausführen, mit den Befehlen aus [`tests.run`](#run-the-tests-before-the-analysis).
 
@@ -53,7 +53,7 @@ In einer Solution wird jedes Projekt in seinem eigenen Ordner analysiert und bra
 
 | Format | Erzeugt von |
 |---|---|
-| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, viele andere |
+| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, SimpleCov (simplecov-lcov), viele andere |
 | Cobertura XML | coverlet / `dotnet test --collect "XPlat Code Coverage"`, coverage.py für Python, viele andere |
 | OpenCover XML | coverlet mit `Format=opencover`, OpenCover, AltCover |
 | JaCoCo XML (`jacoco.xml`) | JaCoCo mit Maven (`jacoco:report`) oder Gradle (`jacocoTestReport`, XML aktiviert), Kotlin und andere JVM-Sprachen |
@@ -80,9 +80,9 @@ Abdeckung zählt nur für analysierte Dateien. Für Java, Kotlin, PHP oder Go br
 Test-Runner melden meist nur die Dateien, die die Tests geladen haben: Eine Seite oder ein Modul, das kein Test importiert, taucht gar nicht auf, und es zu ignorieren würde die Abdeckung beschönigen. Standardmäßig (`coverage.missingFiles: "uncovered"`) zählt Qualis deshalb jede analysierte Quelldatei, die kein Bericht erwähnt, als **nicht abgedeckt**. Ihre abzudeckenden Zeilen sind die, die ein Abdeckungswerkzeug instrumentieren würde, sofern das Sprach-Plugin sie liefert (`executableLines`), sonst ihre Codezeilen. Das gilt nur für Sprachen, die in mindestens einem Bericht vorkommen: Ein Projekt mit TypeScript-Abdeckung und ohne .NET-Abdeckung wird für seine C#-Dateien nicht bestraft. Im Bericht haben diese Dateien `coverage.notInReports: true`.
 
 > [!NOTE]
-> Die abzudeckenden Zeilen einer fehlenden Datei sind eine Schätzung. Das C#-Plugin zählt Anweisungen, die geschweiften Klammern von Methodenrümpfen, Ausdrucksrümpfe und Initialisierer, wie coverlet; bei einem realen Projekt lag das Ergebnis innerhalb von 6 % der von coverlet instrumentierten Zeilen, und Schnittstellen zählen keine Zeilen. Das TypeScript-Plugin verwendet die Codezeilen, die der V8-basierten Abdeckung (Node.js, c8) sehr nahekommen und über der anweisungsbasierten Abdeckung (Istanbul) liegen. Konfiguriere deinen Test-Runner für genaue Werte so, dass er alle Quelldateien meldet (zum Beispiel `coverage.include` von Vitest, `--all` von c8), oder setze `coverage.missingFiles` auf `"ignore"`, um solche Dateien auszulassen.
+> Die abzudeckenden Zeilen einer fehlenden Datei sind eine Schätzung. Das C#-Plugin zählt Anweisungen, die geschweiften Klammern von Methodenrümpfen, Ausdrucksrümpfe und Initialisierer, wie coverlet; bei einem realen Projekt lag das Ergebnis innerhalb von 6 % der von coverlet instrumentierten Zeilen, und Schnittstellen zählen keine Zeilen. Das TypeScript-Plugin verwendet die Codezeilen, die der V8-basierten Abdeckung (Node.js, c8) sehr nahekommen und über der anweisungsbasierten Abdeckung (Istanbul) liegen. Das Ruby-Plugin markiert die Zeilen, die auch das Ruby-Modul `Coverage` markieren würde. Konfiguriere deinen Test-Runner für genaue Werte so, dass er alle Quelldateien meldet (zum Beispiel `coverage.include` von Vitest, `--all` von c8), oder setze `coverage.missingFiles` auf `"ignore"`, um solche Dateien auszulassen.
 
-Von Testcode ([`tests.sources`](configuration.html#test-code)) wird nie Abdeckung erwartet: Er bleibt aus den Berichten und den fehlenden Dateien heraus. Andere Dateien schließt du mit `coverage.exclude` aus; die Standardliste enthält `**/*.d.ts` und `**/*.config.{js,cjs,mjs,ts,cts,mts}`. Wenn du `coverage.exclude` setzt, ersetzt das diese Liste.
+Von Testcode ([`tests.sources`](configuration.html#test-code)) wird nie Abdeckung erwartet: Er bleibt aus den Berichten und den fehlenden Dateien heraus. Andere Dateien schließt du mit `coverage.exclude` aus; die Standardliste enthält `**/*.d.ts`, `**/*.config.{js,cjs,mjs,ts,cts,mts}`, `**/*.{gemspec,rake,ru}`, `**/config/{application,boot,environment,importmap,puma,routes}.rb`, `**/config/{environments,initializers}/**/*.rb` und `**/db/{migrate/**/*,seeds}.rb`. Wenn du `coverage.exclude` setzt, ersetzt das diese Liste.
 
 OpenCover-Berichte zählen *Sequence Points* (Anweisungen) statt Zeilen: Qualis gibt jeder Zeile, die ein Sequence Point umfasst, dessen Besuchszahl und zählt jeden Branch Point als eine Bedingung seiner Zeile. Generierte Dateien (zum Beispiel die `obj/`-Ausgabe von Quellgeneratoren) gehören nicht zur Analyse und bleiben aus den Summen heraus; deshalb kann die Abdeckung leicht von der Zusammenfassung in der OpenCover-Datei abweichen.
 

@@ -1,7 +1,7 @@
 ---
 title: Ein Repository analysieren
 description: Richte ein Repository ein, führe qualis analyze aus und lies die Ergebnisse im Terminal und im Ordner .qualis.
-source: 7e5c1e3ba17b8f46
+source: 2b5c5e9d44dca54e
 ---
 Diese Seite führt ein Repository von der ersten Analyse zu Ergebnissen, die du nutzen kannst. Alle Optionen stehen unter [Befehlszeile](cli.html).
 
@@ -36,7 +36,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-Qualis erkennt die Sprachen an der Dateiendung (TypeScript, JavaScript und C# mit den mitgelieferten Plugins), überspringt die von git ignorierten Dateien und analysiert den Rest. Für den ersten Lauf ist keine Konfiguration nötig.
+Qualis erkennt die Sprachen an der Dateiendung (TypeScript, JavaScript, C# und Ruby mit den mitgelieferten Plugins), überspringt die von git ignorierten Dateien und analysiert den Rest. Für den ersten Lauf ist keine Konfiguration nötig.
 
 ## Die Zusammenfassung lesen
 

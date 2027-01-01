@@ -1,7 +1,7 @@
 ---
 title: Analizar un repositorio
 description: Prepara un repositorio, ejecuta qualis analyze y lee los resultados en la terminal y en la carpeta .qualis.
-source: 7e5c1e3ba17b8f46
+source: 2b5c5e9d44dca54e
 ---
 Esta página lleva un repositorio desde su primer análisis hasta unos resultados que puedes usar. Todas las opciones están en [Línea de comandos](cli.html).
 
@@ -36,7 +36,7 @@ cd ~/projects/my-app
 qualis analyze
 ```
 
-Qualis encuentra los lenguajes por la extensión de los archivos (TypeScript, JavaScript y C# con los plugins incluidos), omite los archivos ignorados por git y analiza el resto. La primera ejecución no necesita configuración.
+Qualis encuentra los lenguajes por la extensión de los archivos (TypeScript, JavaScript, C# y Ruby con los plugins incluidos), omite los archivos ignorados por git y analiza el resto. La primera ejecución no necesita configuración.
 
 ## Leer el resumen
 
