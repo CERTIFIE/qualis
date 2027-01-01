@@ -4,6 +4,7 @@ import { Style } from "../terminal/style.js";
 import { ComplexitySection } from "./complexity-section.js";
 import { DependenciesSection } from "./dependencies-section.js";
 import { DiagnosticsSection } from "./diagnostics-section.js";
+import { EnvironmentSection } from "./environment-section.js";
 import { GateSection } from "./gate-section.js";
 import { MeasuresSection } from "./measures-section.js";
 import { TestsSection } from "./tests-section.js";
@@ -26,6 +27,7 @@ export class ReportSummary {
       ...ComplexitySection.lines(overall),
       ...MeasuresSection.newCode(newCode, report.analysis),
       ...DiagnosticsSection.lines(report.diagnostics),
+      ...EnvironmentSection.lines(report.environment),
       ...(written.length > 0 ? ["", ...written.map((file) => Style.dim(`Report: ${file}`))] : []),
       "",
     ].join("\n");

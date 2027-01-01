@@ -14,7 +14,7 @@ export const CHARACTERISTIC_BY_TYPE: Readonly<Record<IssueType, Characteristic>>
   "code-smell": "maintainability",
 };
 
-export const REPORT_SCHEMA_VERSION = "1.0.0";
+export const REPORT_SCHEMA_VERSION = "1.1.0";
 
 /** Version of the solution index format (`.qualis/solution.json`). */
 export const SOLUTION_SCHEMA_VERSION = "1.0.0";

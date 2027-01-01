@@ -98,4 +98,22 @@ export class GitRepository {
 
     return result;
   }
+
+  /** The files of a revision, under `cwd` and relative to it, that hold one of these words. */
+  static async filesWithWords(cwd: string, revision: string, words: readonly string[]): Promise<string[]> {
+    const patterns = words.flatMap((word) => ["-e", word]);
+    const args = ["grep", "-l", "-z", "-I", "-F", "-w", "--no-textconv", ...patterns, revision, "--", "."];
+    // Without a match git fails.
+    const out = await GitCommand.tryRun(cwd, args);
+
+    return (out ?? "")
+      .split("\0")
+      .filter(Boolean)
+      .map((file) => file.slice(revision.length + 1));
+  }
+
+  /** A file, relative to `cwd`, as it is in a revision; null when it cannot be read. */
+  static async fileAt(cwd: string, revision: string, file: string): Promise<string | null> {
+    return await GitCommand.tryRun(cwd, ["cat-file", "blob", `${revision}:./${file}`]);
+  }
 }

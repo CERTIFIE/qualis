@@ -1,7 +1,7 @@
 ---
 title: Riga di comando
 description: Comandi e opzioni della CLI qualis.
-source: d4c357dc1d8c2567
+source: 375f946a77c15dff
 ---
 Esegui `qualis --help` per un riepilogo dei comandi e `qualis --version` per la versione installata. [Analizzare un repository](usage.html) mostra i comandi all'opera su un progetto.
 
@@ -126,7 +126,7 @@ Mostra il risultato dell'ultima analisi senza rieseguirla: il quality gate con l
 |---|---|
 | `-c, --config <file>` | File di configurazione usato per trovare `output.dir`. |
 | `--issues` | Mostra tutte le segnalazioni. |
-| `--json` | Mostra progetto, analisi, quality gate e misure in JSON. |
+| `--json` | Mostra progetto, analisi, quality gate, misure e variabili d'ambiente in JSON. |
 | `--no-fail` | Termina con `0` anche quando il quality gate non è superato. |
 
 Termina con `1` quando il quality gate dell'analisi non è superato, così un passo della CI può controllare un report scritto da un passo precedente.

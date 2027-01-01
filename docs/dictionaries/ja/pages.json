@@ -43,6 +43,7 @@
     "coverage-and-tests": "カバレッジとテスト",
     "dependencies": "脆弱な依存関係",
     "duplications": "重複",
+    "environment-variables": "環境変数",
     "external-issues": "外部の指摘",
     "index": "Qualis とは",
     "installation": "CLI のインストール",

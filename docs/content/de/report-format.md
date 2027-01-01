@@ -1,9 +1,9 @@
 ---
 title: Berichtsformat
 description: Der Aufbau von report.json, als JSON Schema veröffentlicht, damit jeder eine Anzeige dafür bauen kann.
-source: 48b5ad6b84f774ac
+source: 31f422df05ff6476
 ---
-`report.json` ist die einzige Schnittstelle zwischen dem Analysator und den Werkzeugen, die seine Ergebnisse anzeigen. Der Analysator schreibt sie in den Ordner `.qualis/` des Projekts, mit einer Kopie jeder neueren Analyse in `.qualis/history/`. Beschrieben ist sie in [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12), versioniert mit `schemaVersion` (derzeit `1.0.0`): In Nebenversionen können Felder hinzukommen, nie wegfallen oder sich ändern. `@qualis/schema` exportiert die TypeScript-Typen, und `qualis validate` prüft jede Datei.
+`report.json` ist die einzige Schnittstelle zwischen dem Analysator und den Werkzeugen, die seine Ergebnisse anzeigen. Der Analysator schreibt sie in den Ordner `.qualis/` des Projekts, mit einer Kopie jeder neueren Analyse in `.qualis/history/`. Beschrieben ist sie in [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12), versioniert mit `schemaVersion` (derzeit `1.1.0`): In Nebenversionen können Felder hinzukommen, nie wegfallen oder sich ändern. `@qualis/schema` exportiert die TypeScript-Typen, und `qualis validate` prüft jede Datei.
 
 Alle Pfade sind relativ zum Stammverzeichnis des Projekts und verwenden normale Schrägstriche. Zeilen und Spalten beginnen bei 1, Spalten sind UTF-16-Codeeinheiten, und `endColumn` ist exklusiv, wie in SARIF.
 
@@ -25,6 +25,7 @@ Alle Pfade sind relativ zum Stammverzeichnis des Projekts und verwenden normale 
 | `tests` | Importierte Testsuiten oder `null`. |
 | `coverageReports` | Gelesene Abdeckungsberichte. |
 | `externalIssueReports` | Gelesene Berichte mit externen Befunden, falls vorhanden. |
+| `environment` | Die [Umgebungsvariablen](environment-variables.html), die der Produktivcode braucht: `variables` (`name`, `hasDefault`, `isNew` und `references`, jeweils mit `path` und `line`) und `unnamedReads`, die Stellen, die die Umgebung ohne ausgeschriebenen Namen lesen. Nie ein Wert. Fehlt in Berichten älterer Versionen. |
 | `diagnostics` | Warnungen und Fehler der Analyse (nicht parsbare Dateien, unbekannte Regeln, nicht zugeordnete Pfade der Abdeckung…). |
 | `fingerprint` | SHA-256 des übrigen Berichts (siehe unten). Fehlt in Berichten älterer Versionen. |
 

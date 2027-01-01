@@ -133,7 +133,10 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name", "durationMs"],
+            "required": [
+              "name",
+              "durationMs"
+            ],
             "additionalProperties": false,
             "properties": {
               "name": {
@@ -692,6 +695,9 @@
     "dependencies": {
       "$ref": "#/$defs/DependencyReport"
     },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentReport"
+    },
     "fingerprint": {
       "$ref": "#/$defs/ReportFingerprint"
     },
@@ -729,7 +735,13 @@
     "CommitHistory": {
       "description": "Counts of the commits that lead to the analysed revision and touch the project, merges left out. Absent without commits and in a shallow clone.",
       "type": "object",
-      "required": ["commits", "authors", "authorDays", "firstDay", "lastDay"],
+      "required": [
+        "commits",
+        "authors",
+        "authorDays",
+        "firstDay",
+        "lastDay"
+      ],
       "additionalProperties": false,
       "properties": {
         "commits": { "type": "integer", "minimum": 1 },
@@ -1522,6 +1534,76 @@
         },
         "isNew": {
           "type": "boolean"
+        }
+      }
+    },
+    "EnvironmentReference": {
+      "type": "object",
+      "description": "A place where the environment is read or described.",
+      "required": [
+        "path",
+        "line"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "EnvironmentVariable": {
+      "type": "object",
+      "required": [
+        "name",
+        "hasDefault",
+        "isNew",
+        "references"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "hasDefault": {
+          "type": "boolean",
+          "description": "True when every place that reads it gives a value to use when it is not set."
+        },
+        "isNew": {
+          "type": "boolean",
+          "description": "True when the new code adds it: nothing named it at the new code reference."
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EnvironmentReference"
+          }
+        }
+      }
+    },
+    "EnvironmentReport": {
+      "type": "object",
+      "description": "The environment variables the production code needs where it is deployed: their names, never a value (absent in reports of older versions).",
+      "required": [
+        "variables",
+        "unnamedReads"
+      ],
+      "properties": {
+        "variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EnvironmentVariable"
+          },
+          "description": "Sorted by name."
+        },
+        "unnamedReads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EnvironmentReference"
+          },
+          "description": "Places that read variables without writing their name: a computed name, or the whole environment."
         }
       }
     },

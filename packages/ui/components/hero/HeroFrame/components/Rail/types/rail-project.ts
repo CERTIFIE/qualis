@@ -5,4 +5,5 @@ export interface RailProject {
   /** The issues of the latest analysis; null without one. */
   issues: number | null;
   hasDependencies: boolean;
+  hasEnvironment: boolean;
 }

@@ -240,6 +240,7 @@ export class DemoWorkspace {
         tests: { total: 4, passed: 4, failed: 0, errors: 0, skipped: 0, durationMs: 120, successDensity: 100 },
       },
       more: {
+        environment: { variables: [], unnamedReads: [] },
         dependencies: {
           manifests: [],
           packages: 0,

@@ -119,6 +119,7 @@
     "dependencies": "依赖",
     "docs": "文档",
     "documentation": "文档",
+    "environment": "环境变量",
     "footer": "开放的报告格式 · 任何工具都能读取同一份 report.json",
     "home": "Qualis 首页",
     "issues": "问题",

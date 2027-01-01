@@ -146,6 +146,28 @@
     },
     "value": "重复行 {density}"
   },
+  "environment": {
+    "added": {
+      "other": "新代码添加了 {count} 个"
+    },
+    "copy": "复制名称",
+    "count": {
+      "other": "{count} 个环境变量"
+    },
+    "default": "默认值",
+    "inCode": "代码中已有",
+    "makeSure": "请确保它们在部署环境中都已设置值。",
+    "new": "新",
+    "noDefault": "无",
+    "none": "没有环境变量",
+    "noneHelp": "代码没有按名称读取任何环境变量。",
+    "notSearched": "未查找环境变量",
+    "olderReport": "此报告由不查找环境变量的 Qualis 版本生成：请重新运行分析。",
+    "unnamed": "读取时未写明名称",
+    "unnamedHelp": "此处代码通过计算得到名称，或读取整个环境：请手动检查它需要哪些变量。",
+    "variable": "变量",
+    "where": "位置"
+  },
   "history": {
     "activity": "活动",
     "coverage": "覆盖率",

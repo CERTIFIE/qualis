@@ -160,6 +160,30 @@
     },
     "value": "Líneas duplicadas {density}"
   },
+  "environment": {
+    "added": {
+      "one": "{count} añadida por el código nuevo",
+      "other": "{count} añadidas por el código nuevo"
+    },
+    "copy": "Copiar los nombres",
+    "count": {
+      "one": "{count} variable de entorno",
+      "other": "{count} variables de entorno"
+    },
+    "default": "Valor predeterminado",
+    "inCode": "en el código",
+    "makeSure": "Asegúrate de que todas tengan un valor en el entorno de despliegue.",
+    "new": "Nueva",
+    "noDefault": "ninguno",
+    "none": "Ninguna variable de entorno",
+    "noneHelp": "El código no lee ninguna variable de entorno por su nombre.",
+    "notSearched": "Variables de entorno no buscadas",
+    "olderReport": "Este informe viene de una versión de Qualis que no las buscaba: repite el análisis.",
+    "unnamed": "Leídas sin escribir su nombre",
+    "unnamedHelp": "Aquí el código calcula el nombre o lee todo el entorno: comprueba a mano qué variables necesita.",
+    "variable": "Variable",
+    "where": "Dónde"
+  },
   "history": {
     "activity": "Actividad",
     "coverage": "Cobertura",

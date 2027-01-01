@@ -1,8 +1,15 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { REPORT_SCHEMA_VERSION, type ActiveRule, type PluginInfo, type Report } from "@qualis/schema";
+import {
+  REPORT_SCHEMA_VERSION,
+  type ActiveRule,
+  type EnvironmentReport,
+  type PluginInfo,
+  type Report,
+} from "@qualis/schema";
 import { AnalysisContext } from "./analysis/analysis-context.js";
 import type { AnalyzedFile } from "./analysis/issues-phase.js";
+import { EnvironmentPhase } from "./analysis/environment-phase.js";
 import { ExternalPhase } from "./analysis/external-phase.js";
 import type { ExternalIssues } from "./analysis/external-issues.js";
 import { InputsPhase } from "./analysis/inputs-phase.js";
@@ -27,6 +34,7 @@ type FileResults = {
   run: PluginRun;
   external: ExternalIssues;
   analyzed: AnalyzedFile[];
+  environment: EnvironmentReport;
 };
 
 /** What the phases after the files give the report. */
@@ -137,7 +145,10 @@ export class Analyzer {
   private async analyzeFiles(plugins: PluginHandle[], newCode: NewCode): Promise<FileResults> {
     const { ctx } = this;
     const pluginInfos = await AnalysisContext.timed(ctx, "plugins", () => SetupPhase.loadPlugins(ctx, plugins));
-    const run = await AnalysisContext.timed(ctx, "files", () => PluginsPhase.runPlugins(ctx, plugins));
+    const { run, environment } = await AnalysisContext.timed(ctx, "files", async () => ({
+      run: await PluginsPhase.runPlugins(ctx, plugins),
+      environment: await EnvironmentPhase.run(ctx, newCode),
+    }));
 
     ctx.progress({ type: "phase", name: "external issues" });
 
@@ -146,7 +157,7 @@ export class Analyzer {
 
     analyzed.sort((a, b) => Strings.compare(a.file.path, b.file.path));
 
-    return { pluginInfos, run, external, analyzed };
+    return { pluginInfos, run, external, analyzed, environment };
   }
 
   /** Duplication, coverage, tests, dependencies and measures. */
@@ -268,6 +279,7 @@ export class Analyzer {
       coverageReports: coverage.files.map(relative),
       ...(files.external.files.length > 0 && { externalIssueReports: files.external.files.map(ctx.reportName) }),
       ...(dependencies.check && { dependencies: dependencies.check.report }),
+      environment: files.environment,
       diagnostics: ctx.diagnostics,
     };
   }

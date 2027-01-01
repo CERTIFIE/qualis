@@ -156,6 +156,29 @@
     },
     "value": "Duplicated lines {density}"
   },
+  "environment": {
+    "added": {
+      "other": "{count} added by the new code"
+    },
+    "copy": "Copy the names",
+    "count": {
+      "one": "{count} environment variable",
+      "other": "{count} environment variables"
+    },
+    "default": "Default",
+    "inCode": "in the code",
+    "makeSure": "Make sure that they all have a value in the environment you deploy to.",
+    "new": "New",
+    "noDefault": "none",
+    "none": "No environment variables",
+    "noneHelp": "The code reads no environment variable by name.",
+    "notSearched": "Environment variables not searched",
+    "olderReport": "This report comes from a version of Qualis that did not look for them: run the analysis again.",
+    "unnamed": "Read without writing their name",
+    "unnamedHelp": "The code computes the name or reads the whole environment here: check by hand which variables it needs.",
+    "variable": "Variable",
+    "where": "Where"
+  },
   "history": {
     "activity": "Activity",
     "coverage": "Coverage",

@@ -1,7 +1,7 @@
 ---
 title: Ein Repository analysieren
 description: Richte ein Repository ein, führe qualis analyze aus und lies die Ergebnisse im Terminal und im Ordner .qualis.
-source: a2b7b87eda8ac90f
+source: 7e5c1e3ba17b8f46
 ---
 Diese Seite führt ein Repository von der ersten Analyse zu Ergebnissen, die du nutzen kannst. Alle Optionen stehen unter [Befehlszeile](cli.html).
 
@@ -69,6 +69,7 @@ Report: .qualis/history/20261105T204734603Z.json
 
 - Eine Bedingung des Gates zeigt **✓**, wenn sie erfüllt ist, **✗**, wenn nicht, und **–**, wenn es keine Daten gibt. Bedingungen für neuen Code haben auf dem Standard-Branch, wo nichts neu ist, oder ohne git keine Daten; siehe [Neuer Code](new-code.html).
 - Die Bewertungen reichen von A (am besten) bis E. [Bewertungen und technische Schuld](ratings.html) erklärt, wie sie berechnet werden.
+- Die letzte Liste nennt die [Umgebungsvariablen](environment-variables.html), die der Code liest, und welche der neue Code hinzufügt: Stelle vor dem Deployment sicher, dass alle einen Wert haben.
 - Der Exit-Code teilt Skripten das Ergebnis mit: `0` Gate bestanden, `1` nicht bestanden, `2` die Analyse konnte nicht laufen.
 
 ## Die Befunde ansehen

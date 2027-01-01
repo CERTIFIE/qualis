@@ -146,6 +146,41 @@ describe("the page of the dependencies", () => {
   });
 });
 
+describe("the page of the environment variables", () => {
+  const open = async (project: string, query?: Query) => {
+    const { default: Page, generateMetadata } = await import("../app/p/[project]/environment/page");
+
+    await show(await Page(props({ project }, query)));
+    expect(await generateMetadata(props({ project }, query))).toEqual({ title: `Environment · ${project}` });
+  };
+
+  it("lists the variables to set before a deploy, without a default first", async () => {
+    await open("web-shop");
+
+    expect(pageText()).toContain("2 environment variables · 1 added by the new code");
+    expect(pageText()).toContain("Make sure that they all have a value in the environment you deploy to.");
+    expect(rows()).toHaveLength(2);
+    expect(rows()[0]).toBe("SHOP_DATABASE_URLNewnonesrc/cart/total.ts:7.env.example:1");
+    expect(rows()[1]).toBe("PORTin the codeindex.ts:3");
+  });
+
+  it("links the files that have a page, and the reads without a name", async () => {
+    await open("web-shop");
+
+    expect(linkOf("src/cart/total.ts:7")).toBe("/p/web-shop/file?path=src%2Fcart%2Ftotal.ts&line=7");
+    expect(screen.queryByRole("link", { name: ".env.example:1" })).toBeNull();
+    expect(textOf(card("Read without writing their name"))).toContain("index.ts:9");
+  });
+
+  it("says when there is none, and when an older version did not look for them", async () => {
+    await open("docs-site");
+    expect(pageText()).toContain("No environment variables");
+
+    await open("dates");
+    expect(pageText()).toContain("Environment variables not searched");
+  });
+});
+
 describe("the documentation in the app", () => {
   it("says how to build it, then shows its pages", async () => {
     const folder = await mkdtemp(path.join(tmpdir(), "qualis-docs-"));

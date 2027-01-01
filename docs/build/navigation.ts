@@ -39,6 +39,7 @@ const GROUPS: ReadonlyArray<{ name: GroupName; icon: string; slugs: readonly str
       "coverage-and-tests",
       "external-issues",
       "dependencies",
+      "environment-variables",
       "duplications",
     ],
   },

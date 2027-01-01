@@ -1,9 +1,11 @@
 import type { Rating, Ratings, Report } from "@qualis/schema";
 import { ExitCodes } from "../exit-codes.js";
+import { EnvironmentSection } from "../report/environment-section.js";
 import { MeasureText } from "../report/measure-text.js";
 import { SafeText } from "../terminal/safe-text.js";
 import { Style } from "../terminal/style.js";
 import type { MemberResult } from "./member-result.js";
+import { SolutionEnvironment } from "./solution-environment.js";
 
 /** The summary of a solution: worst ratings, weighted coverage and one line per project. */
 export class SolutionSummary {
@@ -18,6 +20,7 @@ export class SolutionSummary {
       ...(reports.length > 0 ? [SolutionSummary.measures(reports)] : []),
       "",
       ...SolutionSummary.table(results),
+      ...EnvironmentSection.lines(SolutionEnvironment.of(results)),
       "",
     ].join("\n");
   }

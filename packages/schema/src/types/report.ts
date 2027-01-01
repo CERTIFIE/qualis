@@ -5,6 +5,7 @@ import type { AnalysisPhase } from "./analysis-phase.js";
 import type { DependencyReport } from "./dependency-report.js";
 import type { Diagnostic } from "./diagnostic.js";
 import type { DuplicationGroup } from "./duplication-group.js";
+import type { EnvironmentReport } from "./environment-report.js";
 import type { FileReport } from "./file-report.js";
 import type { Issue } from "./issue.js";
 import type { MissingData } from "./missing-data.js";
@@ -70,6 +71,7 @@ export interface Report {
    */
   externalIssueReports?: string[];
   dependencies?: DependencyReport;
+  environment?: EnvironmentReport;
   fingerprint?: ReportFingerprint;
   diagnostics: Diagnostic[];
 }

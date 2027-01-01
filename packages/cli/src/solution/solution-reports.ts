@@ -166,9 +166,9 @@ export class SolutionReports {
           return { path: folder, report: shown, error };
         }
 
-        const { project, analysis, qualityGate, measures } = report;
+        const { project, analysis, qualityGate, measures, environment } = report;
 
-        return { path: folder, report: shown, project, analysis, qualityGate, measures };
+        return { path: folder, report: shown, project, analysis, qualityGate, measures, environment };
       }),
     };
   }

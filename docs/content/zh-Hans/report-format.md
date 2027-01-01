@@ -1,9 +1,9 @@
 ---
 title: 报告格式
 description: report.json 的结构，以 JSON Schema 形式发布，让任何人都能构建查看器。
-source: 48b5ad6b84f774ac
+source: 31f422df05ff6476
 ---
-`report.json` 是分析器与显示其结果的工具之间的唯一接口。分析器将它写入项目的 `.qualis/` 文件夹，并在 `.qualis/history/` 中保存每次近期分析的副本。它由 [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）描述，并用 `schemaVersion` 标明版本（目前为 `1.0.0`）：次要版本可以添加字段，但绝不会移除或更改字段。`@qualis/schema` 导出 TypeScript 类型，`qualis validate` 可检查任何文件。
+`report.json` 是分析器与显示其结果的工具之间的唯一接口。分析器将它写入项目的 `.qualis/` 文件夹，并在 `.qualis/history/` 中保存每次近期分析的副本。它由 [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）描述，并用 `schemaVersion` 标明版本（目前为 `1.1.0`）：次要版本可以添加字段，但绝不会移除或更改字段。`@qualis/schema` 导出 TypeScript 类型，`qualis validate` 可检查任何文件。
 
 所有路径都相对于项目根目录，并使用正斜杠。行和列从 1 开始，列以 UTF-16 代码单元计，`endColumn` 不包含在内，与 SARIF 相同。
 
@@ -25,6 +25,7 @@ source: 48b5ad6b84f774ac
 | `tests` | 导入的测试套件，或 `null`。 |
 | `coverageReports` | 已读取的覆盖率报告。 |
 | `externalIssueReports` | 已读取的外部问题报告（如有）。 |
+| `environment` | 生产代码所需的[环境变量](environment-variables.html)：`variables`（`name`、`hasDefault`、`isNew` 以及各带 `path` 和 `line` 的 `references`）和 `unnamedReads`，即读取环境时未写明名称的位置。绝不包含值。旧版本的报告中没有此字段。 |
 | `diagnostics` | 分析的警告和错误（无法解析的文件、未知规则、未匹配的覆盖率路径……）。 |
 | `fingerprint` | 报告其余部分的 SHA-256（见下文）。旧版本的报告中没有。 |
 

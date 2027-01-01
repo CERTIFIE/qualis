@@ -129,6 +129,7 @@ export class ReportCache {
       debtMinutes: o.technicalDebtMinutes,
       hasNewCode: report.measures.newCode !== null,
       hasDependencies: Boolean(report.dependencies),
+      hasEnvironment: Boolean(report.environment),
       projectKey: report.project.key,
       projectName: report.project.name,
     };

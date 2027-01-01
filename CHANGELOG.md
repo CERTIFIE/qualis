@@ -9,6 +9,14 @@ tags and commits are not in this one.
 
 ## [Unreleased]
 
+### Added
+
+- The environment variables to set before a deploy: the summary of `qualis
+  analyze` and `qualis result`, and a new Environment tab in the web UI, list the
+  ones the production code reads, with the places that read them, whether the
+  code has a default and which ones the new code adds. The report has them in
+  `environment` (schema 1.1.0), by name only: a value never enters it.
+
 ## [2.0.0] - 2026-12-31
 
 ## [2.0.0-beta.1] - 2026-12-31

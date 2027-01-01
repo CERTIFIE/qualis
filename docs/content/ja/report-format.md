@@ -1,9 +1,9 @@
 ---
 title: レポート形式
 description: report.json の構造。誰でもビューアーを作れるように、JSON Schema として公開しています。
-source: 48b5ad6b84f774ac
+source: 31f422df05ff6476
 ---
-`report.json` は、アナライザーと、その結果を表示するツールとの間の唯一のインターフェイスです。アナライザーはこれをプロジェクトの `.qualis/` フォルダーに書き出し、最近の解析それぞれのコピーを `.qualis/history/` に保存します。構造は [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）で定義され、バージョンは `schemaVersion` で示されます（現在は `1.0.0`）。マイナーバージョンでフィールドが追加されることはありますが、削除や変更は行われません。TypeScript の型は `@qualis/schema` からエクスポートされ、`qualis validate` で任意のファイルを検査できます。
+`report.json` は、アナライザーと、その結果を表示するツールとの間の唯一のインターフェイスです。アナライザーはこれをプロジェクトの `.qualis/` フォルダーに書き出し、最近の解析それぞれのコピーを `.qualis/history/` に保存します。構造は [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）で定義され、バージョンは `schemaVersion` で示されます（現在は `1.1.0`）。マイナーバージョンでフィールドが追加されることはありますが、削除や変更は行われません。TypeScript の型は `@qualis/schema` からエクスポートされ、`qualis validate` で任意のファイルを検査できます。
 
 パスはすべてプロジェクトのルートからの相対で、スラッシュを使います。行と列は 1 から始まり、列は UTF-16 コード単位で数え、`endColumn` は範囲に含まれません。SARIF と同じです。
 
@@ -25,6 +25,7 @@ source: 48b5ad6b84f774ac
 | `tests` | 取り込んだテストスイート、または `null`。 |
 | `coverageReports` | 読み取ったカバレッジのレポート。 |
 | `externalIssueReports` | 読み取った外部の指摘のレポート（ある場合）。 |
+| `environment` | 本番コードに必要な[環境変数](environment-variables.html)：`variables`（`name`、`hasDefault`、`isNew`、および `path` と `line` を持つ `references`）と、名前を書かずに環境を読み取る箇所 `unnamedReads`。値は決して含みません。古いバージョンのレポートにはありません。 |
 | `diagnostics` | 解析の警告とエラー（構文解析できないファイル、不明なルール、一致しないカバレッジのパスなど）。 |
 | `fingerprint` | レポートの残りの部分の SHA-256（下記参照）。以前のバージョンのレポートにはありません。 |
 

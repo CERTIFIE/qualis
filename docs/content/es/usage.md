@@ -1,7 +1,7 @@
 ---
 title: Analizar un repositorio
 description: Prepara un repositorio, ejecuta qualis analyze y lee los resultados en la terminal y en la carpeta .qualis.
-source: a2b7b87eda8ac90f
+source: 7e5c1e3ba17b8f46
 ---
 Esta página lleva un repositorio desde su primer análisis hasta unos resultados que puedes usar. Todas las opciones están en [Línea de comandos](cli.html).
 
@@ -69,6 +69,7 @@ Report: .qualis/history/20261105T204734603Z.json
 
 - Una condición del gate muestra **✓** cuando se cumple, **✗** cuando no y **–** cuando no hay datos. Las condiciones sobre el código nuevo no tienen datos en la rama predeterminada, donde nada es nuevo, ni sin git; consulta [Código nuevo](new-code.html).
 - Las calificaciones van de la A (la mejor) a la E. [Calificaciones y deuda técnica](ratings.html) explica cómo se calculan.
+- La última lista es la de las [variables de entorno](environment-variables.html) que lee el código, con las que añade el código nuevo: asegúrate de que todas tengan un valor antes de desplegar.
 - El código de salida comunica el resultado a los scripts: `0` el gate se superó, `1` no se superó, `2` el análisis no pudo ejecutarse.
 
 ## Ver las incidencias

@@ -160,6 +160,30 @@
     },
     "value": "Righe duplicate {density}"
   },
+  "environment": {
+    "added": {
+      "one": "{count} aggiunta dal codice nuovo",
+      "other": "{count} aggiunte dal codice nuovo"
+    },
+    "copy": "Copia i nomi",
+    "count": {
+      "one": "{count} variabile d'ambiente",
+      "other": "{count} variabili d'ambiente"
+    },
+    "default": "Valore predefinito",
+    "inCode": "nel codice",
+    "makeSure": "Assicurati che nell'ambiente di rilascio siano tutte valorizzate.",
+    "new": "Nuova",
+    "noDefault": "nessuno",
+    "none": "Nessuna variabile d'ambiente",
+    "noneHelp": "Il codice non legge nessuna variabile d'ambiente per nome.",
+    "notSearched": "Variabili d'ambiente non cercate",
+    "olderReport": "Questo report viene da una versione di Qualis che non le cercava: ripeti l'analisi.",
+    "unnamed": "Lette senza scriverne il nome",
+    "unnamedHelp": "Qui il codice calcola il nome o legge l'intero ambiente: controlla a mano quali variabili servono.",
+    "variable": "Variabile",
+    "where": "Dove"
+  },
   "history": {
     "activity": "Attività",
     "coverage": "Copertura",
