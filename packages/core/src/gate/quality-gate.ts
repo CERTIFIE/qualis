@@ -14,13 +14,17 @@ import { GateConfigError } from "./gate-config-error.js";
 import type { GateContext } from "./gate-context.js";
 import { GateValues, type MetricValue } from "./gate-values.js";
 
+/** Why a condition has no data, whether it applies at all, and whether what is missing is the tests or their coverage. */
+type NoData = { reason: string; applicable: boolean; missingTests?: boolean };
+
 /** A quality gate: its name, its conditions and its policy for the conditions without data. */
 export type GateDefinition = { name: string; conditions: GateCondition[]; onNoData?: NoDataPolicy };
 
 /**
  * Evaluates the quality gate. A condition without data (e.g. coverage without reports, or new code that cannot be
  * determined) is reported as `no-data`, with the reason, and handled by its `onNoData` policy: `ignore` and `warn`
- * (default) do not fail the gate, `fail` does. A condition that does not apply (new code on the reference branch
+ * (default) do not fail the gate, `fail` does. The stricter default of CI leaves out missing test results and coverage:
+ * they fail the gate only when `fail` is asked for. A condition that does not apply (new code on the reference branch
  * itself, or new code disabled) is never failed.
  */
 export class QualityGate {
@@ -28,16 +32,12 @@ export class QualityGate {
   private static readonly DEPENDENCY_SECURITY_METRICS = new Set<GateMetric>(["securityRating", "vulnerabilities"]);
   private static readonly COVERAGE_METRICS = new Set<GateMetric>(["coverage", "lineCoverage", "branchCoverage"]);
 
-  private readonly defaultPolicy: NoDataPolicy;
-
   private constructor(
-    gate: GateDefinition,
+    private readonly gate: GateDefinition,
     private readonly overall: OverallMeasures,
     private readonly newCode: NewCodeMeasures | null,
     private readonly context: GateContext,
-  ) {
-    this.defaultPolicy = context.onNoData ?? gate.onNoData ?? "warn";
-  }
+  ) {}
 
   /** Checks that conditions are consistent (scope supported, rating thresholds on rating metrics). */
   static checkConditions(conditions: GateCondition[]): void {
@@ -90,9 +90,9 @@ export class QualityGate {
     const base = { metric: c.metric, scope, operator: c.operator, threshold: c.threshold, actual };
 
     if (actual === null) {
-      const { reason, applicable } = this.noDataReason(c, scope);
+      const { reason, applicable, missingTests } = this.noDataReason(c, scope);
 
-      return { ...base, ...QualityGate.withPolicy(applicable ? (c.onNoData ?? this.defaultPolicy) : "ignore"), reason };
+      return { ...base, ...QualityGate.withPolicy(applicable ? this.policy(c, missingTests) : "ignore"), reason };
     }
 
     const a = QualityGate.toNumber(actual);
@@ -109,12 +109,19 @@ export class QualityGate {
     ) {
       return {
         ...base,
-        ...QualityGate.withPolicy(c.onNoData ?? this.defaultPolicy),
+        ...QualityGate.withPolicy(this.policy(c)),
         reason: this.context.dependencies,
       };
     }
 
     return { ...base, status: failed ? "failed" : "passed" };
+  }
+
+  /** The policy of a condition without data: its own, the one asked for, the gate's, or the default. */
+  private policy(c: GateCondition, missingTests = false): NoDataPolicy {
+    const byDefault = missingTests ? "warn" : (this.context.onNoDataDefault ?? "warn");
+
+    return c.onNoData ?? this.context.onNoData ?? this.gate.onNoData ?? byDefault;
   }
 
   private valueOf(metric: GateMetric, scope: "overall" | "new"): MetricValue {
@@ -126,7 +133,7 @@ export class QualityGate {
   }
 
   /** Why a condition has no data, and whether it applies at all (a condition that does not apply is never failed). */
-  private noDataReason(c: GateCondition, scope: "overall" | "new"): { reason: string; applicable: boolean } {
+  private noDataReason(c: GateCondition, scope: "overall" | "new"): NoData {
     if (scope === "new" && !this.newCode) {
       const status = this.context.newCode;
 
@@ -138,7 +145,7 @@ export class QualityGate {
     if (QualityGate.COVERAGE_METRICS.has(c.metric)) {
       return this.overall.coverage
         ? { reason: "no new lines to cover", applicable: false }
-        : { reason: this.context.coverage ?? "no coverage report", applicable: true };
+        : { reason: this.context.coverage ?? "no coverage report", applicable: true, missingTests: true };
     }
 
     if (c.metric === "uncheckedDependencies") {
@@ -149,6 +156,7 @@ export class QualityGate {
       return {
         reason: this.overall.tests ? "no test was executed" : (this.context.tests ?? "no test report"),
         applicable: true,
+        missingTests: true,
       };
     }
 

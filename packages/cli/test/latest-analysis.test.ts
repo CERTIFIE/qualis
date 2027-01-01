@@ -84,6 +84,15 @@ describe("an analysis of what was already analysed", () => {
     expect(readdirSync(path.join(dir, ".qualis/history"))).toHaveLength(1);
   });
 
+  it("keeps the results of each output folder", async () => {
+    const dir = project();
+
+    await run(["analyze", "--output", "results"], dir);
+
+    expect((await run(["analyze", "--output", "results"], dir)).err).toMatch(REUSED);
+    expect((await run(["analyze"], dir)).err).not.toMatch(REUSED);
+  });
+
   it("says nothing more with --quiet", async () => {
     const dir = project();
 

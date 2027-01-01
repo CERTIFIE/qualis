@@ -31,8 +31,8 @@ source: a9e98195f069107d
 
 | `onNoData` | 效果 |
 |---|---|
-| `"warn"`（CI 之外的默认值） | 条件保持**没有数据**，不会使门禁失败；摘要和诊断信息会警告它未被评估。 |
-| `"fail"`（CI 中的默认值） | 条件**不通过**，门禁也随之不通过。在 CI 中，缺少报告意味着流水线有问题。 |
+| `"warn"`（CI 之外的默认值；缺少测试或覆盖率时，在任何环境中都是默认值） | 条件保持**没有数据**，不会使门禁失败；摘要和诊断信息会警告它未被评估。 |
+| `"fail"`（CI 中其他条件的默认值） | 条件**不通过**，门禁也随之不通过。 |
 | `"ignore"` | 条件保持**没有数据**，不发出警告。 |
 
 ```json title="qualis.config.json"
@@ -47,13 +47,13 @@ source: a9e98195f069107d
 }
 ```
 
-`qualis analyze --strict` 将 `"fail"` 应用于所有没有自己的 `onNoData` 的条件，而不更改配置。在 CI 中（设置了 `CI` 变量，如 GitHub Actions、GitLab 和大多数服务，或 Azure Pipelines、Jenkins、TeamCity、Buildkite），如果配置没有设置 `qualityGate.onNoData`，这就是默认行为：没有人会去读已通过的流水线的警告。`--no-strict` 可在那里保留 `"warn"`。
+`qualis analyze --strict` 将 `"fail"` 应用于所有没有自己的 `onNoData` 的条件，而不更改配置。在 CI 中（设置了 `CI` 变量，如 GitHub Actions、GitLab 和大多数服务，或 Azure Pipelines、Jenkins、TeamCity、Buildkite），如果配置没有设置 `qualityGate.onNoData`，这就是默认行为：没有人会去读已通过的流水线的警告。缺少测试结果和覆盖率是例外：即使在 CI 中也只会警告，因为项目可能没有测试。使用 `--strict` 或 `"onNoData": "fail"` 时，它们会使门禁不通过。`--no-strict` 可在那里保留 `"warn"`。
 
 `--quiet` 不会隐藏未度量的内容：它仍会在 stderr 上输出没有数据的条件、分析错误（未分析的文件）和安全警告。
 
 有些条件对某次分析不适用，也绝不会因缺少数据而不通过：参考分支本身上的新代码条件（没有新代码可评判）、关闭新代码检测时的新代码条件，以及更改没有新增任何代码行时的新代码覆盖率或重复条件。
 
-如果命令行中指定的覆盖率或测试报告（`--coverage`、`--tests`）没有匹配任何文件，分析会以退出代码 2 停止：流水线明确要求了该文件。而配置中的模式（`coverage.reports`、`tests.reports`）没有匹配任何文件时，只会得到没有数据，因为同一份配置也用于不运行测试的场合（开发者的计算机）：在默认值为 `"fail"` 的 CI 中，门禁会因此不通过。
+如果命令行中指定的覆盖率或测试报告（`--coverage`、`--tests`）没有匹配任何文件，分析会以退出代码 2 停止：流水线明确要求了该文件。而配置中的模式（`coverage.reports`、`tests.reports`）没有匹配任何文件时，只会得到没有数据，因为同一份配置也用于不运行测试的场合（开发者的计算机）：只有使用 `--strict` 或 `"onNoData": "fail"` 时，门禁才会因此不通过，在 CI 中也是如此。
 
 ## 自定义门禁
 

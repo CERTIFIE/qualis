@@ -31,8 +31,8 @@ Lo que hace una condición así lo fija `onNoData`, para todo el gate o por cond
 
 | `onNoData` | Efecto |
 |---|---|
-| `"warn"` (predeterminado fuera de la CI) | La condición queda **sin datos** y no hace fallar el gate; el resumen y los diagnósticos advierten de que no se evaluó. |
-| `"fail"` (predeterminado en la CI) | La condición **falla**, y con ella el gate. En la CI, un informe que falta es una canalización rota. |
+| `"warn"` (predeterminado fuera de la CI, y en todas partes si faltan las pruebas o la cobertura) | La condición queda **sin datos** y no hace fallar el gate; el resumen y los diagnósticos advierten de que no se evaluó. |
+| `"fail"` (predeterminado en la CI para las demás condiciones) | La condición **falla**, y con ella el gate. |
 | `"ignore"` | La condición queda **sin datos**, sin advertencia. |
 
 ```json title="qualis.config.json"
@@ -47,13 +47,13 @@ Lo que hace una condición así lo fija `onNoData`, para todo el gate o por cond
 }
 ```
 
-`qualis analyze --strict` aplica `"fail"` a toda condición sin su propio `onNoData`, sin cambiar la configuración. En la CI (la variable `CI` definida, como en GitHub Actions, GitLab y la mayoría de los servicios, o Azure Pipelines, Jenkins, TeamCity, Buildkite) es lo predeterminado cuando la configuración no define `qualityGate.onNoData`: nadie lee las advertencias de una canalización que se supera. `--no-strict` mantiene ahí `"warn"`.
+`qualis analyze --strict` aplica `"fail"` a toda condición sin su propio `onNoData`, sin cambiar la configuración. En la CI (la variable `CI` definida, como en GitHub Actions, GitLab y la mayoría de los servicios, o Azure Pipelines, Jenkins, TeamCity, Buildkite) es lo predeterminado cuando la configuración no define `qualityGate.onNoData`: nadie lee las advertencias de una canalización que se supera. La excepción son los resultados de las pruebas y la cobertura que faltan: también en la CI dan solo una advertencia, porque un proyecto puede no tener pruebas. Con `--strict` o `"onNoData": "fail"` hacen fallar el gate. `--no-strict` mantiene ahí `"warn"`.
 
 `--quiet` no oculta lo que no se midió: sigue mostrando en stderr las condiciones sin datos, los errores de análisis (archivos no analizados) y las advertencias de seguridad.
 
 Algunas condiciones no se aplican a un análisis y nunca fallan por falta de datos: las de código nuevo en la propia rama de referencia (no hay código nuevo que juzgar) o con la detección de código nuevo desactivada, y la cobertura o duplicación del código nuevo cuando el cambio no añade ninguna línea de código.
 
-Un informe de cobertura o de pruebas indicado en la línea de comandos (`--coverage`, `--tests`) que no coincide con ningún archivo detiene el análisis con código de salida 2: la canalización pidió ese archivo. En cambio, un patrón de la configuración (`coverage.reports`, `tests.reports`) que no coincide con ningún archivo da ausencia de datos, porque la misma configuración sirve también para ejecuciones sin pruebas (el equipo de un desarrollador): en la CI, donde `"fail"` es lo predeterminado, el gate falla por ello.
+Un informe de cobertura o de pruebas indicado en la línea de comandos (`--coverage`, `--tests`) que no coincide con ningún archivo detiene el análisis con código de salida 2: la canalización pidió ese archivo. En cambio, un patrón de la configuración (`coverage.reports`, `tests.reports`) que no coincide con ningún archivo da ausencia de datos, porque la misma configuración sirve también para ejecuciones sin pruebas (el equipo de un desarrollador): el gate falla por ello solo con `--strict` o `"onNoData": "fail"`, también en la CI.
 
 ## Gate propio
 

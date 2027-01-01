@@ -22,9 +22,11 @@
   "dependencies": {
     "@qualis/core": "workspace:*",
     "@qualis/plugin-api": "workspace:*",
+    "@qualis/plugin-brakeman": "workspace:*",
     "@qualis/plugin-csharp": "workspace:*",
     "@qualis/plugin-eslint": "workspace:*",
     "@qualis/plugin-roslyn": "workspace:*",
+    "@qualis/plugin-rubocop": "workspace:*",
     "@qualis/plugin-ruby": "workspace:*",
     "@qualis/plugin-typescript": "workspace:*",
     "@qualis/schema": "workspace:*"

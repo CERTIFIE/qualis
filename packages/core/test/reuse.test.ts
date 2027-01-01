@@ -117,6 +117,51 @@ describe("the inputs of an analysis", () => {
     expect(seen.size).toBe(5);
   });
 
+  it("include the code outside git, not the outputs of its tools", async () => {
+    const dir = folder({ "package.json": "{}", "src/a.js": "1" });
+    const before = (await read(dir)).sources;
+
+    write(dir, "coverage/index.html", "1");
+
+    expect((await read(dir)).sources).toBe(before);
+
+    write(dir, "src/build/b.js", "1");
+
+    expect((await read(dir)).sources).not.toBe(before);
+  });
+
+  it("include what is installed above a project, and the build log of a trusted one outside it", async () => {
+    const project = "<Project><PropertyGroup><ErrorLog>../../log.sarif</ErrorLog></PropertyGroup></Project>";
+    const dir = folder({ "packages/app/App.csproj": project });
+    const baseDir = path.join(dir, "packages/app");
+    const files = await ProjectFiles.in(dir);
+    const produced = async (trustProject: boolean) =>
+      (await AnalysisInputs.read(files, { baseDir, trustProject }, path.join(baseDir, ".qualis"), null)).produced;
+    const before = await produced(false);
+
+    write(dir, "log.sarif", "{}");
+
+    expect(await produced(false)).toBe(before);
+    expect(await produced(true)).not.toBe(before);
+
+    write(dir, "node_modules/.package-lock.json", "{}");
+
+    expect(await produced(false)).not.toBe(before);
+  });
+
+  it("include the plugins of the configuration, with their options", async () => {
+    const plugins = (options: object) =>
+      JSON.stringify({ plugins: [{ module: "@qualis/plugin-typescript", options }, { command: "my-plugin" }] });
+    const dir = folder({ "qualis.config.json": plugins({}) });
+    const { sources } = await read(dir);
+
+    expect((await read(dir)).sources).toBe(sources);
+
+    write(dir, "qualis.config.json", plugins({ a: 1 }));
+
+    expect((await read(dir)).sources).not.toBe(sources);
+  });
+
   it("are not known when a report changes during an analysis that runs no command", async () => {
     const dir = folder({ "lcov.info": "1" });
     const reports = { coverageReports: ["lcov.info"] };

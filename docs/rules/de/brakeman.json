@@ -1,0 +1,200 @@
+{
+  "brakeman:sql-injection": {
+    "source": "003616b8c74cafef",
+    "name": "Daten der Anfrage sollten nicht Teil des SQL werden",
+    "description": "Meldet Abfragen, deren SQL einen Wert enthält, der aus der Anfrage stammen kann, verfolgt durch die Anwendung.",
+    "rationale": "Ein Wert im Text einer Abfrage kann ändern, was sie tut: fremde Daten lesen, ändern oder löschen (CWE-89). Active Record maskiert getrennt übergebene Werte, wie in `where(name: value)` oder `where(\"name = ?\", value)`."
+  },
+  "brakeman:command-injection": {
+    "source": "f251dd2d489c3ad0",
+    "name": "Daten sollten nicht Teil eines Shell-Befehls werden",
+    "description": "Meldet Systembefehle mit einem Wert, den die Anwendung nicht kontrolliert.",
+    "rationale": "Eine Shell liest den ganzen Text, daher führt ein Wert mit `;` oder `$()` weitere Befehle auf dem Server aus (CWE-78). Werden das Programm und seine Argumente getrennt übergeben, liest sie keine Shell."
+  },
+  "brakeman:code-injection": {
+    "source": "edfcc335dcda149c",
+    "name": "Daten der Anfrage sollten nicht als Code ausgeführt werden",
+    "description": "Meldet `eval` und verwandte Methoden sowie ERB-Templates, die mit einem Wert gebaut werden, der aus der Anfrage stammen kann.",
+    "rationale": "Wer den ausgewerteten Text bestimmt, führt beliebigen Code auf dem Server aus (CWE-95)."
+  },
+  "brakeman:unsafe-reflection": {
+    "source": "bf11af2836e4376c",
+    "name": "Daten der Anfrage sollten nicht die Klasse oder die Methode bestimmen",
+    "description": "Meldet `constantize`, `send`, `method` und ähnliche Aufrufe, deren Name aus der Anfrage stammen kann.",
+    "rationale": "Eine Anfrage, die die Klasse oder die Methode nennt, kann Code erreichen, der nie öffentlich sein sollte (CWE-470). Eine Liste der erlaubten Namen belässt die Wahl bei der Anwendung."
+  },
+  "brakeman:unsafe-deserialization": {
+    "source": "d44a111b36442744",
+    "name": "Daten sollten nicht in beliebige Objekte geladen werden",
+    "description": "Meldet das Laden von Daten der Anfrage mit `Marshal`, YAML und CSV sowie mit `Marshal` serialisierte Cookies.",
+    "rationale": "Daten, die die Klassen ihrer Objekte nennen, können so gebaut sein, dass sie beim Laden Code ausführen (CWE-502). JSON liefert nur einfache Werte."
+  },
+  "brakeman:cross-site-scripting": {
+    "source": "d5b863144f6f780c",
+    "name": "Seiten sollten die angezeigten Daten maskieren",
+    "description": "Meldet Werte der Anfrage oder der Datenbank, die unmaskiert in eine Seite gelangen.",
+    "rationale": "Markup in einem unmaskierten Wert wird Teil der Seite, und seine Skripte handeln im Namen der Person, die sie ansieht (CWE-79). Rails maskiert, was `<%=` schreibt, sofern `raw` oder `html_safe` das nicht abschalten."
+  },
+  "brakeman:unsafe-link-address": {
+    "source": "ca49a86e1880a5c3",
+    "name": "Links sollten ihre Adresse nicht aus Daten übernehmen",
+    "description": "Meldet `link_to`, dessen Adresse aus der Anfrage oder aus einem Modell stammen kann.",
+    "rationale": "Eine Adresse, die mit `javascript:` beginnt, führt beim Folgen des Links ein Skript aus, und Maskieren verhindert das nicht (CWE-79). Prüfen, dass die Adresse mit `https://` beginnt."
+  },
+  "brakeman:json-escaping": {
+    "source": "4074e2ea432eb683",
+    "name": "JSON sollte die Zeichen von HTML maskieren",
+    "description": "Meldet Einstellungen, die das Maskieren von HTML-Zeichen in JSON abschalten.",
+    "rationale": "JSON in einer Seite mit `</script>` in einem Wert schließt das Skript der Seite und öffnet ein anderes (CWE-79). Rails maskiert diese Zeichen standardmäßig."
+  },
+  "brakeman:reverse-tabnabbing": {
+    "source": "d7bad2d83c89cfe4",
+    "name": "Links in einen neuen Tab sollten keinen Zugriff auf die Seite geben",
+    "description": "Meldet `link_to` mit `target: \"_blank\"` und ohne `rel: \"noopener noreferrer\"`.",
+    "rationale": "In alten Browsern kann die geöffnete Seite die Seite mit dem Link ersetzen, zum Beispiel durch eine gefälschte Anmeldung (CWE-1022). Aktuelle Browser wenden `noopener` von selbst an."
+  },
+  "brakeman:open-redirect": {
+    "source": "abacb9127cb9f1de",
+    "name": "Daten der Anfrage sollten nicht das Ziel einer Weiterleitung bestimmen",
+    "description": "Meldet `redirect_to`, dessen Adresse aus der Anfrage stammen kann.",
+    "rationale": "Ein Link zu einer vertrauenswürdigen Website, der zu einer anderen führt, hilft denen, die sie nachahmen (CWE-601). Auf einen Pfad der Anwendung oder eine Adresse aus einer bekannten Liste weiterleiten."
+  },
+  "brakeman:dynamic-render": {
+    "source": "89452c6d58bcff1c",
+    "name": "Daten der Anfrage sollten nicht das Template bestimmen",
+    "description": "Meldet `render`, dessen Template oder Datei aus der Anfrage stammen kann.",
+    "rationale": "Eine Anfrage, die das Template nennt, kann Dateien des Servers anzeigen oder eine davon ausführen (CWE-22)."
+  },
+  "brakeman:path-traversal": {
+    "source": "a0a86aef5ce7ecf7",
+    "name": "Daten der Anfrage sollten nicht die Dateien bestimmen",
+    "description": "Meldet Dateien, die mit einem Pfad gelesen, geschrieben oder gesendet werden, der aus der Anfrage stammen kann.",
+    "rationale": "Mit `../` oder einem absoluten Pfad im Wert erreicht die Anfrage jede Datei, die die Anwendung öffnen kann (CWE-22)."
+  },
+  "brakeman:mass-assignment": {
+    "source": "f6f95bc57dce6ad0",
+    "name": "Nur die erwarteten Attribute sollten zugewiesen werden",
+    "description": "Meldet Datensätze, die mit allen Parametern der Anfrage oder mit Attributen wie einer Rolle gefüllt werden.",
+    "rationale": "Eine Anfrage kann mehr Parameter enthalten als das Formular und ihrem Absender eine Rolle oder den Datensatz einer anderen Person geben (CWE-915). Die erlaubten Parameter einzeln nennen."
+  },
+  "brakeman:forged-requests": {
+    "source": "ac03eaebdd9c3450",
+    "name": "Controller sollten gefälschte Anfragen ablehnen",
+    "description": "Meldet Controller ohne `protect_from_forgery` und solche, die es oder die Authentifizierung für alle Aktionen bis auf wenige überspringen.",
+    "rationale": "Ohne das Token von Rails kann eine andere Website eine Anfrage im Namen der angemeldeten Person senden (CWE-352). Ein mit `except` übersprungener Filter ist auch für später hinzugefügte Aktionen abgeschaltet."
+  },
+  "brakeman:http-verb-confusion": {
+    "source": "81d9bfdf12a47b02",
+    "name": "HEAD-Anfragen sollten nicht mit anderen verwechselt werden",
+    "description": "Meldet `request.get?`, wenn es lesende von schreibenden Anfragen unterscheiden soll.",
+    "rationale": "Rails beantwortet eine `HEAD`-Anfrage wie ein `GET`, aber `request.get?` ist für sie falsch: Der Code für das Schreiben läuft, ohne den Schutz vor gefälschten Anfragen (CWE-352)."
+  },
+  "brakeman:session-manipulation": {
+    "source": "e50f5eed9bf9ddb4",
+    "name": "Daten der Anfrage sollten nicht den Schlüssel der Sitzung bestimmen",
+    "description": "Meldet `session[key]`, dessen Schlüssel aus der Anfrage stammen kann.",
+    "rationale": "Eine Anfrage, die den Schlüssel bestimmt, kann schreiben, worauf die Anwendung vertraut, etwa die angemeldete Person (CWE-20)."
+  },
+  "brakeman:ransack-search": {
+    "source": "74998e4981af7994",
+    "name": "Suchen sollten auf die erlaubten Attribute beschränkt sein",
+    "description": "Meldet die Verwendung von Ransack mit den Parametern der Anfrage auf Modellen, die die Suche nicht beschränken.",
+    "rationale": "Mit einer Suche nach jedem Attribut und jeder Assoziation lassen sich Buchstabe für Buchstabe Werte herausfinden, die keine Seite zeigt, etwa ein Token zum Zurücksetzen (CWE-200). `ransackable_attributes` und `ransackable_associations` definieren."
+  },
+  "brakeman:unscoped-find": {
+    "source": "ac0f74c722906a9c",
+    "name": "Datensätze sollten unter denen der angemeldeten Person gesucht werden",
+    "description": "Meldet `find` mit einem Parameter der Anfrage auf einem Modell, das zu einem anderen gehört.",
+    "rationale": "Mit der Nummer eines Datensatzes in der Adresse kann jeder die nächste ausprobieren (CWE-639). `current_user.orders.find(id)` findet nur die Datensätze der angemeldeten Person."
+  },
+  "brakeman:default-routes": {
+    "source": "f7f30390a04e4b81",
+    "name": "Routen sollten ihre Aktionen nennen",
+    "description": "Meldet Routen, die jede öffentliche Methode eines Controllers zu einer Aktion machen.",
+    "rationale": "Eine Methode, die nicht als Aktion geschrieben wurde, ist von außen erreichbar, auch mit einem `GET` (CWE-749)."
+  },
+  "brakeman:session-settings": {
+    "source": "f050c3e3c59537ea",
+    "name": "Das Sitzungs-Cookie sollte geschützt sein",
+    "description": "Meldet Sitzungs-Cookies, die Skripte lesen können oder die ohne HTTPS übertragen werden, und ein Sitzungsgeheimnis im Code.",
+    "rationale": "Wer das Cookie der Sitzung hat, ist diese Person, und wer das Geheimnis hat, kann eines schreiben (CWE-1004, CWE-614, CWE-798)."
+  },
+  "brakeman:basic-auth-password": {
+    "source": "8fc7e06d774cb708",
+    "name": "Das Passwort der Basic-Authentifizierung sollte nicht im Code stehen",
+    "description": "Meldet `http_basic_authenticate_with` mit dem Passwort im Code.",
+    "rationale": "Wer den Code liest, kennt das Passwort, das in der Historie des Repositorys bleibt (CWE-798)."
+  },
+  "brakeman:hardcoded-secret": {
+    "source": "18393d28fcc36659",
+    "name": "Geheimnisse sollten keine Konstanten im Code sein",
+    "description": "Meldet Konstanten mit einem Namen wie `PASSWORD` oder `SECRET` und einem festen Text.",
+    "rationale": "Wer den Code liest, kennt das Geheimnis, das in der Historie des Repositorys bleibt (CWE-798)."
+  },
+  "brakeman:detailed-exceptions": {
+    "source": "b256a09d2e61ad94",
+    "name": "Die Produktion sollte keine Fehlerdetails zeigen",
+    "description": "Meldet `consider_all_requests_local` in der Produktion und Controller, die ausführliche Ausnahmen zeigen.",
+    "rationale": "Die Fehlerseite der Entwicklung zeigt jedem den Code, die Parameter und die Einstellungen der Anwendung (CWE-209)."
+  },
+  "brakeman:force-ssl": {
+    "source": "4a8a2ca8d993a32a",
+    "name": "Die Produktion sollte HTTPS erzwingen",
+    "description": "Meldet eine Produktionsumgebung ohne `config.force_ssl = true`.",
+    "rationale": "Ohne diese Einstellung antwortet die Anwendung auch im Klartext, und Cookies können dort übertragen werden, wo andere sie lesen (CWE-319). Nicht nötig, wenn der Server vor der Anwendung dasselbe tut."
+  },
+  "brakeman:certificate-validation": {
+    "source": "ccf166d538a9d73f",
+    "name": "Verbindungen sollten das Zertifikat prüfen",
+    "description": "Meldet Verbindungen mit `OpenSSL::SSL::VERIFY_NONE`.",
+    "rationale": "Ohne die Prüfung kann jeder auf dem Weg anstelle des Servers antworten (CWE-295)."
+  },
+  "brakeman:weak-hash": {
+    "source": "78bee741f261bb23",
+    "name": "Die Verwendung schwacher Hash-Algorithmen sollte überprüft werden",
+    "description": "Meldet MD5 und SHA-1.",
+    "rationale": "Für diese Algorithmen lassen sich zwei Texte mit demselben Hash bauen, und Passwörter sind daraus schnell ermittelt (CWE-328). Nichts geht verloren, wo der Hash kein Schutz ist, etwa im Schlüssel eines Caches."
+  },
+  "brakeman:weak-rsa": {
+    "source": "403c258689193828",
+    "name": "RSA sollte einen langen Schlüssel und ein sicheres Padding haben",
+    "description": "Meldet RSA-Schlüssel unter 2048 Bit und Verschlüsselung ohne das OAEP-Padding.",
+    "rationale": "Ein kurzer Schlüssel lässt sich berechnen, und mit den älteren Paddings kann ein Angreifer die Nachricht wiederherstellen (CWE-326)."
+  },
+  "brakeman:regex-dos": {
+    "source": "a14a33127eedabcf",
+    "name": "Daten der Anfrage sollten nicht zu einem regulären Ausdruck werden",
+    "description": "Meldet reguläre Ausdrücke, die mit einem Wert gebaut werden, der aus der Anfrage stammen kann.",
+    "rationale": "Ein absichtlich langsamer Ausdruck beschäftigt den Server mit einem kurzen Text minutenlang (CWE-1333). `Regexp.escape` macht den Wert zu einfachem Text."
+  },
+  "brakeman:validation-regex": {
+    "source": "97f58a04ab5e5f0d",
+    "name": "Formatvalidierungen sollten den ganzen Text prüfen",
+    "description": "Meldet Validierungen, deren Ausdruck `^` und `$` verwendet oder keine Anker hat.",
+    "rationale": "In Ruby passen `^` und `$` an jeder Zeile, daher besteht ein mehrzeiliger Wert mit einer einzigen richtigen Zeile (CWE-777). `\\A` und `\\z` prüfen den ganzen Text."
+  },
+  "brakeman:symbol-dos": {
+    "source": "fc13dcd878244d3f",
+    "name": "Daten der Anfrage sollten nicht zu Symbolen werden",
+    "description": "Meldet Symbole, die aus einem Wert entstehen, der aus der Anfrage stammen kann.",
+    "rationale": "Vor Ruby 2.2 wurden Symbole nie freigegeben, und viele Anfragen konnten den Speicher füllen (CWE-400)."
+  },
+  "brakeman:divide-by-zero": {
+    "source": "1e720de12c4adc1b",
+    "name": "Zahlen sollten nicht durch null geteilt werden",
+    "description": "Meldet Divisionen ganzer Zahlen durch null.",
+    "rationale": "Die Division einer ganzen Zahl durch null löst `ZeroDivisionError` aus (CWE-369)."
+  },
+  "brakeman:known-vulnerability": {
+    "source": "235b17f943dff73b",
+    "name": "Rails, seine Gems und Ruby sollten keine bekannten Schwachstellen haben",
+    "description": "Meldet die Versionen von Ruby, von Rails und einigen seiner Gems mit einer veröffentlichten Schwachstelle, für die die Anwendung anfällig ist. Was eine Version betrifft, steht in der ersten Zeile von `config/application.rb`.",
+    "rationale": "Auch wie sich eine veröffentlichte Schwachstelle ausnutzen lässt, ist öffentlich (CWE-1395). Die Meldung nennt die Schwachstelle und die Version, die sie behebt. Brakeman kennt nur einige Gems: Die übrigen Abhängigkeiten brauchen ein eigenes Werkzeug."
+  },
+  "brakeman:unsupported-version": {
+    "source": "d56de93da8898c5e",
+    "name": "Rails und Ruby sollten Versionen sein, die noch Korrekturen erhalten",
+    "description": "Meldet Versionen von Rails und Ruby, deren Unterstützung beendet ist oder bald endet.",
+    "rationale": "Eine Schwachstelle, die nach dem Ende der Unterstützung gefunden wird, wird nicht behoben (CWE-1104)."
+  }
+}

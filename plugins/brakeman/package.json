@@ -1,0 +1,24 @@
+{
+  "name": "@qualis/plugin-brakeman",
+  "version": "0.1.1",
+  "description": "Qualis rule pack running Brakeman, the security scanner for Ruby on Rails.",
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@qualis/plugin-api": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

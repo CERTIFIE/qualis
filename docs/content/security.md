@@ -18,6 +18,8 @@ Five things in a repository are code that Qualis could run:
 
 The bundled plugins and any plugin installed next to the CLI need no trust to load, but a bundled plugin that would build the project (Roslyn) builds it only when the project is trusted. A plugin learns whether the project is trusted when it is created (`PluginFactoryContext.trustProject` in `@qualis/plugin-api`), and must not run the project's code otherwise.
 
+RuboCop and Brakeman, which the packs for Ruby run, only read the code of the project, and need no trust: they run out of it, without its `.rubocop.yml` and `config/brakeman.yml`, which can name code to load.
+
 You trust a project in one of three ways:
 
 - `qualis analyze --trust` (also `qualis rules --trust`);

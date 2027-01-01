@@ -5,6 +5,7 @@ import type { ResolvedConfig } from "../config/resolved-config.js";
 import { DotnetProjects } from "../dotnet-projects.js";
 import { FileDiscovery } from "../file-discovery.js";
 import { GitRepository } from "../git/git-repository.js";
+import { OutputFolders } from "../output-folders.js";
 import { PosixPaths } from "../posix-paths.js";
 import { ReportFiles } from "../analysis/report-files.js";
 import { FileDigest } from "./file-digest.js";
@@ -86,21 +87,26 @@ export class ProjectFiles {
   private async sourcesWithout(ignored: string[], respectGitignore: boolean): Promise<string> {
     const isIgnored = FileDiscovery.matcher(ignored);
     const versioned = this.isInGit ? await GitRepository.listFiles(this.root) : [];
-    const others =
-      this.isInGit && respectGitignore
-        ? []
-        : await fg("**/*", {
-            cwd: this.root,
-            dot: true,
-            onlyFiles: false,
-            markDirectories: true,
-            followSymbolicLinks: false,
-            suppressErrors: true,
-            ignore: ConfigDefaults.BUILT_IN_EXCLUDES,
-          });
+    const others = this.isInGit && respectGitignore ? [] : await this.onDisk();
     const files = [...versioned, ...others].filter((file) => !file.endsWith("/") && !isIgnored(file));
 
     return await FileDigest.ofFiles(this.root, files);
+  }
+
+  /** The files of the folders, less the build outputs and the reports: the analysis does not read those as sources. */
+  private async onDisk(): Promise<string[]> {
+    const outputs = await OutputFolders.of(this.root);
+    const found = await fg("**/*", {
+      cwd: this.root,
+      dot: true,
+      onlyFiles: false,
+      markDirectories: true,
+      followSymbolicLinks: false,
+      suppressErrors: true,
+      ignore: ConfigDefaults.BUILT_IN_EXCLUDES,
+    });
+
+    return found.filter((file) => !outputs.has(file));
   }
 
   private static reports(config: ResolvedConfig): string[] {

@@ -84,6 +84,8 @@ plugins/csharp         C# plugin (tree-sitter)
 plugins/ruby           Ruby, ERB and Ruby on Rails plugin (tree-sitter)
 plugins/eslint         ESLint + typescript-eslint rule pack
 plugins/roslyn         Roslyn rule pack (C# helper and its tests in dotnet/, npm wrapper in src/)
+plugins/rubocop        RuboCop rule pack: runs the installed RuboCop; scripts/read-cops.rb updates cops.json
+plugins/brakeman       Brakeman rule pack: runs the installed Brakeman, which is not part of Qualis
 docs                   Documentation site: pages in docs/content/, generator in docs/build/
 ```
 

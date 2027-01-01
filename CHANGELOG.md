@@ -37,6 +37,17 @@ tags and commits are not in this one.
   `db/schema.rb` are not analysed, specs count as test code, and the
   configuration, the migrations and the Rake tasks are not expected in the
   coverage reports.
+- RuboCop: `@qualis/plugin-rubocop`, installed and enabled by default, runs the
+  RuboCop of the machine with 349 rules on errors, security, Ruby on Rails and
+  performance. It never reads the `.rubocop.yml` of the analysed project, which
+  can load code. Without RuboCop a warning says so and the other rules run.
+- Brakeman: `@qualis/plugin-brakeman`, installed but not enabled, runs the
+  Brakeman of the machine, which follows the data of a request through a Ruby on
+  Rails application, with 33 rules. Brakeman is free for non-commercial use
+  only, and is not part of Qualis.
+- `runTool` in `@qualis/plugin-api`, for the plugins that run a program of the
+  machine: it finds it only in the folders of `PATH`, and runs it out of the
+  analysed project.
 
 ### Changed
 
@@ -45,6 +56,11 @@ tags and commits are not in this one.
   reports, the installed packages, nor Qualis and its plugins. It says so and
   shows that result again, with the same exit code and without running the
   tests. `--force` analyses anyway; in CI every run is a new analysis.
+- Sources in folders named `bin`, `build` and `coverage` are analysed: these
+  folders were always skipped. Qualis analyses one when git tracks files in it,
+  or when it is not beside the manifest of a project, and still skips build
+  outputs and coverage reports. A project with such sources gets their issues
+  and measures. To leave a folder out, add it to `exclude`.
 - With the Read theme, the card of a solution is a folder, and its projects are
   the sheets inside: they keep their place when one is chosen, and the label of
   the folder goes back to the whole solution. With more projects than sheets,
@@ -52,6 +68,10 @@ tags and commits are not in this one.
   be scrolled.
 - A browser that had chosen the Read theme now follows the mode chosen in the
   settings, which starts like the system: on a dark system it opens dark.
+- In CI, missing test results or coverage only warn when the configuration sets
+  no `qualityGate.onNoData`, as outside CI: a project may have no tests. Other
+  conditions without data still fail the gate there. `--strict` or
+  `"onNoData": "fail"` make missing tests and coverage fail it too.
 
 ## [2.0.0] - 2026-12-31
 

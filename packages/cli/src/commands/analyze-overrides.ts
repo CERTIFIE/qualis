@@ -50,7 +50,7 @@ export class AnalyzeOverrides {
 
   /**
    * In CI nobody reads the warnings of a passing run: conditions without data fail the gate there, unless the
-   * configuration sets qualityGate.onNoData or --no-strict is given.
+   * configuration sets qualityGate.onNoData or --no-strict is given. Missing tests and coverage only warn there too.
    */
   private static noData(values: AnalyzeValues): Overrides {
     if (values.strict && values["no-strict"]) {

@@ -2,7 +2,7 @@
 title: Add plugins
 description: The plugins that come with the qualis command, their options, and how to install and enable other plugins.
 ---
-Plugins teach Qualis a language, or add rules to one. The CLI comes with five of them, installed and enabled by default: if your code is TypeScript, JavaScript, C# or Ruby, there is nothing to do.
+Plugins teach Qualis a language, or add rules to one. The CLI comes with six of them, installed and enabled by default: if your code is TypeScript, JavaScript, C# or Ruby, there is nothing to do.
 
 ## Bundled plugins
 
@@ -13,6 +13,8 @@ Plugins teach Qualis a language, or add rules to one. The CLI comes with five of
 | `@qualis/plugin-ruby` | language | Ruby (`.rb .rake .gemspec .ru`) and ERB templates (`.erb`), with tree-sitter: no Ruby needed. Its Ruby on Rails rules run where the project uses Rails |
 | `@qualis/plugin-eslint` | rule pack | Adds the ESLint and typescript-eslint recommended rules to TypeScript and JavaScript |
 | `@qualis/plugin-roslyn` | rule pack | Adds the Microsoft .NET code analysis rules (CA) to C#; needs the .NET SDK 10 |
+| `@qualis/plugin-rubocop` | rule pack | Adds the RuboCop cops on errors, security, Ruby on Rails and performance to Ruby; needs [RuboCop](#the-tools-for-ruby) |
+| `@qualis/plugin-brakeman` | rule pack | Adds the security checks of Brakeman to Ruby on Rails applications; **not enabled by default**, needs [Brakeman](#the-tools-for-ruby) |
 
 A **language** plugin owns the files with its extensions and measures them; a **rule pack** adds the rules of an existing analyzer to the files of a language plugin. The rules of every plugin are in [Rules](rules/index.html). To write your own, follow [Write a plugin](plugins.html) and its tutorials.
 
@@ -57,6 +59,8 @@ It lists the rules of the configured plugins and whether each one is enabled. Th
 | `@qualis/plugin-ruby` | `rails`: `true` or `false` turns the Ruby on Rails rules on or off for every file. By default they run when a `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` or `*.gemspec` in the folder of the file, or in one above it, names `rails` or `railties`, and when the project has none of these files. |
 | `@qualis/plugin-eslint` | `typeChecked`: run the type-aware typescript-eslint rules (default: when `tsconfig.json` exists in the project root). `dependencyCheck`: `false` turns off the check for missing dependencies (see below). |
 | `@qualis/plugin-roslyn` | `solution` or `projects`: what to load (default: the `.slnx`/`.sln` in the root, otherwise every `.csproj`). `restore`: `false` skips the automatic `dotnet restore` of projects that were never restored (a restore stops after 10 minutes). `timeoutMinutes`: how long the whole analysis may take (default 30); the targets must be inside the analysed folder. |
+| `@qualis/plugin-rubocop` | `timeoutMinutes`: how long RuboCop may take (default 10). |
+| `@qualis/plugin-brakeman` | `confidence`: how sure Brakeman must be, `high`, `medium` (default) or `weak`. `timeoutMinutes`: how long it may take for each application (default 15). |
 
 ```json title="qualis.config.json"
 {
@@ -66,6 +70,30 @@ It lists the rules of the configured plugins and whether each one is enabled. Th
   ]
 }
 ```
+
+## The tools for Ruby
+
+The packs for Ruby run the tool installed on the machine, found in the folders of `PATH`:
+
+```bash
+gem install rubocop rubocop-rails rubocop-performance
+gem install brakeman
+```
+
+- **RuboCop** 1.72 or later. Without it, or without one of its extensions, a warning says so and the other rules run. The cops about the style of the code are left out. Those that find the same problem as a rule of `@qualis/plugin-ruby` start disabled; enabling one replaces that rule.
+- **Brakeman** follows the data of a request through the application, from the controller to the query or to the page. It is [free for non-commercial use](https://github.com/presidentbeef/brakeman) and is not part of Qualis: check that its license suits you, install it, and add the plugin to the list.
+
+```json title="qualis.config.json"
+{
+  "plugins": [
+    "@qualis/plugin-ruby",
+    "@qualis/plugin-rubocop",
+    { "module": "@qualis/plugin-brakeman", "options": { "confidence": "high" } }
+  ]
+}
+```
+
+Neither tool reads its configuration from the analysed project, because `.rubocop.yml` and `config/brakeman.yml` can name code to load: turn the rules on and off in `qualis.config.json`. The comments `# rubocop:disable` and the warnings accepted in `config/brakeman.ignore` count. To use the configuration of the project, run the tool yourself and [import its report](external-issues.html).
 
 ## Install the dependencies first
 

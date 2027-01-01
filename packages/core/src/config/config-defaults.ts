@@ -12,6 +12,7 @@ export class ConfigDefaults {
     "@qualis/plugin-ruby",
     "@qualis/plugin-eslint",
     "@qualis/plugin-roslyn",
+    "@qualis/plugin-rubocop",
   ];
 
   /**
@@ -27,16 +28,16 @@ export class ConfigDefaults {
     ],
   ];
 
-  /** Always excluded, in addition to `exclude` from the configuration. */
+  /**
+   * Always excluded, in addition to `exclude` from the configuration. Folders whose name sources have too are not here:
+   * see OutputFolders.
+   */
   static readonly BUILT_IN_EXCLUDES = [
     "**/node_modules/**",
     "**/.git/**",
     "**/.qualis/**",
     "**/dist/**",
-    "**/build/**",
     "**/out/**",
-    "**/coverage/**",
-    "**/bin/**",
     "**/obj/**",
     "**/*.min.js",
     "**/*.Designer.cs",

@@ -65,6 +65,9 @@ importers:
       '@qualis/plugin-api':
         specifier: workspace:*
         version: link:../packages/plugin-api
+      '@qualis/plugin-brakeman':
+        specifier: workspace:*
+        version: link:../plugins/brakeman
       '@qualis/plugin-csharp':
         specifier: workspace:*
         version: link:../plugins/csharp
@@ -74,6 +77,9 @@ importers:
       '@qualis/plugin-roslyn':
         specifier: workspace:*
         version: link:../plugins/roslyn
+      '@qualis/plugin-rubocop':
+        specifier: workspace:*
+        version: link:../plugins/rubocop
       '@qualis/plugin-ruby':
         specifier: workspace:*
         version: link:../plugins/ruby
@@ -125,6 +131,9 @@ importers:
       '@qualis/plugin-api':
         specifier: workspace:*
         version: link:../plugin-api
+      '@qualis/plugin-brakeman':
+        specifier: workspace:*
+        version: link:../../plugins/brakeman
       '@qualis/plugin-csharp':
         specifier: workspace:*
         version: link:../../plugins/csharp
@@ -134,6 +143,9 @@ importers:
       '@qualis/plugin-roslyn':
         specifier: workspace:*
         version: link:../../plugins/roslyn
+      '@qualis/plugin-rubocop':
+        specifier: workspace:*
+        version: link:../../plugins/rubocop
       '@qualis/plugin-ruby':
         specifier: workspace:*
         version: link:../../plugins/ruby
@@ -259,6 +271,12 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  plugins/brakeman:
+    dependencies:
+      '@qualis/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+
   plugins/csharp:
     dependencies:
       '@qualis/plugin-api':
@@ -309,6 +327,12 @@ importers:
       '@qualis/core':
         specifier: workspace:*
         version: link:../../packages/core
+
+  plugins/rubocop:
+    dependencies:
+      '@qualis/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
 
   plugins/ruby:
     dependencies:

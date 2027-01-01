@@ -39,17 +39,13 @@ export class InstalledCode {
     );
   }
 
-  /** The files of a folder of code, with the manifest and the programs (`bin/`) of its package. */
+  /** The files of a folder of code, with the programs (`bin/`), the manifest and the data (`*.json`) of its package. */
   private static async files(folder: string): Promise<string[]> {
     const root = InstalledCode.packageFolder(folder);
-    const folders = root === null ? [folder] : [folder, path.join(root, "bin")];
-    const found = await Promise.all(
-      folders.map((cwd) =>
-        fg("**/*", { cwd, absolute: true, dot: true, suppressErrors: true, ignore: ["**/node_modules/**"] }),
-      ),
-    );
+    const options = { absolute: true, dot: true, suppressErrors: true, ignore: ["**/node_modules/**"] };
+    const own = await fg("**/*", { ...options, cwd: folder });
 
-    return [...found.flat(), ...(root === null ? [] : [path.join(root, "package.json")])];
+    return root === null ? own : [...own, ...(await fg(["*.json", "bin/**"], { ...options, cwd: root }))];
   }
 
   private static packageFolder(folder: string): string | null {
