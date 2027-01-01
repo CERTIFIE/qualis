@@ -45,7 +45,8 @@ Options for analyze:
       --no-fail              Exit with 0 even when the quality gate fails
       --strict               Quality gate conditions without data fail the gate
                              (qualityGate.onNoData: "fail"). The default in CI
-                             (CI set) when the configuration sets no onNoData
+                             (CI set) when the configuration sets no onNoData,
+                             except for missing tests and coverage: they warn
       --no-strict            Conditions without data only warn, also in CI
       --strict-plugins       Validate in-process plugin results against the schema
   -q, --quiet                Print only errors, security warnings, files not

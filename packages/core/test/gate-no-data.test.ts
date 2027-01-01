@@ -135,6 +135,18 @@ describe("quality gate without data", () => {
     expect(strict.status).toBe("failed");
   });
 
+  it("applies the default of CI to the other conditions, not to missing tests and coverage", () => {
+    const tests = { metric: "testFailures" as const, operator: "gt" as const, threshold: 0 };
+    const policies = (onNoData?: "fail") =>
+      evaluateGate({ name: "g", conditions: [...conditions, tests], ...(onNoData && { onNoData }) }, overall, null, {
+        onNoDataDefault: "fail",
+        newCode: { status: "unavailable", message: "the clone is shallow" },
+      }).conditions.map((c) => c.onNoData);
+
+    expect(policies()).toEqual(["warn", "fail", "warn"]);
+    expect(policies("fail")).toEqual(["fail", "fail", "fail"]);
+  });
+
   it("never fails conditions that do not apply: new code on the reference branch, or disabled", () => {
     for (const status of ["reference-branch", "disabled"] as const) {
       const result = evaluateGate({ name: "g", conditions: [conditions[1]], onNoData: "fail" }, overall, null, {

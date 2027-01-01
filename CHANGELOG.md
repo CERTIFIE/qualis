@@ -58,6 +58,10 @@ tags and commits are not in this one.
   be scrolled.
 - A browser that had chosen the Read theme now follows the mode chosen in the
   settings, which starts like the system: on a dark system it opens dark.
+- In CI, missing test results or coverage only warn when the configuration sets
+  no `qualityGate.onNoData`, as outside CI: a project may have no tests. Other
+  conditions without data still fail the gate there. `--strict` or
+  `"onNoData": "fail"` make missing tests and coverage fail it too.
 
 ## [2.0.0] - 2026-12-31
 

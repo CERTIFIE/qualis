@@ -31,8 +31,8 @@ Che cosa fa una condizione del genere lo stabilisce `onNoData`, per l'intero gat
 
 | `onNoData` | Effetto |
 |---|---|
-| `"warn"` (predefinito fuori dalla CI) | La condizione resta **senza dati** e non fa fallire il gate; il riepilogo e la diagnostica avvisano che non è stata valutata. |
-| `"fail"` (predefinito nella CI) | La condizione **non è superata**, e con essa il gate. Nella CI un report mancante è una pipeline rotta. |
+| `"warn"` (predefinito fuori dalla CI, e ovunque per test e copertura mancanti) | La condizione resta **senza dati** e non fa fallire il gate; il riepilogo e la diagnostica avvisano che non è stata valutata. |
+| `"fail"` (predefinito nella CI per le altre condizioni) | La condizione **non è superata**, e con essa il gate. |
 | `"ignore"` | La condizione resta **senza dati**, senza avviso. |
 
 ```json title="qualis.config.json"
@@ -47,13 +47,13 @@ Che cosa fa una condizione del genere lo stabilisce `onNoData`, per l'intero gat
 }
 ```
 
-`qualis analyze --strict` applica `"fail"` a ogni condizione priva di un proprio `onNoData`, senza cambiare la configurazione. Nella CI (la variabile `CI` impostata, come su GitHub Actions, GitLab e la maggior parte dei servizi, oppure Azure Pipelines, Jenkins, TeamCity, Buildkite) è il comportamento predefinito quando la configurazione non imposta `qualityGate.onNoData`: nessuno legge gli avvisi di una pipeline superata. `--no-strict` vi mantiene `"warn"`.
+`qualis analyze --strict` applica `"fail"` a ogni condizione priva di un proprio `onNoData`, senza cambiare la configurazione. Nella CI (la variabile `CI` impostata, come su GitHub Actions, GitLab e la maggior parte dei servizi, oppure Azure Pipelines, Jenkins, TeamCity, Buildkite) è il comportamento predefinito quando la configurazione non imposta `qualityGate.onNoData`: nessuno legge gli avvisi di una pipeline superata. Fanno eccezione i risultati dei test e la copertura mancanti: anche nella CI danno solo un avviso, perché un progetto può non avere test. Con `--strict` o `"onNoData": "fail"` fanno fallire il gate. `--no-strict` vi mantiene `"warn"`.
 
 `--quiet` non nasconde ciò che non è stato misurato: stampa comunque le condizioni senza dati, gli errori di analisi (file non analizzati) e gli avvisi di sicurezza su stderr.
 
 Alcune condizioni non si applicano a un'analisi, e non falliscono mai per mancanza di dati: le condizioni sul codice nuovo sul ramo di riferimento stesso (non c'è codice nuovo da giudicare) o con il rilevamento del codice nuovo disattivato, e copertura o duplicazione del codice nuovo quando la modifica non aggiunge linee di codice.
 
-Un report di copertura o di test indicato sulla riga di comando (`--coverage`, `--tests`) che non corrisponde ad alcun file ferma l'analisi con codice di uscita 2: la pipeline ha chiesto proprio quel file. Un modello della configurazione (`coverage.reports`, `tests.reports`) che non corrisponde ad alcun file dà invece assenza di dati, perché la stessa configurazione serve anche le esecuzioni senza test (il computer di uno sviluppatore): nella CI, dove `"fail"` è il valore predefinito, il gate non è superato.
+Un report di copertura o di test indicato sulla riga di comando (`--coverage`, `--tests`) che non corrisponde ad alcun file ferma l'analisi con codice di uscita 2: la pipeline ha chiesto proprio quel file. Un modello della configurazione (`coverage.reports`, `tests.reports`) che non corrisponde ad alcun file dà invece assenza di dati, perché la stessa configurazione serve anche le esecuzioni senza test (il computer di uno sviluppatore): il gate non è superato solo con `--strict` o `"onNoData": "fail"`, anche nella CI.
 
 ## Gate personalizzato
 

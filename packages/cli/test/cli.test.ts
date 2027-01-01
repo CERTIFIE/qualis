@@ -275,19 +275,24 @@ describe("output folder of an untrusted project", () => {
 });
 
 describe("quality gate in CI", () => {
-  it("fails on conditions without data when CI is set, unless the configuration or --no-strict says otherwise", async () => {
+  it("only warns when tests or coverage are missing, and fails on other conditions without data", async () => {
     const project = mkdtempSync(path.join(tmpdir(), "qualis-ci-"));
     const saved = process.env["CI"];
 
     try {
       writeFileSync(path.join(project, "a.ts"), "export const a = 1;\n");
-      // A test condition without a test report: no data.
-      const gate = { conditions: [{ metric: "testFailures", operator: "gt", threshold: 0 }] };
-
-      writeFileSync(
-        path.join(project, "qualis.config.json"),
-        JSON.stringify({ newCode: { reference: null }, dependencies: { enabled: false }, qualityGate: gate }),
-      );
+      // No reports, and no git to know the new code: no data.
+      const tests = [
+        { metric: "testFailures", operator: "gt", threshold: 0 },
+        { metric: "coverage", operator: "lt", threshold: 80 },
+      ];
+      const newBugs = { metric: "bugs", scope: "new", operator: "gt", threshold: 0 };
+      const configure = (qualityGate: object) => {
+        writeFileSync(
+          path.join(project, "qualis.config.json"),
+          JSON.stringify({ dependencies: { enabled: false }, qualityGate }),
+        );
+      };
 
       const errors: string[] = [];
 
@@ -296,21 +301,25 @@ describe("quality gate in CI", () => {
       process.env["CI"] = "true";
       expect(isCI({ CI: "true" })).toBe(true);
       expect(isCI({ CI: "false" })).toBe(false);
-      expect(await main(["analyze", project, "-q"])).toBe(EXIT.gateFailed);
-      // -q still says why.
-      expect(errors.join("")).toContain("testFailures (overall) fails the gate: no test report");
-      expect(await main(["analyze", project, "-q", "--no-strict"])).toBe(EXIT.ok);
 
-      writeFileSync(
-        path.join(project, "qualis.config.json"),
-        JSON.stringify({
-          newCode: { reference: null },
-          dependencies: { enabled: false },
-          qualityGate: { ...gate, onNoData: "warn" },
-        }),
-      );
-
+      configure({ conditions: tests });
       expect(await main(["analyze", project, "-q"])).toBe(EXIT.ok);
+      // -q still says what was not checked.
+      expect(errors.join("")).toContain("testFailures (overall) not evaluated: no test report");
+      expect(errors.join("")).toContain("coverage (overall) not evaluated: no coverage report");
+      expect(await main(["analyze", project, "-q", "--strict"])).toBe(EXIT.gateFailed);
+      configure({ conditions: tests, onNoData: "fail" });
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.gateFailed);
+
+      configure({ conditions: [...tests, newBugs] });
+      errors.length = 0;
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.gateFailed);
+      expect(errors.join("")).toContain("bugs (new code) fails the gate: the project is not in a git work tree");
+      expect(errors.join("")).toContain("testFailures (overall) not evaluated");
+      expect(await main(["analyze", project, "-q", "--no-strict"])).toBe(EXIT.ok);
+      configure({ conditions: [...tests, newBugs], onNoData: "warn" });
+      expect(await main(["analyze", project, "-q"])).toBe(EXIT.ok);
+      configure({ conditions: [...tests, newBugs] });
       delete process.env["CI"];
       expect(await main(["analyze", project, "-q"])).toBe(EXIT.ok);
     } finally {
