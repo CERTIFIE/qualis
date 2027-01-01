@@ -101,6 +101,39 @@ describe("a file whose source is nowhere", () => {
   });
 });
 
+describe("a file with issues that is not analysed code", () => {
+  it("shows its issues, and never what it holds", async () => {
+    const { Workspace } = await import("../lib/workspace");
+    const loaded = await Workspace.store().report("commas");
+    const [first] = loaded?.report.issues ?? [];
+
+    if (!loaded || !first) {
+      throw new Error("the demo has no issues");
+    }
+
+    const secret = { ...first, id: "secret", path: ".env", message: "A file that holds secrets" };
+    const report = vi
+      .spyOn(Workspace.store(), "report")
+      .mockResolvedValue({ ...loaded, report: { ...loaded.report, issues: [secret] } });
+    const read = vi.spyOn((await import("../lib/projects/source-reader")).SourceReader, "read");
+    const { default: FilePage } = await import("../app/p/[project]/file/page");
+    const open = (query: Record<string, string>) => FilePage(props({ project: "commas" }, query));
+
+    await show(open({ path: ".env" }));
+    expect(pageText()).toContain(".env is not part of the analysed code");
+    expect(pageText()).toContain("A file that holds secrets");
+    expect(pageText()).not.toContain("Lines of code");
+
+    await show(open({ path: ".env", issue: "secret", from: "issues" }));
+    expect(screen.getByRole("complementary", { name: "Issue details" })).toBeTruthy();
+    expect(read).not.toHaveBeenCalled();
+
+    await expect(open({ path: "other.env" })).rejects.toThrow("NOT FOUND");
+    report.mockRestore();
+    read.mockRestore();
+  });
+});
+
 describe("the texts for screen readers", () => {
   it("round the percentages as the screen does", async () => {
     const { default: Overview } = await import("../app/p/[project]/page");

@@ -70,6 +70,8 @@ describe("qualis rules", () => {
 
     const { code, out, err } = await run(["rules", dir]);
 
+    expect(out).toContain("sensitive-data:private-key");
+
     expect(err).toBe("");
     expect(code).toBe(EXIT.ok);
     expect(out).toMatch(/^\n.+ \(typescript [\d.]+, \d+ rules\)\n/);

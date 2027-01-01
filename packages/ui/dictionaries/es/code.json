@@ -189,6 +189,7 @@
     "missing": "<code>{path}</code> ya no está en la carpeta del proyecto y el informe no incluye el código fuente. Las incidencias y la cobertura se listan por línea abajo.",
     "noFolder": "Este proyecto no tiene una carpeta de la que leer el archivo y el informe no incluye el código fuente. Analízalo con <code>--include-sources</code> para ver aquí el código.",
     "noIssues": "Este archivo no tiene incidencias.",
+    "notAnalysed": "<code>{path}</code> no forma parte del código analizado: el informe solo conoce sus incidencias, y el contenido no se muestra porque puede tener secretos.",
     "notCovered": "No cubierta",
     "partial": "Parcial",
     "partialLines": {

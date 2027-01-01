@@ -1,5 +1,11 @@
 import path from "node:path";
-import { ConfigResolver, SolutionIndexFile, type SolutionMember } from "@qualis/core";
+import {
+  ConfigResolver,
+  SolutionIndexFile,
+  UncoveredFiles,
+  type ResolvedConfig,
+  type SolutionMember,
+} from "@qualis/core";
 import { AnalysisRun } from "../analysis-run.js";
 import { IssueLines } from "../report/issue-lines.js";
 import { Notices } from "../report/notices.js";
@@ -36,7 +42,14 @@ export class SolutionRun {
       results.push(await this.member(member));
     }
 
-    const index = await this.writeIndex(results);
+    const config = this.rootConfig();
+    const index = await this.writeIndex(results, config);
+    const uncovered = await UncoveredFiles.sensitiveData(
+      config,
+      plan.members.map((m) => m.path),
+    );
+
+    process.stderr.write(Notices.uncovered(uncovered));
 
     if (!this.options.quiet) {
       process.stdout.write(SolutionSummary.text(plan.name, results));
@@ -44,6 +57,12 @@ export class SolutionRun {
     }
 
     return SolutionSummary.exitCode(results, noFail);
+  }
+
+  private rootConfig(): ResolvedConfig {
+    const { parent } = this.options;
+
+    return ConfigResolver.load(parent.dir, parent.file ?? undefined, { parent: null });
   }
 
   private title(): string {
@@ -83,9 +102,8 @@ export class SolutionRun {
   }
 
   /** Writes `<output>/solution.json` in the root; returns its path. */
-  private async writeIndex(results: readonly MemberResult[]): Promise<string> {
+  private async writeIndex(results: readonly MemberResult[], config: ResolvedConfig): Promise<string> {
     const { plan, parent, output, analyzeOptions } = this.options;
-    const config = ConfigResolver.load(parent.dir, parent.file ?? undefined, { parent: null });
     const folder = path.resolve(parent.dir, output ?? config.output.dir);
 
     return await SolutionIndexFile.write(

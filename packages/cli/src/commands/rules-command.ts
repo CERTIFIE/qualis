@@ -1,6 +1,13 @@
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { ConfigResolver, PluginLoader, RuleResolver, type ResolvedConfig, type RuleResolution } from "@qualis/core";
+import {
+  ConfigResolver,
+  PluginLoader,
+  RuleResolver,
+  SensitiveRules,
+  type ResolvedConfig,
+  type RuleResolution,
+} from "@qualis/core";
 import type { PluginManifest, RuleDefinition } from "@qualis/schema";
 import { CliManifest } from "../cli-manifest.js";
 import { ExitCodes } from "../exit-codes.js";
@@ -66,7 +73,7 @@ export class RulesCommand {
       await plugin.dispose();
     }
 
-    return manifests;
+    return [...manifests, SensitiveRules.MANIFEST];
   }
 
   private static json(manifests: readonly PluginManifest[], active: ActiveRules): string {

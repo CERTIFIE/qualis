@@ -1,0 +1,71 @@
+{
+  "sensitive-data:private-key": {
+    "source": "9a4acc9f43e70b76",
+    "name": "Las claves privadas no deberían estar en el repositorio",
+    "description": "Informa de las claves privadas en forma de texto: PEM (RSA, EC, PKCS#8, OpenSSH), PGP y PuTTY.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Una cabecera sin clave, como en el código que lee o escribe una, se ignora."
+  },
+  "sensitive-data:api-token": {
+    "source": "c7263bc277316495",
+    "name": "Las claves de API y los tokens no deberían estar en el repositorio",
+    "description": "Informa de las claves y los tokens cuyo formato dice qué servicio los emitió: AWS, GitHub, GitLab, Slack, Stripe (live), Google, OpenAI, Anthropic, Hugging Face, npm, PyPI, SendGrid, Shopify, DigitalOcean, Databricks, Telegram, Azure Storage y age.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Los valores que dicen ser un ejemplo, o formados por pocos caracteres repetidos, se ignoran."
+  },
+  "sensitive-data:written-credential": {
+    "source": "07bf030d533cd306",
+    "name": "Las contraseñas no deberían escribirse en archivos versionados",
+    "description": "Informa de los valores dados a un nombre que termina en password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey o clientSecret en archivos de configuración y en el código de lenguajes que ningún plugin analiza, de las contraseñas de las cadenas de conexión y de las direcciones que contienen un usuario y una contraseña.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Se ignoran las referencias a un valor guardado en otro lugar (`${PASSWORD}`, `{{ password }}`, `vault:…`), los ejemplos (`changeme`, `<password>`), las palabras sueltas fuera de los archivos `.env`, las contraseñas predeterminadas de `localhost` y los archivos de plantilla (`.env.example`)."
+  },
+  "sensitive-data:secret-file": {
+    "source": "4eb121b876b8ad90",
+    "name": "Los archivos que contienen secretos deberían ser ignorados por git",
+    "description": "Informa de los archivos que contienen secretos por su naturaleza: `.env` y `.env.local` con valores, almacenes de claves (`.p12`, `.pfx`, `.jks`, `.keystore`), bases de datos de contraseñas (`.kdbx`), estados de Terraform (`.tfstate`), `.netrc`, `.pgpass`, `.git-credentials` y `.htpasswd`.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Los archivos de plantilla (`.env.example`, `.env.sample`) y el `debug.keystore` de Android se ignoran."
+  },
+  "sensitive-data:certificate": {
+    "source": "098aaf7833ceeec5",
+    "name": "Los certificados del repositorio deberían revisarse",
+    "description": "Informa de los certificados X.509, en forma PEM o en archivos `.crt`, `.cer`, `.der` y `.p7b`.",
+    "rationale": "Un certificado es público, a diferencia de su clave privada, pero en un repositorio revela nombres de servidores internos y de personas, caduca sin avisar y a menudo está junto a su clave. Comprueba que la clave no esté en el repositorio y que el certificado tenga un motivo para estar ahí."
+  },
+  "sensitive-data:personal-identifier": {
+    "source": "eefd7e6a8e1a299d",
+    "name": "Los códigos fiscales, cuentas bancarias y tarjetas no deberían estar en el repositorio",
+    "description": "Informa de los códigos fiscales italianos (codice fiscale), los IBAN, los números de tarjetas de pago y los números de la seguridad social de Estados Unidos. Los caracteres de control se verifican cuando el formato los tiene.",
+    "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
+    "exceptions": "Los números que bancos y redes de tarjetas usan como ejemplo se ignoran."
+  },
+  "sensitive-data:personal-record": {
+    "source": "a93875da698e7201",
+    "name": "Los nombres y direcciones de personas no deberían estar en el repositorio",
+    "description": "Informa de los registros que dan un nombre o una dirección postal con al menos otro campo de la misma persona (apellido, fecha de nacimiento, correo, teléfono, código fiscal): objetos, elementos, filas de un archivo CSV e instrucciones SQL `INSERT`. Los campos se reconocen por su nombre en inglés, italiano, alemán, francés y español. Las direcciones italianas con código postal también se encuentran en texto libre.",
+    "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
+    "exceptions": "Un nombre en texto libre no se reconoce. Los archivos de traducción y los nombres de los ejemplos (John Doe, Mario Rossi) se ignoran."
+  },
+  "sensitive-data:contact-data": {
+    "source": "93602f75f4911d84",
+    "name": "Los correos y teléfonos de personas no deberían estar en el repositorio",
+    "description": "Informa de las direcciones de correo de personas y, en una línea que habla de teléfonos, de los números de teléfono internacionales.",
+    "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
+    "exceptions": "Se ignoran las direcciones de una función (info@, support@), los dominios de ejemplo, los lockfiles, las líneas que citan a un autor y los archivos donde un proyecto indica sus contactos (README, LICENSE, `package.json`…)."
+  },
+  "sensitive-data:secret-in-history": {
+    "source": "1d53c0412e2d00b8",
+    "name": "Los secretos quitados de los archivos deberían revocarse",
+    "description": "Informa de las claves privadas, los tokens, las contraseñas y los archivos de secretos que están en los commits anteriores a la revisión analizada, cuando los archivos ya no los contienen. Cada valor se informa una sola vez, en la última versión de un archivo que lo tenía. Las reglas sobre los archivos deciden qué se busca: una que esté desactivada, o que excluya una ruta, tampoco se aplica al historial.",
+    "rationale": "Quien puede leer el repositorio, o una copia, puede usar lo que contiene, y quitar el archivo no lo quita del historial de git: un secreto que llegó a un commit debe revocarse y sustituirse.",
+    "exceptions": "Un secreto revocado es inofensivo: acéptalo indicando la ruta de su archivo en el `exclude` de esta regla."
+  },
+  "sensitive-data:personal-data-in-history": {
+    "source": "89bc727ad2e47a0e",
+    "name": "Los datos personales deberían eliminarse del historial de git",
+    "description": "Informa de los archivos que tenían datos personales en los commits anteriores a la revisión analizada y ya no los tienen. Cada archivo se informa una sola vez, en su última versión que tenía los datos.",
+    "rationale": "Un repositorio se copia a cada desarrollador, pipeline y proveedor, y conserva todas las versiones: los datos personales que contiene no se pueden limitar a quien los necesita, corregir ni borrar, como pide el RGPD (artículos 5, 17 y 25). Usa datos inventados en los ejemplos y las pruebas, y guarda los datos reales en los sistemas que los protegen.",
+    "exceptions": "Solo reescribir el historial borra los datos. Cuando no son de personas reales, acéptalos indicando la ruta del archivo en el `exclude` de esta regla."
+  }
+}

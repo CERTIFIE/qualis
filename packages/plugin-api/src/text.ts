@@ -34,6 +34,11 @@ export class LineIndex {
     return last === this.text.length ? this.starts.length - 1 : this.starts.length;
   }
 
+  /** Offset of the first character of a 1-based line; the length of the text for a line past the end. */
+  startOf(line: number): number {
+    return this.starts[line - 1] ?? this.text.length;
+  }
+
   /** 1-based line of an offset. */
   lineOf(offset: number): number {
     let lo = 0;

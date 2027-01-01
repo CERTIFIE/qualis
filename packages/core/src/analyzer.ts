@@ -10,6 +10,7 @@ import { IssuesPhase } from "./analysis/issues-phase.js";
 import { MeasuresPhase } from "./analysis/measures-phase.js";
 import { PluginsPhase, type PluginRun } from "./analysis/plugins-phase.js";
 import type { RunContext } from "./analysis/run-context.js";
+import { SensitivePhase, type SensitiveIssues } from "./analysis/sensitive-phase.js";
 import { SetupPhase, type CommandRun, type NewCode } from "./analysis/setup-phase.js";
 import type { AnalyzeOptions } from "./analyze-options.js";
 import { ConfigResolver } from "./config/config-resolver.js";
@@ -27,6 +28,7 @@ type FileResults = {
   run: PluginRun;
   external: ExternalIssues;
   analyzed: AnalyzedFile[];
+  sensitive: SensitiveIssues;
 };
 
 /** What the phases after the files give the report. */
@@ -144,9 +146,11 @@ export class Analyzer {
     const external = await AnalysisContext.timed(ctx, "external issues", () => ExternalPhase.run(ctx, run));
     const analyzed = IssuesPhase.collectIssues(ctx, run, external, newCode.changed);
 
+    const sensitive = await AnalysisContext.timed(ctx, "files", () => SensitivePhase.run(ctx, run, analyzed, newCode));
+
     analyzed.sort((a, b) => Strings.compare(a.file.path, b.file.path));
 
-    return { pluginInfos, run, external, analyzed };
+    return { pluginInfos, run, external, analyzed, sensitive };
   }
 
   /** Duplication, coverage, tests, dependencies and measures. */
@@ -193,11 +197,11 @@ export class Analyzer {
 
   private measure(files: FileResults, found: Omit<Findings, "measures">, newCode: NewCode) {
     const { ctx } = this;
-    const { analyzed, run } = files;
+    const { analyzed, run, sensitive } = files;
     const { duplication, coverage, tests, dependencies } = found;
     const inputs = {
       analyzed,
-      issues: [...analyzed.flatMap((a) => a.issues), ...dependencies.issues],
+      issues: [...analyzed.flatMap((a) => a.issues), ...sensitive.issues, ...dependencies.issues],
       duplication,
       coverage,
       tests: tests.results,
@@ -220,7 +224,7 @@ export class Analyzer {
       overall,
       newCodeResult,
       gate,
-      files: MeasuresPhase.fileReports(ctx, analyzed, duplication, coverage),
+      files: MeasuresPhase.fileReports(ctx, analyzed, duplication, coverage, sensitive.values),
       issues: inputs.issues,
     };
   }

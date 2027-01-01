@@ -66,6 +66,8 @@ export { PluginCheck } from "./plugins/plugin-check.js";
 export type { PluginCheckFinding, PluginCheckReport } from "./plugins/plugin-check-report.js";
 export { RuleResolver } from "./rule-resolver.js";
 export type { RuleResolution } from "./rule-resolution.js";
+export { SensitiveRules } from "./sensitive/sensitive-rules.js";
+export { UncoveredFiles } from "./analysis/uncovered-files.js";
 export { SarifExport } from "./sarif-export.js";
 export { JunitReport, TestReports, TestSummary, TrxReport } from "./tests/index.js";
 export { TestRunnerDetector } from "./test-runner-detector.js";

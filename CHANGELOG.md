@@ -11,8 +11,20 @@ tags and commits are not in this one.
 
 ### Added
 
-- **The language is in the settings of Qualis UI too**, with its name and the list
-  of the languages; the globe next to the gear stays.
+- Secrets and personal data: eight rules look for private keys, API tokens,
+  passwords, files such as `.env` and key stores, certificates, tax codes,
+  IBANs, cards, names, addresses, emails and telephones in every file git does
+  not ignore, or tracks in spite of `.gitignore`, whatever its language. The
+  values never enter the report, and are hidden in the sources it includes.
+  Keys, tokens and passwords are vulnerabilities, which fail the default
+  quality gate; the others are security hotspots to review.
+- Secrets and personal data in the git history: two rules report what older
+  commits still hold and the files no longer do, with the commit to look at.
+  A secret that was only removed from its file must be revoked too.
+- The web UI has a page for a file with issues that is not analysed code, such
+  as a `.env`. It lists the issues and does not show the content.
+- The language is in the settings of Qualis UI too, with its name and the list of
+  the languages; the globe next to the gear stays.
 
 ## [2.0.0] - 2026-12-31
 

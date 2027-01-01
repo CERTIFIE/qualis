@@ -57,7 +57,18 @@ export class GitCommand {
     }
   }
 
-  private static exec(cwd: string, args: string[]): Promise<string> {
+  /** Runs git as `run` does, with `input` on its standard input; resolves the bytes it writes. */
+  static async runWithInput(cwd: string, args: string[], input: string): Promise<Buffer> {
+    const safe = GitCommand.SAFE_CONFIG.flatMap((c) => ["-c", c]);
+
+    return GitCommand.execBytes(cwd, [...safe, ...(await GitCommand.neutralizedDrivers(cwd)), ...args], input);
+  }
+
+  private static async exec(cwd: string, args: string[]): Promise<string> {
+    return (await GitCommand.execBytes(cwd, args)).toString("utf8");
+  }
+
+  private static execBytes(cwd: string, args: string[], input = ""): Promise<Buffer> {
     const git = findExecutable("git");
 
     if (git === undefined) {
@@ -65,23 +76,27 @@ export class GitCommand {
     }
 
     return new Promise((resolve, reject) => {
-      execFile(
+      const child = execFile(
         git,
         args,
         {
           cwd,
           maxBuffer: GitCommand.MAX_BUFFER,
-          encoding: "utf8",
+          encoding: "buffer",
           env: { ...process.env, ...GitCommand.SAFE_ENV },
         },
         (error, stdout, stderr) => {
           if (error) {
-            reject(new Error(stderr.trim() || error.message));
+            reject(new Error(stderr.toString("utf8").trim() || error.message));
           } else {
             resolve(stdout);
           }
         },
       );
+
+      // git may end without reading all its input: the callback above tells how it ended.
+      child.stdin?.on("error", () => undefined);
+      child.stdin?.end(input);
     });
   }
 
