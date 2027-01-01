@@ -28,6 +28,17 @@ tags and commits are not in this one.
   A secret that was only removed from its file must be revoked too.
 - The web UI has a page for a file with issues that is not analysed code, such
   as a `.env`. It lists the issues and does not show the content.
+- The Read theme can be light, dark or like the system, as Hero.
+
+### Changed
+
+- With the Read theme, the card of a solution is a folder, and its projects are
+  the sheets inside: they keep their place when one is chosen, and the label of
+  the folder goes back to the whole solution. With more projects than sheets,
+  the last one opens the list of them all, with a search, where the tabs had to
+  be scrolled.
+- A browser that had chosen the Read theme now follows the mode chosen in the
+  settings, which starts like the system: on a dark system it opens dark.
 
 ## [2.0.0] - 2026-12-31
 

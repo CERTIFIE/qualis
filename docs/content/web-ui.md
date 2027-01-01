@@ -35,7 +35,7 @@ The gear at the top right opens the settings. Every theme shows the same results
 | Theme | What it is |
 |---|---|
 | **Hero** | A start page with the latest projects, the pages of the project on the side (at the bottom on a phone), the projects in a table, what stops the quality gate first, and each issue beside the list with its code and its rule. Light, dark or like the system. |
-| **Read** | One column of cards, simple and always light, for those who want to read the results and nothing else. |
+| **Read** | One column of cards, simple, for those who want to read the results and nothing else. Light, dark or like the system. |
 
 The UI opens with Hero, light or dark like the system. **Moving lines** turns off the lines that light up on the start page and, under the mouse, in the band at the top; they also stay still when the system asks for less motion.
 
@@ -63,7 +63,7 @@ A solution card and the solution page show combined metrics of the latest analys
 | Quality gate | A solution has none of its own: the page counts its projects' gates ("2 of 5 failing") and names the failing ones; the card also says why, with the number of projects for each reason |
 | Issues trend | The sum of each project's latest value at every analysis date, from the date every project has an analysis; not shown when a project has none |
 
-With the Read theme, the card of a solution on the Projects page has a tab for the whole solution and one for each project, the ones that fail first: under the tab of a project the card shows only its measures, and its title names both, as in **Platform / Platform API**.
+With the Read theme, the card of a solution on the Projects page is a folder: its label stands for the whole solution and its sheets for the projects, the ones that fail first. Choose a sheet to see only the measures of that project, with a title that names both, as in **Platform / Platform API**; the sheets keep their place, and the label of the folder goes back to the whole solution. When the projects are more than the sheets, the last one opens the list of them all, with a search. The sheets leave out an npm scope (`@acme/`) that all the names share.
 
 With the Read theme, opening a project of a solution shows the path **Projects › Solution › Project**.
 

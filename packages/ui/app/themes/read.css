@@ -1,4 +1,4 @@
-/* Read: light, in the language of the Qualis documentation site: warm neutral surfaces, hairline borders, uppercase
+/* Read: light or dark, in the language of the Qualis documentation site: warm neutral surfaces, hairline borders, uppercase
    monospace labels, soft radii, flat (the only shadow lifts clickable cards on hover). Qualis blue is reserved for the
    logo, links and the primary data series; status and ratings use muted semantic colours and always carry a letter,
    icon or word. These are also the values a theme starts from: another one names only what it changes. */
@@ -6,64 +6,68 @@
 :root {
   --font-mono-stack: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace,
     "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari";
-  --bg: #ffffff;
-  --soft: #f6f5f1;
-  --line: #e6e5e0;
-  --line-strong: #d3d1c7;
-  --fg: #0b0b0b;
-  --muted: #5f5e5a;
+  --bg: light-dark(#ffffff, #1d1c1a);
+  --soft: light-dark(#f6f5f1, #272522);
+  --line: light-dark(#e6e5e0, #35322d);
+  --line-strong: light-dark(#d3d1c7, #4f4b44);
+  --fg: light-dark(#0b0b0b, #f3f1ec);
+  --muted: light-dark(#5f5e5a, #bbb7ad);
   /* The docs' #888780 is 3.6:1 on white: text uses this darker step (5.2:1); marks may use --mark. */
-  --faint: #6f6e69;
-  --mark: #888780;
-  --accent: #185fa5;
-  --accent-soft: #e6f1fb;
-  --good: #3b6d11;
-  --good-soft: #eef4e6;
-  --danger: #a32d2d;
-  --danger-soft: #faeeee;
-  --warning: #854f0b;
-  --warning-soft: #fbf3e6;
-  --bug: #2f5f8f;
-  --vuln: #a32d2d;
-  --smell: #55508a;
-  --r-a: #3b6d11;
-  --r-a-ink: #ffffff;
-  --r-b: #8aa83a;
-  --r-b-ink: #0b0b0b;
-  --r-c: #d9b04a;
-  --r-c-ink: #0b0b0b;
-  --r-d: #d08040;
-  --r-d-ink: #0b0b0b;
-  --r-e: #a32d2d;
-  --r-e-ink: #ffffff;
-  --cov-ok: #5b8f2e;
-  --cov-no: #b84a4a;
-  --cov-no-bg: #fbf0ef;
-  --cov-part: #c49a2c;
-  --cov-part-bg: #fbf5e3;
-  --dup: #7a6fb0;
-  --code-bg: #fcfcfa;
-  --major: #8a4a12;
-  --blocker: #5e1a1a;
-  --warning-strong: #6b4a12;
-  --stale: #d39a2e;
+  --faint: light-dark(#6f6e69, #a19d93);
+  --mark: light-dark(#888780, #8b877d);
+  --accent: light-dark(#185fa5, #8bbcf0);
+  --accent-soft: light-dark(#e6f1fb, #1e3042);
+  --good: light-dark(#3b6d11, #9bc96a);
+  --good-soft: light-dark(#eef4e6, #263119);
+  --danger: light-dark(#a32d2d, #f08a84);
+  --danger-soft: light-dark(#faeeee, #3b2321);
+  --warning: light-dark(#854f0b, #e2b062);
+  --warning-soft: light-dark(#fbf3e6, #362b19);
+  --bug: light-dark(#2f5f8f, #92b9e6);
+  --vuln: light-dark(#a32d2d, #f08a84);
+  --smell: light-dark(#55508a, #b9b3f2);
+  --r-a: light-dark(#3b6d11, #8fc05c);
+  --r-a-ink: light-dark(#ffffff, #161514);
+  --r-b: light-dark(#8aa83a, #b9cf6e);
+  --r-b-ink: light-dark(#0b0b0b, #161514);
+  --r-c: light-dark(#d9b04a, #e3bf62);
+  --r-c-ink: light-dark(#0b0b0b, #161514);
+  --r-d: light-dark(#d08040, #e59a5f);
+  --r-d-ink: light-dark(#0b0b0b, #161514);
+  --r-e: light-dark(#a32d2d, #f08a84);
+  --r-e-ink: light-dark(#ffffff, #161514);
+  --cov-ok: light-dark(#5b8f2e, #84b957);
+  --cov-no: light-dark(#b84a4a, #e0807b);
+  --cov-no-bg: light-dark(#fbf0ef, #f08a841a);
+  --cov-part: light-dark(#c49a2c, #d9b04a);
+  --cov-part-bg: light-dark(#fbf5e3, #d9b04a1a);
+  --dup: light-dark(#7a6fb0, #a79ee0);
+  --code-bg: light-dark(#fcfcfa, #191816);
+  --major: light-dark(#8a4a12, #dfa36c);
+  --blocker: light-dark(#5e1a1a, #ffb3ad);
+  --warning-strong: light-dark(#6b4a12, #e2b062);
+  --stale: light-dark(#d39a2e, #d9a441);
   /* The parts of the stacked bars that no other colour names. */
-  --fill-bug: #4f7bab;
-  --fill-major: #c98a4b;
-  --fill-quiet: #b9b7ad;
-  --fill-faint: #dcdad2;
-  --fill-typescript: #185fa5;
+  --fill-bug: light-dark(#4f7bab, #7ba4d6);
+  --fill-major: light-dark(#c98a4b, #d99a5b);
+  --fill-quiet: light-dark(#b9b7ad, #8b887e);
+  --fill-faint: light-dark(#dcdad2, #4a4741);
+  --fill-typescript: light-dark(#185fa5, #8bbcf0);
   /* The source code. */
-  --code-text: #24231f;
-  --code-number: #a8a69d;
-  --code-keyword: #8a3b8f;
-  --code-comment: #8a887f;
-  --code-literal: #9a5a12;
-  --code-type: #185fa5;
-  --code-function: #4f4a8a;
-  --code-issue: rgb(163 45 45 / 0.04);
+  --code-text: light-dark(#24231f, #e6e3dc);
+  --code-number: light-dark(#a8a69d, #8f8b81);
+  --code-keyword: light-dark(#8a3b8f, #d99bdc);
+  --code-comment: light-dark(#8a887f, #9a968b);
+  --code-literal: light-dark(#9a5a12, #e2b062);
+  --code-type: light-dark(#185fa5, #8bbcf0);
+  --code-function: light-dark(#4f4a8a, #b9b3f2);
+  --code-issue: light-dark(rgb(163 45 45 / 0.04), rgb(240 138 132 / 0.1));
   /* Behind the cards; the cards have --bg. */
-  --page: #ffffff;
+  --page: light-dark(#ffffff, #161514);
+  /* The folder of a solution, behind the sheets of its projects. */
+  --folder: light-dark(#efece2, #2e2b26);
+  /* The edge of a glass surface, where the light falls. */
+  --edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.12));
   --card-radius: 10px;
   /* Buttons, tabs and switches: their letters and the choice made. */
   --control-font: var(--font-mono-stack);
@@ -82,5 +86,14 @@
   --choice-ink: var(--fg);
   /* Shared motion: every change of shape or state lasts as long (and eases with --ease-smooth). */
   --dur: 0.42s;
+  /* Each colour is a pair, for light and for dark: the choice of the reader picks one, or the system (data-mode="auto"). */
+  color-scheme: light dark;
+}
+
+[data-mode="light"] {
   color-scheme: light;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
 }

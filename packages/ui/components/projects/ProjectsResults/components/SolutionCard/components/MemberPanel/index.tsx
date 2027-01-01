@@ -18,6 +18,7 @@ import { GateReasons } from "@/lib/gate-reasons";
 import { IssueTrend } from "@/lib/issue-trend";
 import { ProjectLinks } from "@/lib/project-links";
 import type { MemberPanelProps } from "./types/member-panel-props";
+import { FolderLooks } from "../../lib/folder-looks";
 import { CardNote } from "../CardNote";
 import { NoTrend } from "../NoTrend";
 import { SolutionAvatar } from "../SolutionAvatar";
@@ -31,7 +32,7 @@ export function MemberPanel({ solution, project, place, count }: MemberPanelProp
   const trend = IssueTrend.of(project);
 
   return (
-    <ProjectCardFrame isStill className="flex-1 rounded-tl-none">
+    <ProjectCardFrame isStill className={FolderLooks.CARD}>
       <CardMain href={ProjectLinks.to(project.key)}>
         <CardHeading
           avatar={<SolutionAvatar project={project.name} />}

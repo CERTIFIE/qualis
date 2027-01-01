@@ -84,6 +84,18 @@ test.describe("read", () => {
     await page.getByRole("tab", { name: /^Platform worker/ }).click();
     await expect(page.getByRole("tabpanel", { name: /^Platform worker/ })).toContainText("Platform / Platform worker");
   });
+
+  test("is dark when the reader says so", async ({ page }) => {
+    const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+    await page.goto("/");
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Dark" }).click();
+    await expect.poll(background).toBe("rgb(22, 21, 20)");
+
+    await page.getByRole("button", { name: "Light" }).click();
+    await expect.poll(background).toBe("rgb(255, 255, 255)");
+  });
 });
 
 test.describe("hero", () => {

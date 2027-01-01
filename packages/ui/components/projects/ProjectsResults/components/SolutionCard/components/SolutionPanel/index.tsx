@@ -17,6 +17,7 @@ import { ProjectLinks } from "@/lib/project-links";
 import type { ProjectView } from "@/lib/projects/project-view";
 import type { GateSummary } from "@/types/gate-summary";
 import type { SolutionPanelProps } from "./types/solution-panel-props";
+import { FolderLooks } from "../../lib/folder-looks";
 import { CardNote } from "../CardNote";
 import { NoTrend } from "../NoTrend";
 import { SolutionAvatar } from "../SolutionAvatar";
@@ -65,7 +66,7 @@ export function SolutionPanel({ solution, members, metrics: m }: SolutionPanelPr
   const { t, format } = i18n;
 
   return (
-    <ProjectCardFrame isStill className="flex-1 rounded-tl-none">
+    <ProjectCardFrame isStill className={FolderLooks.CARD}>
       <CardMain href={ProjectLinks.toSolution(solution.id)}>
         <CardHeading
           avatar={<SolutionAvatar />}

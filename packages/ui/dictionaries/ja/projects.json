@@ -74,7 +74,6 @@
     "allPassed": {
       "other": "{count} 件すべて合格"
     },
-    "allTab": "すべて",
     "behind": "{total} 件中 {stale} 件が遅れています",
     "coverage": "カバレッジ {coverage}（カバー対象行で加重）",
     "debtRatio": "負債比率 {ratio} · 加重",
@@ -94,6 +93,13 @@
     "lowest": "最低 {coverage}",
     "lowestName": "最低：{name}",
     "lowestProject": "最低：{name}",
+    "more": {
+      "other": "他 {count} 件"
+    },
+    "moreChosen": "{name}：別のプロジェクトを選択",
+    "moreSpoken": {
+      "other": "他 {count} 件のプロジェクト、品質ゲート不合格 {failed} 件"
+    },
     "noAnalysis": "解析されたプロジェクトはまだありません。",
     "noAnalysisShort": "解析なし",
     "noCoverage": "カバレッジレポートなし",

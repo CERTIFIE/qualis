@@ -1,7 +1,7 @@
 ---
 title: Usare Qualis UI
 description: Mostra i repository analizzati con il comando qualis: i risultati, le soluzioni a cui appartengono e i preferiti.
-source: a9132c7aacce355e
+source: d5c29abf9e7a4385
 ---
 Qualis UI mostra i risultati del comando `qualis`: progetti, quality gate, segnalazioni, codice, regole e storico. Legge lo stesso [formato di report](report-format.html) che qualsiasi altro strumento può leggere. Per installarla, vedi [Installare Qualis UI](ui-install.html).
 
@@ -36,7 +36,7 @@ L'ingranaggio in alto a destra apre le impostazioni. Ogni tema mostra gli stessi
 | Tema | Che cos'è |
 |---|---|
 | **Hero** | Una pagina iniziale con gli ultimi progetti, le pagine del progetto a lato (in basso sul telefono), i progetti in una tabella, per prima cosa ciò che blocca il quality gate, e ogni segnalazione accanto all'elenco con il suo codice e la sua regola. Chiaro, scuro o come il sistema. |
-| **Read** | Una colonna di schede, semplice e sempre chiara, per chi vuole leggere i risultati e nient'altro. |
+| **Read** | Una colonna di schede, semplice, per chi vuole leggere i risultati e nient'altro. Chiaro, scuro o come il sistema. |
 
 La UI si apre con Hero, chiaro o scuro come il sistema. **Linee in movimento** spegne le linee che si illuminano nella pagina iniziale e, sotto il mouse, nella fascia in alto; restano ferme anche quando il sistema chiede meno movimento.
 
@@ -64,7 +64,7 @@ La scheda e la pagina di una soluzione mostrano metriche combinate delle ultime 
 | Quality gate | Una soluzione non ne ha una propria: la pagina conta i gate dei suoi progetti («2 su 5 non superati») e nomina quelli non superati; la scheda dice anche perché, con il numero di progetti per ogni motivo |
 | Andamento delle segnalazioni | La somma dell'ultimo valore di ogni progetto a ogni data di analisi, dalla data in cui ogni progetto ha un'analisi; non mostrato quando un progetto non ne ha |
 
-Con il tema Read, la scheda di una soluzione nella pagina Progetti ha una linguetta per l'intera soluzione e una per ogni progetto, prima quelli non superati: sotto la linguetta di un progetto la scheda mostra solo le sue misure, e il titolo nomina entrambi, come in **Platform / Platform API**.
+Con il tema Read, la scheda di una soluzione nella pagina Progetti è una cartellina: la sua etichetta è l'intera soluzione e i suoi fogli sono i progetti, prima quelli non superati. Scegli un foglio per vedere solo le misure di quel progetto, con un titolo che nomina entrambi, come in **Platform / Platform API**; i fogli restano al loro posto, e l'etichetta della cartellina torna all'intera soluzione. Quando i progetti sono più dei fogli, l'ultimo apre l'elenco di tutti, con la ricerca. I fogli omettono uno scope npm (`@acme/`) comune a tutti i nomi.
 
 Con il tema Read, aprendo un progetto di una soluzione si vede il percorso **Progetti › Soluzione › Progetto**.
 

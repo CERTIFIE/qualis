@@ -1,7 +1,7 @@
 ---
 title: Qualis UI verwenden
 description: Zeige die mit dem Befehl qualis analysierten Repositorys: ihre Ergebnisse, die Solutions, zu denen sie gehören, und Favoriten.
-source: a9132c7aacce355e
+source: d5c29abf9e7a4385
 ---
 Qualis UI zeigt die Ergebnisse des Befehls `qualis`: Projekte, Quality Gates, Befunde, Code, Regeln und Verlauf. Es liest dasselbe [Berichtsformat](report-format.html), das jedes andere Werkzeug lesen kann. Zur Installation siehe [Qualis UI installieren](ui-install.html).
 
@@ -36,7 +36,7 @@ Das Zahnrad oben rechts öffnet die Einstellungen. Jedes Design zeigt dieselben 
 | Design | Was es ist |
 |---|---|
 | **Hero** | Eine Startseite mit den neuesten Projekten, die Seiten des Projekts an der Seite (auf dem Telefon unten), die Projekte in einer Tabelle, zuerst das, was das Quality Gate stoppt, und jeder Befund neben der Liste mit seinem Code und seiner Regel. Hell, dunkel oder wie das System. |
-| **Read** | Eine Spalte mit Karten, schlicht und immer hell, für alle, die die Ergebnisse lesen wollen und sonst nichts. |
+| **Read** | Eine Spalte mit Karten, schlicht, für alle, die die Ergebnisse lesen wollen und sonst nichts. Hell, dunkel oder wie das System. |
 
 Die UI öffnet sich mit Hero, hell oder dunkel wie das System. **Bewegte Linien** schaltet die Linien ab, die auf der Startseite und, unter der Maus, im Band oben aufleuchten; sie bleiben auch still, wenn das System weniger Bewegung verlangt.
 
@@ -64,7 +64,7 @@ Karte und Seite einer Solution zeigen kombinierte Metriken aus den neuesten Anal
 | Quality Gate | Eine Solution hat kein eigenes: Die Seite zählt die Gates ihrer Projekte („2 von 5 nicht bestanden“) und nennt die nicht bestandenen; die Karte sagt auch, warum, mit der Zahl der Projekte je Grund |
 | Verlauf der Befunde | Die Summe der jeweils neuesten Werte aller Projekte an jedem Analysedatum, ab dem Tag, an dem jedes Projekt eine Analyse hat; nicht gezeigt, wenn ein Projekt keine hat |
 
-Mit dem Design Read hat die Karte einer Solution auf der Seite Projekte einen Reiter für die ganze Solution und einen für jedes Projekt, die nicht bestandenen zuerst: Unter dem Reiter eines Projekts zeigt die Karte nur dessen Messwerte, und ihr Titel nennt beide, wie in **Platform / Platform API**.
+Mit dem Design Read ist die Karte einer Solution auf der Seite Projekte eine Mappe: Ihr Etikett steht für die ganze Solution, ihre Blätter stehen für die Projekte, die nicht bestandenen zuerst. Wähle ein Blatt, um nur die Messwerte dieses Projekts zu sehen, mit einem Titel, der beide nennt, wie in **Platform / Platform API**; die Blätter behalten ihren Platz, und das Etikett der Mappe führt zurück zur ganzen Solution. Gibt es mehr Projekte als Blätter, öffnet das letzte die Liste aller Projekte mit einer Suche. Die Blätter lassen einen npm-Scope (`@acme/`) weg, den alle Namen gemeinsam haben.
 
 Mit dem Design Read zeigt ein geöffnetes Projekt einer Solution den Pfad **Projekte › Solution › Projekt**.
 
