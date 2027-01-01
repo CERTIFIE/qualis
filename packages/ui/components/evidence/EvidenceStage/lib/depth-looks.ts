@@ -26,15 +26,16 @@ export class DepthLooks {
     "mt-[90px] phone:mt-[71px]",
     "mt-[123px] phone:mt-[96px]",
     "mt-[151px] phone:mt-[117px]",
-    "mt-[175px] phone:mt-[135px]",
   ];
+  /** The room for all those that can be seen at once. */
+  private static readonly MOST_ROOM = "mt-[175px] phone:mt-[135px]";
 
   static of(depth: number): string {
     return DepthLooks.BY_DEPTH[Math.min(Math.max(depth, DepthLooks.PAST), DepthLooks.HIDDEN)] ?? "";
   }
 
   static roomFor(older: number): string {
-    return DepthLooks.ROOM[Math.min(Math.max(older, 0), DepthLooks.ROOM.length - 1)] ?? "";
+    return DepthLooks.ROOM[older] ?? DepthLooks.MOST_ROOM;
   }
 
   /** Whether the reader can see an evidence, and go to it. */
