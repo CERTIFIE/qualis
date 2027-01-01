@@ -189,6 +189,7 @@
     "missing": "<code>{path}</code> ist nicht mehr im Projektordner, und der Bericht enthält den Quelltext nicht. Befunde und Abdeckung stehen unten nach Zeilen.",
     "noFolder": "Dieses Projekt hat keinen Ordner, aus dem die Datei gelesen werden kann, und der Bericht enthält den Quelltext nicht. Analysiere es mit <code>--include-sources</code>, um den Code hier zu sehen.",
     "noIssues": "Diese Datei hat keine Befunde.",
+    "notAnalysed": "<code>{path}</code> gehört nicht zum analysierten Code: Der Bericht kennt nur die Befunde, und der Inhalt wird nicht angezeigt, weil er Geheimnisse enthalten kann.",
     "notCovered": "Nicht abgedeckt",
     "partial": "Teilweise",
     "partialLines": {

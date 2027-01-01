@@ -40,6 +40,31 @@ export class FileView {
     );
   }
 
+  /** What is known of a file that has issues and is not analysed code: its path. */
+  static notAnalysed(path: string): FileReport {
+    return {
+      path,
+      language: "",
+      plugin: "",
+      measures: {
+        lines: 0,
+        ncloc: 0,
+        commentLines: 0,
+        functions: 0,
+        classes: 0,
+        statements: 0,
+        complexity: 0,
+        cognitiveComplexity: 0,
+        issues: 0,
+        duplicatedLines: 0,
+        technicalDebtMinutes: 0,
+        halstead: null,
+        maintainabilityIndex: null,
+      },
+      functions: [],
+    };
+  }
+
   /** The folders the file is in, outermost first, each with its path. */
   get folders(): Array<{ name: string; path: string }> {
     const names = this.file.path.split("/").slice(0, -1);

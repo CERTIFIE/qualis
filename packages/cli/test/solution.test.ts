@@ -1,8 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { ProjectDetector } from "@qualis/core";
+import { findExecutable } from "@qualis/plugin-api";
 import type { CoverageMeasures, Report } from "@qualis/schema";
 import { EXIT, main, readConfig, readIndex, readReport } from "./cli-test-kit.js";
 import { LayoutConfig } from "../src/solution/layout-config.js";
@@ -138,6 +140,27 @@ describe("qualis analyze on a folder with several projects", () => {
     expect(io.out()).toContain("1 of 3 quality gates failing: @gitcat/website");
     expect(io.out()).toContain("1 of 3 projects with coverage");
     expect(existsSync(path.join(root, ".qualis/report.json"))).toBe(false);
+  }, 120_000);
+
+  it("tells the secrets in the files of the root, which no report covers, without their value", async () => {
+    const root = monorepo();
+    const password = ["Tr0ub4", "dor&3"].join("");
+
+    execFileSync(findExecutable("git") ?? "git", ["init", "-q"], { cwd: root });
+    writeFileSync(path.join(root, "compose.yml"), `password: ${password}\n`);
+    vi.stubEnv("GITHUB_ACTIONS", "true");
+    const io = capture();
+
+    try {
+      await main(["analyze", root, "--as", "solution", "--quiet"]);
+    } finally {
+      vi.restoreAllMocks();
+      vi.unstubAllEnvs();
+    }
+
+    expect(io.err()).toContain("security: compose.yml:1: Passwords should not be written in versioned files");
+    expect(io.err()).toContain("::warning");
+    expect(io.err()).not.toContain(password);
   }, 120_000);
 
   it("follows the saved choice, and --as project overrides it for one run", async () => {

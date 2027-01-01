@@ -189,6 +189,7 @@
     "missing": "<code>{path}</code> non è più nella cartella del progetto e il report non include il sorgente. Segnalazioni e copertura sono elencate per riga qui sotto.",
     "noFolder": "Questo progetto non ha una cartella da cui leggere il file e il report non include il sorgente. Analizzalo con <code>--include-sources</code> per vedere qui il codice.",
     "noIssues": "Questo file non ha segnalazioni.",
+    "notAnalysed": "<code>{path}</code> non fa parte del codice analizzato: il report ne conosce solo le segnalazioni, e il contenuto non viene mostrato perché può contenere segreti.",
     "notCovered": "Non coperta",
     "partial": "Parziale",
     "partialLines": {

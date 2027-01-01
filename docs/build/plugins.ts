@@ -1,5 +1,5 @@
 // The plugins whose rules the documentation describes.
-import { PluginLoader } from "@qualis/core";
+import { PluginLoader, SensitiveRules } from "@qualis/core";
 import createTypeScriptPlugin from "@qualis/plugin-typescript";
 import createCSharpPlugin from "@qualis/plugin-csharp";
 import createEslintPack from "@qualis/plugin-eslint";
@@ -42,9 +42,14 @@ export const plugins = [
   await createCSharpPlugin(),
   createEslintPack(),
   await roslynManifest(),
+  SensitiveRules.MANIFEST,
 ].filter((p): p is PluginManifest => p !== undefined);
 export const allRules: DocRule[] = plugins.flatMap((p) => p.rules.map((rule) => ({ ...rule, plugin: p })));
 export const ruleUrl = (rule: DocRule): string => `rules/${rule.plugin.id}/${rule.id.split(":")[1]}.html`;
+
+/** The folder of the code of a plugin; the rules on sensitive data are in the core. */
+export const pluginFolder = ({ id }: PluginManifest): string =>
+  id === SensitiveRules.PLUGIN_ID ? "packages/core/src/sensitive" : `plugins/${id}`;
 
 export const TYPE_ORDER: readonly IssueType[] = ["vulnerability", "security-hotspot", "bug", "code-smell"];
 export const SEVERITY_ORDER: readonly Severity[] = ["blocker", "critical", "major", "minor", "info"];

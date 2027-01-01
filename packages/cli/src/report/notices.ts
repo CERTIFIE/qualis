@@ -40,6 +40,14 @@ export class Notices {
     return Notices.text(lines);
   }
 
+  /** Secrets and personal data in the files of a solution that no report covers, one line for each place. */
+  static uncovered(places: readonly string[]): string {
+    const lines = places.map((place) => `${place}. The file belongs to no analysed project, so no report shows it.`);
+    const annotations = GithubAnnotation.enabled() ? lines.map((line) => GithubAnnotation.securityWarning(line)) : [];
+
+    return Notices.text([...lines.map((line) => Style.yellow(SafeText.line(`security: ${line}`))), ...annotations]);
+  }
+
   /** An error, also as an annotation on GitHub Actions. */
   static error(message: string): string {
     const lines = [Style.red(`error: ${SafeText.lines(message)}`)];

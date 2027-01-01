@@ -9,7 +9,7 @@ import { PageQuery } from "@/lib/page-query";
 import { ProjectLinks } from "@/lib/project-links";
 import { ProjectLoader } from "@/lib/project-loader";
 import type { ProjectPageProps } from "@/types/project-page-props";
-import { SourceReader } from "@/lib/projects/source-reader";
+import { SourceReader, type SourceResult } from "@/lib/projects/source-reader";
 import { FileHeading } from "./components/FileHeading";
 import { FileMeasures } from "./components/FileMeasures";
 import { FilePanel } from "./components/FilePanel";
@@ -25,7 +25,10 @@ export async function generateMetadata({ searchParams }: ProjectPageProps): Prom
   return { title: path.split("/").pop() };
 }
 
-/** The file of the address; the page is not found, or is another one, when it was not analysed. */
+/**
+ * The file of the address; null when it is not analysed code and has issues all the same, as a file with a secret has.
+ * The page is not found, or is another one, when the report does not know it.
+ */
 function requestedFile({ project, report, analysisParam }: LoadedProject, path: string | undefined) {
   const file = report.files.find((f) => f.path === path);
 
@@ -36,6 +39,10 @@ function requestedFile({ project, report, analysisParam }: LoadedProject, path: 
   // Vulnerable dependencies are issues on lockfiles and project files, which are not analysed source files.
   if (path && report.dependencies?.vulnerabilities.some((v) => v.locations.some((l) => l.path === path))) {
     redirect(ProjectLinks.to(project.key, "dependencies", { a: analysisParam, path }));
+  }
+
+  if (path && report.issues.some((i) => i.path === path)) {
+    return null;
   }
 
   notFound();
@@ -51,9 +58,12 @@ export default async function FilePage({ params, searchParams }: ProjectPageProp
   }
 
   const { project, analysis, report, analysisParam } = loaded;
-  const file = requestedFile(loaded, PageQuery.value(sp, "path"));
-  const view = new FileView(loaded, file, sp);
-  const source = await SourceReader.read(file, project.folder);
+  const path = PageQuery.value(sp, "path");
+  const file = requestedFile(loaded, path);
+  const view = new FileView(loaded, file ?? FileView.notAnalysed(path ?? ""), sp);
+  // The content of a file that is not analysed stays where it is: it may be a secret.
+  const source: SourceResult = file ? await SourceReader.read(file, project.folder) : { mode: "not-analysed" };
+  const panel = file && <FilePanel view={view} source={source} />;
 
   return (
     <>
@@ -66,10 +76,10 @@ export default async function FilePage({ params, searchParams }: ProjectPageProp
       />
       <PageWidth>
         <FileHeading view={view} />
-        <FileMeasures file={file} />
+        {file && <FileMeasures file={file} />}
         <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_380px] items-start gap-6 laptop:grid-cols-1">
           <SourceCard view={view} source={source} />
-          {view.selected ? <IssuePanel view={view} issue={view.selected} /> : <FilePanel view={view} source={source} />}
+          {view.selected ? <IssuePanel view={view} issue={view.selected} /> : panel}
         </div>
         {view.target > 0 && "text" in source && <ScrollToLine line={view.target} />}
       </PageWidth>

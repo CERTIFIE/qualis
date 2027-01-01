@@ -45,7 +45,9 @@ export class RuleMarkdown {
       kind: t(plugin.kind === "rule-pack" ? "list.rulePack" : "list.languagePlugin"),
       id: plugin.id,
       version: plugin.version,
-      languages: plugin.languages.map((l) => `${l.name} (${codeList(l.extensions)})`).join(", "),
+      languages: plugin.languages
+        .map(({ name, extensions }) => (extensions.length > 0 ? `${name} (${codeList(extensions)})` : name))
+        .join(", "),
       count: rules.length,
       enabled: rules.filter((r) => r.enabledByDefault).length,
     });
