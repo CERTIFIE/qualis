@@ -1,8 +1,6 @@
-/* Hero: violet surfaces, bright marks and pill switches, light or dark. Each colour is a pair, for light and for dark:
-   `color-scheme` picks one, from the choice of the reader or from the system (data-mode="auto"). */
+/* Hero: violet surfaces, bright marks and pill switches, light or dark, as in read.css. */
 
 [data-look="hero"] {
-  color-scheme: light dark;
   --page: light-dark(#f3effb, #221640);
   --bg: light-dark(#ffffff, #120528);
   --soft: light-dark(#f8f5fd, #1d1038);
@@ -74,14 +72,6 @@
   --choice-count: var(--choice-ink);
   --choice: var(--accent);
   --choice-ink: light-dark(#ffffff, #2b1560);
-}
-
-[data-look="hero"][data-mode="light"] {
-  color-scheme: light;
-}
-
-[data-look="hero"][data-mode="dark"] {
-  color-scheme: dark;
 }
 
 /* The page lies on the coloured band: what has no card of its own in the shared content gets one here. */

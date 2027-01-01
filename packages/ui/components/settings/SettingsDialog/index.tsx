@@ -26,9 +26,8 @@ export function SettingsDialog(props: ThemeChoice) {
     { value: "hero", name: "Hero" },
     { value: "read", name: "Read" },
   ];
-  const light = { value: "light", name: t("settings.light"), icon: Sun } as const;
   const modes = [
-    light,
+    { value: "light", name: t("settings.light"), icon: Sun },
     { value: "dark", name: t("settings.dark"), icon: Moon },
     { value: "auto", name: t("settings.auto"), icon: ScreenHalf },
   ] as const;
@@ -66,15 +65,12 @@ export function SettingsDialog(props: ThemeChoice) {
             onChoose={(value) => choose({ look: value })}
           />
         </SettingRow>
-        <SettingRow
-          name={t("settings.appearance")}
-          note={isRead ? t("settings.note.readLight") : t(`settings.note.${mode}`)}
-        >
+        <SettingRow name={t("settings.appearance")} note={t(`settings.note.${mode}`)}>
           <Choices
             label={t("settings.appearance")}
-            options={isRead ? [light] : modes}
-            current={isRead ? "light" : mode}
-            onChoose={(value) => isRead || choose({ mode: value })}
+            options={modes}
+            current={mode}
+            onChoose={(value) => choose({ mode: value })}
           />
         </SettingRow>
         {!isRead && (

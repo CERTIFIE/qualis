@@ -77,7 +77,6 @@
     "allPassed": {
       "other": "All {count} passed"
     },
-    "allTab": "All",
     "behind": "{stale} of {total} behind",
     "coverage": "Coverage {coverage}, weighted by lines to cover",
     "debtRatio": "{ratio} debt ratio · weighted",
@@ -97,6 +96,15 @@
     "lowest": "lowest {coverage}",
     "lowestName": "Lowest: {name}",
     "lowestProject": "lowest: {name}",
+    "more": {
+      "one": "{count} more",
+      "other": "{count} more"
+    },
+    "moreChosen": "{name}: choose another project",
+    "moreSpoken": {
+      "one": "{count} more project, {failed} with a failed quality gate",
+      "other": "{count} more projects, {failed} with a failed quality gate"
+    },
     "noAnalysis": "No project has an analysis yet.",
     "noAnalysisShort": "no analysis",
     "noCoverage": "no coverage reports",

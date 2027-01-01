@@ -2,8 +2,8 @@ export type Look = "read" | "hero";
 export type Mode = "light" | "dark" | "auto";
 
 /**
- * The look of the UI, as the reader chose it: `read`, simple and light, or `hero`, light, dark or as the system. The
- * mode is remembered while `read` is shown, and comes back with `hero`.
+ * The look of the UI, as the reader chose it: `read`, simple, or `hero`, with its start page and its lines; each of
+ * them light, dark or as the system.
  */
 export class Theme {
   static readonly COOKIE = "qualis-theme";

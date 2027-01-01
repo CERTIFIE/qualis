@@ -1,7 +1,7 @@
 ---
 title: Usar Qualis UI
 description: Muestra los repositorios analizados con el comando qualis: sus resultados, las soluciones a las que pertenecen y los favoritos.
-source: a9132c7aacce355e
+source: d5c29abf9e7a4385
 ---
 Qualis UI muestra los resultados del comando `qualis`: proyectos, quality gates, incidencias, código, reglas e historial. Lee el mismo [formato de informe](report-format.html) que puede leer cualquier otra herramienta. Para instalarla, consulta [Instalar Qualis UI](ui-install.html).
 
@@ -36,7 +36,7 @@ El engranaje de arriba a la derecha abre los ajustes. Todos los temas muestran l
 | Tema | Qué es |
 |---|---|
 | **Hero** | Una página de inicio con los últimos proyectos, las páginas del proyecto a un lado (abajo en un teléfono), los proyectos en una tabla, primero lo que detiene el quality gate, y cada incidencia junto a la lista con su código y su regla. Claro, oscuro o como el sistema. |
-| **Read** | Una columna de tarjetas, sencilla y siempre clara, para quien quiere leer los resultados y nada más. |
+| **Read** | Una columna de tarjetas, sencilla, para quien quiere leer los resultados y nada más. Claro, oscuro o como el sistema. |
 
 La UI se abre con Hero, claro u oscuro como el sistema. **Líneas en movimiento** apaga las líneas que se iluminan en la página de inicio y, bajo el ratón, en la franja superior; también se quedan quietas cuando el sistema pide menos movimiento.
 
@@ -64,7 +64,7 @@ La tarjeta y la página de una solución muestran métricas combinadas de los ú
 | Quality gate | Una solución no tiene uno propio: la página cuenta los gates de sus proyectos («2 de 5 no superados») y nombra los no superados; la tarjeta dice también por qué, con el número de proyectos de cada motivo |
 | Evolución de las incidencias | La suma del último valor de cada proyecto en cada fecha de análisis, desde la fecha en que todos los proyectos tienen un análisis; no se muestra cuando un proyecto no tiene ninguno |
 
-Con el tema Read, la tarjeta de una solución en la página Proyectos tiene una pestaña para toda la solución y una por proyecto, primero los no superados: en la pestaña de un proyecto la tarjeta muestra solo sus medidas, y su título nombra ambos, como en **Platform / Platform API**.
+Con el tema Read, la tarjeta de una solución en la página Proyectos es una carpeta: su etiqueta representa toda la solución y sus hojas los proyectos, primero los no superados. Elige una hoja para ver solo las medidas de ese proyecto, con un título que nombra ambos, como en **Platform / Platform API**; las hojas mantienen su sitio, y la etiqueta de la carpeta vuelve a toda la solución. Cuando hay más proyectos que hojas, la última abre la lista de todos, con un buscador. Las hojas omiten un scope de npm (`@acme/`) común a todos los nombres.
 
 Con el tema Read, al abrir un proyecto de una solución se ve la ruta **Proyectos › Solución › Proyecto**.
 

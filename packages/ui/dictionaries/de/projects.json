@@ -81,7 +81,6 @@
       "one": "Bestanden",
       "other": "Alle {count} bestanden"
     },
-    "allTab": "Alle",
     "behind": "{stale} von {total} im Rückstand",
     "coverage": "Abdeckung {coverage}, gewichtet nach abzudeckenden Zeilen",
     "debtRatio": "Schuldenquote {ratio} · gewichtet",
@@ -101,6 +100,15 @@
     "lowest": "niedrigste {coverage}",
     "lowestName": "Niedrigste: {name}",
     "lowestProject": "niedrigste: {name}",
+    "more": {
+      "one": "{count} weiteres",
+      "other": "{count} weitere"
+    },
+    "moreChosen": "{name}: anderes Projekt wählen",
+    "moreSpoken": {
+      "one": "{count} weiteres Projekt, {failed} mit nicht bestandenem Quality Gate",
+      "other": "{count} weitere Projekte, {failed} mit nicht bestandenem Quality Gate"
+    },
     "noAnalysis": "Noch kein Projekt hat eine Analyse.",
     "noAnalysisShort": "keine Analyse",
     "noCoverage": "keine Abdeckungsberichte",

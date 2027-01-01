@@ -81,7 +81,6 @@
       "one": "Superato",
       "other": "Superati tutti e {count}"
     },
-    "allTab": "Tutti",
     "behind": "{stale} di {total} indietro",
     "coverage": "Copertura {coverage}, ponderata sulle righe da coprire",
     "debtRatio": "rapporto del debito {ratio} · ponderato",
@@ -101,6 +100,15 @@
     "lowest": "minimo {coverage}",
     "lowestName": "La più bassa: {name}",
     "lowestProject": "la più bassa: {name}",
+    "more": {
+      "one": "Altro {count}",
+      "other": "Altri {count}"
+    },
+    "moreChosen": "{name}: scegli un altro progetto",
+    "moreSpoken": {
+      "one": "Altro {count} progetto, {failed} con il quality gate non superato",
+      "other": "Altri {count} progetti, {failed} con il quality gate non superato"
+    },
     "noAnalysis": "Nessun progetto ha ancora un'analisi.",
     "noAnalysisShort": "nessuna analisi",
     "noCoverage": "nessun report di copertura",

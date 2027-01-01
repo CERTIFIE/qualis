@@ -95,7 +95,6 @@
       "many": "Все {count} пройдены",
       "other": "Все {count} пройдены"
     },
-    "allTab": "Все",
     "behind": "{stale} из {total} отстают",
     "coverage": "Покрытие {coverage}, взвешено по строкам, подлежащим покрытию",
     "debtRatio": "доля долга {ratio} · взвешенная",
@@ -115,6 +114,19 @@
     "lowest": "минимум {coverage}",
     "lowestName": "Наименьшее: {name}",
     "lowestProject": "наименьшее: {name}",
+    "more": {
+      "one": "Ещё {count}",
+      "few": "Ещё {count}",
+      "many": "Ещё {count}",
+      "other": "Ещё {count}"
+    },
+    "moreChosen": "{name}: выбрать другой проект",
+    "moreSpoken": {
+      "one": "Ещё {count} проект, с непройденным порогом качества: {failed}",
+      "few": "Ещё {count} проекта, с непройденным порогом качества: {failed}",
+      "many": "Ещё {count} проектов, с непройденным порогом качества: {failed}",
+      "other": "Ещё {count} проекта, с непройденным порогом качества: {failed}"
+    },
     "noAnalysis": "Ни у одного проекта ещё нет анализа.",
     "noAnalysisShort": "нет анализа",
     "noCoverage": "нет отчётов о покрытии",

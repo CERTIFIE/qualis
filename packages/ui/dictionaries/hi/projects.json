@@ -81,7 +81,6 @@
       "one": "{count} पास",
       "other": "सभी {count} पास"
     },
-    "allTab": "सभी",
     "behind": "{total} में से {stale} पीछे",
     "coverage": "कवरेज {coverage}, कवर की जाने वाली पंक्तियों से भारित",
     "debtRatio": "ऋण अनुपात {ratio} · भारित",
@@ -101,6 +100,15 @@
     "lowest": "सबसे कम {coverage}",
     "lowestName": "सबसे कम: {name}",
     "lowestProject": "सबसे कम: {name}",
+    "more": {
+      "one": "{count} और",
+      "other": "{count} और"
+    },
+    "moreChosen": "{name}: दूसरा प्रोजेक्ट चुनें",
+    "moreSpoken": {
+      "one": "{count} और प्रोजेक्ट, {failed} का क्वालिटी गेट फ़ेल",
+      "other": "{count} और प्रोजेक्ट, {failed} का क्वालिटी गेट फ़ेल"
+    },
     "noAnalysis": "अभी किसी प्रोजेक्ट का विश्लेषण नहीं हुआ।",
     "noAnalysisShort": "कोई विश्लेषण नहीं",
     "noCoverage": "कवरेज रिपोर्ट नहीं",

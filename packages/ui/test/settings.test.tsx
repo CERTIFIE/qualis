@@ -8,12 +8,14 @@ import { SettingsDialog } from "../components/settings/SettingsDialog/index.tsx"
 import type { ThemeChoice } from "../types/theme-choice.ts";
 import { router } from "./kit/navigation.ts";
 import { StillObserver } from "./kit/resize-observer.ts";
+import { Screen } from "./kit/screen-width.ts";
 import { textOf } from "./kit/screen.tsx";
 
 vi.mock("next/navigation", async () => (await import("./kit/navigation.ts")).navigation);
 
 beforeEach(() => {
   vi.stubGlobal("ResizeObserver", StillObserver);
+  vi.stubGlobal("matchMedia", Screen.ofWidth(1280));
   Element.prototype.scrollIntoView = vi.fn<() => void>();
   window.localStorage.clear();
 });
@@ -55,10 +57,11 @@ describe("the settings", () => {
     expect(names("Moving lines")).toEqual(["On", "Off"]);
   });
 
-  it("offer only light with read", () => {
+  it("offer the same modes with read, which has no lines", () => {
     open({ look: "read", mode: "dark", moves: true });
 
-    expect(names("Appearance")).toEqual(["Light"]);
+    expect(names("Appearance")).toEqual(["Light", "Dark", "Like the system"]);
+    expect(screen.getByRole("button", { name: "Dark" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.queryByRole("group", { name: "Moving lines" })).toBeNull();
   });
 

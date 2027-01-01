@@ -48,6 +48,8 @@
   --color-fill-faint: var(--fill-faint);
   --color-fill-typescript: var(--fill-typescript);
   --color-page: var(--page);
+  --color-folder: var(--folder);
+  --color-edge: var(--edge);
   --color-choice: var(--choice);
   --color-choice-ink: var(--choice-ink);
   --radius-card: var(--card-radius);

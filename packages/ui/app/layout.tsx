@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const { Frame } = await Layouts.current();
 
   return (
-    <html lang={language.code} dir={language.direction} data-look={look} data-mode={look === "read" ? "light" : mode}>
+    <html lang={language.code} dir={language.direction} data-look={look} data-mode={mode}>
       <body className="min-h-screen">
         <I18nProvider language={language.code} dictionary={dictionary}>
           <Frame theme={{ look, mode, moves }}>{children}</Frame>
