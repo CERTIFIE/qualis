@@ -164,3 +164,7 @@ pnpm docs:build       # the documentation site in docs/site
   reads the metadata of ESLint's own rules from `builtinRules`, which ESLint marks as deprecated without naming a
   replacement. The exclusion is in `qualis.config.json`, for the analysis as one project, and in
   `plugins/eslint/qualis.config.json`, for the one as a solution. Approved by Lorenzo, the owner, on 2026-12-30.
+- **Missing tests or coverage only warn in the gate of `qualis.config.json`**: a project without tests, or with tests
+  but without their reports, does not fail it (`"onNoData": "warn"` on the two `coverage` conditions and on
+  `testFailures`). Every other condition without data still fails it, and so do failed tests and a coverage below the
+  thresholds. Asked for by Lorenzo, the owner, on 2027-01-01.

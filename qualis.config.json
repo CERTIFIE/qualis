@@ -13,13 +13,13 @@
     "conditions": [
       { "metric": "issues", "scope": "new", "operator": "gt", "threshold": 0 },
       { "metric": "securityHotspots", "scope": "new", "operator": "gt", "threshold": 0 },
-      { "metric": "coverage", "scope": "new", "operator": "lt", "threshold": 90 },
+      { "metric": "coverage", "scope": "new", "operator": "lt", "threshold": 90, "onNoData": "warn" },
       { "metric": "duplicatedLinesDensity", "scope": "new", "operator": "gt", "threshold": 3 },
       { "metric": "bugs", "scope": "overall", "operator": "gt", "threshold": 0 },
       { "metric": "vulnerabilities", "scope": "overall", "operator": "gt", "threshold": 0 },
       { "metric": "securityHotspots", "scope": "overall", "operator": "gt", "threshold": 0 },
-      { "metric": "coverage", "scope": "overall", "operator": "lt", "threshold": 66 },
-      { "metric": "testFailures", "scope": "overall", "operator": "gt", "threshold": 0 },
+      { "metric": "coverage", "scope": "overall", "operator": "lt", "threshold": 66, "onNoData": "warn" },
+      { "metric": "testFailures", "scope": "overall", "operator": "gt", "threshold": 0, "onNoData": "warn" },
       { "metric": "failedFiles", "scope": "overall", "operator": "gt", "threshold": 0 }
     ]
   },
