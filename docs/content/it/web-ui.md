@@ -1,7 +1,7 @@
 ---
 title: Usare Qualis UI
 description: Mostra i repository analizzati con il comando qualis: i risultati, le soluzioni a cui appartengono e i preferiti.
-source: a9132c7aacce355e
+source: dae2dd8a1fcaeda3
 ---
 Qualis UI mostra i risultati del comando `qualis`: progetti, quality gate, segnalazioni, codice, regole e storico. Legge lo stesso [formato di report](report-format.html) che qualsiasi altro strumento può leggere. Per installarla, vedi [Installare Qualis UI](ui-install.html).
 
@@ -44,7 +44,7 @@ La scelta è salvata in un cookie del browser, `qualis-theme`, così la pagina a
 
 ## Lingue
 
-Qualis UI e questa documentazione sono in inglese, italiano, spagnolo, tedesco, hindi, russo, giapponese e cinese semplificato. La lingua si sceglie in alto a destra, accanto alle impostazioni; fino ad allora la UI segue la lingua del browser, o è in inglese quando Qualis non ha quella lingua. La scelta è salvata in un cookie del browser, `qualis-language`.
+Qualis UI e questa documentazione sono in inglese, italiano, spagnolo, tedesco, hindi, russo, giapponese e cinese semplificato. La lingua si sceglie nelle impostazioni, o dal mappamondo accanto all'ingranaggio; fino ad allora la UI segue la lingua del browser, o è in inglese quando Qualis non ha quella lingua. La scelta è salvata in un cookie del browser, `qualis-language`.
 
 Sono tradotti anche i nomi e le pagine delle regole incluse; le regole di altri plugin si leggono come le hanno scritte i loro autori. Il comando `qualis`, i suoi report e i messaggi delle segnalazioni sono in inglese.
 

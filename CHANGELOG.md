@@ -9,6 +9,11 @@ tags and commits are not in this one.
 
 ## [Unreleased]
 
+### Added
+
+- **The language is in the settings of Qualis UI too**, with its name and the list
+  of the languages; the globe next to the gear stays.
+
 ## [2.0.0] - 2026-12-31
 
 ## [2.0.0-beta.1] - 2026-12-31

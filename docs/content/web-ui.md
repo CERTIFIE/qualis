@@ -43,7 +43,7 @@ The choice is saved in a cookie of the browser, `qualis-theme`, so that the page
 
 ## Languages
 
-Qualis UI and this documentation are in English, Italian, Spanish, German, Hindi, Russian, Japanese and simplified Chinese. The language is chosen at the top right, next to the settings; until then the UI follows the browser's language, or is in English when Qualis does not have it. The choice is saved in a cookie of the browser, `qualis-language`.
+Qualis UI and this documentation are in English, Italian, Spanish, German, Hindi, Russian, Japanese and simplified Chinese. The language is chosen in the settings, or from the globe next to the gear; until then the UI follows the browser's language, or is in English when Qualis does not have it. The choice is saved in a cookie of the browser, `qualis-language`.
 
 The names and the pages of the bundled rules are translated too; the rules of other plugins read as their authors wrote them. The `qualis` command, its reports and the messages of the issues are in English.
 

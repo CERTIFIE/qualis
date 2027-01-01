@@ -1,7 +1,7 @@
 ---
 title: Qualis UI verwenden
 description: Zeige die mit dem Befehl qualis analysierten Repositorys: ihre Ergebnisse, die Solutions, zu denen sie gehören, und Favoriten.
-source: a9132c7aacce355e
+source: dae2dd8a1fcaeda3
 ---
 Qualis UI zeigt die Ergebnisse des Befehls `qualis`: Projekte, Quality Gates, Befunde, Code, Regeln und Verlauf. Es liest dasselbe [Berichtsformat](report-format.html), das jedes andere Werkzeug lesen kann. Zur Installation siehe [Qualis UI installieren](ui-install.html).
 
@@ -44,7 +44,7 @@ Die Auswahl wird in einem Cookie des Browsers gespeichert, `qualis-theme`, damit
 
 ## Sprachen
 
-Qualis UI und diese Dokumentation gibt es auf Englisch, Italienisch, Spanisch, Deutsch, Hindi, Russisch, Japanisch und vereinfachtem Chinesisch. Die Sprache wählst du oben rechts neben den Einstellungen; bis dahin folgt die UI der Sprache des Browsers oder ist auf Englisch, wenn Qualis diese Sprache nicht hat. Die Wahl wird in einem Cookie des Browsers gespeichert, `qualis-language`.
+Qualis UI und diese Dokumentation gibt es auf Englisch, Italienisch, Spanisch, Deutsch, Hindi, Russisch, Japanisch und vereinfachtem Chinesisch. Die Sprache wählst du in den Einstellungen oder über die Weltkugel neben dem Zahnrad; bis dahin folgt die UI der Sprache des Browsers oder ist auf Englisch, wenn Qualis diese Sprache nicht hat. Die Wahl wird in einem Cookie des Browsers gespeichert, `qualis-language`.
 
 Auch die Namen und Seiten der mitgelieferten Regeln sind übersetzt; die Regeln anderer Plugins erscheinen so, wie ihre Autoren sie geschrieben haben. Der Befehl `qualis`, seine Berichte und die Meldungen der Befunde sind auf Englisch.
 

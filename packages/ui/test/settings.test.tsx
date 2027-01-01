@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { Languages } from "@qualis/i18n";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FilteredRows } from "../components/hero/ProjectTable/components/FilteredRows/index.tsx";
@@ -23,6 +24,7 @@ afterEach(() => {
   vi.clearAllMocks();
   vi.unstubAllGlobals();
   document.cookie = "qualis-theme=; max-age=0; path=/";
+  document.cookie = "qualis-language=; max-age=0; path=/";
 });
 
 describe("the settings", () => {
@@ -60,6 +62,19 @@ describe("the settings", () => {
 
     expect(names("Appearance")).toEqual(["Light"]);
     expect(screen.queryByRole("group", { name: "Moving lines" })).toBeNull();
+  });
+
+  it("offer the languages, and keep the chosen one in this browser", () => {
+    open({ look: "read", mode: "light", moves: false });
+
+    const list = screen.getByRole<HTMLSelectElement>("combobox", { name: "Language" });
+
+    expect([...list.options].map(({ text }) => text)).toEqual(Languages.ALL.map(({ name }) => name));
+    expect(list.value).toBe("en");
+
+    fireEvent.change(list, { target: { value: "it" } });
+    expect(document.cookie).toBe("qualis-language=it");
+    expect(router.refresh).toHaveBeenCalledTimes(1);
   });
 
   it("keep a choice in this browser and show the page with it", () => {

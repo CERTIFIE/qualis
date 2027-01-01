@@ -6,6 +6,7 @@ import { Looks } from "@/components/shared/lib/looks";
 import type { Look } from "@/lib/theme";
 import { SettingsPlace } from "../lib/settings-place";
 import { Choices } from "./components/Choices";
+import { LanguageList } from "./components/LanguageList";
 import { ScreenHalf } from "./components/ScreenHalf";
 import { SettingRow } from "./components/SettingRow";
 import { useThemeChoice } from "./lib/use-theme-choice";
@@ -13,8 +14,8 @@ import type { ThemeChoice } from "@/types/theme-choice";
 import { useI18n } from "#i18n";
 
 /**
- * The settings of this browser: the look of the UI, light or dark, and whether its lines move. It is outside the frame
- * of the look, so it stays open while the reader tries another one; `SettingsButton` opens it.
+ * The settings of this browser: the language, the look of the UI, light or dark, and whether its lines move. It is
+ * outside the frame of the look, so it stays open while the reader tries another one; `SettingsButton` opens it.
  */
 export function SettingsDialog(props: ThemeChoice) {
   const { t } = useI18n();
@@ -58,6 +59,9 @@ export function SettingsDialog(props: ThemeChoice) {
         </button>
       </div>
       <div className="py-2">
+        <SettingRow name={t("page.language")} note={t("settings.note.language")}>
+          <LanguageList />
+        </SettingRow>
         <SettingRow name={t("settings.theme")} note={isRead ? t("settings.note.read") : t("settings.note.hero")}>
           <Choices
             label={t("settings.theme")}

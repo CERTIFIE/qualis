@@ -1,7 +1,7 @@
 ---
 title: 使用 Qualis UI
 description: 展示用 qualis 命令分析过的仓库：它们的结果、所属的解决方案以及收藏。
-source: a9132c7aacce355e
+source: dae2dd8a1fcaeda3
 ---
 Qualis UI 展示 `qualis` 命令的结果：项目、质量门禁、问题、代码、规则和历史。它读取的[报告格式](report-format.html)与任何其他工具所读取的相同。安装方法请参阅[安装 Qualis UI](ui-install.html)。
 
@@ -44,7 +44,7 @@ UI 默认以 Hero 打开，浅色或深色跟随系统。**动态线条**可关�
 
 ## 语言
 
-Qualis UI 和本文档提供英语、意大利语、西班牙语、德语、印地语、俄语、日语和简体中文版本。语言在右上角的设置旁边选择；在选择之前，UI 使用浏览器的语言，如果 Qualis 没有该语言，则使用英语。选择保存在浏览器的 Cookie `qualis-language` 中。
+Qualis UI 和本文档提供英语、意大利语、西班牙语、德语、印地语、俄语、日语和简体中文版本。语言在设置中选择，也可以通过齿轮旁边的地球图标选择；在选择之前，UI 使用浏览器的语言，如果 Qualis 没有该语言，则使用英语。选择保存在浏览器的 Cookie `qualis-language` 中。
 
 内置规则的名称和页面也已翻译；其他插件的规则按其作者所写的内容显示。`qualis` 命令、它的报告以及问题的消息均为英语。
 
