@@ -13,7 +13,7 @@ Metrics describe the code without judging it; rules and the quality gate judge. 
 | Comment lines | Lines containing comment text with at least one letter or digit. Decorative lines such as `/*` or `// -----` are not counted. |
 | Comment density | Comment lines ÷ (lines of code + comment lines) × 100. |
 | Functions | Function-like elements with a body: functions, methods, constructors, accessors, local functions and lambdas. |
-| Classes | Classes (TypeScript, JavaScript) and classes, structs and records (C#). |
+| Classes | Classes (TypeScript, JavaScript, Ruby) and classes, structs and records (C#). |
 | Statements | Executable statements; blocks and empty statements are not counted. |
 
 ## Cyclomatic complexity
@@ -24,6 +24,7 @@ McCabe's cyclomatic complexity counts the linearly independent paths through a f
 |---|---|
 | TypeScript, JavaScript | `if`, `?:`, `for`, `for…in`, `for…of`, `while`, `do`, each `case` (not `default`), `catch`, `&&`, `\|\|`, `??`, `&&=`, `\|\|=`, `??=` |
 | C# | `if`, `?:`, `for`, `foreach`, `while`, `do`, each `case` label, each switch-expression arm except the discard `_`, `catch`, `&&`, `\|\|`, `??`, `??=` |
+| Ruby | `if`, `unless`, `elsif`, `?:`, `while`, `until`, `for`, each value of a `when`, each `in` pattern except one that takes everything, `rescue`, `&&`, `\|\|`, `and`, `or`, `&&=`, `\|\|=` |
 
 A file's complexity is the sum over its functions plus the decision points outside functions. NIST SP 500-235 recommends a limit of 10 per function; ISO/IEC 5055 flags functions above 20. Qualis groups functions into the bands of the SEI C4 reference guide:
 
@@ -42,7 +43,7 @@ Cognitive complexity estimates how hard a function is to *understand* rather tha
 
 - **+1 for each break in the linear flow**: `if`, `else if`, `else`, `?:`, `switch`, loops, `catch`, labelled `break`/`continue` (TypeScript), `goto` (C#), each sequence of like logical operators (`a && b && c` counts 1, `a && b || c` counts 2) and each recursive call.
 - **+1 per nesting level** for the structures that nest (`if`, `?:`, `switch`, loops, `catch`) — but not for `else if` and `else`.
-- **Nesting increases** inside those structures and inside nested functions and lambdas; their structures count toward the enclosing function.
+- **Nesting increases** inside those structures and inside nested functions and lambdas; their structures count toward the enclosing function. In Ruby `case` stands for `switch` and `rescue` for `catch`; an ordinary block adds nesting without being a function of its own.
 - **Shorthand is free**: `?.` and `??` do not add anything.
 
 A `switch` with many cases costs 1 instead of one per case, which is why it can have a high cyclomatic but a low cognitive complexity.

@@ -1,0 +1,32 @@
+{
+  "name": "@qualis/plugin-ruby",
+  "version": "0.1.1",
+  "description": "Qualis language plugin for Ruby and Ruby on Rails, built on tree-sitter (WebAssembly).",
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "grammar"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build:grammar": "node scripts/copy-grammar.mjs"
+  },
+  "dependencies": {
+    "@qualis/plugin-api": "workspace:*",
+    "web-tree-sitter": "^0.27.2"
+  },
+  "devDependencies": {
+    "tree-sitter-ruby": "0.23.1"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

@@ -1,9 +1,9 @@
 ---
 title: Plugins hinzufügen
 description: Die Plugins, die mit dem Befehl qualis kommen, ihre Optionen und wie du weitere installierst und aktivierst.
-source: f974265bd6a72e08
+source: 4d27fc19302190fe
 ---
-Plugins bringen Qualis eine Sprache bei oder fügen einer Sprache Regeln hinzu. Die CLI bringt vier davon mit, installiert und standardmäßig aktiviert: Ist dein Code TypeScript, JavaScript oder C#, gibt es nichts zu tun.
+Plugins bringen Qualis eine Sprache bei oder fügen einer Sprache Regeln hinzu. Die CLI bringt fünf davon mit, installiert und standardmäßig aktiviert: Ist dein Code TypeScript, JavaScript, C# oder Ruby, gibt es nichts zu tun.
 
 ## Mitgelieferte Plugins
 
@@ -11,6 +11,7 @@ Plugins bringen Qualis eine Sprache bei oder fügen einer Sprache Regeln hinzu. 
 |---|---|---|
 | `@qualis/plugin-typescript` | Sprache | TypeScript und JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), mit Typinformationen |
 | `@qualis/plugin-csharp` | Sprache | C# (`.cs`), mit tree-sitter: kein .NET nötig |
+| `@qualis/plugin-ruby` | Sprache | Ruby (`.rb .rake .gemspec .ru`) und ERB-Templates (`.erb`), mit tree-sitter: kein Ruby nötig. Seine Regeln für Ruby on Rails laufen dort, wo das Projekt Rails verwendet |
 | `@qualis/plugin-eslint` | Regelpaket | Ergänzt TypeScript und JavaScript um die empfohlenen Regeln von ESLint und typescript-eslint |
 | `@qualis/plugin-roslyn` | Regelpaket | Ergänzt C# um die Codeanalyseregeln von Microsoft .NET (CA); braucht das .NET SDK 10 |
 
@@ -54,6 +55,7 @@ Es listet die Regeln der konfigurierten Plugins auf und ob jede aktiviert ist. F
 | Plugin | Optionen |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`: Pfad der TypeScript-Konfiguration (Standard `tsconfig.json`). `typeCheck`: `false` deaktiviert die typbasierten Regeln. |
+| `@qualis/plugin-ruby` | `rails`: `true` oder `false` schaltet die Regeln für Ruby on Rails in allen Dateien ein oder aus. Standardmäßig laufen sie, wenn ein `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` oder `*.gemspec` im Ordner der Datei oder in einem darüber `rails` oder `railties` nennt, und wenn das Projekt keine dieser Dateien hat. |
 | `@qualis/plugin-eslint` | `typeChecked`: führt die typbasierten Regeln von typescript-eslint aus (Standard: wenn `tsconfig.json` im Stammverzeichnis des Projekts liegt). `dependencyCheck`: `false` schaltet die Prüfung auf fehlende Abhängigkeiten ab (siehe unten). |
 | `@qualis/plugin-roslyn` | `solution` oder `projects`: was geladen wird (Standard: die `.slnx`/`.sln` im Stammverzeichnis, sonst jede `.csproj`). `restore`: `false` überspringt das automatische `dotnet restore` von Projekten, die nie wiederhergestellt wurden (eine Wiederherstellung bricht nach 10 Minuten ab). `timeoutMinutes`: wie lange die gesamte Analyse dauern darf (Standard 30); die Ziele müssen im analysierten Ordner liegen. |
 

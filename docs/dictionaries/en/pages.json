@@ -68,6 +68,7 @@
   "plugin": {
     "csharp": "Analyses C# with the tree-sitter C# grammar (syntax only, no semantic model).",
     "eslint": "Runs the recommended rules of ESLint and typescript-eslint (strict rules available, disabled by default).",
+    "ruby": "Analyses Ruby and the ERB templates with the tree-sitter Ruby grammar, with rules for Ruby on Rails (syntax only, no Ruby needed).",
     "roslyn": "Runs the Microsoft .NET code analysis rules (CA) with semantic information from the compiled projects.",
     "typescript": "Analyses TypeScript and JavaScript with the TypeScript compiler API (syntax and type information).",
     "sensitive-data": "Looks for secrets and personal data in the files git does not ignore, whatever their language."

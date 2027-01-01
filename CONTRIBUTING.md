@@ -81,6 +81,7 @@ packages/i18n          Languages of the UI and the documentation: the list, mess
 packages/ui            Web UI (Next.js), the `qualis-ui` package; Docker image in packages/ui/Dockerfile
 plugins/typescript     TypeScript/JavaScript plugin
 plugins/csharp         C# plugin (tree-sitter)
+plugins/ruby           Ruby, ERB and Ruby on Rails plugin (tree-sitter)
 plugins/eslint         ESLint + typescript-eslint rule pack
 plugins/roslyn         Roslyn rule pack (C# helper and its tests in dotnet/, npm wrapper in src/)
 docs                   Documentation site: pages in docs/content/, generator in docs/build/

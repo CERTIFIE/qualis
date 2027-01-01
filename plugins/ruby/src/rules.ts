@@ -1,0 +1,66 @@
+import type { Rule } from "./rule.js";
+import { noCommandInjection, noDebugger, noEval } from "./rules/code-execution.js";
+import { commentedOutCode, todoComment } from "./rules/comments.js";
+import { cognitiveComplexity, fileTooLong, functionComplexity, tooManyParameters } from "./rules/complexity.js";
+import { railsAnchoredFormat, railsNoSkippedValidations } from "./rules/rails/models.js";
+import {
+  railsNoCsrfBypass,
+  railsNoDynamicRender,
+  railsNoMassAssignment,
+  railsNoOpenRedirect,
+  railsNoPathTraversal,
+  railsNoUnsafeReflection,
+} from "./rules/rails/requests.js";
+import { railsNoDisabledSsl, railsUseTimeZone } from "./rules/rails/settings.js";
+import { railsDynamicSqlReview, railsNoSqlInjection } from "./rules/rails/sql.js";
+import { railsNoUnescapedOutput } from "./rules/rails/views.js";
+import { noCompareNaN, noEmptyRescue, noRescueException, noReturnInEnsure } from "./rules/reliability.js";
+import {
+  noCertificateValidationBypass,
+  noHardcodedCredentials,
+  noUnsafeDeserialization,
+  noWeakCipher,
+  noWeakHash,
+} from "./rules/security.js";
+
+/** The rules about the language: they run on every Ruby file. */
+const RUBY_RULES: Rule[] = [
+  noEval,
+  noCommandInjection,
+  noUnsafeDeserialization,
+  noWeakHash,
+  noWeakCipher,
+  noCertificateValidationBypass,
+  noHardcodedCredentials,
+  noDebugger,
+  noRescueException,
+  noEmptyRescue,
+  noReturnInEnsure,
+  noCompareNaN,
+  cognitiveComplexity,
+  functionComplexity,
+  tooManyParameters,
+  fileTooLong,
+  todoComment,
+  commentedOutCode,
+];
+
+/** The rules about Ruby on Rails: they run on the files of the projects that use it. */
+export const RAILS_RULES: Rule[] = [
+  railsNoSqlInjection,
+  railsDynamicSqlReview,
+  railsNoMassAssignment,
+  railsNoOpenRedirect,
+  railsNoDynamicRender,
+  railsNoUnsafeReflection,
+  railsNoPathTraversal,
+  railsNoCsrfBypass,
+  railsNoUnescapedOutput,
+  railsAnchoredFormat,
+  railsNoDisabledSsl,
+  railsNoSkippedValidations,
+  railsUseTimeZone,
+];
+
+/** The rules of the plugin, in the order of its manifest. */
+export const RULES: Rule[] = [...RUBY_RULES, ...RAILS_RULES];

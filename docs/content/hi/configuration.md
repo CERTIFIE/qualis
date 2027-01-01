@@ -1,7 +1,7 @@
 ---
 title: कॉन्फ़िगरेशन
 description: qualis.config.json फ़ाइल: फ़ाइलें, प्लगइन, नियम, रिपोर्ट, नया कोड, क्वालिटी गेट और आउटपुट।
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis प्रोजेक्ट के रूट से `qualis.config.json` (या `.qualis.json`) पढ़ता है। हर फ़ील्ड वैकल्पिक है; `qualis init` शुरुआती फ़ाइल लिखता है। फ़ाइल को [config.schema.json](schemas/config.schema.json) से जाँचा जाता है, और अमान्य फ़ाइल विश्लेषण को एग्ज़िट कोड 2 के साथ रोक देती है।
 
@@ -40,7 +40,7 @@ Qualis प्रोजेक्ट के रूट से `qualis.config.json` 
 | `exclude` | `[]` | छोड़ने के लिए अतिरिक्त पैटर्न। |
 | `respectGitignore` | `true` | git वर्किंग ट्री के अंदर केवल वे फ़ाइलें ली जाती हैं जिन्हें git ट्रैक करता है या अनदेखा नहीं करता। |
 
-ये पैटर्न हमेशा बाहर रहते हैं: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`। 2 MB से बड़ी फ़ाइलें छोड़ी जाती हैं और रिपोर्ट के डायग्नोस्टिक में सूचीबद्ध होती हैं। फ़ाइल का विश्लेषण तभी होता है जब कोई प्लगइन उसका एक्सटेंशन सँभालता हो।
+ये पैटर्न हमेशा बाहर रहते हैं: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`। 2 MB से बड़ी फ़ाइलें छोड़ी जाती हैं और रिपोर्ट के डायग्नोस्टिक में सूचीबद्ध होती हैं। फ़ाइल का विश्लेषण तभी होता है जब कोई प्लगइन उसका एक्सटेंशन सँभालता हो।
 
 ### टेस्ट कोड
 
@@ -48,7 +48,7 @@ Qualis प्रोजेक्ट के रूट से `qualis.config.json` 
 
 | फ़ील्ड | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | टेस्ट कोड के पैटर्न। डिफ़ॉल्ट सूची की जगह लेते हैं; `[]` हर फ़ाइल को प्रोडक्शन कोड मानता है। |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | टेस्ट कोड के पैटर्न। डिफ़ॉल्ट सूची की जगह लेते हैं; `[]` हर फ़ाइल को प्रोडक्शन कोड मानता है। |
 
 डिफ़ॉल्ट मान `testing/` जैसे फ़ोल्डर शामिल नहीं करते, जिनमें टेस्ट के सहायक हो सकते हैं, पर प्रोडक्शन कोड भी (दस्तावेज़ों का पेज, उपयोगकर्ताओं को दी जाने वाली `*.Testing` लाइब्रेरी)। जब वे टेस्ट कोड हों, तो उन्हें जोड़ें:
 
@@ -179,10 +179,10 @@ Qualis डिफ़ॉल्ट रूप से जो भी सीमाए�
 
 | सीमा | डिफ़ॉल्ट | इससे बदलें |
 |---|---|---|
-| फ़ंक्शन की संज्ञानात्मक जटिलता | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| फ़ंक्शन की साइक्लोमैटिक जटिलता (नियम डिफ़ॉल्ट रूप से बंद) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| फ़ंक्शन के पैरामीटर | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| फ़ाइल के कोड की पंक्तियाँ | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| फ़ंक्शन की संज्ञानात्मक जटिलता | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| फ़ंक्शन की साइक्लोमैटिक जटिलता (नियम डिफ़ॉल्ट रूप से बंद) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| फ़ंक्शन के पैरामीटर | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| फ़ाइल के कोड की पंक्तियाँ | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | दोहराया गया ब्लॉक | 100 टोकन, 10 पंक्तियाँ | `duplication.minTokens`, `duplication.minLines` |
 | रखरखाव रेटिंग: A, B, C, D के लिए ऋण अनुपात की सीमाएँ | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | ऋण अनुपात के लिए एक पंक्ति की विकास लागत | 30 मिनट | `ratings.developmentCostMinutesPerLine` |

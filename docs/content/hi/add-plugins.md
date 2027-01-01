@@ -1,9 +1,9 @@
 ---
 title: प्लगइन जोड़ें
 description: qualis कमांड के साथ आने वाले प्लगइन, उनके विकल्प, और दूसरे प्लगइन इंस्टॉल और चालू करने का तरीका।
-source: f974265bd6a72e08
+source: 4d27fc19302190fe
 ---
-प्लगइन Qualis को कोई भाषा सिखाते हैं, या किसी भाषा में नियम जोड़ते हैं। CLI के साथ चार प्लगइन आते हैं, जो इंस्टॉल और डिफ़ॉल्ट रूप से चालू होते हैं: अगर आपका कोड TypeScript, JavaScript या C# में है, तो कुछ करने की ज़रूरत नहीं।
+प्लगइन Qualis को कोई भाषा सिखाते हैं, या किसी भाषा में नियम जोड़ते हैं। CLI के साथ पाँच प्लगइन आते हैं, जो इंस्टॉल और डिफ़ॉल्ट रूप से चालू होते हैं: अगर आपका कोड TypeScript, JavaScript, C# या Ruby में है, तो कुछ करने की ज़रूरत नहीं।
 
 ## साथ आए प्लगइन
 
@@ -11,6 +11,7 @@ source: f974265bd6a72e08
 |---|---|---|
 | `@qualis/plugin-typescript` | भाषा | TypeScript और JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), टाइप की जानकारी के साथ |
 | `@qualis/plugin-csharp` | भाषा | C# (`.cs`), tree-sitter से: .NET की ज़रूरत नहीं |
+| `@qualis/plugin-ruby` | भाषा | Ruby (`.rb .rake .gemspec .ru`) और ERB टेम्पलेट (`.erb`), tree-sitter से: Ruby की ज़रूरत नहीं। इसके Ruby on Rails के नियम वहाँ चलते हैं जहाँ प्रोजेक्ट Rails का उपयोग करता है |
 | `@qualis/plugin-eslint` | नियम पैक | TypeScript और JavaScript में ESLint और typescript-eslint के अनुशंसित नियम जोड़ता है |
 | `@qualis/plugin-roslyn` | नियम पैक | C# में Microsoft .NET कोड विश्लेषण नियम (CA) जोड़ता है; .NET SDK 10 चाहिए |
 
@@ -54,6 +55,7 @@ qualis rules
 | प्लगइन | विकल्प |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`: TypeScript कॉन्फ़िगरेशन का पथ (डिफ़ॉल्ट `tsconfig.json`)। `typeCheck`: `false` टाइप पर आधारित नियम बंद करता है। |
+| `@qualis/plugin-ruby` | `rails`: `true` या `false` हर फ़ाइल में Ruby on Rails के नियम चालू या बंद करता है। डिफ़ॉल्ट रूप से वे तब चलते हैं जब फ़ाइल के फ़ोल्डर या उससे ऊपर के किसी फ़ोल्डर का `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` या `*.gemspec` `rails` या `railties` का नाम लेता है, और तब जब प्रोजेक्ट में इनमें से कोई फ़ाइल नहीं है। |
 | `@qualis/plugin-eslint` | `typeChecked`: typescript-eslint के टाइप पर आधारित नियम चलाएँ (डिफ़ॉल्ट: जब प्रोजेक्ट के रूट में `tsconfig.json` मौजूद हो)। `dependencyCheck`: `false` अनुपस्थित निर्भरताओं की जाँच बंद करता है (नीचे देखें)। |
 | `@qualis/plugin-roslyn` | `solution` या `projects`: क्या लोड करना है (डिफ़ॉल्ट: रूट में मौजूद `.slnx`/`.sln`, नहीं तो हर `.csproj`)। `restore`: `false` उन प्रोजेक्ट का स्वचालित `dotnet restore` छोड़ देता है जो कभी रिस्टोर नहीं हुए (रिस्टोर 10 मिनट बाद रुक जाता है)। `timeoutMinutes`: पूरा विश्लेषण कितनी देर चल सकता है (डिफ़ॉल्ट 30); लोड होने वाली चीज़ें विश्लेषित फ़ोल्डर के अंदर होनी चाहिए। |
 

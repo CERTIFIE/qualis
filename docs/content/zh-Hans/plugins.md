@@ -1,7 +1,7 @@
 ---
 title: 编写插件
 description: 编写 Qualis 插件所需的内容和步骤（可以是 JavaScript 模块，也可以是任意语言的程序），以及完整的协议。
-source: 3a4c946cbea9dd3c
+source: 4e6a5cb89027d965
 ---
 插件声明它支持的语言和规则，并为每个文件返回问题（语言插件还返回度量）。其他一切（重复检测、覆盖率、测试、新代码、评级、质量门禁、报告）都由核心完成，因此插件可以保持小巧。
 
@@ -33,7 +33,7 @@ source: 3a4c946cbea9dd3c
 
 | 种类 | 负责文件 | 返回 | 示例 |
 |---|---|---|---|
-| `language`（默认） | 是：具有其扩展名的文件 | 问题和度量 | `@qualis/plugin-typescript`, `@qualis/plugin-csharp` |
+| `language`（默认） | 是：具有其扩展名的文件 | 问题和度量 | `@qualis/plugin-typescript`, `@qualis/plugin-csharp`、`@qualis/plugin-ruby` |
 | `rule-pack` | 否：它接收所列语言的文件，这些文件由语言插件负责 | 仅问题 | `@qualis/plugin-eslint`, `@qualis/plugin-roslyn` |
 
 规则包封装现有的分析器（ESLint、Roslyn、Semgrep、团队自己的检查），无需重新实现指标。规则可以声明 `supersedes: ["other-plugin:rule"]`：当它已启用且其规则包成功准备时，被取代的规则不会运行，因此同一问题不会报告两次。当规则包在 `prepare` 中抛出异常时（例如因为项目无法构建），其规则会被跳过并给出警告，被取代的规则照常运行。

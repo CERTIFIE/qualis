@@ -1,7 +1,7 @@
 ---
 title: Metriken
 description: Was jede Metrik misst, wie sie berechnet wird und wie man sie liest.
-source: 6ead1f8fe433719e
+source: e5b857232a87f6f9
 ---
 Metriken beschreiben den Code, ohne ihn zu beurteilen; das tun die Regeln und das Quality Gate. Jede der folgenden Metriken wird vom Sprach-Plugin für jede Datei und jede Funktion berechnet und vom Kern zusammengefasst. Plugins von Dritten folgen denselben Definitionen, die Teil des [Plugin-Vertrags](plugins.html) sind.
 
@@ -14,7 +14,7 @@ Metriken beschreiben den Code, ohne ihn zu beurteilen; das tun die Regeln und da
 | Kommentarzeilen | Zeilen mit Kommentartext, der mindestens einen Buchstaben oder eine Ziffer enthält. Zierzeilen wie `/*` oder `// -----` zählen nicht. |
 | Kommentardichte | Kommentarzeilen ÷ (Codezeilen + Kommentarzeilen) × 100. |
 | Funktionen | Funktionsartige Elemente mit Rumpf: Funktionen, Methoden, Konstruktoren, Accessoren, lokale Funktionen und Lambdas. |
-| Klassen | Klassen (TypeScript, JavaScript) sowie Klassen, Structs und Records (C#). |
+| Klassen | Klassen (TypeScript, JavaScript, Ruby) sowie Klassen, Structs und Records (C#). |
 | Anweisungen | Ausführbare Anweisungen; Blöcke und leere Anweisungen zählen nicht. |
 
 ## Zyklomatische Komplexität
@@ -25,6 +25,7 @@ Die zyklomatische Komplexität nach McCabe zählt die linear unabhängigen Pfade
 |---|---|
 | TypeScript, JavaScript | `if`, `?:`, `for`, `for…in`, `for…of`, `while`, `do`, jedes `case` (nicht `default`), `catch`, `&&`, `\|\|`, `??`, `&&=`, `\|\|=`, `??=` |
 | C# | `if`, `?:`, `for`, `foreach`, `while`, `do`, jedes `case`-Label, jeder Zweig eines switch-Ausdrucks außer dem Discard `_`, `catch`, `&&`, `\|\|`, `??`, `??=` |
+| Ruby | `if`, `unless`, `elsif`, `?:`, `while`, `until`, `for`, jeder Wert eines `when`, jedes `in`-Muster außer dem, das alles annimmt, `rescue`, `&&`, `\|\|`, `and`, `or`, `&&=`, `\|\|=` |
 
 Die Komplexität einer Datei ist die Summe über ihre Funktionen plus die Entscheidungspunkte außerhalb von Funktionen. NIST SP 500-235 empfiehlt ein Limit von 10 je Funktion; ISO/IEC 5055 beanstandet Funktionen über 20. Qualis ordnet Funktionen in die Stufen des SEI-C4-Referenzleitfadens ein:
 
@@ -43,7 +44,7 @@ Die kognitive Komplexität schätzt, wie schwer eine Funktion zu *verstehen* ist
 
 - **+1 für jede Unterbrechung des linearen Ablaufs**: `if`, `else if`, `else`, `?:`, `switch`, Schleifen, `catch`, `break`/`continue` mit Label (TypeScript), `goto` (C#), jede Folge gleicher logischer Operatoren (`a && b && c` zählt 1, `a && b || c` zählt 2) und jeder rekursive Aufruf.
 - **+1 je Verschachtelungsebene** für die Strukturen, die verschachteln (`if`, `?:`, `switch`, Schleifen, `catch`), aber nicht für `else if` und `else`.
-- **Die Verschachtelung steigt** innerhalb dieser Strukturen und innerhalb verschachtelter Funktionen und Lambdas; deren Strukturen zählen zur umgebenden Funktion.
+- **Die Verschachtelung steigt** innerhalb dieser Strukturen und innerhalb verschachtelter Funktionen und Lambdas; deren Strukturen zählen zur umgebenden Funktion. In Ruby steht `case` für `switch` und `rescue` für `catch`; ein gewöhnlicher Block erhöht die Verschachtelung, ohne eine eigene Funktion zu sein.
 - **Kurzschreibweisen sind frei**: `?.` und `??` zählen nicht.
 
 Ein `switch` mit vielen Fällen kostet 1 statt eins je Fall. Deshalb kann er eine hohe zyklomatische, aber eine niedrige kognitive Komplexität haben.

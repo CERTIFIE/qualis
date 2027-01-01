@@ -63,6 +63,8 @@ export class Vocabulary {
     typescript: { name: "TypeScript", color: "bg-fill-typescript" },
     javascript: { name: "JavaScript", color: "bg-(--r-c)" },
     csharp: { name: "C#", color: "bg-dup" },
+    ruby: { name: "Ruby", color: "bg-fill-bug" },
+    erb: { name: "ERB", color: "bg-fill-major" },
   };
 
   private static readonly EXTENSION_MARK: Record<string, string> = {
@@ -75,6 +77,9 @@ export class Vocabulary {
     mjs: "JS",
     cjs: "JS",
     cs: "C#",
+    rake: "RB",
+    gemspec: "RB",
+    ru: "RB",
   };
 
   static isCount(metric: GateMetric): metric is CountMetric {

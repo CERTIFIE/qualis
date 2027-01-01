@@ -1,7 +1,7 @@
 ---
 title: Configurazione
 description: Il file qualis.config.json: file, plugin, regole, report, codice nuovo, quality gate e output.
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis legge `qualis.config.json` (o `.qualis.json`) dalla radice del progetto. Ogni campo è facoltativo; `qualis init` scrive un file di partenza. Il file è validato con [config.schema.json](schemas/config.schema.json), e un file non valido ferma l'analisi con codice di uscita 2.
 
@@ -40,7 +40,7 @@ In una cartella che contiene più progetti (un monorepo con workspace, una soluz
 | `exclude` | `[]` | Altri modelli da saltare. |
 | `respectGitignore` | `true` | Dentro una cartella di lavoro git si considerano solo i file tracciati o non ignorati da git. |
 
-Questi modelli sono sempre esclusi: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`. I file oltre 2 MB sono saltati ed elencati nella diagnostica del report. Un file è analizzato solo se un plugin gestisce la sua estensione.
+Questi modelli sono sempre esclusi: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. I file oltre 2 MB sono saltati ed elencati nella diagnostica del report. Un file è analizzato solo se un plugin gestisce la sua estensione.
 
 ### Codice di test
 
@@ -48,7 +48,7 @@ Questi modelli sono sempre esclusi: `node_modules`, `.git`, `.qualis`, `dist`, `
 
 | Campo | Predefinito | Significato |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | Modelli del codice di test. Sostituisce l'elenco predefinito; `[]` tratta ogni file come codice di produzione. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Modelli del codice di test. Sostituisce l'elenco predefinito; `[]` tratta ogni file come codice di produzione. |
 
 I valori predefiniti lasciano fuori cartelle come `testing/`, che possono contenere funzioni di supporto ai test ma anche codice di produzione (una pagina di documentazione, una libreria `*.Testing` distribuita agli utenti). Aggiungile quando sono codice di test:
 
@@ -179,10 +179,10 @@ Ogni soglia che Qualis applica per impostazione predefinita, e dove cambiarla. I
 
 | Soglia | Predefinito | Si cambia con |
 |---|---|---|
-| Complessità cognitiva di una funzione | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| Complessità ciclomatica di una funzione (regola disattivata per impostazione predefinita) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| Parametri di una funzione | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| Linee di codice di un file | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| Complessità cognitiva di una funzione | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| Complessità ciclomatica di una funzione (regola disattivata per impostazione predefinita) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| Parametri di una funzione | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| Linee di codice di un file | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | Blocco duplicato | 100 token, 10 linee | `duplication.minTokens`, `duplication.minLines` |
 | Valutazione della manutenibilità: limiti del rapporto di debito per A, B, C, D | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | Costo di sviluppo di una linea, per il rapporto di debito | 30 min | `ratings.developmentCostMinutesPerLine` |

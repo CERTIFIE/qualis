@@ -8,7 +8,7 @@ Duplicated code is a maintainability weakness (CWE-1041, Use of Redundant Code):
 
 Qualis finds **type-1 clones** in the classification of Roy and Cordy: identical code fragments, ignoring layout and comments.
 
-1. Each plugin turns a file into a token stream. Comments and whitespace are not tokens; import declarations (TypeScript) and `using` directives (C#) are left out, because similar import lists are not duplication.
+1. Each plugin turns a file into a token stream. Comments and whitespace are not tokens; import declarations (TypeScript), `using` directives (C#) and `require` lines (Ruby) are left out, because similar import lists are not duplication.
 2. The core hashes every window of `minTokens` consecutive tokens (Karp-Rabin rolling hash) across all files.
 3. Matching windows are extended into the longest common blocks and verified token by token.
 4. A block is reported when it has at least `minTokens` tokens (default 100) and spans at least `minLines` lines (default 10) in every occurrence. Occurrences overlapping each other in the same file are discarded.

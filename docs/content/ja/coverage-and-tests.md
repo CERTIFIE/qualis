@@ -1,7 +1,7 @@
 ---
 title: カバレッジとテスト
 description: コードカバレッジ（LCOV、Cobertura、OpenCover、JaCoCo、Clover、Go）とテスト結果（JUnit XML、TRX）を取り込みます。
-source: daa2ba5b5daa7597
+source: 2be169140f6cc6cd
 ---
 Qualis は、テストランナーが出力したレポートを読み取ります。`coverage.reports` と `tests.reports`（glob パターン）、または `--coverage` と `--tests` で設定します。[`tests.run`](#run-the-tests-before-the-analysis) に記載したコマンドで、解析の前に Qualis 自身がテストを実行することもできます。
 
@@ -53,7 +53,7 @@ Qualis がテストを実行するのは、`tests.run` に指定があり、プ�
 
 | 形式 | 出力するツール |
 |---|---|
-| LCOV (`lcov.info`) | Vitest、Jest、c8、nyc、Istanbul、ほか多数 |
+| LCOV (`lcov.info`) | Vitest、Jest、c8、nyc、Istanbul、SimpleCov（simplecov-lcov）、ほか多数 |
 | Cobertura XML | coverlet / `dotnet test --collect "XPlat Code Coverage"`、Python の coverage.py、ほか多数 |
 | OpenCover XML | `Format=opencover` を指定した coverlet、OpenCover、AltCover |
 | JaCoCo XML (`jacoco.xml`) | Maven（`jacoco:report`）または Gradle（`jacocoTestReport`、XML を有効化）の JaCoCo、Kotlin とほかの JVM 言語 |
@@ -80,9 +80,9 @@ Qualis がテストを実行するのは、`tests.run` に指定があり、プ�
 テストランナーは通常、テストが読み込んだファイルだけを報告します。どのテストもインポートしないページやモジュールはまったく現れず、無視するとカバレッジが過大になります。そのため Qualis は既定で（`coverage.missingFiles: "uncovered"`）、どのレポートにも出てこない解析済みのソースファイルをすべて **未カバー** として数えます。カバー対象の行は、言語プラグインが提供する場合はカバレッジツールが計測対象とする行（`executableLines`）、それ以外の場合はコード行です。これは、少なくとも 1 つのレポートに現れる言語にだけ適用されます。TypeScript のカバレッジはあるが .NET のカバレッジはないプロジェクトが、C# のファイルのせいで不利になることはありません。レポートでは、これらのファイルに `coverage.notInReports: true` が付きます。
 
 > [!NOTE]
-> レポートにないファイルのカバー対象の行は見積もりです。C# プラグインは coverlet と同じように、文、メソッド本体の波括弧、式本体、初期化子を数えます。実際のプロジェクトでは、coverlet が計測した行との差は 6% 以内でした。インターフェイスは行を数えません。TypeScript プラグインはコード行を使います。これは V8 ベースのカバレッジ（Node.js、c8）に非常に近く、文ベースのカバレッジ（Istanbul）より多くなります。正確な値を得るには、すべてのソースファイルを報告するようにテストランナーを設定するか（たとえば Vitest の `coverage.include`、c8 の `--all`）、`coverage.missingFiles` を `"ignore"` にしてそのようなファイルを除いてください。
+> レポートにないファイルのカバー対象の行は見積もりです。C# プラグインは coverlet と同じように、文、メソッド本体の波括弧、式本体、初期化子を数えます。実際のプロジェクトでは、coverlet が計測した行との差は 6% 以内でした。インターフェイスは行を数えません。TypeScript プラグインはコード行を使います。これは V8 ベースのカバレッジ（Node.js、c8）に非常に近く、文ベースのカバレッジ（Istanbul）より多くなります。Ruby プラグインは、Ruby 自身の `Coverage` モジュールが対象とする行を数えます。正確な値を得るには、すべてのソースファイルを報告するようにテストランナーを設定するか（たとえば Vitest の `coverage.include`、c8 の `--all`）、`coverage.missingFiles` を `"ignore"` にしてそのようなファイルを除いてください。
 
-テストコード（[`tests.sources`](configuration.html#test-code)）がカバーされることは求められません。レポートからも、レポートにないファイルからも除かれます。ほかのファイルは `coverage.exclude` で除外します。既定の一覧は `**/*.d.ts` と `**/*.config.{js,cjs,mjs,ts,cts,mts}` です。`coverage.exclude` を設定すると、この一覧は置き換えられます。
+テストコード（[`tests.sources`](configuration.html#test-code)）がカバーされることは求められません。レポートからも、レポートにないファイルからも除かれます。ほかのファイルは `coverage.exclude` で除外します。既定の一覧は `**/*.d.ts`、`**/*.config.{js,cjs,mjs,ts,cts,mts}`、`**/*.{gemspec,rake,ru}`、`**/config/{application,boot,environment,importmap,puma,routes}.rb`、`**/config/{environments,initializers}/**/*.rb` と `**/db/{migrate/**/*,seeds}.rb` です。`coverage.exclude` を設定すると、この一覧は置き換えられます。
 
 OpenCover のレポートは、行ではなく *シーケンスポイント*（文）を数えます。Qualis は、シーケンスポイントがまたがるすべての行にその訪問回数を付け、各分岐点をその行の 1 つの条件として数えます。生成されたファイル（たとえばソースジェネレーターが `obj/` に出力するもの）は解析の対象ではないので、合計から除かれます。カバレッジが OpenCover ファイルに書かれた要約とわずかに異なることがあるのは、このためです。
 

@@ -9,6 +9,7 @@ export class ConfigDefaults {
   static readonly PLUGINS: PluginReference[] = [
     "@qualis/plugin-typescript",
     "@qualis/plugin-csharp",
+    "@qualis/plugin-ruby",
     "@qualis/plugin-eslint",
     "@qualis/plugin-roslyn",
   ];
@@ -41,6 +42,8 @@ export class ConfigDefaults {
     "**/*.Designer.cs",
     "**/*.g.cs",
     "**/*.g.i.cs",
+    "**/vendor/bundle/**",
+    "**/db/schema.rb",
   ];
 
   /**
@@ -59,10 +62,20 @@ export class ConfigDefaults {
     "**/*.UnitTests/**",
     "**/*.IntegrationTests/**",
     "**/*Tests.cs",
+    "**/spec/**/*.rb",
+    "**/*_spec.rb",
+    "**/*_test.rb",
   ];
 
   /** Files not expected to appear in coverage reports, besides the test code: declarations and configuration files. */
-  static readonly COVERAGE_EXCLUDES = ["**/*.d.ts", "**/*.config.{js,cjs,mjs,ts,cts,mts}"];
+  static readonly COVERAGE_EXCLUDES = [
+    "**/*.d.ts",
+    "**/*.config.{js,cjs,mjs,ts,cts,mts}",
+    "**/*.{gemspec,rake,ru}",
+    "**/config/{application,boot,environment,importmap,puma,routes}.rb",
+    "**/config/{environments,initializers}/**/*.rb",
+    "**/db/{migrate/**/*,seeds}.rb",
+  ];
 
   /**
    * Default quality gate. On new code, the industry's usual defaults: no new issue, no new security hotspot, coverage

@@ -1,7 +1,7 @@
 ---
 title: CLI इंस्टॉल करें
 description: qualis कमांड को npm से इंस्टॉल करें, ग्लोबल रूप से या किसी प्रोजेक्ट की डेवलपमेंट निर्भरता के रूप में।
-source: 67317e73e295a1c6
+source: d4aefe2fbff76bb1
 ---
 ## आवश्यकताएँ
 
@@ -84,6 +84,7 @@ CLI नीचे दिए सभी पैकेज पर निर्भर �
 | [`@qualis/plugin-api`]({{tree-url}}/packages/plugin-api) | `{{npm-scope}}/qualis-plugin-api` | [प्लगइन लिखने](plugins.html) के लिए अनुबंध और सहायक फ़ंक्शन। |
 | [`@qualis/plugin-typescript`]({{tree-url}}/plugins/typescript) | `{{npm-scope}}/qualis-plugin-typescript` | TypeScript और JavaScript प्लगइन। |
 | [`@qualis/plugin-csharp`]({{tree-url}}/plugins/csharp) | `{{npm-scope}}/qualis-plugin-csharp` | C# प्लगइन (tree-sitter, .NET की ज़रूरत नहीं)। |
+| [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby, ERB और Ruby on Rails का प्लगइन (tree-sitter, Ruby की ज़रूरत नहीं)। |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | नियम पैक: ESLint और typescript-eslint के अनुशंसित नियम। |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | नियम पैक: Microsoft .NET कोड विश्लेषण नियम (CA), जिन्हें एक .NET सहायक प्रोग्राम चलाता है। |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html), `qualis-ui` कमांड के साथ और कंटेनर इमेज के रूप में। यह CLI की निर्भरता नहीं है: इसे अलग से इंस्टॉल करें। |

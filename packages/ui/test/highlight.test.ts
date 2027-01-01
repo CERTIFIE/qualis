@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { LineMarks } from "../lib/line-marks";
 import { Tokenizer } from "../lib/tokenizer";
 
-const kinds = (...lines: string[]) =>
-  Tokenizer.tokenize(lines).map((line) => line.filter((s) => s.kind).map((s) => `${s.kind}:${s.text}`));
+const kindsIn = (language: string, lines: string[]) =>
+  Tokenizer.tokenize(lines, language).map((line) => line.filter((s) => s.kind).map((s) => `${s.kind}:${s.text}`));
+const kinds = (...lines: string[]) => kindsIn("typescript", lines);
 
 describe("tokenize", () => {
   it("tells keywords, types, calls, numbers, strings and comments apart", () => {
@@ -25,6 +26,34 @@ describe("tokenize", () => {
     const lines = ["let a = 'open", "x / y / z", "", '  <T,>(é: "π") => `${a}`;'];
 
     expect(Tokenizer.tokenize(lines).map((line) => line.map((s) => s.text).join(""))).toEqual(lines);
+  });
+});
+
+describe("tokenize Ruby", () => {
+  it("knows its keywords, comments and quotes", () => {
+    const lines = ["def total(a) = make(a) # the 1st", "`ls`; x // 2", "=begin", "if", "=end", "unless User"];
+
+    expect(kindsIn("ruby", lines)).toEqual([
+      ["k:def", "f:total", "f:make", "c:# the 1st"],
+      ["s:`ls`", "n:2"],
+      ["c:=begin"],
+      ["c:if"],
+      ["c:=end"],
+      ["k:unless", "t:User"],
+    ]);
+  });
+
+  it("colours only the tags of a template", () => {
+    const lines = [`<p class="if"><%= link_to("a") -%> don't`, "<%# if %>", "<% if a", "return %> return"];
+
+    expect(kindsIn("erb", lines)).toEqual([
+      ["k:<%=", "f:link_to", 's:"a"', "k:-%>"],
+      ["k:<%", "c:# if ", "k:%>"],
+      ["k:<%", "k:if"],
+      ["k:return", "k:%>"],
+    ]);
+
+    expect(Tokenizer.tokenize(lines, "erb").map((line) => line.map((s) => s.text).join(""))).toEqual(lines);
   });
 });
 

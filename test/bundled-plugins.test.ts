@@ -8,7 +8,7 @@ import { PluginCheck } from "../packages/core/src/index.js";
 const CLI_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packages/cli");
 
 describe("qualis plugin check on the bundled plugins", () => {
-  it.each(["@qualis/plugin-typescript", "@qualis/plugin-csharp", "@qualis/plugin-eslint"])(
+  it.each(["@qualis/plugin-typescript", "@qualis/plugin-csharp", "@qualis/plugin-ruby", "@qualis/plugin-eslint"])(
     "%s keeps the contract",
     async (plugin) => {
       const report = await new PluginCheck(plugin, { baseDir: CLI_DIR, resolveFrom: [CLI_DIR] }).run();

@@ -25,6 +25,7 @@
     "@qualis/plugin-csharp": "workspace:*",
     "@qualis/plugin-eslint": "workspace:*",
     "@qualis/plugin-roslyn": "workspace:*",
+    "@qualis/plugin-ruby": "workspace:*",
     "@qualis/plugin-typescript": "workspace:*",
     "@qualis/schema": "workspace:*"
   },

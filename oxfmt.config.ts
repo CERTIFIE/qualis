@@ -10,6 +10,7 @@ export default defineConfig({
     "coverage/**",
     "docs/site/**",
     "plugins/csharp/grammar/**",
+    "plugins/ruby/grammar/**",
     "plugins/roslyn/dotnet/**",
     "packages/ui/next-env.d.ts",
     "pnpm-lock.yaml",

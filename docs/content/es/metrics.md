@@ -1,7 +1,7 @@
 ---
 title: Métricas
 description: Qué mide cada métrica, cómo se calcula y cómo leerla.
-source: 6ead1f8fe433719e
+source: e5b857232a87f6f9
 ---
 Las métricas describen el código sin juzgarlo; quienes juzgan son las reglas y el quality gate. Cada métrica siguiente la calcula el plugin de lenguaje para cada archivo y cada función, y la agrega el núcleo. Los plugins de terceros siguen las mismas definiciones, que forman parte del [contrato de los plugins](plugins.html).
 
@@ -14,7 +14,7 @@ Las métricas describen el código sin juzgarlo; quienes juzgan son las reglas y
 | Líneas de comentario | Líneas que contienen texto de comentario con al menos una letra o un dígito. Las líneas decorativas como `/*` o `// -----` no se cuentan. |
 | Densidad de comentarios | Líneas de comentario ÷ (líneas de código + líneas de comentario) × 100. |
 | Funciones | Elementos similares a funciones con cuerpo: funciones, métodos, constructores, accesores, funciones locales y lambdas. |
-| Clases | Clases (TypeScript, JavaScript) y clases, structs y records (C#). |
+| Clases | Clases (TypeScript, JavaScript, Ruby) y clases, structs y records (C#). |
 | Sentencias | Sentencias ejecutables; los bloques y las sentencias vacías no se cuentan. |
 
 ## Complejidad ciclomática
@@ -25,6 +25,7 @@ La complejidad ciclomática de McCabe cuenta los caminos linealmente independien
 |---|---|
 | TypeScript, JavaScript | `if`, `?:`, `for`, `for…in`, `for…of`, `while`, `do`, cada `case` (no `default`), `catch`, `&&`, `\|\|`, `??`, `&&=`, `\|\|=`, `??=` |
 | C# | `if`, `?:`, `for`, `foreach`, `while`, `do`, cada etiqueta `case`, cada rama de una expresión switch salvo el descarte `_`, `catch`, `&&`, `\|\|`, `??`, `??=` |
+| Ruby | `if`, `unless`, `elsif`, `?:`, `while`, `until`, `for`, cada valor de un `when`, cada patrón `in` salvo el que lo acepta todo, `rescue`, `&&`, `\|\|`, `and`, `or`, `&&=`, `\|\|=` |
 
 La complejidad de un archivo es la suma de la de sus funciones más los puntos de decisión fuera de ellas. NIST SP 500-235 recomienda un límite de 10 por función; ISO/IEC 5055 señala las funciones por encima de 20. Qualis agrupa las funciones en las franjas de la guía de referencia SEI C4:
 
@@ -43,7 +44,7 @@ La complejidad cognitiva estima lo difícil que es *entender* una función, más
 
 - **+1 por cada ruptura del flujo lineal**: `if`, `else if`, `else`, `?:`, `switch`, bucles, `catch`, `break`/`continue` con etiqueta (TypeScript), `goto` (C#), cada secuencia de operadores lógicos iguales (`a && b && c` cuenta 1, `a && b || c` cuenta 2) y cada llamada recursiva.
 - **+1 por nivel de anidamiento** para las estructuras que anidan (`if`, `?:`, `switch`, bucles, `catch`), pero no para `else if` ni `else`.
-- **El anidamiento aumenta** dentro de esas estructuras y dentro de funciones anidadas y lambdas; sus estructuras cuentan para la función que las contiene.
+- **El anidamiento aumenta** dentro de esas estructuras y dentro de funciones anidadas y lambdas; sus estructuras cuentan para la función que las contiene. En Ruby `case` equivale a `switch` y `rescue` a `catch`; un bloque normal aumenta el anidamiento sin ser una función propia.
 - **Las formas abreviadas son gratis**: `?.` y `??` no añaden nada.
 
 Un `switch` con muchos casos cuesta 1 en lugar de uno por caso; por eso puede tener una complejidad ciclomática alta pero una cognitiva baja.

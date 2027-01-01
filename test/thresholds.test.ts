@@ -5,11 +5,15 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { ConfigDefaults, ConfigResolver } from "../packages/core/src/index.js";
 import { RULES as CSHARP_RULES } from "../plugins/csharp/src/rules.js";
+import { RULES as RUBY_RULES } from "../plugins/ruby/src/rules.js";
 import { RULES as TYPESCRIPT_RULES } from "../plugins/typescript/src/index.js";
 
 const DEFAULT_QUALITY_GATE = ConfigDefaults.QUALITY_GATE;
 
 const loadConfig = ConfigResolver.load.bind(ConfigResolver);
+
+const ALL_RULES = [...TYPESCRIPT_RULES, ...CSHARP_RULES, ...RUBY_RULES];
+const PLUGINS = ["typescript", "csharp", "ruby"];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -24,14 +28,13 @@ function documentedDefaults(): Map<string, string> {
   );
 }
 
-/** The default of a rule parameter, the same in TypeScript and C#; a mismatch fails the test. */
+/** The default of a rule parameter, the same in every language; a mismatch fails the test. */
 function paramDefault(rule: string, param: string): string {
-  const values = [...TYPESCRIPT_RULES, ...CSHARP_RULES]
-    .map((r) => r.definition)
-    .filter((d) => d.id === `typescript:${rule}` || d.id === `csharp:${rule}`)
+  const values = ALL_RULES.map((r) => r.definition)
+    .filter((d) => PLUGINS.some((plugin) => d.id === `${plugin}:${rule}`))
     .map((d) => d.params?.find((p) => p.name === param)?.default);
 
-  expect(values).toHaveLength(2);
+  expect(values).toHaveLength(PLUGINS.length);
   expect(new Set(values).size).toBe(1);
 
   return String(values[0]);
@@ -79,10 +82,12 @@ describe("the thresholds of the documentation", () => {
   });
 
   it("match the rules that are on and off by default", () => {
-    const enabled = (id: string) =>
-      [...TYPESCRIPT_RULES, ...CSHARP_RULES].find((r) => r.definition.id === id)?.definition.enabledByDefault;
+    const enabled = (rule: string) =>
+      PLUGINS.map(
+        (plugin) => ALL_RULES.find((r) => r.definition.id === `${plugin}:${rule}`)?.definition.enabledByDefault,
+      );
 
-    expect([enabled("typescript:cognitive-complexity"), enabled("csharp:cognitive-complexity")]).toEqual([true, true]);
-    expect([enabled("typescript:function-complexity"), enabled("csharp:function-complexity")]).toEqual([false, false]);
+    expect(enabled("cognitive-complexity")).toEqual([true, true, true]);
+    expect(enabled("function-complexity")).toEqual([false, false, false]);
   });
 });

@@ -1,9 +1,9 @@
 ---
 title: プラグインを追加する
 description: qualis コマンドに同梱されているプラグインとそのオプション、ほかのプラグインのインストールと有効化の方法。
-source: f974265bd6a72e08
+source: 4d27fc19302190fe
 ---
-プラグインは、Qualis に言語を追加したり、言語にルールを追加したりします。CLI には 4 つが同梱され、インストール済みで既定で有効です。コードが TypeScript、JavaScript、C# であれば、何もする必要はありません。
+プラグインは、Qualis に言語を追加したり、言語にルールを追加したりします。CLI には 5 つが同梱され、インストール済みで既定で有効です。コードが TypeScript、JavaScript、C#、Ruby であれば、何もする必要はありません。
 
 ## 同梱プラグイン
 
@@ -11,6 +11,7 @@ source: f974265bd6a72e08
 |---|---|---|
 | `@qualis/plugin-typescript` | 言語 | TypeScript と JavaScript（`.ts .tsx .mts .cts .js .jsx .mjs .cjs`）、型情報あり |
 | `@qualis/plugin-csharp` | 言語 | C#（`.cs`）、tree-sitter を使用：.NET は不要 |
+| `@qualis/plugin-ruby` | 言語 | Ruby（`.rb .rake .gemspec .ru`）と ERB テンプレート（`.erb`）、tree-sitter を使用：Ruby は不要。Ruby on Rails のルールは、プロジェクトが Rails を使う場所で実行されます |
 | `@qualis/plugin-eslint` | ルールパック | TypeScript と JavaScript に ESLint と typescript-eslint の推奨ルールを追加します |
 | `@qualis/plugin-roslyn` | ルールパック | C# に Microsoft .NET のコード分析ルール（CA）を追加します。.NET SDK 10 が必要です |
 
@@ -54,6 +55,7 @@ qualis rules
 | プラグイン | オプション |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`：TypeScript の設定のパス（既定は `tsconfig.json`）。`typeCheck`：`false` にすると型を使うルールを無効にします。 |
+| `@qualis/plugin-ruby` | `rails`: `true` または `false` で、すべてのファイルの Ruby on Rails ルールを有効または無効にします。既定では、ファイルのフォルダーかその上位にある `Gemfile`、`Gemfile.lock`、`gems.rb`、`gems.locked`、`*.gemspec` が `rails` または `railties` を挙げている場合と、プロジェクトにこれらのファイルが 1 つもない場合に実行されます。 |
 | `@qualis/plugin-eslint` | `typeChecked`：typescript-eslint の型を使うルールを実行します（既定：プロジェクトのルートに `tsconfig.json` がある場合）。`dependencyCheck`：`false` にすると、不足している依存関係の検査をオフにします（下記参照）。 |
 | `@qualis/plugin-roslyn` | `solution` または `projects`：読み込む対象（既定：ルートの `.slnx`/`.sln`、なければすべての `.csproj`）。`restore`：`false` にすると、一度も復元されていないプロジェクトに対する自動の `dotnet restore` を行いません（復元は 10 分で打ち切られます）。`timeoutMinutes`：解析全体にかけてよい時間（既定は 30）。対象は解析するフォルダーの中になければなりません。 |
 

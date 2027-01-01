@@ -24,6 +24,8 @@ Bundled third-party components keep their own licenses:
 - TypeScript compiler (Apache-2.0) - used by @qualis/plugin-typescript and @qualis/plugin-eslint
 - web-tree-sitter (MIT) and the tree-sitter-c-sharp grammar (MIT, shipped as WebAssembly in
   @qualis/plugin-csharp/grammar with its license) - used by @qualis/plugin-csharp
+- the tree-sitter-ruby grammar (MIT, shipped as WebAssembly in @qualis/plugin-ruby/grammar with
+  its license) - used with web-tree-sitter by @qualis/plugin-ruby
 - ESLint, @eslint/js, typescript-eslint and globals (MIT) - used by @qualis/plugin-eslint;
   rule descriptions are taken from their rule metadata
 - Roslyn (Microsoft.CodeAnalysis.*) and Microsoft.CodeAnalysis.NetAnalyzers (MIT) - used by

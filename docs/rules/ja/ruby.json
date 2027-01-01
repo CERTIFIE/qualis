@@ -1,0 +1,215 @@
+{
+  "ruby:no-eval": {
+    "source": "996303e0fd1b64a1",
+    "name": "実行時に組み立てたコードを eval で実行しない",
+    "description": "コードが定数のテキストでない `eval`、`Kernel.eval`、`binding.eval` を報告します。",
+    "rationale": "`eval` は、プログラムのすべての権限でテキストを Ruby コードとして実行します。Ruby のセキュリティガイドは、ユーザーが制御する入力を決して渡さないよう述べています。そのテキストに影響を与えられる人は、サーバーでコードを実行できます（CWE-95）。ほとんどの場合、`public_send`、ラムダのハッシュ、データ用のパーサーで置き換えられます。"
+  },
+  "ruby:no-command-injection": {
+    "source": "e09339b8bf65e9f5",
+    "name": "シェルコマンドに値を埋め込まない",
+    "description": "変数の値を補間または連結するコマンドを報告します。対象は、バッククォートと `%x()`、および `system`、`exec`、`spawn`、`IO.popen`、`Open3` のメソッドに渡される唯一のテキストです。",
+    "rationale": "1 つのテキストとして渡されたコマンドはシェルが読み取るため、`;`、`|`、`$()` を含む値は別のコマンドを実行します（CWE-78）。Ruby のドキュメントは、これらのメソッドにコマンドインジェクションのおそれがあると説明しています。プログラムと引数を分けて渡せばシェルは読み取りません。OWASP はこれを主要な防御策に挙げています。",
+    "exceptions": "定数の値、数値（`to_i`）、`Shellwords.escape` または `shellescape` でエスケープした値は無視されます。変数に入れたコマンドは追跡しません。"
+  },
+  "ruby:no-unsafe-deserialization": {
+    "source": "d3ff5f0e6133874d",
+    "name": "Marshal や安全でない YAML でデータを読み込まない",
+    "description": "`Marshal.load`、`Marshal.restore`、および `YAML` と `Psych` の `unsafe_load` と `unsafe_load_file` を報告します。",
+    "rationale": "これらのメソッドは、データが指定する任意のクラスのオブジェクトを作成するため、細工されたデータによってコードの実行につながります（CWE-502）。Ruby のセキュリティガイドは、信頼できないデータに `Marshal.load` を決して使わないよう述べています。`JSON.parse` と `YAML.safe_load` は単純な値だけを返します。",
+    "exceptions": "プログラム自身のオブジェクトを深くコピーする `Marshal.load(Marshal.dump(object))` は無視されます。"
+  },
+  "ruby:no-weak-hash": {
+    "source": "0f754f08921e8460",
+    "name": "弱いハッシュアルゴリズムの使用はレビューする",
+    "description": "`Digest` または `OpenSSL::Digest` を通じて使われる MD4、MD5、SHA-1、RIPEMD-160 を報告します。",
+    "rationale": "同じ MD5 や SHA-1 を持つ 2 つの内容は意図的に作り出せるため、これらのハッシュは署名、トークン、完全性を保護しません（CWE-328）。NIST は SHA-2 または SHA-3 ファミリーの使用を求めています。パスワードには、`has_secure_password` による bcrypt のような低速なハッシュを使ってください。",
+    "exceptions": "キャッシュキー、ETag、外部の形式が要求するチェックサムは問題ありません。そのため、このルールはレビューすべきホットスポットとして報告します。`# qualis-ignore-next-line ruby:no-weak-hash -- reason` で印を付けてください。"
+  },
+  "ruby:no-weak-cipher": {
+    "source": "6caab353673b5467",
+    "name": "破られた暗号と ECB モードを使用しない",
+    "description": "DES、トリプル DES、RC2、RC4、Blowfish、CAST5、IDEA、SEED、または ECB モードで作成された `OpenSSL::Cipher` を報告します。",
+    "rationale": "これらの暗号は破られているか、弱すぎます。NIST SP 800-131A は、2023 年より後のトリプル DES による暗号化を禁止しています。ECB は同じブロックを同じブロックに暗号化し、内容のパターンを表に出します。Ruby のドキュメントは、決して使わず、GCM のような認証付きモードを選ぶよう述べています（CWE-327）。"
+  },
+  "ruby:no-certificate-validation-bypass": {
+    "source": "48ee56ea6e71dcb5",
+    "name": "サーバー証明書の検証を無効にしない",
+    "description": "`OpenSSL::SSL::VERIFY_NONE` と、HTTP クライアントのオプション `verify_ssl: false`、`ssl: { verify: false }` を報告します。",
+    "rationale": "検証しないクライアントはどんな証明書でも受け入れるため、通信を傍受できる人は、サーバーになりすまして内容を読み、変更できます（CWE-295）。内部の認証局を信頼するには、その証明書を `ca_file` でクライアントに渡してください。",
+    "exceptions": "`VERIFY_NONE` との比較は無視されます。"
+  },
+  "ruby:no-hardcoded-credentials": {
+    "source": "f05f1b61dd647fc1",
+    "name": "パスワードや鍵をコードに書かない",
+    "description": "password、secret、api_key、access_token、private_key などで終わる名前の変数、定数、属性、オプション、パラメーターに与えられた、空白を含まない 4 文字以上のテキストを報告します。",
+    "rationale": "コードに書かれた認証情報は、リポジトリとその履歴を読めるすべての人に見え、変更するにはリリースが必要です（CWE-798）。環境変数、シークレットストア、または Rails では暗号化された credentials に保管してください。",
+    "exceptions": "プレースホルダー（`***`、`<password>`）と、名前と同じ値は無視されます。"
+  },
+  "ruby:no-debugger": {
+    "source": "65f3db6bb8a0c552",
+    "name": "デバッガーのブレークポイントをコミットしない",
+    "description": "`binding.pry`、`binding.irb`、`binding.break`、`byebug`、`debugger` を報告します。ERB テンプレート内も対象です。",
+    "rationale": "コードに残されたブレークポイントは、そこに達したプロセスを止めます。リクエストやジョブはタイムアウトまで停止し、コンソールが接続されている場所では、アプリケーションを完全に制御できてしまいます。MITRE は、有効なまま残されたデバッグコードを CWE-489 に分類しています。"
+  },
+  "ruby:no-rescue-exception": {
+    "source": "31e2a9066f1935ee",
+    "name": "Exception を捕捉しない",
+    "description": "例外を再び発生させない `rescue Exception` を報告します。",
+    "rationale": "`Exception` は `Interrupt`、`SystemExit`、`NoMemoryError`、`SyntaxError` の親でもあります。これを捕捉すると、Ctrl+C や `exit` が効かなくなり、プロセス自体の障害が隠れます（CWE-396）。クラスを指定しない `rescue` は、プログラムが対処できる `StandardError` を捕捉します。",
+    "exceptions": "後始末をしてエラーを先に伝えるために `raise` を呼び出す `rescue` は無視されます。"
+  },
+  "ruby:no-empty-rescue": {
+    "source": "d09ed8f54cdf2186",
+    "name": "例外を黙って無視しない",
+    "description": "コードもコメントも含まない `rescue` 節を報告します。",
+    "rationale": "空の `rescue` は失敗を隠します。プログラムは誰も確認していない状態のまま続き、原因は失われます（CWE-1069、CWE-390）。",
+    "exceptions": "インストールされている場合だけライブラリを読み込むための `rescue LoadError` は無視されます。エラーを無視してよい理由を述べるコメントや `nil` のような値があれば、意図的なものとみなします。"
+  },
+  "ruby:no-return-in-ensure": {
+    "source": "a8797662f33d8598",
+    "name": "ensure で return しない",
+    "description": "`ensure` 節の中の `return` を報告します。",
+    "rationale": "`ensure` は、例外が外へ伝わる途中でも実行されます。そこに明示的な `return` があると、例外は破棄されてメソッドの値が置き換わり、呼び出し側には実際には起きていない成功が見えます（CWE-584）。"
+  },
+  "ruby:no-compare-nan": {
+    "source": "404dd474419bd9e1",
+    "name": "NaN は nan? で調べる",
+    "description": "`Float::NAN` との `==` と `!=` による比較を報告します。",
+    "rationale": "`NaN` はどの数とも等しくなく、Ruby のドキュメントは `Float::NAN == Float::NAN` でさえ実装に依存すると述べています。比較しても、値が `NaN` かどうかはわかりません。`Float#nan?` ならわかります。"
+  },
+  "ruby:cognitive-complexity": {
+    "source": "bbd3d9797110fffd",
+    "name": "メソッドは理解しやすくする",
+    "description": "認知的複雑度が `max`（既定は 15）を超えるメソッドとラムダを報告します。`if`、`unless`、`elsif`、`else`、ループ、`case`、`rescue`、`?:`、同じ論理演算子の並び、再帰呼び出しはそれぞれ 1 と数えます。`elsif`、`else`、演算子、再帰以外は、それを囲む構造やブロック 1 つにつき、さらに 1 を加えます。",
+    "rationale": "認知的複雑度は、テストすべき経路の数ではなく、コードの理解しにくさを測ります。平坦な `case` は読みやすく、3 重に入れ子になった条件はそうではありません。提案者は、循環的複雑度よりも開発者の判断とよく一致することを確認しました（Campbell、TechDebt 2018）。",
+    "params": {
+      "max": "メソッドごとに許容する認知的複雑度の上限。"
+    }
+  },
+  "ruby:function-complexity": {
+    "source": "6b8f643c5566f4f1",
+    "name": "メソッドの独立した経路は少なくする",
+    "description": "McCabe の循環的複雑度が `max`（既定は 10）を超えるメソッドとラムダを報告します。複雑度は 1 に、`if`、`unless`、`elsif`、`?:`、ループ、`when` の値、`in` のパターン、`rescue`、`&&`、`||`、`and`、`or`、`&&=`、`||=` ごとに 1 を加えたものです。",
+    "rationale": "循環的複雑度は、メソッドを通る独立した経路の数であり、それらをカバーするテストの最小数でもあります（McCabe、1976）。NIST SP 500-235 は 10 以下を推奨し、MITRE は過度な値を弱点に挙げています（CWE-1121）。",
+    "params": {
+      "max": "メソッドごとに許容する循環的複雑度の上限。"
+    }
+  },
+  "ruby:too-many-parameters": {
+    "source": "96c45a278b2eba6e",
+    "name": "メソッドのパラメーターは少なくする",
+    "description": "`max` 個（既定は 7）を超えるパラメーターを宣言するメソッドとラムダを報告します。キーワードパラメーターとブロックパラメーターも数えます。",
+    "rationale": "パラメーターが多いと、呼び出しが読みにくく間違えやすくなり、多くの場合、メソッドの仕事が多すぎることを示します。MITRE はこれを弱点に挙げ（CWE-1064）、ISO/IEC 5055（OMG ASCQM）は上限を 7 としています。",
+    "params": {
+      "max": "許容するパラメーター数の上限。"
+    }
+  },
+  "ruby:file-too-long": {
+    "source": "522454c917dfb0ad",
+    "name": "ファイルは短く保つ",
+    "description": "コメントを除くコード行が `max` 行（既定は 1000）を超えるファイルを報告します。",
+    "rationale": "非常に大きなファイルは複数の仕事が混ざりやすく、理解、レビュー、変更が難しくなります。MITRE はこれを弱点に挙げ（CWE-1080）、ISO/IEC 5055（OMG ASCQM）は上限をコード 1000 行としています。",
+    "params": {
+      "max": "許容するコード行数の上限。"
+    }
+  },
+  "ruby:todo-comment": {
+    "source": "208e992325296cf9",
+    "name": "コメント内のタスクの目印は管理する",
+    "description": "`TODO`、`FIXME`、`XXX`、`HACK` を含むコメントを報告します。",
+    "rationale": "このような目印は、コードに残された既知の不足や欠陥を示します。MITRE は Suspicious Comment に挙げています（CWE-546）。未完了の作業は、忘れずに管理し、完了させるべきです。"
+  },
+  "ruby:commented-out-code": {
+    "source": "ba024576f001cddd",
+    "name": "コメントアウトされたコードを削除する",
+    "description": "独立した行にあり、全文が Ruby コードであるコメントを報告します。対象は、代入、定義、条件、オブジェクトに対する呼び出しです。",
+    "rationale": "コメントアウトされたコードは読み手の気を散らし、古くなります。古い版はバージョン管理がすでに保管しています。MITRE は多すぎることを弱点に挙げ（CWE-1085）、ISO/IEC 5055（OMG ASCQM）はその量を測定します。",
+    "exceptions": "ドキュメントコメントの例のように、文章とコードが混ざったコメントは無視されます。"
+  },
+  "ruby:rails-no-sql-injection": {
+    "source": "dd2a64fb15e1b793",
+    "name": "Active Record の SQL にデータを埋め込まない",
+    "description": "Active Record に渡す SQL（`where`、`order`、`joins`、`find_by_sql`、`execute` など）のうち、SQL が値を期待する場所、つまり引用符の中、または比較、`IN (`、`LIKE`、`BETWEEN`、`LIMIT`、`OFFSET` の後に変数を補間または連結するものを報告します。",
+    "rationale": "Rails は、ハッシュ形式の条件とプレースホルダーの値をエスケープしますが、テキストに書き込まれた値はエスケープしません。細工された値はクエリを変え、どのデータでも読み取りや削除ができます。Rails のセキュリティガイドは、`where(name: name)` または `where(\"name = ?\", name)` を使うよう求めています（CWE-89）。",
+    "exceptions": "定数、数値（`to_i`）、`quote`、`sanitize_sql`、モデルのテーブル名は無視されます。SQL の名前と断片は `ruby:rails-dynamic-sql-review` が報告します。変数に入れたテキストは追跡しません。"
+  },
+  "ruby:rails-dynamic-sql-review": {
+    "source": "a06b7a3831c64614",
+    "name": "実行時に組み立てた SQL はレビューする",
+    "description": "Active Record に渡す SQL のうち、列、テーブル、並べ替えの方向、生成された条件など、可変の名前や断片を埋め込むものを報告します。",
+    "rationale": "プレースホルダーには列名や SQL の一部を入れられないため、埋め込みが必要なこともあります。それでも、ユーザーが影響を与えられるならインジェクションです（CWE-89）。それぞれが、許可された値の一覧から来ていることを確認してください。",
+    "exceptions": "レビュー済みの箇所には `# qualis-ignore-next-line ruby:rails-dynamic-sql-review -- reason` を付けます。"
+  },
+  "ruby:rails-no-mass-assignment": {
+    "source": "391b123e27c81bb6",
+    "name": "パラメーターは 1 つずつ許可する",
+    "description": "リクエストのすべてのパラメーターを許可する `permit!` を報告します。",
+    "rationale": "`permit!` を使うと、`admin` や `user_id` のようにフォームに表示されないものも含め、リクエストがモデルのどの属性でも設定できます。MITRE は、マスアサインメントとして知られるこの弱点を CWE-915 と説明しています。"
+  },
+  "ruby:rails-no-open-redirect": {
+    "source": "cc637d3252a7cbdd",
+    "name": "リクエストが指定する場所へリダイレクトしない",
+    "description": "アドレスがリクエストのパラメーターである `redirect_to` と `redirect_back_or_to` を報告します。",
+    "rationale": "自分のサイトへのリンクが別のサイトに通じるなら、フィッシングの道具になります（CWE-601）。最近の Rails は、アプリケーションがそれを無効にするか `allow_other_host: true` を渡さない限り、ほかのホストを拒否します。Rails のセキュリティガイドは、アドレスを一覧と照合するよう求めています。",
+    "exceptions": "`allow_other_host: false` を指定した呼び出しと、`url_from` で確認したアドレスは無視されます。"
+  },
+  "ruby:rails-no-dynamic-render": {
+    "source": "a04357ba65fb97b5",
+    "name": "表示するテンプレートをリクエストに選ばせない",
+    "description": "リクエストのパラメーターが、テンプレート、パーシャル、レイアウト、ファイルの名前の全体または一部になっている `render` と、定数でないテキストを使う `render inline:` を報告します。",
+    "rationale": "テンプレートを選べるリクエストは、表示すべきでないページや、`file:` によってサーバーのファイルを表示できます（CWE-22）。`inline:` はテキストを ERB として実行するため、そこに埋め込まれた値は Ruby コードになります（CWE-95）。Rails ガイドは両方について警告しています。"
+  },
+  "ruby:rails-no-unsafe-reflection": {
+    "source": "12a772a655daff99",
+    "name": "使うクラスやメソッドをリクエストに選ばせない",
+    "description": "名前がリクエストのパラメーターから来る `constantize`、`safe_constantize`、`const_get`、`send`、`public_send`、`__send__` を報告します。",
+    "rationale": "名前を書く人が、アプリケーションとその gem のどのコードを実行するかを選べます（CWE-470）。Ruby のセキュリティガイドは、ユーザーが与えた名前で `send` を決して呼び出さないよう述べています。許可した値からクラスへのハッシュなら、同じことを安全に行えます。"
+  },
+  "ruby:rails-no-path-traversal": {
+    "source": "d6b0b952f46090b5",
+    "name": "読み書きするファイルをリクエストに選ばせない",
+    "description": "リクエストのパラメーターがパスの全体または一部になっている `send_file` と、`File`、`IO`、`Dir`、`Pathname`、`FileUtils` のメソッドを報告します。",
+    "rationale": "`../` を含むパラメーターは、想定したフォルダーの外に出て、設定、鍵、コードに達します（CWE-22）。Rails のセキュリティガイドは、ファイルが想定したフォルダーにあることを確認するか、名前をデータベースに保存するよう求めています。",
+    "exceptions": "フォルダーを取り除く `File.basename(params[:name])` は許容されます。"
+  },
+  "ruby:rails-no-csrf-bypass": {
+    "source": "d7a96b6a45bc1cba",
+    "name": "偽造リクエスト対策の無効化はレビューする",
+    "description": "テスト環境以外での `skip_forgery_protection`、`skip_before_action :verify_authenticity_token`、`allow_forgery_protection = false` を報告します。",
+    "rationale": "真正性トークンがないと、別のサイトが、サインイン中のユーザーのブラウザーに、データを変更するリクエストを送らせることができます（CWE-352）。",
+    "exceptions": "呼び出し元の識別にブラウザーの Cookie を使わない API や Webhook に、トークンは必要ありません。そのため、このルールはレビューすべきホットスポットとして報告します。"
+  },
+  "ruby:rails-no-unescaped-output": {
+    "source": "3ebb03596d22ade0",
+    "name": "エスケープせずに出力する HTML はレビューする",
+    "description": "定数でない値に対する `html_safe`、`raw`、ERB タグ `<%==` を報告します。",
+    "rationale": "Rails はビューの出力をエスケープしますが、この 3 つはそれを無効にします。その結果、ユーザーが書いた値が、ページを開いた人のブラウザーでスクリプトを実行できます（CWE-79）。Rails ガイドは、`html_safe` はエスケープを行わず、テキストが安全だと表明するだけだと述べています。",
+    "exceptions": "定数のテキストと、`sanitize`、`h`、`safe_join`、`content_tag`、翻訳を通した値は無視されます。プレーンテキストのテンプレート（`.text.erb`）も無視されます。"
+  },
+  "ruby:rails-anchored-format": {
+    "source": "13973569478291aa",
+    "name": "形式の検証はテキスト全体を対象にする",
+    "description": "`^` または `$` を使う正規表現を指定した `validates … format:` と `validates_format_of` を報告します。",
+    "rationale": "Ruby の `^` と `$` は、テキストではなく行の先頭と末尾に一致します。`javascript:alert(1)` の後に改行と有効なアドレスが続くと、検証を通過してしまいます（CWE-777）。`\\A` と `\\z` はテキスト全体に一致します。"
+  },
+  "ruby:rails-no-disabled-ssl": {
+    "source": "71b6603ae5af8167",
+    "name": "HTTPS を無効にしない",
+    "description": "開発環境とテスト環境以外での `config.force_ssl = false` を報告します。",
+    "rationale": "HTTP では、セッション Cookie とデータが平文で流れ、ネットワーク上の誰でも読めます（CWE-319）。`force_ssl` は HTTPS へリダイレクトし、Cookie を secure にして、Strict-Transport-Security ヘッダーを送ります。"
+  },
+  "ruby:rails-no-skipped-validations": {
+    "source": "88f8ebcb3be82281",
+    "name": "レコードは検証を通して保存する",
+    "description": "`update_column`、`update_all`、`insert_all`、`toggle!`、`save(validate: false)` など、検証せずにデータベースへ書き込むメソッドを報告します。",
+    "rationale": "これらのメソッドは、モデルが無効とみなすレコードを保存できます。Rails ガイドはこれらを列挙し、注意して使うよう求めています。一括更新やマイグレーションには適した手段なので、このルールは既定で無効です。"
+  },
+  "ruby:rails-use-time-zone": {
+    "source": "34a07d7f6af17e38",
+    "name": "日付と時刻にはアプリケーションのタイムゾーンを使う",
+    "description": "`Time.now`、`DateTime.now`、`Date.today` を報告します。",
+    "rationale": "これらは `config.time_zone` ではなく、サーバーのタイムゾーンを使います。真夜中の前後では `Date.today` と `Date.current` が別の日になり、結果はマシンによって変わります。`Time.current` と `Date.current` はアプリケーションのタイムゾーンを使います。",
+    "exceptions": "タイムゾーンに依存しない `Time.now.utc`、`Time.now.to_i` などは無視されます。"
+  }
+}

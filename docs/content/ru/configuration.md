@@ -1,7 +1,7 @@
 ---
 title: Конфигурация
 description: Файл qualis.config.json: файлы, плагины, правила, отчёты, новый код, порог качества и вывод.
-source: 5ecc6824ed309a6f
+source: 979353e7652723ee
 ---
 Qualis читает `qualis.config.json` (или `.qualis.json`) из корня проекта. Все поля необязательны; `qualis init` создаёт начальный файл. Файл проверяется по [config.schema.json](schemas/config.schema.json), и неверный файл останавливает анализ с кодом 2.
 
@@ -40,7 +40,7 @@ Qualis читает `qualis.config.json` (или `.qualis.json`) из корня
 | `exclude` | `[]` | Дополнительные шаблоны для пропуска. |
 | `respectGitignore` | `true` | Внутри рабочего дерева git рассматриваются только файлы, которые git отслеживает или не игнорирует. |
 
-Эти шаблоны исключены всегда: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`. Файлы больше 2 МБ пропускаются и перечисляются в диагностике отчёта. Файл анализируется, только если его расширение обрабатывает какой-либо плагин.
+Эти шаблоны исключены всегда: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Файлы больше 2 МБ пропускаются и перечисляются в диагностике отчёта. Файл анализируется, только если его расширение обрабатывает какой-либо плагин.
 
 ### Тестовый код
 
@@ -48,7 +48,7 @@ Qualis читает `qualis.config.json` (или `.qualis.json`) из корня
 
 | Поле | По умолчанию | Значение |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs` | Шаблоны тестового кода. Заменяют список по умолчанию; `[]` считает каждый файл рабочим кодом. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Шаблоны тестового кода. Заменяют список по умолчанию; `[]` считает каждый файл рабочим кодом. |
 
 В значения по умолчанию не входят папки вроде `testing/`, где могут лежать вспомогательные средства тестов, но и рабочий код (страница документации, поставляемая библиотека `*.Testing`). Добавьте их, если это тестовый код:
 
@@ -179,10 +179,10 @@ const data = eval(trusted); // qualis-ignore-line typescript:no-eval -- input bu
 
 | Пороговое значение | По умолчанию | Где изменить |
 |---|---|---|
-| Когнитивная сложность функции | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max` |
-| Цикломатическая сложность функции (правило по умолчанию отключено) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max` |
-| Параметры функции | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max` |
-| Строки кода в файле | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max` |
+| Когнитивная сложность функции | 15 | `rules["typescript:cognitive-complexity"].params.max`, `rules["csharp:cognitive-complexity"].params.max`, `rules["ruby:cognitive-complexity"].params.max` |
+| Цикломатическая сложность функции (правило по умолчанию отключено) | 10 | `rules["typescript:function-complexity"].params.max`, `rules["csharp:function-complexity"].params.max`, `rules["ruby:function-complexity"].params.max` |
+| Параметры функции | 7 | `rules["typescript:too-many-parameters"].params.max`, `rules["csharp:too-many-parameters"].params.max`, `rules["ruby:too-many-parameters"].params.max` |
+| Строки кода в файле | 1000 | `rules["typescript:file-too-long"].params.max`, `rules["csharp:file-too-long"].params.max`, `rules["ruby:file-too-long"].params.max` |
 | Дублированный блок | 100 токенов, 10 строк | `duplication.minTokens`, `duplication.minLines` |
 | Оценка сопровождаемости: пределы коэффициента долга для A, B, C, D | 5, 10, 20, 50 % | `ratings.maintainabilityThresholds` |
 | Стоимость разработки строки для коэффициента долга | 30 мин | `ratings.developmentCostMinutesPerLine` |

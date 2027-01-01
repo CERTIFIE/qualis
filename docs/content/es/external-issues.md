@@ -1,9 +1,9 @@
 ---
 title: Incidencias externas
 description: Importa las incidencias de los linters y analizadores que un proyecto ya usa (SARIF, ESLint JSON).
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis puede añadir a los suyos los hallazgos de otras herramientas: el ESLint del proyecto con su propia configuración y plugins, el compilador y los analizadores de .NET, Semgrep, Ruff, golangci-lint, CodeQL o cualquier herramienta que escriba SARIF. Qualis no ejecuta estas herramientas: lee los informes que producen, igual que con la cobertura. Configúralos con `externalIssues.reports` (patrones glob) o con `--external`.
+Qualis puede añadir a los suyos los hallazgos de otras herramientas: el ESLint del proyecto con su propia configuración y plugins, el compilador y los analizadores de .NET, Semgrep, Ruff, RuboCop, Brakeman, golangci-lint, CodeQL o cualquier herramienta que escriba SARIF. Qualis no ejecuta estas herramientas: lee los informes que producen, igual que con la cobertura. Configúralos con `externalIssues.reports` (patrones glob) o con `--external`.
 
 ```json
 {

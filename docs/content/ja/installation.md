@@ -1,7 +1,7 @@
 ---
 title: CLI のインストール
 description: qualis コマンドを npm から、グローバルに、またはプロジェクトの開発依存関係としてインストールします。
-source: 67317e73e295a1c6
+source: d4aefe2fbff76bb1
 ---
 ## 要件
 
@@ -84,6 +84,7 @@ CLI は以下のすべてのパッケージに依存しているため、CLI を
 | [`@qualis/plugin-api`]({{tree-url}}/packages/plugin-api) | `{{npm-scope}}/qualis-plugin-api` | [プラグインを書く](plugins.html)ための契約と補助関数。 |
 | [`@qualis/plugin-typescript`]({{tree-url}}/plugins/typescript) | `{{npm-scope}}/qualis-plugin-typescript` | TypeScript と JavaScript のプラグイン。 |
 | [`@qualis/plugin-csharp`]({{tree-url}}/plugins/csharp) | `{{npm-scope}}/qualis-plugin-csharp` | C# のプラグイン（tree-sitter、.NET は不要）。 |
+| [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby、ERB、Ruby on Rails のプラグイン（tree-sitter、Ruby は不要）。 |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | ルールパック：ESLint と typescript-eslint の推奨ルール。 |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | ルールパック：Microsoft .NET のコード分析ルール（CA）。.NET の補助プログラムが実行します。 |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html)。`qualis-ui` コマンドとして、またコンテナーイメージとして提供されます。CLI の依存関係ではないため、別途インストールします。 |

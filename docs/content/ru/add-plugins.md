@@ -1,9 +1,9 @@
 ---
 title: Добавить плагины
 description: Плагины, которые поставляются с командой qualis, их параметры, а также установка и включение других плагинов.
-source: f974265bd6a72e08
+source: 4d27fc19302190fe
 ---
-Плагины учат Qualis новому языку или добавляют к языку правила. С CLI поставляются четыре, они установлены и включены по умолчанию: если ваш код на TypeScript, JavaScript или C#, делать ничего не нужно.
+Плагины учат Qualis новому языку или добавляют к языку правила. С CLI поставляются пять, они установлены и включены по умолчанию: если ваш код на TypeScript, JavaScript, C# или Ruby, делать ничего не нужно.
 
 ## Встроенные плагины
 
@@ -11,6 +11,7 @@ source: f974265bd6a72e08
 |---|---|---|
 | `@qualis/plugin-typescript` | язык | TypeScript и JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), со сведениями о типах |
 | `@qualis/plugin-csharp` | язык | C# (`.cs`), с помощью tree-sitter: .NET не нужен |
+| `@qualis/plugin-ruby` | язык | Ruby (`.rb .rake .gemspec .ru`) и шаблоны ERB (`.erb`), с помощью tree-sitter: Ruby не нужен. Правила для Ruby on Rails выполняются там, где проект использует Rails |
 | `@qualis/plugin-eslint` | пакет правил | Добавляет к TypeScript и JavaScript рекомендуемые правила ESLint и typescript-eslint |
 | `@qualis/plugin-roslyn` | пакет правил | Добавляет к C# правила анализа кода Microsoft .NET (CA); нужен .NET SDK 10 |
 
@@ -54,6 +55,7 @@ qualis rules
 | Плагин | Параметры |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`: путь к конфигурации TypeScript (по умолчанию `tsconfig.json`). `typeCheck`: `false` отключает правила, использующие типы. |
+| `@qualis/plugin-ruby` | `rails`: `true` или `false` включает или отключает правила Ruby on Rails во всех файлах. По умолчанию они выполняются, когда `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` или `*.gemspec` в папке файла или в одной из вышестоящих называет `rails` или `railties`, а также когда в проекте нет ни одного из этих файлов. |
 | `@qualis/plugin-eslint` | `typeChecked`: выполнять правила typescript-eslint, использующие типы (по умолчанию — если в корне проекта есть `tsconfig.json`). `dependencyCheck`: `false` отключает проверку отсутствующих зависимостей (см. ниже). |
 | `@qualis/plugin-roslyn` | `solution` или `projects`: что загружать (по умолчанию — `.slnx`/`.sln` в корне, иначе каждый `.csproj`). `restore`: `false` пропускает автоматический `dotnet restore` проектов, которые ни разу не восстанавливались (восстановление прерывается через 10 минут). `timeoutMinutes`: сколько может длиться весь анализ (по умолчанию 30); загружаемое должно находиться внутри анализируемой папки. |
 

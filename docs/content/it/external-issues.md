@@ -1,9 +1,9 @@
 ---
 title: Segnalazioni esterne
 description: Importa le segnalazioni dei linter e degli analizzatori che un progetto usa già (SARIF, ESLint JSON).
-source: 08fcacf90824b8e8
+source: 7b00874bdf0e0a6b
 ---
-Qualis può aggiungere ai propri i risultati di altri strumenti: l'ESLint del progetto con la sua configurazione e i suoi plugin, il compilatore e gli analizzatori .NET, Semgrep, Ruff, golangci-lint, CodeQL o qualsiasi strumento che scriva SARIF. Qualis non esegue questi strumenti: legge i report che producono, come fa per la copertura. Configurali con `externalIssues.reports` (modelli glob) oppure con `--external`.
+Qualis può aggiungere ai propri i risultati di altri strumenti: l'ESLint del progetto con la sua configurazione e i suoi plugin, il compilatore e gli analizzatori .NET, Semgrep, Ruff, RuboCop, Brakeman, golangci-lint, CodeQL o qualsiasi strumento che scriva SARIF. Qualis non esegue questi strumenti: legge i report che producono, come fa per la copertura. Configurali con `externalIssues.reports` (modelli glob) oppure con `--external`.
 
 ```json
 {

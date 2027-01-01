@@ -2,7 +2,7 @@
 title: Add plugins
 description: The plugins that come with the qualis command, their options, and how to install and enable other plugins.
 ---
-Plugins teach Qualis a language, or add rules to one. The CLI comes with four of them, installed and enabled by default: if your code is TypeScript, JavaScript or C#, there is nothing to do.
+Plugins teach Qualis a language, or add rules to one. The CLI comes with five of them, installed and enabled by default: if your code is TypeScript, JavaScript, C# or Ruby, there is nothing to do.
 
 ## Bundled plugins
 
@@ -10,6 +10,7 @@ Plugins teach Qualis a language, or add rules to one. The CLI comes with four of
 |---|---|---|
 | `@qualis/plugin-typescript` | language | TypeScript and JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), with type information |
 | `@qualis/plugin-csharp` | language | C# (`.cs`), with tree-sitter: no .NET needed |
+| `@qualis/plugin-ruby` | language | Ruby (`.rb .rake .gemspec .ru`) and ERB templates (`.erb`), with tree-sitter: no Ruby needed. Its Ruby on Rails rules run where the project uses Rails |
 | `@qualis/plugin-eslint` | rule pack | Adds the ESLint and typescript-eslint recommended rules to TypeScript and JavaScript |
 | `@qualis/plugin-roslyn` | rule pack | Adds the Microsoft .NET code analysis rules (CA) to C#; needs the .NET SDK 10 |
 
@@ -53,6 +54,7 @@ It lists the rules of the configured plugins and whether each one is enabled. Th
 | Plugin | Options |
 |---|---|
 | `@qualis/plugin-typescript` | `tsconfig`: path of the TypeScript configuration (default `tsconfig.json`). `typeCheck`: `false` disables the type-aware rules. |
+| `@qualis/plugin-ruby` | `rails`: `true` or `false` turns the Ruby on Rails rules on or off for every file. By default they run when a `Gemfile`, `Gemfile.lock`, `gems.rb`, `gems.locked` or `*.gemspec` in the folder of the file, or in one above it, names `rails` or `railties`, and when the project has none of these files. |
 | `@qualis/plugin-eslint` | `typeChecked`: run the type-aware typescript-eslint rules (default: when `tsconfig.json` exists in the project root). `dependencyCheck`: `false` turns off the check for missing dependencies (see below). |
 | `@qualis/plugin-roslyn` | `solution` or `projects`: what to load (default: the `.slnx`/`.sln` in the root, otherwise every `.csproj`). `restore`: `false` skips the automatic `dotnet restore` of projects that were never restored (a restore stops after 10 minutes). `timeoutMinutes`: how long the whole analysis may take (default 30); the targets must be inside the analysed folder. |
 

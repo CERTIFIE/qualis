@@ -1,7 +1,7 @@
 ---
 title: Copertura e test
 description: Importa la copertura del codice (LCOV, Cobertura, OpenCover, JaCoCo, Clover, Go) e i risultati dei test (JUnit XML, TRX).
-source: daa2ba5b5daa7597
+source: 2be169140f6cc6cd
 ---
 Qualis legge i report prodotti dal tuo strumento di test. Configurali con `coverage.reports` e `tests.reports` (modelli glob) oppure con `--coverage` e `--tests`. Qualis può anche eseguire i test da sé prima dell'analisi, con i comandi elencati in [`tests.run`](#run-the-tests-before-the-analysis).
 
@@ -53,7 +53,7 @@ In una soluzione ogni progetto è analizzato nella propria cartella, quindi ognu
 
 | Formato | Prodotto da |
 |---|---|
-| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, molti altri |
+| LCOV (`lcov.info`) | Vitest, Jest, c8, nyc, Istanbul, SimpleCov (simplecov-lcov), molti altri |
 | Cobertura XML | coverlet / `dotnet test --collect "XPlat Code Coverage"`, coverage.py di Python, molti altri |
 | OpenCover XML | coverlet con `Format=opencover`, OpenCover, AltCover |
 | JaCoCo XML (`jacoco.xml`) | JaCoCo con Maven (`jacoco:report`) o Gradle (`jacocoTestReport`, XML abilitato), Kotlin e altri linguaggi JVM |
@@ -80,9 +80,9 @@ La copertura conta solo per i file analizzati, quindi quella di Java, Kotlin, PH
 Gli strumenti di test di solito riportano solo i file caricati dai test: una pagina o un modulo che nessun test importa non compare affatto, e ignorarlo gonfierebbe la copertura. Per impostazione predefinita (`coverage.missingFiles: "uncovered"`) Qualis conta quindi come **non coperto** ogni file sorgente analizzato che nessun report nomina. Le sue linee da coprire sono quelle che uno strumento di copertura strumenterebbe, quando il plugin di linguaggio le fornisce (`executableLines`), altrimenti le sue linee di codice. Vale solo per i linguaggi presenti in almeno un report: un progetto con copertura TypeScript e senza copertura .NET non è penalizzato per i suoi file C#. Nel report questi file hanno `coverage.notInReports: true`.
 
 > [!NOTE]
-> Le linee da coprire di un file assente sono una stima. Il plugin C# conta le istruzioni, le parentesi graffe dei corpi dei metodi, i corpi di espressione e gli inizializzatori, come coverlet; su un progetto reale il risultato era entro il 6% delle linee strumentate da coverlet, e le interfacce non contano alcuna linea. Il plugin TypeScript usa le linee di codice, che corrispondono da vicino alla copertura basata su V8 (Node.js, c8) e sono più di quelle della copertura basata sulle istruzioni (Istanbul). Per valori esatti configura il tuo strumento di test in modo che riporti tutti i file sorgente (per esempio `coverage.include` di Vitest, `--all` di c8), oppure imposta `coverage.missingFiles` a `"ignore"` per escludere questi file.
+> Le linee da coprire di un file assente sono una stima. Il plugin C# conta le istruzioni, le parentesi graffe dei corpi dei metodi, i corpi di espressione e gli inizializzatori, come coverlet; su un progetto reale il risultato era entro il 6% delle linee strumentate da coverlet, e le interfacce non contano alcuna linea. Il plugin TypeScript usa le linee di codice, che corrispondono da vicino alla copertura basata su V8 (Node.js, c8) e sono più di quelle della copertura basata sulle istruzioni (Istanbul). Il plugin Ruby segna le linee che segnerebbe il modulo `Coverage` di Ruby. Per valori esatti configura il tuo strumento di test in modo che riporti tutti i file sorgente (per esempio `coverage.include` di Vitest, `--all` di c8), oppure imposta `coverage.missingFiles` a `"ignore"` per escludere questi file.
 
-Dal codice di test ([`tests.sources`](configuration.html#test-code)) non ci si aspetta mai copertura: è escluso dai report e dai file assenti. Altri file si escludono con `coverage.exclude`; l'elenco predefinito contiene `**/*.d.ts` e `**/*.config.{js,cjs,mjs,ts,cts,mts}`. Impostare `coverage.exclude` sostituisce questo elenco.
+Dal codice di test ([`tests.sources`](configuration.html#test-code)) non ci si aspetta mai copertura: è escluso dai report e dai file assenti. Altri file si escludono con `coverage.exclude`; l'elenco predefinito contiene `**/*.d.ts`, `**/*.config.{js,cjs,mjs,ts,cts,mts}`, `**/*.{gemspec,rake,ru}`, `**/config/{application,boot,environment,importmap,puma,routes}.rb`, `**/config/{environments,initializers}/**/*.rb` e `**/db/{migrate/**/*,seeds}.rb`. Impostare `coverage.exclude` sostituisce questo elenco.
 
 I report OpenCover contano i *sequence point* (istruzioni) invece delle linee: Qualis assegna a ogni linea attraversata da un sequence point il suo numero di visite, e conta ogni branch point come una condizione della sua linea. I file generati (per esempio l'output in `obj/` dei generatori di codice) non fanno parte dell'analisi, quindi sono esclusi dai totali; per questo la copertura può differire leggermente dal riepilogo scritto nel file OpenCover.
 

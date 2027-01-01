@@ -68,6 +68,7 @@
   "plugin": {
     "csharp": "使用 tree-sitter 的 C# 语法分析 C#（仅语法，无语义模型）。",
     "eslint": "运行 ESLint 和 typescript-eslint 的推荐规则（也提供严格规则，默认禁用）。",
+    "ruby": "使用 tree-sitter 的 Ruby 语法分析 Ruby 和 ERB 模板，并提供 Ruby on Rails 规则（仅语法，不需要 Ruby）。",
     "roslyn": "利用已编译项目的语义信息运行 Microsoft 的 .NET 代码分析规则（CA）。",
     "typescript": "使用 TypeScript 编译器 API 分析 TypeScript 和 JavaScript（语法和类型信息）。",
     "sensitive-data": "在 git 未忽略的文件中查找机密信息和个人数据，不论其语言。"

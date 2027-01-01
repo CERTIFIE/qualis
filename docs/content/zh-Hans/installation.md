@@ -1,7 +1,7 @@
 ---
 title: 安装 CLI
 description: 从 npm 安装 qualis 命令，可全局安装，也可作为项目的开发依赖。
-source: 67317e73e295a1c6
+source: d4aefe2fbff76bb1
 ---
 ## 要求
 
@@ -84,6 +84,7 @@ CLI 依赖下面的所有包，因此安装它时也会一并安装。在源代�
 | [`@qualis/plugin-api`]({{tree-url}}/packages/plugin-api) | `{{npm-scope}}/qualis-plugin-api` | 用于[编写插件](plugins.html)的契约和辅助函数。 |
 | [`@qualis/plugin-typescript`]({{tree-url}}/plugins/typescript) | `{{npm-scope}}/qualis-plugin-typescript` | TypeScript 和 JavaScript 插件。 |
 | [`@qualis/plugin-csharp`]({{tree-url}}/plugins/csharp) | `{{npm-scope}}/qualis-plugin-csharp` | C# 插件（tree-sitter，不需要 .NET）。 |
+| [`@qualis/plugin-ruby`]({{tree-url}}/plugins/ruby) | `{{npm-scope}}/qualis-plugin-ruby` | Ruby、ERB 和 Ruby on Rails 插件（tree-sitter，不需要 Ruby）。 |
 | [`@qualis/plugin-eslint`]({{tree-url}}/plugins/eslint) | `{{npm-scope}}/qualis-plugin-eslint` | 规则包：ESLint 和 typescript-eslint 的推荐规则。 |
 | [`@qualis/plugin-roslyn`]({{tree-url}}/plugins/roslyn) | `{{npm-scope}}/qualis-plugin-roslyn` | 规则包：Microsoft .NET 代码分析规则（CA），由 .NET 辅助程序运行。 |
 | [`@qualis/ui`]({{tree-url}}/packages/ui) | `{{npm-scope}}/qualis-ui`, `{{ui-image}}` | [Qualis UI](ui-install.html)，提供 `qualis-ui` 命令，也有容器镜像。它不是 CLI 的依赖：需单独安装。 |
