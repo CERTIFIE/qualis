@@ -1,3 +1,4 @@
+import { findExecutable } from "@qualis/plugin-api";
 import type { Diagnostic, Report } from "@qualis/schema";
 import type { ResolvedConfig } from "../config/resolved-config.js";
 
@@ -5,6 +6,12 @@ import type { ResolvedConfig } from "../config/resolved-config.js";
 export class ReusableReport {
   /** Who warns about what is in the inputs: the same inputs give the same warnings. */
   private static readonly SETTLED = new Set(["core", "config", "security", "quality-gate", "dependencies"]);
+
+  /** What the plugins say of a program that is not installed: `runTool` of the plugin API, and the Roslyn pack. */
+  private static readonly NOT_FOUND = /the `([\w.-]+)` command was not found/;
+
+  /** What the plugins say when they would run code of a project that is not trusted: trust is in the inputs. */
+  private static readonly NOT_TRUSTED = "the project is not trusted";
 
   /**
    * False when a new analysis could find more: something failed (a command, a plugin, a file, an advisory database), or
@@ -18,8 +25,19 @@ export class ReusableReport {
   }
 
   /** An error, or a warning about the run and not about a file. */
-  private static isFailure({ level, source, path }: Diagnostic): boolean {
-    return level === "error" || (level === "warning" && path === undefined && !ReusableReport.SETTLED.has(source));
+  private static isFailure({ level, source, path, message }: Diagnostic): boolean {
+    if (level !== "warning") {
+      return level === "error";
+    }
+
+    return path === undefined && !ReusableReport.SETTLED.has(source) && !ReusableReport.isStillSkipped(message);
+  }
+
+  /** Whether the rules of a plugin were skipped for a reason that still holds: no trust, or a program still missing. */
+  private static isStillSkipped(message: string): boolean {
+    const program = ReusableReport.NOT_FOUND.exec(message)?.[1];
+
+    return program === undefined ? message.includes(ReusableReport.NOT_TRUSTED) : findExecutable(program) === undefined;
   }
 
   private static hasCurrentAdvisories(report: Report, config: ResolvedConfig, now: Date): boolean {
