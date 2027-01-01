@@ -1,7 +1,7 @@
 ---
 title: 設定
 description: qualis.config.json ファイル：ファイル、プラグイン、ルール、レポート、新しいコード、品質ゲート、出力。
-source: 979353e7652723ee
+source: f3e0b90d03104f84
 ---
 Qualis は、プロジェクトのルートから `qualis.config.json`（または `.qualis.json`）を読み取ります。すべての項目は任意で、`qualis init` でひな形を作成できます。ファイルは [config.schema.json](schemas/config.schema.json) で検証され、無効なファイルがあると解析は終了コード 2 で停止します。
 
@@ -40,7 +40,9 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 | `exclude` | `[]` | 飛ばす対象に加えるパターン。 |
 | `respectGitignore` | `true` | git の作業ツリーの中では、git が追跡しているか、無視していないファイルだけが対象になります。 |
 
-次のパターンは常に除外されます：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。2 MB を超えるファイルは飛ばされ、レポートの診断に一覧が出ます。ファイルは、その拡張子を扱うプラグインがある場合にだけ解析されます。
+次のパターンは常に除外されます：`node_modules`、`.git`、`.qualis`、`dist`、`out`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。2 MB を超えるファイルは飛ばされ、レポートの診断に一覧が出ます。ファイルは、その拡張子を扱うプラグインがある場合にだけ解析されます。
+
+`bin`、`build`、`coverage` という名前のフォルダーには、ソースコードが入っていることも、ツールの出力が入っていることもあるため、Qualis は一つずつ判断します。git がその中のファイルを追跡している場合、または `src/coverage` のように、プロジェクトのルートにもマニフェスト（`package.json`、`*.csproj`、`Gemfile` など）の隣にもない場合に、そのフォルダーを解析します。git の外では後者だけが当てはまります。これらのフォルダーでは、ソースマップ、アセンブリ（`*.dll`）、カバレッジレポート（`lcov.info` など）が出力の目印です。それらと同じ場所やその下にあるものは、リポジトリにあっても飛ばされます。ソースマップのないバンドルなど、git に入れているほかの出力を飛ばすには、`exclude` に追加します。
 
 ### テストコード
 

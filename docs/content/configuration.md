@@ -39,7 +39,9 @@ In a folder that contains several projects (a monorepo with workspaces, a .NET s
 | `exclude` | `[]` | Additional patterns to skip. |
 | `respectGitignore` | `true` | Inside a git work tree, only files tracked or not ignored by git are considered. |
 
-These patterns are always excluded: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Files larger than 2 MB are skipped and listed in the report diagnostics. A file is analyzed only if a plugin handles its extension.
+These patterns are always excluded: `node_modules`, `.git`, `.qualis`, `dist`, `out`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Files larger than 2 MB are skipped and listed in the report diagnostics. A file is analyzed only if a plugin handles its extension.
+
+Folders named `bin`, `build` and `coverage` can hold sources or what the tools write, so Qualis looks at each one. It analyzes the folder when git tracks files in it, or when it is not in the root of the project nor beside a manifest (`package.json`, `*.csproj`, `Gemfile`…), as `src/coverage`. Outside git only the second case applies. In these folders, source maps, assemblies (`*.dll`) and coverage reports (`lcov.info`…) mark an output: what is beside or below them is skipped, also when it is in the repository. To skip another output you keep in git, such as a bundle without source maps, add it to `exclude`.
 
 ### Test code
 

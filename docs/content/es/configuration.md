@@ -1,7 +1,7 @@
 ---
 title: Configuración
 description: El archivo qualis.config.json: archivos, plugins, reglas, informes, código nuevo, quality gate y salida.
-source: 979353e7652723ee
+source: f3e0b90d03104f84
 ---
 Qualis lee `qualis.config.json` (o `.qualis.json`) de la raíz del proyecto. Todos los campos son opcionales; `qualis init` escribe un archivo inicial. El archivo se valida con [config.schema.json](schemas/config.schema.json), y un archivo no válido detiene el análisis con código de salida 2.
 
@@ -40,7 +40,9 @@ En una carpeta que contiene varios proyectos (un monorepo con workspaces, una so
 | `exclude` | `[]` | Patrones adicionales que se omiten. |
 | `respectGitignore` | `true` | Dentro de un árbol de trabajo de git solo se consideran los archivos que git sigue o no ignora. |
 
-Estos patrones se excluyen siempre: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Los archivos de más de 2 MB se omiten y se enumeran en los diagnósticos del informe. Un archivo solo se analiza si un plugin gestiona su extensión.
+Estos patrones se excluyen siempre: `node_modules`, `.git`, `.qualis`, `dist`, `out`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Los archivos de más de 2 MB se omiten y se enumeran en los diagnósticos del informe. Un archivo solo se analiza si un plugin gestiona su extensión.
+
+Las carpetas llamadas `bin`, `build` y `coverage` pueden contener código fuente o lo que escriben las herramientas, así que Qualis examina cada una. Analiza la carpeta cuando git rastrea archivos en ella, o cuando no está en la raíz del proyecto ni junto a un manifiesto (`package.json`, `*.csproj`, `Gemfile`…), como `src/coverage`. Fuera de git solo vale el segundo caso. En estas carpetas, los source maps, los ensamblados (`*.dll`) y los informes de cobertura (`lcov.info`…) indican una salida: lo que está junto a ellos o por debajo se omite, también cuando está en el repositorio. Para omitir otra salida que guardes en git, como un bundle sin source maps, añádela a `exclude`.
 
 ### Código de pruebas
 

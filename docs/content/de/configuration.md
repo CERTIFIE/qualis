@@ -1,7 +1,7 @@
 ---
 title: Konfiguration
 description: Die Datei qualis.config.json: Dateien, Plugins, Regeln, Berichte, neuer Code, Quality Gate und Ausgabe.
-source: 979353e7652723ee
+source: f3e0b90d03104f84
 ---
 Qualis liest `qualis.config.json` (oder `.qualis.json`) aus dem Stammverzeichnis des Projekts. Jedes Feld ist optional; `qualis init` schreibt eine Ausgangsdatei. Die Datei wird gegen [config.schema.json](schemas/config.schema.json) validiert, und eine ungültige Datei beendet die Analyse mit Exit-Code 2.
 
@@ -40,7 +40,9 @@ In einem Ordner mit mehreren Projekten (ein Monorepo mit Workspaces, eine .NET-S
 | `exclude` | `[]` | Weitere Muster, die übersprungen werden. |
 | `respectGitignore` | `true` | In einem git-Arbeitsverzeichnis werden nur Dateien berücksichtigt, die git verfolgt oder nicht ignoriert. |
 
-Diese Muster sind immer ausgeschlossen: `node_modules`, `.git`, `.qualis`, `dist`, `build`, `out`, `coverage`, `bin`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Dateien über 2 MB werden übersprungen und in den Diagnosen des Berichts aufgeführt. Eine Datei wird nur analysiert, wenn ein Plugin ihre Endung verarbeitet.
+Diese Muster sind immer ausgeschlossen: `node_modules`, `.git`, `.qualis`, `dist`, `out`, `obj`, `*.min.js`, `*.Designer.cs`, `*.g.cs`, `*.g.i.cs`, `vendor/bundle`, `db/schema.rb`. Dateien über 2 MB werden übersprungen und in den Diagnosen des Berichts aufgeführt. Eine Datei wird nur analysiert, wenn ein Plugin ihre Endung verarbeitet.
+
+Ordner mit den Namen `bin`, `build` und `coverage` können Quellcode enthalten oder das, was die Werkzeuge schreiben; deshalb prüft Qualis jeden einzeln. Der Ordner wird analysiert, wenn git Dateien darin verfolgt oder wenn er weder im Stammordner des Projekts noch neben einem Manifest (`package.json`, `*.csproj`, `Gemfile`…) liegt, wie `src/coverage`. Außerhalb von git gilt nur der zweite Fall. In diesen Ordnern kennzeichnen Source Maps, Assemblys (`*.dll`) und Abdeckungsberichte (`lcov.info`…) eine Ausgabe: Was neben oder unter ihnen liegt, wird übersprungen, auch wenn es im Repository ist. Um eine andere Ausgabe zu überspringen, die in git liegt, etwa ein Bundle ohne Source Maps, nimm sie in `exclude` auf.
 
 ### Testcode
 

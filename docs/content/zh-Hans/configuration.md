@@ -1,7 +1,7 @@
 ---
 title: 配置
 description: qualis.config.json 文件：文件、插件、规则、报告、新代码、质量门禁和输出。
-source: 979353e7652723ee
+source: f3e0b90d03104f84
 ---
 Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。所有字段都是可选的；`qualis init` 会写出一个起始文件。该文件会按 [config.schema.json](schemas/config.schema.json) 验证，无效的文件会使分析以退出代码 2 停止。
 
@@ -40,7 +40,9 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 | `exclude` | `[]` | 要跳过的其他模式。 |
 | `respectGitignore` | `true` | 在 git 工作树中，只考虑被 git 跟踪或未被忽略的文件。 |
 
-以下模式始终被排除：`node_modules`、`.git`、`.qualis`、`dist`、`build`、`out`、`coverage`、`bin`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。大于 2 MB 的文件会被跳过，并列在报告的诊断信息中。只有当某个插件处理文件的扩展名时，该文件才会被分析。
+以下模式始终被排除：`node_modules`、`.git`、`.qualis`、`dist`、`out`、`obj`、`*.min.js`、`*.Designer.cs`、`*.g.cs`、`*.g.i.cs`、`vendor/bundle`、`db/schema.rb`。大于 2 MB 的文件会被跳过，并列在报告的诊断信息中。只有当某个插件处理文件的扩展名时，该文件才会被分析。
+
+名为 `bin`、`build` 和 `coverage` 的文件夹可能存放源代码，也可能存放工具的输出，因此 Qualis 会逐个判断。如果 git 跟踪其中的文件，或者该文件夹既不在项目根目录，也不在清单文件（`package.json`、`*.csproj`、`Gemfile` 等）旁边，例如 `src/coverage`，就会分析它。在 git 之外，只适用第二种情况。在这些文件夹中，source map、程序集（`*.dll`）和覆盖率报告（`lcov.info` 等）表明这是输出：与它们同级或位于其下的内容都会被跳过，即使在仓库中也是如此。要跳过保存在 git 中的其他输出，例如没有 source map 的打包文件，请将其加入 `exclude`。
 
 ### 测试代码
 

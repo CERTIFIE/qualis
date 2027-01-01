@@ -51,6 +51,11 @@ tags and commits are not in this one.
 
 ### Changed
 
+- Sources in folders named `bin`, `build` and `coverage` are analysed: these
+  folders were always skipped. Qualis analyses one when git tracks files in it,
+  or when it is not beside the manifest of a project, and still skips build
+  outputs and coverage reports. A project with such sources gets their issues
+  and measures. To leave a folder out, add it to `exclude`.
 - With the Read theme, the card of a solution is a folder, and its projects are
   the sheets inside: they keep their place when one is chosen, and the label of
   the folder goes back to the whole solution. With more projects than sheets,
