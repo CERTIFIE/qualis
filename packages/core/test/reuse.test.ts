@@ -11,8 +11,10 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { runTool } from "@qualis/plugin-api";
 import type { Diagnostic, Report } from "@qualis/schema";
 import { Analyzer, AnalysisInputs, ConfigResolver, ProjectFiles, ReusableReport } from "../src/index.js";
+import { UNTRUSTED_REASON } from "../../../plugins/roslyn/src/index.js";
 import { FileDigest } from "../src/reuse/file-digest.js";
 
 const roots: string[] = [];
@@ -210,6 +212,27 @@ describe("a report can be shown again", async () => {
     expect(ReusableReport.is(diagnosed({ source: "typescript" }), config)).toBe(false);
     expect(ReusableReport.is(diagnosed({ source: "tests.run" }), config)).toBe(false);
     expect(ReusableReport.is(diagnosed({ level: "error", path: "a.js" }), config)).toBe(false);
+  });
+
+  it("when a plugin is skipped for a reason that still holds", async () => {
+    const reasonOf = async (name: string) =>
+      await runTool(name, [], { cwd: dir, timeoutMinutes: 1, install: "install it" }).then(
+        () => "",
+        (error: unknown) => (error as Error).message,
+      );
+    const missing = await reasonOf("qualis-no-such-program");
+    const skipped = (reason: string) =>
+      ReusableReport.is(
+        diagnosed({ source: "pack", message: `prepare failed, its rules are skipped: ${reason}` }),
+        config,
+      );
+
+    expect(missing).toContain("not found");
+    expect(skipped(missing)).toBe(true);
+    // Installed since then.
+    expect(skipped(missing.replace("qualis-no-such-program", "git"))).toBe(false);
+    expect(skipped(UNTRUSTED_REASON)).toBe(true);
+    expect(skipped("RuboCop failed: no output")).toBe(false);
   });
 
   it("while the known vulnerabilities are recent, when the dependencies were checked", () => {
