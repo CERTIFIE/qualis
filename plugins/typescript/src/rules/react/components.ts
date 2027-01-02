@@ -244,6 +244,9 @@ export const nestedComponent: Rule = {
   },
 };
 
+/** The types of what React does not show. */
+const EMPTY_TYPES = ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.BooleanLike;
+
 /** Whether an expression is a number: a length, or what the type checker says is one. */
 function isNumber(node: ts.Expression, { checker }: RuleContext): boolean {
   const e = skipParens(node);
@@ -254,9 +257,10 @@ function isNumber(node: ts.Expression, { checker }: RuleContext): boolean {
 
   const type =
     checker && (ts.isIdentifier(e) || ts.isPropertyAccessExpression(e)) ? checker.getTypeAtLocation(e) : undefined;
-  const types = type?.isUnion() ? type.types : [type];
+  const types = (type?.isUnion() ? type.types : [type]).filter((t) => t !== undefined && (t.flags & EMPTY_TYPES) === 0);
 
-  return types.some((t) => t !== undefined && (t.flags & ts.TypeFlags.NumberLike) !== 0);
+  // What can also be a text or an element, such as `children`, is there to be shown: its 0 is meant.
+  return types.length > 0 && types.every((t) => t !== undefined && (t.flags & ts.TypeFlags.NumberLike) !== 0);
 }
 
 /** The values that decide an `&&`: `a` and `b` of `a && b && <X />`. */

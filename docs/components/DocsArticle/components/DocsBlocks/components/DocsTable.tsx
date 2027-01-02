@@ -1,6 +1,7 @@
 "use client";
 
 import type { DocInline } from "../../../../../types/doc-tree.ts";
+import { InOrder } from "../../../../InOrder.tsx";
 import { useDocsHost } from "../../../../../lib/docs-context.tsx";
 import { DocsInlines } from "./DocsInlines.tsx";
 
@@ -13,23 +14,29 @@ export function DocsTable({ header, rows }: { header: readonly DocInline[][]; ro
       <table>
         <thead>
           <tr>
-            {header.map((cell, i) => (
-              <th key={i}>
-                <DocsInlines items={cell} />
-              </th>
-            ))}
+            <InOrder of={header}>
+              {(cell) => (
+                <th>
+                  <DocsInlines items={cell} />
+                </th>
+              )}
+            </InOrder>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, r) => (
-            <tr key={r}>
-              {row.map((cell, i) => (
-                <td key={i}>
-                  <DocsInlines items={cell} />
-                </td>
-              ))}
-            </tr>
-          ))}
+          <InOrder of={rows}>
+            {(row) => (
+              <tr>
+                <InOrder of={row}>
+                  {(cell) => (
+                    <td>
+                      <DocsInlines items={cell} />
+                    </td>
+                  )}
+                </InOrder>
+              </tr>
+            )}
+          </InOrder>
         </tbody>
       </table>
     </div>

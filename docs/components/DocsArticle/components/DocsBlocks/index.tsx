@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { DocBlock } from "../../../../types/doc-tree.ts";
+import { InOrder } from "../../../InOrder.tsx";
 import { DocsHeading } from "./components/DocsHeading.tsx";
 import { DocsBadges } from "./components/DocsBadges.tsx";
 import { DocsCallout } from "./components/DocsCallout.tsx";
@@ -14,38 +15,38 @@ import { DocsTable } from "./components/DocsTable.tsx";
 export function DocsBlocks({ blocks }: { blocks: readonly DocBlock[] }): ReactNode {
   const render = (items: readonly DocBlock[]) => <DocsBlocks blocks={items} />;
 
-  return blocks.map((block, key) => {
-    switch (block.type) {
-      case "heading":
-        return <DocsHeading key={key} heading={block} />;
-      case "paragraph":
-        return (
-          <p key={key}>
-            <DocsInlines items={block.children} />
-          </p>
-        );
-      case "list":
-        return <DocsList key={key} list={block} blocks={render} />;
-      case "code":
-        return <DocsCode key={key} title={block.title} panels={block.panels} />;
-      case "table":
-        return <DocsTable key={key} header={block.header} rows={block.rows} />;
-      case "callout":
-        return (
-          <DocsCallout key={key} kind={block.kind}>
-            {render(block.children)}
-          </DocsCallout>
-        );
-      case "quote":
-        return <blockquote key={key}>{render(block.children)}</blockquote>;
-      case "rule":
-        return <hr key={key} />;
-      case "features":
-        return <DocsFeatures key={key} items={block.items} />;
-      case "badges":
-        return <DocsBadges key={key} items={block.items} />;
-      default:
-        return <DocsCatalog key={key} catalog={block} />;
-    }
-  });
+  return (
+    <InOrder of={blocks}>
+      {(block) => {
+        switch (block.type) {
+          case "heading":
+            return <DocsHeading heading={block} />;
+          case "paragraph":
+            return (
+              <p>
+                <DocsInlines items={block.children} />
+              </p>
+            );
+          case "list":
+            return <DocsList list={block} blocks={render} />;
+          case "code":
+            return <DocsCode title={block.title} panels={block.panels} />;
+          case "table":
+            return <DocsTable header={block.header} rows={block.rows} />;
+          case "callout":
+            return <DocsCallout kind={block.kind}>{render(block.children)}</DocsCallout>;
+          case "quote":
+            return <blockquote>{render(block.children)}</blockquote>;
+          case "rule":
+            return <hr />;
+          case "features":
+            return <DocsFeatures items={block.items} />;
+          case "badges":
+            return <DocsBadges items={block.items} />;
+          default:
+            return <DocsCatalog catalog={block} />;
+        }
+      }}
+    </InOrder>
+  );
 }

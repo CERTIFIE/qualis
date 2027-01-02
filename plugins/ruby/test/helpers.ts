@@ -3,7 +3,7 @@ import createPlugin from "../src/index.js";
 
 type Params = Record<string, Record<string, number | string | boolean>>;
 
-let plugin: LanguagePlugin | undefined;
+const created: Promise<LanguagePlugin> = Promise.resolve(createPlugin());
 
 /** The enabled rules of a plugin, with their default parameters. */
 export const everyRule = (of: LanguagePlugin, params: Params = {}) =>
@@ -17,7 +17,7 @@ export async function analyzeSnippet(
   code: string,
   options: { params?: Params; path?: string } = {},
 ): Promise<FileAnalysis> {
-  plugin ??= await createPlugin();
+  const plugin = await created;
   const path = options.path ?? "snippet.rb";
   const file = { path, absolutePath: `/virtual/${path}`, language: path.endsWith(".erb") ? "erb" : "ruby" };
 

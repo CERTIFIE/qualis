@@ -31,7 +31,7 @@ export class NugetManifests {
     for (const lock of files.named("packages.lock.json")) {
       await files.attempt(lock, "NuGet", "NuGet lockfile", (t) => NugetLock.parse(t, lock));
 
-      for (const p of reader.projectFiles.filter((p) => ManifestFiles.dirOf(p) === ManifestFiles.dirOf(lock))) {
+      for (const p of reader.projectFiles.filter((file) => ManifestFiles.dirOf(file) === ManifestFiles.dirOf(lock))) {
         reader.covered.add(p);
       }
     }

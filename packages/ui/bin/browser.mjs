@@ -12,6 +12,8 @@ export function openBrowser(url) {
   const [command = "xdg-open", ...args] = OPENERS[process.platform] ?? [];
 
   spawn(command, [...args, url], { stdio: "ignore", detached: true })
-    .on("error", () => {})
+    .on("error", () => {
+      // No browser to open: the address is on the terminal.
+    })
     .unref();
 }

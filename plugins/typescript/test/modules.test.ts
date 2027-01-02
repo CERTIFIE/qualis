@@ -96,6 +96,9 @@ describe("undeclared-package", () => {
       "tsconfig.json": JSON.stringify({ compilerOptions: { paths: { "local/*": ["./missing/*"] } } }),
       "app/ambient.ts": 'declare module "ambient" { const a: number; export default a; }',
       "app/index.ts": code.join("\n"),
+      "ui/tsconfig.base.json": JSON.stringify({ compilerOptions: { paths: { "@docs/*": ["../none/*"] } } }),
+      "ui/tsconfig.json": '{ "extends": "./tsconfig.base.json" /* read as TypeScript does */ }',
+      "ui/index.ts": 'import a from "@docs/a"; import b from "@docz/b";',
     };
 
     expect((await issuesOf("undeclared-package", files)).map((issue) => issue.split(";")[0])).toEqual([
@@ -103,6 +106,7 @@ describe("undeclared-package", () => {
       'app/index.ts:4 "@a/other" is not in package.json',
       'app/index.ts:5 "k" is not in package.json',
       'app/index.ts:5 "m" is not in package.json',
+      'ui/index.ts:1 "@docz/b" is not in package.json',
     ]);
   });
 

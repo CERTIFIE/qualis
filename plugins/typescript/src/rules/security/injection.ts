@@ -41,8 +41,7 @@ export const noSsrf: Rule = {
       "The server can reach what the client cannot: internal services, the metadata of the cloud, the machine itself. With a free address an attacker reads them through the server (CWE-918). Accept only addresses of a fixed list.",
     exceptions: "An address whose site is fixed, or that the function compares with a list, is ignored.",
     noncompliantExample: "app.get('/preview', async (req, res) => { const page = await fetch(req.query.url); });",
-    compliantExample:
-      "app.get('/preview', async (req, res) => { const page = await fetch(`https://cdn.example.com/${req.query.id}`); });",
+    compliantExample: `app.get('/preview', async (req, res) => { const page = await fetch(\`https://cdn.example.com/\${req.query.id}\`); });`,
     references: [REF.owaspSsrf, REF.cwe918],
   }),
   visit(node, ctx) {
@@ -230,7 +229,7 @@ export const noOpenRedirect: Rule = {
       "A link to your site can then lead to a page that imitates it and asks for a password (CWE-601). Accept only paths of the site or addresses of a fixed list.",
     exceptions: "An address whose site is fixed, or that the function compares with a list, is ignored.",
     noncompliantExample: "app.get('/login', (req, res) => { res.redirect(req.query.next); });",
-    compliantExample: "app.get('/login', (req, res) => { res.redirect(`/users/${req.query.id}`); });",
+    compliantExample: `app.get('/login', (req, res) => { res.redirect(\`/users/\${req.query.id}\`); });`,
     references: [REF.owaspRedirects, REF.cwe601],
   }),
   visit(node, ctx) {

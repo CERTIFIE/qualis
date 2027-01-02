@@ -147,8 +147,8 @@ export const overwrittenParameter: Rule = {
     description: "Reports parameters that get a new value before the function reads the one it was called with.",
     rationale:
       "What the caller passed is lost, so the parameter has no effect. Either the assignment is a mistake or the parameter should not exist (CWE-563).",
-    noncompliantExample: "export function greet(name: string) {\n  name = 'world';\n  return `Hello ${name}`;\n}",
-    compliantExample: "export function greet(name: string) {\n  return `Hello ${name}`;\n}",
+    noncompliantExample: `export function greet(name: string) {\n  name = 'world';\n  return \`Hello \${name}\`;\n}`,
+    compliantExample: `export function greet(name: string) {\n  return \`Hello \${name}\`;\n}`,
     references: [REF.cwe563],
   }),
   visit(node, ctx) {

@@ -113,7 +113,7 @@ function isNestParameter(declaration: ts.ParameterDeclaration): boolean {
 function isTaintedName(name: ts.Identifier, ctx: RuleContext, depth: number): boolean {
   const declaration = depth > MAX_DEPTH ? undefined : bindingOf(name, ctx);
 
-  if (!declaration || declaration.getSourceFile() !== ctx.sf || isChecked(name)) {
+  if (declaration?.getSourceFile() !== ctx.sf || isChecked(name)) {
     return false;
   }
 

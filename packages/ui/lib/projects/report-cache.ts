@@ -32,7 +32,7 @@ export class ReportCache {
 
     const cached = this.files.get(file);
 
-    if (cached && cached.mtimeMs === info.mtimeMs && cached.size === info.size) {
+    if (cached?.mtimeMs === info.mtimeMs && cached.size === info.size) {
       return cached.content;
     }
 

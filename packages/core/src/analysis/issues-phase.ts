@@ -147,7 +147,7 @@ export class IssuesPhase {
       for (const raw of rawIssues) {
         const rule = active.get(raw.ruleId);
 
-        if (!rule || rule.plugin !== source) {
+        if (rule?.plugin !== source) {
           diag("warning", source, `issue for rule ${raw.ruleId} ignored (rule unknown or disabled)`, file.path);
           continue;
         }

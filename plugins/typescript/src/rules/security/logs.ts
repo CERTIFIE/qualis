@@ -57,8 +57,8 @@ export const loggedSecret: Rule = {
     description: "Reports variables whose name says they hold a password, a key or a token, given to a logger.",
     rationale:
       "Logs are copied, kept for a long time and read by many people and services. A secret written there is no longer secret (CWE-532).",
-    noncompliantExample: "logger.info(`Login of ${user.name} with ${password}`);",
-    compliantExample: "logger.info(`Login of ${user.name}`);",
+    noncompliantExample: `logger.info(\`Login of \${user.name} with \${password}\`);`,
+    compliantExample: `logger.info(\`Login of \${user.name}\`);`,
     references: [REF.owaspLogging, REF.cwe532],
   }),
   visit(node, ctx) {

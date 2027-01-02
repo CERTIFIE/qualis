@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { DocsAppLooks } from "./lib/docs-app-looks";
 import { DocLinks } from "@docs/lib/doc-links.ts";
 import { DocsHostContext } from "@docs/lib/docs-context.tsx";
@@ -22,12 +22,15 @@ export function DocsAppHost({
   children: ReactNode;
 }) {
   const { language } = useI18n();
-  const host = {
-    links: new DocLinks("app", "index", siteUrl),
-    Link,
-    looks: DocsAppLooks.ALL,
-    i18n: new DocsI18n(language, texts),
-  };
+  const host = useMemo(
+    () => ({
+      links: new DocLinks("app", "index", siteUrl),
+      Link,
+      looks: DocsAppLooks.ALL,
+      i18n: new DocsI18n(language, texts),
+    }),
+    [siteUrl, language, texts],
+  );
 
   return <DocsHostContext.Provider value={host}>{children}</DocsHostContext.Provider>;
 }

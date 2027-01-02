@@ -86,6 +86,36 @@ function compilerOptions(baseDir: string, tsconfig: string | undefined): ts.Comp
   };
 }
 
+/** The first errors of the syntax, which leave a file partly understood. */
+function syntaxWarnings(sf: ts.SourceFile, lines: LineIndex): NonNullable<FileAnalysis["diagnostics"]> {
+  return syntaxErrors(sf)
+    .slice(0, 5)
+    .map((d) => ({
+      level: "warning" as const,
+      message: `Syntax error at line ${lines.lineOf(d.start ?? 0)}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`,
+    }));
+}
+
+/** Calls `visit` on every node of a file, each before those inside it. */
+function visitAll(sf: ts.SourceFile, visit: (node: ts.Node) => void): void {
+  const each = (node: ts.Node) => {
+    visit(node);
+    ts.forEachChild(node, each);
+  };
+
+  each(sf);
+}
+
+function programOf({ baseDir, files }: PrepareContext, tsconfig: string | undefined): ts.Program {
+  const options = compilerOptions(baseDir, tsconfig);
+
+  return ts.createProgram({
+    rootNames: files.map((f) => f.absolutePath),
+    options,
+    host: compilerHost(options, baseDir),
+  });
+}
+
 interface State {
   project: ProjectFacts;
   program: ts.Program | undefined;
@@ -103,14 +133,7 @@ function createPlugin(): LanguagePlugin {
     }
 
     try {
-      const settings = compilerOptions(ctx.baseDir, options.tsconfig);
-
-      state.program = ts.createProgram({
-        rootNames: ctx.files.map((f) => f.absolutePath),
-        options: settings,
-        host: compilerHost(settings, ctx.baseDir),
-      });
-
+      state.program = programOf(ctx, options.tsconfig);
       state.checker = state.program.getTypeChecker();
 
       state.project = new ProjectFacts(
@@ -129,7 +152,7 @@ function createPlugin(): LanguagePlugin {
     let sf = state.program?.getSourceFile(file.absolutePath);
     let checker = state.checker;
 
-    if (!sf || sf.text !== content) {
+    if (sf?.text !== content) {
       sf = ts.createSourceFile(file.absolutePath, content, ts.ScriptTarget.Latest, true, scriptKind(file.path));
       checker = undefined;
     }
@@ -139,23 +162,14 @@ function createPlugin(): LanguagePlugin {
     const comments = collectComments(sf, leaves, lines);
     const { code, comment } = codeAndCommentLines(sf, leaves, comments, lines);
     const structure = analyzeStructure({ sf, leaves, codeLines: code, lines });
+    const { functions, ...totals } = structure;
     const measures = {
       lines: lines.lineCount,
       ncloc: code.size,
       commentLines: comment.size,
-      functions: structure.functions.length,
-      classes: structure.classes,
-      statements: structure.statements,
-      complexity: structure.complexity,
-      cognitiveComplexity: structure.cognitiveComplexity,
+      functions: functions.length,
+      ...totals,
     };
-
-    const diagnostics: FileAnalysis["diagnostics"] = syntaxErrors(sf)
-      .slice(0, 5)
-      .map((d) => ({
-        level: "warning" as const,
-        message: `Syntax error at line ${lines.lineOf(d.start ?? 0)}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`,
-      }));
 
     const suppressions = Suppressions.parse(comments);
     const issues: PluginIssue[] = [];
@@ -171,7 +185,7 @@ function createPlugin(): LanguagePlugin {
       params,
       lines,
       comments,
-      functions: structure.functions,
+      functions,
       measures,
       imports,
       semanticDiagnostics,
@@ -184,26 +198,18 @@ function createPlugin(): LanguagePlugin {
         }
       },
     });
-    const traverse = (visit: (node: ts.Node) => void) => {
-      const each = (node: ts.Node) => {
-        visit(node);
-        ts.forEachChild(node, each);
-      };
-
-      each(sf);
-    };
-
-    diagnostics.push(...new RuleRunner(RULES).run(request.rules, context, traverse));
+    const source = sf;
+    const failures = new RuleRunner(RULES).run(request.rules, context, (visit) => visitAll(source, visit));
 
     return {
       issues,
       measures,
-      functions: structure.functions.map((f) => f.metrics),
+      functions: functions.map((f) => f.metrics),
       halstead: halstead(sf, leaves),
       codeLines: [...code].sort((a, b) => a - b),
       executableLines: executableLines(sf, leaves, lines),
       cpdTokens: cpdTokens(sf, leaves, lines),
-      diagnostics,
+      diagnostics: [...syntaxWarnings(sf, lines), ...failures],
     };
   };
 

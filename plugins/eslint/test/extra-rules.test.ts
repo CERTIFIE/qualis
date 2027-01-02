@@ -23,7 +23,11 @@ const CASES: [id: string, reported: string, accepted: string][] = [
   ["no-shadow", "const a = 1; function f(a) { return a; }", "const a = 1; function f(b) { return b; }"],
   ["ts-no-shadow", "const a = 1; export function f(a: number) { return a; }", "export const f = (a: number) => a;"],
   ["no-empty-function", "function f() {}", "function f() { /* nothing to close */ }"],
-  ["ts-no-empty-function", "export function f() {}", "export class A { constructor(private b: number) {} }"],
+  [
+    "ts-no-empty-function",
+    "export function f() {}",
+    "export class A { private constructor() {} } export class B { constructor(private c: number) {} }",
+  ],
   ["no-console", "console.log(1);", "log(1);"],
   ["no-magic-numbers", "const a = b * 86400;", "const DAY = 86400; const a = b[3] * 2;"],
   ["ts-no-magic-numbers", "export const a = Date.now() * 86400;", "export class A { private readonly day = 86400; }"],

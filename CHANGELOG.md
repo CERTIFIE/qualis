@@ -18,7 +18,7 @@ tags and commits are not in this one.
   stops. C#: most of the same, and tasks that are forgotten or outlive their
   `using`, switches that leave out a value of an enum, divisions that lose their
   decimals. Ruby: unused results, unread collections, swapped arguments and
-  `retry` without a limit. Nine rules of ESLint and typescript-eslint outside
+  `retry` without a limit. Seven rules of ESLint and typescript-eslint outside
   their recommended sets are on by default too.
 - Security rules for the code of a server and of a page: what the client chooses
   and the server then opens, calls, runs or sends back; cookies, tokens,

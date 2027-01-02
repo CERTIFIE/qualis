@@ -39,7 +39,7 @@ export class TrustStore {
     const entry = this.list().find((e) => e.path === TrustStore.realPath(folder));
 
     // Not computed without an answer to compare it with: it reads the plugins whole.
-    return entry && entry.fingerprint === this.fingerprint(folder, requests) ? entry.trusted : null;
+    return entry?.fingerprint === this.fingerprint(folder, requests) ? entry.trusted : null;
   }
 
   /** Remembers the answer for a folder, given for `fingerprint`, replacing an earlier one. */

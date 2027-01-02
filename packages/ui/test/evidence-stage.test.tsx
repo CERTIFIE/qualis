@@ -117,7 +117,7 @@ describe("the stage of the evidence", () => {
   it("follows the arrows, except where they have another use", () => {
     render(
       <>
-        <input />
+        <input aria-label="Search" />
         <EvidenceStage evidence={EVIDENCE} />
       </>,
     );

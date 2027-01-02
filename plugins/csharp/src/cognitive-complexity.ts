@@ -16,7 +16,7 @@ const runCost = (operators: readonly string[]) =>
 function unwrapParent(node: Node): Node | null {
   let p = node.parent;
 
-  while (p && p.type === "parenthesized_expression") {
+  while (p?.type === "parenthesized_expression") {
     p = p.parent;
   }
 

@@ -77,7 +77,7 @@ export function isFunction(node: Node): boolean {
 }
 
 /** Whether two nodes are the same one: the parser gives a new object each time. */
-export const sameNode = (a: Node | null | undefined, b: Node) => a !== null && a !== undefined && a.id === b.id;
+export const sameNode = (a: Node | null | undefined, b: Node) => a?.id === b.id;
 
 export function isElseIf(node: Node): boolean {
   const parent = node.parent;

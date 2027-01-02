@@ -51,6 +51,7 @@ export class ProjectFacts {
 
   private cycles: ReadonlyMap<string, Cycle> | undefined;
   private readonly manifests = new Map<string, Manifest | undefined>();
+  private readonly aliases = new Map<string, readonly string[]>();
 
   constructor(
     private readonly files: readonly string[],
@@ -77,15 +78,37 @@ export class ProjectFacts {
       : manifests.some(({ names }) => names.has(name) || names.has(types)) || ProjectFacts.BUILTIN.has(name);
   }
 
-  /** Whether a path of `tsconfig.json` can be what an import names. */
-  isAlias(specifier: string): boolean {
+  /** Whether a path of the closest `tsconfig.json`, or of the one of the project, can be what an import of a file names. */
+  isAlias(file: string, specifier: string): boolean {
     const { paths = {} } = this.program?.getCompilerOptions() ?? {};
+    const names = [...Object.keys(paths), ...this.aliasesAround(path.dirname(file))];
 
-    return Object.keys(paths).some((pattern) => {
+    return names.some((pattern) => {
       const [start = "", end] = pattern.split("*");
 
       return end === undefined ? specifier === start : specifier.startsWith(start) && specifier.endsWith(end);
     });
+  }
+
+  /** The names in the `paths` of the closest `tsconfig.json`, with those of the files it extends. */
+  private aliasesAround(directory: string): readonly string[] {
+    const known = this.aliases.get(directory);
+
+    if (known) {
+      return known;
+    }
+
+    const config = ts.findConfigFile(directory, (file) => ts.sys.fileExists(file));
+    const read = config === undefined ? undefined : ts.readConfigFile(config, (file) => ts.sys.readFile(file));
+    // Without files: to look for those of the configuration takes long, and only its options matter.
+    const host = { ...ts.sys, readDirectory: () => [] };
+    const options =
+      config && read?.config ? ts.parseJsonConfigFileContent(read.config, host, path.dirname(config)).options : {};
+    const found = Object.keys(options.paths ?? {});
+
+    this.aliases.set(directory, found);
+
+    return found;
   }
 
   private manifestsAround(directory: string): Manifest[] {

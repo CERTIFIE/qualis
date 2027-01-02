@@ -43,8 +43,7 @@ export const noHardcodedCredentials: Rule = {
       "Reports string literals of at least four characters, without spaces, assigned to variables, properties or parameters whose name ends with password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey or clientSecret.",
     rationale:
       "Credentials written in source code are visible to everyone with access to the repository, its history and the build artifacts, and cannot be rotated without a release. MITRE CWE-798 recommends storing passwords, keys and other credentials outside of the code; OWASP classifies hard-coded passwords as a vulnerability.",
-    exceptions:
-      'Values containing spaces (labels, messages), placeholders (`...`, `***`, `<password>`, `${PASSWORD}`) and values equal to the name itself in another casing (`resetPassword: "reset-password"`) are ignored. Test fixtures can be suppressed with a `qualis-ignore-file typescript:no-hardcoded-credentials` comment.',
+    exceptions: `Values containing spaces (labels, messages), placeholders (\`...\`, \`***\`, \`<password>\`, \`\${PASSWORD}\`) and values equal to the name itself in another casing (\`resetPassword: "reset-password"\`) are ignored. Test fixtures can be suppressed with a \`qualis-ignore-file typescript:no-hardcoded-credentials\` comment.`,
     noncompliantExample: 'const dbPassword = "S3cr3t!2024";',
     compliantExample: "const dbPassword = process.env.DB_PASSWORD;",
     references: [REF.cwe798, REF.owaspHardcodedPassword],

@@ -58,8 +58,7 @@ export const noSqlInjection: Rule = {
       "When data is pasted into the text of an SQL statement, a crafted value can change the statement itself. The OWASP SQL Injection Prevention Cheat Sheet names prepared statements with parameterized queries as the primary defense; building queries by concatenation is the classic SQL injection weakness (CWE-89). Tagged templates such as sql`...` are not reported because the library receives the values separately.",
     exceptions:
       "Identifiers and SQL fragments inserted outside a value position are reported by `typescript:dynamic-sql-review` instead. The data flow is followed inside the function only, without paths (every definition of a variable may reach the query): SQL built in another function, returned by a call or stored in an object property that is assigned later is not followed. Values typed `number`, `bigint` or `boolean` are trusted, although TypeScript does not check types at run time.",
-    noncompliantExample:
-      "await db.query(`SELECT * FROM users WHERE email = '${email}'`);\n\nconst sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\nawait db.query(sql);",
+    noncompliantExample: `await db.query(\`SELECT * FROM users WHERE email = '\${email}'\`);\n\nconst sql = "SELECT * FROM users WHERE name = '" + name + "'";\nawait db.query(sql);`,
     compliantExample: 'await db.query("SELECT * FROM users WHERE email = $1", [email]);',
     references: [REF.owaspSqli, REF.cwe89],
   },
@@ -89,9 +88,8 @@ export const dynamicSqlReview: Rule = {
     rationale:
       "Identifiers and SQL fragments cannot be passed as query parameters, so dynamic SQL is sometimes necessary. It remains an injection vector if any inserted piece can be influenced by a user; OWASP recommends allow-listing such identifiers (CWE-89). This is a security hotspot: it does not lower the security rating, but each occurrence should be reviewed.",
     exceptions: "Mark a reviewed occurrence with `// qualis-ignore-next-line typescript:dynamic-sql-review -- reason`.",
-    noncompliantExample: "await db.query(`SELECT * FROM ${table} WHERE id = $1`, [id]);",
-    compliantExample:
-      "const table = ALLOWED_TABLES.get(kind);\n// qualis-ignore-next-line typescript:dynamic-sql-review -- table comes from an allow-list\nawait db.query(`SELECT * FROM ${table} WHERE id = $1`, [id]);",
+    noncompliantExample: `await db.query(\`SELECT * FROM \${table} WHERE id = $1\`, [id]);`,
+    compliantExample: `const table = ALLOWED_TABLES.get(kind);\n// qualis-ignore-next-line typescript:dynamic-sql-review -- table comes from an allow-list\nawait db.query(\`SELECT * FROM \${table} WHERE id = $1\`, [id]);`,
     references: [REF.owaspSqli, REF.cwe89],
   },
   visit(node, ctx) {

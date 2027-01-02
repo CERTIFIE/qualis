@@ -57,7 +57,7 @@ function shadowsImport(callee: ts.Expression, ctx: RuleContext): boolean {
   const name = calleeIdentifier(skipParens(callee));
   const declaration = name ? bindingOf(name, ctx) : undefined;
 
-  if (!declaration || declaration.getSourceFile() !== ctx.sf) {
+  if (declaration?.getSourceFile() !== ctx.sf) {
     return false;
   }
 

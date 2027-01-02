@@ -69,13 +69,13 @@ function loadedBy(node: ts.Node): ts.Expression | undefined {
 }
 
 /** Whether a name is not the one of a package but of something in the project, such as a path of `tsconfig.json`. */
-function isLocal(specifier: ts.Expression, { checker, project }: RuleContext): boolean {
+function isLocal(specifier: ts.Expression, { checker, project, sf }: RuleContext): boolean {
   const declarations = checker?.getSymbolAtLocation(specifier)?.declarations ?? [];
   const isOwnFile = declarations.some(
     (d) => !ts.isSourceFile(d) || (!d.fileName.includes("/node_modules/") && !d.isDeclarationFile),
   );
 
-  return isOwnFile || project.isAlias(stringValue(specifier) ?? "");
+  return isOwnFile || project.isAlias(sf.fileName, stringValue(specifier) ?? "");
 }
 
 export const undeclaredPackage: Rule = {

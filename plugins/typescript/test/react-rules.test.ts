@@ -72,6 +72,7 @@ const CASES: [id: string, reported: number[], code: string[]][] = [
       "function D({ n }: { n?: { m: number } }) { return <p>{n && n.m && <b />}</p>; }",
       "const e = <p>{rows.length > 0 && <b />}{!!rows.length && <b />}{rows.length && 'a'}</p>;",
       "function F({ s }: { s: string }) { return <p title={rows.length && <b />}>{s && <b />}</p>; }",
+      "function G({ c }: { c?: string | number | object }) { return <p>{c && <b />}</p>; }",
     ],
   ],
   [

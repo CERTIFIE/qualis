@@ -97,10 +97,10 @@ export class OsvSource {
   /** The entries, from the cache when fresh; after the first failure no more are asked for. */
   private async readEntries(ids: string[]): Promise<{ details: Map<string, OsvVuln>; error?: string }> {
     const details = new Map<string, OsvVuln>();
-    let error: string | undefined;
+    const errors: string[] = [];
 
     await WorkPool.run(ids, 8, async (id) => {
-      if (error) {
+      if (errors.length > 0) {
         return;
       }
 
@@ -118,12 +118,12 @@ export class OsvSource {
         if (cached) {
           details.set(id, cached.value);
         } else {
-          error = (e as Error).message;
+          errors.push((e as Error).message);
         }
       }
     });
 
-    return { details, ...(error !== undefined && { error }) };
+    return { details, ...(errors[0] !== undefined && { error: errors[0] }) };
   }
 
   private async readEntry(id: string): Promise<OsvVuln> {

@@ -4,7 +4,7 @@ import path from "node:path";
 import { build, type BuildOptions } from "rolldown";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { bundleOptions } from "../build/bundle-options.ts";
-import { useClientPlugin, withoutUseClient } from "../build/without-use-client.ts";
+import { clientDirectivePlugin, withoutUseClient } from "../build/without-use-client.ts";
 
 const BLANK = " ".repeat('"use client";'.length);
 
@@ -59,7 +59,7 @@ describe("the directive of the components in the bundles of the website", () => 
     await writeFile(input, '"use client";\n\nexport function boom(): never {\n  throw new Error("here");\n}\n');
 
     const plain = await bundled({ input, output: { sourcemap: true } });
-    const { chunk } = await bundled({ input, plugins: [useClientPlugin()], output: { sourcemap: true } });
+    const { chunk } = await bundled({ input, plugins: [clientDirectivePlugin()], output: { sourcemap: true } });
 
     expect(chunk.code).not.toContain("use client");
     expect(chunk.map?.sourcesContent).toEqual(plain.chunk.map?.sourcesContent);
@@ -72,7 +72,7 @@ describe("the directive of the components in the bundles of the website", () => 
     await writeFile(input, '"use client";\n"use worker";\nexport const a = 1;\n');
 
     expect((await bundled({ input })).warnings).toEqual(["MODULE_LEVEL_DIRECTIVE", "MODULE_LEVEL_DIRECTIVE"]);
-    expect((await bundled({ input, plugins: [useClientPlugin()] })).warnings).toEqual(["MODULE_LEVEL_DIRECTIVE"]);
+    expect((await bundled({ input, plugins: [clientDirectivePlugin()] })).warnings).toEqual(["MODULE_LEVEL_DIRECTIVE"]);
   });
 
   it.each([

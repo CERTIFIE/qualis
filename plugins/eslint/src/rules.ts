@@ -5,7 +5,16 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 import type { RuleDefinition } from "@qualis/plugin-api";
 import { BUG_EXTRAS, MAINTAINABILITY_EXTRAS, REACT_EXTRAS, type ExtraRules } from "./extra-rules.js";
-import { BUGS, CWE, DOCUMENTED_AT, EQUIVALENT, PARTIAL, SMELL_PROBLEMS, VULNERABILITIES } from "./rule-facts.js";
+import {
+  BUGS,
+  CWE,
+  DOCUMENTED_AT,
+  EQUIVALENT,
+  PARTIAL,
+  PRODUCTION_ONLY,
+  SMELL_PROBLEMS,
+  VULNERABILITIES,
+} from "./rule-facts.js";
 
 type RuleMap = Record<string, Linter.RuleEntry>;
 
@@ -138,6 +147,7 @@ function wrap(eslintName: string, meta: RuleMeta, entry: Linter.RuleEntry, enabl
     ],
     enabledByDefault: enabledByDefault && (equivalent === undefined || canSupersede),
     equivalents: { eslint: [eslintName] },
+    ...(PRODUCTION_ONLY.has(key) && { scope: "main" }),
     effortMinutes,
     description: `${description}. Runs the \`${eslintName}\` rule of ${project} unchanged.`,
     rationale: `This rule is defined and maintained by the ${project} project, which documents the problem it detects, its options and examples on the linked page. ${classified}${overlapText(equivalent, canSupersede, project)}`,

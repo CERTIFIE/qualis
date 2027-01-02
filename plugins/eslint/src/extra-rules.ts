@@ -16,9 +16,11 @@ const off = (...options: unknown[]): ExtraRule => ({ ...on(...options), enabledB
 /** Mistakes in the logic of a program. */
 export const BUG_EXTRAS: ExtraRules = {
   "array-callback-return": on(),
-  "consistent-return": on(),
+  // Off: an effect of React, and every function that ends early, returns a value only when it has one.
+  "consistent-return": off(),
   "no-extend-native": on(),
-  "no-promise-executor-return": on(),
+  // Off: it also reports `new Promise((resolve) => setTimeout(resolve, ms))`, the usual way to wait.
+  "no-promise-executor-return": off(),
   "no-template-curly-in-string": on(),
   "no-unreachable-loop": on(),
   // Without the properties: an assignment to `object.field` after an `await` is reported even when nothing else sets it.
@@ -32,7 +34,8 @@ export const MAINTAINABILITY_EXTRAS: ExtraRules = {
   "no-nested-ternary": on(),
   "@typescript-eslint/no-shadow": on(),
   "no-shadow": on(),
-  "@typescript-eslint/no-empty-function": on(),
+  // An empty private constructor says that a class has no instances.
+  "@typescript-eslint/no-empty-function": on({ allow: ["private-constructors", "protected-constructors"] }),
   "no-empty-function": on(),
   "@typescript-eslint/prefer-optional-chain": on(),
   "@typescript-eslint/no-magic-numbers": off({
