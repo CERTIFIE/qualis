@@ -34,7 +34,7 @@ internal sealed class RuleCatalog
     public ImmutableArray<DiagnosticAnalyzer> Analyzers { get; }
     public IReadOnlyDictionary<string, DiagnosticDescriptor> Descriptors { get; }
 
-    /// <summary>Rules enabled by Microsoft's "Recommended" analysis mode, with their severity.</summary>
+    /// <summary>The severities Microsoft's "Recommended" analysis mode sets, <c>none</c> included.</summary>
     private readonly IReadOnlyDictionary<string, string> _recommended;
 
     private RuleCatalog(ImmutableArray<DiagnosticAnalyzer> analyzers, IReadOnlyDictionary<string, DiagnosticDescriptor> descriptors, IReadOnlyDictionary<string, string> recommended)
@@ -50,7 +50,7 @@ internal sealed class RuleCatalog
         RegexOptions.CultureInvariant,
         TimeSpan.FromSeconds(1));
 
-    /// <summary>Reads `dotnet_diagnostic.CAxxxx.severity = value` entries that are not `none`.</summary>
+    /// <summary>Reads the `dotnet_diagnostic.CAxxxx.severity = value` entries.</summary>
     private static Dictionary<string, string> ReadRecommended(string file)
     {
         var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -59,7 +59,7 @@ internal sealed class RuleCatalog
         {
             var match = SeverityLine.Match(line);
 
-            if (match.Success && match.Groups[2].Value != "none")
+            if (match.Success)
             {
                 result[match.Groups[1].Value] = match.Groups[2].Value;
             }
@@ -71,10 +71,10 @@ internal sealed class RuleCatalog
     public static RuleCatalog Load()
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "analyzers");
-        var loader = new AnalyzerLoader();
+        var loader = new AnalyzerLoader(folder);
         var analyzers = Directory.GetFiles(folder, "*.dll")
             .OrderBy(f => f, StringComparer.Ordinal)
-            .SelectMany(f => new AnalyzerFileReference(f, loader).GetAnalyzers(LanguageNames.CSharp))
+            .SelectMany(f => AnalyzersOf(f, loader))
             .ToImmutableArray();
         var descriptors = new SortedDictionary<string, DiagnosticDescriptor>(StringComparer.Ordinal);
 
@@ -90,6 +90,17 @@ internal sealed class RuleCatalog
         }
 
         return new RuleCatalog(analyzers, descriptors, ReadRecommended(Path.Combine(folder, "recommended.globalconfig")));
+    }
+
+    /// <summary>The analyzers of a library. One that cannot be loaded is an error: its rules would be missing in silence.</summary>
+    internal static ImmutableArray<DiagnosticAnalyzer> AnalyzersOf(string file, IAnalyzerAssemblyLoader loader)
+    {
+        var reference = new AnalyzerFileReference(file, loader);
+
+        reference.AnalyzerLoadFailed += (_, failure) =>
+            throw new InvalidOperationException($"The analyzers of {Path.GetFileName(file)} cannot be loaded: {failure.Message}", failure.Exception);
+
+        return reference.GetAnalyzers(LanguageNames.CSharp);
     }
 
     public static string RuleId(string diagnosticId) => $"roslyn:{diagnosticId.ToLowerInvariant()}";
@@ -117,11 +128,32 @@ internal sealed class RuleCatalog
         };
     }
 
+    /// <summary>Whether Microsoft's "Recommended" analysis mode for .NET 10 (AnalysisMode=Recommended) turns a rule on.</summary>
+    private bool IsRecommended(DiagnosticDescriptor d) => _recommended.TryGetValue(d.Id, out var level) && level != "none";
+
     /// <summary>
-    /// Default profile: Microsoft's "Recommended" analysis mode for .NET 10
-    /// (AnalysisMode=Recommended). Rules overlapping a broader Qualis rule start disabled.
+    /// Whether the .NET SDK gives a warning for a rule without any analysis mode. The file of the "Recommended" mode
+    /// does not list these rules, because it does not change them.
     /// </summary>
-    private bool EnabledByDefault(DiagnosticDescriptor d) => !Overlaps.ContainsKey(d.Id) && _recommended.ContainsKey(d.Id);
+    private bool IsWarningOfTheSdk(DiagnosticDescriptor d) =>
+        !_recommended.ContainsKey(d.Id) && d.IsEnabledByDefault && d.DefaultSeverity >= DiagnosticSeverity.Warning;
+
+    /// <summary>Default profile: what the .NET SDK reports in the "Recommended" mode, without the rules that overlap a broader Qualis rule.</summary>
+    private bool EnabledByDefault(DiagnosticDescriptor d) =>
+        !Overlaps.ContainsKey(d.Id) && (IsRecommended(d) || IsWarningOfTheSdk(d));
+
+    /// <summary>Why a rule is enabled or disabled by default.</summary>
+    private string ProfileOf(DiagnosticDescriptor d)
+    {
+        if (IsWarningOfTheSdk(d))
+        {
+            return " It is enabled by default because the .NET SDK reports it as a warning by default.";
+        }
+
+        return IsRecommended(d)
+            ? " It is enabled by default because Microsoft's Recommended analysis mode enables it."
+            : " It is not part of Microsoft's Recommended analysis mode, so it is disabled by default.";
+    }
 
     /// <summary>Minutes to fix an issue, by its type.</summary>
     private static int EffortOf(string type) => type switch
@@ -141,9 +173,7 @@ internal sealed class RuleCatalog
     {
         var rationale = $"This rule is defined and maintained by Microsoft as part of the .NET code analysis rules (category {d.Category}); the linked Microsoft Learn page explains the problem, how to fix it and when to suppress it. Qualis runs the analyzer unchanged, with semantic information from the compiled project.";
 
-        rationale += _recommended.ContainsKey(d.Id)
-            ? " It is enabled by default because Microsoft's Recommended analysis mode enables it."
-            : " It is not part of Microsoft's Recommended analysis mode, so it is disabled by default.";
+        rationale += ProfileOf(d);
 
         if (Supersedes.TryGetValue(d.Id, out var replaced))
         {
@@ -198,9 +228,22 @@ internal sealed class RuleCatalog
     /// <summary>Every rule of the catalog, in the order of their identifiers.</summary>
     public JsonArray Manifest() => new([.. Descriptors.Values.Select(ManifestRule)]);
 
-    /// <summary>Loads analyzer assemblies into the default context.</summary>
+    /// <summary>
+    /// Loads analyzer assemblies into the default context. One library uses another of the same folder, which is found
+    /// there whatever the order in which they are opened.
+    /// </summary>
     private sealed class AnalyzerLoader : IAnalyzerAssemblyLoader
     {
+        public AnalyzerLoader(string folder)
+        {
+            AssemblyLoadContext.Default.Resolving += (context, name) =>
+            {
+                var file = Path.Combine(folder, $"{name.Name}.dll");
+
+                return File.Exists(file) ? context.LoadFromAssemblyPath(file) : null;
+            };
+        }
+
         public void AddDependencyLocation(string fullPath) { }
 
         public Assembly LoadFromPath(string fullPath) => AssemblyLoadContext.Default.LoadFromAssemblyPath(fullPath);

@@ -1,4 +1,6 @@
+using System.Reflection;
 using System.Text.Json.Nodes;
+using Microsoft.CodeAnalysis;
 
 namespace Qualis.Roslyn.Tests;
 
@@ -101,5 +103,60 @@ public sealed class RuleCatalogTests
             " It is not part of Microsoft's Recommended analysis mode, so it is disabled by default.",
             (string?)Rule("roslyn:ca2007")["rationale"],
             StringComparison.Ordinal);
+    }
+
+    /// <summary>The library with the rules specific to C# depends on the other one, and both are loaded.</summary>
+    [Theory]
+    [InlineData("roslyn:ca2016")]
+    [InlineData("roslyn:ca2014")]
+    [InlineData("roslyn:ca1851")]
+    public void LoadReadsTheRulesSpecificToCSharp(string id)
+    {
+        Assert.Equal(id, (string?)Rule(id)["id"]);
+    }
+
+    /// <summary>A library that cannot be loaded is an error, not a shorter catalog.</summary>
+    [Fact]
+    public void ALibraryThatCannotBeLoadedIsAnError()
+    {
+        using var directory = new TempDirectory();
+        var file = directory.Write("Broken.dll", "not a library");
+
+        var error = Assert.ThrowsAny<Exception>(() => RuleCatalog.AnalyzersOf(file, new RefusingLoader()));
+
+        Assert.Contains("Broken.dll", error.Message, StringComparison.Ordinal);
+    }
+
+    /// <summary>Rules that are already warnings in the SDK are on, those the Recommended mode turns off are not.</summary>
+    [Theory]
+    [InlineData("roslyn:ca2200", true)]
+    [InlineData("roslyn:ca2013", true)]
+    [InlineData("roslyn:ca2017", true)]
+    [InlineData("roslyn:ca2022", true)]
+    [InlineData("roslyn:ca2014", true)]
+    [InlineData("roslyn:ca2026", false)]
+    [InlineData("roslyn:ca1517", false)]
+    [InlineData("roslyn:ca2007", false)]
+    public void WarningsOfTheSdkStartEnabled(string id, bool enabled)
+    {
+        Assert.Equal(enabled, (bool?)Rule(id)["enabledByDefault"]);
+    }
+
+    /// <summary>The rationale of a warning of the SDK says so.</summary>
+    [Fact]
+    public void TheRationaleOfAWarningOfTheSdkSaysSo()
+    {
+        Assert.Contains(
+            " It is enabled by default because the .NET SDK reports it as a warning by default.",
+            (string?)Rule("roslyn:ca2200")["rationale"],
+            StringComparison.Ordinal);
+    }
+
+    /// <summary>A loader that opens nothing.</summary>
+    private sealed class RefusingLoader : IAnalyzerAssemblyLoader
+    {
+        public void AddDependencyLocation(string fullPath) { }
+
+        public Assembly LoadFromPath(string fullPath) => throw new BadImageFormatException("refused");
     }
 }

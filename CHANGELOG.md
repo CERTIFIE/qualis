@@ -86,6 +86,16 @@ tags and commits are not in this one.
   conditions without data still fail the gate there. `--strict` or
   `"onNoData": "fail"` make missing tests and coverage fail it too.
 
+### Fixed
+
+- The 38 Microsoft rules specific to C#, such as CA2016 (cancellation token not
+  passed on) and CA2014 (`stackalloc` in a loop), were missing from the .NET
+  rules without a warning: their library was opened before the one it needs. A
+  library that cannot be loaded is now an error.
+- The rules that the .NET SDK reports as warnings by default, such as CA2200 and
+  CA2022, are on by default. They were off, because Microsoft's Recommended
+  profile does not list them.
+
 ## [2.0.0] - 2026-12-31
 
 ## [2.0.0-beta.1] - 2026-12-31
