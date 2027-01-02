@@ -2,6 +2,7 @@
 import type { IssueType } from "./issue-type.js";
 import type { Reference } from "./reference.js";
 import type { RuleParameter } from "./rule-parameter.js";
+import type { RuleScope } from "./rule-scope.js";
 import type { Severity } from "./severity.js";
 
 export interface RuleDefinition {
@@ -30,7 +31,7 @@ export interface RuleDefinition {
   /**
    * Default code the rule applies to. When absent: `all` for bugs, `main` for the other types.
    */
-  scope?: "main" | "test" | "all";
+  scope?: RuleScope;
   /**
    * Rules of other linters that detect the same problem, by linter: `eslint` (ESLint names, also used for Oxlint) and `dotnet` (.NET analyzer ids). When the analysed project configures one of them, its setting decides whether this rule runs and its severity.
    */

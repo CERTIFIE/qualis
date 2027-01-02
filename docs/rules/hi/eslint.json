@@ -737,6 +737,13 @@
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },
+  "eslint:ts-no-unnecessary-type-annotations": {
+    "source": "039a7d989b1d4fd1",
+    "name": "उन टाइप एनोटेशन पर रोक लगाता है जो TypeScript के अनुमानित टाइप के समान हैं",
+    "description": "उन टाइप एनोटेशन पर रोक लगाता है जो TypeScript के अनुमानित टाइप के समान हैं। typescript-eslint का `@typescript-eslint/no-unnecessary-type-annotations` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
   "eslint:ts-no-unnecessary-type-arguments": {
     "source": "0e1d4c37f608c582",
     "name": "डिफ़ॉल्ट के बराबर टाइप आर्ग्युमेंट पर रोक लगाता है",
@@ -832,6 +839,13 @@
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },
+  "eslint:ts-no-unsafe-never": {
+    "source": "c55398fee938756c",
+    "name": "never टाइप का मान इस्तेमाल करने पर रोक लगाता है",
+    "description": "`never` टाइप का मान इस्तेमाल करने पर रोक लगाता है। typescript-eslint का `@typescript-eslint/no-unsafe-never` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
   "eslint:ts-no-unsafe-return": {
     "source": "de63c2969f5c478b",
     "name": "फ़ंक्शन से any टाइप का मान लौटाने पर रोक लगाता है",
@@ -843,6 +857,13 @@
     "source": "8ad4f31dbd6d70c4",
     "name": "एकल ऋण ऑपरेटर को संख्या देना ज़रूरी करता है",
     "description": "एकल ऋण ऑपरेटर को संख्या देना ज़रूरी करता है। typescript-eslint का `@typescript-eslint/no-unsafe-unary-minus` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
+  "eslint:ts-no-unused-destructure-type-properties": {
+    "source": "411044b323815f22",
+    "name": "इनलाइन ऑब्जेक्ट टाइप के उन सदस्यों पर रोक लगाता है जिन्हें कभी डीस्ट्रक्चर नहीं किया जाता",
+    "description": "इनलाइन ऑब्जेक्ट टाइप के उन सदस्यों पर रोक लगाता है जिन्हें कभी डीस्ट्रक्चर नहीं किया जाता। typescript-eslint का `@typescript-eslint/no-unused-destructure-type-properties` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },
@@ -948,6 +969,13 @@
     "source": "1c8bb2e809f69aa7",
     "name": "उन async फ़ंक्शन पर रोक लगाता है जो Promise नहीं लौटाते और जिनमें कोई await एक्सप्रेशन नहीं है",
     "description": "उन async फ़ंक्शन पर रोक लगाता है जो Promise नहीं लौटाते और जिनमें कोई `await` एक्सप्रेशन नहीं है। typescript-eslint का `@typescript-eslint/require-await` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
+  "eslint:ts-restrict-comparison-operands": {
+    "source": "c0f5f4c205fce4f9",
+    "name": "उन ऑब्जेक्ट पर <, <=, > और >= के इस्तेमाल पर रोक लगाता है जो प्रिमिटिव मान में बदलने का तरीका तय नहीं करते",
+    "description": "उन ऑब्जेक्ट पर `<`, `<=`, `>` और `>=` के इस्तेमाल पर रोक लगाता है जो प्रिमिटिव मान में बदलने का तरीका तय नहीं करते। typescript-eslint का `@typescript-eslint/restrict-comparison-operands` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },

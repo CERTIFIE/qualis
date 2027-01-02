@@ -86,8 +86,15 @@ tags and commits are not in this one.
   one it is read in, in text files of any language. They can hide malicious code
   from a review ("Trojan Source", CVE-2021-42574). It is a security hotspot.
 
+- Four more rules of typescript-eslint, off by default:
+  `ts-no-unnecessary-type-annotations`, `ts-no-unsafe-never`,
+  `ts-no-unused-destructure-type-properties` and
+  `ts-restrict-comparison-operands`.
+
 ### Changed
 
+- Dependabot opens one pull request a month with all the updates (npm, NuGet,
+  GitHub Actions and Docker), no longer one for each group.
 - The TypeScript and JavaScript files that no coverage report names count as not
   covered only the lines where a statement starts, as Istanbul and Vitest count
   them, and no longer every line of code: imports, braces and the other lines of

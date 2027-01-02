@@ -11,6 +11,10 @@ export type ActiveRule = RuleDefinition & {
   /**
    * Effective scope of the rule in this analysis.
    */
-  scope?: "main" | "test" | "all";
+  scope?:
+    /**
+     * Code a rule applies to: `main` (production code), `test` (test code) or `all`.
+     */
+    "main" | "test" | "all";
   external?: ExternalRuleOrigin;
 };

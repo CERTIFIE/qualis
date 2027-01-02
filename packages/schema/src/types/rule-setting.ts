@@ -1,6 +1,12 @@
 // Generated from the JSON Schemas of schemas/ by scripts/generate-types.ts: do not edit, run `pnpm --filter @qualis/schema generate`.
 export type RuleSetting =
-  | ("off" | "on" | "blocker" | "critical" | "major" | "minor" | "info")
+  | "off"
+  | "on"
+  | "blocker"
+  | "critical"
+  | "major"
+  | "minor"
+  | "info"
   | {
       enabled?: boolean;
       severity?: "blocker" | "critical" | "major" | "minor" | "info";
@@ -14,5 +20,9 @@ export type RuleSetting =
       /**
        * Code the rule applies to: `main`, `test` or `all`. Overrides the rule's default.
        */
-      scope?: "main" | "test" | "all";
+      scope?:
+        /**
+         * Code a rule applies to: `main` (production code), `test` (test code) or `all`.
+         */
+        "main" | "test" | "all";
     };

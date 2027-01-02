@@ -737,6 +737,13 @@
     "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
     "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
   },
+  "eslint:ts-no-unnecessary-type-annotations": {
+    "source": "039a7d989b1d4fd1",
+    "name": "TypeScript が推論する型と同じ型注釈を禁止する",
+    "description": "TypeScript が推論する型と同じ型注釈を禁止する。typescript-eslint の `@typescript-eslint/no-unnecessary-type-annotations` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
   "eslint:ts-no-unnecessary-type-arguments": {
     "source": "0e1d4c37f608c582",
     "name": "既定と同じ型引数を禁止する",
@@ -832,6 +839,13 @@
     "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
     "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
   },
+  "eslint:ts-no-unsafe-never": {
+    "source": "c55398fee938756c",
+    "name": "never 型の値を使うことを禁止する",
+    "description": "`never` 型の値を使うことを禁止する。typescript-eslint の `@typescript-eslint/no-unsafe-never` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
   "eslint:ts-no-unsafe-return": {
     "source": "de63c2969f5c478b",
     "name": "関数から any 型の値を返すことを禁止する",
@@ -843,6 +857,13 @@
     "source": "8ad4f31dbd6d70c4",
     "name": "単項マイナスのオペランドを数値にすることを必須にする",
     "description": "単項マイナスのオペランドを数値にすることを必須にする。typescript-eslint の `@typescript-eslint/no-unsafe-unary-minus` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-no-unused-destructure-type-properties": {
+    "source": "411044b323815f22",
+    "name": "分割代入で一度も取り出されない、インラインのオブジェクト型のメンバーを禁止する",
+    "description": "分割代入で一度も取り出されない、インラインのオブジェクト型のメンバーを禁止する。typescript-eslint の `@typescript-eslint/no-unused-destructure-type-properties` ルールをそのまま実行します。",
     "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
     "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
   },
@@ -948,6 +969,13 @@
     "source": "1c8bb2e809f69aa7",
     "name": "Promise を返さず、await 式も持たない async 関数を禁止する",
     "description": "Promise を返さず、`await` 式も持たない async 関数を禁止する。typescript-eslint の `@typescript-eslint/require-await` ルールをそのまま実行します。",
+    "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
+    "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
+  },
+  "eslint:ts-restrict-comparison-operands": {
+    "source": "c0f5f4c205fce4f9",
+    "name": "プリミティブ値への変換方法を定義していないオブジェクトに <、<=、>、>= を使うことを禁止する",
+    "description": "プリミティブ値への変換方法を定義していないオブジェクトに `<`、`<=`、`>`、`>=` を使うことを禁止する。typescript-eslint の `@typescript-eslint/restrict-comparison-operands` ルールをそのまま実行します。",
     "rationale": "このルールは typescript-eslint プロジェクトが定義し、保守しています。検出する問題、オプション、例は、リンク先のページで説明されています。",
     "exceptions": "型情報が必要です。プロジェクトに tsconfig.json があり（または `typeChecked` が有効で）、ファイルが TypeScript プロジェクトに属している場合だけ実行されます。"
   },
