@@ -3,6 +3,7 @@ import { swappedArguments } from "./rules/arguments.js";
 import { noCommandInjection, noDebugger, noEval } from "./rules/code-execution.js";
 import { commentedOutCode, todoComment } from "./rules/comments.js";
 import { cognitiveComplexity, fileTooLong, functionComplexity, tooManyParameters } from "./rules/complexity.js";
+import { railsMissingAuthorization, railsUnrestrictedUpload } from "./rules/rails/access.js";
 import { railsAnchoredFormat, railsNoSkippedValidations } from "./rules/rails/models.js";
 import {
   railsNoCsrfBypass,
@@ -24,6 +25,24 @@ import {
   noWeakCipher,
   noWeakHash,
 } from "./rules/security.js";
+import { noClearText, noRequestRegex, noSsrf, slowRegex } from "./rules/security/addresses.js";
+import { exposedError, insecureCookie, openCors } from "./rules/security/answers.js";
+import {
+  archivePath,
+  fixedIv,
+  noExternalEntities,
+  noOldTls,
+  shortRsaKey,
+  worldWritable,
+} from "./rules/security/encryption.js";
+import {
+  loggedSecret,
+  logInjection,
+  predictableSecret,
+  timingUnsafeComparison,
+  unverifiedJwt,
+  weakPasswordHash,
+} from "./rules/security/secrets.js";
 import { ignoredResult, unreadCollection } from "./rules/unused-values.js";
 
 /** The rules about the language: they run on every Ruby file. */
@@ -35,6 +54,25 @@ const RUBY_RULES: Rule[] = [
   noWeakCipher,
   noCertificateValidationBypass,
   noHardcodedCredentials,
+  noSsrf,
+  noRequestRegex,
+  noExternalEntities,
+  archivePath,
+  unverifiedJwt,
+  insecureCookie,
+  openCors,
+  exposedError,
+  weakPasswordHash,
+  predictableSecret,
+  timingUnsafeComparison,
+  loggedSecret,
+  logInjection,
+  noOldTls,
+  fixedIv,
+  shortRsaKey,
+  noClearText,
+  slowRegex,
+  worldWritable,
   noDebugger,
   noRescueException,
   noEmptyRescue,
@@ -63,6 +101,8 @@ export const RAILS_RULES: Rule[] = [
   railsNoPathTraversal,
   railsNoCsrfBypass,
   railsNoUnescapedOutput,
+  railsMissingAuthorization,
+  railsUnrestrictedUpload,
   railsAnchoredFormat,
   railsNoDisabledSsl,
   railsNoSkippedValidations,

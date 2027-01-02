@@ -238,7 +238,7 @@ export function collectConstants(root: Node, heredocs: ReadonlyMap<number, Node>
 }
 
 /** Methods that give the value they are called on, or a part of it: what a user wrote stays what a user wrote. */
-const KEEPS_INPUT = new Set([
+export const KEEPS_INPUT = new Set([
   "[]",
   "fetch",
   "require",
