@@ -243,7 +243,7 @@ export const REF = {
   ),
   unitTesting: learn(
     undefined,
-    "Unit testing best practices for .NET",
+    "Best practices for writing unit tests",
     "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
   ),
   xunitStarted: {
@@ -275,7 +275,7 @@ export const REF = {
   ),
   dotnetLogging: learn(
     undefined,
-    "Logging in C# and .NET",
+    "Logging in C#",
     "https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/overview",
   ),
 } as const;

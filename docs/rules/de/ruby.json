@@ -211,5 +211,308 @@
     "description": "Meldet `Time.now`, `DateTime.now` und `Date.today`.",
     "rationale": "Sie verwenden die Zeitzone des Servers, nicht die von `config.time_zone`: Um Mitternacht sind `Date.today` und `Date.current` verschiedene Tage, und das Ergebnis ändert sich mit dem Rechner. `Time.current` und `Date.current` verwenden die Zeitzone der Anwendung.",
     "exceptions": "`Time.now.utc`, `Time.now.to_i` und Ähnliches, das nicht von der Zeitzone abhängt, wird ignoriert."
+  },
+  "ruby:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "Der Client sollte nicht die Adresse wählen, die der Server aufruft",
+    "description": "Meldet HTTP-Aufrufe, deren Adresse aus der Anfrage kommt.",
+    "rationale": "Der Server erreicht, was der Client nicht erreicht: interne Dienste, die Metadaten der Cloud, die Maschine selbst. Mit einer freien Adresse liest ein Angreifer sie über den Server (CWE-918). Akzeptieren Sie nur Adressen einer festen Liste.",
+    "exceptions": "Eine Adresse mit fester Site, oder die die Funktion mit einer Liste vergleicht, wird ignoriert."
+  },
+  "ruby:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "Dass jede Site die Antworten lesen darf, sollte geprüft werden",
+    "description": "Meldet den CORS-Header oder die Option, die jeden Ursprung akzeptiert.",
+    "rationale": "Jede Site kann dann die Antworten dieses Servers aus dem Browser ihrer Besucher lesen. Für öffentliche Daten ist das richtig, für Daten eines angemeldeten Benutzers oder eines internen Netzes ist es ein Leck (CWE-942)."
+  },
+  "ruby:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "Passwörter und Tokens sollten nicht ins Log geschrieben werden",
+    "description": "Meldet Variablen, deren Name auf ein Passwort, einen Schlüssel oder ein Token hinweist und die an einen Logger übergeben werden.",
+    "rationale": "Logs werden kopiert, lange aufbewahrt und von vielen Personen und Diensten gelesen. Ein dort geschriebenes Geheimnis ist keines mehr (CWE-532)."
+  },
+  "ruby:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "Passwörter sollten durch einen langsamen Hash geschützt werden",
+    "description": "Meldet Passwörter, die an einen allgemeinen Hash wie SHA-256, an PBKDF2 mit weniger als 100000 Iterationen oder an bcrypt mit Kosten unter 10 übergeben werden.",
+    "rationale": "Eine Grafikkarte probiert Milliarden SHA-256-Hashes pro Sekunde, eine gestohlene Passworttabelle ist also bald gelesen (CWE-916). scrypt, Argon2 und bcrypt sind absichtlich langsam."
+  },
+  "ruby:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "Die Pfade eines Archivs sollten vor dem Schreiben geprüft werden",
+    "description": "Meldet Dateien, die mit dem Namen eines Archiveintrags geschrieben werden, in einer Funktion, die ihn nicht prüft.",
+    "rationale": "Ein Eintrag namens `../../.ssh/authorized_keys` verlässt den Ordner und ersetzt eine Datei der Maschine (CWE-22). Lösen Sie den Pfad auf und prüfen Sie, dass er mit dem Ordner beginnt."
+  },
+  "ruby:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "Argumente sollten in der Reihenfolge der Parameter stehen",
+    "description": "Meldet Aufrufe mit zwei Argumenten, die jeweils den Namen des Parameters des anderen haben.",
+    "rationale": "Bei gleichen Typen zeigt nichts anderes, dass zwei Argumente in der falschen Reihenfolge stehen: Die Funktion arbeitet mit den falschen Werten (CWE-683).",
+    "exceptions": "Namen mit einem Buchstaben und Funktionen, die ihre Argumente vergleichen oder vertauschen, werden ignoriert."
+  },
+  "ruby:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "Bilder sollten einen Alternativtext haben",
+    "description": "Meldet Bilder ohne das Attribut `alt` und Bildschaltflächen ohne Namen.",
+    "rationale": "Wer das Bild nicht sehen kann, hört seinen Dateinamen oder gar nichts. `alt` sagt, was das Bild zeigt; ist es nur Dekoration, sagt ein leeres `alt` dem Screenreader, es zu überspringen."
+  },
+  "ruby:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "Formularfelder sollten eine Beschriftung haben",
+    "description": "Meldet `input`, `select` und `textarea`, die nicht in einem `<label>` stehen, in der Datei keine Beschriftung für ihre `id` haben und kein `aria-label`, `aria-labelledby` oder `title`.",
+    "rationale": "Ohne Beschriftung sagt ein Screenreader nicht, was einzugeben ist, und ein Klick auf den Text erreicht das Feld nicht. Ein Platzhalter ist keine Beschriftung: Er verschwindet mit dem ersten Buchstaben."
+  },
+  "ruby:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "Was angeklickt werden kann, sollte auch mit der Tastatur funktionieren",
+    "description": "Meldet Elemente wie `div` und `span`, die auf einen Klick reagieren und nicht auf die Tastatur. Verwenden Sie ein `<button>`.",
+    "rationale": "Wer eine Tastatur oder einen Screenreader benutzt, kann das Element nicht erreichen oder nicht betätigen. Ein `<button>` kann beides von selbst."
+  },
+  "ruby:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "ARIA-Rollen und -Attribute sollten existieren",
+    "description": "Meldet `aria-*`-Attribute und Werte von `role`, die der Standard WAI-ARIA nicht definiert.",
+    "rationale": "Browser ignorieren eine Rolle oder ein Attribut, das sie nicht kennen, meist ein Schreibfehler, und wer einen Screenreader benutzt, erhält die Information nicht."
+  },
+  "ruby:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "Ein Link sollte irgendwohin führen",
+    "description": "Meldet Links, deren Adresse leer, `#` oder `javascript:` ist, und Links ohne Adresse, die auf einen Klick reagieren. Verwenden Sie ein `<button>` für eine Aktion.",
+    "rationale": "Ein Screenreader kündigt einen Link an, und die Tastatur, die mittlere Maustaste und „in neuem Tab öffnen“ versprechen eine Seite, die es nicht gibt."
+  },
+  "ruby:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "Eine in einem neuen Tab geöffnete Seite sollte nicht die steuern, die sie geöffnet hat",
+    "description": "Meldet Links mit `target=\"_blank\"` und `rel=\"opener\"`.",
+    "rationale": "Mit `opener` kann die neue Seite Ihre durch eine ersetzen, die sie nachahmt (CWE-1022). Browser schützen diese Links von selbst: Es genügt, nicht das Gegenteil zu verlangen."
+  },
+  "ruby:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "Zwei Tests sollten nicht denselben Namen haben",
+    "description": "Meldet einen Test mit dem Namen eines anderen derselben Gruppe.",
+    "rationale": "Wenn einer scheitert, sagt der Bericht nicht, welcher. Oft ist der zweite eine nie beendete Kopie und prüft dasselbe."
+  },
+  "ruby:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "Funktionen sollten kurz bleiben",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` Codezeilen (Standard 100), ohne die Kommentare.",
+    "rationale": "Eine lange Funktion tut mehrere Dinge: Sie ist schwer am Stück zu lesen, zu testen und zu ändern. Teile mit eigenem Namen sagen, wofür jeder da ist.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Codezeilen."
+    }
+  },
+  "ruby:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "Blöcke sollten nicht zu tief verschachtelt sein",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` ineinanderliegenden Kontrollstrukturen (Standard 4).",
+    "rationale": "Um die innerste Zeile zu verstehen, muss man sich jede Bedingung darum herum merken. Ein frühes return, oder eine Funktion für den inneren Teil, entfernt Ebenen.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Ebenen."
+    }
+  },
+  "ruby:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "Zwei Funktionen sollten nicht denselben Körper haben",
+    "description": "Meldet eine Funktion oder Methode mit denselben Parametern und demselben Code wie eine andere derselben Klasse oder Datei.",
+    "rationale": "Eine Korrektur in der einen wird in der anderen vergessen. Oder die zweite wurde kopiert, um geändert zu werden, und wurde es nie.",
+    "exceptions": "Funktionen mit weniger als fünf Zeilen werden ignoriert."
+  },
+  "ruby:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "Verschachtelte ifs, die eines sein können, sollten verbunden werden",
+    "description": "Meldet ein `if` ohne `else`, das nur ein weiteres `if` ohne `else` enthält.",
+    "rationale": "Ein `if` mit beiden Bedingungen sagt dasselbe mit einer Ebene weniger.",
+    "exceptions": "Ein `if` mit einem Kommentar zwischen den beiden Bedingungen wird ignoriert."
+  },
+  "ruby:fixed-iv": {
+    "source": "acc585070c43d9ad",
+    "name": "Der Initialisierungsvektor sollte jedes Mal anders sein",
+    "description": "Meldet Verschlüsselungen mit einem im Code geschriebenen Initialisierungsvektor.",
+    "rationale": "Mit gleichem Schlüssel und Vektor ergeben gleiche Daten gleiche Ergebnisse, und mit GCM lässt sich der Schlüssel der Signatur ermitteln (CWE-329). Verwenden Sie für jede Nachricht einen zufälligen Vektor und speichern Sie ihn mit dem Ergebnis."
+  },
+  "ruby:nested-conditional": {
+    "source": "27351554a3060d60",
+    "name": "Bedingte Ausdrücke sollten nicht verschachtelt sein",
+    "description": "Meldet ein `?:` in einem anderen.",
+    "rationale": "Welches `:` zu welchem `?` gehört, muss jedes Mal neu erschlossen werden. Ein `if` mit frühem return, oder eine Wertetabelle, liest sich von oben nach unten."
+  },
+  "ruby:no-request-regex": {
+    "source": "e65e4dbedc104b6d",
+    "name": "Der Client sollte keinen regulären Ausdruck schreiben",
+    "description": "Meldet reguläre Ausdrücke, die mit etwas aus der Anfrage erzeugt werden.",
+    "rationale": "Wenige Zeichen genügen für einen Ausdruck, der einen Prozess stundenlang beschäftigt, und wenige Anfragen legen dann den Server lahm (CWE-1333). Verwenden Sie `Regexp.escape`, oder suchen Sie den Text ohne regulären Ausdruck."
+  },
+  "ruby:no-external-entities": {
+    "source": "7bbf9853bfb6d6d1",
+    "name": "XML sollte ohne externe Entitäten gelesen werden",
+    "description": "Meldet die Optionen `noent` und `dtdload` von Nokogiri und `default_substitute_entities = true` von LibXML.",
+    "rationale": "Die Option ersetzt die Entitäten des Dokuments, die auf eine Datei des Servers oder eine interne Adresse zeigen können: Wer das XML schreibt, liest sie (CWE-611)."
+  },
+  "ruby:unverified-jwt": {
+    "source": "808b4d9441b81259",
+    "name": "Signatur und Ablauf eines JWT sollten geprüft werden",
+    "description": "Meldet `JWT.decode` mit `false`, mit dem Algorithmus `none`, ohne Schlüssel oder mit `verify_expiration: false`.",
+    "rationale": "Jeder kann ein Token schreiben. Nur die Signatur sagt, dass es von Ihnen kommt und nicht verändert wurde, und der Ablauf begrenzt den Schaden eines gestohlenen (CWE-347)."
+  },
+  "ruby:insecure-cookie": {
+    "source": "0e2c008affe156eb",
+    "name": "Sitzungscookies sollten die Flags HttpOnly und Secure haben",
+    "description": "Meldet Cookies, bei denen `httponly` oder `secure` auf `false` steht, und Cookies ohne diese Optionen, deren Name auf eine Sitzung oder ein Token hinweist.",
+    "rationale": "Ohne `HttpOnly` kann jedes Skript der Seite das Cookie lesen (CWE-1004); ohne `Secure` sendet der Browser es auch unverschlüsselt (CWE-614). Wer das Cookie hat, hat die Sitzung."
+  },
+  "ruby:exposed-error": {
+    "source": "39fff8d8dc4c4e9a",
+    "name": "Die Details eines Fehlers sollten nicht an den Client gesendet werden",
+    "description": "Meldet `render` mit dem Stack oder dem ganzen Objekt einer Ausnahme und `consider_all_requests_local = true` in Produktion.",
+    "rationale": "Der Stack zeigt Pfade, Versionen und Abfragen, die bei der Vorbereitung eines Angriffs helfen (CWE-209). Schreiben Sie die Details in das Log und senden Sie eine allgemeine Meldung."
+  },
+  "ruby:predictable-secret": {
+    "source": "c6ce2df801355e3b",
+    "name": "Tokens und Codes sollten aus einem sicheren Zufallsgenerator kommen",
+    "description": "Meldet `rand`, `Random`, `sample` und `shuffle` für eine Variable, einen Schlüssel oder eine Methode, deren Name auf ein Token, ein Passwort, einen Prüfcode oder ein Salt hinweist.",
+    "rationale": "Diese Methoden sind auf Geschwindigkeit ausgelegt, nicht auf Geheimhaltung: Aus wenigen Werten lassen sich die nächsten berechnen (CWE-338). Verwenden Sie `SecureRandom`."
+  },
+  "ruby:timing-unsafe-comparison": {
+    "source": "7f0c1c09ae14b72f",
+    "name": "Geheimnisse sollten in konstanter Zeit verglichen werden",
+    "description": "Meldet `==` und `!=` zwischen zwei Werten, wenn der Name eines von ihnen auf eine Signatur, einen Schlüssel oder ein Token hinweist.",
+    "rationale": "Der Vergleich endet beim ersten abweichenden Zeichen; seine Dauer verrät also, wie viele richtig waren, und ein Geheimnis lässt sich Zeichen für Zeichen erraten (CWE-208). Verwenden Sie `OpenSSL.secure_compare` oder `ActiveSupport::SecurityUtils.secure_compare`."
+  },
+  "ruby:log-injection": {
+    "source": "1ea23732400398e3",
+    "name": "Texte der Anfrage sollten bereinigt werden, bevor sie ins Log gelangen",
+    "description": "Meldet Texte, die mit etwas aus der Anfrage gebildet und ins Log geschrieben werden.",
+    "rationale": "Ein Wert mit einem Zeilenumbruch fügt Zeilen hinzu, die echt aussehen, und kann einen Angriff verbergen oder den Leser des Logs täuschen (CWE-117). Schreiben Sie den Wert mit `inspect`, das Zeilenumbrüche als `\\n` zeigt."
+  },
+  "ruby:no-old-tls": {
+    "source": "1745b91173c19520",
+    "name": "Alte TLS-Versionen sollten nicht verwendet werden",
+    "description": "Meldet `ssl_version`, `min_version` und `max_version`, die SSL, TLS 1.0 oder TLS 1.1 akzeptieren.",
+    "rationale": "RFC 8996 verbietet TLS 1.0 und 1.1, die auf schwachen Algorithmen beruhen: Wer im Netz sitzt, kann die Daten lesen oder ändern (CWE-327). Verwenden Sie TLS 1.2 oder 1.3."
+  },
+  "ruby:short-rsa-key": {
+    "source": "43515c23b93431be",
+    "name": "RSA-Schlüssel sollten mindestens 2048 Bit haben",
+    "description": "Meldet RSA-Schlüssel, die mit weniger als 2048 Bit erzeugt werden.",
+    "rationale": "NIST SP 800-131A akzeptiert kürzere Schlüssel nicht mehr, weil sie berechnet werden können (CWE-326)."
+  },
+  "ruby:no-clear-text": {
+    "source": "694011b3e9047c31",
+    "name": "Daten sollten nicht unverschlüsselt über HTTP übertragen werden",
+    "description": "Meldet Aufrufe und `URI`-Objekte mit einer Adresse, die mit `http://` beginnt und nicht lokal ist.",
+    "rationale": "Jeder auf dem Weg kann lesen und ändern, was gesendet und empfangen wird, auch Passwörter (CWE-319). Verwenden Sie `https://`.",
+    "exceptions": "Die Adressen der Maschine, privater Netze und die für Beispiele reservierten werden ignoriert."
+  },
+  "ruby:slow-regex": {
+    "source": "27a55811619855c5",
+    "name": "Ein regulärer Ausdruck sollte keine exponentielle Zeit brauchen",
+    "description": "Meldet reguläre Ausdrücke mit einer Wiederholung in einer anderen, die denselben Text auf viele Arten teilen kann, wie `(a+)+$`.",
+    "rationale": "Wenn der Text nicht passt, wird jede Art probiert, und jedes weitere Zeichen verdoppelt die Zeit: Einige Dutzend genügen, um den Prozess zu blockieren (CWE-1333). Ruby 3.2 und neuer vermeiden das bei den meisten Ausdrücken, aber nicht bei denen mit einer Referenz oder einem Look-around. Schreiben Sie den Ausdruck so, dass nur eine Art möglich ist."
+  },
+  "ruby:world-writable": {
+    "source": "22b3f780579c8136",
+    "name": "Dateien sollten nicht für alle schreibbar sein",
+    "description": "Meldet Berechtigungen wie `0777` und `0666`, die jeden Benutzer der Maschine schreiben lassen.",
+    "rationale": "Jedes Konto oder Programm der Maschine kann die Datei ändern, und damit das, was sie später liest oder ausführt (CWE-732). Geben Sie die Berechtigung nur dem Eigentümer: `0600`, `0700`."
+  },
+  "ruby:unlimited-retry": {
+    "source": "2f4d28e8db52b057",
+    "name": "retry sollte eine Grenze haben",
+    "description": "Meldet `retry` in einem `rescue` ohne Bedingung, die das Wiederholen beendet.",
+    "rationale": "Verschwindet der Fehler nicht, läuft der Code ewig und ruft weiter einen Dienst auf, der schon Probleme hat (CWE-835). Zählen Sie die Versuche und lösen Sie nach dem letzten den Fehler aus."
+  },
+  "ruby:ignored-result": {
+    "source": "110d0722d972bcd1",
+    "name": "Das Ergebnis einer Methode, die nichts ändert, sollte verwendet werden",
+    "description": "Meldet Aufrufe wie `text.strip` oder `list.uniq`, deren Ergebnis nicht verwendet wird. Diese Methoden geben einen neuen Wert zurück und lassen das Objekt, wie es war.",
+    "rationale": "Ohne Verwendung des Ergebnisses hat der Aufruf keine Wirkung: Der Code arbeitet mit dem alten Wert weiter (CWE-252). Verwenden Sie das Ergebnis, oder die Methode mit `!`, die das Objekt ändert."
+  },
+  "ruby:unread-collection": {
+    "source": "8e2b44443fee10be",
+    "name": "Eine Sammlung, die gefüllt wird, sollte auch gelesen werden",
+    "description": "Meldet in einer Methode erzeugte Arrays, Hashes und Sets, die Elemente erhalten und nie gelesen werden.",
+    "rationale": "Eine Sammlung zu füllen, die niemand liest, ist Arbeit ohne Wirkung. Oft fehlt der Code, der sie verwenden sollte, oder er verwendet versehentlich eine andere Sammlung (CWE-563)."
+  },
+  "ruby:focused-test": {
+    "source": "c1d39508d9cc0077",
+    "name": "Ein Test sollte die anderen nicht ausschließen",
+    "description": "Meldet `fit`, `fdescribe`, das Tag `:focus` und das `focus` von Minitest.",
+    "rationale": "Nur dieser Test läuft: Die anderen bleiben ohne Hinweis weg, und die Ergebnisse bleiben grün, während der Code kaputtgeht."
+  },
+  "ruby:skipped-test": {
+    "source": "d6c57d9a8c1ad27a",
+    "name": "Tests sollten nicht abgeschaltet bleiben",
+    "description": "Meldet `xit`, `xdescribe`, die Tags `:skip` und `:pending` und Tests, die mit `skip` beginnen.",
+    "rationale": "Ein abgeschalteter Test schützt nichts und ist bald vergessen. Reparieren Sie ihn, oder entfernen Sie ihn mit dem, was er testete.",
+    "exceptions": "`skip if …`, das einen Test nur unter bestimmten Bedingungen auslässt, wird ignoriert."
+  },
+  "ruby:test-without-check": {
+    "source": "f69e84a80cf4bde0",
+    "name": "Ein Test sollte etwas prüfen",
+    "description": "Meldet Tests, die nie `expect`, `assert`, `refute` oder eine Methode der Datei aufrufen, die es tut.",
+    "rationale": "Ein solcher Test gelingt, was immer der Code tut: Er liefert ein grünes Ergebnis und Abdeckung, ohne zu prüfen.",
+    "exceptions": "Tests, deren Name sagt, dass der Code nicht scheitern darf („does not raise“), werden ignoriert."
+  },
+  "ruby:unfinished-check": {
+    "source": "5d101db00452ae0f",
+    "name": "Eine Assertion sollte vollständig sein",
+    "description": "Meldet `expect(value)` ohne etwas danach und `expect(value).to` ohne Matcher.",
+    "rationale": "Es wird nichts verglichen, der Test gelingt also auch, wenn der Wert falsch ist."
+  },
+  "ruby:boolean-branches": {
+    "source": "3879d3c7146eca00",
+    "name": "Eine Bedingung sollte so verwendet werden, wie sie ist",
+    "description": "Meldet ein `if` oder ein `?:`, das nur eine Bedingung in `true` und `false` umwandelt.",
+    "rationale": "Die Bedingung ist schon wahr oder falsch: Sie oder ihre Verneinung zurückzugeben, sagt dasselbe in einer Zeile."
+  },
+  "ruby:repeated-text": {
+    "source": "4e4743ed961510b6",
+    "name": "Ein oft verwendeter Text sollte einen Namen haben",
+    "description": "Meldet einen Text von mindestens `length` Zeichen (Standard 10), der mehr als `max` Mal (Standard 3) in einer Datei steht.",
+    "rationale": "Wenn sich der Text ändert, muss jede Kopie gefunden werden, und die vergessene scheitert ohne Hinweis. Eine Konstante wird einmal geschrieben.",
+    "exceptions": "Die Namen der an `require` übergebenen Dateien werden ignoriert.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Kopien.",
+      "length": "Kürzester Text, der gezählt wird."
+    }
+  },
+  "ruby:magic-number": {
+    "source": "0ccdde1332d7cc8d",
+    "name": "Eine Zahl sollte einen Namen haben, der sie erklärt",
+    "description": "Meldet im Code geschriebene Zahlen außer -1, 0, 1 und 2.",
+    "rationale": "Wer `86400` liest, muss raten, wofür es steht, und wer es ändert, muss die anderen Stellen finden, die dasselbe bedeuten. Eine Konstante sagt beides.",
+    "exceptions": "Die Werte von Konstanten und Optionen, die Standardwerte der Parameter, die Indizes und Zahlen mit ihrer Einheit (`5.minutes`) werden ignoriert."
+  },
+  "ruby:global-variable": {
+    "source": "a60470d705f84890",
+    "name": "Werte sollten nicht in globalen Variablen gehalten werden",
+    "description": "Meldet Zuweisungen an globale Variablen (`$name`).",
+    "rationale": "Jede Datei kann sie ändern, niemand kann also sagen, was sie enthält; zwei Anfragen oder zwei Tests, die zugleich laufen, ändern sie einander. Eine Konstante, ein Parameter oder ein Objekt sagt, wem der Wert gehört.",
+    "exceptions": "Die Variablen von Ruby, wie `$stdout` und `$PROGRAM_NAME`, werden ignoriert."
+  },
+  "ruby:class-variable": {
+    "source": "d3ce53f70e92b718",
+    "name": "Klassen sollten keine Klassenvariablen verwenden",
+    "description": "Meldet Zuweisungen an Klassenvariablen (`@@name`).",
+    "rationale": "Eine Klasse teilt sie mit jeder Klasse, die sie erweitert: Setzt eine sie, ändert sie sich für alle. Eine Instanzvariable der Klasse (`@name` in `class << self`) gehört nur einer Klasse."
+  },
+  "ruby:method-missing-alone": {
+    "source": "4d47b11fa687a5ef",
+    "name": "method_missing sollte mit respond_to_missing? einhergehen",
+    "description": "Meldet `method_missing` in einer Klasse oder einem Modul, das `respond_to_missing?` nicht definiert.",
+    "rationale": "Das Objekt antwortet auf eine Methode und sagt mit `respond_to?`, dass es das nicht tut. Code, der zuerst fragt, wie `method` und viele Bibliotheken, ruft sie dann nicht auf."
+  },
+  "ruby:rails-missing-authorization": {
+    "source": "28dcf3c855d7dfc6",
+    "name": "Wer die Daten ändern darf, sollte geprüft werden",
+    "description": "Meldet Controller mit `create`, `update` oder `destroy`, wenn nichts in ihnen oder in den Controllern, die sie erweitern, von einem angemeldeten Benutzer spricht.",
+    "rationale": "Eine Aktion ohne Autorisierung kann jeder aufrufen, der ihre Adresse kennt (CWE-862). Fügen Sie eine `before_action` hinzu, die einen Benutzer verlangt.",
+    "exceptions": "Controller, die den eines Gems erweitern, die zum Anmelden dienenden und Projekte, die in den Routen einen Benutzer verlangen (`authenticate :user do`), werden ignoriert."
+  },
+  "ruby:rails-unrestricted-upload": {
+    "source": "d9e74cb41dd3a62a",
+    "name": "Hochgeladene Dateien sollten einen bekannten Typ haben und außerhalb des öffentlichen Ordners bleiben",
+    "description": "Meldet hochgeladene Dateien, die in `public` gespeichert werden, und CarrierWave-Uploader ohne `extension_allowlist` oder `content_type_allowlist`.",
+    "rationale": "Eine Datei, die jeder öffnen kann, kann eine Seite mit einem Skript sein, die die Site dann als ihre eigene ausliefert (CWE-434). Akzeptieren Sie nur die nötigen Typen und speichern Sie die Dateien außerhalb von `public`."
   }
 }

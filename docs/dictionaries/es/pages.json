@@ -66,8 +66,8 @@
     "sensitive-data": "Secretos y datos personales"
   },
   "plugin": {
-    "csharp": "Analiza C# con la gramática C# de tree-sitter (solo sintaxis, sin modelo semántico).",
-    "eslint": "Ejecuta las reglas recomendadas de ESLint y typescript-eslint (las reglas estrictas están disponibles, desactivadas de forma predeterminada).",
+    "csharp": "Analiza C# con la gramática C# de tree-sitter (solo sintaxis, sin modelo semántico) y el marcado de las páginas Razor.",
+    "eslint": "Ejecuta las reglas recomendadas de ESLint y typescript-eslint, con otras sobre errores, legibilidad y los hooks de React (las reglas estrictas están disponibles, desactivadas de forma predeterminada).",
     "ruby": "Analiza Ruby y las plantillas ERB con la gramática Ruby de tree-sitter, con reglas para Ruby on Rails (solo sintaxis, sin necesidad de Ruby).",
     "rubocop": "Ejecuta el RuboCop instalado en la máquina, con sus controles sobre errores, seguridad, Ruby on Rails y rendimiento.",
     "brakeman": "Ejecuta el Brakeman instalado en la máquina, que sigue los datos de una petición por una aplicación Ruby on Rails.",

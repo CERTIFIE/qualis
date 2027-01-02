@@ -1,7 +1,7 @@
 ---
 title: कॉन्फ़िगरेशन
 description: qualis.config.json फ़ाइल: फ़ाइलें, प्लगइन, नियम, रिपोर्ट, नया कोड, क्वालिटी गेट और आउटपुट।
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis प्रोजेक्ट के रूट से `qualis.config.json` (या `.qualis.json`) पढ़ता है। हर फ़ील्ड वैकल्पिक है; `qualis init` शुरुआती फ़ाइल लिखता है। फ़ाइल को [config.schema.json](schemas/config.schema.json) से जाँचा जाता है, और अमान्य फ़ाइल विश्लेषण को एग्ज़िट कोड 2 के साथ रोक देती है।
 
@@ -87,6 +87,17 @@ Qualis प्रोजेक्ट के रूट से `qualis.config.json` 
 ```
 
 अज्ञात नियम id और पैरामीटर रिपोर्ट के डायग्नोस्टिक में चेतावनी के रूप में बताए जाते हैं। आयातित रिपोर्ट के नियम (`external:<tool>:<rule>`, [बाहरी समस्याएँ](external-issues.html) देखें) `params` को छोड़कर वही सेटिंग लेते हैं। [नियमों की सूची](rules/index.html) में हर नियम अपने पैरामीटर के साथ है।
+
+कुछ नियम डिफ़ॉल्ट रूप से बंद हैं, क्योंकि वे उपयोगी हैं या नहीं, यह प्रोजेक्ट पर निर्भर है: कई बार लिखे गए टेक्स्ट (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), बिना नाम की संख्याएँ (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) और कंसोल का आउटपुट (`eslint:no-console`, `csharp:console-output`)। इन्हें `"on"` से या पैरामीटर से चालू करें:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 नियम पैक के कुछ नियम Qualis के समकक्ष नियम की **जगह लेते हैं**: जैसे `roslyn:ca5351` नियम `csharp:no-weak-hash` की, और `eslint:no-eval` नियम `typescript:no-eval` की। जब तक जगह लेने वाला नियम चालू है और उसका पैक चल सका, तब तक बदला गया नियम नहीं चलता (.NET के बिना Roslyn पैक C# के नियमों को वैसे ही रहने देता है)। बदले गए नियम को `rules` में लिखने पर दोनों रहते हैं। रिपोर्ट के डायग्नोस्टिक हर बदलाव की सूची देते हैं।
 

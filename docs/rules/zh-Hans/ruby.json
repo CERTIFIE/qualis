@@ -211,5 +211,308 @@
     "description": "报告 `Time.now`、`DateTime.now` 和 `Date.today`。",
     "rationale": "它们使用服务器的时区，而不是 `config.time_zone` 的时区：午夜前后 `Date.today` 和 `Date.current` 是不同的日期，结果也会随机器而变。`Time.current` 和 `Date.current` 使用应用程序的时区。",
     "exceptions": "`Time.now.utc`、`Time.now.to_i` 等不依赖时区的写法会被忽略。"
+  },
+  "ruby:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "不应由客户端选择服务器调用的地址",
+    "description": "报告地址来自请求的 HTTP 调用。",
+    "rationale": "服务器能够访问客户端无法访问的内容：内部服务、云元数据、机器本身。如果地址不受限制，攻击者就能通过服务器读取它们（CWE-918）。请只接受固定列表中的地址。",
+    "exceptions": "站点固定的地址，或函数会与列表核对的地址，将被忽略。"
+  },
+  "ruby:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "应审查允许所有站点读取响应的设置",
+    "description": "报告接受所有来源的 CORS 标头和选项。",
+    "rationale": "任何站点都可以通过访问者的浏览器读取此服务器的响应。对公开数据来说没有问题；对已登录用户或内部网络的数据来说则是泄露（CWE-942）。"
+  },
+  "ruby:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "不应把密码和令牌写入日志",
+    "description": "报告传给日志记录器、名称表明是密码、密钥或令牌的变量。",
+    "rationale": "日志会被复制、长期保存，并被许多人和服务读取：写入日志的秘密就不再是秘密（CWE-532）。"
+  },
+  "ruby:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "应使用慢速哈希保护密码",
+    "description": "报告传给 SHA-256 等通用哈希、迭代次数少于 100000 的 PBKDF2 或成本低于 10 的 bcrypt 的密码。",
+    "rationale": "显卡每秒能尝试数十亿个 SHA-256 哈希，因此被盗的密码表很快就会被读出（CWE-916）；scrypt、Argon2 和 bcrypt 是有意设计得很慢的。"
+  },
+  "ruby:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "应先检查归档中的路径再写入",
+    "description": "报告在不检查归档条目名称的函数中使用该名称写入的文件。",
+    "rationale": "名为 `../../.ssh/authorized_keys` 的条目会离开文件夹并替换机器上的文件（CWE-22）。请解析路径，并检查它是否以该文件夹开头。"
+  },
+  "ruby:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "实参应按形参的顺序传递",
+    "description": "报告两个实参各自使用对方形参名称的调用。",
+    "rationale": "当类型相同时，没有其他迹象表明两个顺序不同，函数就会使用错误的值（CWE-683）。",
+    "exceptions": "单字母名称以及比较或交换其参数的函数将被忽略。"
+  },
+  "ruby:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "图像应有替代文本",
+    "description": "报告没有 `alt` 属性的图像，以及没有名称的图像按钮。",
+    "rationale": "看不到图像的人会听到文件名，或者什么也听不到。`alt` 说明图像显示的内容；如果图像只是装饰，空的 `alt` 会让屏幕阅读器跳过它。"
+  },
+  "ruby:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "表单字段应有标签",
+    "description": "报告不在 `<label>` 内、文件中没有对应其 `id` 的标签，并且没有 `aria-label`、`aria-labelledby` 或 `title` 的 `input`、`select` 和 `textarea`。",
+    "rationale": "没有标签时，屏幕阅读器无法说明要输入什么，点击文本也不会移到该字段。占位符不是标签：输入第一个字符后它就消失了。"
+  },
+  "ruby:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "可以点击的内容也应能用键盘操作",
+    "description": "报告响应点击但不响应键盘的 `div`、`span` 和其他元素。请使用 `<button>`。",
+    "rationale": "使用键盘或屏幕阅读器的人无法到达该元素，或者无法按下它。`<button>` 无需额外代码就能做到这两点。"
+  },
+  "ruby:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "应只使用存在的 ARIA 角色和属性",
+    "description": "报告 WAI-ARIA 标准未定义的 `aria-*` 属性和 `role` 值。",
+    "rationale": "浏览器会忽略它不认识的角色或属性，这往往是拼写错误，使用屏幕阅读器的人就得不到该信息。"
+  },
+  "ruby:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "链接应有目标",
+    "description": "报告地址为空、`#` 或 `javascript:` 的链接，以及没有地址但响应点击的链接。对于操作，请使用 `<button>`。",
+    "rationale": "屏幕阅读器会把它读作链接，而键盘、中键点击和“在新标签页中打开”都会指向一个不存在的页面。"
+  },
+  "ruby:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "在新标签页中打开的页面不应能控制您的页面",
+    "description": "报告带有 `target=\"_blank\"` 和 `rel=\"opener\"` 的链接。",
+    "rationale": "有了 `opener`，新页面可以用一个模仿您页面的页面替换它（CWE-1022）。浏览器会自行保护这些链接：只要不提出相反的要求就够了。"
+  },
+  "ruby:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "两个测试不应同名",
+    "description": "报告与同一组中另一个测试同名的测试。",
+    "rationale": "当其中一个失败时，报告无法说明是哪一个；而第二个往往是从未完成的副本，检查的是同样的内容。"
+  },
+  "ruby:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "函数应当简短",
+    "description": "报告不计注释、代码超过 `max` 行（默认 100）的函数和方法。",
+    "rationale": "长函数做了不止一件事，很难一口气读完，也很难测试和更改。带有名称的各个部分能说明各自的用途。",
+    "params": {
+      "max": "允许的最大代码行数。"
+    }
+  },
+  "ruby:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "代码块不应嵌套过深",
+    "description": "报告一个套一个的控制结构超过 `max` 个（默认 4）的函数和方法。",
+    "rationale": "要理解最内层的行，就必须记住它外围的所有条件。提前返回，或为内层部分编写一个函数，都能减少层数。",
+    "params": {
+      "max": "允许的最大层数。"
+    }
+  },
+  "ruby:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "两个函数不应有相同的主体",
+    "description": "报告与同一类或文件中的另一个具有相同参数和相同代码的函数或方法。",
+    "rationale": "在一处所做的修正会在另一处被遗忘；或者第二个是为了更改而复制的，却从未更改。",
+    "exceptions": "少于五行的函数将被忽略。"
+  },
+  "ruby:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "可以合并的嵌套 if 应合并",
+    "description": "报告没有 `else`、且只包含另一个没有 `else` 的 `if` 的 `if`。",
+    "rationale": "带有两个条件的单个 `if` 能以少一层的方式表达同样的内容。",
+    "exceptions": "两个条件之间有注释的 `if` 将被忽略。"
+  },
+  "ruby:fixed-iv": {
+    "source": "acc585070c43d9ad",
+    "name": "每次都应更换初始化向量",
+    "description": "报告使用写在代码中的初始化向量的加密。",
+    "rationale": "使用相同的密钥和向量时，相同的数据会得到相同的结果；在 GCM 中还能恢复用于签名的密钥（CWE-329）。请为每条消息使用随机向量，并把它与结果一起保存。"
+  },
+  "ruby:nested-conditional": {
+    "source": "27351554a3060d60",
+    "name": "不应嵌套条件表达式",
+    "description": "报告位于另一个条件表达式内的 `?:`。",
+    "rationale": "每次都必须弄清哪个 `:` 属于哪个 `?`；提前返回的 `if` 或值表可以从上往下读。"
+  },
+  "ruby:no-request-regex": {
+    "source": "e65e4dbedc104b6d",
+    "name": "不应由客户端编写正则表达式",
+    "description": "报告由来自请求的内容构建的正则表达式。",
+    "rationale": "几个字符的表达式就可能让进程忙上几个小时，少量请求就能让服务器停住（CWE-1333）。请使用 `Regexp.escape`，或不使用正则表达式搜索文本。"
+  },
+  "ruby:no-external-entities": {
+    "source": "7bbf9853bfb6d6d1",
+    "name": "读取 XML 时不应启用外部实体",
+    "description": "报告 Nokogiri 的 `noent` 和 `dtdload` 选项，以及 LibXML 的 `default_substitute_entities = true`。",
+    "rationale": "该选项会替换文档中的实体，而实体可以指向服务器的文件或内部地址：编写 XML 的人就能读取它们（CWE-611）。"
+  },
+  "ruby:unverified-jwt": {
+    "source": "808b4d9441b81259",
+    "name": "应验证 JWT 的签名和有效期",
+    "description": "报告使用 `false`、算法 `none`、没有密钥或带有 `verify_expiration: false` 的 `JWT.decode`。",
+    "rationale": "任何人都可以写出一个令牌：只有签名才能说明它由您签发且未被更改，而有效期会限制被盗令牌造成的损害（CWE-347）。"
+  },
+  "ruby:insecure-cookie": {
+    "source": "0e2c008affe156eb",
+    "name": "会话 Cookie 应设置 HttpOnly 和 Secure",
+    "description": "报告 `httponly` 或 `secure` 为 `false` 的 Cookie，以及名称表明是会话或令牌但没有这些选项的 Cookie。",
+    "rationale": "没有 `HttpOnly` 时，页面中的任何脚本都能读取该 Cookie（CWE-1004）；没有 `Secure` 时，浏览器也会以明文发送它（CWE-614）。谁拥有 Cookie，谁就拥有会话。"
+  },
+  "ruby:exposed-error": {
+    "source": "39fff8d8dc4c4e9a",
+    "name": "不应把错误详情发送给客户端",
+    "description": "报告使用堆栈或整个异常对象的 `render`，以及生产环境中的 `consider_all_requests_local = true`。",
+    "rationale": "堆栈包含有助于准备攻击的路径、版本和查询（CWE-209）。请把详情写入日志，并发送通用消息。"
+  },
+  "ruby:predictable-secret": {
+    "source": "c6ce2df801355e3b",
+    "name": "令牌和代码应来自安全的随机生成器",
+    "description": "报告在名称表明是令牌、密码、验证码或盐值的变量、键和方法中使用的 `rand`、`Random`、`sample` 和 `shuffle`。",
+    "rationale": "这些方法是为速度而不是为保密设计的：根据几个值就能算出后面的值（CWE-338）。请使用 `SecureRandom`。"
+  },
+  "ruby:timing-unsafe-comparison": {
+    "source": "7f0c1c09ae14b72f",
+    "name": "应以恒定时间比较秘密",
+    "description": "报告两个值之间的 `==` 和 `!=`，其中一个的名称表明是签名、密钥或令牌。",
+    "rationale": "比较在第一个不同的字符处停止，因此所用时间会透露有多少字符是正确的，从而可以逐个字符猜出秘密（CWE-208）。请使用 `OpenSSL.secure_compare` 或 `ActiveSupport::SecurityUtils.secure_compare`。"
+  },
+  "ruby:log-injection": {
+    "source": "1ea23732400398e3",
+    "name": "来自请求的文本在写入日志前应先清理",
+    "description": "报告由请求的一部分构成并写入日志的文本。",
+    "rationale": "带有换行的值会添加看起来真实的行，用来掩盖攻击或欺骗读日志的人（CWE-117）。请用 `inspect` 写入该值，它会把换行显示为 `\\n`。"
+  },
+  "ruby:no-old-tls": {
+    "source": "1745b91173c19520",
+    "name": "不应使用旧版本的 TLS",
+    "description": "报告接受 SSL、TLS 1.0 或 TLS 1.1 的 `ssl_version`、`min_version` 和 `max_version`。",
+    "rationale": "RFC 8996 禁止使用依赖弱算法的 TLS 1.0 和 1.1：网络上的人可以读取或更改数据（CWE-327）。请使用 TLS 1.2 或 1.3。"
+  },
+  "ruby:short-rsa-key": {
+    "source": "43515c23b93431be",
+    "name": "RSA 密钥应至少为 2048 位",
+    "description": "报告以少于 2048 位生成的 RSA 密钥。",
+    "rationale": "NIST SP 800-131A 不再接受更短的密钥，因为它们可以被计算出来（CWE-326）。"
+  },
+  "ruby:no-clear-text": {
+    "source": "694011b3e9047c31",
+    "name": "不应通过 HTTP 以明文发送数据",
+    "description": "报告使用以 `http://` 开头且非本地的地址的调用和 `URI` 对象。",
+    "rationale": "沿途的任何人都能读取和更改发送与接收的内容，包括密码（CWE-319）。请使用 `https://`。",
+    "exceptions": "机器本身、专用网络以及为示例保留的地址将被忽略。"
+  },
+  "ruby:slow-regex": {
+    "source": "27a55811619855c5",
+    "name": "正则表达式不应耗费指数级时间",
+    "description": "报告像 `(a+)+$` 这样在重复中嵌套重复、能以多种方式拆分同一文本的正则表达式。",
+    "rationale": "当文本不匹配时，会尝试所有拆分方式，每多一个字符时间就翻倍：几十个字符就能让进程停住（CWE-1333）。从 3.2 版起，Ruby 对大多数表达式都能避免这种情况，但对带有引用和环视的表达式不能。请把表达式写成只有一种拆分方式。"
+  },
+  "ruby:world-writable": {
+    "source": "22b3f780579c8136",
+    "name": "文件不应对所有人可写",
+    "description": "报告像 `0777` 和 `0666` 这样允许机器上所有用户写入的权限。",
+    "rationale": "机器上的任何帐户或程序都能更改该文件，并影响之后读取或执行它的程序（CWE-732）。请只向所有者授予权限：`0600`、`0700`。"
+  },
+  "ruby:unlimited-retry": {
+    "source": "2f4d28e8db52b057",
+    "name": "retry 应有次数限制",
+    "description": "报告没有停止条件的 `rescue` 中的 `retry`。",
+    "rationale": "如果错误不消失，代码会一直运行下去，并继续调用一个已经有困难的服务（CWE-835）。请统计尝试次数，并在最后一次之后抛出错误。"
+  },
+  "ruby:ignored-result": {
+    "source": "110d0722d972bcd1",
+    "name": "应使用不改变任何内容的方法的结果",
+    "description": "报告像 `text.strip` 和 `list.uniq` 这样结果未被使用的调用。这些方法返回新值，而不改变对象本身：",
+    "rationale": "不使用结果，调用就没有效果，代码会继续使用旧值（CWE-252）。请使用结果，或使用带 `!` 的、会更改对象的方法。"
+  },
+  "ruby:unread-collection": {
+    "source": "8e2b44443fee10be",
+    "name": "已填充的集合应被读取",
+    "description": "报告在方法中创建并填充但从未读取的数组、哈希和集合。",
+    "rationale": "填充没人读取的集合是没有效果的工作：往往是缺少了应当使用它的代码，或者误用了另一个集合（CWE-563）。"
+  },
+  "ruby:focused-test": {
+    "source": "c1d39508d9cc0077",
+    "name": "测试不应排除其他测试",
+    "description": "报告 `fit`、`fdescribe`、标签 `:focus` 以及 Minitest 的 `focus`。",
+    "rationale": "只有该测试会运行：其他测试在没有任何提示的情况下被排除，即使代码已经损坏，结果仍是绿色。"
+  },
+  "ruby:skipped-test": {
+    "source": "d6c57d9a8c1ad27a",
+    "name": "不应让测试保持禁用",
+    "description": "报告 `xit`、`xdescribe`、标签 `:skip` 和 `:pending`，以及以 `skip` 开头的测试。",
+    "rationale": "被禁用的测试什么也不保护，而且很快就会被遗忘。请修复它，或把它与所测试的内容一起删除。",
+    "exceptions": "只在某个条件下排除测试的 `skip if …` 将被忽略。"
+  },
+  "ruby:test-without-check": {
+    "source": "f69e84a80cf4bde0",
+    "name": "测试应检查某些内容",
+    "description": "报告从不调用 `expect`、`assert`、`refute` 或文件中调用它们的方法的测试。",
+    "rationale": "无论代码做什么，这样的测试都会通过：它带来绿色的结果和覆盖率，却没有任何检查。",
+    "exceptions": "名称说明代码不会失败（“does not raise”）的测试将被忽略。"
+  },
+  "ruby:unfinished-check": {
+    "source": "5d101db00452ae0f",
+    "name": "断言应当完整",
+    "description": "报告后面什么都没有的 `expect(value)`，以及没有匹配器的 `expect(value).to`。",
+    "rationale": "没有比较任何内容，因此即使值是错误的，测试也会通过。"
+  },
+  "ruby:boolean-branches": {
+    "source": "3879d3c7146eca00",
+    "name": "应直接使用条件",
+    "description": "报告只是把条件变成 `true` 和 `false` 的 `if` 和 `?:`。",
+    "rationale": "条件本身已经是真或假：返回它或它的否定，用一行就能表达同样的内容。"
+  },
+  "ruby:repeated-text": {
+    "source": "4e4743ed961510b6",
+    "name": "多次使用的文本应有名称",
+    "description": "报告长度至少为 `length` 个字符（默认 10）、在文件中写了超过 `max` 次（默认 3）的文本。",
+    "rationale": "文本更改时，必须找到所有副本，而被遗漏的那个会在没有任何提示的情况下出错。常量只需写一次。",
+    "exceptions": "传给 `require` 的文件名称将被忽略。",
+    "params": {
+      "max": "允许的最大副本数。",
+      "length": "所统计文本的最小长度。"
+    }
+  },
+  "ruby:magic-number": {
+    "source": "0ccdde1332d7cc8d",
+    "name": "数字应有说明其含义的名称",
+    "description": "报告写在代码中的除 -1、0、1 和 2 以外的数字。",
+    "rationale": "读到 `86400` 的人必须猜测它是什么，更改它的人必须寻找含义相同的其他位置。常量能说明这两点。",
+    "exceptions": "常量和选项的值、参数默认值、索引以及带单位的数字（`5.minutes`）将被忽略。"
+  },
+  "ruby:global-variable": {
+    "source": "a60470d705f84890",
+    "name": "不应把值保存在全局变量中",
+    "description": "报告对全局变量（`$name`）的赋值。",
+    "rationale": "任何文件都能更改它，因此没有人能说出它包含什么；同时运行的两个请求或测试会互相更改对方的值。常量、参数或对象能说明值属于谁。",
+    "exceptions": "Ruby 自身的变量，例如 `$stdout` 和 `$PROGRAM_NAME`，将被忽略。"
+  },
+  "ruby:class-variable": {
+    "source": "d3ce53f70e92b718",
+    "name": "类不应使用类变量",
+    "description": "报告对类变量（`@@name`）的赋值。",
+    "rationale": "类会与所有继承它的类共享该变量：其中一个设置它，所有类中的值都会改变。类的实例变量（`class << self` 中的 `@name`）只属于一个类。"
+  },
+  "ruby:method-missing-alone": {
+    "source": "4d47b11fa687a5ef",
+    "name": "method_missing 应与 respond_to_missing? 一起定义",
+    "description": "报告没有定义 `respond_to_missing?` 的类或模块的 `method_missing`。",
+    "rationale": "对象能响应该方法，却通过 `respond_to?` 说自己不能响应：像 `method` 和许多库那样先询问的代码就不会调用它。"
+  },
+  "ruby:rails-missing-authorization": {
+    "source": "28dcf3c855d7dfc6",
+    "name": "应审查谁可以更改数据",
+    "description": "报告带有 `create`、`update` 或 `destroy`、且它本身及其继承的控制器都没有涉及已登录用户的控制器。",
+    "rationale": "没有授权的操作可以被任何知道其地址的人调用（CWE-862）。请添加要求用户登录的 `before_action`。",
+    "exceptions": "继承自 gem 的控制器、用于登录的控制器以及在路由中要求用户登录的项目（`authenticate :user do`）将被忽略。"
+  },
+  "ruby:rails-unrestricted-upload": {
+    "source": "d9e74cb41dd3a62a",
+    "name": "上传的文件应为已知类型并存放在公共文件夹之外",
+    "description": "报告保存在 `public` 中的上传文件，以及没有 `extension_allowlist` 或 `content_type_allowlist` 的 CarrierWave 上传器。",
+    "rationale": "任何人都能打开的文件可能是带有脚本的页面，而站点会把它当作自己的内容提供（CWE-434）。请只接受需要的类型，并把文件保存在 `public` 之外。"
   }
 }

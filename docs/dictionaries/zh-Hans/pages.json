@@ -66,8 +66,8 @@
     "sensitive-data": "机密信息和个人数据"
   },
   "plugin": {
-    "csharp": "使用 tree-sitter 的 C# 语法分析 C#（仅语法，无语义模型）。",
-    "eslint": "运行 ESLint 和 typescript-eslint 的推荐规则（也提供严格规则，默认禁用）。",
+    "csharp": "使用 tree-sitter 的 C# 语法分析 C#（仅语法，无语义模型），并分析 Razor 页面的标记。",
+    "eslint": "运行 ESLint 和 typescript-eslint 的推荐规则，以及关于错误、可读性和 React Hook 的其他规则（也提供严格规则，默认禁用）。",
     "ruby": "使用 tree-sitter 的 Ruby 语法分析 Ruby 和 ERB 模板，并提供 Ruby on Rails 规则（仅语法，不需要 Ruby）。",
     "rubocop": "运行机器上安装的 RuboCop，使用其关于错误、安全、Ruby on Rails 和性能的检查。",
     "brakeman": "运行机器上安装的 Brakeman，它在 Ruby on Rails 应用中跟踪请求的数据。",

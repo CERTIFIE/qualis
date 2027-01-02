@@ -1,7 +1,7 @@
 ---
 title: Configuración
 description: El archivo qualis.config.json: archivos, plugins, reglas, informes, código nuevo, quality gate y salida.
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis lee `qualis.config.json` (o `.qualis.json`) de la raíz del proyecto. Todos los campos son opcionales; `qualis init` escribe un archivo inicial. El archivo se valida con [config.schema.json](schemas/config.schema.json), y un archivo no válido detiene el análisis con código de salida 2.
 
@@ -87,6 +87,17 @@ Cada clave de `rules` es el id de una regla. El valor es uno de estos:
 ```
 
 Los id de reglas y los parámetros desconocidos se indican como advertencias en los diagnósticos del informe. Las reglas de los informes importados (`external:<tool>:<rule>`, consulta [Incidencias externas](external-issues.html)) aceptan los mismos ajustes, excepto `params`. El [catálogo de reglas](rules/index.html) enumera cada regla con sus parámetros.
+
+Algunas reglas están desactivadas de forma predeterminada, porque su utilidad depende del proyecto: los textos escritos muchas veces (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), los números sin nombre (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) y la salida por la consola (`eslint:no-console`, `csharp:console-output`). Se activan con `"on"`, o con parámetros:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 Algunas reglas de los paquetes de reglas **sustituyen** a una regla equivalente de Qualis: por ejemplo, `roslyn:ca5351` sustituye a `csharp:no-weak-hash`, y `eslint:no-eval` sustituye a `typescript:no-eval`. La regla sustituida no se ejecuta mientras la que la sustituye esté activada y su paquete se haya podido ejecutar (un paquete Roslyn sin .NET deja en su sitio las reglas de C#). Escribir la regla sustituida en `rules` conserva ambas. Los diagnósticos del informe enumeran cada sustitución.
 

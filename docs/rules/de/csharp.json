@@ -136,5 +136,362 @@
     "name": "Auskommentierter Code sollte entfernt werden",
     "description": "Meldet Kommentarblöcke, deren Inhalt sich als C#-Anweisungen oder -Member parsen lässt. XML-Dokumentationskommentare (`///`) werden ignoriert.",
     "rationale": "Auskommentierter Code lenkt beim Lesen ab, veraltet und wird weder kompiliert noch getestet; alte Fassungen bewahrt bereits die Versionsverwaltung auf. MITRE führt übermäßig viel auskommentierten Code als Wartbarkeitsschwäche (CWE-1085), und ISO/IEC 5055 (OMG ASCQM) misst ihn."
+  },
+  "csharp:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "Der Client sollte nicht die Adresse wählen, die der Server aufruft",
+    "description": "Meldet HTTP-Aufrufe, deren Adresse aus der Anfrage kommt.",
+    "rationale": "Der Server erreicht, was der Client nicht erreicht: interne Dienste, die Metadaten der Cloud, die Maschine selbst. Mit einer freien Adresse liest ein Angreifer sie über den Server (CWE-918). Akzeptieren Sie nur Adressen einer festen Liste.",
+    "exceptions": "Eine Adresse mit fester Site, oder die die Funktion mit einer Liste vergleicht, wird ignoriert."
+  },
+  "csharp:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "Dass jede Site die Antworten lesen darf, sollte geprüft werden",
+    "description": "Meldet den CORS-Header oder die Option, die jeden Ursprung akzeptiert.",
+    "rationale": "Jede Site kann dann die Antworten dieses Servers aus dem Browser ihrer Besucher lesen. Für öffentliche Daten ist das richtig, für Daten eines angemeldeten Benutzers oder eines internen Netzes ist es ein Leck (CWE-942)."
+  },
+  "csharp:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "Passwörter und Tokens sollten nicht ins Log geschrieben werden",
+    "description": "Meldet Variablen, deren Name auf ein Passwort, einen Schlüssel oder ein Token hinweist und die an einen Logger übergeben werden.",
+    "rationale": "Logs werden kopiert, lange aufbewahrt und von vielen Personen und Diensten gelesen. Ein dort geschriebenes Geheimnis ist keines mehr (CWE-532)."
+  },
+  "csharp:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "Die Pfade eines Archivs sollten vor dem Schreiben geprüft werden",
+    "description": "Meldet Dateien, die mit dem Namen eines Archiveintrags geschrieben werden, in einer Funktion, die ihn nicht prüft.",
+    "rationale": "Ein Eintrag namens `../../.ssh/authorized_keys` verlässt den Ordner und ersetzt eine Datei der Maschine (CWE-22). Lösen Sie den Pfad auf und prüfen Sie, dass er mit dem Ordner beginnt."
+  },
+  "csharp:identical-operands": {
+    "source": "585b278cd14cac9f",
+    "name": "Die beiden Seiten eines Operators sollten nicht gleich sein",
+    "description": "Meldet `&&`, `||`, `-`, `/` und ähnliche Operatoren mit demselben Ausdruck auf beiden Seiten.",
+    "rationale": "Derselbe Wert zweimal fügt einer Bedingung nichts hinzu und ergibt in einer Rechnung ein konstantes Ergebnis. Meist ist es ein Kopieren und Einfügen, bei dem eine Seite nicht geändert wurde.",
+    "exceptions": "Ein Aufruf wird ignoriert, weil er beim zweiten Mal einen anderen Wert liefern kann."
+  },
+  "csharp:duplicate-branches": {
+    "source": "5143cdf73e8bd9c7",
+    "name": "Zweige sollten nicht denselben Code haben",
+    "description": "Meldet ein `if` oder ein `switch`, in dem jeder Zweig denselben Code ausführt, und Zweige mit zwei oder mehr Anweisungen, die einen früheren wiederholen.",
+    "rationale": "Zwei Zweige mit demselben Code sind meist ein Kopieren und Einfügen, bei dem der zweite nicht geändert wurde. Wenn sie richtig sind, sagt das Verbinden ihrer Bedingungen es.",
+    "exceptions": "Ein Zweig mit einer Anweisung wird ignoriert, außer wenn alle Zweige gleich sind."
+  },
+  "csharp:wrong-loop-counter": {
+    "source": "c1c174dca6047ba5",
+    "name": "Eine for-Schleife sollte die Variable ändern, die sie prüft",
+    "description": "Meldet ein `for`, dessen Aktualisierung eine andere Variable ändert als die, die seine Bedingung vergleicht.",
+    "rationale": "Wenn nichts die verglichene Variable ändert, endet die Schleife nie oder beginnt nie. Das kommt oft in verschachtelten Schleifen vor, in denen die innere den Zähler der äußeren erhöht (CWE-835).",
+    "exceptions": "Eine Schleife, deren Körper die verglichene Variable ändert, wird ignoriert."
+  },
+  "csharp:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "Argumente sollten in der Reihenfolge der Parameter stehen",
+    "description": "Meldet Aufrufe mit zwei Argumenten, die jeweils den Namen des Parameters des anderen haben.",
+    "rationale": "Bei gleichen Typen zeigt nichts anderes, dass zwei Argumente in der falschen Reihenfolge stehen: Die Funktion arbeitet mit den falschen Werten (CWE-683).",
+    "exceptions": "Namen mit einem Buchstaben und Funktionen, die ihre Argumente vergleichen oder vertauschen, werden ignoriert."
+  },
+  "csharp:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "Bilder sollten einen Alternativtext haben",
+    "description": "Meldet Bilder ohne das Attribut `alt` und Bildschaltflächen ohne Namen.",
+    "rationale": "Wer das Bild nicht sehen kann, hört seinen Dateinamen oder gar nichts. `alt` sagt, was das Bild zeigt; ist es nur Dekoration, sagt ein leeres `alt` dem Screenreader, es zu überspringen."
+  },
+  "csharp:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "Formularfelder sollten eine Beschriftung haben",
+    "description": "Meldet `input`, `select` und `textarea`, die nicht in einem `<label>` stehen, in der Datei keine Beschriftung für ihre `id` haben und kein `aria-label`, `aria-labelledby` oder `title`.",
+    "rationale": "Ohne Beschriftung sagt ein Screenreader nicht, was einzugeben ist, und ein Klick auf den Text erreicht das Feld nicht. Ein Platzhalter ist keine Beschriftung: Er verschwindet mit dem ersten Buchstaben."
+  },
+  "csharp:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "Was angeklickt werden kann, sollte auch mit der Tastatur funktionieren",
+    "description": "Meldet Elemente wie `div` und `span`, die auf einen Klick reagieren und nicht auf die Tastatur. Verwenden Sie ein `<button>`.",
+    "rationale": "Wer eine Tastatur oder einen Screenreader benutzt, kann das Element nicht erreichen oder nicht betätigen. Ein `<button>` kann beides von selbst."
+  },
+  "csharp:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "ARIA-Rollen und -Attribute sollten existieren",
+    "description": "Meldet `aria-*`-Attribute und Werte von `role`, die der Standard WAI-ARIA nicht definiert.",
+    "rationale": "Browser ignorieren eine Rolle oder ein Attribut, das sie nicht kennen, meist ein Schreibfehler, und wer einen Screenreader benutzt, erhält die Information nicht."
+  },
+  "csharp:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "Ein Link sollte irgendwohin führen",
+    "description": "Meldet Links, deren Adresse leer, `#` oder `javascript:` ist, und Links ohne Adresse, die auf einen Klick reagieren. Verwenden Sie ein `<button>` für eine Aktion.",
+    "rationale": "Ein Screenreader kündigt einen Link an, und die Tastatur, die mittlere Maustaste und „in neuem Tab öffnen“ versprechen eine Seite, die es nicht gibt."
+  },
+  "csharp:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "Eine in einem neuen Tab geöffnete Seite sollte nicht die steuern, die sie geöffnet hat",
+    "description": "Meldet Links mit `target=\"_blank\"` und `rel=\"opener\"`.",
+    "rationale": "Mit `opener` kann die neue Seite Ihre durch eine ersetzen, die sie nachahmt (CWE-1022). Browser schützen diese Links von selbst: Es genügt, nicht das Gegenteil zu verlangen."
+  },
+  "csharp:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "Funktionen sollten kurz bleiben",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` Codezeilen (Standard 100), ohne die Kommentare.",
+    "rationale": "Eine lange Funktion tut mehrere Dinge: Sie ist schwer am Stück zu lesen, zu testen und zu ändern. Teile mit eigenem Namen sagen, wofür jeder da ist.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Codezeilen."
+    }
+  },
+  "csharp:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "Blöcke sollten nicht zu tief verschachtelt sein",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` ineinanderliegenden Kontrollstrukturen (Standard 4).",
+    "rationale": "Um die innerste Zeile zu verstehen, muss man sich jede Bedingung darum herum merken. Ein frühes return, oder eine Funktion für den inneren Teil, entfernt Ebenen.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Ebenen."
+    }
+  },
+  "csharp:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "Zwei Funktionen sollten nicht denselben Körper haben",
+    "description": "Meldet eine Funktion oder Methode mit denselben Parametern und demselben Code wie eine andere derselben Klasse oder Datei.",
+    "rationale": "Eine Korrektur in der einen wird in der anderen vergessen. Oder die zweite wurde kopiert, um geändert zu werden, und wurde es nie.",
+    "exceptions": "Funktionen mit weniger als fünf Zeilen werden ignoriert."
+  },
+  "csharp:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "Verschachtelte ifs, die eines sein können, sollten verbunden werden",
+    "description": "Meldet ein `if` ohne `else`, das nur ein weiteres `if` ohne `else` enthält.",
+    "rationale": "Ein `if` mit beiden Bedingungen sagt dasselbe mit einer Ebene weniger.",
+    "exceptions": "Ein `if` mit einem Kommentar zwischen den beiden Bedingungen wird ignoriert."
+  },
+  "csharp:boolean-branches": {
+    "source": "c01c91c895fc495d",
+    "name": "Eine Bedingung sollte so verwendet werden, wie sie ist",
+    "description": "Meldet ein `if` oder ein `?:`, das nur eine Bedingung in `true` und `false` umwandelt.",
+    "rationale": "Die Bedingung ist schon wahr oder falsch: Sie oder ihre Verneinung zurückzugeben, sagt dasselbe in einer Zeile.",
+    "exceptions": "Das letzte von mehreren `if`, die nacheinander zurückkehren, wird ignoriert."
+  },
+  "csharp:no-path-traversal": {
+    "source": "2e603d3b64d304f3",
+    "name": "Der Client sollte nicht die Datei wählen, die der Server öffnet",
+    "description": "Meldet Dateien, die mit einem Pfad aus der Anfrage geöffnet, geschrieben oder an den Client gesendet werden.",
+    "rationale": "Ein Pfad wie `../../etc/passwd` verlässt den Ordner, an den er angehängt wird; so liest oder schreibt ein Angreifer jede Datei, die der Prozess erreicht (CWE-22). Verwenden Sie `Path.GetFileName()`, oder prüfen Sie, dass der vollständige Pfad mit dem Ordner beginnt.",
+    "exceptions": "Ein Pfad, den die Funktion prüft, zum Beispiel mit `StartsWith`, wird ignoriert."
+  },
+  "csharp:no-open-redirect": {
+    "source": "0f297e98bfd89563",
+    "name": "Der Client sollte nicht wählen, wohin er weitergeleitet wird",
+    "description": "Meldet Weiterleitungen an eine Adresse, die aus der Anfrage kommt.",
+    "rationale": "Ein Link zu Ihrer Site kann dann auf eine Seite führen, die sie nachahmt und nach einem Passwort fragt (CWE-601). Verwenden Sie `LocalRedirect()`, oder prüfen Sie die Adresse mit `Url.IsLocalUrl()`.",
+    "exceptions": "Eine Adresse mit fester Site, oder die die Funktion mit einer Liste vergleicht, wird ignoriert."
+  },
+  "csharp:no-reflected-xss": {
+    "source": "4ecd7d4ba2e42ce3",
+    "name": "Was ein Client sendet, sollte nicht als HTML in eine Seite geschrieben werden",
+    "description": "Meldet Texte der Anfrage, die an `Html.Raw()`, `new HtmlString()` oder `Content()` mit dem Typ `text/html` übergeben oder mit `Response.WriteAsync()` in HTML geschrieben werden.",
+    "rationale": "Ein Link mit einem Skript in der Adresse führt dieses Skript im Browser dessen aus, der ihn öffnet, mit der Sitzung des Opfers (CWE-79). Verwenden Sie eine Razor-Ansicht, die die Werte maskiert, oder `HtmlEncoder`."
+  },
+  "csharp:no-request-regex": {
+    "source": "b8b3006acfa15fb1",
+    "name": "Der Client sollte keinen regulären Ausdruck schreiben",
+    "description": "Meldet `Regex`-Objekte, die mit etwas aus der Anfrage erzeugt werden.",
+    "rationale": "Wenige Zeichen genügen für einen Ausdruck, der einen Thread stundenlang beschäftigt, und wenige Anfragen legen dann den Server lahm (CWE-1333). Verwenden Sie zuerst `Regex.Escape()`, oder suchen Sie den Text ohne regulären Ausdruck."
+  },
+  "csharp:missing-authorization": {
+    "source": "603d3ace1bfd9f57",
+    "name": "Wer die Daten ändern darf, sollte geprüft werden",
+    "description": "Meldet Aktionen, die auf POST, PUT, PATCH oder DELETE antworten, wenn nichts sagt, wer sie aufrufen darf: kein Attribut `[Authorize]`, `[AllowAnonymous]` oder Ähnliches an der Aktion oder ihrem Controller.",
+    "rationale": "Eine Aktion ohne Autorisierung kann jeder aufrufen, der ihre Adresse kennt (CWE-862). Fügen Sie `[Authorize]` hinzu, oder `[AllowAnonymous]`, um zu sagen, dass sie absichtlich offen ist.",
+    "exceptions": "Projekte, die überall einen Benutzer verlangen (`RequireAuthorization()`, eine Fallback-Policy, `AuthorizeFilter`), Controller mit einer Basisklasse des Projekts und Aktionen zum Anmelden werden ignoriert."
+  },
+  "csharp:overposting": {
+    "source": "77ea213afdd16b1c",
+    "name": "Eine Aktion sollte keine Entität der Datenbank aus der Anfrage füllen",
+    "description": "Meldet Aktionen, die Daten ändern und als Parameter eine Klasse nehmen, die ein `DbSet` des Projekts ist, ohne `[Bind]`.",
+    "rationale": "Der Client kann auch Felder senden, die das Formular nicht zeigt, etwa die Rolle oder den Preis, und sie werden gespeichert (CWE-915). Nehmen Sie eine Klasse entgegen, die nur die zu ändernden Felder hat."
+  },
+  "csharp:insecure-cookie": {
+    "source": "8f28b2f5dae3e1d4",
+    "name": "Sitzungscookies sollten die Flags HttpOnly und Secure haben",
+    "description": "Meldet Cookies, bei denen `HttpOnly` oder `Secure` auf `false` steht, und Cookies ohne diese Optionen, deren Name auf eine Sitzung oder ein Token hinweist.",
+    "rationale": "Ohne `HttpOnly` kann jedes Skript der Seite das Cookie lesen (CWE-1004); ohne `Secure` sendet der Browser es auch unverschlüsselt (CWE-614). Wer das Cookie hat, hat die Sitzung."
+  },
+  "csharp:exposed-error": {
+    "source": "3df04d52753a4890",
+    "name": "Die Details eines Fehlers sollten nicht an den Client gesendet werden",
+    "description": "Meldet Antworten, die den Stack oder den ganzen Text einer Ausnahme enthalten, und `UseDeveloperExceptionPage()` ohne Bedingung.",
+    "rationale": "Der Stack zeigt Pfade, Versionen und Abfragen, die bei der Vorbereitung eines Angriffs helfen (CWE-209). Schreiben Sie die Details in das Log und senden Sie eine allgemeine Meldung."
+  },
+  "csharp:unrestricted-upload": {
+    "source": "8b5e39aadb113da9",
+    "name": "Hochgeladene Dateien sollten eine Grenze haben und außerhalb des öffentlichen Ordners bleiben",
+    "description": "Meldet `[DisableRequestSizeLimit]` und die anderen Einstellungen, die die Grenze einer Anfrage aufheben, und Aktionen, die empfangene Dateien in `wwwroot` speichern.",
+    "rationale": "Ohne Grenzen füllen wenige Anfragen die Festplatte oder den Speicher (CWE-770). Eine Datei in einem öffentlichen Ordner kann eine Seite mit einem Skript sein, die die Site dann als ihre eigene ausliefert (CWE-434)."
+  },
+  "csharp:weak-password-hash": {
+    "source": "805a41b0a17c84bb",
+    "name": "Passwörter sollten durch einen langsamen Hash geschützt werden",
+    "description": "Meldet Passwörter, die an einen allgemeinen Hash wie SHA-256, an PBKDF2 mit weniger als 100000 Iterationen oder an bcrypt mit Kosten unter 10 übergeben werden.",
+    "rationale": "Eine Grafikkarte probiert Milliarden SHA-256-Hashes pro Sekunde, eine gestohlene Passworttabelle ist also bald gelesen (CWE-916). PBKDF2 mit vielen Iterationen, Argon2 und bcrypt sind absichtlich langsam."
+  },
+  "csharp:predictable-secret": {
+    "source": "44e29c54c4e2f5f3",
+    "name": "Tokens und Codes sollten aus einem sicheren Zufallsgenerator kommen",
+    "description": "Meldet `Random` für eine Variable, eine Eigenschaft oder eine Methode, deren Name auf ein Token, ein Passwort, einen Prüfcode oder ein Salt hinweist.",
+    "rationale": "`Random` ist auf Geschwindigkeit ausgelegt, nicht auf Geheimhaltung: Aus wenigen Werten lassen sich die nächsten berechnen (CWE-338). Verwenden Sie `RandomNumberGenerator`."
+  },
+  "csharp:timing-unsafe-comparison": {
+    "source": "6b3f919ef2f86f62",
+    "name": "Geheimnisse sollten in konstanter Zeit verglichen werden",
+    "description": "Meldet `==`, `!=`, `Equals()` und `SequenceEqual()` zwischen zwei Werten, wenn der Name eines von ihnen auf eine Signatur, einen Schlüssel oder ein Token hinweist.",
+    "rationale": "Der Vergleich endet beim ersten abweichenden Zeichen; seine Dauer verrät also, wie viele richtig waren, und ein Geheimnis lässt sich Zeichen für Zeichen erraten (CWE-208). Verwenden Sie `CryptographicOperations.FixedTimeEquals()`."
+  },
+  "csharp:log-injection": {
+    "source": "be0d56df4093ad36",
+    "name": "Texte der Anfrage sollten bereinigt werden, bevor sie ins Log gelangen",
+    "description": "Meldet Texte, die mit etwas aus der Anfrage gebildet und ins Log geschrieben werden.",
+    "rationale": "Ein Wert mit einem Zeilenumbruch fügt Zeilen hinzu, die echt aussehen, und kann einen Angriff verbergen oder den Leser des Logs täuschen (CWE-117). Entfernen Sie die Zeilenumbrüche, oder übergeben Sie dem Logger den Wert als Argument der Vorlage."
+  },
+  "csharp:fixed-iv": {
+    "source": "acc585070c43d9ad",
+    "name": "Der Initialisierungsvektor sollte jedes Mal anders sein",
+    "description": "Meldet Verschlüsselungen mit einem im Code geschriebenen Initialisierungsvektor.",
+    "rationale": "Mit gleichem Schlüssel und Vektor ergeben gleiche Daten gleiche Ergebnisse, und mit GCM lässt sich der Schlüssel der Signatur ermitteln (CWE-329). Verwenden Sie für jede Nachricht einen zufälligen Vektor und speichern Sie ihn mit dem Ergebnis."
+  },
+  "csharp:no-clear-text": {
+    "source": "91c853f5f5c42021",
+    "name": "Daten sollten nicht unverschlüsselt über HTTP übertragen werden",
+    "description": "Meldet Aufrufe und `Uri`-Objekte mit einer Adresse, die mit `http://` beginnt und nicht lokal ist.",
+    "rationale": "Jeder auf dem Weg kann lesen und ändern, was gesendet und empfangen wird, auch Passwörter (CWE-319). Verwenden Sie `https://`.",
+    "exceptions": "Die Adressen der Maschine, privater Netze und die für Beispiele reservierten werden ignoriert."
+  },
+  "csharp:slow-regex": {
+    "source": "4fdfe28c70e02bac",
+    "name": "Ein regulärer Ausdruck sollte keine exponentielle Zeit brauchen",
+    "description": "Meldet reguläre Ausdrücke mit einer Wiederholung in einer anderen, die denselben Text auf viele Arten teilen kann, wie `(a+)+$`.",
+    "rationale": "Wenn der Text nicht passt, wird jede Art probiert, und jedes weitere Zeichen verdoppelt die Zeit: Einige Dutzend genügen, um den Prozess zu blockieren (CWE-1333). Schreiben Sie den Ausdruck so, dass nur eine Art möglich ist.",
+    "exceptions": "Ausdrücke mit einem Timeout oder mit `RegexOptions.NonBacktracking` werden ignoriert."
+  },
+  "csharp:forgotten-task": {
+    "source": "057b9721e3fec6d9",
+    "name": "Ein Task sollte erwartet, zurückgegeben oder aufbewahrt werden",
+    "description": "Meldet Aufrufe, die einen Task starten und ihn ignorieren, in Methoden, die nicht `async` sind. In `async`-Methoden gibt der Compiler die Warnung CS4014.",
+    "rationale": "Die Methode läuft weiter, bevor die Arbeit fertig ist, und eine Ausnahme des Tasks geht verloren (CWE-755). Erwarten Sie den Task, geben Sie ihn zurück, oder schreiben Sie `_ =`, um zu sagen, dass niemand auf ihn warten muss."
+  },
+  "csharp:task-outlives-using": {
+    "source": "bd8401d08d1e3eec",
+    "name": "Ein Task sollte enden, bevor die verwendeten Ressourcen geschlossen werden",
+    "description": "Meldet Tasks, die ohne `await` aus einem `using` heraus zurückgegeben werden.",
+    "rationale": "Mit der Rückgabe des Tasks wird das `using` sofort verlassen; die Verbindung oder der Stream wird also geschlossen, während die Arbeit sie noch braucht. Mit `async` und `await` bleibt die Ressource bis zum Ende offen (CWE-672)."
+  },
+  "csharp:duplicate-condition": {
+    "source": "a6ea0072856de881",
+    "name": "Eine Kette von else if sollte keine Bedingung wiederholen",
+    "description": "Meldet ein `else if`, dessen Bedingung in derselben Kette schon früher geprüft wird.",
+    "rationale": "Der erste Zweig mit dieser Bedingung läuft, der zweite also nie. Meist ist es ein Kopieren und Einfügen, bei dem die Bedingung nicht geändert wurde (CWE-561)."
+  },
+  "csharp:incomplete-switch": {
+    "source": "9b9c59ad0321072f",
+    "name": "Ein switch über ein Enum sollte jeden Wert behandeln",
+    "description": "Meldet eine `switch`-Anweisung ohne `default`, die einige Werte eines im Projekt deklarierten Enums auslässt.",
+    "rationale": "Ein Wert ohne case wird stillschweigend übersprungen. Das passiert, wenn jemand dem Enum einen Wert hinzufügt und nicht alle Stellen findet, die es verwenden (CWE-478). Fügen Sie den Fall hinzu, oder ein `default`, das sagt, was zu tun ist."
+  },
+  "csharp:single-pass-loop": {
+    "source": "e4b177d296822b18",
+    "name": "Eine Schleife sollte mehr als einmal laufen können",
+    "description": "Meldet Schleifen, deren Körper immer mit `break`, `return` oder `throw` endet.",
+    "rationale": "Die Schleife endet in der ersten Runde, es wird also nur das erste Element behandelt. Oft sollte der Ausstieg in einer Bedingung stehen (CWE-561).",
+    "exceptions": "Eine Schleife, die `continue` verwendet, wird ignoriert."
+  },
+  "csharp:unread-collection": {
+    "source": "98961adfed8955f2",
+    "name": "Eine Sammlung, die gefüllt wird, sollte auch gelesen werden",
+    "description": "Meldet in einer Methode erzeugte Listen, Mengen und Dictionaries, die Elemente erhalten und nie gelesen werden.",
+    "rationale": "Eine Sammlung zu füllen, die niemand liest, ist Arbeit ohne Wirkung. Oft fehlt der Code, der sie verwenden sollte, oder er verwendet versehentlich eine andere Sammlung (CWE-563)."
+  },
+  "csharp:overwritten-parameter": {
+    "source": "260e54a82416572b",
+    "name": "Ein Parameter sollte gelesen werden, bevor er ersetzt wird",
+    "description": "Meldet Parameter, die einen neuen Wert erhalten, bevor die Funktion den übergebenen liest.",
+    "rationale": "Was der Aufrufer übergeben hat, geht verloren, der Parameter hat also keine Wirkung. Entweder ist die Zuweisung ein Fehler, oder der Parameter sollte nicht existieren (CWE-563).",
+    "exceptions": "`out`- und `ref`-Parameter werden ignoriert: Sie geben dem Aufrufer einen Wert zurück."
+  },
+  "csharp:whole-division": {
+    "source": "ce57192bf6105e69",
+    "name": "Eine Division zwischen ganzen Zahlen sollte nicht als Dezimalzahl verwendet werden",
+    "description": "Meldet Divisionen zwischen zwei ganzen Zahlen, deren Ergebnis ein `double`, `float` oder `decimal` wird.",
+    "rationale": "Die Division verliert die Nachkommastellen vor der Konvertierung: `1 / 2` ist 0, auch wenn es in ein `double` geht. Konvertieren Sie zuerst eine der beiden Zahlen (CWE-682)."
+  },
+  "csharp:float-equality": {
+    "source": "58551876ac805eb7",
+    "name": "Berechnete Dezimalzahlen sollten nicht auf Gleichheit verglichen werden",
+    "description": "Meldet Gleichheitsprüfungen zwischen `double`- oder `float`-Zahlen, wenn eine von ihnen das Ergebnis einer Rechnung ist.",
+    "rationale": "Die meisten Dezimalbrüche haben keine exakte binäre Form, eine Rechnung ergibt also eine leicht abweichende Zahl: `0.1 + 0.2` ist nicht `0.3`. Vergleichen Sie stattdessen die Differenz mit einer kleinen Toleranz (CWE-1077).",
+    "exceptions": "`decimal`-Zahlen werden ignoriert: Sie halten Dezimalbrüche exakt."
+  },
+  "csharp:skipped-test": {
+    "source": "84bd3cfec1afa550",
+    "name": "Tests sollten nicht abgeschaltet bleiben",
+    "description": "Meldet Tests mit `Skip` (xUnit) oder `[Ignore]` (NUnit, MSTest).",
+    "rationale": "Ein abgeschalteter Test schützt nichts und ist bald vergessen. Reparieren Sie ihn, oder entfernen Sie ihn mit dem, was er testete.",
+    "exceptions": "`[Ignore]` mit `Until`, einem Datum, nach dem der Test wieder läuft, wird ignoriert."
+  },
+  "csharp:test-without-check": {
+    "source": "f7ca400059e69dd4",
+    "name": "Ein Test sollte etwas prüfen",
+    "description": "Meldet Tests von xUnit, NUnit und MSTest, die nie eine Assertion, die Prüfung eines Mocks oder eine Methode der Datei aufrufen, die es tut.",
+    "rationale": "Ein solcher Test gelingt, was immer der Code tut: Er liefert ein grünes Ergebnis und Abdeckung, ohne zu prüfen.",
+    "exceptions": "Tests, deren Name sagt, dass der Code nicht scheitern darf (`DoesNotThrow`), die per Attribut eine Ausnahme erwarten oder die einen Wert zum Vergleichen zurückgeben, werden ignoriert."
+  },
+  "csharp:unfinished-check": {
+    "source": "bf998453ea4e1ab2",
+    "name": "Eine Assertion sollte vollständig sein",
+    "description": "Meldet `value.Should()` ohne etwas danach.",
+    "rationale": "Es wird nichts verglichen, der Test gelingt also auch, wenn der Wert falsch ist."
+  },
+  "csharp:nested-conditional": {
+    "source": "27351554a3060d60",
+    "name": "Bedingte Ausdrücke sollten nicht verschachtelt sein",
+    "description": "Meldet ein `?:` in einem anderen.",
+    "rationale": "Welches `:` zu welchem `?` gehört, muss jedes Mal neu erschlossen werden. Ein `if` mit frühem return, oder eine Wertetabelle, liest sich von oben nach unten."
+  },
+  "csharp:repeated-text": {
+    "source": "4882b0308325543f",
+    "name": "Ein oft verwendeter Text sollte einen Namen haben",
+    "description": "Meldet einen Text von mindestens `length` Zeichen (Standard 10), der mehr als `max` Mal (Standard 3) in einer Datei steht.",
+    "rationale": "Wenn sich der Text ändert, muss jede Kopie gefunden werden, und die vergessene scheitert ohne Hinweis. Eine Konstante wird einmal geschrieben.",
+    "exceptions": "Die Texte der Attribute werden ignoriert.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Kopien.",
+      "length": "Kürzester Text, der gezählt wird."
+    }
+  },
+  "csharp:magic-number": {
+    "source": "d168c056af2e7f81",
+    "name": "Eine Zahl sollte einen Namen haben, der sie erklärt",
+    "description": "Meldet im Code geschriebene Zahlen außer -1, 0, 1 und 2.",
+    "rationale": "Wer `86400` liest, muss raten, wofür es steht, und wer es ändert, muss die anderen Stellen finden, die dasselbe bedeuten. Eine Konstante sagt beides.",
+    "exceptions": "Die Werte von Konstanten, Feldern und Enums, die Standardwerte der Parameter und die Indizes werden ignoriert."
+  },
+  "csharp:unused-private-method": {
+    "source": "96b1fa4aa566409b",
+    "name": "Private Methoden, die niemand aufruft, sollten entfernt werden",
+    "description": "Meldet private Methoden, deren Name sonst nirgends in ihrer Klasse verwendet wird.",
+    "rationale": "Niemand außerhalb der Klasse kann sie aufrufen, sie läuft also nie: Sie muss nur gelesen und mit dem Rest korrigiert werden. Manchmal wurde der Aufruf vergessen.",
+    "exceptions": "Partielle Klassen, Methoden mit einem Attribut und Namen, die ein Framework selbst aufruft (`Main`, `OnEnable`, `Update`), werden ignoriert."
+  },
+  "csharp:unused-parameter": {
+    "source": "6ff35a14af6c0d66",
+    "name": "Parameter, die eine Methode nicht verwendet, sollten entfernt werden",
+    "description": "Meldet Parameter, die eine private Methode oder eine lokale Funktion nie liest.",
+    "rationale": "Wer die Methode aufruft, muss einen Wert finden, der nichts ändert, und wer sie liest, sucht seine Wirkung. Manchmal hätte die Methode ihn verwenden sollen.",
+    "exceptions": "Methoden, die andere aufrufen oder überschreiben können, als Wert übergebene Methoden und Namen, die mit `_` beginnen, werden ignoriert."
+  },
+  "csharp:empty-method": {
+    "source": "cd3fc1e868df2162",
+    "name": "Eine leere Methode sollte sagen, warum sie leer ist",
+    "description": "Meldet Methoden und lokale Funktionen mit leerem Körper und ohne Kommentar.",
+    "rationale": "Wer sie liest, kann eine Methode, die nichts tun soll, nicht von einer nie geschriebenen unterscheiden. Ein Kommentar sagt, welche es ist.",
+    "exceptions": "Virtuelle Methoden, Überschreibungen und Methoden mit einem Attribut werden ignoriert."
+  },
+  "csharp:console-output": {
+    "source": "ee6e827bd46acdc2",
+    "name": "Ausgaben für die Konsole sollten nicht im Code bleiben",
+    "description": "Meldet `Console.Write` und `Console.WriteLine`.",
+    "rationale": "Sie bleiben oft von einer Fehlersuche zurück: Auf einem Server liest sie niemand, und sie können private Daten ausgeben. `ILogger` hat Stufen und lässt sich abschalten."
   }
 }

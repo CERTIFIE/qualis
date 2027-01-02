@@ -1,4 +1,16 @@
 {
+  "eslint:array-callback-return": {
+    "source": "28c77965efaf6f1b",
+    "name": "Verlangt return-Anweisungen in Callbacks von Array-Methoden",
+    "description": "Verlangt `return`-Anweisungen in Callbacks von Array-Methoden. Führt die Regel `array-callback-return` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:consistent-return": {
+    "source": "d631267e6468537f",
+    "name": "Verlangt, dass return-Anweisungen entweder immer oder nie einen Wert angeben",
+    "description": "Verlangt, dass `return`-Anweisungen entweder immer oder nie einen Wert angeben. Führt die Regel `consistent-return` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:constructor-super": {
     "source": "6d587e3cdcb05243",
     "name": "Verlangt super()-Aufrufe in Konstruktoren",
@@ -46,6 +58,12 @@
     "name": "Verbietet Zuweisungsoperatoren in Bedingungsausdrücken",
     "description": "Verbietet Zuweisungsoperatoren in Bedingungsausdrücken. Führt die Regel `no-cond-assign` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert. MITRE stuft die zugrunde liegende Schwachstelle als CWE-481 ein. Ist diese Regel aktiviert, ersetzt sie `typescript:no-cond-assign`, die dasselbe Problem erkennt."
+  },
+  "eslint:no-console": {
+    "source": "91d58549f84ab914",
+    "name": "Verbietet die Verwendung von console",
+    "description": "Verbietet die Verwendung von `console`. Führt die Regel `no-console` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:no-const-assign": {
     "source": "14f16f50304fd658",
@@ -125,6 +143,12 @@
     "description": "Verbietet leere Zeichenklassen in regulären Ausdrücken. Führt die Regel `no-empty-character-class` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:no-empty-function": {
+    "source": "6d745b2dab1ce468",
+    "name": "Verbietet leere Funktionen",
+    "description": "Verbietet leere Funktionen. Führt die Regel `no-empty-function` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:no-empty-pattern": {
     "source": "ff489ec7580d6530",
     "name": "Verbietet leere Destrukturierungsmuster",
@@ -147,6 +171,12 @@
     "source": "ad7a698a9884d00c",
     "name": "Verbietet die Neuzuweisung von Ausnahmen in catch-Klauseln",
     "description": "Verbietet die Neuzuweisung von Ausnahmen in `catch`-Klauseln. Führt die Regel `no-ex-assign` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:no-extend-native": {
+    "source": "caff7fe0af2d26bc",
+    "name": "Verbietet das Erweitern nativer Typen",
+    "description": "Verbietet das Erweitern nativer Typen. Führt die Regel `no-extend-native` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:no-extra-boolean-cast": {
@@ -203,10 +233,22 @@
     "description": "Verbietet Zahlenliterale, die an Genauigkeit verlieren. Führt die Regel `no-loss-of-precision` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:no-magic-numbers": {
+    "source": "9fb7dcc23492ec8a",
+    "name": "Verbietet magische Zahlen",
+    "description": "Verbietet magische Zahlen. Führt die Regel `no-magic-numbers` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:no-misleading-character-class": {
     "source": "7b75a3103221a654",
     "name": "Verbietet in Zeichenklassen Zeichen, die aus mehreren Codepunkten bestehen",
     "description": "Verbietet in Zeichenklassen Zeichen, die aus mehreren Codepunkten bestehen. Führt die Regel `no-misleading-character-class` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:no-nested-ternary": {
+    "source": "eb0dfc71fd88811a",
+    "name": "Verbietet verschachtelte ternäre Ausdrücke",
+    "description": "Verbietet verschachtelte ternäre Ausdrücke. Führt die Regel `no-nested-ternary` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:no-new-func": {
@@ -239,6 +281,12 @@
     "description": "Verbietet Oktalliterale. Führt die Regel `no-octal` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:no-promise-executor-return": {
+    "source": "d80c107c1930b83d",
+    "name": "Verbietet die Rückgabe von Werten aus Executor-Funktionen von Promise",
+    "description": "Verbietet die Rückgabe von Werten aus Executor-Funktionen von Promise. Führt die Regel `no-promise-executor-return` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:no-prototype-builtins": {
     "source": "b47efa6247746572",
     "name": "Verbietet, einige Methoden von Object.prototype direkt an Objekten aufzurufen",
@@ -269,6 +317,12 @@
     "description": "Verbietet die Rückgabe von Werten aus Settern. Führt die Regel `no-setter-return` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:no-shadow": {
+    "source": "1774c12ce8bed2fd",
+    "name": "Verbietet Variablendeklarationen, die Variablen des äußeren Gültigkeitsbereichs verdecken",
+    "description": "Verbietet Variablendeklarationen, die Variablen des äußeren Gültigkeitsbereichs verdecken. Führt die Regel `no-shadow` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:no-shadow-restricted-names": {
     "source": "9a7e7bed06819133",
     "name": "Verbietet Bezeichner, die eingeschränkte Namen verdecken",
@@ -279,6 +333,12 @@
     "source": "807f9967d3603554",
     "name": "Verbietet Arrays mit Lücken",
     "description": "Verbietet Arrays mit Lücken. Führt die Regel `no-sparse-arrays` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:no-template-curly-in-string": {
+    "source": "739d7e88eeb4395c",
+    "name": "Verbietet die Platzhaltersyntax von Template-Literalen in normalen Zeichenketten",
+    "description": "Verbietet die Platzhaltersyntax von Template-Literalen in normalen Zeichenketten. Führt die Regel `no-template-curly-in-string` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:no-this-before-super": {
@@ -310,6 +370,12 @@
     "name": "Verbietet unerreichbaren Code nach den Anweisungen return, throw, continue und break",
     "description": "Verbietet unerreichbaren Code nach den Anweisungen `return`, `throw`, `continue` und `break`. Führt die Regel `no-unreachable` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert. MITRE stuft die zugrunde liegende Schwachstelle als CWE-561 ein. Sie überschneidet sich mit `typescript:no-unreachable` und ist deshalb standardmäßig deaktiviert; aktiviere sie anstelle jener Regel, wenn du die Implementierung von ESLint bevorzugst."
+  },
+  "eslint:no-unreachable-loop": {
+    "source": "89db33a5c245688f",
+    "name": "Verbietet Schleifen, deren Körper nur eine Iteration zulässt",
+    "description": "Verbietet Schleifen, deren Körper nur eine Iteration zulässt. Führt die Regel `no-unreachable-loop` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:no-unsafe-finally": {
     "source": "da5d67bef593ae83",
@@ -407,6 +473,24 @@
     "description": "Verbietet, beim Auslösen eigener Fehler den ursprünglich abgefangenen Fehler zu verlieren. Führt die Regel `preserve-caught-error` von ESLint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:react-hooks-exhaustive-deps": {
+    "source": "03407ce309df040d",
+    "name": "Prüft die Liste der Abhängigkeiten von Hooks wie useEffect und ähnlichen",
+    "description": "Prüft die Liste der Abhängigkeiten von Hooks wie useEffect und ähnlichen. Führt die Regel `react-hooks/exhaustive-deps` von eslint-plugin-react-hooks unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt eslint-plugin-react-hooks definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:react-hooks-rules-of-hooks": {
+    "source": "76ca28d6f3c2ccf2",
+    "name": "Setzt die Regeln der Hooks durch",
+    "description": "Setzt die Regeln der Hooks durch. Führt die Regel `react-hooks/rules-of-hooks` von eslint-plugin-react-hooks unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt eslint-plugin-react-hooks definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:require-atomic-updates": {
+    "source": "c612a9a616c9897c",
+    "name": "Verbietet Zuweisungen, die durch die Verwendung von await oder yield zu Race Conditions führen können",
+    "description": "Verbietet Zuweisungen, die durch die Verwendung von `await` oder `yield` zu Race Conditions führen können. Führt die Regel `require-atomic-updates` von ESLint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt ESLint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:require-yield": {
     "source": "94e66c8f53404f17",
     "name": "Verlangt, dass Generatorfunktionen yield enthalten",
@@ -479,6 +563,12 @@
     "description": "Verbietet den Operator `delete` bei berechneten Schlüsselausdrücken. Führt die Regel `@typescript-eslint/no-dynamic-delete` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:ts-no-empty-function": {
+    "source": "da421a537f254581",
+    "name": "Verbietet leere Funktionen",
+    "description": "Verbietet leere Funktionen. Führt die Regel `@typescript-eslint/no-empty-function` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
   "eslint:ts-no-empty-object-type": {
     "source": "fe2caec25ba756e3",
     "name": "Verbietet die versehentliche Verwendung des Typs \"leeres Objekt\"",
@@ -535,6 +625,12 @@
     "source": "1abdbbad56b3501b",
     "name": "Verbietet den Typ void außerhalb von generischen Typen und Rückgabetypen",
     "description": "Verbietet den Typ `void` außerhalb von generischen Typen und Rückgabetypen. Führt die Regel `@typescript-eslint/no-invalid-void-type` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:ts-no-magic-numbers": {
+    "source": "78f7f37d7061833d",
+    "name": "Verbietet magische Zahlen",
+    "description": "Verbietet magische Zahlen. Führt die Regel `@typescript-eslint/no-magic-numbers` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:ts-no-meaningless-void-operator": {
@@ -606,6 +702,12 @@
     "source": "5930f045ed883261",
     "name": "Verbietet Aufrufe von require()",
     "description": "Verbietet Aufrufe von `require()`. Führt die Regel `@typescript-eslint/no-require-imports` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
+  },
+  "eslint:ts-no-shadow": {
+    "source": "7476f93d99fd9035",
+    "name": "Verbietet Variablendeklarationen, die Variablen des äußeren Gültigkeitsbereichs verdecken",
+    "description": "Verbietet Variablendeklarationen, die Variablen des äußeren Gültigkeitsbereichs verdecken. Führt die Regel `@typescript-eslint/no-shadow` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
   "eslint:ts-no-this-alias": {
@@ -800,6 +902,13 @@
     "description": "Verlangt das Schlüsselwort `namespace` statt `module`, um eigene TypeScript-Module zu deklarieren. Führt die Regel `@typescript-eslint/prefer-namespace-keyword` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert."
   },
+  "eslint:ts-prefer-optional-chain": {
+    "source": "9e5db0abf8d499fd",
+    "name": "Verlangt knappe Optional-Chaining-Ausdrücke statt verketteter logischer Unds, verneinter logischer Oders oder leerer Objekte",
+    "description": "Verlangt knappe Optional-Chaining-Ausdrücke statt verketteter logischer Unds, verneinter logischer Oders oder leerer Objekte. Führt die Regel `@typescript-eslint/prefer-optional-chain` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
   "eslint:ts-prefer-promise-reject-errors": {
     "source": "fe66ebcc8be58143",
     "name": "Verlangt Error-Objekte als Grund für die Ablehnung eines Promise",
@@ -828,6 +937,13 @@
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },
+  "eslint:ts-require-array-sort-compare": {
+    "source": "4fee80f4103159c0",
+    "name": "Verlangt, dass Aufrufe von Array#sort und Array#toSorted immer eine compareFunction angeben",
+    "description": "Verlangt, dass Aufrufe von `Array#sort` und `Array#toSorted` immer eine `compareFunction` angeben. Führt die Regel `@typescript-eslint/require-array-sort-compare` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
   "eslint:ts-require-await": {
     "source": "1c8bb2e809f69aa7",
     "name": "Verbietet async-Funktionen, die keine Promises zurückgeben und keinen await-Ausdruck enthalten",
@@ -853,6 +969,13 @@
     "source": "70e0fdb63a0e96ef",
     "name": "Erzwingt den einheitlichen Umgang mit await bei zurückgegebenen Promises",
     "description": "Erzwingt den einheitlichen Umgang mit await bei zurückgegebenen Promises. Führt die Regel `@typescript-eslint/return-await` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
+  "eslint:ts-switch-exhaustiveness-check": {
+    "source": "f212081641a6ae79",
+    "name": "Verlangt, dass switch-case-Anweisungen vollständig sind",
+    "description": "Verlangt, dass switch-case-Anweisungen vollständig sind. Führt die Regel `@typescript-eslint/switch-exhaustiveness-check` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },

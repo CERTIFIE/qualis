@@ -1,7 +1,7 @@
 ---
 title: Konfiguration
 description: Die Datei qualis.config.json: Dateien, Plugins, Regeln, Berichte, neuer Code, Quality Gate und Ausgabe.
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis liest `qualis.config.json` (oder `.qualis.json`) aus dem Stammverzeichnis des Projekts. Jedes Feld ist optional; `qualis init` schreibt eine Ausgangsdatei. Die Datei wird gegen [config.schema.json](schemas/config.schema.json) validiert, und eine ungültige Datei beendet die Analyse mit Exit-Code 2.
 
@@ -87,6 +87,17 @@ Jeder Schlüssel in `rules` ist eine Regel-ID. Der Wert ist einer von diesen:
 ```
 
 Unbekannte Regel-IDs und Parameter erscheinen als Warnungen in den Diagnosen des Berichts. Regeln importierter Berichte (`external:<tool>:<rule>`, siehe [Externe Befunde](external-issues.html)) akzeptieren dieselben Einstellungen, außer `params`. Der [Regelkatalog](rules/index.html) führt jede Regel mit ihren Parametern auf.
+
+Einige Regeln sind standardmäßig ausgeschaltet, weil ihr Nutzen vom Projekt abhängt: mehrfach geschriebene Texte (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), Zahlen ohne Namen (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) und Ausgaben auf der Konsole (`eslint:no-console`, `csharp:console-output`). Sie werden mit `"on"` oder mit Parametern eingeschaltet:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 Einige Regeln der Regelpakete **ersetzen** eine gleichwertige Qualis-Regel: Zum Beispiel ersetzt `roslyn:ca5351` die Regel `csharp:no-weak-hash`, und `eslint:no-eval` ersetzt `typescript:no-eval`. Die ersetzte Regel läuft nicht, solange die ersetzende eingeschaltet ist und ihr Paket laufen konnte (ein Roslyn-Paket ohne .NET lässt die C#-Regeln bestehen). Wenn du die ersetzte Regel in `rules` einträgst, bleiben beide. Die Diagnosen des Berichts nennen jede Ersetzung.
 

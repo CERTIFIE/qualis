@@ -216,5 +216,445 @@
     "description": "`null` リテラルとの比較を除き、`==` と `!=` を報告します。",
     "rationale": "緩い等価は、型の異なるオペランドを変換してから比較し、その規則は間違えやすいものです（`\"\" == 0` は真になります）。MDN は、ほぼすべての場合に厳密等価を使うことを推奨しています。",
     "exceptions": "`x == null` と `x != null` は、null と undefined の両方を判定する慣用的な書き方として認めます。"
+  },
+  "typescript:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "サーバーが呼び出すアドレスをクライアントに選ばせない",
+    "description": "アドレスがリクエストから来る HTTP 呼び出しを報告します。",
+    "rationale": "サーバーは、内部サービス、クラウドのメタデータ、マシン自身など、クライアントが届かないものに届きます。アドレスが自由だと、攻撃者はサーバーを通してそれらを読み取ります（CWE-918）。固定のリストにあるアドレスだけを受け付けてください。",
+    "exceptions": "サイトが固定のアドレスや、関数がリストと照合するアドレスは無視します。"
+  },
+  "typescript:no-path-traversal": {
+    "source": "e8024f23a1da94a9",
+    "name": "サーバーが開くファイルをクライアントに選ばせない",
+    "description": "リクエストから来るパスで開く、書き込む、またはクライアントに送るファイルを報告します。",
+    "rationale": "`../../etc/passwd` のようなパスは結合先のフォルダーの外に出るため、攻撃者はプロセスが届くどのファイルも読み書きできます（CWE-22）。`path.basename()` を使うか、解決したパスがフォルダーで始まることを確認してください。",
+    "exceptions": "`startsWith` などで関数が確認しているパスは無視します。"
+  },
+  "typescript:no-request-code": {
+    "source": "1c3b27ffd0be3ba0",
+    "name": "クライアントが送るものをコードとして実行しない",
+    "description": "リクエストから来るものに使われる `vm` モジュール、`import()`、`require()` を報告します。",
+    "rationale": "リクエストを送る人が、サーバーでコードを実行できます。`vm` モジュールは保護になりません。Node.js のドキュメントは、信頼できないコードに使わないよう述べています（CWE-94）。"
+  },
+  "typescript:no-nosql-injection": {
+    "source": "db1a563562b3d8fd",
+    "name": "リクエストのオブジェクトを NoSQL クエリで使わない",
+    "description": "クエリ文字列や本文の値を変換せずに含む MongoDB と Mongoose のフィルターを報告します。",
+    "rationale": "クライアントは文字列の代わりにオブジェクトを送れます。`?password[$ne]=x` ではフィルターが「x 以外の任意のパスワード」を意味し、確認を通過します（CWE-943）。`String()` で値を変換するか、本文をスキーマで検証してください。"
+  },
+  "typescript:no-open-redirect": {
+    "source": "0083dea179b14dcd",
+    "name": "リダイレクト先をクライアントに選ばせない",
+    "description": "リクエストやページのアドレスから来るアドレスへのリダイレクトを報告します。",
+    "rationale": "あなたのサイトへのリンクが、サイトを装ってパスワードを尋ねるページにつながるおそれがあります（CWE-601）。サイト内のパスか、固定のリストにあるアドレスだけを受け付けてください。",
+    "exceptions": "サイトが固定のアドレスや、関数がリストと照合するアドレスは無視します。"
+  },
+  "typescript:no-prototype-pollution": {
+    "source": "c98f36e9090bfadd",
+    "name": "入れ子のオブジェクトのキーをクライアントに選ばせない",
+    "description": "キーがリクエストから来るときに、`object[a][b]` や Lodash の `set()` で書き込まれる値を報告します。",
+    "rationale": "キーが `__proto__` だと、値はすべてのオブジェクトが共有するプロトタイプに入り、プログラム全体の動作を変えるおそれがあります（CWE-1321）。`Map` を使うか、`__proto__`、`constructor`、`prototype` を拒否してください。"
+  },
+  "typescript:no-request-regex": {
+    "source": "1442fcd1f4fd41b4",
+    "name": "クライアントに正規表現を書かせない",
+    "description": "リクエストから来るもので作られた `RegExp` オブジェクトを報告します。",
+    "rationale": "わずかな文字の式でもプロセスを何時間も占有でき、スレッドが 1 つのサーバーはその間ほかの誰にも応答できません（CWE-1333）。先に文字列をエスケープするか、正規表現を使わずに検索してください。"
+  },
+  "typescript:no-unsafe-deserialization": {
+    "source": "0dee34f8ba9b8a9a",
+    "name": "外部のデータをコードとして復元しない",
+    "description": "`node-serialize`、`funcster`、`cryo`、`serialize-to-js`、`js-yaml` の完全なスキーマ、およびリクエストから来るものに対する `v8.deserialize()` を報告します。",
+    "rationale": "これらのライブラリは関数や任意のクラスのオブジェクトを復元するため、データを書く人がプロセスでコードを実行できます（CWE-502）。JSON に入るのはデータだけです。"
+  },
+  "typescript:no-reflected-xss": {
+    "source": "cbe05631a1f8b240",
+    "name": "クライアントが送るものを HTML としてページに書き込まない",
+    "description": "`res.send()` で送られる、または `res.write()` と `res.end()` で HTML に書き込まれるリクエストの文字列を報告します。",
+    "rationale": "Express は文字列を HTML として送るため、アドレスにスクリプトを含むリンクは、開いた人のブラウザーで被害者のセッションのままそのスクリプトを実行します（CWE-79）。値をエスケープするテンプレートを使うか、JSON で応答してください。"
+  },
+  "typescript:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "すべてのサイトに応答の読み取りを許す設定はレビューする",
+    "description": "すべてのオリジンを受け入れる CORS のヘッダーやオプションを報告します。",
+    "rationale": "どのサイトも、訪問者のブラウザーからこのサーバーの応答を読めるようになります。公開データなら問題ありませんが、サインインしたユーザーや内部ネットワークのデータでは漏えいになります（CWE-942）。"
+  },
+  "typescript:insecure-cookie": {
+    "source": "310c32f8d7bfbb9a",
+    "name": "セッション Cookie には HttpOnly と Secure を付ける",
+    "description": "`httpOnly` または `secure` が `false` の Cookie と、セッションやトークンを示す名前でこれらのオプションがない Cookie を報告します。",
+    "rationale": "`HttpOnly` がないと、ページのどのスクリプトも Cookie を読めます（CWE-1004）。`Secure` がないと、ブラウザーは平文でも送信します（CWE-614）。Cookie を持つ人がセッションを持ちます。"
+  },
+  "typescript:exposed-error": {
+    "source": "3fef185526b67d8e",
+    "name": "エラーの詳細をクライアントに送らない",
+    "description": "スタックやエラーオブジェクト全体を含む応答と、条件なしで使われる `errorhandler` ミドルウェアを報告します。",
+    "rationale": "スタックには、攻撃の準備に役立つパス、バージョン、クエリが含まれます（CWE-209）。詳細はログに書き、一般的なメッセージを送ってください。"
+  },
+  "typescript:unrestricted-upload": {
+    "source": "6b53e0e2474eaf9d",
+    "name": "アップロードされたファイルには上限を設け、公開フォルダーの外に置く",
+    "description": "上限のない `multer` と `express-fileupload`、および誰にでも配信されるフォルダーにファイルを保存する `multer` を報告します。",
+    "rationale": "上限がないと、わずかなリクエストでディスクやメモリーが埋まります（CWE-770）。公開フォルダーに保存されたファイルはスクリプトを含むページかもしれず、サイトはそれを自分のものとして配信します（CWE-434）。"
+  },
+  "typescript:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "パスワードやトークンをログに書かない",
+    "description": "ロガーに渡される、パスワード、キー、トークンを示す名前の変数を報告します。",
+    "rationale": "ログはコピーされ、長く保管され、多くの人やサービスに読まれます。そこに書かれた秘密は、もう秘密ではありません（CWE-532）。"
+  },
+  "typescript:log-injection": {
+    "source": "52d13f2bae878287",
+    "name": "リクエストの文字列はログに書く前に無害化する",
+    "description": "リクエストの一部から作られ、ログに書かれる文字列を報告します。",
+    "rationale": "改行を含む値は本物に見える行を追加し、攻撃を隠したり、ログを読む人を惑わせたりできます（CWE-117）。改行を取り除くか、値をオブジェクトのフィールドとしてロガーに渡してください。"
+  },
+  "typescript:unverified-jwt": {
+    "source": "a63ba57e69e82d2e",
+    "name": "JWT の署名と有効期限を確認する",
+    "description": "`jsonwebtoken` の `decode()` と、アルゴリズムが `none`、キーなし、または `ignoreExpiration` 付きの `verify()` を報告します。",
+    "rationale": "トークンは誰でも書けます。自分が発行し、変更されていないことを示すのは署名だけで、有効期限は盗まれたトークンの被害を抑えます（CWE-347）。"
+  },
+  "typescript:predictable-secret": {
+    "source": "0bdccd602a2f1302",
+    "name": "トークンやコードは安全な乱数生成器で作る",
+    "description": "トークン、パスワード、確認コード、ソルトを示す名前の変数、プロパティ、関数に使われる `Math.random()` を報告します。",
+    "rationale": "`Math.random()` は速さのためのもので、秘密のためのものではありません。いくつかの値から次の値を計算できます（CWE-338）。`crypto.randomUUID()` または `crypto.getRandomValues()` を使ってください。"
+  },
+  "typescript:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "パスワードは遅いハッシュで保護する",
+    "description": "SHA-256 のような汎用ハッシュ、反復が 100000 回未満の PBKDF2、コストが 10 未満の bcrypt に渡されるパスワードを報告します。",
+    "rationale": "グラフィックカードは SHA-256 のハッシュを毎秒数十億回試せるため、盗まれたパスワードの表はすぐに読まれます（CWE-916）。scrypt、Argon2、bcrypt は意図的に遅く作られています。"
+  },
+  "typescript:timing-unsafe-comparison": {
+    "source": "6fd7c4118022e070",
+    "name": "秘密は一定時間で比較する",
+    "description": "一方の名前が署名、キー、トークンを示す 2 つの値の `===` と `!==` を報告します。",
+    "rationale": "比較は最初に異なる文字で止まるため、かかった時間から正しい文字数が分かり、秘密を 1 文字ずつ推測できます（CWE-208）。`crypto.timingSafeEqual()` を使ってください。"
+  },
+  "typescript:stored-token": {
+    "source": "e78b3a0dd5811448",
+    "name": "トークンをブラウザーのストレージに保存しない",
+    "description": "`localStorage` や `sessionStorage` に保存されるトークンとパスワードを報告します。",
+    "rationale": "ページのどのスクリプトもこのストレージを読めるため、攻撃者が注入したスクリプト 1 つでセッションを奪えます（CWE-922）。`HttpOnly` 付きの Cookie はスクリプトから読めません。"
+  },
+  "typescript:no-old-tls": {
+    "source": "11519781a5b40cc7",
+    "name": "古いバージョンの TLS を使わない",
+    "description": "SSL、TLS 1.0、TLS 1.1 を受け入れる `minVersion`、`maxVersion`、`secureProtocol` を報告します。",
+    "rationale": "RFC 8996 は、弱いアルゴリズムに頼る TLS 1.0 と 1.1 を禁止しています。ネットワーク上にいる人がデータを読んだり変えたりできます（CWE-327）。TLS 1.2 または 1.3 を使ってください。"
+  },
+  "typescript:fixed-iv": {
+    "source": "a677b19851569bd7",
+    "name": "初期化ベクトルは毎回変える",
+    "description": "コードに書かれた初期化ベクトルを使う `createCipheriv()` を報告します。",
+    "rationale": "同じキーとベクトルでは同じデータが同じ結果になり、GCM では署名のキーを割り出せます（CWE-329）。メッセージごとに `randomBytes()` を使い、ベクトルを結果と一緒に保存してください。"
+  },
+  "typescript:short-rsa-key": {
+    "source": "7f5a7735013435c5",
+    "name": "RSA キーは 2048 ビット以上にする",
+    "description": "2048 未満の `modulusLength` で生成される RSA キーを報告します。",
+    "rationale": "計算で求められるため、NIST SP 800-131A はこれより短いキーをもう認めていません（CWE-326）。"
+  },
+  "typescript:no-clear-text": {
+    "source": "ac644c61dd0bbbdc",
+    "name": "データを HTTP の平文で送らない",
+    "description": "`http://` で始まり、ローカルではないアドレスの呼び出しを報告します。",
+    "rationale": "経路上の誰もが、パスワードを含む送受信の内容を読んだり変えたりできます（CWE-319）。`https://` を使ってください。",
+    "exceptions": "マシン自身、プライベートネットワーク、例示用に予約されたアドレスは無視します。"
+  },
+  "typescript:no-external-entities": {
+    "source": "61232fb10958b552",
+    "name": "XML は外部エンティティなしで読み込む",
+    "description": "オプション `noent: true` で使われる `libxmljs` とその派生パッケージを報告します。",
+    "rationale": "このオプションは文書のエンティティを置き換えます。エンティティはサーバーのファイルや内部のアドレスを指せるため、XML を書く人がそれを読み取れます（CWE-611）。"
+  },
+  "typescript:slow-regex": {
+    "source": "0a2393c535fb3406",
+    "name": "正規表現に指数時間をかけさせない",
+    "description": "`(a+)+$` のように、繰り返しの中に繰り返しがあり、同じ文字列を何通りにも分けられる正規表現を報告します。",
+    "rationale": "一致しないときはすべての分け方が試され、1 文字増えるごとに時間が倍になります。数十文字でプロセスが止まります（CWE-1333）。分け方が 1 通りになるように式を書いてください。"
+  },
+  "typescript:unchecked-message": {
+    "source": "96cb4787a0b3b042",
+    "name": "ウィンドウ間のメッセージではオリジンを指定する",
+    "description": "`postMessage(data, \"*\")` と、`origin` を読まない `message` のハンドラーを報告します。",
+    "rationale": "`\"*\"` では、そのウィンドウを持つどのページもデータを受け取ります。`origin` を確認しないと、どのページが送ったメッセージにも従ってしまいます（CWE-346）。"
+  },
+  "typescript:incomplete-escape": {
+    "source": "5158b0305e8b6c28",
+    "name": "エスケープではすべての出現箇所を置き換える",
+    "description": "`\"<\"` や `\"'\"` のような文字列を使い、最初の 1 つだけを変える `replace()` を報告します。",
+    "rationale": "文字列を渡した `replace()` は最初の出現箇所で止まるため、値の 2 つ目の `<` は通り抜けます（CWE-116）。`replaceAll()` を使うか、できればライブラリのエスケープを使ってください。"
+  },
+  "typescript:loose-domain-check": {
+    "source": "4097dd85e0bf312b",
+    "name": "アドレスのサイトは全体を比較する",
+    "description": "サイト名に対して `includes()`、`startsWith()`、`endsWith()` で確認されるアドレスを報告します。",
+    "rationale": "`https://example.com.evil.io` や `https://evil.io/?example.com` もこの確認を通過します（CWE-20）。`new URL()` でアドレスを読み取り、`hostname` か `origin` を比較してください。"
+  },
+  "typescript:script-url": {
+    "source": "979ac26ee623c0a6",
+    "name": "アドレスにコードを入れない",
+    "description": "`javascript:` で始まる文字列を報告します。",
+    "rationale": "これは隠れた `eval()` であり、コンテンツセキュリティポリシーはページ全体でそれを許可しなければならなくなります（CWE-95）。ボタンとクリックのハンドラーを使ってください。"
+  },
+  "typescript:open-frame": {
+    "source": "f0b78cc503850146",
+    "name": "別サイトのフレームには sandbox 属性を付ける",
+    "description": "外部のアドレスを持ち、`sandbox` のない `<iframe>` 要素を報告します。",
+    "rationale": "`sandbox` がないと、中のページは訪問者を別のアドレスへ移動させ、ウィンドウを開き、ダウンロードを始められます（CWE-1021）。`sandbox` は、列挙したものだけを許可します。"
+  },
+  "typescript:open-electron-window": {
+    "source": "47fc0ca7b15b7b53",
+    "name": "Electron のウィンドウのページから Node.js に届かないようにする",
+    "description": "`nodeIntegration: true`、`contextIsolation: false`、`webSecurity: false` などを含む `webPreferences` を報告します。",
+    "rationale": "ページに注入されたスクリプト 1 つで、ユーザーのコンピューターのファイルを読み、プログラムを実行できます（CWE-1188）。既定値のままにし、ページに必要な関数だけをプリロードスクリプトで公開してください。"
+  },
+  "typescript:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "アーカイブのパスは書き込む前に確認する",
+    "description": "アーカイブの項目名を確認しない関数で、その名前を使って書き込まれるファイルを報告します。",
+    "rationale": "`../../.ssh/authorized_keys` という名前の項目はフォルダーの外に出て、マシンのファイルを置き換えます（CWE-22）。パスを解決し、フォルダーで始まることを確認してください。"
+  },
+  "typescript:world-writable": {
+    "source": "21d6b31d044e2794",
+    "name": "ファイルを誰でも書き込めるようにしない",
+    "description": "マシンのすべてのユーザーに書き込みを許す、`0o777` や `0o666` のような権限を報告します。",
+    "rationale": "マシンのどのアカウントやプログラムもファイルを変更でき、後でそれを読む、または実行するものにも影響します（CWE-732）。権限は所有者だけに与えてください: `0o600`、`0o700`。"
+  },
+  "typescript:identical-operands": {
+    "source": "585b278cd14cac9f",
+    "name": "演算子の両側を同じにしない",
+    "description": "両側に同じ式がある `&&`、`||`、`-`、`/` などの演算子を報告します。",
+    "rationale": "同じ値を 2 回書いても条件には何も加わらず、計算では結果が一定になります。たいていは、片側を変え忘れたコピー＆ペーストです。",
+    "exceptions": "呼び出しは 2 回目に別の値を返すことがあるため、無視します。"
+  },
+  "typescript:boundary-comparison": {
+    "source": "b15c2ba961523a58",
+    "name": "ゼロとの比較で場合を漏らさない",
+    "description": "最初の位置を見落とす `indexOf(x) > 0` と、結果が決して変わらない `length >= 0` や `length < 0` を報告します。",
+    "rationale": "位置は 0 から始まり、要素がないと -1 になるため、`> 0` は先頭での一致を無視します。長さは負にならないため、`>= 0` との比較は常に真です。"
+  },
+  "typescript:float-equality": {
+    "source": "0993efa79dbe9372",
+    "name": "計算した小数を等値で比較しない",
+    "description": "一方が計算の結果である小数どうしの等値比較を報告します。",
+    "rationale": "ほとんどの小数には正確な 2 進表現がないため、計算するとわずかに違う数になります: `0.1 + 0.2` は `0.3` ではありません。代わりに、差を小さな許容誤差と比べてください（CWE-1077）。"
+  },
+  "typescript:duplicate-branches": {
+    "source": "5143cdf73e8bd9c7",
+    "name": "分岐に同じコードを書かない",
+    "description": "すべての分岐が同じコードを実行する `if` や `switch` と、前の分岐を繰り返す 2 文以上の分岐を報告します。",
+    "rationale": "同じコードの分岐は、たいてい 2 つ目を変え忘れたコピー＆ペーストです。正しい場合は、条件をまとめればそれが伝わります。",
+    "exceptions": "1 文だけの分岐は、すべての分岐が同じでない限り無視します。"
+  },
+  "typescript:wrong-loop-counter": {
+    "source": "c1c174dca6047ba5",
+    "name": "for ループでは確認する変数を変える",
+    "description": "条件が比べる変数とは別の変数を更新する `for` を報告します。",
+    "rationale": "比べる変数を何も変えないと、ループは終わらないか、始まりません。内側のループが外側のカウンターを増やしてしまう、入れ子のループでよく起こります（CWE-835）。",
+    "exceptions": "本体が比べる変数を変えるループは無視します。"
+  },
+  "typescript:ignored-result": {
+    "source": "2559405c95614cd7",
+    "name": "何も変えないメソッドの結果は使う",
+    "description": "結果が使われない `text.trim()` や `list.concat(more)` のような呼び出しを報告します。これらのメソッドは新しい値を返し、オブジェクトはそのまま残します。",
+    "rationale": "結果を使わなければ呼び出しに効果はなく、コードは古い値のまま進みます（CWE-252）。"
+  },
+  "typescript:unread-collection": {
+    "source": "f1896dafbe25cddd",
+    "name": "要素を入れたコレクションは読み取る",
+    "description": "ファイル内で作られ、要素が入るのに一度も読まれない配列、マップ、セットを報告します。",
+    "rationale": "誰も読まないコレクションに要素を入れるのは、効果のない処理です。使うはずのコードがないか、間違えて別のコレクションを使っていることがよくあります（CWE-563）。"
+  },
+  "typescript:overwritten-parameter": {
+    "source": "9e6fde465677b99c",
+    "name": "引数は置き換える前に読む",
+    "description": "関数が渡された値を読む前に、新しい値が入る引数を報告します。",
+    "rationale": "呼び出し側が渡した値は失われるため、引数に効果がありません。代入が間違いか、その引数は不要です（CWE-563）。"
+  },
+  "typescript:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "実引数は仮引数の順に渡す",
+    "description": "2 つの実引数が、それぞれ相手の仮引数の名前を持つ呼び出しを報告します。",
+    "rationale": "型が同じだと、2 つの順序が違うことをほかに示すものがなく、関数は間違った値で動きます（CWE-683）。",
+    "exceptions": "1 文字の名前と、引数を比較したり入れ替えたりする関数は無視します。"
+  },
+  "typescript:unstopped-timer": {
+    "source": "fde79baacaeacbd9",
+    "name": "繰り返しタイマーは止める",
+    "description": "ファイル内に `clearInterval` で止められるものがないとき、関数内の `setInterval` を報告します。",
+    "rationale": "関数を呼ぶたびに別のタイマーが始まり、ページやプロセスが終わるまで動き続け、コールバックが使うものをすべてメモリーに残します（CWE-772）。",
+    "exceptions": "モジュールの最上位で一度だけ始めるもの、返されるもの、ほかのコードに渡されるものは無視します。"
+  },
+  "typescript:missing-list-key": {
+    "source": "1e641dedaea9a39d",
+    "name": "リストの要素にはキーを付ける",
+    "description": "`map()` で作られる、または配列に書かれた、`key` 属性のない要素を報告します。",
+    "rationale": "キーがないと、React は位置で要素を区別します。途中で 1 つ追加や削除をすると、ほかの要素は隣の状態を受け取ります。フィールドに入力した文字が別の行に移ります。"
+  },
+  "typescript:index-as-key": {
+    "source": "f801ad92b5ecc0f9",
+    "name": "位置を要素のキーにしない",
+    "description": "`key` がインデックスであるリストの要素を報告します。",
+    "rationale": "インデックスは、キーがなくても React がすでに使っているものです。順序が変わると、ある行の状態が別の行に移ります。決して変わらないリストでだけ問題ありません。"
+  },
+  "typescript:direct-state-change": {
+    "source": "1e7fadf70e3b90ba",
+    "name": "コンポーネントの状態を直接変更しない",
+    "description": "`useState()`、`useReducer()`、`this.state` の値に対する代入と、`push()` や `sort()` などのメソッドを報告します。",
+    "rationale": "React は変更に気付きません。ページは古い値を表示し続けるか、ほかの何かが更新したときに後から変わります。状態を設定する関数に新しいオブジェクトを渡してください。"
+  },
+  "typescript:nested-component": {
+    "source": "a2f3eea9655b57f9",
+    "name": "コンポーネントを別のコンポーネントの中で定義しない",
+    "description": "コンポーネントやフックの本体で宣言されたコンポーネントを報告します。",
+    "rationale": "レンダリングのたびに内側のコンポーネントは新しいものになるため、React は表示していたものを捨てます。フィールドはフォーカスと入力内容を失い、エフェクトが再び実行されます。"
+  },
+  "typescript:shown-zero": {
+    "source": "58085c8171a60ddc",
+    "name": "要素を表示するかどうかを数値で決めない",
+    "description": "`{list.length && <List />}` など、数値で表示や非表示が決まる要素を報告します。",
+    "rationale": "数値が 0 だと式も 0 になり、React はそれをページに書きます。何もない代わりに、ユーザーにはゼロが見えます。"
+  },
+  "typescript:new-context-value": {
+    "source": "e3dfd77aa87101f9",
+    "name": "コンテキストの値をレンダリングのたびに新しいオブジェクトにしない",
+    "description": "`value` がコンポーネント内で作られたオブジェクト、配列、関数であるコンテキストのプロバイダーを報告します。",
+    "rationale": "React は値を前の値と比べます。新しいオブジェクトは常に異なるため、コンテキストを使うすべてのコンポーネントが再レンダリングされます。`useMemo()` でオブジェクトを保持してください。"
+  },
+  "typescript:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "画像には代替テキストを付ける",
+    "description": "`alt` 属性のない画像と、名前のない画像ボタンを報告します。",
+    "rationale": "画像が見えない人には、ファイル名が読み上げられるか、何も聞こえません。`alt` は画像の内容を伝えます。飾りだけの画像なら、空の `alt` がスクリーンリーダーに読み飛ばすよう伝えます。"
+  },
+  "typescript:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "フォームのフィールドにはラベルを付ける",
+    "description": "`<label>` の中になく、ファイル内に `id` に対するラベルがなく、`aria-label`、`aria-labelledby`、`title` もない `input`、`select`、`textarea` を報告します。",
+    "rationale": "ラベルがないと、スクリーンリーダーは何を入力するかを伝えられず、文字をクリックしてもフィールドに移りません。プレースホルダーはラベルではありません。最初の 1 文字で消えます。"
+  },
+  "typescript:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "クリックできるものはキーボードでも使えるようにする",
+    "description": "クリックには反応し、キーボードには反応しない `div` や `span` などの要素を報告します。`<button>` を使ってください。",
+    "rationale": "キーボードやスクリーンリーダーを使う人は、その要素に届かないか、押せません。`<button>` なら、その両方がそのままでできます。"
+  },
+  "typescript:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "存在する ARIA のロールと属性だけを使う",
+    "description": "WAI-ARIA 標準が定義していない `aria-*` 属性と `role` の値を報告します。",
+    "rationale": "ブラウザーは知らないロールや属性（たいていは書き間違い）を無視し、スクリーンリーダーを使う人に情報が届きません。"
+  },
+  "typescript:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "リンクには行き先を持たせる",
+    "description": "アドレスが空、`#`、`javascript:` のリンクと、アドレスがなくクリックに反応するリンクを報告します。操作には `<button>` を使ってください。",
+    "rationale": "スクリーンリーダーはリンクと読み上げ、キーボード、中央ボタン、「新しいタブで開く」は存在しないページを約束します。"
+  },
+  "typescript:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "新しいタブで開いたページに、開いた側のページを操作させない",
+    "description": "`target=\"_blank\"` と `rel=\"opener\"` を持つリンクを報告します。",
+    "rationale": "`opener` があると、新しいページはあなたのページを、それを装うページに置き換えられます（CWE-1022）。ブラウザーはこうしたリンクを自動で保護します。逆を求めなければ十分です。"
+  },
+  "typescript:focused-test": {
+    "source": "2b0fd857c5aa3298",
+    "name": "テストでほかのテストを除外しない",
+    "description": "`it.only`、`describe.only`、`fit` などの書き方を報告します。",
+    "rationale": "そのテストだけが実行されます。ほかのテストは何の知らせもなく外れ、コードが壊れても結果は緑のままです。"
+  },
+  "typescript:skipped-test": {
+    "source": "d316771faa372c1e",
+    "name": "テストを無効のままにしない",
+    "description": "`it.skip`、`describe.skip`、`xit` などの書き方を報告します。",
+    "rationale": "無効にしたテストは何も守らず、すぐに忘れられます。直すか、テスト対象と一緒に削除してください。"
+  },
+  "typescript:test-without-check": {
+    "source": "92ac1b56cfb6c4e7",
+    "name": "テストでは何かを確認する",
+    "description": "`expect`、`assert`、またはそれらを呼ぶファイル内の関数を一度も呼ばないテストを報告します。",
+    "rationale": "そのようなテストは、コードが何をしても成功します。確認しないまま、緑の結果とカバレッジだけを出します。",
+    "exceptions": "コードが失敗しないことを名前が示すテスト（「does not throw」）と、別のファイルの補助関数を呼ぶテストは無視します。"
+  },
+  "typescript:unfinished-check": {
+    "source": "77f944e6cadbd28b",
+    "name": "アサーションは最後まで書く",
+    "description": "後に何も続かない `expect(value)` と、括弧のないマッチャーを報告します。",
+    "rationale": "何も比較しないため、値が間違っていてもテストは成功します。"
+  },
+  "typescript:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "2 つのテストに同じ名前を付けない",
+    "description": "同じグループの別のテストと同じ名前のテストを報告します。",
+    "rationale": "片方が失敗しても、レポートではどちらか分かりません。2 つ目は書きかけのコピーで、同じことを確認していることがよくあります。"
+  },
+  "typescript:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "関数は短く保つ",
+    "description": "コメントを除くコードが `max` 行（既定値 100）を超える関数とメソッドを報告します。",
+    "rationale": "長い関数は複数のことをしており、一度に読むのも、テストするのも、変えるのも難しくなります。名前の付いた部分に分ければ、それぞれの目的が分かります。",
+    "params": {
+      "max": "許容するコード行数の上限。"
+    }
+  },
+  "typescript:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "ブロックを深く入れ子にしすぎない",
+    "description": "`max` 個（既定値 4）を超える制御構造が入れ子になった関数とメソッドを報告します。",
+    "rationale": "最も内側の行を理解するには、その周りの条件をすべて覚えておく必要があります。早めの return や、内側の部分を関数にすることで階層が減ります。",
+    "params": {
+      "max": "許容する階層数の上限。"
+    }
+  },
+  "typescript:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "2 つの関数に同じ本体を書かない",
+    "description": "同じクラスまたはファイルの別のものと、引数もコードも同じ関数やメソッドを報告します。",
+    "rationale": "片方で直したことが、もう片方では忘れられます。あるいは、変えるために 2 つ目をコピーし、変えないままになっています。",
+    "exceptions": "5 行未満の関数は無視します。"
+  },
+  "typescript:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "1 つにできる入れ子の if はまとめる",
+    "description": "`else` のない別の `if` だけを含む、`else` のない `if` を報告します。",
+    "rationale": "両方の条件を持つ 1 つの `if` なら、階層を 1 つ減らして同じことを書けます。",
+    "exceptions": "2 つの条件の間にコメントがある `if` は無視します。"
+  },
+  "typescript:boolean-branches": {
+    "source": "c01c91c895fc495d",
+    "name": "条件はそのまま使う",
+    "description": "条件を `true` と `false` に置き換えるだけの `if` や `?:` を報告します。",
+    "rationale": "条件はすでに真か偽です。条件またはその否定を返せば、1 行で同じことを書けます。",
+    "exceptions": "続けて値を返す複数の `if` の最後のものは無視します。"
+  },
+  "typescript:repeated-text": {
+    "source": "f5689e2518dd0900",
+    "name": "何度も使う文字列には名前を付ける",
+    "description": "ファイル内に `max` 回（既定値 3）を超えて書かれた、`length` 文字（既定値 10）以上の文字列を報告します。",
+    "rationale": "文字列が変わるとすべてのコピーを探す必要があり、忘れたものは何の知らせもなく失敗します。定数なら書くのは 1 回だけです。",
+    "exceptions": "モジュール名、型、`\"use strict\"` のような文、JSX の属性は無視します。",
+    "params": {
+      "max": "許容するコピー数の上限。",
+      "length": "数える文字列の最短の長さ。"
+    }
+  },
+  "typescript:import-cycle": {
+    "source": "606f4686c1d23585",
+    "name": "ファイルどうしで循環してインポートしない",
+    "description": "別のファイルをインポートし、そのファイルから直接または間接にインポートされるファイルを報告します。ファイルのグループごとに 1 回だけ報告します。",
+    "rationale": "どれが先に実行されるかはインポートする側次第で、読んだときに値がまだないことがあります。また、どのファイルも、ほかのファイルなしでは理解、テスト、移動ができません。共有するものは別のファイルに置きます。",
+    "exceptions": "実行中のプログラムに含まれない型のインポートは無視します。"
+  },
+  "typescript:undeclared-package": {
+    "source": "1a7e9b33ca441199",
+    "name": "インポートするパッケージは package.json に書く",
+    "description": "プロジェクトの `package.json` にも、上位フォルダーのものにも書かれていないパッケージのインポートを報告します。",
+    "rationale": "そのパッケージは、別のパッケージが持ち込んでいるから存在するだけです。それが更新または削除されるとプログラムは動かなくなり、使われるバージョンを誰も確認しません。",
+    "exceptions": "Node.js のモジュール、`tsconfig.json` のパス、`package.json` のないプロジェクトは無視します。"
   }
 }

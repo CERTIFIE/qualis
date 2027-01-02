@@ -20,6 +20,26 @@ tags and commits are not in this one.
   decimals. Ruby: unused results, unread collections, swapped arguments and
   `retry` without a limit. Nine rules of ESLint and typescript-eslint outside
   their recommended sets are on by default too.
+- Security rules for the code of a server and of a page: what the client chooses
+  and the server then opens, calls, runs or sends back; cookies, tokens,
+  passwords and their comparison; uploads, CORS, errors and logs; old encryption
+  and plain HTTP; frames, messages between windows and links that hold code.
+  They are in TypeScript and JavaScript, C# (ASP.NET Core) and Ruby (Rails).
+- Accessibility, in JSX, in the markup of Razor pages (`.cshtml`, `.razor`) and
+  in ERB templates: images without text, fields without a label, clicks without
+  the keyboard, ARIA roles that do not exist, links without a target.
+- React: lists without keys or with the position as key, state changed in place,
+  components defined in other components, and the two rules of
+  `eslint-plugin-react-hooks`.
+- Rules for tests, also in C# (xUnit, NUnit, MSTest) and Ruby (RSpec, Minitest):
+  tests that exclude the others, stay disabled, check nothing, leave an
+  assertion unfinished or have the name of another one.
+- Maintainability rules in the three languages: long functions, deep nesting,
+  copied functions, conditions that can be joined or returned, unused private
+  methods and parameters (C#), import cycles and undeclared packages
+  (TypeScript), global and class variables (Ruby). Six more rules of ESLint and
+  typescript-eslint are on by default. Repeated texts, numbers without a name and
+  output on the console are off by default: `rules` turns them on.
 - The gems of `Gemfile.lock` and `gems.locked` are checked for known
   vulnerabilities, as the npm and NuGet packages are. A `Gemfile` without a
   lockfile is a warning, and gems from a source other than rubygems.org are
@@ -44,9 +64,9 @@ tags and commits are not in this one.
 - The Read theme can be light, dark or like the system, as Hero.
 - Ruby and Ruby on Rails: `@qualis/plugin-ruby`, installed and enabled by
   default, analyses Ruby files and ERB templates, without Ruby installed. It has
-  the size, complexity and duplication measures of the other languages, 18 rules
-  for Ruby and 13 for Ruby on Rails, which run where the project uses Rails (the
-  option `rails` decides otherwise). Installed gems (`vendor/bundle`) and
+  the size, complexity and duplication measures of the other languages, and 78
+  rules; those for Ruby on Rails run where the project uses it (the option
+  `rails` decides otherwise). Installed gems (`vendor/bundle`) and
   `db/schema.rb` are not analysed, specs count as test code, and the
   configuration, the migrations and the Rake tasks are not expected in the
   coverage reports.

@@ -1,7 +1,7 @@
 ---
 title: Configurazione
 description: Il file qualis.config.json: file, plugin, regole, report, codice nuovo, quality gate e output.
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis legge `qualis.config.json` (o `.qualis.json`) dalla radice del progetto. Ogni campo è facoltativo; `qualis init` scrive un file di partenza. Il file è validato con [config.schema.json](schemas/config.schema.json), e un file non valido ferma l'analisi con codice di uscita 2.
 
@@ -87,6 +87,17 @@ Ogni chiave di `rules` è l'id di una regola. Il valore è uno di questi:
 ```
 
 Gli id di regola e i parametri sconosciuti sono riportati come avvisi nella diagnostica del report. Le regole dei report importati (`external:<tool>:<rule>`, vedi [Segnalazioni esterne](external-issues.html)) accettano le stesse impostazioni, tranne `params`. Il [catalogo delle regole](rules/index.html) elenca ogni regola con i suoi parametri.
+
+Alcune regole sono disattivate in modo predefinito, perché la loro utilità dipende dal progetto: i testi scritti molte volte (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), i numeri senza nome (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) e l'output sulla console (`eslint:no-console`, `csharp:console-output`). Si attivano con `"on"`, o con i parametri:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 Alcune regole dei pacchetti di regole **sostituiscono** una regola equivalente di Qualis: per esempio `roslyn:ca5351` sostituisce `csharp:no-weak-hash`, e `eslint:no-eval` sostituisce `typescript:no-eval`. La regola sostituita non viene eseguita finché quella che la sostituisce è attiva e il suo pacchetto si è potuto eseguire (un pacchetto Roslyn senza .NET lascia al loro posto le regole C#). Scrivere la regola sostituita in `rules` le mantiene entrambe. La diagnostica del report elenca ogni sostituzione.
 

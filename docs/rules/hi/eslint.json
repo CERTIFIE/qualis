@@ -1,4 +1,16 @@
 {
+  "eslint:array-callback-return": {
+    "source": "28c77965efaf6f1b",
+    "name": "ऐरे मेथड के कॉलबैक में return स्टेटमेंट ज़रूरी करता है",
+    "description": "ऐरे मेथड के कॉलबैक में `return` स्टेटमेंट ज़रूरी करता है। ESLint का `array-callback-return` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:consistent-return": {
+    "source": "d631267e6468537f",
+    "name": "return स्टेटमेंट का हमेशा या कभी मान न देना ज़रूरी करता है",
+    "description": "`return` स्टेटमेंट का हमेशा या कभी मान न देना ज़रूरी करता है। ESLint का `consistent-return` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:constructor-super": {
     "source": "6d587e3cdcb05243",
     "name": "कंस्ट्रक्टर में super() की कॉल ज़रूरी करता है",
@@ -46,6 +58,12 @@
     "name": "कंडीशनल एक्सप्रेशन में असाइनमेंट ऑपरेटर पर रोक लगाता है",
     "description": "कंडीशनल एक्सप्रेशन में असाइनमेंट ऑपरेटर पर रोक लगाता है। ESLint का `no-cond-assign` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है। MITRE इसके पीछे की कमज़ोरी को CWE-481 के रूप में वर्गीकृत करता है। चालू होने पर यह नियम `typescript:no-cond-assign` की जगह लेता है, जो यही समस्या पकड़ता है।"
+  },
+  "eslint:no-console": {
+    "source": "91d58549f84ab914",
+    "name": "console का उपयोग मना करता है",
+    "description": "`console` का उपयोग मना करता है। ESLint का `no-console` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:no-const-assign": {
     "source": "14f16f50304fd658",
@@ -125,6 +143,12 @@
     "description": "रेगुलर एक्सप्रेशन में ख़ाली कैरेक्टर क्लास पर रोक लगाता है। ESLint का `no-empty-character-class` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:no-empty-function": {
+    "source": "6d745b2dab1ce468",
+    "name": "ख़ाली फ़ंक्शन मना करता है",
+    "description": "ख़ाली फ़ंक्शन मना करता है। ESLint का `no-empty-function` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:no-empty-pattern": {
     "source": "ff489ec7580d6530",
     "name": "ख़ाली डीस्ट्रक्चरिंग पैटर्न पर रोक लगाता है",
@@ -147,6 +171,12 @@
     "source": "ad7a698a9884d00c",
     "name": "catch क्लॉज़ में एक्सेप्शन को दोबारा असाइन करने पर रोक लगाता है",
     "description": "`catch` क्लॉज़ में एक्सेप्शन को दोबारा असाइन करने पर रोक लगाता है। ESLint का `no-ex-assign` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:no-extend-native": {
+    "source": "caff7fe0af2d26bc",
+    "name": "नेटिव टाइप को बढ़ाना मना करता है",
+    "description": "नेटिव टाइप को बढ़ाना मना करता है। ESLint का `no-extend-native` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:no-extra-boolean-cast": {
@@ -203,10 +233,22 @@
     "description": "सटीकता खोने वाले संख्या लिटरल पर रोक लगाता है। ESLint का `no-loss-of-precision` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:no-magic-numbers": {
+    "source": "9fb7dcc23492ec8a",
+    "name": "मैजिक नंबर मना करता है",
+    "description": "मैजिक नंबर मना करता है। ESLint का `no-magic-numbers` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:no-misleading-character-class": {
     "source": "7b75a3103221a654",
     "name": "कैरेक्टर क्लास में कई कोड पॉइंट से बने वर्णों पर रोक लगाता है",
     "description": "कैरेक्टर क्लास में कई कोड पॉइंट से बने वर्णों पर रोक लगाता है। ESLint का `no-misleading-character-class` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:no-nested-ternary": {
+    "source": "eb0dfc71fd88811a",
+    "name": "नेस्टेड टर्नरी एक्सप्रेशन मना करता है",
+    "description": "नेस्टेड टर्नरी एक्सप्रेशन मना करता है। ESLint का `no-nested-ternary` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:no-new-func": {
@@ -239,6 +281,12 @@
     "description": "ऑक्टल लिटरल पर रोक लगाता है। ESLint का `no-octal` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:no-promise-executor-return": {
+    "source": "d80c107c1930b83d",
+    "name": "Promise के executor फ़ंक्शन से मान लौटाना मना करता है",
+    "description": "Promise के executor फ़ंक्शन से मान लौटाना मना करता है। ESLint का `no-promise-executor-return` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:no-prototype-builtins": {
     "source": "b47efa6247746572",
     "name": "Object.prototype की कुछ मेथड को सीधे ऑब्जेक्ट पर कॉल करने पर रोक लगाता है",
@@ -269,6 +317,12 @@
     "description": "setter से मान लौटाने पर रोक लगाता है। ESLint का `no-setter-return` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:no-shadow": {
+    "source": "1774c12ce8bed2fd",
+    "name": "बाहरी स्कोप के वेरिएबल को ढकने वाली वेरिएबल घोषणा मना करता है",
+    "description": "बाहरी स्कोप के वेरिएबल को ढकने वाली वेरिएबल घोषणा मना करता है। ESLint का `no-shadow` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:no-shadow-restricted-names": {
     "source": "9a7e7bed06819133",
     "name": "आइडेंटिफ़ायर से प्रतिबंधित नाम छिपाने पर रोक लगाता है",
@@ -279,6 +333,12 @@
     "source": "807f9967d3603554",
     "name": "बीच में ख़ाली जगह वाले ऐरे पर रोक लगाता है",
     "description": "बीच में ख़ाली जगह वाले ऐरे पर रोक लगाता है। ESLint का `no-sparse-arrays` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:no-template-curly-in-string": {
+    "source": "739d7e88eeb4395c",
+    "name": "सामान्य स्ट्रिंग में टेम्पलेट लिटरल के प्लेसहोल्डर का सिंटैक्स मना करता है",
+    "description": "सामान्य स्ट्रिंग में टेम्पलेट लिटरल के प्लेसहोल्डर का सिंटैक्स मना करता है। ESLint का `no-template-curly-in-string` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:no-this-before-super": {
@@ -310,6 +370,12 @@
     "name": "return, throw, continue और break स्टेटमेंट के बाद ऐसे कोड पर रोक लगाता है जो चल ही नहीं सकता",
     "description": "`return`, `throw`, `continue` और `break` स्टेटमेंट के बाद ऐसे कोड पर रोक लगाता है जो चल ही नहीं सकता। ESLint का `no-unreachable` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है। MITRE इसके पीछे की कमज़ोरी को CWE-561 के रूप में वर्गीकृत करता है। यह `typescript:no-unreachable` से मेल खाता है, इसलिए डिफ़ॉल्ट रूप से बंद है; यदि आपको ESLint वाला रूप पसंद है तो उस नियम की जगह इसे चालू करें।"
+  },
+  "eslint:no-unreachable-loop": {
+    "source": "89db33a5c245688f",
+    "name": "ऐसे लूप मना करता है जिनका मुख्य भाग केवल एक बार चल सकता है",
+    "description": "ऐसे लूप मना करता है जिनका मुख्य भाग केवल एक बार चल सकता है। ESLint का `no-unreachable-loop` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:no-unsafe-finally": {
     "source": "da5d67bef593ae83",
@@ -407,6 +473,24 @@
     "description": "अपनी गड़बड़ी दोबारा फेंकते समय मूल पकड़ी गई गड़बड़ी खोने पर रोक लगाता है। ESLint का `preserve-caught-error` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:react-hooks-exhaustive-deps": {
+    "source": "03407ce309df040d",
+    "name": "useEffect और ऐसे ही हुक की डिपेंडेंसी सूची जाँचता है",
+    "description": "useEffect और ऐसे ही हुक की डिपेंडेंसी सूची जाँचता है। eslint-plugin-react-hooks का `react-hooks/exhaustive-deps` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम eslint-plugin-react-hooks प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:react-hooks-rules-of-hooks": {
+    "source": "76ca28d6f3c2ccf2",
+    "name": "हुक के नियम लागू करता है",
+    "description": "हुक के नियम लागू करता है। eslint-plugin-react-hooks का `react-hooks/rules-of-hooks` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम eslint-plugin-react-hooks प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:require-atomic-updates": {
+    "source": "c612a9a616c9897c",
+    "name": "await या yield के उपयोग से रेस कंडीशन पैदा कर सकने वाले असाइनमेंट मना करता है",
+    "description": "`await` या `yield` के उपयोग से रेस कंडीशन पैदा कर सकने वाले असाइनमेंट मना करता है। ESLint का `require-atomic-updates` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम ESLint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:require-yield": {
     "source": "94e66c8f53404f17",
     "name": "जनरेटर फ़ंक्शन में yield होना ज़रूरी करता है",
@@ -479,6 +563,12 @@
     "description": "गणना की गई कुंजी वाले एक्सप्रेशन पर `delete` ऑपरेटर के उपयोग पर रोक लगाता है। typescript-eslint का `@typescript-eslint/no-dynamic-delete` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:ts-no-empty-function": {
+    "source": "da421a537f254581",
+    "name": "ख़ाली फ़ंक्शन मना करता है",
+    "description": "ख़ाली फ़ंक्शन मना करता है। typescript-eslint का `@typescript-eslint/no-empty-function` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
   "eslint:ts-no-empty-object-type": {
     "source": "fe2caec25ba756e3",
     "name": "\"ख़ाली ऑब्जेक्ट\" टाइप के अनजाने उपयोग पर रोक लगाता है",
@@ -535,6 +625,12 @@
     "source": "1abdbbad56b3501b",
     "name": "जेनेरिक या रिटर्न टाइप के बाहर void टाइप पर रोक लगाता है",
     "description": "जेनेरिक या रिटर्न टाइप के बाहर `void` टाइप पर रोक लगाता है। typescript-eslint का `@typescript-eslint/no-invalid-void-type` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:ts-no-magic-numbers": {
+    "source": "78f7f37d7061833d",
+    "name": "मैजिक नंबर मना करता है",
+    "description": "मैजिक नंबर मना करता है। typescript-eslint का `@typescript-eslint/no-magic-numbers` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:ts-no-meaningless-void-operator": {
@@ -606,6 +702,12 @@
     "source": "5930f045ed883261",
     "name": "require() की कॉल पर रोक लगाता है",
     "description": "`require()` की कॉल पर रोक लगाता है। typescript-eslint का `@typescript-eslint/no-require-imports` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
+  },
+  "eslint:ts-no-shadow": {
+    "source": "7476f93d99fd9035",
+    "name": "बाहरी स्कोप के वेरिएबल को ढकने वाली वेरिएबल घोषणा मना करता है",
+    "description": "बाहरी स्कोप के वेरिएबल को ढकने वाली वेरिएबल घोषणा मना करता है। typescript-eslint का `@typescript-eslint/no-shadow` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
   "eslint:ts-no-this-alias": {
@@ -800,6 +902,13 @@
     "description": "अपने TypeScript मॉड्यूल घोषित करने के लिए `module` की जगह `namespace` कीवर्ड ज़रूरी करता है। typescript-eslint का `@typescript-eslint/prefer-namespace-keyword` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।"
   },
+  "eslint:ts-prefer-optional-chain": {
+    "source": "9e5db0abf8d499fd",
+    "name": "लॉजिकल AND की कड़ी, निषेध वाले लॉजिकल OR या ख़ाली ऑब्जेक्ट की जगह संक्षिप्त ऑप्शनल चेन ज़रूरी करता है",
+    "description": "लॉजिकल AND की कड़ी, निषेध वाले लॉजिकल OR या ख़ाली ऑब्जेक्ट की जगह संक्षिप्त ऑप्शनल चेन ज़रूरी करता है। typescript-eslint का `@typescript-eslint/prefer-optional-chain` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
   "eslint:ts-prefer-promise-reject-errors": {
     "source": "fe66ebcc8be58143",
     "name": "Promise के अस्वीकार होने के कारण के रूप में Error ऑब्जेक्ट ज़रूरी करता है",
@@ -828,6 +937,13 @@
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },
+  "eslint:ts-require-array-sort-compare": {
+    "source": "4fee80f4103159c0",
+    "name": "Array#sort और Array#toSorted की कॉल में हमेशा compareFunction देना ज़रूरी करता है",
+    "description": "`Array#sort` और `Array#toSorted` की कॉल में हमेशा `compareFunction` देना ज़रूरी करता है। typescript-eslint का `@typescript-eslint/require-array-sort-compare` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
   "eslint:ts-require-await": {
     "source": "1c8bb2e809f69aa7",
     "name": "उन async फ़ंक्शन पर रोक लगाता है जो Promise नहीं लौटाते और जिनमें कोई await एक्सप्रेशन नहीं है",
@@ -853,6 +969,13 @@
     "source": "70e0fdb63a0e96ef",
     "name": "लौटाए गए Promise पर await का एक जैसा उपयोग ज़रूरी करता है",
     "description": "लौटाए गए Promise पर await का एक जैसा उपयोग ज़रूरी करता है। typescript-eslint का `@typescript-eslint/return-await` नियम बिना बदलाव के चलाता है।",
+    "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
+    "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
+  },
+  "eslint:ts-switch-exhaustiveness-check": {
+    "source": "f212081641a6ae79",
+    "name": "switch-case स्टेटमेंट में सभी स्थितियाँ होना ज़रूरी करता है",
+    "description": "switch-case स्टेटमेंट में सभी स्थितियाँ होना ज़रूरी करता है। typescript-eslint का `@typescript-eslint/switch-exhaustiveness-check` नियम बिना बदलाव के चलाता है।",
     "rationale": "यह नियम typescript-eslint प्रोजेक्ट परिभाषित करता और सँभालता है; लिंक किए गए पेज पर वह पकड़ी जाने वाली समस्या, विकल्प और उदाहरण बताता है।",
     "exceptions": "टाइप की जानकारी चाहिए: यह तभी चलता है जब प्रोजेक्ट में tsconfig.json हो (या `typeChecked` चालू हो) और फ़ाइल किसी TypeScript प्रोजेक्ट की हो।"
   },

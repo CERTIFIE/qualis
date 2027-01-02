@@ -1,7 +1,7 @@
 ---
 title: プラグインを追加する
 description: qualis コマンドに同梱されているプラグインとそのオプション、ほかのプラグインのインストールと有効化の方法。
-source: 38d2578c91356ba1
+source: 3fa01ea7ce503393
 ---
 プラグインは、Qualis に言語を追加したり、言語にルールを追加したりします。CLI には 6 つが同梱され、インストール済みで既定で有効です。コードが TypeScript、JavaScript、C#、Ruby であれば、何もする必要はありません。
 
@@ -10,9 +10,9 @@ source: 38d2578c91356ba1
 | プラグイン | 種別 | 解析対象 |
 |---|---|---|
 | `@qualis/plugin-typescript` | 言語 | TypeScript と JavaScript（`.ts .tsx .mts .cts .js .jsx .mjs .cjs`）、型情報あり |
-| `@qualis/plugin-csharp` | 言語 | C#（`.cs`）、tree-sitter を使用：.NET は不要 |
+| `@qualis/plugin-csharp` | 言語 | C#（`.cs`）と Razor ページのマークアップ（`.cshtml .razor`）、tree-sitter を使用：.NET は不要 |
 | `@qualis/plugin-ruby` | 言語 | Ruby（`.rb .rake .gemspec .ru`）と ERB テンプレート（`.erb`）、tree-sitter を使用：Ruby は不要。Ruby on Rails のルールは、プロジェクトが Rails を使う場所で実行されます |
-| `@qualis/plugin-eslint` | ルールパック | TypeScript と JavaScript に ESLint と typescript-eslint の推奨ルールを追加します |
+| `@qualis/plugin-eslint` | ルールパック | TypeScript と JavaScript に、ESLint と typescript-eslint の推奨ルール、間違いと読みやすさに関するそのほかのルール、フックに関する React のルールを追加します |
 | `@qualis/plugin-roslyn` | ルールパック | C# に Microsoft .NET のコード分析ルール（CA）を追加します。.NET SDK 10 が必要です |
 | `@qualis/plugin-rubocop` | ルールパック | Ruby に、エラー、セキュリティ、Ruby on Rails、パフォーマンスに関する RuboCop のチェックを追加します。[RuboCop](#the-tools-for-ruby) が必要です |
 | `@qualis/plugin-brakeman` | ルールパック | Ruby on Rails アプリケーションに Brakeman のセキュリティチェックを追加します。**既定では無効**で、[Brakeman](#the-tools-for-ruby) が必要です |

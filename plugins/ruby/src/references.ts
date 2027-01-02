@@ -240,12 +240,12 @@ export const REF = {
   railsUploads: railsGuide("Securing Rails Applications: File Uploads", "security.html#file-uploads"),
   rspecFocus: {
     publisher: "RSpec",
-    title: "Filtering with :focus",
+    title: "Using filter_run_when_matching",
     url: "https://rspec.info/features/3-13/rspec-core/filtering/filter-run-when-matching/",
   } satisfies Reference,
   rspecPending: {
     publisher: "RSpec",
-    title: "Pending and skipped examples",
+    title: "Using skip with examples",
     url: "https://rspec.info/features/3-13/rspec-core/pending-and-skipped-examples/skipped-examples/",
   } satisfies Reference,
   rspecExpectations: {
@@ -255,7 +255,7 @@ export const REF = {
   } satisfies Reference,
   rspecGroups: {
     publisher: "RSpec",
-    title: "Basic structure (describe/it)",
+    title: "The basic structure (describe/it)",
     url: "https://rspec.info/features/3-13/rspec-core/example-groups/basic-structure/",
   } satisfies Reference,
   cwe1108: cwe(1108, "Excessive Reliance on Global Variables"),

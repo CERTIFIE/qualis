@@ -94,9 +94,9 @@ The CLI comes with these plugins, installed and enabled by default:
 | Plugin | Analyzes |
 |---|---|
 | `@qualis/plugin-typescript` | TypeScript and JavaScript |
-| `@qualis/plugin-csharp` | C# (no .NET needed) |
+| `@qualis/plugin-csharp` | C# and the markup of Razor pages (no .NET needed) |
 | `@qualis/plugin-ruby` | Ruby, ERB templates and Ruby on Rails (no Ruby needed) |
-| `@qualis/plugin-eslint` | ESLint and typescript-eslint recommended rules |
+| `@qualis/plugin-eslint` | ESLint and typescript-eslint recommended rules, and the rules of React about hooks |
 | `@qualis/plugin-roslyn` | Microsoft .NET code analysis rules (needs the .NET SDK 10) |
 | `@qualis/plugin-rubocop` | RuboCop cops on errors, security, Rails and performance (needs RuboCop) |
 

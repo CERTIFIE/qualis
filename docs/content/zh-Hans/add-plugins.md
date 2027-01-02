@@ -1,7 +1,7 @@
 ---
 title: 添加插件
 description: qualis 命令自带的插件、它们的选项，以及如何安装和启用其他插件。
-source: 38d2578c91356ba1
+source: 3fa01ea7ce503393
 ---
 插件让 Qualis 支持一种语言，或为某种语言添加规则。CLI 自带六个插件，已安装并默认启用：如果您的代码是 TypeScript、JavaScript、C# 或 Ruby，则无需任何操作。
 
@@ -10,9 +10,9 @@ source: 38d2578c91356ba1
 | 插件 | 种类 | 分析对象 |
 |---|---|---|
 | `@qualis/plugin-typescript` | 语言 | TypeScript 和 JavaScript（`.ts .tsx .mts .cts .js .jsx .mjs .cjs`），含类型信息 |
-| `@qualis/plugin-csharp` | 语言 | C#（`.cs`），使用 tree-sitter：不需要 .NET |
+| `@qualis/plugin-csharp` | 语言 | C#（`.cs`）和 Razor 页面的标记（`.cshtml .razor`），使用 tree-sitter：不需要 .NET |
 | `@qualis/plugin-ruby` | 语言 | Ruby（`.rb .rake .gemspec .ru`）和 ERB 模板（`.erb`），使用 tree-sitter：不需要 Ruby。其 Ruby on Rails 规则在项目使用 Rails 的地方运行 |
-| `@qualis/plugin-eslint` | 规则包 | 为 TypeScript 和 JavaScript 添加 ESLint 和 typescript-eslint 的推荐规则 |
+| `@qualis/plugin-eslint` | 规则包 | 为 TypeScript 和 JavaScript 添加 ESLint 和 typescript-eslint 的推荐规则、它们关于错误和可读性的其他规则，以及 React 关于 Hook 的规则 |
 | `@qualis/plugin-roslyn` | 规则包 | 为 C# 添加 Microsoft .NET 代码分析规则（CA）；需要 .NET SDK 10 |
 | `@qualis/plugin-rubocop` | 规则包 | 为 Ruby 添加 RuboCop 关于错误、安全、Ruby on Rails 和性能的检查；需要 [RuboCop](#the-tools-for-ruby) |
 | `@qualis/plugin-brakeman` | 规则包 | 为 Ruby on Rails 应用添加 Brakeman 的安全检查；**默认不启用**，需要 [Brakeman](#the-tools-for-ruby) |
