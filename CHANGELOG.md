@@ -11,6 +11,10 @@ tags and commits are not in this one.
 
 ### Added
 
+- The gems of `Gemfile.lock` and `gems.locked` are checked for known
+  vulnerabilities, as the npm and NuGet packages are. A `Gemfile` without a
+  lockfile is a warning, and gems from a source other than rubygems.org are
+  never sent to the advisory databases.
 - The environment variables to set before a deploy: the summary of `qualis
   analyze` and `qualis result`, and a new Environment tab in the web UI, list the
   ones the production code reads, with the places that read them, whether the

@@ -1,3 +1,4 @@
+export { GemfileLock } from "./gemfile-lock.js";
 export type { ManifestNote } from "./manifest-note.js";
 export type { ManifestRead } from "./manifest-read.js";
 export type { ManifestScan } from "./manifest-scan.js";

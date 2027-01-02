@@ -4,6 +4,13 @@ import { DependencyChecker } from "./dependency-checker.js";
 import type { DependencyIssue } from "./dependency-issue.js";
 
 export class DependencyIssues {
+  /** The languages of the code that uses the packages of an ecosystem. */
+  private static readonly LANGUAGES: Readonly<Record<string, readonly string[]>> = {
+    npm: ["javascript", "typescript"],
+    NuGet: ["csharp"],
+    RubyGems: ["ruby"],
+  };
+
   /** The rule under which vulnerable dependencies are reported. */
   static dependencyRule(setting: RuleSetting | undefined, ecosystems: string[]): ActiveRule | null {
     if (setting === "off" || (typeof setting === "object" && setting.enabled === false)) {
@@ -16,20 +23,18 @@ export class DependencyIssues {
       id: DependencyChecker.RULE_ID,
       name: "Dependencies should not have known vulnerabilities",
       // The languages whose package ecosystems have vulnerable dependencies.
-      languages: [
-        ...new Set(ecosystems.flatMap((e) => (e === "NuGet" ? ["csharp"] : ["javascript", "typescript"]))),
-      ].sort(),
+      languages: [...new Set(ecosystems.flatMap((e) => DependencyIssues.LANGUAGES[e] ?? []))].sort(),
       type: "vulnerability",
       severity,
       tags: ["dependencies", "cve", "supply-chain"],
       enabledByDefault: true,
       effortMinutes: 30,
       description:
-        "A package version locked by the project (npm, pnpm or yarn lockfile; NuGet lockfile, restored project or project file) is affected by a published vulnerability. The versions are checked against OSV.dev and the GitHub Advisory Database; NIST NVD confirms the CVEs and gives their CVSS score. The same vulnerability under several ids (CVE, GHSA, OSV) is reported once.\n\nThe severity of each issue follows the vulnerability: critical → critical, high → major, medium → minor, low → info; unknown → major; a malicious package is a blocker. A severity set for this rule in the configuration applies to all of them.",
+        "A package version locked by the project (npm, pnpm or yarn lockfile; NuGet lockfile, restored project or project file; Gemfile.lock) is affected by a published vulnerability. The versions are checked against OSV.dev and the GitHub Advisory Database; NIST NVD confirms the CVEs and gives their CVSS score. The same vulnerability under several ids (CVE, GHSA, OSV) is reported once.\n\nThe severity of each issue follows the vulnerability: critical → critical, high → major, medium → minor, low → info; unknown → major; a malicious package is a blocker. A severity set for this rule in the configuration applies to all of them.",
       rationale:
         "Using components with known vulnerabilities is one of the most common causes of breaches (OWASP Top 10, A06:2021 Vulnerable and Outdated Components). Upgrading to the fixed version named in the issue, or replacing the package, removes the exposure; a vulnerability that does not apply can be accepted with a reason in `dependencies.ignore`.",
       exceptions:
-        "A vulnerability may not be reachable from the project's code; accept it in `dependencies.ignore` with a reason and an expiry date. Packages without a lockfile entry (a `package.json` without lockfile, a NuGet version range) are not checked and are listed in the diagnostics.",
+        "A vulnerability may not be reachable from the project's code; accept it in `dependencies.ignore` with a reason and an expiry date. Packages without a lockfile entry (a `package.json` without lockfile, a Gemfile without Gemfile.lock, a NuGet version range) are not checked and are listed in the diagnostics.",
       references: [
         {
           publisher: "OWASP",

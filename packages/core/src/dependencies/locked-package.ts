@@ -1,5 +1,5 @@
 /** Package ecosystems, named as OSV names them. */
-export type Ecosystem = "npm" | "NuGet";
+export type Ecosystem = "npm" | "NuGet" | "RubyGems";
 
 /** A package at an exact version, as a manifest of the project declares or locks it. */
 export interface LockedPackage {

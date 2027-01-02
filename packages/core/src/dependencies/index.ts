@@ -4,6 +4,7 @@ export { DependencyChecker } from "./dependency-checker.js";
 export type { DependencyIssue } from "./dependency-issue.js";
 export type { DependencyOptions } from "./dependency-options.js";
 export {
+  GemfileLock,
   ManifestScanner,
   NpmLock,
   NugetLock,

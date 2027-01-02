@@ -1,5 +1,5 @@
 /**
- * Version comparison for package versions of npm (SemVer) and NuGet (up to four numeric parts),
+ * Version comparison for package versions of npm (SemVer), NuGet (up to four numeric parts) and RubyGems (letters mark a pre-release),
  * and evaluation of the affected ranges of the advisory databases.
  */
 type ParsedVersion = {
@@ -19,10 +19,17 @@ export class Versions {
     const m = /^(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?$/.exec(v);
 
     if (!m) {
-      return null;
+      return Versions.parseGem(v);
     }
 
     return { parts: m[1]!.split(".").map(Number), pre: m[2] ? m[2].toLowerCase().split(".") : [] };
+  }
+
+  /** A pre-release of RubyGems, `7.1.0.rc1`: what follows the first letter, its numbers apart from its letters. */
+  private static parseGem(version: string): ParsedVersion | null {
+    const m = /^(\d+(?:\.\d+)*)\.([A-Za-z][0-9A-Za-z]*(?:\.[0-9A-Za-z]+)*)$/.exec(version);
+
+    return m ? { parts: m[1]!.split(".").map(Number), pre: m[2]!.toLowerCase().match(/\d+|[a-z]+/g) ?? [] } : null;
   }
 
   /** True when the text is a plain version number (not a range, tag, URL or path). */

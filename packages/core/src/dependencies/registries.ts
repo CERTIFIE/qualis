@@ -11,6 +11,8 @@ export class Registries {
     "registry.npmjs.org",
     "registry.yarnpkg.com",
     "registry.npmjs.com",
+    "rubygems.org",
+    "index.rubygems.org",
   ]);
 
   /** The host of a registry URL when it is not a public registry, otherwise undefined. */

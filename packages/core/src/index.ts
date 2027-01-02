@@ -78,6 +78,7 @@ export type { ValidationResult } from "./validation-result.js";
 export { CoreVersion } from "./core-version.js";
 export {
   DependencyChecker,
+  GemfileLock,
   ManifestScanner,
   NpmLock,
   NugetLock,
