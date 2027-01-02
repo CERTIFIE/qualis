@@ -1,33 +1,35 @@
-# Updates of the dependencies and of the pinned GitHub Actions, as pull requests: once a month, grouped. The security
-# updates do not wait for the month: they are a setting of the repository on GitHub.
+# Updates of the dependencies and of the pinned GitHub Actions: once a month, all in one pull request. Two pull requests
+# that change pnpm-lock.yaml conflict with each other, and a lockfile cannot be merged by hand.
 version: 2
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: monthly
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      production:
-        dependency-type: production
-      development:
-        dependency-type: development
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+    ignore:
+      # The TypeScript plugin uses the compiler API, which TypeScript 7 no longer has in this form, and typescript-eslint
+      # does not accept it yet.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # 0.25 changes the syntax tree (documentation comments, preprocessor directives, patterns), and with it the
+      # measures of the C# files: the C# plugin has to be adapted first.
+      - dependency-name: tree-sitter-c-sharp
+        versions: [">=0.25.0"]
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      actions:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
   - package-ecosystem: nuget
     directories:
       - /plugins/roslyn/dotnet/Qualis.Roslyn
       - /plugins/roslyn/dotnet/Qualis.Roslyn.Tests
-    schedule:
-      interval: monthly
-    groups:
-      nuget:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
   - package-ecosystem: docker
     directory: /packages/ui
-    schedule:
-      interval: monthly
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies

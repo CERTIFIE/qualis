@@ -737,6 +737,13 @@
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },
+  "eslint:ts-no-unnecessary-type-annotations": {
+    "source": "039a7d989b1d4fd1",
+    "name": "Verbietet Typannotationen, die dem Typ entsprechen, den TypeScript ableiten würde",
+    "description": "Verbietet Typannotationen, die dem Typ entsprechen, den TypeScript ableiten würde. Führt die Regel `@typescript-eslint/no-unnecessary-type-annotations` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
   "eslint:ts-no-unnecessary-type-arguments": {
     "source": "0e1d4c37f608c582",
     "name": "Verbietet Typargumente, die dem Standard entsprechen",
@@ -832,6 +839,13 @@
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },
+  "eslint:ts-no-unsafe-never": {
+    "source": "c55398fee938756c",
+    "name": "Verbietet, einen Wert vom Typ never zu verwenden",
+    "description": "Verbietet, einen Wert vom Typ `never` zu verwenden. Führt die Regel `@typescript-eslint/no-unsafe-never` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
   "eslint:ts-no-unsafe-return": {
     "source": "de63c2969f5c478b",
     "name": "Verbietet, aus einer Funktion einen Wert vom Typ any zurückzugeben",
@@ -843,6 +857,13 @@
     "source": "8ad4f31dbd6d70c4",
     "name": "Verlangt, dass die unäre Negation eine Zahl erhält",
     "description": "Verlangt, dass die unäre Negation eine Zahl erhält. Führt die Regel `@typescript-eslint/no-unsafe-unary-minus` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
+  "eslint:ts-no-unused-destructure-type-properties": {
+    "source": "411044b323815f22",
+    "name": "Verbietet Member von Inline-Objekttypen, die nie destrukturiert werden",
+    "description": "Verbietet Member von Inline-Objekttypen, die nie destrukturiert werden. Führt die Regel `@typescript-eslint/no-unused-destructure-type-properties` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },
@@ -948,6 +969,13 @@
     "source": "1c8bb2e809f69aa7",
     "name": "Verbietet async-Funktionen, die keine Promises zurückgeben und keinen await-Ausdruck enthalten",
     "description": "Verbietet async-Funktionen, die keine Promises zurückgeben und keinen `await`-Ausdruck enthalten. Führt die Regel `@typescript-eslint/require-await` von typescript-eslint unverändert aus.",
+    "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
+    "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
+  },
+  "eslint:ts-restrict-comparison-operands": {
+    "source": "c0f5f4c205fce4f9",
+    "name": "Verbietet <, <=, > und >= bei Objekten, die nicht festlegen, wie sie in einen primitiven Wert umgewandelt werden",
+    "description": "Verbietet `<`, `<=`, `>` und `>=` bei Objekten, die nicht festlegen, wie sie in einen primitiven Wert umgewandelt werden. Führt die Regel `@typescript-eslint/restrict-comparison-operands` von typescript-eslint unverändert aus.",
     "rationale": "Diese Regel wird vom Projekt typescript-eslint definiert und gepflegt, das auf der verlinkten Seite das erkannte Problem, die Optionen und Beispiele dokumentiert.",
     "exceptions": "Benötigt Typinformationen: Sie läuft nur, wenn das Projekt eine tsconfig.json hat (oder `typeChecked` aktiviert ist) und die Datei zu einem TypeScript-Projekt gehört."
   },

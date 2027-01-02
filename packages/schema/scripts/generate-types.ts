@@ -197,6 +197,11 @@ function prepared(name: string, schema: Schema): Schema {
     throw new Error(`${name} is not a schema`);
   }
 
+  if (name === "plugin-protocol") {
+    // Only definitions, without a type of its own: an open object, where the generator would say `unknown`.
+    Object.assign(copy, { type: "object", additionalProperties: true });
+  }
+
   if (name === "report") {
     const rules = at(copy, "/properties/rules");
     const plugin = at(rules, "/items/else");
