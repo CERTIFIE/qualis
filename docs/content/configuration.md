@@ -20,6 +20,23 @@ Qualis reads `qualis.config.json` (or `.qualis.json`) from the project root. Eve
 }
 ```
 
+## What a project is made of
+
+Qualis looks at the packages, the files and the code, tests left out, and gives the project the tags that apply. They are in the report, in the terminal and in the [web UI](web-ui.html); a solution has those of all its projects.
+
+| Tag | When |
+|---|---|
+| `frontend` | Pages and styles: a framework for pages such as React or Blazor, views (`.cshtml`, `.erb`, `.tsx`…), style sheets. |
+| `backend` | A server: Express, Fastify, NestJS, ASP.NET Core, Rails and the like, routes of Next.js, a `createServer()`. |
+| `api` | A backend that programs of others can call, and not only its own pages. One of these is enough: it reads the API key of the caller, gives tokens to other applications, receives webhooks, or answers to the pages of every site. An OpenAPI description counts only together with versioned addresses (`/v1/…`), because many servers describe their functions for their own pages. |
+| `database` | A driver or an ORM, migrations, a schema or `.sql` files. |
+
+The security rules on APIs do not depend on the tags: they run on every server. Who the callers of an API are is not always written in the code: when a tag is missing or wrong, set them all by hand. The list replaces what Qualis finds, and `[]` means none:
+
+```json
+{ "project": { "tags": ["backend", "api", "database"] } }
+```
+
 ## Several projects
 
 In a folder that contains several projects (a monorepo with workspaces, a .NET solution with several `.csproj`), the root's file says how to analyse it. See [Several projects in one folder](several-projects.html).
@@ -49,7 +66,7 @@ Folders named `bin`, `build` and `coverage` can hold sources or what the tools w
 
 | Field | Default | Meaning |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patterns of test code. Replaces the default list; `[]` treats every file as production code. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/*.cy.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/e2e/**`, `**/cypress/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patterns of test code. Replaces the default list; `[]` treats every file as production code. |
 
 The defaults leave out folders such as `testing/`, which can hold test helpers but also production code (a documentation route, a `*.Testing` library shipped to consumers). Add them when they are test code:
 
@@ -87,7 +104,7 @@ Each key of `rules` is a rule id. The value is one of:
 
 Unknown rule ids and parameters are reported as warnings in the report diagnostics. Rules of imported reports (`external:<tool>:<rule>`, see [External issues](external-issues.html)) take the same settings, except `params`. The [rule catalog](rules/index.html) lists every rule with its parameters.
 
-Some rules are off by default, because whether they help depends on the project: texts written many times (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), numbers without a name (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) and output on the console (`eslint:no-console`, `csharp:console-output`). Turn them on with `"on"`, or with parameters:
+Some rules are off by default, because whether they help depends on the project: texts written many times (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), numbers without a name (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`), output on the console (`eslint:no-console`, `csharp:console-output`), the security headers a server does not send (`typescript:missing-security-headers`, `csharp:missing-security-headers`) and jQuery where the language is enough (`typescript:jquery-native-equivalent`). Turn them on with `"on"`, or with parameters:
 
 ```json
 {

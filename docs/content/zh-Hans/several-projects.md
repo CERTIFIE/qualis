@@ -1,7 +1,7 @@
 ---
 title: 一个文件夹中的多个项目
 description: Monorepo、工作区和 .NET 解决方案：将文件夹作为一个项目分析，或作为每个项目一份报告的解决方案分析。
-source: 969a6dbdfa2d6c37
+source: be722da6a807164b
 ---
 运行 `qualis analyze` 的文件夹就是项目，其 `.qualis/` 包含对其下所有内容的分析。当该文件夹明显包含多个项目时，例如带有工作区的 monorepo 或包含多个 `.csproj` 的 .NET 解决方案，Qualis 不会自行决定它是一个项目还是一个解决方案：它会询问一次，并把答案保存在 `qualis.config.json` 中，这样不会再次询问，CI 的做法也与开发者的计算机一致。
 
@@ -75,7 +75,7 @@ Run `qualis init` in a terminal to choose interactively.
 ## 解决方案分析写出的内容
 
 - 每个项目都像普通项目一样从自己的文件夹进行分析：有自己的 `.qualis/report.json` 和 `history/`，以及自己的项目键和名称（取自其配置，否则为包名或 `.csproj` 名称）。覆盖率和测试报告的 glob **在每个项目的文件夹中**查找，因此 `coverage/lcov.info` 是它所在项目的覆盖率，没有报告的项目就没有覆盖率，而不会拉低其他项目。
-- 根目录会得到 `.qualis/solution.json`，这是一个小型索引（[solution.schema.json](schemas/solution.schema.json)）：包含解决方案名称，以及每个成员的文件夹、键、名称和最新报告。它只声明成员关系；合并指标由每个成员的最新报告计算得出。
+- 根目录会得到 `.qualis/solution.json`，这是一个小型索引（[solution.schema.json](schemas/solution.schema.json)）：包含解决方案名称，以及每个成员的文件夹、键、名称、最新报告和[标签](configuration.html#what-a-project-is-made-of)，以及整个解决方案的标签。合并指标由每个成员的最新报告计算得出。
 - 终端会显示解决方案的摘要：每个项目一行，包含其门禁、评级、覆盖率和问题，以及每类评级中最差的一个，还有按待覆盖行数加权的覆盖率及有覆盖率的项目数。任何项目的质量门禁不通过时退出代码为 `1`，有项目无法分析时为 `2`。
 - [Qualis UI](web-ui.html) 会把带有 `.qualis/solution.json` 的文件夹作为解决方案导入，使用其中的名称和项目。
 

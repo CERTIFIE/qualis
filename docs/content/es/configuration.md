@@ -1,7 +1,7 @@
 ---
 title: Configuración
 description: El archivo qualis.config.json: archivos, plugins, reglas, informes, código nuevo, quality gate y salida.
-source: feaa1dbd57ac165d
+source: cb008c5ea880f786
 ---
 Qualis lee `qualis.config.json` (o `.qualis.json`) de la raíz del proyecto. Todos los campos son opcionales; `qualis init` escribe un archivo inicial. El archivo se valida con [config.schema.json](schemas/config.schema.json), y un archivo no válido detiene el análisis con código de salida 2.
 
@@ -19,6 +19,23 @@ Qualis lee `qualis.config.json` (o `.qualis.json`) de la raíz del proyecto. Tod
   },
   "output": { "dir": ".qualis", "formats": ["json", "sarif"] }
 }
+```
+
+## De qué está hecho un proyecto
+
+Qualis mira los paquetes, los archivos y el código, sin las pruebas, y da al proyecto las etiquetas que le corresponden. Están en el informe, en el terminal y en la [interfaz web](web-ui.html); una solución tiene las de todos sus proyectos.
+
+| Etiqueta | Cuándo |
+|---|---|
+| `frontend` | Páginas y estilos: un framework para páginas como React o Blazor, vistas (`.cshtml`, `.erb`, `.tsx`…), hojas de estilo. |
+| `backend` | Un servidor: Express, Fastify, NestJS, ASP.NET Core, Rails y similares, rutas de Next.js, un `createServer()`. |
+| `api` | Un backend que también pueden llamar programas de terceros, y no solo sus propias páginas. Basta una de estas cosas: lee la clave de API de quien llama, da tokens a otras aplicaciones, recibe webhooks o responde a las páginas de cualquier sitio. Una descripción OpenAPI cuenta solo junto con direcciones con versión (`/v1/…`), porque muchos servidores describen sus funciones para sus propias páginas. |
+| `database` | Un controlador o un ORM, migraciones, un esquema o archivos `.sql`. |
+
+Las reglas de seguridad sobre las API no dependen de las etiquetas: se aplican a todos los servidores. Quién llama a una API no siempre está escrito en el código: cuando falta una etiqueta o es incorrecta, establécelas todas a mano. La lista sustituye lo que encuentra Qualis, y `[]` significa ninguna:
+
+```json
+{ "project": { "tags": ["backend", "api", "database"] } }
 ```
 
 ## Varios proyectos
@@ -50,7 +67,7 @@ Las carpetas llamadas `bin`, `build` y `coverage` pueden contener código fuente
 
 | Campo | Predeterminado | Significado |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patrones del código de pruebas. Sustituye la lista predeterminada; `[]` trata todos los archivos como código de producción. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/*.cy.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/e2e/**`, `**/cypress/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Patrones del código de pruebas. Sustituye la lista predeterminada; `[]` trata todos los archivos como código de producción. |
 
 Los valores predeterminados dejan fuera carpetas como `testing/`, que pueden contener utilidades de pruebas pero también código de producción (una página de documentación, una biblioteca `*.Testing` que se distribuye a los usuarios). Añádelas cuando sean código de pruebas:
 
@@ -88,7 +105,7 @@ Cada clave de `rules` es el id de una regla. El valor es uno de estos:
 
 Los id de reglas y los parámetros desconocidos se indican como advertencias en los diagnósticos del informe. Las reglas de los informes importados (`external:<tool>:<rule>`, consulta [Incidencias externas](external-issues.html)) aceptan los mismos ajustes, excepto `params`. El [catálogo de reglas](rules/index.html) enumera cada regla con sus parámetros.
 
-Algunas reglas están desactivadas de forma predeterminada, porque su utilidad depende del proyecto: los textos escritos muchas veces (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), los números sin nombre (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) y la salida por la consola (`eslint:no-console`, `csharp:console-output`). Se activan con `"on"`, o con parámetros:
+Algunas reglas están desactivadas de forma predeterminada, porque su utilidad depende del proyecto: los textos escritos muchas veces (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), los números sin nombre (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`), la salida por la consola (`eslint:no-console`, `csharp:console-output`), las cabeceras de seguridad que un servidor no envía (`typescript:missing-security-headers`, `csharp:missing-security-headers`) y jQuery donde basta el lenguaje (`typescript:jquery-native-equivalent`). Se activan con `"on"`, o con parámetros:
 
 ```json
 {

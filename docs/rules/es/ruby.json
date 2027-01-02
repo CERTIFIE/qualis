@@ -514,5 +514,91 @@
     "name": "Los archivos subidos deberían tener un tipo conocido y quedar fuera de la carpeta pública",
     "description": "Señala los archivos subidos guardados en `public`, y los uploaders de CarrierWave sin `extension_allowlist` o `content_type_allowlist`.",
     "rationale": "Un archivo que todos pueden abrir puede ser una página con un script, que el sitio sirve entonces como propia (CWE-434). Acepta solo los tipos que necesitas y guarda los archivos fuera de `public`."
+  },
+  "ruby:cross-site-cookie": {
+    "source": "ff918508b7e5d67c",
+    "name": "Conviene revisar el envío de una cookie con las peticiones de otros sitios",
+    "description": "Señala las cookies con `SameSite=None`.",
+    "rationale": "El navegador añade la cookie también a las peticiones que inicia otro sitio, que puede así actuar con la sesión del visitante si nada más lo impide (CWE-1275). La necesitan los widgets y algunos inicios de sesión; en todos los demás casos son correctos `Lax` o `Strict`."
+  },
+  "ruby:weak-content-policy": {
+    "source": "ed7ad6158dafe2b7",
+    "name": "La Content-Security-Policy debe detener los scripts de un atacante",
+    "description": "Señala una `Content-Security-Policy` desactivada, o cuyos scripts pueden venir de `'unsafe-inline'`, `'unsafe-eval'`, `data:` o de cualquier sitio.",
+    "rationale": "La política es la última defensa cuando el texto de un usuario acaba en la página como HTML (CWE-79): dice qué scripts se pueden ejecutar. Con estas fuentes también se puede ejecutar el script del atacante, y la política solo protege en apariencia.",
+    "exceptions": "`'unsafe-inline'` junto a un nonce o a un hash se ignora, porque también lo ignoran los navegadores."
+  },
+  "ruby:weak-transport-security": {
+    "source": "542e1f150804590d",
+    "name": "Strict-Transport-Security debe estar activo y durar mucho",
+    "description": "Señala un `Strict-Transport-Security` desactivado o que dura menos de 180 días.",
+    "rationale": "La cabecera hace que el navegador use HTTPS por sí mismo. Hasta que la ha leído, y de nuevo cuando caduca, la primera petición puede ir por HTTP, donde quien está en la red la lee y responde en lugar del sitio (CWE-319)."
+  },
+  "ruby:open-framing": {
+    "source": "fb82a9364d931eb1",
+    "name": "Otros sitios no deben poder mostrar una página dentro de la suya",
+    "description": "Señala un `X-Frame-Options` quitado o con un valor que los navegadores no conocen, como `ALLOWALL` y `ALLOW-FROM`, y un `frame-ancestors` abierto a cualquier sitio.",
+    "rationale": "Otro sitio puede poner la página en un marco invisible sobre sus propios botones: el visitante pulsa allí y confirma algo aquí, con su propia sesión (clickjacking, CWE-1021).",
+    "exceptions": "Los archivos que establecen `frame-ancestors`, que sustituye a `X-Frame-Options`, pueden quitar la cabecera antigua."
+  },
+  "ruby:content-type-guessing": {
+    "source": "de55d68e885e2822",
+    "name": "Los navegadores no deben adivinar el tipo de un archivo",
+    "description": "Señala un `X-Content-Type-Options` quitado o con un valor distinto de `nosniff`.",
+    "rationale": "Sin ella el navegador mira el contenido para decidir qué es un archivo: una imagen o un texto subidos por un usuario pueden ejecutarse como script del sitio (CWE-79)."
+  },
+  "ruby:leaky-referrer": {
+    "source": "91a92b6859fa14ca",
+    "name": "La dirección de una página no debe enviarse a otros sitios",
+    "description": "Señala los valores `unsafe-url` y `no-referrer-when-downgrade` de `Referrer-Policy`.",
+    "rationale": "Cada enlace y cada imagen de otro sitio reciben entonces la dirección completa de la página, con los identificadores, las búsquedas y los tokens que contiene (CWE-200). `strict-origin-when-cross-origin`, lo que los navegadores hacen por sí mismos, envía solo el nombre del sitio."
+  },
+  "ruby:old-xss-filter": {
+    "source": "403e2dee12241ff3",
+    "name": "El antiguo filtro XSS de los navegadores debe seguir apagado",
+    "description": "Señala un `X-XSS-Protection` que enciende el filtro, como `1` y `1; mode=block`.",
+    "rationale": "Los navegadores de hoy ya no tienen este filtro, así que la cabecera no protege a nadie. En los antiguos un atacante puede usarlo para apagar los scripts de una página segura y abrir un fallo que no existía. OWASP dice que se envíe `0`, o nada, y que se detenga el cross-site scripting (CWE-79) con una `Content-Security-Policy`."
+  },
+  "ruby:server-disclosure": {
+    "source": "561bb9502a299e7b",
+    "name": "Las respuestas no deben decir sobre qué funciona el servidor",
+    "description": "Señala `X-Powered-By`, `X-AspNet-Version` y `X-AspNetMvc-Version`, un `Server` con una versión y los ajustes que los envían.",
+    "rationale": "Quien busca servidores con un fallo conocido los encuentra por el framework y la versión que declaran (CWE-200). Nadie más necesita estas cabeceras."
+  },
+  "ruby:shared-private-page": {
+    "source": "7bc2950022e99200",
+    "name": "La página de un usuario no debe quedarse en una caché compartida",
+    "description": "Señala las respuestas que una caché compartida puede guardar (`public`, `s-maxage`), cuando el mismo código lee quién es el usuario o le pide que inicie sesión.",
+    "rationale": "Un proxy o una CDN da lo que ha guardado a cualquiera que pida la misma dirección: los datos de un usuario llegan a otro (CWE-524). Usa `private`, o `no-store` para los datos sensibles."
+  },
+  "ruby:rails-unchecked-object-access": {
+    "source": "2a63f77f65c0fc59",
+    "name": "Antes de dar un objeto hay que comprobar a quién pertenece",
+    "description": "Señala las funciones que piden al usuario que inicie sesión, leen un objeto con el identificador de la petición y nunca miran quién es el usuario.",
+    "rationale": "Quien ha iniciado sesión puede cambiar el número de la dirección y leer, o modificar, los objetos de los demás (CWE-639). Es el fallo más común y más explotado de las API. Busca el objeto entre los del usuario, o compara su propietario."
+  },
+  "ruby:rails-unbounded-page-size": {
+    "source": "46255d81eeccb4ca",
+    "name": "El cliente no debe decidir cuántas filas recibe",
+    "description": "Señala las consultas cuyo número de filas viene de la petición sin un máximo.",
+    "rationale": "Una petición de diez millones de filas llena la memoria del servidor y mantiene ocupada la base de datos para todos, y es también la forma más rápida de copiar todos los datos (CWE-770). Usa el menor entre el número pedido y un límite tuyo."
+  },
+  "ruby:rails-login-without-limit": {
+    "source": "cf3834e194413df4",
+    "name": "Los intentos de inicio de sesión deben tener un límite",
+    "description": "Señala el código que comprueba una contraseña cuando nada cerca limita o cuenta los intentos.",
+    "rationale": "Un programa prueba miles de contraseñas por minuto, o las robadas a otro sitio, hasta que una funciona (CWE-307). Limita las peticiones de cada dirección y de cada cuenta, y bloquea la cuenta un tiempo después de varios errores. Si ya lo hace un proxy, marca este punto como seguro."
+  },
+  "ruby:rails-unverified-webhook": {
+    "source": "514241cbb2836655",
+    "name": "Un webhook debe comprobar quién lo envía",
+    "description": "Señala las funciones que reciben un webhook cuando el código de alrededor no comprueba ninguna firma ni ningún secreto.",
+    "rationale": "La dirección de un webhook está abierta a todos: quien la encuentra puede decir que un pedido se ha pagado (CWE-345). Los servicios que lo llaman firman cada mensaje: vuelve a calcular la firma y compárala en tiempo constante."
+  },
+  "ruby:rails-change-on-get": {
+    "source": "0d86a0d1f729107b",
+    "name": "Una petición GET no debe cambiar los datos",
+    "description": "Señala las rutas que responden a GET con las acciones `create`, `update` o `destroy`.",
+    "rationale": "Un enlace o una imagen en otro sitio bastan para iniciar un GET con la sesión del visitante, y las protecciones contra las peticiones falsificadas no lo miran (CWE-352). Los navegadores, los buscadores y las vistas previas de los mensajes también abren enlaces por sí mismos. Usa POST, PUT, PATCH o DELETE."
   }
 }

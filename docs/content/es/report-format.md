@@ -1,9 +1,9 @@
 ---
 title: Formato del informe
 description: La estructura de report.json, publicada como JSON Schema para que cualquiera pueda crear un visor.
-source: 31f422df05ff6476
+source: eadadfd6690f92f7
 ---
-`report.json` es la única interfaz entre el analizador y las herramientas que muestran sus resultados. El analizador lo escribe en la carpeta `.qualis/` del proyecto, con una copia de cada análisis reciente en `.qualis/history/`. Lo describe [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) y su versión está en `schemaVersion` (actualmente `1.1.0`): las versiones menores pueden añadir campos, nunca eliminarlos ni cambiarlos. `@qualis/schema` exporta los tipos de TypeScript, y `qualis validate` comprueba cualquier archivo.
+`report.json` es la única interfaz entre el analizador y las herramientas que muestran sus resultados. El analizador lo escribe en la carpeta `.qualis/` del proyecto, con una copia de cada análisis reciente en `.qualis/history/`. Lo describe [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) y su versión está en `schemaVersion` (actualmente `1.2.0`): las versiones menores pueden añadir campos, nunca eliminarlos ni cambiarlos. `@qualis/schema` exporta los tipos de TypeScript, y `qualis validate` comprueba cualquier archivo.
 
 Todas las rutas son relativas a la raíz del proyecto y usan barras normales. Las líneas y columnas empiezan en 1, las columnas son unidades de código UTF-16 y `endColumn` es exclusiva, como en SARIF.
 
@@ -13,7 +13,7 @@ Todas las rutas son relativas a la raíz del proyecto y usan barras normales. La
 |---|---|
 | `schemaVersion` | Versión del formato del informe. |
 | `tool` | Versión de Qualis y plugins usados (id, versión, transporte, lenguajes). |
-| `project` | `key` y `name`. |
+| `project` | `key` y `name`; `tags`: de qué está hecho el proyecto (`frontend`, `backend`, `api`, `database`), y `tagFiles`: el archivo que muestra cada una. |
 | `analysis` | Id, inicio y fin, duración, revisión y rama de git, referencia del código nuevo y merge base; sin código nuevo, `newCodeStatus` indica por qué (`disabled`, `reference-branch` o `unavailable`, con un mensaje); `parameters`: los ajustes con los que se calcularon las calificaciones, las duplicaciones y la cobertura (coste de desarrollo por línea, umbrales de mantenibilidad, umbrales de duplicación, cómo cuentan los archivos ausentes de los informes de cobertura y los ajustes de la comprobación de dependencias); `phases`: el tiempo empleado en cada fase (`commands`, `vcs`, `plugins`, `files`, `external issues`, `duplication`, `coverage`, `tests`, `dependencies`, `measures`), para ver en qué se va el tiempo de un análisis lento. |
 | `qualityGate` | Nombre, `passed` o `failed`, y cada condición con su valor real y su estado; una condición sin datos tiene además `reason` y la política `onNoData` que se aplicó. |
 | `measures.overall` | Medidas del proyecto (véase más abajo). |

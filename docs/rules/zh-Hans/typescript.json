@@ -656,5 +656,271 @@
     "description": "报告导入了项目的 `package.json`（包括上级文件夹中的）未列出的包。",
     "rationale": "该包之所以存在，只是因为另一个包带来了它：那个包更新或移除后，程序就会停止工作，而且没有人检查所使用的版本。",
     "exceptions": "Node.js 的模块、`tsconfig.json` 的路径以及没有 `package.json` 的项目将被忽略。"
+  },
+  "typescript:cross-site-cookie": {
+    "source": "ff918508b7e5d67c",
+    "name": "应检查随其他网站的请求一起发送的 Cookie",
+    "description": "报告带有 `SameSite=None` 的 Cookie。",
+    "rationale": "浏览器也会把该 Cookie 加到其他网站发起的请求中，如果没有别的措施阻止，该网站就能以访问者的会话进行操作 (CWE-1275)。小组件和某些登录方式需要它；其他情况下应使用 `Lax` 或 `Strict`。"
+  },
+  "typescript:weak-content-policy": {
+    "source": "ed7ad6158dafe2b7",
+    "name": "Content-Security-Policy 应能阻止攻击者的脚本",
+    "description": "报告被关闭的 `Content-Security-Policy`，或者允许脚本来自 `'unsafe-inline'`、`'unsafe-eval'`、`data:` 或任意网站的策略。",
+    "rationale": "当用户的文本以 HTML 形式进入页面时，该策略是最后一道防线 (CWE-79)：它规定哪些脚本可以运行。允许这些来源后，攻击者的脚本也能运行，策略只是看起来有保护作用。",
+    "exceptions": "与 nonce 或哈希并列的 `'unsafe-inline'` 会被忽略，因为浏览器也会忽略它。"
+  },
+  "typescript:weak-transport-security": {
+    "source": "542e1f150804590d",
+    "name": "Strict-Transport-Security 应启用并长期有效",
+    "description": "报告被关闭或有效期少于 180 天的 `Strict-Transport-Security`。",
+    "rationale": "该标头让浏览器自动使用 HTTPS。在浏览器读到它之前以及它过期之后，第一个请求可能通过 HTTP 发送，网络上的人可以读取该请求并代替网站作出响应 (CWE-319)。"
+  },
+  "typescript:open-framing": {
+    "source": "fb82a9364d931eb1",
+    "name": "其他网站不应能在自己的页面中显示本页面",
+    "description": "报告被移除的 `X-Frame-Options`、浏览器不认识的值（如 `ALLOWALL` 和 `ALLOW-FROM`），以及对任意网站开放的 `frame-ancestors`。",
+    "rationale": "其他网站可以把本页面放进覆盖在自己按钮上的不可见框架中：访问者在那里点击，却以自己的会话在这里确认了某件事（点击劫持，CWE-1021）。",
+    "exceptions": "设置了 `frame-ancestors`（它取代了 `X-Frame-Options`）的文件可以移除旧标头。"
+  },
+  "typescript:content-type-guessing": {
+    "source": "de55d68e885e2822",
+    "name": "不应让浏览器猜测文件类型",
+    "description": "报告被移除或值不是 `nosniff` 的 `X-Content-Type-Options`。",
+    "rationale": "没有它，浏览器会查看内容来判断文件类型：用户上传的图片或文本可能作为网站的脚本运行 (CWE-79)。"
+  },
+  "typescript:leaky-referrer": {
+    "source": "91a92b6859fa14ca",
+    "name": "不应把页面地址发送给其他网站",
+    "description": "报告 `Referrer-Policy` 的值 `unsafe-url` 和 `no-referrer-when-downgrade`。",
+    "rationale": "这样，其他网站的每个链接和每张图片都会收到页面的完整地址，包括其中的标识符、搜索内容和令牌 (CWE-200)。`strict-origin-when-cross-origin` 是浏览器的默认行为，只发送网站的名称。"
+  },
+  "typescript:old-xss-filter": {
+    "source": "403e2dee12241ff3",
+    "name": "浏览器的旧 XSS 过滤器应保持关闭",
+    "description": "报告启用该过滤器的 `X-XSS-Protection`，例如 `1` 和 `1; mode=block`。",
+    "rationale": "如今的浏览器已没有这个过滤器，因此该标头保护不了任何人。在旧浏览器中，攻击者可以利用它关闭安全页面的脚本，打开原本不存在的漏洞。OWASP 建议发送 `0` 或者不发送，并用 `Content-Security-Policy` 阻止跨站脚本 (CWE-79)。"
+  },
+  "typescript:server-disclosure": {
+    "source": "561bb9502a299e7b",
+    "name": "响应不应透露服务器运行的软件",
+    "description": "报告 `X-Powered-By`、`X-AspNet-Version` 和 `X-AspNetMvc-Version`、带版本号的 `Server`，以及发送它们的设置。",
+    "rationale": "寻找存在已知漏洞的服务器的人，会根据它们声明的框架和版本找到它们 (CWE-200)。其他人都不需要这些标头。"
+  },
+  "typescript:shared-private-page": {
+    "source": "7bc2950022e99200",
+    "name": "某个用户的页面不应留在共享缓存中",
+    "description": "当同一段代码会读取用户身份或要求登录时，报告共享缓存可以保存的响应（`public`、`s-maxage`）。",
+    "rationale": "代理或 CDN 会把保存的内容交给任何请求同一地址的人：一个用户的数据会到达另一个用户手中 (CWE-524)。请使用 `private`，敏感数据则使用 `no-store`。"
+  },
+  "typescript:session-on-static-files": {
+    "source": "0f746235bd09f3a8",
+    "name": "面向所有人的文件应在会话开始之前提供",
+    "description": "报告在 `express-session` 或 `cookie-session` 之后添加的 `express.static()`。",
+    "rationale": "这样，图片和脚本的响应也会带上会话 Cookie。保存这些响应的缓存可能把该 Cookie 交给另一位访问者，使其以前一位的会话进入 (CWE-524)，而且每个文件都要读取一次会话。"
+  },
+  "typescript:missing-security-headers": {
+    "source": "9bfb5c1f6eac7526",
+    "name": "服务器应发送保护其页面的标头",
+    "description": "报告创建 Express、Koa 或 Fastify 应用、既没有使用 Helmet 又缺少以下某个标头的文件：`Content-Security-Policy`、`Strict-Transport-Security`、`X-Frame-Options`、`X-Content-Type-Options`。",
+    "rationale": "没有它们，浏览器会运行攻击者写入页面的脚本，在其他网站中显示该页面，并退回到 HTTP。它们往往由代理或其他文件添加，而本规则看不到这一点：因此它默认关闭。"
+  },
+  "typescript:missing-authorization": {
+    "source": "20b548ef45d56ac7",
+    "name": "应检查谁可以修改数据",
+    "description": "当文件中没有任何内容询问用户身份时，报告响应 POST、PUT、PATCH 或 DELETE 的 Express、Koa 和 Fastify 地址。",
+    "rationale": "没有授权的地址可以被任何知道它的人调用 (CWE-862)。请在该函数之前添加要求用户身份的中间件。",
+    "exceptions": "忽略可由其他文件保护的路由器，以及用于登录或由 webhook 调用的地址。"
+  },
+  "typescript:unchecked-object-access": {
+    "source": "2a63f77f65c0fc59",
+    "name": "提供对象之前应检查它属于谁",
+    "description": "报告要求用户登录、用请求中的标识符读取对象、却从不查看用户身份的函数。",
+    "rationale": "已登录的人可以更改地址中的数字，读取或修改他人的对象 (CWE-639)。这是 API 中最常见、被利用最多的漏洞。请在该用户的对象中查找，或者比较对象的所有者。"
+  },
+  "typescript:overposting": {
+    "source": "1c972ddcab890355",
+    "name": "不应原样保存请求正文",
+    "description": "当没有任何代码检查其字段时，报告把整个请求正文交给 `create()`、`updateOne()` 和 `Object.assign()` 等保存方法的情况。",
+    "rationale": "客户端还可以发送表单中没有显示的字段，例如角色或价格，而它们会被保存 (CWE-915)。只取要修改的字段，或者用会拒绝其他字段的模式检查正文。"
+  },
+  "typescript:unbounded-page-size": {
+    "source": "46255d81eeccb4ca",
+    "name": "不应由客户端决定收到多少行",
+    "description": "报告行数来自请求且没有上限的查询。",
+    "rationale": "一个索要一千万行的请求会占满服务器内存，并让所有人的数据库都处于繁忙状态；它也是复制全部数据的最快方式 (CWE-770)。请使用所请求数量与您设定的上限中较小的一个。"
+  },
+  "typescript:login-without-limit": {
+    "source": "cf3834e194413df4",
+    "name": "登录尝试次数应有限制",
+    "description": "当附近没有任何代码限制或统计尝试次数时，报告检查密码的代码。",
+    "rationale": "程序每分钟会尝试数千个密码，或者从其他网站窃取的密码，直到其中一个有效 (CWE-307)。请限制每个地址和每个账户的请求，并在多次出错后暂时锁定账户。如果代理已经这样做，请将此处标记为安全。"
+  },
+  "typescript:change-on-get": {
+    "source": "0f330fd371b245c2",
+    "name": "GET 请求不应修改数据",
+    "description": "报告响应 GET 并添加、更改或删除数据库行的函数。",
+    "rationale": "其他网站中的一个链接或一张图片就足以用访问者的会话发起 GET，而针对伪造请求的保护并不检查它 (CWE-352)。浏览器、搜索引擎和消息预览也会自动打开链接。请使用 POST、PUT、PATCH 或 DELETE。"
+  },
+  "typescript:unverified-webhook": {
+    "source": "514241cbb2836655",
+    "name": "webhook 应检查是谁发送的",
+    "description": "当周围的代码既不检查签名也不检查密钥时，报告接收 webhook 的函数。",
+    "rationale": "webhook 的地址对所有人开放：找到它的人可以声称某个订单已付款 (CWE-345)。调用它的服务会为每条消息签名：请重新计算签名，并以恒定时间进行比较。"
+  },
+  "typescript:key-in-address": {
+    "source": "73c417ffab2d5fcf",
+    "name": "密钥和密码不应出现在地址中",
+    "description": "报告从查询字符串中读取的 API 密钥、访问令牌和密码。",
+    "rationale": "地址会写入服务器和代理的日志、浏览器的历史记录以及 `Referer` 标头：密钥会以明文留在那里 (CWE-598)。请通过 `Authorization` 标头或正文接收它。"
+  },
+  "typescript:exposed-api-docs": {
+    "source": "239ca0ef5e4fbf0e",
+    "name": "应检查 API 描述的公开",
+    "description": "报告在所有环境中提供、没有条件也不要求登录的 Swagger 和 OpenAPI 页面。",
+    "rationale": "它们列出每个地址、每个参数，往往还有只供网站管理者使用的功能：对攻击者来说就是一张地图 (CWE-200)。对于提供给他人的 API，这是正确的；对于内部 API，请只在开发环境中提供。"
+  },
+  "typescript:open-graphql": {
+    "source": "55e1cf2b357f3b90",
+    "name": "应检查面向开发者的 GraphQL 工具",
+    "description": "报告 GraphQL 服务器中始终启用的 `introspection`、`playground` 和 `graphiql`，以及 `csrfPrevention: false`。",
+    "rationale": "内省会把整个模式交给询问的人，包括没有页面使用的字段 (CWE-200)，而控制台可以让他们进行尝试。除非 API 提供给他人，否则只在开发环境中启用它们。"
+  },
+  "typescript:jquery-html-injection": {
+    "source": "680c9c45548504eb",
+    "name": "可变数据不应通过 jQuery 变成 HTML",
+    "description": "报告使用非常量值的 `.html()`，以及传入由变量或地址的一部分拼成的 HTML 的 `$()`、`.append()`、`.before()` 和类似方法。",
+    "rationale": "jQuery 会把这些文本当作 HTML 读取并运行其中的脚本：包含标签的名称会变成页面的代码 (CWE-79)。请用 `.text()`、`.val()` 或 `.attr()` 写入数据，它们从不把数据当作 HTML 读取。"
+  },
+  "typescript:jquery-remote-code": {
+    "source": "e03f4751716acf9a",
+    "name": "应检查对其他网站返回的代码的执行",
+    "description": "报告 JSONP 请求、`$.getScript()` 和 `dataType: 'script'`，除非地址是本网站的路径。",
+    "rationale": "响应不是数据而是脚本，它在页面中以访问者的会话运行：控制该网站或该地址的人就控制了您的网站 (CWE-829)。请改为请求 JSON，来自其他网站时使用 CORS。"
+  },
+  "typescript:jquery-removed-api": {
+    "source": "269fbe9fcd201055",
+    "name": "不应使用 jQuery 已移除的函数",
+    "description": "报告 jQuery 1.9、3.0 和 4.0 版本移除的内容，例如 `.live()`、`.size()`、`.andSelf()`、`$.ajax().success()`、`$.trim()` 和 `$.parseJSON()`。",
+    "rationale": "使用更新后的 jQuery 时，调用会失败，其后的代码不会运行。仍然包含它们的旧版本不再获得修复，并且存在已知漏洞。"
+  },
+  "typescript:jquery-sync-request": {
+    "source": "5fce5e52131685e0",
+    "name": "请求不应让页面停住",
+    "description": "报告带有 `async: false` 的 `$.ajax()` 和 `$.ajaxSetup()`。",
+    "rationale": "在响应到达之前，浏览器不做任何其他事情：页面无法滚动，按钮没有反应。网络较慢时，页面看起来就像坏了一样。请在 `.done()` 中或 `await` 之后使用响应。"
+  },
+  "typescript:jquery-attribute-state": {
+    "source": "67c66039bd82e118",
+    "name": "应使用 .prop() 读写字段的状态",
+    "description": "报告对 `checked`、`disabled`、`selected` 以及其他只有开和关的属性使用 `.attr()` 和 `.removeAttr()`。",
+    "rationale": "HTML 属性是页面加载时 HTML 所写的内容；DOM 属性是字段当前的状态。点击之后 `.attr('checked')` 仍然给出旧值，而设置它可能不会改变复选框。"
+  },
+  "typescript:jquery-deprecated-event": {
+    "source": "45d218b4cc82abfe",
+    "name": "应使用 .on() 和 .off() 绑定事件",
+    "description": "报告 `.bind()`、`.unbind()`、`.delegate()` 和 `.undelegate()`。",
+    "rationale": "jQuery 自 3.0 版本起已将它们声明为弃用：它们只是调用 `.on()` 和 `.off()`，并且可能会消失。"
+  },
+  "typescript:jquery-unhandled-request": {
+    "source": "02734989833ddec5",
+    "name": "请求应说明失败时会发生什么",
+    "description": "当结果未被使用时，报告没有 `error`、`.fail()` 或 `.catch()` 的 `$.ajax()`、`$.get()`、`$.post()` 和 `$.getJSON()`。",
+    "rationale": "网络或服务器出现故障时什么也不会发生：用户等待永远不会到来的内容，错误也不留痕迹。",
+    "exceptions": "忽略使用 `ajaxError()` 或 `ajaxSetup()` 为所有请求设置处理程序的文件。"
+  },
+  "typescript:jquery-repeated-search": {
+    "source": "0260c77ad0b2339c",
+    "name": "不应反复查找相同的元素",
+    "description": "报告用同一个选择器调用 `$()` 超过 3 次的函数。",
+    "rationale": "每次调用都会重新搜索整个页面，而修改选择器时必须改动每一处。请把结果保存在变量中。"
+  },
+  "typescript:jquery-native-equivalent": {
+    "source": "b6c0767a5cf49eca",
+    "name": "语言本身能做的事不应需要 jQuery",
+    "description": "报告 JavaScript 本身已具备的、用于数组和对象的 jQuery 函数，例如 `$.each()`、`$.inArray()` 和 `$.extend()`。",
+    "rationale": "语言自带的方法人人都熟悉，速度更快，并且有类型。它对想逐步放弃 jQuery 的人有意义，因此该规则默认关闭。",
+    "exceptions": "忽略同时复制内部对象的 `$.extend(true, …)`。"
+  },
+  "typescript:fixed-wait-in-test": {
+    "source": "0c2c45a77048abcc",
+    "name": "测试应等待某个事物，而不是一段时间",
+    "description": "报告传入数字的 Playwright 的 `page.waitForTimeout()` 和 Cypress 的 `cy.wait()`。",
+    "rationale": "在慢的机器上时间不够，测试会无故失败；在快的机器上每次运行都会浪费时间。请等待下一步所需要的内容：元素、文本或响应。"
+  },
+  "typescript:network-idle-wait": {
+    "source": "da182b76b5c048b9",
+    "name": "测试不应等待网络空闲",
+    "description": "报告 Playwright 在 `waitForLoadState()` 和 `waitUntil` 中的状态 `networkidle`。",
+    "rationale": "它只表示半秒内没有请求开始：会自动更新的页面永远达不到该状态，而另一个页面在准备好之前就已达到。Playwright 的文档不建议使用它，并建议检查页面显示的内容。"
+  },
+  "typescript:debug-command-in-test": {
+    "source": "75d8892e9f13bc19",
+    "name": "用于调试测试的命令不应留在测试中",
+    "description": "报告 Playwright 的 `page.pause()`，Cypress 的 `cy.pause()` 和 `cy.debug()`，以及 Testing Library 的 `screen.debug()` 和 `screen.logTestingPlaygroundURL()`。",
+    "rationale": "`pause()` 会停止运行，直到有人按下按钮，而在流水线中没有人会按；其他命令会塞满日志，掩盖重要的消息。"
+  },
+  "typescript:forced-action": {
+    "source": "7fe6e3e82608f4a8",
+    "name": "测试应像用户那样操作",
+    "description": "报告 Playwright 和 Cypress 操作的选项 `force: true`。",
+    "rationale": "没有 `force` 时，操作会等到元素可见、静止且未被遮挡：这正是人使用它所需要的。使用 `force` 时，即使窗口遮住了按钮、没有人能按下它，测试仍然是绿色的。"
+  },
+  "typescript:unawaited-browser-step": {
+    "source": "9813e0c94dd0e9d6",
+    "name": "测试应等待每一步结束",
+    "description": "报告没有写 `await` 的 Playwright 操作和检查，以及 Testing Library 的 `waitFor`、`findBy…` 和 `userEvent`。",
+    "rationale": "测试会在该步骤之前继续进行，往往就此结束：稍后失败的检查会丢失，页面坏了测试却是绿色的。",
+    "exceptions": "在已知该库类型的地方，`typescript:no-floating-promises` 已经会报告同一行，本规则则不再报告。"
+  },
+  "typescript:check-without-retry": {
+    "source": "c310ab6de4055bb3",
+    "name": "对页面的检查应等待页面",
+    "description": "报告 Playwright 的 `expect(await locator.isVisible())` 和类似写法，以及写在 `.then()` 中的 Cypress 检查。",
+    "rationale": "它们只在那一瞬间查看页面一次：如果页面仍在变化，测试十次中会失败一次。`await expect(locator).toBeVisible()` 和 `.should()` 会不断重试，直到页面达到应有的状态或时间用尽。"
+  },
+  "typescript:element-handle": {
+    "source": "c172d3278a1e8cec",
+    "name": "应使用定位器查找元素",
+    "description": "报告 Playwright 的 `page.$()` 和 `page.$$()`。",
+    "rationale": "它们给出元素当前的样子：如果页面重新绘制了它，测试就会操作一个已不存在的元素。定位器在每一步都会重新查找元素，并等待它出现。Playwright 的文档不建议使用前者。"
+  },
+  "typescript:cypress-returned-value": {
+    "source": "a74eb8fab65a08c0",
+    "name": "Cypress 命令的值不应保存在变量中",
+    "description": "报告接收命令结果的变量，例如 `const row = cy.get('tr')`。",
+    "rationale": "命令不会在书写的位置运行：它会加入一个队列，该队列在测试函数结束后才开始。它返回的是队列，而不是元素。请使用别名（`.as('row')`）或 `.then()`。",
+    "exceptions": "忽略会立即响应的 `cy.stub()`、`cy.spy()` 和 `cy.now()`。"
+  },
+  "typescript:cypress-async-test": {
+    "source": "bfaa08a05e182b6a",
+    "name": "Cypress 测试不应是 async 函数",
+    "description": "报告写成 `async` 函数并使用 Cypress 命令的测试。",
+    "rationale": "Cypress 的命令不是 Promise，无法等待：它们在自己的队列中运行。与 `await` 混用时，它们的运行顺序与书写顺序不同，测试的成败全凭偶然。"
+  },
+  "typescript:wrong-query": {
+    "source": "59872f34078661e3",
+    "name": "查询应与测试的期望相符",
+    "description": "报告用于检查元素存在的 `queryBy…`，以及用于检查元素不存在的 `getBy…`。",
+    "rationale": "`getBy…` 找不到任何内容时会停止测试：要说明某个元素不存在，它只能失败。`queryBy…` 返回 `null`，失败消息不会显示页面；使用 `getBy…` 则会显示。"
+  },
+  "typescript:wait-for-query": {
+    "source": "572696e0c251c989",
+    "name": "稍后出现的元素应使用 findBy 查找",
+    "description": "报告只运行一个 `getBy…` 查询的 `waitFor()`。",
+    "rationale": "`findBy…` 只需一次调用就能做到同样的事，会返回该元素，并在找不到时提供更多信息。"
+  },
+  "typescript:action-in-wait": {
+    "source": "dfa336a109898137",
+    "name": "waitFor() 应只做检查",
+    "description": "报告在 `waitFor()` 中使用的 `fireEvent` 和 `userEvent`。",
+    "rationale": "每当页面发生变化，`waitFor()` 就会再次运行其函数，直到它不再失败：点击的次数无法预知。请先操作，再等待结果。"
+  },
+  "typescript:query-by-structure": {
+    "source": "8e932748ede42336",
+    "name": "测试应像用户那样查找元素",
+    "description": "报告使用 Testing Library 的测试中的 `container.querySelector()` 和类似方法。",
+    "rationale": "没有人看得到类和 id：标记改变而页面仍然正常时，测试会失败；按钮失去名称时，测试却仍然是绿色的。请按角色、标签或文本查找；如果都没有，请使用 `getByTestId()`。",
+    "exceptions": "忽略带有 `data-` 属性的选择器：与 `getByTestId()` 一样，它们不依赖标记。"
   }
 }

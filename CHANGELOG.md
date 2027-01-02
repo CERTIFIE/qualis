@@ -40,6 +40,30 @@ tags and commits are not in this one.
   (TypeScript), global and class variables (Ruby). Six more rules of ESLint and
   typescript-eslint are on by default. Repeated texts, numbers without a name and
   output on the console are off by default: `rules` turns them on.
+- What a project is made of: `frontend`, `backend`, `api`, `database`. The tags
+  are in the report (`project.tags`, schema 1.2.0), in the index of a solution
+  (schema 1.1.0), in the terminal and in the web UI; a solution has those of all
+  its projects. `api` is only for a server that programs of others can call, not
+  only its own pages. `project.tags` in the configuration sets them by hand.
+- Security of the functions a server offers, in TypeScript and JavaScript, C#
+  and Ruby on Rails: objects given without checking who they belong to, queries
+  without a maximum of rows, passwords tried without a limit, changes made by a
+  GET, webhooks nobody verifies, keys in the address, descriptions of the API
+  open to everybody. TypeScript also: addresses without authorization, request
+  bodies saved as they are, GraphQL tools left on. C# also: antiforgery and JWT
+  checks turned off. `open-cors` reports the origin repeated from the request.
+- The security headers of the answers, in Node.js (Helmet too), ASP.NET Core and
+  Rails: weak or missing `Content-Security-Policy` and
+  `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`,
+  `Referrer-Policy`, an `X-XSS-Protection` that is on, versions of the server,
+  cookies sent to other sites, pages of a user in shared caches. The rule on the
+  headers a server never sends, `missing-security-headers`, is off by default.
+- Tests in a browser, with Playwright, Cypress and Testing Library: fixed waits,
+  forgotten `await`, commands for debugging, forced clicks, checks that do not
+  wait, queries on the structure of the page.
+- jQuery: HTML and scripts from variable data, removed and deprecated functions,
+  requests that stop the page or hide their errors. `jquery-native-equivalent`,
+  on what the language does by itself, is off by default.
 - The gems of `Gemfile.lock` and `gems.locked` are checked for known
   vulnerabilities, as the npm and NuGet packages are. A `Gemfile` without a
   lockfile is a warning, and gems from a source other than rubygems.org are
@@ -88,6 +112,7 @@ tags and commits are not in this one.
 
 ### Changed
 
+- `**/e2e/**`, `**/cypress/**` and `**/*.cy.*` count as test code by default.
 - The TypeScript and JavaScript files that no coverage report names count as not
   covered only the lines where a statement starts, as Istanbul and Vitest count
   them, and no longer every line of code: imports, braces and the other lines of

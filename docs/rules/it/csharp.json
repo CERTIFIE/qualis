@@ -493,5 +493,122 @@
     "name": "L'output per la console non dovrebbe restare nel codice",
     "description": "Segnala `Console.Write` e `Console.WriteLine`.",
     "rationale": "Spesso restano dalla ricerca di un bug: su un server nessuno li legge, e possono scrivere dati privati. `ILogger` ha i livelli, e si può spegnere."
+  },
+  "csharp:cross-site-cookie": {
+    "source": "ff918508b7e5d67c",
+    "name": "L'invio di un cookie con le richieste di altri siti va verificato",
+    "description": "Segnala i cookie con `SameSite=None`.",
+    "rationale": "Il browser aggiunge il cookie anche alle richieste avviate da un altro sito, che può così agire con la sessione del visitatore se niente altro lo ferma (CWE-1275). Serve ai widget e ad alcuni accessi; in tutti gli altri casi vanno bene `Lax` o `Strict`."
+  },
+  "csharp:weak-content-policy": {
+    "source": "ed7ad6158dafe2b7",
+    "name": "La Content-Security-Policy deve fermare gli script di un aggressore",
+    "description": "Segnala una `Content-Security-Policy` disattivata, o i cui script possono arrivare da `'unsafe-inline'`, `'unsafe-eval'`, `data:` o da qualsiasi sito.",
+    "rationale": "La policy è l'ultima difesa quando il testo di un utente finisce nella pagina come HTML (CWE-79): dice quali script possono essere eseguiti. Con queste sorgenti può essere eseguito anche lo script dell'aggressore, e la policy protegge solo in apparenza.",
+    "exceptions": "`'unsafe-inline'` accanto a un nonce o a un hash è ignorato, perché lo ignorano anche i browser."
+  },
+  "csharp:weak-transport-security": {
+    "source": "542e1f150804590d",
+    "name": "Strict-Transport-Security deve essere attivo e durare a lungo",
+    "description": "Segnala uno `Strict-Transport-Security` disattivato o che dura meno di 180 giorni.",
+    "rationale": "L'header fa usare HTTPS al browser da solo. Finché non l'ha letto, e di nuovo quando scade, la prima richiesta può passare su HTTP, dove chi è sulla rete la legge e risponde al posto del sito (CWE-319)."
+  },
+  "csharp:open-framing": {
+    "source": "fb82a9364d931eb1",
+    "name": "Gli altri siti non devono poter mostrare una pagina dentro la propria",
+    "description": "Segnala un `X-Frame-Options` tolto o con un valore che i browser non conoscono, come `ALLOWALL` e `ALLOW-FROM`, e un `frame-ancestors` aperto a qualsiasi sito.",
+    "rationale": "Un altro sito può mettere la pagina in un frame invisibile sopra i propri pulsanti: il visitatore clicca lì e conferma qualcosa qui, con la propria sessione (clickjacking, CWE-1021).",
+    "exceptions": "I file che impostano `frame-ancestors`, che sostituisce `X-Frame-Options`, possono togliere il vecchio header."
+  },
+  "csharp:content-type-guessing": {
+    "source": "de55d68e885e2822",
+    "name": "I browser non devono indovinare il tipo di un file",
+    "description": "Segnala un `X-Content-Type-Options` tolto o con un valore diverso da `nosniff`.",
+    "rationale": "Senza, un browser guarda il contenuto per decidere che cos'è un file: un'immagine o un testo caricati da un utente possono essere eseguiti come script del sito (CWE-79)."
+  },
+  "csharp:leaky-referrer": {
+    "source": "91a92b6859fa14ca",
+    "name": "L'indirizzo di una pagina non va inviato ad altri siti",
+    "description": "Segnala i valori `unsafe-url` e `no-referrer-when-downgrade` di `Referrer-Policy`.",
+    "rationale": "Ogni link e ogni immagine di un altro sito ricevono allora l'indirizzo intero della pagina, con gli identificativi, le ricerche e i token che contiene (CWE-200). `strict-origin-when-cross-origin`, quello che i browser fanno da soli, invia soltanto il nome del sito."
+  },
+  "csharp:old-xss-filter": {
+    "source": "403e2dee12241ff3",
+    "name": "Il vecchio filtro XSS dei browser deve restare spento",
+    "description": "Segnala un `X-XSS-Protection` che accende il filtro, come `1` e `1; mode=block`.",
+    "rationale": "I browser di oggi non hanno più questo filtro, quindi l'header non protegge nessuno. In quelli vecchi un aggressore può usarlo per spegnere gli script di una pagina sicura e aprire una falla che non c'era. OWASP dice di inviare `0`, o niente, e di fermare il cross-site scripting (CWE-79) con una `Content-Security-Policy`."
+  },
+  "csharp:server-disclosure": {
+    "source": "561bb9502a299e7b",
+    "name": "Le risposte non devono dire su che cosa gira il server",
+    "description": "Segnala `X-Powered-By`, `X-AspNet-Version` e `X-AspNetMvc-Version`, un `Server` con una versione e le impostazioni che li inviano.",
+    "rationale": "Chi cerca server con una falla nota li trova dal framework e dalla versione che dichiarano (CWE-200). Questi header non servono a nessun altro."
+  },
+  "csharp:shared-private-page": {
+    "source": "7bc2950022e99200",
+    "name": "La pagina di un utente non deve restare in una cache condivisa",
+    "description": "Segnala le risposte che una cache condivisa può conservare (`public`, `s-maxage`), quando lo stesso codice legge chi è l'utente o gli chiede di accedere.",
+    "rationale": "Un proxy o una CDN dà quello che ha conservato a chiunque chieda lo stesso indirizzo: i dati di un utente arrivano a un altro (CWE-524). Usa `private`, o `no-store` per i dati sensibili."
+  },
+  "csharp:unchecked-object-access": {
+    "source": "2a63f77f65c0fc59",
+    "name": "Prima di dare un oggetto va controllato a chi appartiene",
+    "description": "Segnala le funzioni che chiedono all'utente di accedere, leggono un oggetto con l'identificativo della richiesta e non guardano mai chi è l'utente.",
+    "rationale": "Chi ha fatto l'accesso può cambiare il numero nell'indirizzo e leggere, o modificare, gli oggetti degli altri (CWE-639). È la falla più comune e più sfruttata delle API. Cerca l'oggetto tra quelli dell'utente, oppure confronta il suo proprietario."
+  },
+  "csharp:unbounded-page-size": {
+    "source": "46255d81eeccb4ca",
+    "name": "Il client non deve decidere quante righe riceve",
+    "description": "Segnala le query il cui numero di righe arriva dalla richiesta senza un massimo.",
+    "rationale": "Una richiesta di dieci milioni di righe riempie la memoria del server e tiene il database occupato per tutti, ed è anche il modo più rapido di copiare tutti i dati (CWE-770). Usa il più piccolo tra il numero chiesto e un tuo limite."
+  },
+  "csharp:login-without-limit": {
+    "source": "cf3834e194413df4",
+    "name": "I tentativi di accesso devono avere un limite",
+    "description": "Segnala il codice che controlla una password quando niente lì vicino limita o conta i tentativi.",
+    "rationale": "Un programma prova migliaia di password al minuto, o quelle rubate a un altro sito, finché una funziona (CWE-307). Limita le richieste di ogni indirizzo e di ogni account, e blocca l'account per un po' dopo qualche errore. Se lo fa già un proxy, segna questo punto come sicuro."
+  },
+  "csharp:change-on-get": {
+    "source": "0f330fd371b245c2",
+    "name": "Una richiesta GET non deve modificare i dati",
+    "description": "Segnala le funzioni che rispondono a GET e aggiungono, modificano o eliminano righe del database.",
+    "rationale": "Un link o un'immagine in un altro sito bastano ad avviare una GET con la sessione del visitatore, e le protezioni contro le richieste contraffatte non la guardano (CWE-352). Anche i browser, i motori di ricerca e le anteprime dei messaggi aprono i link da soli. Usa POST, PUT, PATCH o DELETE."
+  },
+  "csharp:unverified-webhook": {
+    "source": "514241cbb2836655",
+    "name": "Un webhook deve controllare chi lo chiama",
+    "description": "Segnala le funzioni che ricevono un webhook quando il codice intorno non controlla né una firma né un segreto.",
+    "rationale": "L'indirizzo di un webhook è aperto a tutti: chi lo trova può dire che un ordine è stato pagato (CWE-345). I servizi che lo chiamano firmano ogni messaggio: ricalcola la firma e confrontala in tempo costante."
+  },
+  "csharp:key-in-address": {
+    "source": "73c417ffab2d5fcf",
+    "name": "Chiavi e password non devono viaggiare nell'indirizzo",
+    "description": "Segnala chiavi API, token di accesso e password letti dalla query string.",
+    "rationale": "L'indirizzo è scritto nei log di server e proxy, nella cronologia del browser e nell'header `Referer`: la chiave resta lì, in chiaro (CWE-598). Ricevila nell'header `Authorization`, o nel corpo."
+  },
+  "csharp:exposed-api-docs": {
+    "source": "239ca0ef5e4fbf0e",
+    "name": "La pubblicazione della descrizione di un'API va verificata",
+    "description": "Segnala le pagine di Swagger e OpenAPI servite in ogni ambiente, senza una condizione e senza chiedere l'accesso.",
+    "rationale": "Elencano ogni indirizzo, ogni parametro e spesso le funzioni pensate solo per chi gestisce il sito: una mappa per un aggressore (CWE-200). È giusto per un'API offerta ad altri; per una interna servile solo in sviluppo."
+  },
+  "csharp:missing-security-headers": {
+    "source": "376277c3a07f899a",
+    "name": "Un server deve inviare gli header che proteggono le sue pagine",
+    "description": "Segnala il file che costruisce un'applicazione ASP.NET Core senza uno di questi header: `Content-Security-Policy`, `Strict-Transport-Security` (`UseHsts()`), `X-Frame-Options`, `X-Content-Type-Options`.",
+    "rationale": "Senza, un browser esegue gli script che un aggressore riesce a scrivere in una pagina, mostra la pagina dentro altri siti e torna a HTTP. Spesso li aggiunge un proxy o un altro file, e questa regola non può vederlo: per questo è spenta per impostazione predefinita."
+  },
+  "csharp:csrf-protection-off": {
+    "source": "3a2d34a0a4384b91",
+    "name": "La disattivazione della protezione dalle richieste contraffatte va verificata",
+    "description": "Segnala `[IgnoreAntiforgeryToken]` e `DisableAntiforgery()`.",
+    "rationale": "Un altro sito può allora inviare il modulo al posto del visitatore, con la sua sessione (CWE-352). È giusto per un'API che chiede un token nell'header `Authorization`, che i browser non aggiungono da soli; non per una che usa i cookie.",
+    "exceptions": "I controller con `[ApiController]` sono ignorati."
+  },
+  "csharp:unverified-jwt": {
+    "source": "dc0bb430826c5f11",
+    "name": "I controlli su un JWT devono restare attivi",
+    "description": "Segnala `ValidateIssuer`, `ValidateAudience`, `ValidateLifetime`, `ValidateIssuerSigningKey`, `RequireSignedTokens`, `RequireExpirationTime` e `RequireHttpsMetadata` impostati a `false`.",
+    "rationale": "Senza uno di questi controlli il server accetta token scaduti, fatti per un'altra applicazione o firmati da qualcun altro (CWE-347)."
   }
 }

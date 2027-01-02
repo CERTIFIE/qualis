@@ -1,7 +1,7 @@
 ---
 title: 設定
 description: qualis.config.json ファイル：ファイル、プラグイン、ルール、レポート、新しいコード、品質ゲート、出力。
-source: feaa1dbd57ac165d
+source: cb008c5ea880f786
 ---
 Qualis は、プロジェクトのルートから `qualis.config.json`（または `.qualis.json`）を読み取ります。すべての項目は任意で、`qualis init` でひな形を作成できます。ファイルは [config.schema.json](schemas/config.schema.json) で検証され、無効なファイルがあると解析は終了コード 2 で停止します。
 
@@ -19,6 +19,23 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
   },
   "output": { "dir": ".qualis", "formats": ["json", "sarif"] }
 }
+```
+
+## プロジェクトの構成
+
+Qualis はテストを除いたパッケージ、ファイル、コードを調べ、当てはまるタグをプロジェクトに付けます。タグはレポート、ターミナル、[Web UI](web-ui.html) に表示されます。ソリューションには、すべてのプロジェクトのタグが付きます。
+
+| タグ | 条件 |
+|---|---|
+| `frontend` | ページとスタイル: React や Blazor のようなページ用フレームワーク、ビュー（`.cshtml`、`.erb`、`.tsx`…）、スタイルシート。 |
+| `backend` | サーバー: Express、Fastify、NestJS、ASP.NET Core、Rails など、Next.js のルート、`createServer()`。 |
+| `api` | 自分のページだけでなく、他者のプログラムからも呼び出せるバックエンド。次のどれか一つで十分です。呼び出し元の API キーを読み取る、他のアプリケーションにトークンを渡す、Webhook を受け取る、任意のサイトのページに応答する。多くのサーバーは自分のページのために機能を記述するので、OpenAPI の記述はバージョン付きのアドレス（`/v1/…`）と一緒の場合だけ数えます。 |
+| `database` | ドライバーや ORM、マイグレーション、スキーマ、`.sql` ファイル。 |
+
+API のセキュリティルールはタグに依存せず、すべてのサーバーで実行されます。API を誰が呼び出すかは、必ずしもコードに書かれていません。タグが足りない、または誤っている場合は、すべてを手動で設定してください。この一覧は Qualis が見つけたものを置き換え、`[]` はタグなしを意味します。
+
+```json
+{ "project": { "tags": ["backend", "api", "database"] } }
 ```
 
 ## 複数のプロジェクト
@@ -50,7 +67,7 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 
 | フィールド | 既定値 | 意味 |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | テストコードのパターン。既定の一覧を置き換えます。`[]` にすると、すべてのファイルを製品コードとして扱います。 |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/*.cy.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/e2e/**`, `**/cypress/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | テストコードのパターン。既定の一覧を置き換えます。`[]` にすると、すべてのファイルを製品コードとして扱います。 |
 
 既定では、`testing/` のように、テスト用の補助コードだけでなく製品コード（ドキュメントのページ、利用者に配布される `*.Testing` ライブラリ）も含みうるフォルダーは対象にしていません。テストコードである場合は追加してください：
 
@@ -88,7 +105,7 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 
 不明なルールの id とパラメーターは、レポートの診断に警告として出ます。取り込んだレポートのルール（`external:<tool>:<rule>`、[外部の指摘](external-issues.html)を参照）には、`params` を除いて同じ設定を使えます。[ルールカタログ](rules/index.html)には、すべてのルールがパラメーターとともに載っています。
 
-役に立つかどうかがプロジェクトによって異なるため、既定で無効なルールがあります。何度も書かれた文字列（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、名前のない数値（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）、コンソールへの出力（`eslint:no-console`、`csharp:console-output`）です。`"on"` またはパラメーターで有効にします：
+役に立つかどうかがプロジェクトによって異なるため、既定で無効なルールがあります。何度も書かれた文字列（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、名前のない数値（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）、コンソールへの出力（`eslint:no-console`、`csharp:console-output`）、サーバーが送らないセキュリティヘッダー（`typescript:missing-security-headers`、`csharp:missing-security-headers`）、言語だけで足りる jQuery（`typescript:jquery-native-equivalent`）です。`"on"` またはパラメーターで有効にします：
 
 ```json
 {

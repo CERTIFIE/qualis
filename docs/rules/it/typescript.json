@@ -656,5 +656,271 @@
     "description": "Segnala l'import di un pacchetto che né il `package.json` del progetto né quelli delle cartelle superiori nominano.",
     "rationale": "Il pacchetto c'è solo perché lo porta un altro. Quando quello viene aggiornato o rimosso il programma smette di funzionare, e nessuno controlla la versione usata.",
     "exceptions": "I moduli di Node.js, i percorsi di `tsconfig.json` e i progetti senza un `package.json` vengono ignorati."
+  },
+  "typescript:cross-site-cookie": {
+    "source": "ff918508b7e5d67c",
+    "name": "L'invio di un cookie con le richieste di altri siti va verificato",
+    "description": "Segnala i cookie con `SameSite=None`.",
+    "rationale": "Il browser aggiunge il cookie anche alle richieste avviate da un altro sito, che può così agire con la sessione del visitatore se niente altro lo ferma (CWE-1275). Serve ai widget e ad alcuni accessi; in tutti gli altri casi vanno bene `Lax` o `Strict`."
+  },
+  "typescript:weak-content-policy": {
+    "source": "ed7ad6158dafe2b7",
+    "name": "La Content-Security-Policy deve fermare gli script di un aggressore",
+    "description": "Segnala una `Content-Security-Policy` disattivata, o i cui script possono arrivare da `'unsafe-inline'`, `'unsafe-eval'`, `data:` o da qualsiasi sito.",
+    "rationale": "La policy è l'ultima difesa quando il testo di un utente finisce nella pagina come HTML (CWE-79): dice quali script possono essere eseguiti. Con queste sorgenti può essere eseguito anche lo script dell'aggressore, e la policy protegge solo in apparenza.",
+    "exceptions": "`'unsafe-inline'` accanto a un nonce o a un hash è ignorato, perché lo ignorano anche i browser."
+  },
+  "typescript:weak-transport-security": {
+    "source": "542e1f150804590d",
+    "name": "Strict-Transport-Security deve essere attivo e durare a lungo",
+    "description": "Segnala uno `Strict-Transport-Security` disattivato o che dura meno di 180 giorni.",
+    "rationale": "L'header fa usare HTTPS al browser da solo. Finché non l'ha letto, e di nuovo quando scade, la prima richiesta può passare su HTTP, dove chi è sulla rete la legge e risponde al posto del sito (CWE-319)."
+  },
+  "typescript:open-framing": {
+    "source": "fb82a9364d931eb1",
+    "name": "Gli altri siti non devono poter mostrare una pagina dentro la propria",
+    "description": "Segnala un `X-Frame-Options` tolto o con un valore che i browser non conoscono, come `ALLOWALL` e `ALLOW-FROM`, e un `frame-ancestors` aperto a qualsiasi sito.",
+    "rationale": "Un altro sito può mettere la pagina in un frame invisibile sopra i propri pulsanti: il visitatore clicca lì e conferma qualcosa qui, con la propria sessione (clickjacking, CWE-1021).",
+    "exceptions": "I file che impostano `frame-ancestors`, che sostituisce `X-Frame-Options`, possono togliere il vecchio header."
+  },
+  "typescript:content-type-guessing": {
+    "source": "de55d68e885e2822",
+    "name": "I browser non devono indovinare il tipo di un file",
+    "description": "Segnala un `X-Content-Type-Options` tolto o con un valore diverso da `nosniff`.",
+    "rationale": "Senza, un browser guarda il contenuto per decidere che cos'è un file: un'immagine o un testo caricati da un utente possono essere eseguiti come script del sito (CWE-79)."
+  },
+  "typescript:leaky-referrer": {
+    "source": "91a92b6859fa14ca",
+    "name": "L'indirizzo di una pagina non va inviato ad altri siti",
+    "description": "Segnala i valori `unsafe-url` e `no-referrer-when-downgrade` di `Referrer-Policy`.",
+    "rationale": "Ogni link e ogni immagine di un altro sito ricevono allora l'indirizzo intero della pagina, con gli identificativi, le ricerche e i token che contiene (CWE-200). `strict-origin-when-cross-origin`, quello che i browser fanno da soli, invia soltanto il nome del sito."
+  },
+  "typescript:old-xss-filter": {
+    "source": "403e2dee12241ff3",
+    "name": "Il vecchio filtro XSS dei browser deve restare spento",
+    "description": "Segnala un `X-XSS-Protection` che accende il filtro, come `1` e `1; mode=block`.",
+    "rationale": "I browser di oggi non hanno più questo filtro, quindi l'header non protegge nessuno. In quelli vecchi un aggressore può usarlo per spegnere gli script di una pagina sicura e aprire una falla che non c'era. OWASP dice di inviare `0`, o niente, e di fermare il cross-site scripting (CWE-79) con una `Content-Security-Policy`."
+  },
+  "typescript:server-disclosure": {
+    "source": "561bb9502a299e7b",
+    "name": "Le risposte non devono dire su che cosa gira il server",
+    "description": "Segnala `X-Powered-By`, `X-AspNet-Version` e `X-AspNetMvc-Version`, un `Server` con una versione e le impostazioni che li inviano.",
+    "rationale": "Chi cerca server con una falla nota li trova dal framework e dalla versione che dichiarano (CWE-200). Questi header non servono a nessun altro."
+  },
+  "typescript:shared-private-page": {
+    "source": "7bc2950022e99200",
+    "name": "La pagina di un utente non deve restare in una cache condivisa",
+    "description": "Segnala le risposte che una cache condivisa può conservare (`public`, `s-maxage`), quando lo stesso codice legge chi è l'utente o gli chiede di accedere.",
+    "rationale": "Un proxy o una CDN dà quello che ha conservato a chiunque chieda lo stesso indirizzo: i dati di un utente arrivano a un altro (CWE-524). Usa `private`, o `no-store` per i dati sensibili."
+  },
+  "typescript:session-on-static-files": {
+    "source": "0f746235bd09f3a8",
+    "name": "I file per tutti vanno serviti prima che inizi la sessione",
+    "description": "Segnala `express.static()` aggiunto dopo `express-session` o `cookie-session`.",
+    "rationale": "Anche le risposte con immagini e script portano allora il cookie della sessione. Una cache che le conserva può dare quel cookie a un altro visitatore, che entra con la sessione del primo (CWE-524), e ogni file costa una lettura della sessione."
+  },
+  "typescript:missing-security-headers": {
+    "source": "9bfb5c1f6eac7526",
+    "name": "Un server deve inviare gli header che proteggono le sue pagine",
+    "description": "Segnala il file che crea un'applicazione Express, Koa o Fastify senza Helmet e senza uno di questi header: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`.",
+    "rationale": "Senza, un browser esegue gli script che un aggressore riesce a scrivere in una pagina, mostra la pagina dentro altri siti e torna a HTTP. Spesso li aggiunge un proxy o un altro file, e questa regola non può vederlo: per questo è spenta per impostazione predefinita."
+  },
+  "typescript:missing-authorization": {
+    "source": "20b548ef45d56ac7",
+    "name": "Va verificato chi può modificare i dati",
+    "description": "Segnala gli indirizzi di Express, Koa e Fastify che rispondono a POST, PUT, PATCH o DELETE quando niente nel file chiede chi è l'utente.",
+    "rationale": "Un indirizzo senza autorizzazione può essere chiamato da chiunque lo conosca (CWE-862). Aggiungi prima della funzione un middleware che richieda un utente.",
+    "exceptions": "Sono ignorati i router, che un altro file può proteggere, e gli indirizzi usati per accedere o chiamati dai webhook."
+  },
+  "typescript:unchecked-object-access": {
+    "source": "2a63f77f65c0fc59",
+    "name": "Prima di dare un oggetto va controllato a chi appartiene",
+    "description": "Segnala le funzioni che chiedono all'utente di accedere, leggono un oggetto con l'identificativo della richiesta e non guardano mai chi è l'utente.",
+    "rationale": "Chi ha fatto l'accesso può cambiare il numero nell'indirizzo e leggere, o modificare, gli oggetti degli altri (CWE-639). È la falla più comune e più sfruttata delle API. Cerca l'oggetto tra quelli dell'utente, oppure confronta il suo proprietario."
+  },
+  "typescript:overposting": {
+    "source": "1c972ddcab890355",
+    "name": "Il corpo di una richiesta non va salvato così com'è",
+    "description": "Segnala l'intero corpo della richiesta passato a un metodo che salva, come `create()`, `updateOne()` e `Object.assign()`, quando niente ne guarda i campi.",
+    "rationale": "Il client può inviare anche i campi che il modulo non mostra, come il ruolo o il prezzo, e questi vengono salvati (CWE-915). Prendi solo i campi da modificare, o controlla il corpo con uno schema che rifiuti gli altri."
+  },
+  "typescript:unbounded-page-size": {
+    "source": "46255d81eeccb4ca",
+    "name": "Il client non deve decidere quante righe riceve",
+    "description": "Segnala le query il cui numero di righe arriva dalla richiesta senza un massimo.",
+    "rationale": "Una richiesta di dieci milioni di righe riempie la memoria del server e tiene il database occupato per tutti, ed è anche il modo più rapido di copiare tutti i dati (CWE-770). Usa il più piccolo tra il numero chiesto e un tuo limite."
+  },
+  "typescript:login-without-limit": {
+    "source": "cf3834e194413df4",
+    "name": "I tentativi di accesso devono avere un limite",
+    "description": "Segnala il codice che controlla una password quando niente lì vicino limita o conta i tentativi.",
+    "rationale": "Un programma prova migliaia di password al minuto, o quelle rubate a un altro sito, finché una funziona (CWE-307). Limita le richieste di ogni indirizzo e di ogni account, e blocca l'account per un po' dopo qualche errore. Se lo fa già un proxy, segna questo punto come sicuro."
+  },
+  "typescript:change-on-get": {
+    "source": "0f330fd371b245c2",
+    "name": "Una richiesta GET non deve modificare i dati",
+    "description": "Segnala le funzioni che rispondono a GET e aggiungono, modificano o eliminano righe del database.",
+    "rationale": "Un link o un'immagine in un altro sito bastano ad avviare una GET con la sessione del visitatore, e le protezioni contro le richieste contraffatte non la guardano (CWE-352). Anche i browser, i motori di ricerca e le anteprime dei messaggi aprono i link da soli. Usa POST, PUT, PATCH o DELETE."
+  },
+  "typescript:unverified-webhook": {
+    "source": "514241cbb2836655",
+    "name": "Un webhook deve controllare chi lo chiama",
+    "description": "Segnala le funzioni che ricevono un webhook quando il codice intorno non controlla né una firma né un segreto.",
+    "rationale": "L'indirizzo di un webhook è aperto a tutti: chi lo trova può dire che un ordine è stato pagato (CWE-345). I servizi che lo chiamano firmano ogni messaggio: ricalcola la firma e confrontala in tempo costante."
+  },
+  "typescript:key-in-address": {
+    "source": "73c417ffab2d5fcf",
+    "name": "Chiavi e password non devono viaggiare nell'indirizzo",
+    "description": "Segnala chiavi API, token di accesso e password letti dalla query string.",
+    "rationale": "L'indirizzo è scritto nei log di server e proxy, nella cronologia del browser e nell'header `Referer`: la chiave resta lì, in chiaro (CWE-598). Ricevila nell'header `Authorization`, o nel corpo."
+  },
+  "typescript:exposed-api-docs": {
+    "source": "239ca0ef5e4fbf0e",
+    "name": "La pubblicazione della descrizione di un'API va verificata",
+    "description": "Segnala le pagine di Swagger e OpenAPI servite in ogni ambiente, senza una condizione e senza chiedere l'accesso.",
+    "rationale": "Elencano ogni indirizzo, ogni parametro e spesso le funzioni pensate solo per chi gestisce il sito: una mappa per un aggressore (CWE-200). È giusto per un'API offerta ad altri; per una interna servile solo in sviluppo."
+  },
+  "typescript:open-graphql": {
+    "source": "55e1cf2b357f3b90",
+    "name": "Gli strumenti di GraphQL per gli sviluppatori vanno verificati",
+    "description": "Segnala `introspection`, `playground` e `graphiql` sempre attivi, e `csrfPrevention: false`, nei server GraphQL.",
+    "rationale": "L'introspezione dà a chi la chiede l'intero schema, anche i campi che nessuna pagina usa (CWE-200), e la console permette di provarli. Attivali solo in sviluppo, a meno che l'API sia offerta ad altri."
+  },
+  "typescript:jquery-html-injection": {
+    "source": "680c9c45548504eb",
+    "name": "I dati variabili non devono diventare HTML con jQuery",
+    "description": "Segnala `.html()` con un valore non costante, e `$()`, `.append()`, `.before()` e i metodi simili con HTML costruito da variabili o con una parte dell'indirizzo.",
+    "rationale": "jQuery legge questi testi come HTML ed esegue gli script che contengono: un nome con dentro un tag diventa codice della pagina (CWE-79). Scrivi i dati con `.text()`, `.val()` o `.attr()`, che non li leggono mai come HTML."
+  },
+  "typescript:jquery-remote-code": {
+    "source": "e03f4751716acf9a",
+    "name": "L'esecuzione di codice ricevuto da un altro sito va verificata",
+    "description": "Segnala le richieste JSONP, `$.getScript()` e `dataType: 'script'`, a meno che l'indirizzo sia un percorso di questo sito.",
+    "rationale": "La risposta non è un dato ma uno script, eseguito nella pagina con la sessione del visitatore: chi controlla quel sito, o quell'indirizzo, controlla il tuo (CWE-829). Chiedi JSON, con CORS quando arriva da un altro sito."
+  },
+  "typescript:jquery-removed-api": {
+    "source": "269fbe9fcd201055",
+    "name": "Le funzioni che jQuery ha rimosso non vanno usate",
+    "description": "Segnala ciò che le versioni 1.9, 3.0 e 4.0 di jQuery hanno rimosso, come `.live()`, `.size()`, `.andSelf()`, `$.ajax().success()`, `$.trim()` e `$.parseJSON()`.",
+    "rationale": "Con una jQuery aggiornata la chiamata fallisce e il codice successivo non viene eseguito. Le vecchie versioni che le hanno ancora non ricevono più correzioni, e hanno vulnerabilità note."
+  },
+  "typescript:jquery-sync-request": {
+    "source": "5fce5e52131685e0",
+    "name": "Una richiesta non deve fermare la pagina",
+    "description": "Segnala `$.ajax()` e `$.ajaxSetup()` con `async: false`.",
+    "rationale": "Finché la risposta non arriva il browser non fa altro: la pagina non scorre e i pulsanti non reagiscono. Con una rete lenta sembra guasta. Usa la risposta in `.done()` o dopo `await`."
+  },
+  "typescript:jquery-attribute-state": {
+    "source": "67c66039bd82e118",
+    "name": "Lo stato di un campo va letto e scritto con .prop()",
+    "description": "Segnala `.attr()` e `.removeAttr()` usati per `checked`, `disabled`, `selected` e gli altri attributi che sono solo accesi o spenti.",
+    "rationale": "L'attributo è ciò che diceva l'HTML quando la pagina è stata caricata; la proprietà è ciò che il campo è adesso. Dopo un clic `.attr('checked')` dà ancora il vecchio valore, e impostarlo può non cambiare la casella."
+  },
+  "typescript:jquery-deprecated-event": {
+    "source": "45d218b4cc82abfe",
+    "name": "Gli eventi vanno collegati con .on() e .off()",
+    "description": "Segnala `.bind()`, `.unbind()`, `.delegate()` e `.undelegate()`.",
+    "rationale": "jQuery li ha dichiarati deprecati dalla versione 3.0: chiamano soltanto `.on()` e `.off()`, e possono sparire."
+  },
+  "typescript:jquery-unhandled-request": {
+    "source": "02734989833ddec5",
+    "name": "Una richiesta deve dire che cosa succede quando fallisce",
+    "description": "Segnala `$.ajax()`, `$.get()`, `$.post()` e `$.getJSON()` senza `error`, `.fail()` o `.catch()`, quando il risultato non è usato.",
+    "rationale": "Quando la rete o il server falliscono non succede niente: l'utente aspetta qualcosa che non arriva, e dell'errore non c'è traccia.",
+    "exceptions": "Sono ignorati i file che impostano un gestore per ogni richiesta, con `ajaxError()` o `ajaxSetup()`."
+  },
+  "typescript:jquery-repeated-search": {
+    "source": "0260c77ad0b2339c",
+    "name": "Gli stessi elementi non vanno cercati più volte",
+    "description": "Segnala una funzione che chiama `$()` con lo stesso selettore più di 3 volte.",
+    "rationale": "Ogni chiamata cerca di nuovo in tutta la pagina, e una modifica del selettore va fatta ovunque. Conserva il risultato in una variabile."
+  },
+  "typescript:jquery-native-equivalent": {
+    "source": "b6c0767a5cf49eca",
+    "name": "Ciò che fa il linguaggio non deve richiedere jQuery",
+    "description": "Segnala le funzioni di jQuery su array e oggetti che JavaScript ha già, come `$.each()`, `$.inArray()` e `$.extend()`.",
+    "rationale": "I metodi del linguaggio sono noti a tutti, sono più veloci e hanno i tipi. Conta per chi vuole abbandonare jQuery un po' alla volta, e per questo la regola è spenta per impostazione predefinita.",
+    "exceptions": "`$.extend(true, …)`, che copia anche gli oggetti interni, è ignorato."
+  },
+  "typescript:fixed-wait-in-test": {
+    "source": "0c2c45a77048abcc",
+    "name": "Un test deve aspettare qualcosa, non un po' di tempo",
+    "description": "Segnala `page.waitForTimeout()` di Playwright e `cy.wait()` di Cypress con un numero.",
+    "rationale": "Su una macchina lenta il tempo non basta e il test fallisce senza motivo; su una veloce si perde a ogni esecuzione. Aspetta ciò che serve al passo successivo: un elemento, un testo, una risposta."
+  },
+  "typescript:network-idle-wait": {
+    "source": "da182b76b5c048b9",
+    "name": "Un test non deve aspettare che la rete sia ferma",
+    "description": "Segnala lo stato `networkidle` di Playwright in `waitForLoadState()` e in `waitUntil`.",
+    "rationale": "Significa solo che per mezzo secondo non è partita nessuna richiesta: una pagina che si aggiorna da sola non ci arriva mai, e un'altra ci arriva prima di essere pronta. La documentazione di Playwright lo sconsiglia e dice di controllare ciò che la pagina mostra."
+  },
+  "typescript:debug-command-in-test": {
+    "source": "75d8892e9f13bc19",
+    "name": "I comandi usati per il debug di un test non devono restarci",
+    "description": "Segnala `page.pause()` di Playwright, `cy.pause()` e `cy.debug()` di Cypress, `screen.debug()` e `screen.logTestingPlaygroundURL()` di Testing Library.",
+    "rationale": "`pause()` ferma l'esecuzione finché qualcuno non preme un pulsante, e nella pipeline non lo fa nessuno; gli altri riempiono il log e nascondono i messaggi che contano."
+  },
+  "typescript:forced-action": {
+    "source": "7fe6e3e82608f4a8",
+    "name": "Un test deve agire come può fare un utente",
+    "description": "Segnala l'opzione `force: true` delle azioni di Playwright e Cypress.",
+    "rationale": "Senza `force` l'azione aspetta che l'elemento sia visibile, fermo e non coperto: ciò che serve a una persona per usarlo. Con `force` il test resta verde quando una finestra nasconde il pulsante e nessuno può premerlo."
+  },
+  "typescript:unawaited-browser-step": {
+    "source": "9813e0c94dd0e9d6",
+    "name": "Un test deve aspettare la fine di ogni passo",
+    "description": "Segnala le azioni e i controlli di Playwright, e `waitFor`, `findBy…` e `userEvent` di Testing Library, scritti senza `await`.",
+    "rationale": "Il test prosegue, e spesso finisce, prima del passo: un controllo che fallisce dopo va perso, e il test è verde con una pagina rotta.",
+    "exceptions": "Dove i tipi della libreria sono noti, `typescript:no-floating-promises` segnala già la stessa riga, e questa regola non dice niente."
+  },
+  "typescript:check-without-retry": {
+    "source": "c310ab6de4055bb3",
+    "name": "Un controllo su una pagina deve aspettare la pagina",
+    "description": "Segnala `expect(await locator.isVisible())` e le forme simili di Playwright, e i controlli di Cypress scritti in `.then()`.",
+    "rationale": "Guardano la pagina una volta sola, in quell'istante: se la pagina sta ancora cambiando il test fallisce una volta su dieci. `await expect(locator).toBeVisible()` e `.should()` riprovano finché la pagina è come deve essere, o il tempo è finito."
+  },
+  "typescript:element-handle": {
+    "source": "c172d3278a1e8cec",
+    "name": "Gli elementi vanno trovati con un locator",
+    "description": "Segnala `page.$()` e `page.$$()` di Playwright.",
+    "rationale": "Danno l'elemento com'è adesso: se la pagina lo ridisegna, il test agisce su uno che non c'è più. Un locator cerca di nuovo l'elemento a ogni passo, e lo aspetta. La documentazione di Playwright sconsiglia i primi."
+  },
+  "typescript:cypress-returned-value": {
+    "source": "a74eb8fab65a08c0",
+    "name": "Il valore di un comando Cypress non va conservato in una variabile",
+    "description": "Segnala le variabili che ricevono il risultato di un comando, come `const row = cy.get('tr')`.",
+    "rationale": "Un comando non viene eseguito dove è scritto: si aggiunge a una coda che parte quando la funzione del test è finita. Quello che restituisce è la coda, non l'elemento. Usa un alias (`.as('row')`) o `.then()`.",
+    "exceptions": "`cy.stub()`, `cy.spy()` e `cy.now()`, che rispondono subito, sono ignorati."
+  },
+  "typescript:cypress-async-test": {
+    "source": "bfaa08a05e182b6a",
+    "name": "Un test Cypress non deve essere una funzione async",
+    "description": "Segnala i test scritti come funzioni `async` che usano i comandi di Cypress.",
+    "rationale": "I comandi di Cypress non sono promise e non si possono attendere: vengono eseguiti in una coda loro. Mescolati con `await` vengono eseguiti in un ordine diverso da quello scritto, e il test passa o fallisce per caso."
+  },
+  "typescript:wrong-query": {
+    "source": "59872f34078661e3",
+    "name": "La query deve corrispondere a ciò che il test si aspetta",
+    "description": "Segnala `queryBy…` usato per controllare che un elemento ci sia, e `getBy…` usato per controllare che non ci sia.",
+    "rationale": "`getBy…` ferma il test quando non trova niente: per dire che un elemento è assente può solo fallire. `queryBy…` risponde `null`, e il messaggio dell'errore non mostra la pagina; con `getBy…` la mostra."
+  },
+  "typescript:wait-for-query": {
+    "source": "572696e0c251c989",
+    "name": "Un elemento che compare dopo va trovato con findBy",
+    "description": "Segnala `waitFor()` che esegue soltanto una query `getBy…`.",
+    "rationale": "`findBy…` fa lo stesso in una sola chiamata, restituisce l'elemento e dice di più quando non lo trova."
+  },
+  "typescript:action-in-wait": {
+    "source": "dfa336a109898137",
+    "name": "waitFor() deve soltanto controllare",
+    "description": "Segnala `fireEvent` e `userEvent` usati dentro `waitFor()`.",
+    "rationale": "`waitFor()` esegue di nuovo la sua funzione ogni volta che la pagina cambia, finché non fallisce più: il clic viene fatto un numero imprecisato di volte. Prima agisci, e poi aspetta il risultato."
+  },
+  "typescript:query-by-structure": {
+    "source": "8e932748ede42336",
+    "name": "Un test deve trovare gli elementi come fa un utente",
+    "description": "Segnala `container.querySelector()` e i metodi simili nei test che usano Testing Library.",
+    "rationale": "Nessuno vede classi e id: il test si rompe quando cambia il markup e la pagina funziona ancora, e resta verde quando un pulsante ha perso il suo nome. Cerca il ruolo, l'etichetta o il testo; dove non ce n'è, usa `getByTestId()`.",
+    "exceptions": "Sono ignorati i selettori con un attributo `data-`: come `getByTestId()`, non dipendono dal markup."
   }
 }

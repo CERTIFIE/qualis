@@ -514,5 +514,91 @@
     "name": "アップロードされたファイルは既知の種類に限り、公開フォルダーの外に置く",
     "description": "`public` に保存されるアップロードファイルと、`extension_allowlist` も `content_type_allowlist` もない CarrierWave のアップローダーを報告します。",
     "rationale": "誰でも開けるファイルはスクリプトを含むページかもしれず、サイトはそれを自分のものとして配信します（CWE-434）。必要な種類だけを受け付け、ファイルは `public` の外に保存してください。"
+  },
+  "ruby:cross-site-cookie": {
+    "source": "ff918508b7e5d67c",
+    "name": "他サイトからのリクエストで送られる Cookie は確認が必要です",
+    "description": "`SameSite=None` の Cookie を報告します。",
+    "rationale": "ブラウザーは他のサイトが始めたリクエストにも Cookie を付けるため、ほかに止めるものがなければ、そのサイトは訪問者のセッションで操作できます (CWE-1275)。ウィジェットや一部のサインインには必要です。それ以外では `Lax` か `Strict` が適切です。"
+  },
+  "ruby:weak-content-policy": {
+    "source": "ed7ad6158dafe2b7",
+    "name": "Content-Security-Policy は攻撃者のスクリプトを止める必要があります",
+    "description": "無効にされた `Content-Security-Policy` や、`'unsafe-inline'`、`'unsafe-eval'`、`data:`、任意のサイトからのスクリプトを許すものを報告します。",
+    "rationale": "このポリシーは、利用者のテキストが HTML としてページに入ったときの最後の防御です (CWE-79)。どのスクリプトを実行してよいかを定めます。これらのソースを許すと攻撃者のスクリプトも実行でき、ポリシーの保護は見かけだけになります。",
+    "exceptions": "nonce やハッシュと並ぶ `'unsafe-inline'` は、ブラウザーも無視するため対象外です。"
+  },
+  "ruby:weak-transport-security": {
+    "source": "542e1f150804590d",
+    "name": "Strict-Transport-Security は有効にし、長く保つ必要があります",
+    "description": "無効にされた、または期間が 180 日未満の `Strict-Transport-Security` を報告します。",
+    "rationale": "このヘッダーがあると、ブラウザーは自動的に HTTPS を使います。読み込むまでの間と期限が切れた後は、最初のリクエストが HTTP で送られることがあり、ネットワーク上の誰かがそれを読んでサイトの代わりに応答できます (CWE-319)。"
+  },
+  "ruby:open-framing": {
+    "source": "fb82a9364d931eb1",
+    "name": "他のサイトが自分のページ内にこのページを表示できないようにします",
+    "description": "取り除かれた `X-Frame-Options`、`ALLOWALL` や `ALLOW-FROM` のようにブラウザーが知らない値、任意のサイトに開かれた `frame-ancestors` を報告します。",
+    "rationale": "他のサイトは、自分のボタンの上に見えないフレームでこのページを重ねられます。訪問者はそこをクリックし、自分のセッションでここの何かを承認してしまいます (クリックジャッキング、CWE-1021)。",
+    "exceptions": "`X-Frame-Options` に代わる `frame-ancestors` を設定しているファイルは、古いヘッダーを取り除いてもかまいません。"
+  },
+  "ruby:content-type-guessing": {
+    "source": "de55d68e885e2822",
+    "name": "ブラウザーにファイルの種類を推測させないようにします",
+    "description": "取り除かれた、または `nosniff` 以外の値を持つ `X-Content-Type-Options` を報告します。",
+    "rationale": "これがないと、ブラウザーは内容を見てファイルの種類を決めます。利用者がアップロードした画像やテキストが、サイトのスクリプトとして実行されることがあります (CWE-79)。"
+  },
+  "ruby:leaky-referrer": {
+    "source": "91a92b6859fa14ca",
+    "name": "ページのアドレスを他のサイトに送らないようにします",
+    "description": "`Referrer-Policy` の値 `unsafe-url` と `no-referrer-when-downgrade` を報告します。",
+    "rationale": "他サイトへのリンクや画像のすべてが、識別子、検索語、トークンを含むページのアドレス全体を受け取ります (CWE-200)。ブラウザーの既定の動作である `strict-origin-when-cross-origin` は、サイトの名前だけを送ります。"
+  },
+  "ruby:old-xss-filter": {
+    "source": "403e2dee12241ff3",
+    "name": "ブラウザーの古い XSS フィルターは無効のままにします",
+    "description": "`1` や `1; mode=block` のように、フィルターを有効にする `X-XSS-Protection` を報告します。",
+    "rationale": "現在のブラウザーにはこのフィルターがないため、このヘッダーは誰も守りません。古いブラウザーでは、攻撃者がこれを使って安全なページのスクリプトを止め、もともとなかった穴を開けられます。OWASP は、`0` を送るか何も送らず、クロスサイトスクリプティング (CWE-79) は `Content-Security-Policy` で止めるよう勧めています。"
+  },
+  "ruby:server-disclosure": {
+    "source": "561bb9502a299e7b",
+    "name": "応答でサーバーの構成を明かさないようにします",
+    "description": "`X-Powered-By`、`X-AspNet-Version`、`X-AspNetMvc-Version`、バージョン付きの `Server`、そしてそれらを送る設定を報告します。",
+    "rationale": "既知の穴があるサーバーを探す者は、サーバーが名乗るフレームワークとバージョンで見つけます (CWE-200)。これらのヘッダーを必要とする人はほかにいません。"
+  },
+  "ruby:shared-private-page": {
+    "source": "7bc2950022e99200",
+    "name": "ある利用者のページを共有キャッシュに残さないようにします",
+    "description": "同じコードが利用者を識別したりサインインを求めたりしているのに、共有キャッシュが保存できる応答 (`public`、`s-maxage`) を報告します。",
+    "rationale": "プロキシや CDN は、保存したものを同じアドレスを求めた誰にでも渡します。ある利用者のデータが別の利用者に届きます (CWE-524)。`private` を使い、機密データには `no-store` を使ってください。"
+  },
+  "ruby:rails-unchecked-object-access": {
+    "source": "2a63f77f65c0fc59",
+    "name": "オブジェクトを渡す前に、誰のものかを確認します",
+    "description": "サインインを求め、リクエストの識別子でオブジェクトを読みながら、利用者が誰かを一度も見ない関数を報告します。",
+    "rationale": "サインインした人がアドレスの番号を変えるだけで、他人のオブジェクトを読んだり変更したりできます (CWE-639)。API で最も多く、最も悪用される穴です。利用者のオブジェクトの中から探すか、所有者を比較してください。"
+  },
+  "ruby:rails-unbounded-page-size": {
+    "source": "46255d81eeccb4ca",
+    "name": "受け取る行数をクライアントに決めさせないようにします",
+    "description": "行数が上限なしでリクエストから決まるクエリを報告します。",
+    "rationale": "一千万行を求める一つのリクエストがサーバーのメモリを埋め、全員のデータベースを占有します。全データをコピーする最も速い方法でもあります (CWE-770)。求められた数と自分で決めた上限の小さいほうを使ってください。"
+  },
+  "ruby:rails-login-without-limit": {
+    "source": "cf3834e194413df4",
+    "name": "サインインの試行には上限が必要です",
+    "description": "近くに試行を制限したり数えたりするものがないまま、パスワードを確認するコードを報告します。",
+    "rationale": "プログラムは毎分数千のパスワードや他のサイトから盗まれたものを、当たるまで試します (CWE-307)。アドレスごと、アカウントごとにリクエストを制限し、何度か間違えたらしばらくアカウントをロックしてください。すでにプロキシが行っている場合は、安全として印を付けてください。"
+  },
+  "ruby:rails-unverified-webhook": {
+    "source": "514241cbb2836655",
+    "name": "Webhook は送信者を確認する必要があります",
+    "description": "周囲のコードが署名も秘密の値も確認しないまま Webhook を受け取る関数を報告します。",
+    "rationale": "Webhook のアドレスは誰にでも開かれています。見つけた人は、注文が支払われたと告げることができます (CWE-345)。呼び出すサービスは各メッセージに署名します。署名を再計算し、一定時間で比較してください。"
+  },
+  "ruby:rails-change-on-get": {
+    "source": "0d86a0d1f729107b",
+    "name": "GET リクエストでデータを変更しないようにします",
+    "description": "アクション `create`、`update`、`destroy` で GET に応答するルートを報告します。",
+    "rationale": "他サイトのリンクや画像だけで訪問者のセッションによる GET を始められ、偽造リクエストへの保護は GET を見ません (CWE-352)。ブラウザー、検索エンジン、メッセージのプレビューも自動的にリンクを開きます。POST、PUT、PATCH、DELETE を使ってください。"
   }
 }
