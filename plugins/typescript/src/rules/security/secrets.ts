@@ -170,7 +170,7 @@ export const weakPasswordHash: Rule = {
 };
 
 const SIGNATURE =
-  /(signature|hmac|secret|api_?key|(access|auth|csrf|xsrf|secret|reset|expected|provided|valid)_?token)$/i;
+  /(signature|hmac|secret|api_?key|(access|auth|api|csrf|xsrf|secret|reset|expected|provided|valid)_?token)$/i;
 const isCompared = (node: ts.Expression) => {
   const e = bare(node);
 

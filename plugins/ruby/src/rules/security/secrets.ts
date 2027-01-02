@@ -188,7 +188,7 @@ export const weakPasswordHash: Rule = {
 };
 
 const SIGNATURE =
-  /(signature|hmac|secret|api_?key|(access|auth|csrf|xsrf|secret|reset|expected|provided|valid)_?token)$/i;
+  /(signature|hmac|secret|api_?key|(access|auth|api|csrf|xsrf|secret|reset|expected|provided|valid)_?token)$/i;
 
 /** The name of a compared value: also of `params[:signature]` and `request.headers["X-Signature"]`. */
 function comparedName(node: Node): string {
@@ -200,7 +200,15 @@ function comparedName(node: Node): string {
     return key?.type === "simple_symbol" ? key.text.slice(1) : ((key && literalText(key)) ?? "");
   }
 
-  return n.type === "identifier" || n.type === "call" ? (callOf(n).name ?? "") : n.text;
+  const { name = "", args } = callOf(n);
+  const [key] = name === "fetch" ? args : [];
+
+  // `ENV.fetch("API_TOKEN")`.
+  if (key) {
+    return literalText(key) ?? "";
+  }
+
+  return n.type === "identifier" || n.type === "call" ? name : n.text;
 }
 
 const COMPARED = new Set(["identifier", "instance_variable", "call", "element_reference", "constant"]);

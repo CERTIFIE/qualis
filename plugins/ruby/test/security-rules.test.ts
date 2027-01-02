@@ -87,7 +87,7 @@ const CASES: [id: string, reported: number[], code: string[]][] = [
     [
       "a if signature == expected",
       "a if request.headers['X-Signature'] != digest(body)",
-      "a if params[:api_key] == user.key",
+      "a if params[:api_key] == ENV.fetch('API_TOKEN')",
       "a if signature == nil || signature == 'x' || api_key.size == size",
       "a if b == c || token == following",
     ],
