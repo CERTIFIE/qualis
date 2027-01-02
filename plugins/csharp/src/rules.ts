@@ -3,6 +3,17 @@ import { swappedArguments } from "./rules/arguments.js";
 import { noAsyncVoid, noBlockingAsync } from "./rules/async.js";
 import { duplicateBranches, duplicateCondition, incompleteSwitch } from "./rules/branches.js";
 import { skippedTest, testWithoutCheck, unfinishedCheck } from "./rules/testing.js";
+import {
+  functionTooLong,
+  nestingTooDeep,
+  nestedConditional,
+  duplicateFunction,
+  mergeableIf,
+  booleanBranches,
+  repeatedText,
+  magicNumber,
+} from "./rules/maintainability.js";
+import { unusedPrivateMethod, unusedParameter, emptyMethod, consoleOutput } from "./rules/unused-members.js";
 import { cognitiveComplexity } from "./rules/cognitive.js";
 import { commentedOutCode, todoComment } from "./rules/comments.js";
 import { noWeakCipher, noWeakHash } from "./rules/crypto.js";
@@ -98,4 +109,16 @@ export const RULES: Rule[] = [
   skippedTest,
   testWithoutCheck,
   unfinishedCheck,
+  functionTooLong,
+  nestingTooDeep,
+  nestedConditional,
+  duplicateFunction,
+  mergeableIf,
+  booleanBranches,
+  repeatedText,
+  magicNumber,
+  unusedPrivateMethod,
+  unusedParameter,
+  emptyMethod,
+  consoleOutput,
 ];

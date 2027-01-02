@@ -3,6 +3,17 @@ import { swappedArguments } from "./rules/arguments.js";
 import { noCommandInjection, noDebugger, noEval } from "./rules/code-execution.js";
 import { commentedOutCode, todoComment } from "./rules/comments.js";
 import { MARKUP } from "./rules/accessibility.js";
+import {
+  functionTooLong,
+  nestingTooDeep,
+  nestedConditional,
+  duplicateFunction,
+  mergeableIf,
+  booleanBranches,
+  repeatedText,
+  magicNumber,
+} from "./rules/maintainability.js";
+import { globalVariable, classVariable, methodMissingAlone } from "./rules/shared-state.js";
 import { cognitiveComplexity, fileTooLong, functionComplexity, tooManyParameters } from "./rules/complexity.js";
 import { railsMissingAuthorization, railsUnrestrictedUpload } from "./rules/rails/access.js";
 import { railsAnchoredFormat, railsNoSkippedValidations } from "./rules/rails/models.js";
@@ -96,6 +107,17 @@ const RUBY_RULES: Rule[] = [
   testWithoutCheck,
   unfinishedCheck,
   duplicateTestName,
+  functionTooLong,
+  nestingTooDeep,
+  nestedConditional,
+  duplicateFunction,
+  mergeableIf,
+  booleanBranches,
+  repeatedText,
+  magicNumber,
+  globalVariable,
+  classVariable,
+  methodMissingAlone,
 ];
 
 /** The rules about Ruby on Rails: they run on the files of the projects that use it. */

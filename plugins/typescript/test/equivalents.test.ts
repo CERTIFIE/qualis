@@ -10,7 +10,7 @@ const fromEslintPack = createRequire(
 );
 
 /** The plugins of ESLint that this repository does not install. */
-const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest)\//;
+const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest|import|import-x|n)\//;
 
 /** The rules a plugin prefix stands for, from the installed packages. */
 function installedRules(): Map<string, Set<string>> {
@@ -103,6 +103,9 @@ describe("equivalent rules of other linters", () => {
       "typescript:unstopped-timer",
       "typescript:cognitive-complexity",
       "typescript:commented-out-code",
+      "typescript:duplicate-function",
+      "typescript:mergeable-if",
+      "typescript:repeated-text",
     ]);
   });
 });

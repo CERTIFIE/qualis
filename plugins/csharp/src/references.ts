@@ -261,4 +261,21 @@ export const REF = {
     "Best practices for regular expressions in .NET",
     "https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-regex",
   ),
+  cwe489: cwe(489, "Active Debug Code"),
+  cwe1071: cwe(1071, "Empty Code Block"),
+  ide0051: learn(
+    "IDE0051",
+    "IDE0051: Remove unused private member",
+    "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0051",
+  ),
+  ide0060: learn(
+    "IDE0060",
+    "IDE0060: Remove unused parameter",
+    "https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0060",
+  ),
+  dotnetLogging: learn(
+    undefined,
+    "Logging in C# and .NET",
+    "https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/overview",
+  ),
 } as const;

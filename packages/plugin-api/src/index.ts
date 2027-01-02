@@ -39,3 +39,4 @@ export {
 } from "./helpers.js";
 export { Accessibility, MARKUP_RULES, type MarkupRuleId } from "./accessibility.js";
 export { Markup, type MarkupElement } from "./markup.js";
+export { Maintainability, MAINTAINABILITY_RULES } from "./maintainability.js";

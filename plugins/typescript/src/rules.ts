@@ -16,6 +16,15 @@ import {
 } from "./rules/testing/tests.js";
 import { swappedArguments } from "./rules/arguments.js";
 import { duplicateBranches } from "./rules/branches.js";
+import {
+  booleanBranches,
+  duplicateFunction,
+  functionTooLong,
+  mergeableIf,
+  nestingTooDeep,
+  repeatedText,
+} from "./rules/maintainability.js";
+import { importCycle, undeclaredPackage } from "./rules/modules.js";
 import { cognitiveComplexityRule } from "./rules/cognitive.js";
 import { noEval, noImpliedEval, noOsCommandInjection } from "./rules/code-execution.js";
 import { commentedOutCode, todoComment } from "./rules/comments.js";
@@ -170,4 +179,12 @@ export const RULES: Rule[] = [
   testWithoutCheck,
   unfinishedCheck,
   duplicateTestName,
+  functionTooLong,
+  nestingTooDeep,
+  duplicateFunction,
+  mergeableIf,
+  booleanBranches,
+  repeatedText,
+  importCycle,
+  undeclaredPackage,
 ];

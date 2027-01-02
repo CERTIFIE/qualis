@@ -24,10 +24,10 @@ describe("rule examples", () => {
     expect(definitions.filter((rule) => rule.rationale.length <= 40).map((rule) => rule.id)).toEqual([]);
   });
 
-  const noncompliant = definitions.flatMap((d) =>
-    d.noncompliantExample ? [[d.id, d.noncompliantExample] as const] : [],
-  );
-  const compliant = definitions.flatMap((d) => (d.compliantExample ? [[d.id, d.compliantExample] as const] : []));
+  /** The rules that need a whole project have their examples in `modules.test.ts`. */
+  const ofFiles = definitions.filter(({ id }) => !/:(import-cycle|undeclared-package)$/.test(id));
+  const noncompliant = ofFiles.flatMap((d) => (d.noncompliantExample ? [[d.id, d.noncompliantExample] as const] : []));
+  const compliant = ofFiles.flatMap((d) => (d.compliantExample ? [[d.id, d.compliantExample] as const] : []));
 
   it.each(noncompliant)("%s reports its noncompliant example", async (id, example) => {
     const result = await analyzeSnippet(example, {

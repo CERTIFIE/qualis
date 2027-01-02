@@ -43,6 +43,7 @@ export const REF = {
   cwe755: cwe(755, "Improper Handling of Exceptional Conditions"),
   cwe1069: cwe(1069, "Empty Exception Block"),
   cwe390: cwe(390, "Detection of Error Condition Without Action"),
+  cwe1047: cwe(1047, "Modules with Circular Dependencies"),
   cwe1121: cwe(1121, "Excessive McCabe Cyclomatic Complexity"),
   cwe1064: cwe(1064, "Invokable Control Element with Signature Containing an Excessive Number of Parameters"),
   cwe1080: cwe(1080, "Source Code File with Excessive Number of Lines of Code"),
@@ -398,4 +399,13 @@ export const REF = {
   vitestSkip: vitest("Test API Reference: test.skip", "#test-skip"),
   vitestTest: vitest("Test API Reference: test", "#test"),
   vitestExpect: vitest("expect", "expect"),
+  mdnCyclicImports: mdn(
+    "JavaScript modules: cyclic imports",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#cyclic_imports",
+  ),
+  npmDependencies: {
+    publisher: "npm Docs",
+    title: "package.json: dependencies",
+    url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-json#dependencies",
+  },
 } as const;

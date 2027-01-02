@@ -15,6 +15,7 @@ import {
 } from "@qualis/plugin-api";
 import { executableLines } from "./executable-lines.js";
 import { halstead } from "./halstead.js";
+import { ProjectFacts } from "./project.js";
 import { RULES } from "./rules.js";
 import { toIssue, type Rule, type RuleContext } from "./rules/context.js";
 import { collectImports } from "./rules/imports.js";
@@ -85,12 +86,13 @@ function compilerOptions(baseDir: string, tsconfig: string | undefined): ts.Comp
 }
 
 interface State {
+  project: ProjectFacts;
   program: ts.Program | undefined;
   checker: ts.TypeChecker | undefined;
 }
 
 function createPlugin(): LanguagePlugin {
-  const state: State = { program: undefined, checker: undefined };
+  const state: State = { project: new ProjectFacts([], undefined), program: undefined, checker: undefined };
 
   const prepare = (ctx: PrepareContext) => {
     const options = ctx.options as { typeCheck?: boolean; tsconfig?: string };
@@ -106,6 +108,11 @@ function createPlugin(): LanguagePlugin {
       });
 
       state.checker = state.program.getTypeChecker();
+
+      state.project = new ProjectFacts(
+        ctx.files.map((file) => file.absolutePath),
+        state.program,
+      );
     } catch (error) {
       state.program = undefined;
       state.checker = undefined;
@@ -156,6 +163,7 @@ function createPlugin(): LanguagePlugin {
     const context = (rule: Rule, params: RuleContext["params"]): RuleContext => ({
       sf,
       checker,
+      project: state.project,
       params,
       lines,
       comments,
@@ -211,6 +219,7 @@ function createPlugin(): LanguagePlugin {
     dispose() {
       state.program = undefined;
       state.checker = undefined;
+      state.project = new ProjectFacts([], undefined);
     },
   });
 }

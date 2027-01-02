@@ -258,4 +258,15 @@ export const REF = {
     title: "Basic structure (describe/it)",
     url: "https://rspec.info/features/3-13/rspec-core/example-groups/basic-structure/",
   } satisfies Reference,
+  cwe1108: cwe(1108, "Excessive Reliance on Global Variables"),
+  rubyClassVariables: {
+    publisher: "Ruby Documentation",
+    title: "Assignment: Class Variables",
+    url: "https://docs.ruby-lang.org/en/3.4/syntax/assignment_rdoc.html#label-Class+Variables",
+  } satisfies Reference,
+  rubyRespondToMissing: {
+    publisher: "Ruby Documentation",
+    title: "Object#respond_to_missing?",
+    url: "https://docs.ruby-lang.org/en/3.4/Object.html#method-i-respond_to_missing-3F",
+  } satisfies Reference,
 } as const;
