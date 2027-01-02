@@ -8,7 +8,7 @@ import { FunctionMeasures } from "../metrics/function-measures.js";
 import { IssueRatings } from "../metrics/issue-ratings.js";
 import { MeasureMath } from "../metrics/measure-math.js";
 import { SourceMask } from "../sensitive/source-mask.js";
-import { TestReports, TestSummary } from "../tests/index.js";
+import { TestReports, TestSummary } from "../test-reports/index.js";
 import type { RunContext } from "./run-context.js";
 import type { CoverageInput } from "./inputs-phase.js";
 import type { AnalyzedFile } from "./issues-phase.js";

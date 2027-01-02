@@ -189,7 +189,7 @@ function createPlugin(): LanguagePlugin {
       functions: structure.functions.map((f) => f.metrics),
       halstead: halstead(sf, leaves),
       codeLines: [...code].sort((a, b) => a - b),
-      executableLines: executableLines(sf, leaves, lines),
+      executableLines: executableLines(sf, lines),
       cpdTokens: cpdTokens(sf, leaves, lines),
       diagnostics,
     };

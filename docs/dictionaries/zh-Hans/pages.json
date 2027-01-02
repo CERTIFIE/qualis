@@ -73,7 +73,8 @@
     "brakeman": "运行机器上安装的 Brakeman，它在 Ruby on Rails 应用中跟踪请求的数据。",
     "roslyn": "利用已编译项目的语义信息运行 Microsoft 的 .NET 代码分析规则（CA）。",
     "typescript": "使用 TypeScript 编译器 API 分析 TypeScript 和 JavaScript（语法和类型信息）。",
-    "sensitive-data": "在 git 未忽略的文件中查找机密信息和个人数据，不论其语言。"
+    "sensitive-data": "在 git 未忽略的文件中查找机密信息和个人数据，不论其语言。",
+    "source-text": "查找会改变文件阅读方式的不可见字符，不论文件使用何种语言。"
   },
   "rule": {
     "configuration": "配置",

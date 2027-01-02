@@ -40,7 +40,7 @@ describe("rule packs", () => {
     expect(validate("report", report).errors).toEqual([]);
     expect(report.tool.plugins.map((p) => `${p.id}:${p.kind}`)).toEqual(["txt:language", "pack:rule-pack"]);
     expect(report.issues.map((i) => `${i.ruleId}@${i.range.startLine}`)).toEqual(["pack:todo@2"]);
-    expect(report.rules.map((r) => r.id)).toEqual(["pack:todo"]);
+    expect(report.rules.map((r) => r.id)).toEqual(["pack:todo", "source-text:bidirectional-characters"]);
     expect(report.diagnostics.some((d) => d.message === "Rule txt:todo is superseded by pack:todo")).toBe(true);
   });
 

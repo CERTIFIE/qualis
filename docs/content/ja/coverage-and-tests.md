@@ -1,7 +1,7 @@
 ---
 title: カバレッジとテスト
 description: コードカバレッジ（LCOV、Cobertura、OpenCover、JaCoCo、Clover、Go）とテスト結果（JUnit XML、TRX）を取り込みます。
-source: 2be169140f6cc6cd
+source: fc96eb2e6a6ed3fb
 ---
 Qualis は、テストランナーが出力したレポートを読み取ります。`coverage.reports` と `tests.reports`（glob パターン）、または `--coverage` と `--tests` で設定します。[`tests.run`](#run-the-tests-before-the-analysis) に記載したコマンドで、解析の前に Qualis 自身がテストを実行することもできます。
 
@@ -80,7 +80,7 @@ Qualis がテストを実行するのは、`tests.run` に指定があり、プ�
 テストランナーは通常、テストが読み込んだファイルだけを報告します。どのテストもインポートしないページやモジュールはまったく現れず、無視するとカバレッジが過大になります。そのため Qualis は既定で（`coverage.missingFiles: "uncovered"`）、どのレポートにも出てこない解析済みのソースファイルをすべて **未カバー** として数えます。カバー対象の行は、言語プラグインが提供する場合はカバレッジツールが計測対象とする行（`executableLines`）、それ以外の場合はコード行です。これは、少なくとも 1 つのレポートに現れる言語にだけ適用されます。TypeScript のカバレッジはあるが .NET のカバレッジはないプロジェクトが、C# のファイルのせいで不利になることはありません。レポートでは、これらのファイルに `coverage.notInReports: true` が付きます。
 
 > [!NOTE]
-> レポートにないファイルのカバー対象の行は見積もりです。C# プラグインは coverlet と同じように、文、メソッド本体の波括弧、式本体、初期化子を数えます。実際のプロジェクトでは、coverlet が計測した行との差は 6% 以内でした。インターフェイスは行を数えません。TypeScript プラグインはコード行を使います。これは V8 ベースのカバレッジ（Node.js、c8）に非常に近く、文ベースのカバレッジ（Istanbul）より多くなります。Ruby プラグインは、Ruby 自身の `Coverage` モジュールが対象とする行を数えます。正確な値を得るには、すべてのソースファイルを報告するようにテストランナーを設定するか（たとえば Vitest の `coverage.include`、c8 の `--all`）、`coverage.missingFiles` を `"ignore"` にしてそのようなファイルを除いてください。
+> レポートにないファイルのカバー対象の行は見積もりです。C# プラグインは coverlet と同じように、文、メソッド本体の波括弧、式本体、初期化子を数えます。実際のプロジェクトでは、coverlet が計測した行との差は 6% 以内でした。インターフェイスは行を数えません。TypeScript プラグインは、Istanbul や Vitest と同じように各文の最初の行を数えます。Node.js と c8 はすべての行を報告するため、それらのレポートと併せると、レポートにないファイルの比重は記載されたファイルより小さくなります。Ruby プラグインは、Ruby 自身の `Coverage` モジュールが対象とする行を数えます。正確な値を得るには、すべてのソースファイルを報告するようにテストランナーを設定するか（たとえば Vitest の `coverage.include`、c8 の `--all`）、`coverage.missingFiles` を `"ignore"` にしてそのようなファイルを除いてください。
 
 テストコード（[`tests.sources`](configuration.html#test-code)）がカバーされることは求められません。レポートからも、レポートにないファイルからも除かれます。ほかのファイルは `coverage.exclude` で除外します。既定の一覧は `**/*.d.ts`、`**/*.config.{js,cjs,mjs,ts,cts,mts}`、`**/*.{gemspec,rake,ru}`、`**/config/{application,boot,environment,importmap,puma,routes}.rb`、`**/config/{environments,initializers}/**/*.rb` と `**/db/{migrate/**/*,seeds}.rb` です。`coverage.exclude` を設定すると、この一覧は置き換えられます。
 

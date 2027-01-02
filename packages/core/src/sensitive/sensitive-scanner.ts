@@ -1,4 +1,3 @@
-import { Suppressions } from "@qualis/plugin-api";
 import { ContactData } from "./contact-data.js";
 import { KeyMaterial } from "./key-material.js";
 import { KnownTokens } from "./known-tokens.js";
@@ -9,6 +8,7 @@ import type { SensitiveDetector } from "./sensitive-detector.js";
 import type { SensitiveFile } from "./sensitive-file.js";
 import type { SensitiveFinding } from "./sensitive-finding.js";
 import { SensitiveRules } from "./sensitive-rules.js";
+import { TextSuppressions } from "../text-suppressions.js";
 import { WrittenCredentials } from "./written-credentials.js";
 
 /** Looks for secrets and personal data in the text of a file. */
@@ -26,7 +26,7 @@ export class SensitiveScanner {
 
   /** What the file holds, in the order of the text, without what its `qualis-ignore` comments accept. */
   static scan(file: SensitiveFile): SensitiveFinding[] {
-    const accepted = SensitiveScanner.suppressions(file);
+    const accepted = TextSuppressions.of(file.text, file.lines);
 
     return SensitiveScanner.find(file).filter(({ rule, start }) => {
       return !accepted.isSuppressed(`${SensitiveRules.PLUGIN_ID}:${rule}`, file.lines.lineOf(start));
@@ -46,16 +46,5 @@ export class SensitiveScanner {
     }
 
     return found.sort((a, b) => a.start - b.start);
-  }
-
-  /** The directives of any line: how a comment is written depends on the language of the file. */
-  private static suppressions({ text, lines }: SensitiveFile): Suppressions {
-    const comments = [...text.matchAll(/qualis-ignore-[^\r\n]*/g)].map((match) => {
-      const line = lines.lineOf(match.index);
-
-      return { startLine: line, endLine: line, text: match[0] };
-    });
-
-    return Suppressions.parse(comments);
   }
 }

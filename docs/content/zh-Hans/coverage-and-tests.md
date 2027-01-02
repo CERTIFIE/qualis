@@ -1,7 +1,7 @@
 ---
 title: 覆盖率和测试
 description: 导入代码覆盖率（LCOV、Cobertura、OpenCover、JaCoCo、Clover、Go）和测试结果（JUnit XML、TRX）。
-source: 2be169140f6cc6cd
+source: fc96eb2e6a6ed3fb
 ---
 Qualis 读取您的测试运行器生成的报告。用 `coverage.reports` 和 `tests.reports`（glob 模式）或 `--coverage` 和 `--tests` 进行配置。Qualis 也可以在分析前用 [`tests.run`](#run-the-tests-before-the-analysis) 中列出的命令自行运行测试。
 
@@ -80,7 +80,7 @@ Qualis 读取您的测试运行器生成的报告。用 `coverage.reports` 和 `
 测试运行器通常只报告测试加载过的文件：没有任何测试导入的页面或模块根本不会出现，忽略它们会高估覆盖率。因此默认情况下（`coverage.missingFiles: "uncovered"`），Qualis 会把没有任何报告提到的每个被分析的源文件计为**未覆盖**。如果语言插件提供了覆盖率工具会插桩的行，就以这些行作为待覆盖的行（`executableLines`），否则使用其代码行。这只适用于至少出现在一份报告中的语言：有 TypeScript 覆盖率而没有 .NET 覆盖率的项目，不会因其 C# 文件而受到影响。在报告中，这些文件带有 `coverage.notInReports: true`。
 
 > [!NOTE]
-> 缺失文件的待覆盖行是估算值。C# 插件像 coverlet 一样，计入语句、方法体的花括号、表达式体和初始化器；在一个真实项目中，结果与 coverlet 插桩的行相差不超过 6%，接口则不计任何行。TypeScript 插件使用代码行，与基于 V8 的覆盖率（Node.js、c8）非常接近，并高于基于语句的覆盖率（Istanbul）。Ruby 插件标记的是 Ruby 自带的 `Coverage` 模块会标记的行。要获得精确值，请将测试运行器配置为报告所有源文件（例如 Vitest 的 `coverage.include`、c8 的 `--all`），或将 `coverage.missingFiles` 设为 `"ignore"` 以排除此类文件。
+> 缺失文件的待覆盖行是估算值。C# 插件像 coverlet 一样，计入语句、方法体的花括号、表达式体和初始化器；在一个真实项目中，结果与 coverlet 插桩的行相差不超过 6%，接口则不计任何行。TypeScript 插件像 Istanbul 和 Vitest 一样，计入每条语句的第一行；Node.js 和 c8 会报告每一行，因此与它们的报告一起使用时，缺失文件的权重低于报告中列出的文件。Ruby 插件标记的是 Ruby 自带的 `Coverage` 模块会标记的行。要获得精确值，请将测试运行器配置为报告所有源文件（例如 Vitest 的 `coverage.include`、c8 的 `--all`），或将 `coverage.missingFiles` 设为 `"ignore"` 以排除此类文件。
 
 测试代码（[`tests.sources`](configuration.html#test-code)）从不要求被覆盖：它不计入报告，也不计入缺失的文件。其他文件用 `coverage.exclude` 排除；默认列表包含 `**/*.d.ts`、`**/*.config.{js,cjs,mjs,ts,cts,mts}`、`**/*.{gemspec,rake,ru}`、`**/config/{application,boot,environment,importmap,puma,routes}.rb`、`**/config/{environments,initializers}/**/*.rb` 和 `**/db/{migrate/**/*,seeds}.rb`。设置 `coverage.exclude` 会替换该列表。
 

@@ -68,9 +68,10 @@ export type { PluginCheckFinding, PluginCheckReport } from "./plugins/plugin-che
 export { RuleResolver } from "./rule-resolver.js";
 export type { RuleResolution } from "./rule-resolution.js";
 export { SensitiveRules } from "./sensitive/sensitive-rules.js";
+export { SourceTextRules } from "./source-text/source-text-rules.js";
 export { UncoveredFiles } from "./analysis/uncovered-files.js";
 export { SarifExport } from "./sarif-export.js";
-export { JunitReport, TestReports, TestSummary, TrxReport } from "./tests/index.js";
+export { JunitReport, TestReports, TestSummary, TrxReport } from "./test-reports/index.js";
 export { TestRunnerDetector } from "./test-runner-detector.js";
 export type { TestRunnerHint } from "./test-runner-hint.js";
 export { SchemaValidator } from "./schema-validator.js";

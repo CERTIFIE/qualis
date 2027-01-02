@@ -1,7 +1,7 @@
 ---
 title: 新代码
 description: Qualis 如何判断哪些行是新的，以及在这些行上度量什么。
-source: 428668effc5ee384
+source: 75193f25309c753a
 ---
 新代码是自参考以来**新增或更改**的每一行，包括工作树中尚未提交的更改。git 尚未跟踪的文件整个都是新的。被删除的行不是新代码。
 
@@ -9,7 +9,7 @@ source: 428668effc5ee384
 
 | `newCode.reference` | 行为 |
 |---|---|
-| `"auto"`（默认） | 在拉取请求中，使用 CI 变量给出的目标分支（`GITHUB_BASE_REF`、`SYSTEM_PULLREQUEST_TARGETBRANCH`、`CI_MERGE_REQUEST_TARGET_BRANCH_NAME`）。否则使用默认分支：`origin/HEAD`，然后依次是 `origin/main`、`origin/master`、`main`、`master`。在默认分支本身上没有新代码。 |
+| `"auto"`（默认） | 在拉取请求中，使用 CI 变量给出的目标分支（`GITHUB_BASE_REF`、`SYSTEM_PULLREQUEST_TARGETBRANCH`、`CI_MERGE_REQUEST_TARGET_BRANCH_NAME`）。否则使用默认分支：`origin/HEAD`，然后依次是 `origin/main`、`origin/master`、`main`、`master`。如果 `origin/HEAD` 与 `HEAD` 没有共同的提交（例如历史被重写之后），则使用其余分支中第一个有共同提交的分支。在默认分支本身上没有新代码。 |
 | `"origin/main"`、标签或提交 | 与此参考进行比较。如果它不存在，分析会以退出代码 2 失败。 |
 | `null` | 关闭新代码检测。 |
 

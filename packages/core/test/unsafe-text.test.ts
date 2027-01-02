@@ -18,6 +18,6 @@ describe("unsafe characters", () => {
     expect(hasUnsafeCharacters("a\u001b[2Jb")).toBe(true);
     expect(hasUnsafeCharacters("plain\ttext\n")).toBe(false);
     expect(hasUnsafeCharacters("plain\ttext\n", true)).toBe(true);
-    expect(withoutUnsafeCharacters("a\u001b[2Jb‮c\nd")).toBe("a[2Jbc\nd");
+    expect(withoutUnsafeCharacters("a\u001b[2Jb\u202ec\nd")).toBe("a[2Jbc\nd");
   });
 });

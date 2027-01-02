@@ -1,7 +1,7 @@
 ---
 title: 新しいコード
 description: Qualis がどの行を新しいと判断し、それについて何を測定するか。
-source: 428668effc5ee384
+source: 75193f25309c753a
 ---
 新しいコードとは、基準以降に **追加または変更された** すべての行で、作業ツリーのコミットされていない変更も含みます。git がまだ追跡していないファイルは全体が新しいものとなります。削除された行は新しいコードではありません。
 
@@ -9,7 +9,7 @@ source: 428668effc5ee384
 
 | `newCode.reference` | 動作 |
 |---|---|
-| `"auto"`（既定） | プルリクエストでは、CI の変数（`GITHUB_BASE_REF`、`SYSTEM_PULLREQUEST_TARGETBRANCH`、`CI_MERGE_REQUEST_TARGET_BRANCH_NAME`）から得た対象ブランチ。それ以外では既定のブランチ：`origin/HEAD`、次に `origin/main`、`origin/master`、`main`、`master`。既定のブランチそのものには新しいコードはありません。 |
+| `"auto"`（既定） | プルリクエストでは、CI の変数（`GITHUB_BASE_REF`、`SYSTEM_PULLREQUEST_TARGETBRANCH`、`CI_MERGE_REQUEST_TARGET_BRANCH_NAME`）から得た対象ブランチ。それ以外では既定のブランチ：`origin/HEAD`、次に `origin/main`、`origin/master`、`main`、`master`。履歴を書き換えた後のように、`origin/HEAD` に `HEAD` と共通のコミットがないときは、共通のコミットを持つ最初の候補を使います。既定のブランチそのものには新しいコードはありません。 |
 | `"origin/main"`、タグ、またはコミット | この基準と比較します。存在しない場合、解析は終了コード 2 で失敗します。 |
 | `null` | 新しいコードの検出を無効にします。 |
 

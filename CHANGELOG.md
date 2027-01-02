@@ -48,9 +48,22 @@ tags and commits are not in this one.
 - `runTool` in `@qualis/plugin-api`, for the plugins that run a program of the
   machine: it finds it only in the folders of `PATH`, and runs it out of the
   analysed project.
+- Invisible characters: the rule `source-text:bidirectional-characters` reports
+  the Unicode control characters that show a line in a different order than the
+  one it is read in, in text files of any language. They can hide malicious code
+  from a review ("Trojan Source", CVE-2021-42574). It is a security hotspot.
 
 ### Changed
 
+- The TypeScript and JavaScript files that no coverage report names count as not
+  covered only the lines where a statement starts, as Istanbul and Vitest count
+  them, and no longer every line of code: imports, braces and the other lines of
+  a statement are left out. The coverage of a project with such files rises, and
+  files without statements no longer count.
+- With `"newCode": { "reference": "auto" }`, an `origin/HEAD` that shares no commit
+  with `HEAD` gives way to `origin/main`, `origin/master`, `main` or `master`.
+  git sets it when it clones and does not update it, so after the history was
+  rewritten the new code could not be determined.
 - `qualis analyze` does not repeat an analysis when nothing has changed since
   the latest one: not the code, the commit, the configuration, the options, the
   reports, the installed packages, nor Qualis and its plugins. It says so and

@@ -10,7 +10,7 @@ import type { RuleResolution } from "../rule-resolution.js";
 import { MissingDataAdvice } from "../missing-data-advice.js";
 import type { MissingDataContext } from "../missing-data-context.js";
 import { TestRunnerDetector } from "../test-runner-detector.js";
-import { TestReports } from "../tests/index.js";
+import { TestReports } from "../test-reports/index.js";
 import type { RunContext } from "./run-context.js";
 import { ReportFiles } from "./report-files.js";
 import type { AnalyzedFile } from "./issues-phase.js";

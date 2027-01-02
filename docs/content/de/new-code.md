@@ -1,7 +1,7 @@
 ---
 title: Neuer Code
 description: Wie Qualis entscheidet, welche Zeilen neu sind, und was es daran misst.
-source: 428668effc5ee384
+source: 75193f25309c753a
 ---
 Neuer Code ist jede Zeile, die seit der Referenz **hinzugefügt oder geändert** wurde, auch nicht committete Änderungen im Arbeitsverzeichnis. Dateien, die git noch nicht verfolgt, sind vollständig neu. Gelöschte Zeilen sind kein neuer Code.
 
@@ -9,7 +9,7 @@ Neuer Code ist jede Zeile, die seit der Referenz **hinzugefügt oder geändert**
 
 | `newCode.reference` | Verhalten |
 |---|---|
-| `"auto"` (Standard) | Bei einem Pull Request der Zielbranch aus den Variablen der CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Sonst der Standardbranch: `origin/HEAD`, dann `origin/main`, `origin/master`, `main`, `master`. Auf dem Standardbranch selbst gibt es keinen neuen Code. |
+| `"auto"` (Standard) | Bei einem Pull Request der Zielbranch aus den Variablen der CI (`GITHUB_BASE_REF`, `SYSTEM_PULLREQUEST_TARGETBRANCH`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`). Sonst der Standardbranch: `origin/HEAD`, dann `origin/main`, `origin/master`, `main`, `master`. Hat `origin/HEAD` keinen gemeinsamen Commit mit `HEAD`, etwa nach dem Umschreiben der Historie, gilt der erste der anderen, der einen hat. Auf dem Standardbranch selbst gibt es keinen neuen Code. |
 | `"origin/main"`, ein Tag oder ein Commit | Mit dieser Referenz vergleichen. Existiert sie nicht, schlägt die Analyse mit Exit-Code 2 fehl. |
 | `null` | Erkennung von neuem Code ausschalten. |
 
