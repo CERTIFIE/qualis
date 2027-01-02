@@ -2,6 +2,7 @@ import ts from "typescript";
 import type { FileMeasures, LineIndex, PluginIssue, RuleDefinition, TextRange } from "@qualis/plugin-api";
 import type { FunctionInfo } from "../functions.js";
 import type { Comment } from "../tokens.js";
+import type { ProjectFacts } from "../project.js";
 import type { ImportBinding } from "./imports.js";
 
 export const LANGUAGES = ["typescript", "javascript"];
@@ -12,6 +13,8 @@ export interface RuleContext {
   checker: ts.TypeChecker | undefined;
   /** Effective parameters of the rule being run. */
   params: Record<string, number | string | boolean>;
+  /** What is known about the whole project. */
+  project: ProjectFacts;
   lines: LineIndex;
   comments: Comment[];
   functions: FunctionInfo[];

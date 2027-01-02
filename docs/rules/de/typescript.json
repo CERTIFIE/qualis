@@ -216,5 +216,445 @@
     "description": "Meldet `==` und `!=`, außer bei Vergleichen mit dem Literal `null`.",
     "rationale": "Lose Gleichheit wandelt Operanden verschiedener Typen vor dem Vergleich um, nach Regeln, bei denen man sich leicht irrt (`\"\" == 0` ist wahr). MDN empfiehlt strikte Gleichheit für fast jeden Vergleich.",
     "exceptions": "`x == null` und `x != null` werden als übliche Prüfung auf null und undefined zugleich akzeptiert."
+  },
+  "typescript:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "Der Client sollte nicht die Adresse wählen, die der Server aufruft",
+    "description": "Meldet HTTP-Aufrufe, deren Adresse aus der Anfrage kommt.",
+    "rationale": "Der Server erreicht, was der Client nicht erreicht: interne Dienste, die Metadaten der Cloud, die Maschine selbst. Mit einer freien Adresse liest ein Angreifer sie über den Server (CWE-918). Akzeptieren Sie nur Adressen einer festen Liste.",
+    "exceptions": "Eine Adresse mit fester Site, oder die die Funktion mit einer Liste vergleicht, wird ignoriert."
+  },
+  "typescript:no-path-traversal": {
+    "source": "e8024f23a1da94a9",
+    "name": "Der Client sollte nicht die Datei wählen, die der Server öffnet",
+    "description": "Meldet Dateien, die mit einem Pfad aus der Anfrage geöffnet, geschrieben oder an den Client gesendet werden.",
+    "rationale": "Ein Pfad wie `../../etc/passwd` verlässt den Ordner, an den er angehängt wird; so liest oder schreibt ein Angreifer jede Datei, die der Prozess erreicht (CWE-22). Verwenden Sie `path.basename()`, oder prüfen Sie, dass der aufgelöste Pfad mit dem Ordner beginnt.",
+    "exceptions": "Ein Pfad, den die Funktion prüft, zum Beispiel mit `startsWith`, wird ignoriert."
+  },
+  "typescript:no-request-code": {
+    "source": "1c3b27ffd0be3ba0",
+    "name": "Was ein Client sendet, sollte nicht als Code ausgeführt werden",
+    "description": "Meldet das Modul `vm`, `import()` und `require()`, wenn sie mit etwas aus der Anfrage verwendet werden.",
+    "rationale": "Wer die Anfrage sendet, führt Code auf dem Server aus. Das Modul `vm` ist kein Schutz: Die Dokumentation von Node.js sagt, es nicht für nicht vertrauenswürdigen Code zu verwenden (CWE-94)."
+  },
+  "typescript:no-nosql-injection": {
+    "source": "db1a563562b3d8fd",
+    "name": "Objekte der Anfrage sollten nicht in einer NoSQL-Abfrage verwendet werden",
+    "description": "Meldet Filter von MongoDB und Mongoose, die einen Wert des Query-Strings oder des Bodys enthalten, ohne ihn zu konvertieren.",
+    "rationale": "Der Client kann ein Objekt statt eines Textes senden: Mit `?password[$ne]=x` bedeutet der Filter „jedes Passwort außer x“, und die Prüfung gelingt (CWE-943). Konvertieren Sie den Wert mit `String()`, oder validieren Sie den Body mit einem Schema."
+  },
+  "typescript:no-open-redirect": {
+    "source": "0083dea179b14dcd",
+    "name": "Der Client sollte nicht wählen, wohin er weitergeleitet wird",
+    "description": "Meldet Weiterleitungen an eine Adresse, die aus der Anfrage oder aus der Adresse der Seite kommt.",
+    "rationale": "Ein Link zu Ihrer Site kann dann auf eine Seite führen, die sie nachahmt und nach einem Passwort fragt (CWE-601). Akzeptieren Sie nur Pfade der Site oder Adressen einer festen Liste.",
+    "exceptions": "Eine Adresse mit fester Site, oder die die Funktion mit einer Liste vergleicht, wird ignoriert."
+  },
+  "typescript:no-prototype-pollution": {
+    "source": "c98f36e9090bfadd",
+    "name": "Der Client sollte nicht die Schlüssel verschachtelter Objekte wählen",
+    "description": "Meldet Werte, die in `object[a][b]` oder mit `set()` von Lodash geschrieben werden, wenn der Schlüssel aus der Anfrage kommt.",
+    "rationale": "Mit dem Schlüssel `__proto__` landet der Wert im Prototyp, den alle Objekte teilen, und kann das Verhalten des ganzen Programms ändern (CWE-1321). Verwenden Sie eine `Map`, oder weisen Sie `__proto__`, `constructor` und `prototype` zurück."
+  },
+  "typescript:no-request-regex": {
+    "source": "1442fcd1f4fd41b4",
+    "name": "Der Client sollte keinen regulären Ausdruck schreiben",
+    "description": "Meldet `RegExp`-Objekte, die mit etwas aus der Anfrage erzeugt werden.",
+    "rationale": "Wenige Zeichen genügen für einen Ausdruck, der den Prozess stundenlang beschäftigt, und ein Server mit einem Thread antwortet in dieser Zeit niemandem sonst (CWE-1333). Maskieren Sie zuerst den Text, oder suchen Sie ihn ohne regulären Ausdruck."
+  },
+  "typescript:no-unsafe-deserialization": {
+    "source": "0dee34f8ba9b8a9a",
+    "name": "Daten von außen sollten nicht als Code wiederhergestellt werden",
+    "description": "Meldet `node-serialize`, `funcster`, `cryo` und `serialize-to-js`, das vollständige Schema von `js-yaml` und `v8.deserialize()` auf etwas aus der Anfrage.",
+    "rationale": "Diese Bibliotheken stellen Funktionen oder Objekte beliebiger Klassen wieder her; wer die Daten schreibt, kann also Code im Prozess ausführen (CWE-502). JSON enthält nur Daten."
+  },
+  "typescript:no-reflected-xss": {
+    "source": "cbe05631a1f8b240",
+    "name": "Was ein Client sendet, sollte nicht als HTML in eine Seite geschrieben werden",
+    "description": "Meldet Texte der Anfrage, die mit `res.send()` gesendet oder mit `res.write()` und `res.end()` in HTML geschrieben werden.",
+    "rationale": "Express sendet einen Text als HTML; ein Link mit einem Skript in der Adresse führt dieses Skript also im Browser dessen aus, der ihn öffnet, mit der Sitzung des Opfers (CWE-79). Verwenden Sie eine Vorlage, die die Werte maskiert, oder antworten Sie mit JSON."
+  },
+  "typescript:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "Dass jede Site die Antworten lesen darf, sollte geprüft werden",
+    "description": "Meldet den CORS-Header oder die Option, die jeden Ursprung akzeptiert.",
+    "rationale": "Jede Site kann dann die Antworten dieses Servers aus dem Browser ihrer Besucher lesen. Für öffentliche Daten ist das richtig, für Daten eines angemeldeten Benutzers oder eines internen Netzes ist es ein Leck (CWE-942)."
+  },
+  "typescript:insecure-cookie": {
+    "source": "310c32f8d7bfbb9a",
+    "name": "Sitzungscookies sollten die Flags HttpOnly und Secure haben",
+    "description": "Meldet Cookies, bei denen `httpOnly` oder `secure` auf `false` steht, und Cookies ohne diese Optionen, deren Name auf eine Sitzung oder ein Token hinweist.",
+    "rationale": "Ohne `HttpOnly` kann jedes Skript der Seite das Cookie lesen (CWE-1004); ohne `Secure` sendet der Browser es auch unverschlüsselt (CWE-614). Wer das Cookie hat, hat die Sitzung."
+  },
+  "typescript:exposed-error": {
+    "source": "3fef185526b67d8e",
+    "name": "Die Details eines Fehlers sollten nicht an den Client gesendet werden",
+    "description": "Meldet Antworten, die den Stack oder das ganze Objekt eines Fehlers enthalten, und die Middleware `errorhandler` ohne Bedingung.",
+    "rationale": "Der Stack zeigt Pfade, Versionen und Abfragen, die bei der Vorbereitung eines Angriffs helfen (CWE-209). Schreiben Sie die Details in das Log und senden Sie eine allgemeine Meldung."
+  },
+  "typescript:unrestricted-upload": {
+    "source": "6b53e0e2474eaf9d",
+    "name": "Hochgeladene Dateien sollten eine Grenze haben und außerhalb des öffentlichen Ordners bleiben",
+    "description": "Meldet `multer` und `express-fileupload` ohne Grenzen, und `multer`, das die Dateien in einem für alle bereitgestellten Ordner speichert.",
+    "rationale": "Ohne Grenzen füllen wenige Anfragen die Festplatte oder den Speicher (CWE-770). Eine Datei in einem öffentlichen Ordner kann eine Seite mit einem Skript sein, die die Site dann als ihre eigene ausliefert (CWE-434)."
+  },
+  "typescript:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "Passwörter und Tokens sollten nicht ins Log geschrieben werden",
+    "description": "Meldet Variablen, deren Name auf ein Passwort, einen Schlüssel oder ein Token hinweist und die an einen Logger übergeben werden.",
+    "rationale": "Logs werden kopiert, lange aufbewahrt und von vielen Personen und Diensten gelesen. Ein dort geschriebenes Geheimnis ist keines mehr (CWE-532)."
+  },
+  "typescript:log-injection": {
+    "source": "52d13f2bae878287",
+    "name": "Texte der Anfrage sollten bereinigt werden, bevor sie ins Log gelangen",
+    "description": "Meldet Texte, die mit etwas aus der Anfrage gebildet und ins Log geschrieben werden.",
+    "rationale": "Ein Wert mit einem Zeilenumbruch fügt Zeilen hinzu, die echt aussehen, und kann einen Angriff verbergen oder den Leser des Logs täuschen (CWE-117). Entfernen Sie die Zeilenumbrüche, oder übergeben Sie dem Logger den Wert als Feld eines Objekts."
+  },
+  "typescript:unverified-jwt": {
+    "source": "a63ba57e69e82d2e",
+    "name": "Signatur und Ablauf eines JWT sollten geprüft werden",
+    "description": "Meldet `decode()` von `jsonwebtoken` und `verify()` mit dem Algorithmus `none`, ohne Schlüssel oder mit `ignoreExpiration`.",
+    "rationale": "Jeder kann ein Token schreiben. Nur die Signatur sagt, dass es von Ihnen kommt und nicht verändert wurde, und der Ablauf begrenzt den Schaden eines gestohlenen (CWE-347)."
+  },
+  "typescript:predictable-secret": {
+    "source": "0bdccd602a2f1302",
+    "name": "Tokens und Codes sollten aus einem sicheren Zufallsgenerator kommen",
+    "description": "Meldet `Math.random()` für eine Variable, eine Eigenschaft oder eine Funktion, deren Name auf ein Token, ein Passwort, einen Prüfcode oder ein Salt hinweist.",
+    "rationale": "`Math.random()` ist auf Geschwindigkeit ausgelegt, nicht auf Geheimhaltung: Aus wenigen Werten lassen sich die nächsten berechnen (CWE-338). Verwenden Sie `crypto.randomUUID()` oder `crypto.getRandomValues()`."
+  },
+  "typescript:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "Passwörter sollten durch einen langsamen Hash geschützt werden",
+    "description": "Meldet Passwörter, die an einen allgemeinen Hash wie SHA-256, an PBKDF2 mit weniger als 100000 Iterationen oder an bcrypt mit Kosten unter 10 übergeben werden.",
+    "rationale": "Eine Grafikkarte probiert Milliarden SHA-256-Hashes pro Sekunde, eine gestohlene Passworttabelle ist also bald gelesen (CWE-916). scrypt, Argon2 und bcrypt sind absichtlich langsam."
+  },
+  "typescript:timing-unsafe-comparison": {
+    "source": "6fd7c4118022e070",
+    "name": "Geheimnisse sollten in konstanter Zeit verglichen werden",
+    "description": "Meldet `===` und `!==` zwischen zwei Werten, wenn der Name eines von ihnen auf eine Signatur, einen Schlüssel oder ein Token hinweist.",
+    "rationale": "Der Vergleich endet beim ersten abweichenden Zeichen; seine Dauer verrät also, wie viele richtig waren, und ein Geheimnis lässt sich Zeichen für Zeichen erraten (CWE-208). Verwenden Sie `crypto.timingSafeEqual()`."
+  },
+  "typescript:stored-token": {
+    "source": "e78b3a0dd5811448",
+    "name": "Tokens sollten nicht im Speicher des Browsers liegen",
+    "description": "Meldet Tokens und Passwörter, die in `localStorage` oder `sessionStorage` gespeichert werden.",
+    "rationale": "Jedes Skript der Seite kann diesen Speicher lesen; ein einziges eingeschleustes Skript genügt also, um die Sitzung zu übernehmen (CWE-922). Ein Cookie mit `HttpOnly` können Skripte nicht lesen."
+  },
+  "typescript:no-old-tls": {
+    "source": "11519781a5b40cc7",
+    "name": "Alte TLS-Versionen sollten nicht verwendet werden",
+    "description": "Meldet `minVersion`, `maxVersion` und `secureProtocol`, die SSL, TLS 1.0 oder TLS 1.1 akzeptieren.",
+    "rationale": "RFC 8996 verbietet TLS 1.0 und 1.1, die auf schwachen Algorithmen beruhen: Wer im Netz sitzt, kann die Daten lesen oder ändern (CWE-327). Verwenden Sie TLS 1.2 oder 1.3."
+  },
+  "typescript:fixed-iv": {
+    "source": "a677b19851569bd7",
+    "name": "Der Initialisierungsvektor sollte jedes Mal anders sein",
+    "description": "Meldet `createCipheriv()` mit einem im Code geschriebenen Initialisierungsvektor.",
+    "rationale": "Mit gleichem Schlüssel und Vektor ergeben gleiche Daten gleiche Ergebnisse, und mit GCM lässt sich der Schlüssel der Signatur ermitteln (CWE-329). Verwenden Sie `randomBytes()` für jede Nachricht und speichern Sie den Vektor mit dem Ergebnis."
+  },
+  "typescript:short-rsa-key": {
+    "source": "7f5a7735013435c5",
+    "name": "RSA-Schlüssel sollten mindestens 2048 Bit haben",
+    "description": "Meldet RSA-Schlüssel, die mit einer `modulusLength` unter 2048 erzeugt werden.",
+    "rationale": "NIST SP 800-131A akzeptiert kürzere Schlüssel nicht mehr, weil sie berechnet werden können (CWE-326)."
+  },
+  "typescript:no-clear-text": {
+    "source": "ac644c61dd0bbbdc",
+    "name": "Daten sollten nicht unverschlüsselt über HTTP übertragen werden",
+    "description": "Meldet Aufrufe einer Adresse, die mit `http://` beginnt und nicht lokal ist.",
+    "rationale": "Jeder auf dem Weg kann lesen und ändern, was gesendet und empfangen wird, auch Passwörter (CWE-319). Verwenden Sie `https://`.",
+    "exceptions": "Die Adressen der Maschine, privater Netze und die für Beispiele reservierten werden ignoriert."
+  },
+  "typescript:no-external-entities": {
+    "source": "61232fb10958b552",
+    "name": "XML sollte ohne externe Entitäten gelesen werden",
+    "description": "Meldet `libxmljs` und die davon abgeleiteten Pakete mit der Option `noent: true`.",
+    "rationale": "Die Option ersetzt die Entitäten des Dokuments, die auf eine Datei des Servers oder eine interne Adresse zeigen können: Wer das XML schreibt, liest sie (CWE-611)."
+  },
+  "typescript:slow-regex": {
+    "source": "0a2393c535fb3406",
+    "name": "Ein regulärer Ausdruck sollte keine exponentielle Zeit brauchen",
+    "description": "Meldet reguläre Ausdrücke mit einer Wiederholung in einer anderen, die denselben Text auf viele Arten teilen kann, wie `(a+)+$`.",
+    "rationale": "Wenn der Text nicht passt, wird jede Art probiert, und jedes weitere Zeichen verdoppelt die Zeit: Einige Dutzend genügen, um den Prozess zu blockieren (CWE-1333). Schreiben Sie den Ausdruck so, dass nur eine Art möglich ist."
+  },
+  "typescript:unchecked-message": {
+    "source": "96cb4787a0b3b042",
+    "name": "Nachrichten zwischen Fenstern sollten ihren Ursprung nennen",
+    "description": "Meldet `postMessage(data, \"*\")` und Handler von `message`, die `origin` nicht lesen.",
+    "rationale": "Mit `\"*\"` erhält jede Seite, die das Fenster hält, die Daten. Ohne Prüfung von `origin` kann jede Seite eine Nachricht senden, und ihr wird gehorcht (CWE-346)."
+  },
+  "typescript:incomplete-escape": {
+    "source": "5158b0305e8b6c28",
+    "name": "Eine Maskierung sollte jedes Vorkommen ersetzen",
+    "description": "Meldet `replace()` mit einem Text wie `\"<\"` oder `\"'\"`, das nur das erste ändert.",
+    "rationale": "`replace()` mit einem Text endet beim ersten Vorkommen, das zweite `<` eines Wertes kommt also durch (CWE-116). Verwenden Sie `replaceAll()`, oder besser die Maskierung einer Bibliothek."
+  },
+  "typescript:loose-domain-check": {
+    "source": "4097dd85e0bf312b",
+    "name": "Die Site einer Adresse sollte vollständig verglichen werden",
+    "description": "Meldet Adressen, die mit `includes()`, `startsWith()` oder `endsWith()` auf den Namen einer Site geprüft werden.",
+    "rationale": "Auch `https://example.com.evil.io` und `https://evil.io/?example.com` bestehen die Prüfung (CWE-20). Lesen Sie die Adresse mit `new URL()` und vergleichen Sie `hostname` oder `origin`."
+  },
+  "typescript:script-url": {
+    "source": "979ac26ee623c0a6",
+    "name": "Adressen sollten keinen Code enthalten",
+    "description": "Meldet Texte, die mit `javascript:` beginnen.",
+    "rationale": "Das ist ein verstecktes `eval()`, das eine Content Security Policy für die ganze Seite erlauben muss (CWE-95). Verwenden Sie eine Schaltfläche und einen Handler für den Klick."
+  },
+  "typescript:open-frame": {
+    "source": "f0b78cc503850146",
+    "name": "Ein Frame mit einer anderen Site sollte das Attribut sandbox haben",
+    "description": "Meldet `<iframe>`-Elemente mit externer Adresse und ohne `sandbox`.",
+    "rationale": "Ohne `sandbox` kann die Seite darin den Besucher an eine andere Adresse bringen, Fenster öffnen und Downloads starten (CWE-1021). `sandbox` erlaubt nur, was Sie aufführen."
+  },
+  "typescript:open-electron-window": {
+    "source": "47fc0ca7b15b7b53",
+    "name": "Die Seiten eines Electron-Fensters sollten Node.js nicht erreichen",
+    "description": "Meldet `webPreferences` mit `nodeIntegration: true`, `contextIsolation: false`, `webSecurity: false` oder Ähnlichem.",
+    "rationale": "Ein in die Seite eingeschleustes Skript kann dann die Dateien lesen und Programme auf dem Rechner des Benutzers ausführen (CWE-1188). Behalten Sie die Standardwerte bei und stellen Sie mit einem Preload-Skript nur die Funktionen bereit, die die Seite braucht."
+  },
+  "typescript:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "Die Pfade eines Archivs sollten vor dem Schreiben geprüft werden",
+    "description": "Meldet Dateien, die mit dem Namen eines Archiveintrags geschrieben werden, in einer Funktion, die ihn nicht prüft.",
+    "rationale": "Ein Eintrag namens `../../.ssh/authorized_keys` verlässt den Ordner und ersetzt eine Datei der Maschine (CWE-22). Lösen Sie den Pfad auf und prüfen Sie, dass er mit dem Ordner beginnt."
+  },
+  "typescript:world-writable": {
+    "source": "21d6b31d044e2794",
+    "name": "Dateien sollten nicht für alle schreibbar sein",
+    "description": "Meldet Berechtigungen wie `0o777` und `0o666`, die jeden Benutzer der Maschine schreiben lassen.",
+    "rationale": "Jedes Konto oder Programm der Maschine kann die Datei ändern, und damit das, was sie später liest oder ausführt (CWE-732). Geben Sie die Berechtigung nur dem Eigentümer: `0o600`, `0o700`."
+  },
+  "typescript:identical-operands": {
+    "source": "585b278cd14cac9f",
+    "name": "Die beiden Seiten eines Operators sollten nicht gleich sein",
+    "description": "Meldet `&&`, `||`, `-`, `/` und ähnliche Operatoren mit demselben Ausdruck auf beiden Seiten.",
+    "rationale": "Derselbe Wert zweimal fügt einer Bedingung nichts hinzu und ergibt in einer Rechnung ein konstantes Ergebnis. Meist ist es ein Kopieren und Einfügen, bei dem eine Seite nicht geändert wurde.",
+    "exceptions": "Ein Aufruf wird ignoriert, weil er beim zweiten Mal einen anderen Wert liefern kann."
+  },
+  "typescript:boundary-comparison": {
+    "source": "b15c2ba961523a58",
+    "name": "Vergleiche mit null sollten keinen Fall auslassen",
+    "description": "Meldet `indexOf(x) > 0`, das die erste Position auslässt, und `length >= 0` oder `length < 0`, deren Ergebnis sich nie ändert.",
+    "rationale": "Positionen beginnen bei 0 und ein fehlendes Element ergibt -1; `> 0` ignoriert also einen Treffer am Anfang. Eine Länge ist nie negativ, der Vergleich mit `>= 0` ist also immer wahr."
+  },
+  "typescript:float-equality": {
+    "source": "0993efa79dbe9372",
+    "name": "Berechnete Dezimalzahlen sollten nicht auf Gleichheit verglichen werden",
+    "description": "Meldet Gleichheitsprüfungen zwischen Dezimalzahlen, wenn eine von ihnen das Ergebnis einer Rechnung ist.",
+    "rationale": "Die meisten Dezimalbrüche haben keine exakte binäre Form, eine Rechnung ergibt also eine leicht abweichende Zahl: `0.1 + 0.2` ist nicht `0.3`. Vergleichen Sie stattdessen die Differenz mit einer kleinen Toleranz (CWE-1077)."
+  },
+  "typescript:duplicate-branches": {
+    "source": "5143cdf73e8bd9c7",
+    "name": "Zweige sollten nicht denselben Code haben",
+    "description": "Meldet ein `if` oder ein `switch`, in dem jeder Zweig denselben Code ausführt, und Zweige mit zwei oder mehr Anweisungen, die einen früheren wiederholen.",
+    "rationale": "Zwei Zweige mit demselben Code sind meist ein Kopieren und Einfügen, bei dem der zweite nicht geändert wurde. Wenn sie richtig sind, sagt das Verbinden ihrer Bedingungen es.",
+    "exceptions": "Ein Zweig mit einer Anweisung wird ignoriert, außer wenn alle Zweige gleich sind."
+  },
+  "typescript:wrong-loop-counter": {
+    "source": "c1c174dca6047ba5",
+    "name": "Eine for-Schleife sollte die Variable ändern, die sie prüft",
+    "description": "Meldet ein `for`, dessen Aktualisierung eine andere Variable ändert als die, die seine Bedingung vergleicht.",
+    "rationale": "Wenn nichts die verglichene Variable ändert, endet die Schleife nie oder beginnt nie. Das kommt oft in verschachtelten Schleifen vor, in denen die innere den Zähler der äußeren erhöht (CWE-835).",
+    "exceptions": "Eine Schleife, deren Körper die verglichene Variable ändert, wird ignoriert."
+  },
+  "typescript:ignored-result": {
+    "source": "2559405c95614cd7",
+    "name": "Das Ergebnis einer Methode, die nichts ändert, sollte verwendet werden",
+    "description": "Meldet Aufrufe wie `text.trim()` oder `list.concat(more)`, deren Ergebnis nicht verwendet wird. Diese Methoden geben einen neuen Wert zurück und lassen das Objekt, wie es war.",
+    "rationale": "Ohne Verwendung des Ergebnisses hat der Aufruf keine Wirkung: Der Code arbeitet mit dem alten Wert weiter (CWE-252)."
+  },
+  "typescript:unread-collection": {
+    "source": "f1896dafbe25cddd",
+    "name": "Eine Sammlung, die gefüllt wird, sollte auch gelesen werden",
+    "description": "Meldet in der Datei erzeugte Arrays, Maps und Sets, die Elemente erhalten und nie gelesen werden.",
+    "rationale": "Eine Sammlung zu füllen, die niemand liest, ist Arbeit ohne Wirkung. Oft fehlt der Code, der sie verwenden sollte, oder er verwendet versehentlich eine andere Sammlung (CWE-563)."
+  },
+  "typescript:overwritten-parameter": {
+    "source": "9e6fde465677b99c",
+    "name": "Ein Parameter sollte gelesen werden, bevor er ersetzt wird",
+    "description": "Meldet Parameter, die einen neuen Wert erhalten, bevor die Funktion den übergebenen liest.",
+    "rationale": "Was der Aufrufer übergeben hat, geht verloren, der Parameter hat also keine Wirkung. Entweder ist die Zuweisung ein Fehler, oder der Parameter sollte nicht existieren (CWE-563)."
+  },
+  "typescript:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "Argumente sollten in der Reihenfolge der Parameter stehen",
+    "description": "Meldet Aufrufe mit zwei Argumenten, die jeweils den Namen des Parameters des anderen haben.",
+    "rationale": "Bei gleichen Typen zeigt nichts anderes, dass zwei Argumente in der falschen Reihenfolge stehen: Die Funktion arbeitet mit den falschen Werten (CWE-683).",
+    "exceptions": "Namen mit einem Buchstaben und Funktionen, die ihre Argumente vergleichen oder vertauschen, werden ignoriert."
+  },
+  "typescript:unstopped-timer": {
+    "source": "fde79baacaeacbd9",
+    "name": "Ein wiederholter Timer sollte gestoppt werden",
+    "description": "Meldet `setInterval` in einer Funktion, wenn nichts in der Datei ihn mit `clearInterval` stoppen kann.",
+    "rationale": "Jeder Aufruf der Funktion startet einen weiteren Timer, der bis zum Ende der Seite oder des Prozesses läuft und alles im Speicher hält, was sein Callback verwendet (CWE-772).",
+    "exceptions": "Timer, die einmal auf oberster Ebene eines Moduls gestartet, zurückgegeben oder an anderen Code übergeben werden, werden ignoriert."
+  },
+  "typescript:missing-list-key": {
+    "source": "1e641dedaea9a39d",
+    "name": "Die Elemente einer Liste sollten einen Schlüssel haben",
+    "description": "Meldet Elemente, die mit `map()` erzeugt oder in einem Array geschrieben werden, ohne das Attribut `key`.",
+    "rationale": "Ohne Schlüssel unterscheidet React die Elemente nach ihrer Position. Wird eines in der Mitte hinzugefügt oder entfernt, erhalten die anderen den Zustand ihres Nachbarn: Ein in ein Feld getippter Text wandert in eine andere Zeile."
+  },
+  "typescript:index-as-key": {
+    "source": "f801ad92b5ecc0f9",
+    "name": "Die Position sollte nicht der Schlüssel eines Elements sein",
+    "description": "Meldet Elemente einer Liste, deren `key` ihr Index ist.",
+    "rationale": "Den Index verwendet React schon ohne Schlüssel: Ändert sich die Reihenfolge, geht der Zustand einer Zeile auf eine andere über. Das ist nur für eine Liste richtig, die sich nie ändert."
+  },
+  "typescript:direct-state-change": {
+    "source": "1e7fadf70e3b90ba",
+    "name": "Der Zustand einer Komponente sollte nicht direkt geändert werden",
+    "description": "Meldet Zuweisungen und Methoden wie `push()` und `sort()` auf dem Wert von `useState()`, von `useReducer()` oder von `this.state`.",
+    "rationale": "React sieht die Änderung nicht: Die Seite zeigt weiter den alten Wert, oder ändert sich später, wenn etwas anderes sie aktualisiert. Übergeben Sie der Funktion, die den Zustand setzt, ein neues Objekt."
+  },
+  "typescript:nested-component": {
+    "source": "a2f3eea9655b57f9",
+    "name": "Eine Komponente sollte nicht in einer anderen definiert werden",
+    "description": "Meldet Komponenten, die im Körper einer Komponente oder eines Hooks deklariert werden.",
+    "rationale": "Bei jedem Rendern ist die innere Komponente neu, React verwirft also, was es gezeigt hatte: Die Felder verlieren den Fokus und das Getippte, und die Effekte laufen erneut."
+  },
+  "typescript:shown-zero": {
+    "source": "58085c8171a60ddc",
+    "name": "Eine Zahl sollte nicht entscheiden, ob ein Element gezeigt wird",
+    "description": "Meldet `{list.length && <List />}` und die anderen Elemente, die eine Zahl zeigt oder verbirgt.",
+    "rationale": "Ist die Zahl 0, ist der Ausdruck 0, und React schreibt ihn in die Seite: Statt nichts sieht der Benutzer eine Null."
+  },
+  "typescript:new-context-value": {
+    "source": "e3dfd77aa87101f9",
+    "name": "Der Wert eines Kontexts sollte nicht bei jedem Rendern ein neues Objekt sein",
+    "description": "Meldet Provider eines Kontexts, deren `value` ein in der Komponente erzeugtes Objekt, Array oder eine dort erzeugte Funktion ist.",
+    "rationale": "React vergleicht den Wert mit dem vorherigen: Ein neues Objekt ist immer verschieden, jede Komponente, die den Kontext verwendet, wird also neu gerendert. Bewahren Sie das Objekt mit `useMemo()` auf."
+  },
+  "typescript:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "Bilder sollten einen Alternativtext haben",
+    "description": "Meldet Bilder ohne das Attribut `alt` und Bildschaltflächen ohne Namen.",
+    "rationale": "Wer das Bild nicht sehen kann, hört seinen Dateinamen oder gar nichts. `alt` sagt, was das Bild zeigt; ist es nur Dekoration, sagt ein leeres `alt` dem Screenreader, es zu überspringen."
+  },
+  "typescript:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "Formularfelder sollten eine Beschriftung haben",
+    "description": "Meldet `input`, `select` und `textarea`, die nicht in einem `<label>` stehen, in der Datei keine Beschriftung für ihre `id` haben und kein `aria-label`, `aria-labelledby` oder `title`.",
+    "rationale": "Ohne Beschriftung sagt ein Screenreader nicht, was einzugeben ist, und ein Klick auf den Text erreicht das Feld nicht. Ein Platzhalter ist keine Beschriftung: Er verschwindet mit dem ersten Buchstaben."
+  },
+  "typescript:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "Was angeklickt werden kann, sollte auch mit der Tastatur funktionieren",
+    "description": "Meldet Elemente wie `div` und `span`, die auf einen Klick reagieren und nicht auf die Tastatur. Verwenden Sie ein `<button>`.",
+    "rationale": "Wer eine Tastatur oder einen Screenreader benutzt, kann das Element nicht erreichen oder nicht betätigen. Ein `<button>` kann beides von selbst."
+  },
+  "typescript:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "ARIA-Rollen und -Attribute sollten existieren",
+    "description": "Meldet `aria-*`-Attribute und Werte von `role`, die der Standard WAI-ARIA nicht definiert.",
+    "rationale": "Browser ignorieren eine Rolle oder ein Attribut, das sie nicht kennen, meist ein Schreibfehler, und wer einen Screenreader benutzt, erhält die Information nicht."
+  },
+  "typescript:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "Ein Link sollte irgendwohin führen",
+    "description": "Meldet Links, deren Adresse leer, `#` oder `javascript:` ist, und Links ohne Adresse, die auf einen Klick reagieren. Verwenden Sie ein `<button>` für eine Aktion.",
+    "rationale": "Ein Screenreader kündigt einen Link an, und die Tastatur, die mittlere Maustaste und „in neuem Tab öffnen“ versprechen eine Seite, die es nicht gibt."
+  },
+  "typescript:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "Eine in einem neuen Tab geöffnete Seite sollte nicht die steuern, die sie geöffnet hat",
+    "description": "Meldet Links mit `target=\"_blank\"` und `rel=\"opener\"`.",
+    "rationale": "Mit `opener` kann die neue Seite Ihre durch eine ersetzen, die sie nachahmt (CWE-1022). Browser schützen diese Links von selbst: Es genügt, nicht das Gegenteil zu verlangen."
+  },
+  "typescript:focused-test": {
+    "source": "2b0fd857c5aa3298",
+    "name": "Ein Test sollte die anderen nicht ausschließen",
+    "description": "Meldet `it.only`, `describe.only`, `fit` und ähnliche Formen.",
+    "rationale": "Nur dieser Test läuft: Die anderen bleiben ohne Hinweis weg, und die Ergebnisse bleiben grün, während der Code kaputtgeht."
+  },
+  "typescript:skipped-test": {
+    "source": "d316771faa372c1e",
+    "name": "Tests sollten nicht abgeschaltet bleiben",
+    "description": "Meldet `it.skip`, `describe.skip`, `xit` und ähnliche Formen.",
+    "rationale": "Ein abgeschalteter Test schützt nichts und ist bald vergessen. Reparieren Sie ihn, oder entfernen Sie ihn mit dem, was er testete."
+  },
+  "typescript:test-without-check": {
+    "source": "92ac1b56cfb6c4e7",
+    "name": "Ein Test sollte etwas prüfen",
+    "description": "Meldet Tests, die nie `expect`, `assert` oder eine Funktion der Datei aufrufen, die es tut.",
+    "rationale": "Ein solcher Test gelingt, was immer der Code tut: Er liefert ein grünes Ergebnis und Abdeckung, ohne zu prüfen.",
+    "exceptions": "Tests, deren Name sagt, dass der Code nicht scheitern darf („does not throw“), und Tests, die eine Hilfsfunktion einer anderen Datei aufrufen, werden ignoriert."
+  },
+  "typescript:unfinished-check": {
+    "source": "77f944e6cadbd28b",
+    "name": "Eine Assertion sollte vollständig sein",
+    "description": "Meldet `expect(value)` ohne etwas danach und Matcher ohne ihre Klammern.",
+    "rationale": "Es wird nichts verglichen, der Test gelingt also auch, wenn der Wert falsch ist."
+  },
+  "typescript:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "Zwei Tests sollten nicht denselben Namen haben",
+    "description": "Meldet einen Test mit dem Namen eines anderen derselben Gruppe.",
+    "rationale": "Wenn einer scheitert, sagt der Bericht nicht, welcher. Oft ist der zweite eine nie beendete Kopie und prüft dasselbe."
+  },
+  "typescript:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "Funktionen sollten kurz bleiben",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` Codezeilen (Standard 100), ohne die Kommentare.",
+    "rationale": "Eine lange Funktion tut mehrere Dinge: Sie ist schwer am Stück zu lesen, zu testen und zu ändern. Teile mit eigenem Namen sagen, wofür jeder da ist.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Codezeilen."
+    }
+  },
+  "typescript:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "Blöcke sollten nicht zu tief verschachtelt sein",
+    "description": "Meldet Funktionen und Methoden mit mehr als `max` ineinanderliegenden Kontrollstrukturen (Standard 4).",
+    "rationale": "Um die innerste Zeile zu verstehen, muss man sich jede Bedingung darum herum merken. Ein frühes return, oder eine Funktion für den inneren Teil, entfernt Ebenen.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Ebenen."
+    }
+  },
+  "typescript:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "Zwei Funktionen sollten nicht denselben Körper haben",
+    "description": "Meldet eine Funktion oder Methode mit denselben Parametern und demselben Code wie eine andere derselben Klasse oder Datei.",
+    "rationale": "Eine Korrektur in der einen wird in der anderen vergessen. Oder die zweite wurde kopiert, um geändert zu werden, und wurde es nie.",
+    "exceptions": "Funktionen mit weniger als fünf Zeilen werden ignoriert."
+  },
+  "typescript:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "Verschachtelte ifs, die eines sein können, sollten verbunden werden",
+    "description": "Meldet ein `if` ohne `else`, das nur ein weiteres `if` ohne `else` enthält.",
+    "rationale": "Ein `if` mit beiden Bedingungen sagt dasselbe mit einer Ebene weniger.",
+    "exceptions": "Ein `if` mit einem Kommentar zwischen den beiden Bedingungen wird ignoriert."
+  },
+  "typescript:boolean-branches": {
+    "source": "c01c91c895fc495d",
+    "name": "Eine Bedingung sollte so verwendet werden, wie sie ist",
+    "description": "Meldet ein `if` oder ein `?:`, das nur eine Bedingung in `true` und `false` umwandelt.",
+    "rationale": "Die Bedingung ist schon wahr oder falsch: Sie oder ihre Verneinung zurückzugeben, sagt dasselbe in einer Zeile.",
+    "exceptions": "Das letzte von mehreren `if`, die nacheinander zurückkehren, wird ignoriert."
+  },
+  "typescript:repeated-text": {
+    "source": "f5689e2518dd0900",
+    "name": "Ein oft verwendeter Text sollte einen Namen haben",
+    "description": "Meldet einen Text von mindestens `length` Zeichen (Standard 10), der mehr als `max` Mal (Standard 3) in einer Datei steht.",
+    "rationale": "Wenn sich der Text ändert, muss jede Kopie gefunden werden, und die vergessene scheitert ohne Hinweis. Eine Konstante wird einmal geschrieben.",
+    "exceptions": "Namen von Modulen, Typen, Anweisungen wie `\"use strict\"` und die Attribute von JSX werden ignoriert.",
+    "params": {
+      "max": "Höchste akzeptierte Anzahl von Kopien.",
+      "length": "Kürzester Text, der gezählt wird."
+    }
+  },
+  "typescript:import-cycle": {
+    "source": "606f4686c1d23585",
+    "name": "Dateien sollten sich nicht im Kreis importieren",
+    "description": "Meldet eine Datei, die eine andere importiert, die sie direkt oder über weitere zurückimportiert. Jede Gruppe von Dateien wird einmal gemeldet.",
+    "rationale": "Welche zuerst läuft, hängt davon ab, wer sie importiert: Ein Wert kann beim Lesen noch fehlen. Und keine lässt sich ohne die anderen verstehen, testen oder verschieben. Was sie teilen, gehört in eine eigene Datei.",
+    "exceptions": "Importe von Typen, die im laufenden Programm nicht vorkommen, werden ignoriert."
+  },
+  "typescript:undeclared-package": {
+    "source": "1a7e9b33ca441199",
+    "name": "Ein importiertes Paket sollte in package.json stehen",
+    "description": "Meldet den Import eines Pakets, das weder die `package.json` des Projekts noch die der übergeordneten Ordner nennen.",
+    "rationale": "Das Paket ist nur da, weil ein anderes es mitbringt. Wird jenes aktualisiert oder entfernt, funktioniert das Programm nicht mehr, und niemand prüft die verwendete Version.",
+    "exceptions": "Die Module von Node.js, die Pfade der `tsconfig.json` und Projekte ohne `package.json` werden ignoriert."
   }
 }

@@ -5,6 +5,7 @@ import picomatch from "picomatch";
 import { FileDiscovery } from "../../file-discovery.js";
 import { PosixPaths } from "../../posix-paths.js";
 import { Strings } from "../../strings.js";
+import { GemManifests } from "./gem-manifests.js";
 import { ManifestFiles } from "./manifest-files.js";
 import type { ManifestNote } from "./manifest-note.js";
 import type { ManifestScan } from "./manifest-scan.js";
@@ -49,7 +50,14 @@ export class ManifestScanner {
     "**/*.vbproj",
     "**/packages.config",
     "**/Directory.Packages.props",
+    "**/Gemfile",
+    "**/Gemfile.lock",
+    "**/gems.rb",
+    "**/gems.locked",
   ];
+
+  /** Files that ask for packages without their exact versions. */
+  private static readonly WITHOUT_VERSIONS = new Set(["package.json", "Gemfile", "gems.rb"]);
 
   static async scan(
     baseDir: string,
@@ -79,6 +87,7 @@ export class ManifestScanner {
 
     await NpmManifests.read(files);
     await NugetManifests.read(files);
+    await GemManifests.read(files);
 
     // Registry settings are read like the manifests: only from inside the project.
     await PrivateRegistries.mark(files.manifests, async (rel) =>
@@ -97,7 +106,7 @@ export class ManifestScanner {
       onlyFiles: false,
       markDirectories: true,
       followSymbolicLinks: false,
-      ignore: ["**/node_modules/**", "**/.git/**", "**/.qualis/**", "**/bin/**", ...exclude],
+      ignore: ["**/node_modules/**", "**/.git/**", "**/.qualis/**", "**/bin/**", "**/vendor/bundle/**", ...exclude],
     });
 
     return found
@@ -113,7 +122,7 @@ export class ManifestScanner {
     }
 
     const skipped = picomatch(skipPaths, { dot: true });
-    const left = found.filter((f) => skipped(f) && path.posix.basename(f) !== "package.json");
+    const left = found.filter((f) => skipped(f) && !ManifestScanner.WITHOUT_VERSIONS.has(path.posix.basename(f)));
 
     if (left.length > 0) {
       notes.push({

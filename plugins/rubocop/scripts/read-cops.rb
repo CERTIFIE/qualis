@@ -32,7 +32,7 @@ def cop(gem, name, settings)
   {
     name: name,
     gem: gem,
-    description: settings["Description"].sub(/ See reference for more information\.\z/, "").sub(/\.+\z/, ""),
+    description: settings["Description"].delete_suffix(" See reference for more information.").sub(/\.+\z/, ""),
     onByDefault: settings["Enabled"] != false,
     Include: settings["Include"] && anywhere(settings["Include"]),
     Exclude: settings["Exclude"] && anywhere(settings["Exclude"])

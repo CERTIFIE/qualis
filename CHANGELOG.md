@@ -11,6 +11,39 @@ tags and commits are not in this one.
 
 ### Added
 
+- Rules for mistakes in the logic, which no rule found before. TypeScript and
+  JavaScript: identical operands and branches, comparisons that miss a case,
+  wrong loop counters, unused results, collections filled and never read,
+  parameters replaced before they are read, swapped arguments, timers nobody
+  stops. C#: most of the same, and tasks that are forgotten or outlive their
+  `using`, switches that leave out a value of an enum, divisions that lose their
+  decimals. Ruby: unused results, unread collections, swapped arguments and
+  `retry` without a limit. Seven rules of ESLint and typescript-eslint outside
+  their recommended sets are on by default too.
+- Security rules for the code of a server and of a page: what the client chooses
+  and the server then opens, calls, runs or sends back; cookies, tokens,
+  passwords and their comparison; uploads, CORS, errors and logs; old encryption
+  and plain HTTP; frames, messages between windows and links that hold code.
+  They are in TypeScript and JavaScript, C# (ASP.NET Core) and Ruby (Rails).
+- Accessibility, in JSX, in the markup of Razor pages (`.cshtml`, `.razor`) and
+  in ERB templates: images without text, fields without a label, clicks without
+  the keyboard, ARIA roles that do not exist, links without a target.
+- React: lists without keys or with the position as key, state changed in place,
+  components defined in other components, and the two rules of
+  `eslint-plugin-react-hooks`.
+- Rules for tests, also in C# (xUnit, NUnit, MSTest) and Ruby (RSpec, Minitest):
+  tests that exclude the others, stay disabled, check nothing, leave an
+  assertion unfinished or have the name of another one.
+- Maintainability rules in the three languages: long functions, deep nesting,
+  copied functions, conditions that can be joined or returned, unused private
+  methods and parameters (C#), import cycles and undeclared packages
+  (TypeScript), global and class variables (Ruby). Six more rules of ESLint and
+  typescript-eslint are on by default. Repeated texts, numbers without a name and
+  output on the console are off by default: `rules` turns them on.
+- The gems of `Gemfile.lock` and `gems.locked` are checked for known
+  vulnerabilities, as the npm and NuGet packages are. A `Gemfile` without a
+  lockfile is a warning, and gems from a source other than rubygems.org are
+  never sent to the advisory databases.
 - The environment variables to set before a deploy: the summary of `qualis
   analyze` and `qualis result`, and a new Environment tab in the web UI, list the
   ones the production code reads, with the places that read them, whether the
@@ -31,9 +64,9 @@ tags and commits are not in this one.
 - The Read theme can be light, dark or like the system, as Hero.
 - Ruby and Ruby on Rails: `@qualis/plugin-ruby`, installed and enabled by
   default, analyses Ruby files and ERB templates, without Ruby installed. It has
-  the size, complexity and duplication measures of the other languages, 18 rules
-  for Ruby and 13 for Ruby on Rails, which run where the project uses Rails (the
-  option `rails` decides otherwise). Installed gems (`vendor/bundle`) and
+  the size, complexity and duplication measures of the other languages, and 78
+  rules; those for Ruby on Rails run where the project uses it (the option
+  `rails` decides otherwise). Installed gems (`vendor/bundle`) and
   `db/schema.rb` are not analysed, specs count as test code, and the
   configuration, the migrations and the Rake tasks are not expected in the
   coverage reports.
@@ -85,6 +118,20 @@ tags and commits are not in this one.
   no `qualityGate.onNoData`, as outside CI: a project may have no tests. Other
   conditions without data still fail the gate there. `--strict` or
   `"onNoData": "fail"` make missing tests and coverage fail it too.
+
+### Fixed
+
+- The 38 Microsoft rules specific to C#, such as CA2016 (cancellation token not
+  passed on) and CA2014 (`stackalloc` in a loop), were missing from the .NET
+  rules without a warning: their library was opened before the one it needs. A
+  library that cannot be loaded is now an error.
+- Without a `tsconfig.json`, TypeScript took the types of `node_modules/@types`
+  from the folder Qualis was started in, not from the analysed project.
+- `qualis plugin check` runs the examples of the rules that look at several
+  files: a comment with its path starts each one.
+- The rules that the .NET SDK reports as warnings by default, such as CA2200 and
+  CA2022, are on by default. They were off, because Microsoft's Recommended
+  profile does not list them.
 
 ## [2.0.0] - 2026-12-31
 

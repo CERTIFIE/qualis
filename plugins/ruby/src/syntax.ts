@@ -34,7 +34,7 @@ export const contains = (root: Node, matches: (node: Node) => boolean): boolean 
   matches(root) || childrenOf(root).some((child) => contains(child, matches));
 
 /** Whether two nodes are the same one: the parser gives a new object each time. */
-export const sameNode = (a: Node | null | undefined, b: Node) => a !== null && a !== undefined && a.id === b.id;
+export const sameNode = (a: Node | null | undefined, b: Node) => a?.id === b.id;
 
 export const METHODS: ReadonlySet<string> = new Set(["method", "singleton_method"]);
 export const BLOCKS: ReadonlySet<string> = new Set(["block", "do_block"]);

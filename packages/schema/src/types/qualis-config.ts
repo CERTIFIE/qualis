@@ -109,7 +109,7 @@ export interface QualisConfig {
     exclude?: string[];
   };
   /**
-   * Known vulnerabilities of the dependencies: the package versions of the lockfiles (npm, pnpm, yarn, NuGet) and .NET project files, checked against OSV.dev, the GitHub Advisory Database and NIST NVD. Every source that cannot be reached is reported as a warning.
+   * Known vulnerabilities of the dependencies: the package versions of the lockfiles (npm, pnpm, yarn, NuGet, RubyGems) and .NET project files, checked against OSV.dev, the GitHub Advisory Database and NIST NVD. Every source that cannot be reached is reported as a warning.
    */
   dependencies?: {
     /**

@@ -55,7 +55,7 @@ describe("type information", () => {
     const files = {
       "tsconfig.json": TSCONFIG,
       "src/a.ts": "",
-      "other/b.ts": "async function f() {}\nvoid f;\ndebugger;",
+      "other/b.ts": "async function f() { await 1; }\nvoid f;\ndebugger;",
     };
     const { issues, diagnostics } = await analyze(files, "other/b.ts");
 

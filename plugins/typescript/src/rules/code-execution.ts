@@ -110,7 +110,7 @@ export const noOsCommandInjection: Rule = {
       "These functions run the command through a system shell. The Node.js documentation warns never to pass unsanitized user input to them, because shell metacharacters can trigger arbitrary command execution. OWASP recommends avoiding shell invocation and passing arguments as a separate array (`execFile`/`spawn` without `shell`). The weakness is OS command injection (CWE-78).",
     exceptions:
       "Only callees resolved to the `child_process` module (import or require, destructured or not, also through a `const` alias such as `const run = exec`) are checked.",
-    noncompliantExample: 'import { exec } from "node:child_process";\nexec(`convert ${file} out.png`);',
+    noncompliantExample: `import { exec } from "node:child_process";\nexec(\`convert \${file} out.png\`);`,
     compliantExample: 'import { execFile } from "node:child_process";\nexecFile("convert", [file, "out.png"]);',
     references: [REF.nodeExec, REF.owaspCommandInjection, REF.cwe78],
   },

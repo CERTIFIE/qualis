@@ -1,7 +1,7 @@
 ---
 title: 有漏洞的依赖
 description: 根据 OSV.dev、GitHub Advisory Database 和 NIST NVD 检查锁定文件中的包版本。
-source: 83e650a200d0f425
+source: ff7d0f92ee872f18
 ---
 `qualis analyze` 读取项目锁定的包版本，并在三个公开的公告数据库中逐一检查。发现的每个漏洞都是一个类型为**漏洞**的问题，位于声明该版本的锁定文件（或项目文件）的相应行上，因此会计入安全评级、质量门禁、报告、SARIF 和 Web UI。UI 的**依赖**选项卡会列出它们以及受影响和已修复的版本。
 
@@ -11,10 +11,11 @@ source: 83e650a200d0f425
 | --- | --- |
 | npm | `package-lock.json`、`npm-shrinkwrap.json`、`pnpm-lock.yaml`（v5 到 v9）、`yarn.lock`（classic 和 Berry） |
 | NuGet | `packages.lock.json`；运行 `dotnet restore` 之后的 `obj/project.assets.json`（包括传递的包）；否则为 `*.csproj`/`*.fsproj`/`*.vbproj` 中的 `PackageReference` 版本，配合 `Directory.Packages.props`；`packages.config` |
+| RubyGems | `Gemfile.lock` (或 `gems.locked`) |
 
 作为 npm、pnpm 或 yarn 工作区成员的项目通常没有自己的锁定文件：这时 Qualis 会在上级文件夹中查找，最远到工作区根目录（`package.json` 中有 `workspaces` 或存在 `pnpm-workspace.yaml` 的文件夹），绝不超出 git 工作树，并且只从中读取该项目使用的包：它自己的依赖、它所依赖的工作区包的依赖，以及这些依赖的传递依赖。问题会标在项目的 `package.json` 上，位于引入该包的直接依赖所在的行。
 
-链接、工作区成员、`file:` 依赖和 git 依赖不是已发布的包，会被跳过。除此之外不会悄悄跳过任何内容：没有锁定文件的 `package.json`、NuGet 版本范围（`[3.0,4.0)`）或无法读取的清单文件，都会在诊断信息中给出警告。
+链接、工作区成员、`file:` 依赖和 git 依赖不是已发布的包，会被跳过。除此之外不会悄悄跳过任何内容：没有锁定文件的 `package.json`、没有 `Gemfile.lock` 的 `Gemfile`、NuGet 版本范围（`[3.0,4.0)`）或无法读取的清单文件，都会在诊断信息中给出警告。
 
 ## 来源
 
@@ -61,7 +62,7 @@ source: 83e650a200d0f425
 
 包的名称和版本会发送给 OSV.dev 和 GitHub，CVE 的 id 会发送给 NVD；不会发送任何源代码。
 
-来自私有注册表的包绝不会发送：即锁定文件中 `resolved` URL 不是公共 npm 注册表的包（`registry.npmjs.org`、`registry.yarnpkg.com`），以及被 `.npmrc`（`@acme:registry=…`、`registry=…`）或 `.yarnrc.yml`（`npmScopes`、`npmRegistryServer`）指向其他注册表的包。一条说明会列出它们；它们不会被检查。将 `privatePackages` 设为 `"check"` 则仍会发送。请在 `exclude` 中列出其他私有名称。
+来自私有注册表的包绝不会发送：即锁定文件中 `resolved` URL 不是公共 npm 注册表的包（`registry.npmjs.org`、`registry.yarnpkg.com`），以及被 `.npmrc`（`@acme:registry=…`、`registry=…`）或 `.yarnrc.yml`（`npmScopes`、`npmRegistryServer`）指向其他注册表的包。来自 `rubygems.org` 以外来源的 gem 也是如此。一条说明会列出它们；它们不会被检查。将 `privatePackages` 设为 `"check"` 则仍会发送。请在 `exclude` 中列出其他私有名称。
 
 GitHub 令牌只会发送给 `api.github.com`。被 GitHub 拒绝的令牌（HTTP 401）在本次运行中会被弃用并给出警告，改用匿名 API。
 

@@ -10,10 +10,11 @@ description: Check the package versions of the lockfiles against OSV.dev, the Gi
 | --- | --- |
 | npm | `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` (v5 to v9), `yarn.lock` (classic and Berry) |
 | NuGet | `packages.lock.json`; `obj/project.assets.json` after `dotnet restore` (transitive packages included); otherwise the `PackageReference` versions of `*.csproj`/`*.fsproj`/`*.vbproj` with `Directory.Packages.props`; `packages.config` |
+| RubyGems | `Gemfile.lock` (or `gems.locked`) |
 
 A project that is a member of an npm, pnpm or yarn workspace usually has no lockfile of its own: Qualis then looks for the lockfile in the parent folders, up to the workspace root (a folder with `workspaces` in its `package.json` or a `pnpm-workspace.yaml`) and never above the git work tree, and reads from it only the packages this project uses: its own dependencies, those of the workspace packages it depends on, and theirs, transitively. The issues are then raised on the project's `package.json`, on the line of the direct dependency that brings the package in.
 
-Links, workspace members, `file:` and git dependencies are not published packages and are skipped. Nothing else is skipped silently: a `package.json` without lockfile, a NuGet version range (`[3.0,4.0)`) or a manifest that cannot be read is a warning in the diagnostics.
+Links, workspace members, `file:` and git dependencies are not published packages and are skipped. Nothing else is skipped silently: a `package.json` without lockfile, a `Gemfile` without `Gemfile.lock`, a NuGet version range (`[3.0,4.0)`) or a manifest that cannot be read is a warning in the diagnostics.
 
 ## The sources
 
@@ -60,7 +61,7 @@ Package versions that no source could check are counted in `measures.overall.unc
 
 The names and versions of the packages are sent to OSV.dev and GitHub, and the CVE ids to NVD; no source code is sent.
 
-Packages from a private registry are never sent: those whose lockfile `resolved` URL is not the public npm registry (`registry.npmjs.org`, `registry.yarnpkg.com`), and those that `.npmrc` (`@acme:registry=…`, `registry=…`) or `.yarnrc.yml` (`npmScopes`, `npmRegistryServer`) send to another registry. A note names them; they are not checked. Set `privatePackages` to `"check"` to send them anyway. List other private names in `exclude`.
+Packages from a private registry are never sent: those whose lockfile `resolved` URL is not the public npm registry (`registry.npmjs.org`, `registry.yarnpkg.com`), and those that `.npmrc` (`@acme:registry=…`, `registry=…`) or `.yarnrc.yml` (`npmScopes`, `npmRegistryServer`) send to another registry. So are gems from a source other than `rubygems.org`. A note names them; they are not checked. Set `privatePackages` to `"check"` to send them anyway. List other private names in `exclude`.
 
 The GitHub token is sent only to `api.github.com`. A token that GitHub rejects (HTTP 401) is dropped for the run with a warning, and the anonymous API is used.
 

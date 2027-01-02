@@ -87,6 +87,17 @@ Each key of `rules` is a rule id. The value is one of:
 
 Unknown rule ids and parameters are reported as warnings in the report diagnostics. Rules of imported reports (`external:<tool>:<rule>`, see [External issues](external-issues.html)) take the same settings, except `params`. The [rule catalog](rules/index.html) lists every rule with its parameters.
 
+Some rules are off by default, because whether they help depends on the project: texts written many times (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), numbers without a name (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) and output on the console (`eslint:no-console`, `csharp:console-output`). Turn them on with `"on"`, or with parameters:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
+
 Some rules of the rule packs **supersede** an equivalent Qualis rule: for example `roslyn:ca5351` replaces `csharp:no-weak-hash`, and `eslint:no-eval` replaces `typescript:no-eval`. The replaced rule does not run while the superseding rule is enabled and its pack could run (a Roslyn pack without .NET leaves the C# rules in place). Writing the replaced rule in `rules` keeps both. The report diagnostics list every replacement.
 
 ### The project's linter decides

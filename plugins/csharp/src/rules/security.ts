@@ -84,7 +84,7 @@ const VALIDATION_CALLBACKS = new Set([
 ]);
 
 /** True when a lambda or anonymous method returns the literal `true` unconditionally. */
-function alwaysTrue(node: Node): boolean {
+export function alwaysTrue(node: Node): boolean {
   const n = unwrap(node);
 
   if (n.type !== "lambda_expression" && n.type !== "anonymous_method_expression") {
@@ -158,7 +158,7 @@ const DECLARATOR_NAMES = new Set(["identifier", "bracketed_argument_list", "tupl
 type NamedValue = { name: string | undefined; value: Node | null | undefined };
 
 /** The name and the value of a declaration, an assignment or a named argument. */
-function namedValue(node: Node): NamedValue | undefined {
+export function namedValue(node: Node): NamedValue | undefined {
   const name = node.childForFieldName("name")?.text;
 
   switch (node.type) {

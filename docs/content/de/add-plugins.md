@@ -1,7 +1,7 @@
 ---
 title: Plugins hinzufügen
 description: Die Plugins, die mit dem Befehl qualis kommen, ihre Optionen und wie du weitere installierst und aktivierst.
-source: 38d2578c91356ba1
+source: 3fa01ea7ce503393
 ---
 Plugins bringen Qualis eine Sprache bei oder fügen einer Sprache Regeln hinzu. Die CLI bringt sechs davon mit, installiert und standardmäßig aktiviert: Ist dein Code TypeScript, JavaScript, C# oder Ruby, gibt es nichts zu tun.
 
@@ -10,9 +10,9 @@ Plugins bringen Qualis eine Sprache bei oder fügen einer Sprache Regeln hinzu. 
 | Plugin | Art | Analysiert |
 |---|---|---|
 | `@qualis/plugin-typescript` | Sprache | TypeScript und JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), mit Typinformationen |
-| `@qualis/plugin-csharp` | Sprache | C# (`.cs`), mit tree-sitter: kein .NET nötig |
+| `@qualis/plugin-csharp` | Sprache | C# (`.cs`) und das Markup von Razor-Seiten (`.cshtml .razor`), mit tree-sitter: kein .NET nötig |
 | `@qualis/plugin-ruby` | Sprache | Ruby (`.rb .rake .gemspec .ru`) und ERB-Templates (`.erb`), mit tree-sitter: kein Ruby nötig. Seine Regeln für Ruby on Rails laufen dort, wo das Projekt Rails verwendet |
-| `@qualis/plugin-eslint` | Regelpaket | Ergänzt TypeScript und JavaScript um die empfohlenen Regeln von ESLint und typescript-eslint |
+| `@qualis/plugin-eslint` | Regelpaket | Ergänzt TypeScript und JavaScript um die empfohlenen Regeln von ESLint und typescript-eslint, um weitere ihrer Regeln zu Fehlern und Lesbarkeit und um die Regeln von React zu Hooks |
 | `@qualis/plugin-roslyn` | Regelpaket | Ergänzt C# um die Codeanalyseregeln von Microsoft .NET (CA); braucht das .NET SDK 10 |
 | `@qualis/plugin-rubocop` | Regelpaket | Ergänzt Ruby um die Prüfungen von RuboCop zu Fehlern, Sicherheit, Ruby on Rails und Leistung; braucht [RuboCop](#the-tools-for-ruby) |
 | `@qualis/plugin-brakeman` | Regelpaket | Ergänzt Anwendungen mit Ruby on Rails um die Sicherheitsprüfungen von Brakeman; **standardmäßig nicht aktiviert**, braucht [Brakeman](#the-tools-for-ruby) |

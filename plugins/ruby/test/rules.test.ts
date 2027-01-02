@@ -1,3 +1,4 @@
+import type { RuleDefinition } from "@qualis/plugin-api";
 import { describe, expect, it } from "vitest";
 import { RULES } from "../src/rules.js";
 import { analyzeSnippet, linesOf } from "./helpers.js";
@@ -18,15 +19,20 @@ describe("rule examples", () => {
     expect(definitions.filter((rule) => rule.tags.includes("rails")).map((rule) => rule.id)).toEqual(named);
   });
 
-  const examples = (kind: "noncompliantExample" | "compliantExample") =>
-    definitions.flatMap((d) => (d[kind] ? [[d.id, d[kind]] as const] : []));
-
-  it.each(examples("noncompliantExample"))("%s reports its noncompliant example", async (id, example) => {
-    expect((await analyzeSnippet(example)).issues.map((i) => i.ruleId)).toContain(id);
+  /** The examples of the rules that read only templates are templates. */
+  const fileOf = ({ languages }: RuleDefinition) => ({
+    path: languages.includes("ruby") ? "snippet.rb" : "index.html.erb",
   });
 
-  it.each(examples("compliantExample"))("%s accepts its compliant example", async (id, example) => {
-    const { issues, diagnostics } = await analyzeSnippet(example);
+  const examples = (kind: "noncompliantExample" | "compliantExample") =>
+    definitions.flatMap((d) => (d[kind] ? [[d.id, d[kind], fileOf(d)] as const] : []));
+
+  it.each(examples("noncompliantExample"))("%s reports its noncompliant example", async (id, example, file) => {
+    expect((await analyzeSnippet(example, file)).issues.map((i) => i.ruleId)).toContain(id);
+  });
+
+  it.each(examples("compliantExample"))("%s accepts its compliant example", async (id, example, file) => {
+    const { issues, diagnostics } = await analyzeSnippet(example, file);
 
     expect(issues.map((i) => i.ruleId)).not.toContain(id);
     expect(diagnostics).toEqual([]);

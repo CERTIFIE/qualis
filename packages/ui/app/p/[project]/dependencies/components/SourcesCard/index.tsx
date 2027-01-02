@@ -1,4 +1,5 @@
 import type { DependencyReport, Report } from "@qualis/schema";
+import { InOrder } from "@docs/components/InOrder.tsx";
 import { Facts } from "@/components/shared/Facts";
 import { Card } from "@/components/shared/Card";
 import { CardBody } from "@/components/shared/CardBody";
@@ -39,11 +40,13 @@ export function SourcesCard({ dependencies, report }: { dependencies: Dependency
         </Facts>
         {(notes.length > 0 || sources.some(Advisories.isIncomplete)) && (
           <ul className="mt-3 list-disc pl-[18px] text-xs text-muted">
-            {notes.map((note, i) => (
-              <li key={i} className="mb-1">
-                <TriangleAlert aria-hidden className="inline size-3 text-warning" /> {note.message}
-              </li>
-            ))}
+            <InOrder of={notes}>
+              {(note) => (
+                <li className="mb-1">
+                  <TriangleAlert aria-hidden className="inline size-3 text-warning" /> {note.message}
+                </li>
+              )}
+            </InOrder>
           </ul>
         )}
       </CardBody>

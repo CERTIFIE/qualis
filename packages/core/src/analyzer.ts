@@ -194,9 +194,12 @@ export class Analyzer {
     ctx.progress({ type: "phase", name: "tests" });
 
     const { tests, missingData } = await AnalysisContext.timed(ctx, "tests", async () => {
-      const tests = await InputsPhase.readTests(ctx, commands.checkFreshness);
+      const read = await InputsPhase.readTests(ctx, commands.checkFreshness);
 
-      return { tests, missingData: await InputsPhase.explainMissingData(ctx, analyzed, coverage, tests, commands) };
+      return {
+        tests: read,
+        missingData: await InputsPhase.explainMissingData(ctx, analyzed, coverage, read, commands),
+      };
     });
 
     ctx.progress({ type: "phase", name: "dependencies" });

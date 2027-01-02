@@ -5,7 +5,7 @@ import { childrenOf, namedChildrenOf } from "../syntax.js";
 import { args, invocation, simpleName } from "./expressions.js";
 import { blocks } from "./tasks.js";
 
-const hasModifier = (node: Node, modifier: string) =>
+export const hasModifier = (node: Node, modifier: string) =>
   childrenOf(node).some((c) => c.type === "modifier" && c.text === modifier);
 
 function isEventHandler(node: Node): boolean {

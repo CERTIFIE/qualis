@@ -44,7 +44,7 @@ export function withoutUseClient(code: string, id: string): string {
  * The components of the documentation, and lucide-react, say `"use client"` for the web UI (Next.js). In the bundles of
  * the website, which has no server components, it means nothing, and Rolldown warns that it may not be preserved.
  */
-export function useClientPlugin(): Plugin {
+export function clientDirectivePlugin(): Plugin {
   return {
     name: "without-use-client",
     transform: {

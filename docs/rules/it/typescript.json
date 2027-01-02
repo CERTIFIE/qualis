@@ -216,5 +216,445 @@
     "description": "Riporta `==` e `!=`, tranne i confronti con il letterale `null`.",
     "rationale": "L'uguaglianza debole converte gli operandi di tipo diverso prima di confrontarli, con regole facili da sbagliare (`\"\" == 0` è vero). MDN raccomanda l'uguaglianza stretta come confronto da usare in quasi tutti i casi.",
     "exceptions": "`x == null` e `x != null` sono accettati come test idiomatico sia per null sia per undefined."
+  },
+  "typescript:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "Il client non dovrebbe scegliere l'indirizzo che il server chiama",
+    "description": "Segnala le chiamate HTTP il cui indirizzo arriva dalla richiesta.",
+    "rationale": "Il server raggiunge ciò che il client non può raggiungere: i servizi interni, i metadati del cloud, la macchina stessa. Con un indirizzo libero un attaccante li legge attraverso il server (CWE-918). Accetta solo gli indirizzi di un elenco fisso.",
+    "exceptions": "Un indirizzo con il sito fisso, o che la funzione confronta con un elenco, viene ignorato."
+  },
+  "typescript:no-path-traversal": {
+    "source": "e8024f23a1da94a9",
+    "name": "Il client non dovrebbe scegliere il file che il server apre",
+    "description": "Segnala i file aperti, scritti o inviati al client con un percorso che arriva dalla richiesta.",
+    "rationale": "Un percorso come `../../etc/passwd` esce dalla cartella a cui viene unito, quindi un attaccante legge o scrive qualsiasi file raggiungibile dal processo (CWE-22). Usa `path.basename()`, o controlla che il percorso risolto inizi con la cartella.",
+    "exceptions": "Un percorso che la funzione controlla, per esempio con `startsWith`, viene ignorato."
+  },
+  "typescript:no-request-code": {
+    "source": "1c3b27ffd0be3ba0",
+    "name": "Ciò che un client invia non dovrebbe essere eseguito come codice",
+    "description": "Segnala il modulo `vm`, `import()` e `require()` usati su qualcosa che arriva dalla richiesta.",
+    "rationale": "Chi invia la richiesta esegue codice nel server. Il modulo `vm` non è una protezione: la documentazione di Node.js dice di non usarlo per codice non fidato (CWE-94)."
+  },
+  "typescript:no-nosql-injection": {
+    "source": "db1a563562b3d8fd",
+    "name": "Gli oggetti della richiesta non dovrebbero essere usati in una query NoSQL",
+    "description": "Segnala i filtri di MongoDB e Mongoose che contengono un valore della query string o del corpo senza convertirlo.",
+    "rationale": "Il client può inviare un oggetto invece di un testo: con `?password[$ne]=x` il filtro significa «qualsiasi password tranne x» e il controllo passa (CWE-943). Converti il valore con `String()`, o valida il corpo con uno schema."
+  },
+  "typescript:no-open-redirect": {
+    "source": "0083dea179b14dcd",
+    "name": "Il client non dovrebbe scegliere dove viene reindirizzato",
+    "description": "Segnala i reindirizzamenti a un indirizzo che arriva dalla richiesta o dall'indirizzo della pagina.",
+    "rationale": "Un link al tuo sito può allora portare a una pagina che lo imita e chiede una password (CWE-601). Accetta solo percorsi del sito o indirizzi di un elenco fisso.",
+    "exceptions": "Un indirizzo con il sito fisso, o che la funzione confronta con un elenco, viene ignorato."
+  },
+  "typescript:no-prototype-pollution": {
+    "source": "c98f36e9090bfadd",
+    "name": "Il client non dovrebbe scegliere le chiavi di oggetti annidati",
+    "description": "Segnala i valori scritti in `object[a][b]`, o con `set()` di Lodash, quando la chiave arriva dalla richiesta.",
+    "rationale": "Con la chiave `__proto__` il valore finisce nel prototipo condiviso da tutti gli oggetti, e può cambiare il comportamento dell'intero programma (CWE-1321). Usa una `Map`, o rifiuta `__proto__`, `constructor` e `prototype`."
+  },
+  "typescript:no-request-regex": {
+    "source": "1442fcd1f4fd41b4",
+    "name": "Il client non dovrebbe scrivere un'espressione regolare",
+    "description": "Segnala gli oggetti `RegExp` creati con qualcosa che arriva dalla richiesta.",
+    "rationale": "Bastano pochi caratteri per un'espressione che tiene occupato il processo per ore, e intanto un server con un solo thread non risponde a nessun altro (CWE-1333). Fai prima l'escape del testo, o cercalo senza un'espressione regolare."
+  },
+  "typescript:no-unsafe-deserialization": {
+    "source": "0dee34f8ba9b8a9a",
+    "name": "I dati esterni non dovrebbero essere ricostruiti come codice",
+    "description": "Segnala `node-serialize`, `funcster`, `cryo` e `serialize-to-js`, lo schema completo di `js-yaml`, e `v8.deserialize()` su qualcosa che arriva dalla richiesta.",
+    "rationale": "Queste librerie ricostruiscono funzioni o oggetti di qualsiasi classe, quindi chi scrive i dati può eseguire codice nel processo (CWE-502). JSON contiene solo dati."
+  },
+  "typescript:no-reflected-xss": {
+    "source": "cbe05631a1f8b240",
+    "name": "Ciò che un client invia non dovrebbe essere scritto in una pagina come HTML",
+    "description": "Segnala i testi della richiesta inviati con `res.send()`, o scritti in HTML con `res.write()` e `res.end()`.",
+    "rationale": "Express invia un testo come HTML, quindi un link con uno script nell'indirizzo esegue lo script nel browser di chi lo apre, con la sessione della vittima (CWE-79). Usa un template che fa l'escape dei valori, o rispondi con JSON."
+  },
+  "typescript:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "Permettere a ogni sito di leggere le risposte andrebbe rivisto",
+    "description": "Segnala l'intestazione o l'opzione CORS che accetta ogni origine.",
+    "rationale": "Qualsiasi sito può allora leggere le risposte di questo server dal browser dei suoi visitatori. Va bene per dati pubblici, ed è una fuga per i dati di un utente autenticato o di una rete interna (CWE-942)."
+  },
+  "typescript:insecure-cookie": {
+    "source": "310c32f8d7bfbb9a",
+    "name": "I cookie di sessione dovrebbero avere i flag HttpOnly e Secure",
+    "description": "Segnala i cookie con `httpOnly` o `secure` impostati a `false`, e i cookie il cui nome dice che contengono una sessione o un token senza queste opzioni.",
+    "rationale": "Senza `HttpOnly` qualsiasi script della pagina può leggere il cookie (CWE-1004); senza `Secure` il browser lo invia anche in chiaro (CWE-614). Chi ha il cookie ha la sessione."
+  },
+  "typescript:exposed-error": {
+    "source": "3fef185526b67d8e",
+    "name": "I dettagli di un errore non dovrebbero essere inviati al client",
+    "description": "Segnala le risposte che contengono lo stack o l'intero oggetto di un errore, e il middleware `errorhandler` usato senza una condizione.",
+    "rationale": "Lo stack mostra percorsi, versioni e query che aiutano a preparare un attacco (CWE-209). Scrivi i dettagli nel log e invia un messaggio generico."
+  },
+  "typescript:unrestricted-upload": {
+    "source": "6b53e0e2474eaf9d",
+    "name": "I file caricati dovrebbero avere un limite e restare fuori dalla cartella pubblica",
+    "description": "Segnala `multer` e `express-fileupload` senza limiti, e `multer` che salva i file in una cartella servita a tutti.",
+    "rationale": "Senza limiti poche richieste riempiono il disco o la memoria (CWE-770). Un file salvato in una cartella pubblica può essere una pagina con uno script, che il sito serve poi come propria (CWE-434)."
+  },
+  "typescript:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "Password e token non dovrebbero essere scritti nel log",
+    "description": "Segnala le variabili il cui nome dice che contengono una password, una chiave o un token, passate a un logger.",
+    "rationale": "I log vengono copiati, conservati a lungo e letti da molte persone e servizi. Un segreto scritto lì non è più segreto (CWE-532)."
+  },
+  "typescript:log-injection": {
+    "source": "52d13f2bae878287",
+    "name": "I testi della richiesta dovrebbero essere ripuliti prima di finire nel log",
+    "description": "Segnala i testi costruiti con qualcosa della richiesta e scritti nel log.",
+    "rationale": "Un valore con un a capo aggiunge righe che sembrano vere, e può nascondere un attacco o ingannare chi legge il log (CWE-117). Togli gli a capo, o passa il valore al logger come campo di un oggetto."
+  },
+  "typescript:unverified-jwt": {
+    "source": "a63ba57e69e82d2e",
+    "name": "La firma e la scadenza di un JWT dovrebbero essere controllate",
+    "description": "Segnala `decode()` di `jsonwebtoken`, e `verify()` con l'algoritmo `none`, senza una chiave o con `ignoreExpiration`.",
+    "rationale": "Chiunque può scrivere un token. Solo la firma dice che arriva da te e non è stato modificato, e la scadenza limita il danno di uno rubato (CWE-347)."
+  },
+  "typescript:predictable-secret": {
+    "source": "0bdccd602a2f1302",
+    "name": "Token e codici dovrebbero venire da un generatore casuale sicuro",
+    "description": "Segnala `Math.random()` usato per una variabile, una proprietà o una funzione il cui nome parla di un token, una password, un codice di verifica o un salt.",
+    "rationale": "`Math.random()` è fatto per essere veloce, non segreto: da pochi valori si possono calcolare i successivi (CWE-338). Usa `crypto.randomUUID()` o `crypto.getRandomValues()`."
+  },
+  "typescript:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "Le password dovrebbero essere protette da un hash lento",
+    "description": "Segnala le password passate a un hash generico come SHA-256, a PBKDF2 con meno di 100000 iterazioni e a bcrypt con un costo inferiore a 10.",
+    "rationale": "Una scheda grafica prova miliardi di hash SHA-256 al secondo, quindi una tabella di password rubata viene letta presto (CWE-916). scrypt, Argon2 e bcrypt sono lenti apposta."
+  },
+  "typescript:timing-unsafe-comparison": {
+    "source": "6fd7c4118022e070",
+    "name": "I segreti dovrebbero essere confrontati in tempo costante",
+    "description": "Segnala `===` e `!==` tra due valori quando il nome di uno dice che è una firma, una chiave o un token.",
+    "rationale": "Il confronto si ferma al primo carattere diverso, quindi il suo tempo dice quanti erano giusti, e un segreto può essere indovinato un carattere alla volta (CWE-208). Usa `crypto.timingSafeEqual()`."
+  },
+  "typescript:stored-token": {
+    "source": "e78b3a0dd5811448",
+    "name": "I token non dovrebbero essere tenuti nella memoria del browser",
+    "description": "Segnala token e password salvati in `localStorage` o `sessionStorage`.",
+    "rationale": "Ogni script della pagina può leggere questa memoria, quindi basta uno script iniettato da un attaccante per prendere la sessione (CWE-922). Un cookie con `HttpOnly` non può essere letto dagli script."
+  },
+  "typescript:no-old-tls": {
+    "source": "11519781a5b40cc7",
+    "name": "Le vecchie versioni di TLS non dovrebbero essere usate",
+    "description": "Segnala `minVersion`, `maxVersion` e `secureProtocol` che accettano SSL, TLS 1.0 o TLS 1.1.",
+    "rationale": "La RFC 8996 vieta TLS 1.0 e 1.1, che si basano su algoritmi deboli: chi è sulla rete può leggere o cambiare i dati (CWE-327). Usa TLS 1.2 o 1.3."
+  },
+  "typescript:fixed-iv": {
+    "source": "a677b19851569bd7",
+    "name": "Il vettore di inizializzazione dovrebbe essere diverso ogni volta",
+    "description": "Segnala `createCipheriv()` con un vettore di inizializzazione scritto nel codice.",
+    "rationale": "Con la stessa chiave e lo stesso vettore, dati uguali danno risultati uguali, e con GCM si può ricavare la chiave della firma (CWE-329). Usa `randomBytes()` per ogni messaggio e conserva il vettore insieme al risultato."
+  },
+  "typescript:short-rsa-key": {
+    "source": "7f5a7735013435c5",
+    "name": "Le chiavi RSA dovrebbero avere almeno 2048 bit",
+    "description": "Segnala le chiavi RSA generate con un `modulusLength` inferiore a 2048.",
+    "rationale": "NIST SP 800-131A non accetta più chiavi più corte, perché si possono calcolare (CWE-326)."
+  },
+  "typescript:no-clear-text": {
+    "source": "ac644c61dd0bbbdc",
+    "name": "I dati non dovrebbero viaggiare in chiaro su HTTP",
+    "description": "Segnala le chiamate a un indirizzo che inizia con `http://` e non è locale.",
+    "rationale": "Chiunque sia lungo il percorso può leggere e cambiare ciò che si invia e si riceve, password comprese (CWE-319). Usa `https://`.",
+    "exceptions": "Gli indirizzi della macchina, delle reti private e quelli riservati agli esempi vengono ignorati."
+  },
+  "typescript:no-external-entities": {
+    "source": "61232fb10958b552",
+    "name": "L'XML dovrebbe essere letto senza entità esterne",
+    "description": "Segnala `libxmljs` e i pacchetti derivati usati con l'opzione `noent: true`.",
+    "rationale": "L'opzione sostituisce le entità del documento, che possono puntare a un file del server o a un indirizzo interno: chi scrive l'XML li legge (CWE-611)."
+  },
+  "typescript:slow-regex": {
+    "source": "0a2393c535fb3406",
+    "name": "Un'espressione regolare non dovrebbe richiedere un tempo esponenziale",
+    "description": "Segnala le espressioni regolari con una ripetizione dentro un'altra che può dividere lo stesso testo in molti modi, come `(a+)+$`.",
+    "rationale": "Quando il testo non corrisponde vengono provati tutti i modi, e ogni carattere in più raddoppia il tempo: poche decine bastano a bloccare il processo (CWE-1333). Scrivi l'espressione in modo che sia possibile un solo modo."
+  },
+  "typescript:unchecked-message": {
+    "source": "96cb4787a0b3b042",
+    "name": "I messaggi tra finestre dovrebbero indicare la loro origine",
+    "description": "Segnala `postMessage(data, \"*\")`, e i gestori di `message` che non leggono `origin`.",
+    "rationale": "Con `\"*\"` qualsiasi pagina che tiene la finestra riceve i dati. Senza un controllo di `origin`, qualsiasi pagina può inviare un messaggio ed essere obbedita (CWE-346)."
+  },
+  "typescript:incomplete-escape": {
+    "source": "5158b0305e8b6c28",
+    "name": "Un escape dovrebbe sostituire ogni occorrenza",
+    "description": "Segnala `replace()` con un testo come `\"<\"` o `\"'\"`, che cambia solo la prima.",
+    "rationale": "`replace()` con un testo si ferma alla prima occorrenza, quindi il secondo `<` di un valore passa (CWE-116). Usa `replaceAll()`, o meglio l'escape di una libreria."
+  },
+  "typescript:loose-domain-check": {
+    "source": "4097dd85e0bf312b",
+    "name": "Il sito di un indirizzo dovrebbe essere confrontato per intero",
+    "description": "Segnala gli indirizzi controllati con `includes()`, `startsWith()` o `endsWith()` sul nome di un sito.",
+    "rationale": "Anche `https://example.com.evil.io` e `https://evil.io/?example.com` superano il controllo (CWE-20). Leggi l'indirizzo con `new URL()` e confronta il suo `hostname` o `origin`."
+  },
+  "typescript:script-url": {
+    "source": "979ac26ee623c0a6",
+    "name": "Gli indirizzi non dovrebbero contenere codice",
+    "description": "Segnala i testi che iniziano con `javascript:`.",
+    "rationale": "È una `eval()` nascosta, che una content security policy deve permettere per l'intera pagina (CWE-95). Usa un pulsante e un gestore del clic."
+  },
+  "typescript:open-frame": {
+    "source": "f0b78cc503850146",
+    "name": "Un frame con un altro sito dovrebbe avere l'attributo sandbox",
+    "description": "Segnala gli elementi `<iframe>` con un indirizzo esterno e senza `sandbox`.",
+    "rationale": "Senza `sandbox` la pagina all'interno può spostare il visitatore a un altro indirizzo, aprire finestre e avviare download (CWE-1021). `sandbox` permette solo ciò che elenchi."
+  },
+  "typescript:open-electron-window": {
+    "source": "47fc0ca7b15b7b53",
+    "name": "Le pagine di una finestra Electron non dovrebbero raggiungere Node.js",
+    "description": "Segnala `webPreferences` con `nodeIntegration: true`, `contextIsolation: false`, `webSecurity: false` o simili.",
+    "rationale": "Uno script iniettato nella pagina può allora leggere i file ed eseguire programmi sul computer dell'utente (CWE-1188). Mantieni i valori predefiniti ed esponi con uno script di preload solo le funzioni che servono alla pagina."
+  },
+  "typescript:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "I percorsi di un archivio dovrebbero essere controllati prima di scrivere",
+    "description": "Segnala i file scritti con il nome di una voce di un archivio in una funzione che non lo controlla.",
+    "rationale": "Una voce chiamata `../../.ssh/authorized_keys` esce dalla cartella e sostituisce un file della macchina (CWE-22). Risolvi il percorso e controlla che inizi con la cartella."
+  },
+  "typescript:world-writable": {
+    "source": "21d6b31d044e2794",
+    "name": "I file non dovrebbero essere scrivibili da tutti",
+    "description": "Segnala permessi come `0o777` e `0o666`, che lasciano scrivere ogni utente della macchina.",
+    "rationale": "Qualsiasi account o programma della macchina può cambiare il file, e ciò che poi lo legge o lo esegue (CWE-732). Dai il permesso solo al proprietario: `0o600`, `0o700`."
+  },
+  "typescript:identical-operands": {
+    "source": "585b278cd14cac9f",
+    "name": "I due lati di un operatore non dovrebbero essere uguali",
+    "description": "Segnala `&&`, `||`, `-`, `/` e operatori simili che hanno la stessa espressione sui due lati.",
+    "rationale": "Lo stesso valore due volte non aggiunge nulla a una condizione e in un calcolo dà un risultato costante. Di solito è un copia e incolla in cui un lato non è stato cambiato.",
+    "exceptions": "Una chiamata viene ignorata, perché la seconda volta può dare un altro valore."
+  },
+  "typescript:boundary-comparison": {
+    "source": "b15c2ba961523a58",
+    "name": "I confronti con zero non dovrebbero dimenticare un caso",
+    "description": "Segnala `indexOf(x) > 0`, che dimentica la prima posizione, e `length >= 0` o `length < 0`, il cui risultato non cambia mai.",
+    "rationale": "Le posizioni partono da 0 e un elemento assente dà -1, quindi `> 0` ignora una corrispondenza all'inizio. Una lunghezza non è mai negativa, quindi confrontarla con `>= 0` è sempre vero."
+  },
+  "typescript:float-equality": {
+    "source": "0993efa79dbe9372",
+    "name": "I numeri decimali calcolati non dovrebbero essere confrontati per uguaglianza",
+    "description": "Segnala i test di uguaglianza tra numeri decimali quando uno di essi è il risultato di un calcolo.",
+    "rationale": "La maggior parte delle frazioni decimali non ha una forma binaria esatta, quindi un calcolo dà un numero leggermente diverso: `0.1 + 0.2` non è `0.3`. Confronta invece la differenza con una piccola tolleranza (CWE-1077)."
+  },
+  "typescript:duplicate-branches": {
+    "source": "5143cdf73e8bd9c7",
+    "name": "I rami non dovrebbero avere lo stesso codice",
+    "description": "Segnala un `if` o uno `switch` in cui tutti i rami eseguono lo stesso codice, e i rami di due o più istruzioni che ne ripetono uno precedente.",
+    "rationale": "Due rami con lo stesso codice sono di solito un copia e incolla in cui il secondo non è stato cambiato. Quando sono giusti, unire le loro condizioni lo dice.",
+    "exceptions": "Un ramo di una sola istruzione viene ignorato, a meno che tutti i rami siano uguali."
+  },
+  "typescript:wrong-loop-counter": {
+    "source": "c1c174dca6047ba5",
+    "name": "Un ciclo for dovrebbe cambiare la variabile che controlla",
+    "description": "Segnala un `for` il cui aggiornamento cambia una variabile diversa da quella confrontata dalla condizione.",
+    "rationale": "Quando nulla cambia la variabile confrontata, il ciclo non finisce mai o non inizia mai. È comune nei cicli annidati, dove quello interno incrementa il contatore di quello esterno (CWE-835).",
+    "exceptions": "Un ciclo il cui corpo cambia la variabile confrontata viene ignorato."
+  },
+  "typescript:ignored-result": {
+    "source": "2559405c95614cd7",
+    "name": "Il risultato di un metodo che non cambia nulla dovrebbe essere usato",
+    "description": "Segnala chiamate come `text.trim()` o `list.concat(more)` il cui risultato non è usato. Questi metodi restituiscono un nuovo valore e lasciano l'oggetto com'era.",
+    "rationale": "Senza usare il risultato, la chiamata non ha effetto: il codice prosegue con il vecchio valore (CWE-252)."
+  },
+  "typescript:unread-collection": {
+    "source": "f1896dafbe25cddd",
+    "name": "Una collezione che viene riempita dovrebbe anche essere letta",
+    "description": "Segnala array, mappe e insiemi creati nel file che ricevono elementi e non vengono mai letti.",
+    "rationale": "Riempire una collezione che nessuno legge è lavoro senza effetto. Spesso manca il codice che dovrebbe usarla, o usa per errore un'altra collezione (CWE-563)."
+  },
+  "typescript:overwritten-parameter": {
+    "source": "9e6fde465677b99c",
+    "name": "Un parametro dovrebbe essere letto prima di essere sostituito",
+    "description": "Segnala i parametri che ricevono un nuovo valore prima che la funzione legga quello con cui è stata chiamata.",
+    "rationale": "Ciò che il chiamante ha passato va perso, quindi il parametro non ha effetto. O l'assegnazione è un errore, o il parametro non dovrebbe esistere (CWE-563)."
+  },
+  "typescript:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "Gli argomenti dovrebbero essere nell'ordine dei parametri",
+    "description": "Segnala le chiamate con due argomenti che hanno ciascuno il nome del parametro dell'altro.",
+    "rationale": "Quando i tipi sono uguali, nient'altro dice che due argomenti sono nell'ordine sbagliato: la funzione lavora sui valori sbagliati (CWE-683).",
+    "exceptions": "I nomi di una lettera, e le funzioni che confrontano o scambiano i loro argomenti, vengono ignorati."
+  },
+  "typescript:unstopped-timer": {
+    "source": "fde79baacaeacbd9",
+    "name": "Un timer ripetuto dovrebbe essere fermato",
+    "description": "Segnala `setInterval` in una funzione quando nulla nel file può fermarlo con `clearInterval`.",
+    "rationale": "Ogni chiamata della funzione avvia un altro timer, che prosegue per tutta la vita della pagina o del processo e tiene in memoria tutto ciò che la sua callback usa (CWE-772).",
+    "exceptions": "I timer avviati una volta al livello principale di un modulo, restituiti o passati ad altro codice vengono ignorati."
+  },
+  "typescript:missing-list-key": {
+    "source": "1e641dedaea9a39d",
+    "name": "Gli elementi di una lista dovrebbero avere una chiave",
+    "description": "Segnala gli elementi creati da `map()` o scritti in un array senza l'attributo `key`.",
+    "rationale": "Senza chiavi React distingue gli elementi per la loro posizione. Quando se ne aggiunge o toglie uno in mezzo, gli altri prendono lo stato del vicino: un testo scritto in un campo passa a un'altra riga."
+  },
+  "typescript:index-as-key": {
+    "source": "f801ad92b5ecc0f9",
+    "name": "La posizione non dovrebbe essere la chiave di un elemento",
+    "description": "Segnala gli elementi di una lista la cui `key` è il loro indice.",
+    "rationale": "L'indice è ciò che React usa già senza una chiave: quando l'ordine cambia, lo stato di una riga passa a un'altra. Va bene solo per una lista che non cambia mai."
+  },
+  "typescript:direct-state-change": {
+    "source": "1e7fadf70e3b90ba",
+    "name": "Lo stato di un componente non dovrebbe essere modificato sul posto",
+    "description": "Segnala le assegnazioni e i metodi come `push()` e `sort()` sul valore di `useState()`, di `useReducer()` o di `this.state`.",
+    "rationale": "React non vede la modifica: la pagina continua a mostrare il vecchio valore, o cambia più tardi quando qualcos'altro la aggiorna. Passa un nuovo oggetto alla funzione che imposta lo stato."
+  },
+  "typescript:nested-component": {
+    "source": "a2f3eea9655b57f9",
+    "name": "Un componente non dovrebbe essere definito dentro un altro",
+    "description": "Segnala i componenti dichiarati nel corpo di un componente o di un hook.",
+    "rationale": "A ogni render il componente interno è nuovo, quindi React butta via ciò che aveva mostrato: i campi perdono il focus e il testo scritto, e gli effetti ripartono."
+  },
+  "typescript:shown-zero": {
+    "source": "58085c8171a60ddc",
+    "name": "Un numero non dovrebbe decidere se un elemento viene mostrato",
+    "description": "Segnala `{list.length && <List />}` e gli altri elementi che un numero mostra o nasconde.",
+    "rationale": "Quando il numero è 0 l'espressione vale 0, e React lo scrive nella pagina: invece di nulla, l'utente vede uno zero."
+  },
+  "typescript:new-context-value": {
+    "source": "e3dfd77aa87101f9",
+    "name": "Il valore di un contesto non dovrebbe essere un nuovo oggetto a ogni render",
+    "description": "Segnala i provider di un contesto il cui `value` è un oggetto, un array o una funzione creati nel componente.",
+    "rationale": "React confronta il valore con il precedente: un nuovo oggetto è sempre diverso, quindi ogni componente che usa il contesto viene renderizzato di nuovo. Conserva l'oggetto con `useMemo()`."
+  },
+  "typescript:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "Le immagini dovrebbero avere un testo alternativo",
+    "description": "Segnala le immagini senza l'attributo `alt`, e i pulsanti immagine senza un nome.",
+    "rationale": "Chi non può vedere l'immagine sente il nome del file, o nulla. `alt` dice che cosa mostra l'immagine; quando è solo una decorazione, un `alt` vuoto dice allo screen reader di saltarla."
+  },
+  "typescript:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "I campi dei moduli dovrebbero avere un'etichetta",
+    "description": "Segnala `input`, `select` e `textarea` che non sono dentro una `<label>`, non hanno un'etichetta per il loro `id` nel file, né `aria-label`, `aria-labelledby` o `title`.",
+    "rationale": "Senza un'etichetta uno screen reader non dice che cosa scrivere, e un clic sul testo non raggiunge il campo. Un segnaposto non è un'etichetta: scompare con la prima lettera."
+  },
+  "typescript:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "Ciò che si può cliccare dovrebbe funzionare anche con la tastiera",
+    "description": "Segnala elementi come `div` e `span` che reagiscono a un clic e non alla tastiera. Usa un `<button>`.",
+    "rationale": "Chi usa una tastiera o uno screen reader non può raggiungere l'elemento, o non può premerlo. Un `<button>` fa entrambe le cose da solo."
+  },
+  "typescript:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "I ruoli e gli attributi ARIA dovrebbero esistere",
+    "description": "Segnala gli attributi `aria-*` e i valori di `role` che lo standard WAI-ARIA non definisce.",
+    "rationale": "I browser ignorano un ruolo o un attributo che non conoscono, di solito scritto con un errore, e chi usa uno screen reader non riceve l'informazione."
+  },
+  "typescript:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "Un link dovrebbe portare da qualche parte",
+    "description": "Segnala i link il cui indirizzo è vuoto, `#` o `javascript:`, e i link senza indirizzo che reagiscono a un clic. Usa un `<button>` per un'azione.",
+    "rationale": "Uno screen reader annuncia un link, e la tastiera, il pulsante centrale e «apri in una nuova scheda» promettono una pagina che non esiste."
+  },
+  "typescript:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "Una pagina aperta in una nuova scheda non dovrebbe controllare quella che l'ha aperta",
+    "description": "Segnala i link con `target=\"_blank\"` e `rel=\"opener\"`.",
+    "rationale": "Con `opener` la nuova pagina può sostituire la tua con una che la imita (CWE-1022). I browser proteggono questi link da soli: basta non chiedere il contrario."
+  },
+  "typescript:focused-test": {
+    "source": "2b0fd857c5aa3298",
+    "name": "Un test non dovrebbe escludere gli altri",
+    "description": "Segnala `it.only`, `describe.only`, `fit` e le forme simili.",
+    "rationale": "Viene eseguito solo quel test: gli altri restano fuori senza avvisi, e i risultati restano verdi mentre il codice si rompe."
+  },
+  "typescript:skipped-test": {
+    "source": "d316771faa372c1e",
+    "name": "I test non dovrebbero restare spenti",
+    "description": "Segnala `it.skip`, `describe.skip`, `xit` e le forme simili.",
+    "rationale": "Un test spento non protegge nulla, e viene presto dimenticato. Riparalo, o rimuovilo insieme a ciò che provava."
+  },
+  "typescript:test-without-check": {
+    "source": "92ac1b56cfb6c4e7",
+    "name": "Un test dovrebbe controllare qualcosa",
+    "description": "Segnala i test che non chiamano mai `expect`, `assert` o una funzione del file che lo fa.",
+    "rationale": "Un test così passa qualunque cosa faccia il codice: dà un risultato verde, e copertura, senza controllare.",
+    "exceptions": "I test il cui nome dice che il codice non deve fallire («does not throw») e i test che chiamano una funzione di un altro file vengono ignorati."
+  },
+  "typescript:unfinished-check": {
+    "source": "77f944e6cadbd28b",
+    "name": "Un'asserzione dovrebbe essere completa",
+    "description": "Segnala `expect(value)` senza nulla dopo, e i matcher scritti senza le parentesi.",
+    "rationale": "Non viene confrontato nulla, quindi il test passa anche quando il valore è sbagliato."
+  },
+  "typescript:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "Due test non dovrebbero avere lo stesso nome",
+    "description": "Segnala un test con il nome di un altro dello stesso gruppo.",
+    "rationale": "Quando uno fallisce, il report non dice quale. Spesso il secondo è una copia mai finita, e controlla la stessa cosa."
+  },
+  "typescript:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "Le funzioni dovrebbero restare corte",
+    "description": "Segnala le funzioni e i metodi con più di `max` righe di codice (100 come predefinito), senza i commenti.",
+    "rationale": "Una funzione lunga fa più cose: è difficile da leggere in una volta, da provare e da cambiare. Parti con un nome proprio dicono a che cosa serve ciascuna.",
+    "params": {
+      "max": "Numero massimo accettato di righe di codice."
+    }
+  },
+  "typescript:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "I blocchi non dovrebbero essere annidati troppo in profondità",
+    "description": "Segnala le funzioni e i metodi con più di `max` strutture di controllo (4 come predefinito) una dentro l'altra.",
+    "rationale": "Per capire la riga più interna bisogna ricordare ogni condizione intorno. Un return anticipato, o una funzione per la parte interna, toglie livelli.",
+    "params": {
+      "max": "Numero massimo accettato di livelli."
+    }
+  },
+  "typescript:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "Due funzioni non dovrebbero avere lo stesso corpo",
+    "description": "Segnala una funzione o un metodo con gli stessi parametri e lo stesso codice di un altro della stessa classe o dello stesso file.",
+    "rationale": "Una correzione fatta in una viene dimenticata nell'altra. Oppure la seconda è stata copiata per essere cambiata, e non lo è mai stata.",
+    "exceptions": "Le funzioni con meno di cinque righe vengono ignorate."
+  },
+  "typescript:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "Gli if annidati che possono essere uno solo dovrebbero essere uniti",
+    "description": "Segnala un `if` senza `else` che contiene solo un altro `if` senza `else`.",
+    "rationale": "Un solo `if` con entrambe le condizioni dice lo stesso con un livello in meno da seguire.",
+    "exceptions": "Un `if` con un commento tra le due condizioni viene ignorato."
+  },
+  "typescript:boolean-branches": {
+    "source": "c01c91c895fc495d",
+    "name": "Una condizione dovrebbe essere usata così com'è",
+    "description": "Segnala un `if` o un `?:` che si limita a trasformare una condizione in `true` e `false`.",
+    "rationale": "La condizione è già vera o falsa: restituirla, o restituire la sua negazione, dice lo stesso in una riga.",
+    "exceptions": "L'ultimo di più `if` che restituiscono un valore uno dopo l'altro viene ignorato."
+  },
+  "typescript:repeated-text": {
+    "source": "f5689e2518dd0900",
+    "name": "Un testo usato molte volte dovrebbe avere un nome",
+    "description": "Segnala un testo di almeno `length` caratteri (10 come predefinito) scritto più di `max` volte (3 come predefinito) in un file.",
+    "rationale": "Quando il testo cambia bisogna trovare ogni copia, e quella dimenticata fallisce senza avvisi. Una costante si scrive una volta sola.",
+    "exceptions": "I nomi dei moduli, i tipi, le istruzioni come `\"use strict\"` e gli attributi di JSX vengono ignorati.",
+    "params": {
+      "max": "Numero massimo accettato di copie.",
+      "length": "Testo più corto che viene contato."
+    }
+  },
+  "typescript:import-cycle": {
+    "source": "606f4686c1d23585",
+    "name": "I file non dovrebbero importarsi in cerchio",
+    "description": "Segnala un file che ne importa un altro che, direttamente o attraverso altri, lo importa a sua volta. Ogni gruppo di file è segnalato una volta.",
+    "rationale": "Quale venga eseguito per primo dipende da chi li importa: un valore può ancora mancare quando viene letto. E nessuno può essere capito, provato o spostato senza gli altri. Ciò che condividono va in un file a parte.",
+    "exceptions": "Gli import di tipi, che non fanno parte del programma in esecuzione, vengono ignorati."
+  },
+  "typescript:undeclared-package": {
+    "source": "1a7e9b33ca441199",
+    "name": "Un pacchetto importato dovrebbe essere in package.json",
+    "description": "Segnala l'import di un pacchetto che né il `package.json` del progetto né quelli delle cartelle superiori nominano.",
+    "rationale": "Il pacchetto c'è solo perché lo porta un altro. Quando quello viene aggiornato o rimosso il programma smette di funzionare, e nessuno controlla la versione usata.",
+    "exceptions": "I moduli di Node.js, i percorsi di `tsconfig.json` e i progetti senza un `package.json` vengono ignorati."
   }
 }

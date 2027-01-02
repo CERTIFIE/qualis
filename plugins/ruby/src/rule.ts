@@ -1,5 +1,6 @@
 import type { Node, Parser } from "web-tree-sitter";
-import type { FileMeasures, LineIndex, RuleImplementation, TextRange } from "@qualis/plugin-api";
+import type { FileMeasures, LineIndex, MarkupElement, RuleImplementation, TextRange } from "@qualis/plugin-api";
+import type { ProjectFacts } from "./project.js";
 import type { FunctionInfo } from "./structure.js";
 import type { Comment } from "./tokens.js";
 
@@ -18,6 +19,10 @@ export interface RuleContext {
   constants: ReadonlySet<string>;
   /** The body of each heredoc, by the id of the node that announces it (`<<~SQL`). */
   heredocs: ReadonlyMap<number, Node>;
+  /** What is known about the whole project. */
+  project: ProjectFacts;
+  /** The HTML elements of a template; none in a Ruby file. */
+  markup: readonly MarkupElement[];
   lines: LineIndex;
   comments: Comment[];
   functions: FunctionInfo[];

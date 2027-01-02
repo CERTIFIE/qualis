@@ -3,6 +3,7 @@ import { Parser, type Tree } from "web-tree-sitter";
 import {
   definePlugin,
   LineIndex,
+  Markup,
   PLUGIN_API_VERSION,
   type AnalyzeFileRequest,
   type FileAnalysis,
@@ -13,6 +14,7 @@ import { cognitiveComplexity } from "./cognitive-complexity.js";
 import { countDecisions } from "./cyclomatic-complexity.js";
 import { executableLines } from "./executable-lines.js";
 import { loadLanguage, syntaxErrors } from "./grammar.js";
+import { ProjectFacts } from "./project.js";
 import { RailsProjects } from "./rails-projects.js";
 import { ERB, RUBY } from "./rule.js";
 import { RAILS_RULES, RULES } from "./rules.js";
@@ -29,7 +31,7 @@ const RAILS_IDS = new Set(RAILS_RULES.map((rule) => rule.definition.id));
 
 const sorted = (lines: Set<number>) => [...lines].sort((a, b) => a - b);
 
-function analyzeRuby(tree: Tree, parser: Parser, request: AnalyzeFileRequest): FileAnalysis {
+function analyzeRuby(tree: Tree, parser: Parser, request: AnalyzeFileRequest, project: ProjectFacts): FileAnalysis {
   const lines = new LineIndex(request.content);
   const tokens = collectTokens(tree);
   const { code, comment } = codeAndCommentLines(tokens, lines);
@@ -45,6 +47,8 @@ function analyzeRuby(tree: Tree, parser: Parser, request: AnalyzeFileRequest): F
     cognitiveComplexity: structure.cognitiveComplexity,
   };
   const { issues, diagnostics } = runRules(tree.rootNode, request, {
+    project,
+    markup: [],
     lines,
     comments: tokens.comments,
     functions: structure.functions,
@@ -65,7 +69,7 @@ function analyzeRuby(tree: Tree, parser: Parser, request: AnalyzeFileRequest): F
 }
 
 /** The error-tolerant reading of a template is its normal one: markup between two tags may split a statement. */
-function analyzeTemplate(parser: Parser, request: AnalyzeFileRequest): FileAnalysis {
+function analyzeTemplate(parser: Parser, request: AnalyzeFileRequest, project: ProjectFacts): FileAnalysis {
   const lines = new LineIndex(request.content);
   const template = readTemplate(request.content, lines);
 
@@ -78,7 +82,15 @@ function analyzeTemplate(parser: Parser, request: AnalyzeFileRequest): FileAnaly
       { lines: lines.lineCount, code: code.size, comment: comment.size, tags: template.tags },
       { cyclomatic: countDecisions(root), cognitive: cognitiveComplexity(root, undefined) },
     );
-    const { issues, diagnostics } = runRules(root, request, { lines, comments, functions: [], measures, parser });
+    const { issues, diagnostics } = runRules(root, request, {
+      project,
+      markup: Markup.read(template.markup, lines),
+      lines,
+      comments,
+      functions: [],
+      measures,
+      parser,
+    });
 
     // Coverage tools for Ruby do not follow the templates: nothing in them is a line to cover.
     return { issues, measures, codeLines: sorted(code), executableLines: [], diagnostics };
@@ -114,6 +126,7 @@ async function createPlugin(): Promise<LanguagePlugin> {
   const language = await loadLanguage();
   const parser = new Parser();
   let projects: RailsProjects | undefined;
+  let facts: ProjectFacts | undefined;
 
   parser.setLanguage(language);
 
@@ -129,17 +142,19 @@ async function createPlugin(): Promise<LanguagePlugin> {
       { id: ERB, name: "ERB", extensions: [".erb"] },
     ],
     rules: RULES.map((r) => r.definition),
-    prepare({ baseDir, options }) {
+    prepare({ baseDir, files, options }) {
       projects = new RailsProjects(baseDir, railsOption(options));
+      facts = ProjectFacts.of(files);
     },
     analyzeFile(request) {
       const isRails = projects?.includes(request.file.path) ?? true;
       const rules = isRails ? request.rules : request.rules.filter(({ id }) => !RAILS_IDS.has(id));
       const own = { ...request, rules };
+      const project = facts ?? new ProjectFacts([request.content]);
 
       return request.file.language === ERB
-        ? analyzeTemplate(parser, own)
-        : withTree(parser, request.content, (tree) => analyzeRuby(tree, parser, own));
+        ? analyzeTemplate(parser, own, project)
+        : withTree(parser, request.content, (tree) => analyzeRuby(tree, parser, own, project));
     },
     dispose() {
       parser.delete();

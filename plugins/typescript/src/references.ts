@@ -7,6 +7,16 @@ const cwe = (id: number, title: string, anchor = ""): Reference => ({
   url: `https://cwe.mitre.org/data/definitions/${id}.html${anchor}`,
 });
 
+const react = (title: string, page: string): Reference => ({
+  publisher: "React",
+  title,
+  url: `https://react.dev/${page}`,
+});
+const vitest = (title: string, anchor: string): Reference => ({
+  publisher: "Vitest",
+  title,
+  url: `https://vitest.dev/api/${anchor}`,
+});
 const mdn = (title: string, url: string): Reference => ({ publisher: "MDN Web Docs", title, url });
 const node = (title: string, url: string): Reference => ({ publisher: "Node.js Documentation", title, url });
 const owasp = (title: string, url: string): Reference => ({ publisher: "OWASP", title, url });
@@ -33,12 +43,163 @@ export const REF = {
   cwe755: cwe(755, "Improper Handling of Exceptional Conditions"),
   cwe1069: cwe(1069, "Empty Exception Block"),
   cwe390: cwe(390, "Detection of Error Condition Without Action"),
+  cwe1047: cwe(1047, "Modules with Circular Dependencies"),
   cwe1121: cwe(1121, "Excessive McCabe Cyclomatic Complexity"),
   cwe1064: cwe(1064, "Invokable Control Element with Signature Containing an Excessive Number of Parameters"),
   cwe1080: cwe(1080, "Source Code File with Excessive Number of Lines of Code"),
   cwe546: cwe(546, "Suspicious Comment"),
   cwe1085: cwe(1085, "Invokable Control Element with Excessive Volume of Commented-out Code"),
   cwe1164: cwe(1164, "Irrelevant Code"),
+  cwe252: cwe(252, "Unchecked Return Value"),
+  cwe683: cwe(683, "Function Call With Incorrect Order of Arguments"),
+  cwe772: cwe(772, "Missing Release of Resource after Effective Lifetime"),
+  cwe835: cwe(835, "Loop with Unreachable Exit Condition ('Infinite Loop')"),
+  cwe1041: cwe(1041, "Use of Redundant Code"),
+  cwe1077: cwe(1077, "Floating Point Comparison with Incorrect Operator"),
+
+  cwe20: cwe(20, "Improper Input Validation"),
+  cwe22: cwe(22, "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"),
+  cwe94: cwe(94, "Improper Control of Generation of Code ('Code Injection')"),
+  cwe116: cwe(116, "Improper Encoding or Escaping of Output"),
+  cwe117: cwe(117, "Improper Output Neutralization for Logs"),
+  cwe208: cwe(208, "Observable Timing Discrepancy"),
+  cwe209: cwe(209, "Generation of Error Message Containing Sensitive Information"),
+  cwe319: cwe(319, "Cleartext Transmission of Sensitive Information"),
+  cwe326: cwe(326, "Inadequate Encryption Strength"),
+  cwe329: cwe(329, "Generation of Predictable IV with CBC Mode"),
+  cwe338: cwe(338, "Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"),
+  cwe346: cwe(346, "Origin Validation Error"),
+  cwe347: cwe(347, "Improper Verification of Cryptographic Signature"),
+  cwe434: cwe(434, "Unrestricted Upload of File with Dangerous Type"),
+  cwe502: cwe(502, "Deserialization of Untrusted Data"),
+  cwe532: cwe(532, "Insertion of Sensitive Information into Log File"),
+  cwe601: cwe(601, "URL Redirection to Untrusted Site ('Open Redirect')"),
+  cwe611: cwe(611, "Improper Restriction of XML External Entity Reference"),
+  cwe614: cwe(614, "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"),
+  cwe732: cwe(732, "Incorrect Permission Assignment for Critical Resource"),
+  cwe770: cwe(770, "Allocation of Resources Without Limits or Throttling"),
+  cwe916: cwe(916, "Use of Password Hash With Insufficient Computational Effort"),
+  cwe918: cwe(918, "Server-Side Request Forgery (SSRF)"),
+  cwe922: cwe(922, "Insecure Storage of Sensitive Information"),
+  cwe942: cwe(942, "Permissive Cross-domain Security Policy with Untrusted Domains"),
+  cwe943: cwe(943, "Improper Neutralization of Special Elements in Data Query Logic"),
+  cwe1004: cwe(1004, "Sensitive Cookie Without 'HttpOnly' Flag"),
+  cwe1021: cwe(1021, "Improper Restriction of Rendered UI Layers or Frames"),
+  cwe1188: cwe(1188, "Initialization of a Resource with an Insecure Default"),
+  cwe1321: cwe(1321, "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"),
+  cwe1333: cwe(1333, "Inefficient Regular Expression Complexity"),
+
+  mdnCors: mdn(
+    "Access-Control-Allow-Origin header",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin",
+  ),
+  mdnSetCookie: mdn(
+    "Set-Cookie header",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+  ),
+  mdnPrototypePollution: mdn(
+    "JavaScript prototype pollution",
+    "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution",
+  ),
+  mdnMathRandom: mdn(
+    "Math.random()",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random",
+  ),
+  mdnPostMessage: mdn(
+    "Window: postMessage() method - Security concerns",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#security_concerns",
+  ),
+  mdnReplaceAll: mdn(
+    "String.prototype.replaceAll()",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll",
+  ),
+  mdnUrlHostname: mdn("URL: hostname property", "https://developer.mozilla.org/en-US/docs/Web/API/URL/hostname"),
+  mdnJavascriptUrl: mdn(
+    "javascript: URLs",
+    "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/javascript",
+  ),
+  mdnIframeSandbox: mdn(
+    "<iframe>: The Inline Frame element - sandbox",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox",
+  ),
+  nodeVm: node("VM (executing JavaScript)", "https://nodejs.org/api/vm.html"),
+  nodeChmod: node("File system - File modes", "https://nodejs.org/api/fs.html#file-modes"),
+  nodeTimingSafeEqual: node(
+    "Crypto - crypto.timingSafeEqual(a, b)",
+    "https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b",
+  ),
+  owaspSsrf: owasp(
+    "Server-Side Request Forgery Prevention Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+  ),
+  owaspRedirects: owasp(
+    "Unvalidated Redirects and Forwards Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+  ),
+  owaspDeserialization: owasp(
+    "Deserialization Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+  ),
+  owaspErrors: owasp(
+    "Error Handling Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+  ),
+  owaspUpload: owasp(
+    "File Upload Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+  ),
+  owaspLogging: owasp("Logging Cheat Sheet", "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"),
+  owaspPasswords: owasp(
+    "Password Storage Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+  ),
+  owaspHtml5Storage: owasp(
+    "HTML5 Security Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+  ),
+  owaspTls: owasp(
+    "Transport Layer Security Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+  ),
+  owaspXxe: owasp(
+    "XML External Entity Prevention Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+  ),
+  owaspPathTraversal: owasp("Path Traversal", "https://community.owasp.org/attacks/Path_Traversal"),
+  owaspRedos: owasp(
+    "Regular expression Denial of Service - ReDoS",
+    "https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+  ),
+  rfc8725: {
+    publisher: "IETF",
+    id: "RFC 8725",
+    title: "JSON Web Token Best Current Practices",
+    url: "https://www.rfc-editor.org/rfc/rfc8725.html",
+  } satisfies Reference,
+  rfc8996: {
+    publisher: "IETF",
+    id: "RFC 8996",
+    title: "Deprecating TLS 1.0 and TLS 1.1",
+    url: "https://www.rfc-editor.org/rfc/rfc8996.html",
+  } satisfies Reference,
+  electronSecurity: {
+    publisher: "Electron Documentation",
+    title: "Security",
+    url: "https://www.electronjs.org/docs/latest/tutorial/security",
+  } satisfies Reference,
+
+  mdnIndexOf: mdn(
+    "Array.prototype.indexOf() - Return value",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf#return_value",
+  ),
+  mdnEpsilon: mdn(
+    "Number.EPSILON - Testing equality",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON#testing_equality",
+  ),
+  mdnStringMethods: mdn(
+    "String - Instance methods",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#instance_methods",
+  ),
 
   mdnEval: mdn(
     "eval() - Never use direct eval()!",
@@ -219,4 +380,32 @@ export const REF = {
     "JSDoc Reference - @deprecated",
     "https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#deprecated",
   ),
+
+  reactKeys: react(
+    "Rendering Lists: Keeping list items in order with key",
+    "learn/rendering-lists#keeping-list-items-in-order-with-key",
+  ),
+  reactState: react("Updating Objects in State", "learn/updating-objects-in-state"),
+  reactNested: react("Preserving and Resetting State", "learn/preserving-and-resetting-state"),
+  reactConditional: react(
+    "Conditional Rendering: Logical AND operator (&&)",
+    "learn/conditional-rendering#logical-and-operator-",
+  ),
+  reactContext: react(
+    "useContext: Optimizing re-renders when passing objects and functions",
+    "reference/react/useContext#optimizing-re-renders-when-passing-objects-and-functions",
+  ),
+  vitestOnly: vitest("Test API Reference: test.only", "#test-only"),
+  vitestSkip: vitest("Test API Reference: test.skip", "#test-skip"),
+  vitestTest: vitest("Test API Reference: test", "#test"),
+  vitestExpect: vitest("expect", "expect"),
+  mdnCyclicImports: mdn(
+    "JavaScript modules: cyclic imports",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#cyclic_imports",
+  ),
+  npmDependencies: {
+    publisher: "npm Docs",
+    title: "package.json: dependencies",
+    url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-json#dependencies",
+  },
 } as const;

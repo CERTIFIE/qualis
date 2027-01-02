@@ -132,6 +132,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：设计）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1032": {
+    "source": "6993bdb3b4c52a06",
+    "name": "实现标准异常构造函数",
+    "description": "未能提供完整的构造函数集会导致难以正确处理异常。原样运行 Microsoft 规则 CA1032。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：设计）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1033": {
     "source": "a17a5a6ca1ac7da4",
     "name": "接口方法应可由子类型调用",
@@ -321,6 +328,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：设计）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1200": {
+    "source": "76f023f7ebe0da60",
+    "name": "避免将 cref 标记与前缀结合使用",
+    "description": "应避免将 cref 标记与前缀结合使用，因为在重构过程中，这种做法会阻止编译器验证引用并阻止 IDE 更新引用。如果由于编译器无法找到所提到的类型而导致 cref 必须使用前缀，则可以在一个文档站点取消此错误。例如，如果 cref 在完整框架中提到某一特殊属性，但你位于使用可移植框架编译的文件中，或者要在更高的 Roslyn 层引用某个类型，则应取消此错误。但不应仅因为想走捷径和避免使用完整语法而取消此错误。原样运行 Microsoft 规则 CA1200。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：文档）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1303": {
     "source": "b57b46e3f313545a",
     "name": "请不要将文本作为本地化参数传递",
@@ -356,10 +370,24 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：全球化）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1309": {
+    "source": "82b99df43b760a2a",
+    "name": "使用序数字符串比较",
+    "description": "非语义的字符串比较运算没有将 StringComparison 参数设置为 Ordinal 或 OrdinalIgnoreCase。通过将参数显式设置为 StringComparison.Ordinal 或 StringComparison.OrdinalIgnoreCase，通常可提高代码的速度、准确率和可靠性。原样运行 Microsoft 规则 CA1309。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：全球化）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1310": {
     "source": "503db39de750c8e4",
     "name": "为了确保正确，请指定 StringComparison",
     "description": "字符串比较运算使用不设置 StringComparison 参数的方法重载，因此它的行为可能因当前用户的区域设置而异。为了确保正确并阐明意图，强烈建议将重载与 StringComparison 参数一起使用。如果要向用户显示结果(例如，在对某个项列表进行排序以便在列表框中显示时)，请指定 \"StringComparison.CurrentCulture\" 或 \"StringComparison.CurrentCultureIgnoreCase\" 作为 \"StringComparison\" 参数。如果比较不区分大小写的标识符(例如文件路径、环境变量或注册表项和值)，则指定 \"StringComparison.OrdinalIgnoreCase\"。如果比较区分大小写的标识符，则指定 \"StringComparison.Ordinal\"。原样运行 Microsoft 规则 CA1310。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：全球化）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1311": {
+    "source": "82afcdbddfa4f276",
+    "name": "指定区域性或使用固定版本",
+    "description": "指定区域性以帮助避免对当前区域性的意外隐式依赖。无论应用程序的区域性如何，使用固定版本都会生成一致的结果。原样运行 Microsoft 规则 CA1311。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：全球化）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -371,24 +399,24 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1416": {
-    "source": "a7c38421747e8778",
+    "source": "3acbc147614b5ad2",
     "name": "验证平台兼容性",
     "description": "在组件上使用依赖于平台的 API 会使代码无法用于所有平台。原样运行 Microsoft 规则 CA1416。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1417": {
-    "source": "6250dc9d5ece0bc0",
+    "source": "2e8a9d8681449a31",
     "name": "请勿对 P/Invokes 的字符串参数使用 \"OutAttribute\"",
     "description": "如果字符串是暂存的字符串，则具有 \"OutAttribute\" 的值传递的字符串参数可能使运行时不稳定。原样运行 Microsoft 规则 CA1417。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1418": {
-    "source": "f471012083460863",
+    "source": "27b6112fe2002ee5",
     "name": "使用有效的平台字符串",
     "description": "平台兼容性分析器需要有效的平台名称和版本。原样运行 Microsoft 规则 CA1418。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1419": {
@@ -399,10 +427,10 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1420": {
-    "source": "1af1cb21f917c1f7",
+    "source": "092108d033cf454a",
     "name": "属性、类型或特性需要运行时封送",
     "description": "在禁用运行时封送时使用需要运行时封送的功能将导致运行时异常。原样运行 Microsoft 规则 CA1420。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1421": {
@@ -413,10 +441,10 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1422": {
-    "source": "ba460414eeada8a7",
+    "source": "9d3aa3c14c3cb9e4",
     "name": "验证平台兼容性",
     "description": "在组件上使用依赖于平台的 API 会使代码无法用于所有平台。原样运行 Microsoft 规则 CA1422。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：互操作性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1501": {
@@ -444,6 +472,20 @@
     "source": "148390e132a6e9ef",
     "name": "避免过度的类耦合",
     "description": "该规则通过计算符号包含的唯一类型引用的数量来度量类耦合。具有高度类耦合的符号很难维护。一种好的做法是采用耦合性低且内聚性高的类型和方法。要纠正该违反行为，请尝试重新设计代码，以减少耦合类型的数量。原样运行 Microsoft 规则 CA1506。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1507": {
+    "source": "d4e8c765d7bc82b8",
+    "name": "使用 nameof 表达符号名称",
+    "description": "在重构时使用 nameof 帮助代码保持有效性。原样运行 Microsoft 规则 CA1507。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1508": {
+    "source": "13a497ece406ab0d",
+    "name": "避免死条件代码",
+    "description": "避免死条件代码。原样运行 Microsoft 规则 CA1508。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -487,6 +529,20 @@
     "name": "避免冗余长度参数",
     "description": "在切片到缓冲区末尾时，显式长度计算可能会出错，可以避免这种情况。原样运行 Microsoft 规则 CA1514。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1515": {
+    "source": "a77eb87842d4db43",
+    "name": "考虑将公共类型设为内部类型",
+    "description": "与类库不同，应用程序的 API 通常不会公开引用，因此可以将类型标记为内部类型。原样运行 Microsoft 规则 CA1515。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1516": {
+    "source": "c9815cbf128a7a75",
+    "name": "使用跨平台内部函数",
+    "description": "此规则检测特定于平台的内部函数的使用情况，这些内部函数可以替换为等效的跨平台内部函数。原样运行 Microsoft 规则 CA1516。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可维护性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1517": {
@@ -594,6 +650,20 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：命名）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1802": {
+    "source": "e72375c7e2017e57",
+    "name": "在合适的位置使用文本",
+    "description": "字段声明为静态和只读(在 Visual Basic 中为“共享”和“只读”)，并且使用编译时可计算的值进行初始化。由于分配给目标字段的值在编译时是可计算的，因此将声明更改为“常量”(在 Visual Basic 中为“常量”)，以便在编译时而非运行时计算值。原样运行 Microsoft 规则 CA1802。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1805": {
+    "source": "f6ccecfd99ddfabc",
+    "name": "避免进行不必要的初始化",
+    "description": "在运行构造函数之前，.NET 运行时会将引用类型的所有字段初始化为它们的默认值。在大多数情况下，在构造函数中将字段显式初始化为其默认值这个操作是多余的，这增加了维护成本并可能降低性能(例如随着程序集大小的增加)，而显式初始化是可被删除的。在某些情况下(例如使用永久保留其默认值的静态只读字段时)，考虑将它们改为常量或属性。原样运行 Microsoft 规则 CA1805。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1806": {
     "source": "f0cf9db6c0b66665",
     "name": "不要忽略方法结果",
@@ -605,6 +675,13 @@
     "source": "45d0b0638f01fe71",
     "name": "以内联方式初始化引用类型的静态字段",
     "description": "某引用类型声明了显式静态构造函数。要修复与该规则的冲突，请在声明它时初始化所有静态数据，并删除静态构造函数。原样运行 Microsoft 规则 CA1810。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1812": {
+    "source": "4943c8e09a7d7c90",
+    "name": "避免未实例化的内部类",
+    "description": "程序集级别类型的实例不由程序集中的代码创建。原样运行 Microsoft 规则 CA1812。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -671,6 +748,20 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1824": {
+    "source": "f81f88d5c7e16c2a",
+    "name": "用 NeutralResourcesLanguageAttribute 标记程序集",
+    "description": "NeutralResourcesLanguage 特性将通知资源管理器用于显示程序集非特定区域性的资源的语言。这样可提高所加载的第一个资源的查找性能，并可减少工作集。原样运行 Microsoft 规则 CA1824。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1825": {
+    "source": "f2f37386547f858f",
+    "name": "避免长度为零的数组分配",
+    "description": "避免长度为零的数组分配。原样运行 Microsoft 规则 CA1825。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1826": {
     "source": "5e5742d5861c9f6f",
     "name": "不要在可索引的集合上使用 Enumerable 方法",
@@ -707,10 +798,10 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1831": {
-    "source": "fd2c467b769207a3",
+    "source": "c4c31306891697ef",
     "name": "适当时，使用 AsSpan 或 AsMemory，而不是基于范围的索引器",
     "description": "字符串值基于范围的索引器生成字符串的请求部分的副本。此副本在隐式用作 ReadOnlySpan 或 ReadOnlyMemory 值时常常是不需要的。使用 AsSpan 方法可避免使用不必要的副本。原样运行 Microsoft 规则 CA1831。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1832": {
@@ -776,6 +867,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1841": {
+    "source": "1254a12bd3238d09",
+    "name": "首选 Dictionary.Contains 方法",
+    "description": "“ContainsKey” 通常是 O(1)，而 “Keys.Contains” 在某些情况下可能是 O(n)。此外，许多字典实现会延迟地初始化 Keys 集合，以减少分配。原样运行 Microsoft 规则 CA1841。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1842": {
     "source": "a66428347ba26945",
     "name": "不要对单个任务使用 “WhenAll”",
@@ -794,6 +892,13 @@
     "source": "267f9f4accfa5bbf",
     "name": "在子类化 “Stream” 时提供异步方法的基于内存的重写",
     "description": "若要提高性能，请在子类化“Stream”时重写基于内存的异步方法。然后，根据基于内存的方法实现基于数组的方法。原样运行 Microsoft 规则 CA1844。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1845": {
+    "source": "bac955386eacfae3",
+    "name": "使用基于跨度的 “string.Concat”",
+    "description": "使用 “AsSpan” 和 “string.Concat” 效率高于使用 “Substring” 和串联运算符。原样运行 Microsoft 规则 CA1845。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -832,6 +937,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1851": {
+    "source": "8c68caeb1a304a86",
+    "name": "“IEnumerable”集合可能的多个枚举",
+    "description": "“IEnumerable”集合可能的多个枚举。原样运行 Microsoft 规则 CA1851。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1852": {
     "source": "2375a8c294661137",
     "name": "密封内部类型",
@@ -851,6 +963,27 @@
     "name": "首选 “IDictionary.TryGetValue(TKey, out TValue)” 方法",
     "description": "首选 “TryGetValue” 调用，而不是通过 “ContainsKey” 检查保护的字典索引器访问。“ContainsKey” 和索引器都会查找位于底层的密钥，因此使用 “TryGetValue” 会删除额外的查找。原样运行 Microsoft 规则 CA1854。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1855": {
+    "source": "53ef32d47ec034d7",
+    "name": "首选 \"Clear\" 而不是 \"Fill\"",
+    "description": "使用 \"Clear\"（而不是带默认值的 \"Fill\"）效率更高。原样运行 Microsoft 规则 CA1855。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1856": {
+    "source": "d243f6cb1623fae6",
+    "name": "ConstantExpected 属性的用法不正确",
+    "description": "ConstantExpected 属性未正确应用于参数。原样运行 Microsoft 规则 CA1856。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1857": {
+    "source": "3787f098254cae97",
+    "name": "参数需要常量",
+    "description": "该参数需要一个常量来获得最佳性能。原样运行 Microsoft 规则 CA1857。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca1858": {
@@ -902,6 +1035,27 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca1865": {
+    "source": "a26d375e7dea06d7",
+    "name": "使用字符重载",
+    "description": "与具有单个字符的字符串相比，字符重载的性能更好。原样运行 Microsoft 规则 CA1865。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1866": {
+    "source": "31a2937b2f9ce002",
+    "name": "使用字符重载",
+    "description": "与具有单个字符的字符串相比，字符重载的性能更好。原样运行 Microsoft 规则 CA1866。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1867": {
+    "source": "ef814ded90e81426",
+    "name": "使用字符重载",
+    "description": "与具有单个字符的字符串相比，字符重载的性能更好。原样运行 Microsoft 规则 CA1867。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca1868": {
     "source": "19d96253da5d2679",
     "name": "对 \"Contains(item)\" 的不必要调用",
@@ -913,6 +1067,13 @@
     "source": "2aff5ec5ea7d971f",
     "name": "缓存并重用“JsonSerializerOptions”实例",
     "description": "避免为每个序列化操作创建新的“JsonSerializerOptions”实例。请改为缓存和重用实例。仅使用“JsonSerializerOptions”实例可能会显著降低应用程序的性能。原样运行 Microsoft 规则 CA1869。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca1870": {
+    "source": "d7f7f81948c206db",
+    "name": "使用缓存的 \"SearchValues\" 实例",
+    "description": "使用缓存的 \"SearchValues\" 实例比直接将值传递到 \"IndexOfAny\"/\"ContainsAny\" 效率更高。原样运行 Microsoft 规则 CA1870。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：性能）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -1015,31 +1176,45 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2013": {
-    "source": "f808ec8ff6b3728e",
+    "source": "f209f955cf9895e0",
     "name": "不要使用具有值类型的 ReferenceEquals",
     "description": "每次调用此方法时，值类型的类型化参数都唯一装箱，因此结果可能是意外的。原样运行 Microsoft 规则 CA2013。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2014": {
+    "source": "24517b8dcbbf0a1a",
+    "name": "不要循环使用 stackalloc",
+    "description": "Stackalloc 分配的堆栈空间仅在当前方法的调用结束时释放。在循环中使用它可能会导致无限堆栈增长和最终堆栈溢出条件。原样运行 Microsoft 规则 CA2014。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2015": {
-    "source": "410a1178a0c24123",
+    "source": "89176fd055b43a68",
     "name": "请勿为派生自 MemoryManager<T> 的类型定义终结器",
     "description": "将终结器添加到派生自 MemoryManager<T> 的类型可能使内存在仍被 Span<T> 使用时得到释放。原样运行 Microsoft 规则 CA2015。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2016": {
+    "source": "ee284b620b29b097",
+    "name": "将 \"CancellationToken\" 参数转发给方法",
+    "description": "将 \"CancellationToken\" 参数转发给方法来确保操作取消通知得到正确传播，或者在 \"CancellationToken.None\" 中显式传递，以指示有意不传播令牌。原样运行 Microsoft 规则 CA2016。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2017": {
-    "source": "d486f900401ee279",
+    "source": "427b8fe3950c7be9",
     "name": "参数计数不匹配",
     "description": "日志记录消息模板中所提供参数的数量与已命名占位符的数量不匹配。原样运行 Microsoft 规则 CA2017。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2018": {
-    "source": "b269dd94d464bd78",
+    "source": "249eae86bf1ee341",
     "name": "“Buffer.BlockCopy” 需要为 “count” 参数复制字节数",
     "description": "“Buffer.BlockCopy” 需要为 “count” 参数复制字节数。使用 “Array.Length” 可能与需要复制的字节数不匹配。原样运行 Microsoft 规则 CA2018。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2019": {
@@ -1049,32 +1224,39 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca2020": {
+    "source": "d2eeeabbffec73e9",
+    "name": "防止行为变更",
+    "description": "在 .NET 7 中添加的某些内置运算符在溢出时的行为与 .NET 6 和早期版本中相应的用户定义运算符的行为不同。之前在未检查的上下文中引发的一些运算符现在只有在经检查的上下文中被包装时才会引发。此外，一些之前在经检查的上下文中不引发的运算符现在会引发，除非在未检查的上下文中被包装。原样运行 Microsoft 规则 CA2020。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca2021": {
-    "source": "2e5817e3d9d85e65",
+    "source": "6e75bb9bed722774",
     "name": "请勿使用不兼容的类型调用 Enumerable.Cast<T> 或 Enumerable.OfType<T>",
     "description": "Enumerable.Cast<T> 和 Enumerable.OfType<T> 需要兼容类型才能按预期工作。 由 Enumerable.Cast<T> 返回的序列所使用的泛型强制转换(IL 'unbox.any')将在运行时对指定类型的元素引发 InvalidCastException。 Enumerable.OfType<T> 使用的泛型类型检查(C# 'is' operator/IL 'isinst')对于指定类型的元素将永远不会成功，因此会生成一个空序列。 泛型类型不支持拓宽转换和用户定义的转换。原样运行 Microsoft 规则 CA2021。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2022": {
-    "source": "c74d1ffefbc7a6cc",
+    "source": "a63ea6d61a6ccdfa",
     "name": "避免使用 \"Stream.Read\" 进行不准确读取",
     "description": "对 \"Stream.Read\" 的调用返回的字节数可能少于请求的字节数，如果未选中返回值，则会导致代码不可靠。原样运行 Microsoft 规则 CA2022。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2023": {
-    "source": "c452a525da83e797",
+    "source": "417d252ed402f056",
     "name": "消息模板中的大括号无效",
     "description": "消息模板中存在的大括号无效。确保消息模板中的任何大括号都是有效的左大括号/右大括号，或是转义的。原样运行 Microsoft 规则 CA2023。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2024": {
-    "source": "ab708d71ffd1e7bd",
+    "source": "04ec84862ea67342",
     "name": "不要在异步方法中使用 ‘StreamReader.EndOfStream’",
     "description": "如果未缓冲任何数据，属性 ‘StreamReader.EndOfStream’ 可能会导致意外的同步阻塞。请改为直接使用 ‘StreamReader.ReadLineAsync’，这会在到达流末尾时返回 ‘null’。原样运行 Microsoft 规则 CA2024。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：可靠性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2025": {
@@ -1134,10 +1316,10 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2200": {
-    "source": "5a0fe9df9ebd6b44",
+    "source": "2c9b67cb6999328b",
     "name": "再次引发以保留堆栈详细信息",
     "description": "再次引发以保留堆栈详细信息。原样运行 Microsoft 规则 CA2200。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。启用后，它会取代 `csharp:preserve-stack-on-rethrow`。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。启用后，它会取代 `csharp:preserve-stack-on-rethrow`。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2201": {
@@ -1238,6 +1420,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca2234": {
+    "source": "8593d5300ce6d000",
+    "name": "传递系统 URI 对象而不是字符串",
+    "description": "已调用具有字符串参数的方法，该字符串参数的名称包含 \"uri\"、\"URI\"、\"urn\"、\"URN\"、\"url\" 或 \"URL\"。该方法的声明类型包含一个具有 System.Uri 参数的相应方法重载。原样运行 Microsoft 规则 CA2234。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca2235": {
     "source": "9a5d3d9bfeddb1fa",
     "name": "标记所有不可序列化的字段",
@@ -1295,10 +1484,10 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2247": {
-    "source": "e6b9fe40ce70bbae",
+    "source": "186a213b2134d44b",
     "name": "传递到 TaskCompletionSource 构造函数的参数应为 TaskCreationOptions 枚举，而不是 TaskContinuationOptions 枚举",
     "description": "TaskCompletionSource 具有采用 TaskCreationOptions 的控制基础任务的构造函数，以及采用任务中存储的对象状态的构造函数。如果意外地传递 TaskContinuationOptions 而不是 TaskCreationOptions，会导致调用将选项视为状态。原样运行 Microsoft 规则 CA2247。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2248": {
@@ -1329,6 +1518,13 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca2252": {
+    "source": "689bf73343dfe63d",
+    "name": "此 API 需要选择加入预览功能",
+    "description": "程序集必须先选择加入预览功能，然后才能使用它们。原样运行 Microsoft 规则 CA2252。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca2253": {
     "source": "cc73d931847164a5",
     "name": "已命名占位符不应是数值",
@@ -1344,45 +1540,52 @@
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2255": {
-    "source": "f267968024765b4b",
+    "source": "5eb76a202eb9582f",
     "name": "不应在库中使用 “ModuleInitializer” 属性",
     "description": "模块初始化表达式旨在由应用程序代码用于确保在应用程序代码开始执行之前初始化应用程序的组件。如果库代码使用 “ModuleInitializer” 声明方法，则可能干扰应用程序初始化，并且还会导致限制该应用程序的剪裁功能。因此库不应使用标记为 “ModuleInitializerAttribute” 的方法，而应公开可用于初始化库中任何组件的方法，并允许应用程序在应用程序初始化期间调用该方法。原样运行 Microsoft 规则 CA2255。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2256": {
-    "source": "5fcc4e89e7c77e6b",
+    "source": "9f8c87b10a621c6b",
     "name": "在父接口中声明的所有成员必须在 DynamicInterfaceCastableImplementation-attributed 接口中具有实现",
     "description": "使用 “DynamicInterfaceCastableImplementationAttribute” 特性化的类型充当实现 “IDynamicInterfaceCastable” 类型的类型的接口实现。因此，它必须提供在继承的接口中定义的所有成员的实现，因为实现 “IDynamicInterfaceCastable” 的类型将不会提供它们。原样运行 Microsoft 规则 CA2256。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2257": {
-    "source": "abbcaca3c0cd61a8",
+    "source": "23f93e4e1875effb",
     "name": "在具有 “DynamicInterfaceCastableImplementationAttribute” 的接口上定义的成员应为 “static”",
     "description": "由于实现 “IDynamicInterfaceCastable” 的类型可能不会在元数据中实现动态接口，因此对不是针对此类型定义的显式实现的实例接口成员的调用可能会在运行时失败。请将新的接口成员标记为 “static” 以避免运行时错误。原样运行 Microsoft 规则 CA2257。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2258": {
-    "source": "68d962c631eb439a",
+    "source": "63b0dbbaddc66a32",
     "name": "不支持在 Visual Basic 中提供 “DynamicInterfaceCastableImplementation” 接口",
     "description": "提供功能 “DynamicInterfaceCastableImplementationAttribute” 特性化接口需要默认接口成员功能，这在 Visual Basic 中不受支持。原样运行 Microsoft 规则 CA2258。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2259": {
-    "source": "d39f8602fb7eed4c",
+    "source": "a67fd00932ae7375",
     "name": "“ThreadStatic” 仅影响静态字段",
     "description": "“ThreadStatic” 仅影响静态字段。应用于实例字段时，它不会影响行为。原样运行 Microsoft 规则 CA2259。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2260": {
+    "source": "4687447672bb5ab9",
+    "name": "使用正确的类型参数",
+    "description": "泛型数学接口要求将派生类型本身用于自重复类型参数。原样运行 Microsoft 规则 CA2260。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2261": {
-    "source": "734bf0c38116f5b2",
+    "source": "6096fc2ca15bb56e",
     "name": "不要对 Task<TResult> 使用 ConfigureAwaitOptions.SuppressThrowing",
     "description": "ConfigureAwaitOptions.SuppressThrowing 选项仅支持用于非泛型任务，不可用于 Task<TResult>。若要将它用于 Task<TResult>，请先强制转换为基本任务。原样运行 Microsoft 规则 CA2261。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2262": {
@@ -1392,17 +1595,38 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca2263": {
+    "source": "7594c0df4866f3cf",
+    "name": "类型已知时首选泛型重载",
+    "description": "当类型已知时，泛型重载比 \"System.Type\" 重载更适合，通过改进的编译时检查来提升更简洁且更具类型安全性的代码。原样运行 Microsoft 规则 CA2263。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 Microsoft 的 Recommended 分析模式启用了它。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca2264": {
-    "source": "efa66755f4995505",
+    "source": "e43759fbdf8f5426",
     "name": "不要将不可为 null 的值传递给 \"ArgumentNullException.ThrowIfNull\"",
     "description": "当传递的参数为 \"null\" 时，\"ArgumentNullException.ThrowIfNull\" 会引发异常。某些构造(如不可为 null 的结构、\"nameof()\" 和 \"new\" 表达式)已知永远不会为 null，因此 \"ArgumentNullException.ThrowIfNull\" 永远不会引发异常。原样运行 Microsoft 规则 CA2264。",
-    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
   "roslyn:ca2265": {
-    "source": "7ee61bf48ba525ac",
+    "source": "3a63e3b583bd4ad7",
     "name": "请勿将 Span<T> 与 \"null\" 或 \"default\" 进行比较",
     "description": "将范围与 \"null \"或 \"default\" 进行比较可能不会达到预期。\"default\" 和 \"null\" 文本隐式转换为 \"Span<T>.Empty\"。删除冗余比较，或使用 \"IsEmpty\" 使代码更加明确。原样运行 Microsoft 规则 CA2265。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2266": {
+    "source": "14d38206f2d27f23",
+    "name": "基于文件的程序入口点应以 \"#!\" 开头",
+    "description": "当基于文件的程序由多个文件组成时，入口点文件应以 shebang (\"#!\")行开头，以便清楚地区分它与其他包含的文件。原样运行 Microsoft 规则 CA2266。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它默认启用，因为 .NET SDK 默认将其报告为警告。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2267": {
+    "source": "e5b13a30f464ba4c",
+    "name": "在基于文件的程序指令值中将空白字符用引号括起来",
+    "description": "在支持使用引号之前，基于文件的程序 \"#:\" 指令值中的空白会按字面意思处理。该形式仍然有效，但已弃用；请将包含空白的值用双引号括起来，以便明确地分析它们。原样运行 Microsoft 规则 CA2267。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：用法）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
@@ -1525,10 +1749,52 @@
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },
+  "roslyn:ca2352": {
+    "source": "b403a7b4116751ad",
+    "name": "可序列化类型中不安全的数据集或数据表易受远程代码执行攻击",
+    "description": "可序列化类型中不安全的数据集或数据表易受远程代码执行攻击。原样运行 Microsoft 规则 CA2352。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2353": {
+    "source": "11a9fa35c6443718",
+    "name": "可序列化类型中不安全的数据集或数据表",
+    "description": "可序列化类型中不安全的数据集或数据表。原样运行 Microsoft 规则 CA2353。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2354": {
+    "source": "0d2c584371fc2298",
+    "name": "已反序列化的对象图中不安全的数据集或数据表可能易受远程代码执行攻击",
+    "description": "已反序列化的对象图中不安全的数据集或数据表可能易受远程代码执行攻击。原样运行 Microsoft 规则 CA2354。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2355": {
+    "source": "38bfc9c40f5e3bff",
+    "name": "在可反序列化的对象图中找到不安全的数据集或数据表类型",
+    "description": "在可反序列化的对象图中找到不安全的数据集或数据表类型。原样运行 Microsoft 规则 CA2355。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2356": {
+    "source": "ce54ca842a7141e5",
+    "name": "Web 可反序列化对象图中的不安全数据集或数据表类型",
+    "description": "Web 可反序列化对象图中的不安全数据集或数据表类型。原样运行 Microsoft 规则 CA2356。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
   "roslyn:ca2361": {
     "source": "17efc2b6009d7fd9",
     "name": "请确保包含 DataSet.ReadXml() 的自动生成的类没有与不受信任的数据一起使用",
     "description": "请确保包含 DataSet.ReadXml() 的自动生成的类没有与不受信任的数据一起使用。原样运行 Microsoft 规则 CA2361。",
+    "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
+    "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
+  },
+  "roslyn:ca2362": {
+    "source": "0f5c6aaf036f3e19",
+    "name": "自动生成的可序列化类型中不安全的数据集或数据表易受远程代码执行攻击",
+    "description": "自动生成的可序列化类型中不安全的数据集或数据表易受远程代码执行攻击。原样运行 Microsoft 规则 CA2362。",
     "rationale": "该规则由 Microsoft 作为 .NET 代码分析规则（类别：安全性）的一部分定义和维护；链接的 Microsoft Learn 页面说明了问题、修复方法以及何时可以抑制。Qualis 使用已编译项目的语义信息原样运行该分析器。它不属于 Microsoft 的 Recommended 分析模式，因此默认禁用。",
     "exceptions": "需要 .NET SDK，以及 MSBuild 能够加载（还原）的项目或解决方案。分析器会遵循项目 .editorconfig 文件中设置的严重性。"
   },

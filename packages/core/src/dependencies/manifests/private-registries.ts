@@ -12,12 +12,12 @@ export class PrivateRegistries {
   static async mark(manifests: ManifestRead[], read: (rel: string) => Promise<string>): Promise<void> {
     const registries = new PrivateRegistries(read);
 
-    for (const m of manifests.filter((m) => m.ecosystem === "npm")) {
+    for (const m of manifests.filter(({ ecosystem }) => ecosystem === "npm")) {
       // The manifest's folder, then the project root (settings of a workspace root apply to its members).
       const own = await registries.configOf(path.posix.dirname(m.path));
       const root = await registries.configOf(".");
 
-      for (const p of m.packages.filter((p) => !p.registry)) {
+      for (const p of m.packages.filter(({ registry }) => !registry)) {
         const scope = p.name.startsWith("@") ? p.name.slice(0, p.name.indexOf("/")).toLowerCase() : null;
         const host = (scope && (own.scopes.get(scope) ?? root.scopes.get(scope))) || own.all || root.all;
 

@@ -1,16 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyzeSnippet } from "./helpers.js";
-
-/** The lines on which a rule reports a snippet. */
-async function linesOf(id: string, code: string): Promise<number[]> {
-  const { issues } = await analyzeSnippet(code);
-
-  return issues.filter((i) => i.ruleId === `csharp:${id}`).map((i) => i.range.startLine);
-}
-
-/** The lines on which a rule reports a list of statements, numbered from 1. */
-const inMethod = async (id: string, statements: string[], signature = "void M()") =>
-  (await linesOf(id, `class A { ${signature} {\n${statements.join("\n")}\n} }`)).map((line) => line - 1);
+import { analyzeSnippet, inMethod, linesOf } from "./helpers.js";
 
 describe("SQL built from expressions", () => {
   it("resolves the constant text an expression can only produce", async () => {

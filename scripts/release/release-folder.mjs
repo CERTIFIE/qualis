@@ -6,6 +6,9 @@ import { readManifest } from "./workspace.mjs";
 
 /** The release/ folder of a checkout, emptied: the artifacts and, until `close`, the work in progress in tmp/. */
 export class ReleaseFolder {
+  /** `npm pack --json` lists every file of a package: with the pages of all the rules, more than the 1 MiB of Node.js. */
+  static MAX_OUTPUT = 64 * 1024 * 1024;
+
   /** @param {string} root */
   constructor(root) {
     const out = path.join(root, "release");
@@ -32,7 +35,12 @@ export class ReleaseFolder {
    * @param {string} cwd
    */
   run(command, args, cwd = this.root) {
-    return execFileSync(command, args, { cwd, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" }).trim();
+    return execFileSync(command, args, {
+      cwd,
+      stdio: ["ignore", "pipe", "inherit"],
+      encoding: "utf8",
+      maxBuffer: ReleaseFolder.MAX_OUTPUT,
+    }).trim();
   }
 
   /**

@@ -41,6 +41,17 @@ export const VULNERABILITIES = new Set(["no-eval", "no-implied-eval", "no-new-fu
 export const SMELL_PROBLEMS =
   /^(ts-)?no-unused-vars$|^ts-no-unsafe-|^ts-no-explicit-any$|^ts-no-redundant-type-constituents$|^ts-no-unnecessary-type-assertion$/;
 
+/** Rules that say nothing about tests, which write on purpose the texts they look for. */
+export const PRODUCTION_ONLY = new Set(["no-template-curly-in-string"]);
+
+/** Suggestions that find a defect: with a missing dependency the effect works on old values. */
+export const BUGS = new Set(["react-hooks-exhaustive-deps"]);
+
+/** The page of a rule when the one its project names is not its documentation. */
+export const DOCUMENTED_AT: Record<string, string> = {
+  "react-hooks-exhaustive-deps": "https://react.dev/reference/eslint-plugin-react-hooks/lints/exhaustive-deps",
+};
+
 /** ESLint rules equivalent to rules of the Qualis TypeScript plugin. */
 export const EQUIVALENT: Record<string, string> = {
   "no-eval": "typescript:no-eval",

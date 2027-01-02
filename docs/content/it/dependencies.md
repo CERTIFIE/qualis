@@ -1,7 +1,7 @@
 ---
 title: Dipendenze vulnerabili
 description: Controlla le versioni dei pacchetti nei lockfile con OSV.dev, il GitHub Advisory Database e NIST NVD.
-source: 83e650a200d0f425
+source: ff7d0f92ee872f18
 ---
 `qualis analyze` legge le versioni dei pacchetti fissate dal progetto e controlla ciascuna su tre banche dati pubbliche di avvisi. Ogni vulnerabilità trovata è una segnalazione di tipo **vulnerabilità** sulla linea del lockfile (o del file di progetto) che dichiara la versione, quindi conta nella valutazione della sicurezza, nel quality gate, nel report, in SARIF e nella UI web. La scheda **Dipendenze** della UI le elenca con le versioni colpite e quelle corrette.
 
@@ -11,10 +11,11 @@ source: 83e650a200d0f425
 | --- | --- |
 | npm | `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` (da v5 a v9), `yarn.lock` (classic e Berry) |
 | NuGet | `packages.lock.json`; `obj/project.assets.json` dopo `dotnet restore` (compresi i pacchetti transitivi); altrimenti le versioni `PackageReference` di `*.csproj`/`*.fsproj`/`*.vbproj` con `Directory.Packages.props`; `packages.config` |
+| RubyGems | `Gemfile.lock` (o `gems.locked`) |
 
 Un progetto membro di un workspace npm, pnpm o yarn di solito non ha un proprio lockfile: Qualis lo cerca allora nelle cartelle superiori, fino alla radice del workspace (una cartella con `workspaces` nel suo `package.json` o un `pnpm-workspace.yaml`) e mai sopra la cartella di lavoro git, e ne legge solo i pacchetti usati da questo progetto: le sue dipendenze, quelle dei pacchetti del workspace da cui dipende, e le loro, in modo transitivo. Le segnalazioni sono poi poste sul `package.json` del progetto, sulla linea della dipendenza diretta che porta con sé il pacchetto.
 
-I collegamenti, i membri del workspace, le dipendenze `file:` e quelle da git non sono pacchetti pubblicati e vengono saltati. Nient'altro è saltato in silenzio: un `package.json` senza lockfile, un intervallo di versioni NuGet (`[3.0,4.0)`) o un manifesto che non si può leggere è un avviso nella diagnostica.
+I collegamenti, i membri del workspace, le dipendenze `file:` e quelle da git non sono pacchetti pubblicati e vengono saltati. Nient'altro è saltato in silenzio: un `package.json` senza lockfile, un `Gemfile` senza `Gemfile.lock`, un intervallo di versioni NuGet (`[3.0,4.0)`) o un manifesto che non si può leggere è un avviso nella diagnostica.
 
 ## Le fonti
 
@@ -61,7 +62,7 @@ Le versioni dei pacchetti che nessuna fonte ha potuto controllare sono contate i
 
 I nomi e le versioni dei pacchetti sono inviati a OSV.dev e GitHub, e gli id delle CVE a NVD; non viene inviato alcun codice sorgente.
 
-I pacchetti di un registry privato non sono mai inviati: quelli il cui URL `resolved` nel lockfile non è il registry npm pubblico (`registry.npmjs.org`, `registry.yarnpkg.com`), e quelli che `.npmrc` (`@acme:registry=…`, `registry=…`) o `.yarnrc.yml` (`npmScopes`, `npmRegistryServer`) indirizzano a un altro registry. Una nota li nomina; non sono controllati. Imposta `privatePackages` a `"check"` per inviarli comunque. Elenca altri nomi privati in `exclude`.
+I pacchetti di un registry privato non sono mai inviati: quelli il cui URL `resolved` nel lockfile non è il registry npm pubblico (`registry.npmjs.org`, `registry.yarnpkg.com`), e quelli che `.npmrc` (`@acme:registry=…`, `registry=…`) o `.yarnrc.yml` (`npmScopes`, `npmRegistryServer`) indirizzano a un altro registry. Lo stesso vale per le gemme di una fonte diversa da `rubygems.org`. Una nota li nomina; non sono controllati. Imposta `privatePackages` a `"check"` per inviarli comunque. Elenca altri nomi privati in `exclude`.
 
 Il token di GitHub è inviato solo a `api.github.com`. Un token che GitHub rifiuta (HTTP 401) è scartato per quell'esecuzione con un avviso, e si usa l'API anonima.
 

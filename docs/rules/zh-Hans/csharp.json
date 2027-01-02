@@ -136,5 +136,362 @@
     "name": "应删除被注释掉的代码",
     "description": "报告内容可以解析为 C# 语句或成员的注释块。XML 文档注释（`///`）会被忽略。",
     "rationale": "被注释掉的代码会分散读者的注意力，会过时，并且不会被编译或测试；版本控制已经保存了旧版本。MITRE 将过多的注释代码列为可维护性弱点（CWE-1085），ISO/IEC 5055（OMG ASCQM）则对其进行度量。"
+  },
+  "csharp:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "不应由客户端选择服务器调用的地址",
+    "description": "报告地址来自请求的 HTTP 调用。",
+    "rationale": "服务器能够访问客户端无法访问的内容：内部服务、云元数据、机器本身。如果地址不受限制，攻击者就能通过服务器读取它们（CWE-918）。请只接受固定列表中的地址。",
+    "exceptions": "站点固定的地址，或函数会与列表核对的地址，将被忽略。"
+  },
+  "csharp:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "应审查允许所有站点读取响应的设置",
+    "description": "报告接受所有来源的 CORS 标头和选项。",
+    "rationale": "任何站点都可以通过访问者的浏览器读取此服务器的响应。对公开数据来说没有问题；对已登录用户或内部网络的数据来说则是泄露（CWE-942）。"
+  },
+  "csharp:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "不应把密码和令牌写入日志",
+    "description": "报告传给日志记录器、名称表明是密码、密钥或令牌的变量。",
+    "rationale": "日志会被复制、长期保存，并被许多人和服务读取：写入日志的秘密就不再是秘密（CWE-532）。"
+  },
+  "csharp:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "应先检查归档中的路径再写入",
+    "description": "报告在不检查归档条目名称的函数中使用该名称写入的文件。",
+    "rationale": "名为 `../../.ssh/authorized_keys` 的条目会离开文件夹并替换机器上的文件（CWE-22）。请解析路径，并检查它是否以该文件夹开头。"
+  },
+  "csharp:identical-operands": {
+    "source": "585b278cd14cac9f",
+    "name": "运算符的两侧不应相同",
+    "description": "报告 `&&`、`||`、`-`、`/` 等两侧表达式相同的运算符。",
+    "rationale": "重复同一个值不会给条件增加任何内容，在计算中则总是得到相同的结果：这通常是复制粘贴后忘记更改其中一侧。",
+    "exceptions": "调用将被忽略，因为它第二次可能返回不同的值。"
+  },
+  "csharp:duplicate-branches": {
+    "source": "5143cdf73e8bd9c7",
+    "name": "分支不应包含相同的代码",
+    "description": "报告所有分支都运行相同代码的 `if` 和 `switch`，以及重复前一个分支的两条或更多语句的分支。",
+    "rationale": "具有相同代码的分支通常是复制粘贴后忘记更改第二份；如果它是正确的，合并条件就能说明这一点。",
+    "exceptions": "单条语句的分支将被忽略，除非所有分支都相同。"
+  },
+  "csharp:wrong-loop-counter": {
+    "source": "c1c174dca6047ba5",
+    "name": "for 循环应更改它所检查的变量",
+    "description": "报告更新的变量与条件所比较的变量不同的 `for`。",
+    "rationale": "如果没有任何代码更改所比较的变量，循环就永远不会结束，或者根本不会开始。这种情况常见于嵌套循环，内层循环增加了外层循环的计数器（CWE-835）。",
+    "exceptions": "循环体会更改所比较变量的循环将被忽略。"
+  },
+  "csharp:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "实参应按形参的顺序传递",
+    "description": "报告两个实参各自使用对方形参名称的调用。",
+    "rationale": "当类型相同时，没有其他迹象表明两个顺序不同，函数就会使用错误的值（CWE-683）。",
+    "exceptions": "单字母名称以及比较或交换其参数的函数将被忽略。"
+  },
+  "csharp:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "图像应有替代文本",
+    "description": "报告没有 `alt` 属性的图像，以及没有名称的图像按钮。",
+    "rationale": "看不到图像的人会听到文件名，或者什么也听不到。`alt` 说明图像显示的内容；如果图像只是装饰，空的 `alt` 会让屏幕阅读器跳过它。"
+  },
+  "csharp:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "表单字段应有标签",
+    "description": "报告不在 `<label>` 内、文件中没有对应其 `id` 的标签，并且没有 `aria-label`、`aria-labelledby` 或 `title` 的 `input`、`select` 和 `textarea`。",
+    "rationale": "没有标签时，屏幕阅读器无法说明要输入什么，点击文本也不会移到该字段。占位符不是标签：输入第一个字符后它就消失了。"
+  },
+  "csharp:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "可以点击的内容也应能用键盘操作",
+    "description": "报告响应点击但不响应键盘的 `div`、`span` 和其他元素。请使用 `<button>`。",
+    "rationale": "使用键盘或屏幕阅读器的人无法到达该元素，或者无法按下它。`<button>` 无需额外代码就能做到这两点。"
+  },
+  "csharp:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "应只使用存在的 ARIA 角色和属性",
+    "description": "报告 WAI-ARIA 标准未定义的 `aria-*` 属性和 `role` 值。",
+    "rationale": "浏览器会忽略它不认识的角色或属性，这往往是拼写错误，使用屏幕阅读器的人就得不到该信息。"
+  },
+  "csharp:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "链接应有目标",
+    "description": "报告地址为空、`#` 或 `javascript:` 的链接，以及没有地址但响应点击的链接。对于操作，请使用 `<button>`。",
+    "rationale": "屏幕阅读器会把它读作链接，而键盘、中键点击和“在新标签页中打开”都会指向一个不存在的页面。"
+  },
+  "csharp:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "在新标签页中打开的页面不应能控制您的页面",
+    "description": "报告带有 `target=\"_blank\"` 和 `rel=\"opener\"` 的链接。",
+    "rationale": "有了 `opener`，新页面可以用一个模仿您页面的页面替换它（CWE-1022）。浏览器会自行保护这些链接：只要不提出相反的要求就够了。"
+  },
+  "csharp:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "函数应当简短",
+    "description": "报告不计注释、代码超过 `max` 行（默认 100）的函数和方法。",
+    "rationale": "长函数做了不止一件事，很难一口气读完，也很难测试和更改。带有名称的各个部分能说明各自的用途。",
+    "params": {
+      "max": "允许的最大代码行数。"
+    }
+  },
+  "csharp:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "代码块不应嵌套过深",
+    "description": "报告一个套一个的控制结构超过 `max` 个（默认 4）的函数和方法。",
+    "rationale": "要理解最内层的行，就必须记住它外围的所有条件。提前返回，或为内层部分编写一个函数，都能减少层数。",
+    "params": {
+      "max": "允许的最大层数。"
+    }
+  },
+  "csharp:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "两个函数不应有相同的主体",
+    "description": "报告与同一类或文件中的另一个具有相同参数和相同代码的函数或方法。",
+    "rationale": "在一处所做的修正会在另一处被遗忘；或者第二个是为了更改而复制的，却从未更改。",
+    "exceptions": "少于五行的函数将被忽略。"
+  },
+  "csharp:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "可以合并的嵌套 if 应合并",
+    "description": "报告没有 `else`、且只包含另一个没有 `else` 的 `if` 的 `if`。",
+    "rationale": "带有两个条件的单个 `if` 能以少一层的方式表达同样的内容。",
+    "exceptions": "两个条件之间有注释的 `if` 将被忽略。"
+  },
+  "csharp:boolean-branches": {
+    "source": "c01c91c895fc495d",
+    "name": "应直接使用条件",
+    "description": "报告只是把条件变成 `true` 和 `false` 的 `if` 和 `?:`。",
+    "rationale": "条件本身已经是真或假：返回它或它的否定，用一行就能表达同样的内容。",
+    "exceptions": "一连串返回值的 `if` 中的最后一个将被忽略。"
+  },
+  "csharp:no-path-traversal": {
+    "source": "2e603d3b64d304f3",
+    "name": "不应由客户端选择服务器打开的文件",
+    "description": "报告使用来自请求的路径打开、写入或发送给客户端的文件。",
+    "rationale": "像 `../../etc/passwd` 这样的路径会离开所拼接的文件夹，因此攻击者可以读取或写入进程能访问的任何文件（CWE-22）。请使用 `Path.GetFileName()`，或检查完整路径是否以该文件夹开头。",
+    "exceptions": "函数已检查过的路径（例如使用 `StartsWith`）将被忽略。"
+  },
+  "csharp:no-open-redirect": {
+    "source": "0f297e98bfd89563",
+    "name": "不应由客户端选择重定向的目标",
+    "description": "报告重定向到来自请求的地址。",
+    "rationale": "指向您网站的链接可能把用户带到一个模仿您网站并索要密码的页面（CWE-601）。请使用 `LocalRedirect()`，或用 `Url.IsLocalUrl()` 检查地址。",
+    "exceptions": "站点固定的地址，或函数会与列表核对的地址，将被忽略。"
+  },
+  "csharp:no-reflected-xss": {
+    "source": "4ecd7d4ba2e42ce3",
+    "name": "不应把客户端发送的内容作为 HTML 写入页面",
+    "description": "报告传给 `Html.Raw()`、`new HtmlString()`、类型为 `text/html` 的 `Content()`，或用 `Response.WriteAsync()` 写入 HTML 的请求文本。",
+    "rationale": "地址中带有脚本的链接会在打开它的人的浏览器中以受害者的会话运行该脚本（CWE-79）。请使用会对值进行转义的 Razor 视图，或使用 `HtmlEncoder`。"
+  },
+  "csharp:no-request-regex": {
+    "source": "b8b3006acfa15fb1",
+    "name": "不应由客户端编写正则表达式",
+    "description": "报告由来自请求的内容构建的 `Regex` 对象。",
+    "rationale": "几个字符的表达式就可能让线程忙上几个小时，少量请求就能让服务器停住（CWE-1333）。请先使用 `Regex.Escape()`，或不使用正则表达式搜索文本。"
+  },
+  "csharp:missing-authorization": {
+    "source": "603d3ace1bfd9f57",
+    "name": "应审查谁可以更改数据",
+    "description": "报告响应 POST、PUT、PATCH 或 DELETE 且没有说明谁可以调用的操作：操作和控制器上都没有 `[Authorize]`、`[AllowAnonymous]` 等特性。",
+    "rationale": "没有授权的操作可以被任何知道其地址的人调用（CWE-862）。请添加 `[Authorize]`，或添加说明它是有意公开的 `[AllowAnonymous]`。",
+    "exceptions": "在所有位置都要求用户登录的项目（`RequireAuthorization()`、回退策略、`AuthorizeFilter`）、使用项目自有基类的控制器以及登录操作将被忽略。"
+  },
+  "csharp:overposting": {
+    "source": "77ea213afdd16b1c",
+    "name": "操作不应用请求填充数据库实体",
+    "description": "报告更改数据、且参数为项目某个 `DbSet` 的类并没有 `[Bind]` 的操作。",
+    "rationale": "客户端还可以发送表单没有显示的字段，例如角色或价格，而它们会被保存（CWE-915）。请接收一个只包含要更改字段的类。"
+  },
+  "csharp:insecure-cookie": {
+    "source": "8f28b2f5dae3e1d4",
+    "name": "会话 Cookie 应设置 HttpOnly 和 Secure",
+    "description": "报告 `HttpOnly` 或 `Secure` 为 `false` 的 Cookie，以及名称表明是会话或令牌但没有这些选项的 Cookie。",
+    "rationale": "没有 `HttpOnly` 时，页面中的任何脚本都能读取该 Cookie（CWE-1004）；没有 `Secure` 时，浏览器也会以明文发送它（CWE-614）。谁拥有 Cookie，谁就拥有会话。"
+  },
+  "csharp:exposed-error": {
+    "source": "3df04d52753a4890",
+    "name": "不应把错误详情发送给客户端",
+    "description": "报告包含堆栈或异常完整文本的响应，以及无条件使用的 `UseDeveloperExceptionPage()`。",
+    "rationale": "堆栈包含有助于准备攻击的路径、版本和查询（CWE-209）。请把详情写入日志，并发送通用消息。"
+  },
+  "csharp:unrestricted-upload": {
+    "source": "8b5e39aadb113da9",
+    "name": "上传的文件应有大小限制并存放在公共文件夹之外",
+    "description": "报告 `[DisableRequestSizeLimit]` 以及其他取消请求限制的设置，还有把收到的文件保存在 `wwwroot` 中的操作。",
+    "rationale": "没有限制时，少量请求就能占满磁盘或内存（CWE-770）。保存在公共文件夹中的文件可能是带有脚本的页面，而站点会把它当作自己的内容提供（CWE-434）。"
+  },
+  "csharp:weak-password-hash": {
+    "source": "805a41b0a17c84bb",
+    "name": "应使用慢速哈希保护密码",
+    "description": "报告传给 SHA-256 等通用哈希、迭代次数少于 100000 的 PBKDF2 或成本低于 10 的 bcrypt 的密码。",
+    "rationale": "显卡每秒能尝试数十亿个 SHA-256 哈希，因此被盗的密码表很快就会被读出（CWE-916）；迭代次数多的 PBKDF2、Argon2 和 bcrypt 是有意设计得很慢的。"
+  },
+  "csharp:predictable-secret": {
+    "source": "44e29c54c4e2f5f3",
+    "name": "令牌和代码应来自安全的随机生成器",
+    "description": "报告在名称表明是令牌、密码、验证码或盐值的变量、属性和方法中使用的 `Random`。",
+    "rationale": "`Random` 是为速度而不是为保密设计的：根据几个值就能算出后面的值（CWE-338）。请使用 `RandomNumberGenerator`。"
+  },
+  "csharp:timing-unsafe-comparison": {
+    "source": "6b3f919ef2f86f62",
+    "name": "应以恒定时间比较秘密",
+    "description": "报告两个值之间的 `==`、`!=`、`Equals()` 和 `SequenceEqual()`，其中一个的名称表明是签名、密钥或令牌。",
+    "rationale": "比较在第一个不同的字符处停止，因此所用时间会透露有多少字符是正确的，从而可以逐个字符猜出秘密（CWE-208）。请使用 `CryptographicOperations.FixedTimeEquals()`。"
+  },
+  "csharp:log-injection": {
+    "source": "be0d56df4093ad36",
+    "name": "来自请求的文本在写入日志前应先清理",
+    "description": "报告由请求的一部分构成并写入日志的文本。",
+    "rationale": "带有换行的值会添加看起来真实的行，用来掩盖攻击或欺骗读日志的人（CWE-117）。请去掉换行，或把该值作为模板的参数传给日志记录器。"
+  },
+  "csharp:fixed-iv": {
+    "source": "acc585070c43d9ad",
+    "name": "每次都应更换初始化向量",
+    "description": "报告使用写在代码中的初始化向量的加密。",
+    "rationale": "使用相同的密钥和向量时，相同的数据会得到相同的结果；在 GCM 中还能恢复用于签名的密钥（CWE-329）。请为每条消息使用随机向量，并把它与结果一起保存。"
+  },
+  "csharp:no-clear-text": {
+    "source": "91c853f5f5c42021",
+    "name": "不应通过 HTTP 以明文发送数据",
+    "description": "报告使用以 `http://` 开头且非本地的地址的调用和 `Uri` 对象。",
+    "rationale": "沿途的任何人都能读取和更改发送与接收的内容，包括密码（CWE-319）。请使用 `https://`。",
+    "exceptions": "机器本身、专用网络以及为示例保留的地址将被忽略。"
+  },
+  "csharp:slow-regex": {
+    "source": "4fdfe28c70e02bac",
+    "name": "正则表达式不应耗费指数级时间",
+    "description": "报告像 `(a+)+$` 这样在重复中嵌套重复、能以多种方式拆分同一文本的正则表达式。",
+    "rationale": "当文本不匹配时，会尝试所有拆分方式，每多一个字符时间就翻倍：几十个字符就能让进程停住（CWE-1333）。请把表达式写成只有一种拆分方式。",
+    "exceptions": "带有超时的表达式以及使用 `RegexOptions.NonBacktracking` 的表达式将被忽略。"
+  },
+  "csharp:forgotten-task": {
+    "source": "057b9721e3fec6d9",
+    "name": "应等待、返回或保留任务",
+    "description": "报告在非 `async` 方法中启动任务却忽略它的调用。在 `async` 方法中，编译器会用警告 CS4014 指出这一点。",
+    "rationale": "方法在工作完成之前就继续执行，任务的异常会丢失（CWE-755）。请等待任务、返回任务，或写 `_ =` 来说明没有人需要等待它。"
+  },
+  "csharp:task-outlives-using": {
+    "source": "bd8401d08d1e3eec",
+    "name": "任务应在其使用的资源关闭之前结束",
+    "description": "报告在 `using` 内不使用 `await` 就返回的任务。",
+    "rationale": "任务一返回就会离开 `using`，因此工作仍然需要的连接或流会被关闭。使用 `async` 和 `await` 时，资源会一直保持打开直到结束（CWE-672）。"
+  },
+  "csharp:duplicate-condition": {
+    "source": "a6ea0072856de881",
+    "name": "一连串 else if 不应重复条件",
+    "description": "报告条件已由同一串中前面部分检查过的 `else if`。",
+    "rationale": "运行的是具有该条件的第一个分支，因此第二个永远不会运行：这通常是复制粘贴后忘记更改条件（CWE-561）。"
+  },
+  "csharp:incomplete-switch": {
+    "source": "9b9c59ad0321072f",
+    "name": "对枚举的 switch 应处理其所有值",
+    "description": "报告没有 `default`、且缺少项目中所声明枚举的某些值的 `switch` 语句。",
+    "rationale": "没有对应 case 的值会被悄悄跳过：当有人向枚举添加值却没有找到所有使用它的位置时，就会发生这种情况（CWE-478）。请添加这些 case，或添加说明该怎么做的 `default`。"
+  },
+  "csharp:single-pass-loop": {
+    "source": "e4b177d296822b18",
+    "name": "循环应能运行不止一次",
+    "description": "报告循环体总是以 `break`、`return` 或 `throw` 结束的循环。",
+    "rationale": "循环在第一轮就停止，因此只处理第一个元素：往往退出语句本应放在条件中（CWE-561）。",
+    "exceptions": "使用 `continue` 的循环将被忽略。"
+  },
+  "csharp:unread-collection": {
+    "source": "98961adfed8955f2",
+    "name": "已填充的集合应被读取",
+    "description": "报告在方法中创建并填充但从未读取的列表、集合和字典。",
+    "rationale": "填充没人读取的集合是没有效果的工作：往往是缺少了应当使用它的代码，或者误用了另一个集合（CWE-563）。"
+  },
+  "csharp:overwritten-parameter": {
+    "source": "260e54a82416572b",
+    "name": "应先读取参数再替换它",
+    "description": "报告在函数读取所收到的值之前就被赋予新值的参数。",
+    "rationale": "调用方传入的值会丢失，因此该参数没有效果：要么赋值有误，要么不需要该参数（CWE-563）。",
+    "exceptions": "`out` 和 `ref` 参数将被忽略：它们会把值返回给调用方。"
+  },
+  "csharp:whole-division": {
+    "source": "ce57192bf6105e69",
+    "name": "不应把整数之间的除法当作小数使用",
+    "description": "报告结果成为 `double`、`float` 或 `decimal` 的整数除法。",
+    "rationale": "除法在转换之前就丢掉了小数部分：即使放入 `double`，`1 / 2` 也是 0。请先转换其中一个数（CWE-682）。"
+  },
+  "csharp:float-equality": {
+    "source": "58551876ac805eb7",
+    "name": "不应用相等比较计算得到的小数",
+    "description": "报告其中一个为计算结果的 `double` 和 `float` 数之间的相等比较。",
+    "rationale": "大多数小数没有精确的二进制形式，因此计算会得到略有不同的数：`0.1 + 0.2` 不是 `0.3`。请改为把差值与一个小的容差比较（CWE-1077）。",
+    "exceptions": "`decimal` 数将被忽略：它们能精确保存小数。"
+  },
+  "csharp:skipped-test": {
+    "source": "84bd3cfec1afa550",
+    "name": "不应让测试保持禁用",
+    "description": "报告带有 `Skip`（xUnit）或 `[Ignore]`（NUnit、MSTest）的测试。",
+    "rationale": "被禁用的测试什么也不保护，而且很快就会被遗忘。请修复它，或把它与所测试的内容一起删除。",
+    "exceptions": "带有日期 `Until`、在该日期后会重新运行测试的 `[Ignore]` 将被忽略。"
+  },
+  "csharp:test-without-check": {
+    "source": "f7ca400059e69dd4",
+    "name": "测试应检查某些内容",
+    "description": "报告从不调用断言、模拟对象的验证或文件中调用它们的方法的 xUnit、NUnit 和 MSTest 测试。",
+    "rationale": "无论代码做什么，这样的测试都会通过：它带来绿色的结果和覆盖率，却没有任何检查。",
+    "exceptions": "名称说明代码不会失败（`DoesNotThrow`）、通过特性预期异常以及返回要比较的值的测试将被忽略。"
+  },
+  "csharp:unfinished-check": {
+    "source": "bf998453ea4e1ab2",
+    "name": "断言应当完整",
+    "description": "报告后面什么都没有的 `value.Should()`。",
+    "rationale": "没有比较任何内容，因此即使值是错误的，测试也会通过。"
+  },
+  "csharp:nested-conditional": {
+    "source": "27351554a3060d60",
+    "name": "不应嵌套条件表达式",
+    "description": "报告位于另一个条件表达式内的 `?:`。",
+    "rationale": "每次都必须弄清哪个 `:` 属于哪个 `?`；提前返回的 `if` 或值表可以从上往下读。"
+  },
+  "csharp:repeated-text": {
+    "source": "4882b0308325543f",
+    "name": "多次使用的文本应有名称",
+    "description": "报告长度至少为 `length` 个字符（默认 10）、在文件中写了超过 `max` 次（默认 3）的文本。",
+    "rationale": "文本更改时，必须找到所有副本，而被遗漏的那个会在没有任何提示的情况下出错。常量只需写一次。",
+    "exceptions": "属性的文本将被忽略。",
+    "params": {
+      "max": "允许的最大副本数。",
+      "length": "所统计文本的最小长度。"
+    }
+  },
+  "csharp:magic-number": {
+    "source": "d168c056af2e7f81",
+    "name": "数字应有说明其含义的名称",
+    "description": "报告写在代码中的除 -1、0、1 和 2 以外的数字。",
+    "rationale": "读到 `86400` 的人必须猜测它是什么，更改它的人必须寻找含义相同的其他位置。常量能说明这两点。",
+    "exceptions": "常量、字段、枚举值、参数默认值和索引将被忽略。"
+  },
+  "csharp:unused-private-method": {
+    "source": "96b1fa4aa566409b",
+    "name": "应删除没有人调用的私有方法",
+    "description": "报告名称在类中其他任何位置都没有使用的私有方法。",
+    "rationale": "类外没有人能调用它，因此它永远不会运行：它只是需要阅读并与其他内容一起维护的代码，或者是忘了写对它的调用。",
+    "exceptions": "分部类、带有特性的方法以及框架自行调用的名称（`Main`、`OnEnable`、`Update`）将被忽略。"
+  },
+  "csharp:unused-parameter": {
+    "source": "6ff35a14af6c0d66",
+    "name": "应删除方法未使用的参数",
+    "description": "报告私有方法或局部函数从不读取的参数。",
+    "rationale": "调用的人必须准备一个不会改变任何内容的值，阅读的人则会寻找它的作用；或者它本应被使用。",
+    "exceptions": "其他代码可以调用或重写的方法、作为值传递的方法以及以 `_` 开头的名称将被忽略。"
+  },
+  "csharp:empty-method": {
+    "source": "cd3fc1e868df2162",
+    "name": "空方法应说明为何为空",
+    "description": "报告主体为空且没有注释的方法和局部函数。",
+    "rationale": "阅读的人分不清它是本来就什么都不做，还是没有人写完它；注释可以说明是哪一种。",
+    "exceptions": "虚方法、重写方法和带有特性的方法将被忽略。"
+  },
+  "csharp:console-output": {
+    "source": "ee6e827bd46acdc2",
+    "name": "不应把控制台输出留在代码中",
+    "description": "报告 `Console.Write` 和 `Console.WriteLine`。",
+    "rationale": "它们往往是查找错误时留下的，在服务器上没有人读取，而且可能写出个人数据。`ILogger` 有级别，并且可以关闭。"
   }
 }

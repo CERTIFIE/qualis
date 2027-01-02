@@ -55,7 +55,7 @@ function createPlugin(): RulePackPlugin {
     name: "ESLint",
     version: VERSION,
     description:
-      "Runs the recommended rules of ESLint and typescript-eslint (strict rules available, disabled by default).",
+      "Runs the recommended rules of ESLint and typescript-eslint, with others about mistakes, readability and the hooks of React (strict rules available, disabled by default).",
     homepage: "https://eslint.org",
     languages: [
       { id: "typescript", name: "TypeScript", extensions: [".ts", ".tsx", ".mts", ".cts"] },

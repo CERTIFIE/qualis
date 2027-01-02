@@ -202,6 +202,7 @@ describe("promises", () => {
         "all.run();",
         "export {};",
       ].join("\n"),
+      { nodeTypes: true },
     );
 
     expect(lines).toEqual([7]);

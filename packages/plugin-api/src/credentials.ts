@@ -10,6 +10,31 @@ export class Credentials {
   /** Values that stand for a secret without being one: `***`, `<password>`, `${SECRET}`, `{0}`. */
   private static readonly PLACEHOLDER = /^([.*xX#_<>{}[\]$%-]+|<[^>]*>|\$\{[^}]*\}|\{[^}]*\})$/;
 
+  private static readonly PASSWORD = /(password|passwd|pwd|passphrase)$/i;
+
+  /** Besides the names above, the tokens that let somebody in: a lexer or a parser has tokens too. */
+  private static readonly TOKEN =
+    /(access|auth|refresh|bearer|session|csrf|xsrf|api|id|reset|login|secret)[_-]?token$|^jwt$|[_-]?jwt$/i;
+
+  /** Names of values that must be impossible to guess. */
+  private static readonly UNGUESSABLE =
+    /(token|secret|password|passwd|nonce|salt|otp|session[_-]?id|api[_-]?key)$|(verification|reset|auth|login|activation|invite|recovery)[_-]?code$/i;
+
+  /** Whether a name says that its value is a password. */
+  static isPasswordName(name: string): boolean {
+    return Credentials.PASSWORD.test(name);
+  }
+
+  /** Whether a name says that its value lets somebody in: a password, a key or a token. */
+  static isSecretName(name: string): boolean {
+    return Credentials.NAME.test(name) || Credentials.PASSWORD.test(name) || Credentials.TOKEN.test(name);
+  }
+
+  /** Whether a name says that nobody should be able to guess its value. */
+  static isUnguessableName(name: string): boolean {
+    return Credentials.UNGUESSABLE.test(name);
+  }
+
   /** Whether a name says that its value is a secret. */
   static isCredentialName(name: string): boolean {
     return Credentials.NAME.test(name);

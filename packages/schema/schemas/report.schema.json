@@ -1634,7 +1634,8 @@
               "ecosystem": {
                 "enum": [
                   "npm",
-                  "NuGet"
+                  "NuGet",
+                  "RubyGems"
                 ]
               },
               "kind": {
@@ -1752,7 +1753,8 @@
         "ecosystem": {
           "enum": [
             "npm",
-            "NuGet"
+            "NuGet",
+            "RubyGems"
           ]
         },
         "package": {

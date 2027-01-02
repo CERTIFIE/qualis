@@ -9,9 +9,9 @@ Plugins teach Qualis a language, or add rules to one. The CLI comes with six of 
 | Plugin | Kind | Analyzes |
 |---|---|---|
 | `@qualis/plugin-typescript` | language | TypeScript and JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), with type information |
-| `@qualis/plugin-csharp` | language | C# (`.cs`), with tree-sitter: no .NET needed |
+| `@qualis/plugin-csharp` | language | C# (`.cs`) and the markup of Razor pages (`.cshtml .razor`), with tree-sitter: no .NET needed |
 | `@qualis/plugin-ruby` | language | Ruby (`.rb .rake .gemspec .ru`) and ERB templates (`.erb`), with tree-sitter: no Ruby needed. Its Ruby on Rails rules run where the project uses Rails |
-| `@qualis/plugin-eslint` | rule pack | Adds the ESLint and typescript-eslint recommended rules to TypeScript and JavaScript |
+| `@qualis/plugin-eslint` | rule pack | Adds the ESLint and typescript-eslint recommended rules to TypeScript and JavaScript, with others of theirs about mistakes and readability, and the rules of React about hooks |
 | `@qualis/plugin-roslyn` | rule pack | Adds the Microsoft .NET code analysis rules (CA) to C#; needs the .NET SDK 10 |
 | `@qualis/plugin-rubocop` | rule pack | Adds the RuboCop cops on errors, security, Ruby on Rails and performance to Ruby; needs [RuboCop](#the-tools-for-ruby) |
 | `@qualis/plugin-brakeman` | rule pack | Adds the security checks of Brakeman to Ruby on Rails applications; **not enabled by default**, needs [Brakeman](#the-tools-for-ruby) |

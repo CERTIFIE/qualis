@@ -1,7 +1,7 @@
 ---
 title: 脆弱な依存関係
 description: ロックファイルにあるパッケージのバージョンを、OSV.dev、GitHub Advisory Database、NIST NVD と照合します。
-source: 83e650a200d0f425
+source: ff7d0f92ee872f18
 ---
 `qualis analyze` は、プロジェクトが固定しているパッケージのバージョンを読み取り、それぞれを 3 つの公開アドバイザリデータベースと照合します。見つかった脆弱性はすべて、そのバージョンを宣言しているロックファイル（またはプロジェクトファイル）の行に付く、種類が **脆弱性** の指摘になります。そのため、セキュリティ評価、品質ゲート、レポート、SARIF、Web UI に反映されます。UI の **依存関係** タブには、影響を受けるバージョンと修正済みのバージョンとともに一覧表示されます。
 
@@ -11,10 +11,11 @@ source: 83e650a200d0f425
 | --- | --- |
 | npm | `package-lock.json`、`npm-shrinkwrap.json`、`pnpm-lock.yaml`（v5 から v9）、`yarn.lock`（classic と Berry） |
 | NuGet | `packages.lock.json`。`dotnet restore` のあとの `obj/project.assets.json`（推移的なパッケージを含む）。それ以外では、`Directory.Packages.props` とともに `*.csproj`/`*.fsproj`/`*.vbproj` の `PackageReference` のバージョン。`packages.config` |
+| RubyGems | `Gemfile.lock` (または `gems.locked`) |
 
 npm、pnpm、yarn のワークスペースのメンバーであるプロジェクトには、通常、独自のロックファイルがありません。その場合 Qualis は、ワークスペースのルート（`package.json` に `workspaces` があるか、`pnpm-workspace.yaml` があるフォルダー）まで親フォルダーをさかのぼってロックファイルを探します。git の作業ツリーより上に行くことはありません。そこから読み取るのは、このプロジェクトが使うパッケージだけです。すなわち、プロジェクト自身の依存関係、依存しているワークスペースのパッケージの依存関係、さらにそれらの推移的な依存関係です。指摘は、プロジェクトの `package.json` で、そのパッケージを持ち込んだ直接の依存関係の行に付きます。
 
-リンク、ワークスペースのメンバー、`file:` と git の依存関係は、公開されたパッケージではないため飛ばします。それ以外が黙って飛ばされることはありません。ロックファイルのない `package.json`、NuGet のバージョン範囲（`[3.0,4.0)`）、読み取れないマニフェストは、診断に警告として出ます。
+リンク、ワークスペースのメンバー、`file:` と git の依存関係は、公開されたパッケージではないため飛ばします。それ以外が黙って飛ばされることはありません。ロックファイルのない `package.json`、`Gemfile.lock` のない `Gemfile`、NuGet のバージョン範囲（`[3.0,4.0)`）、読み取れないマニフェストは、診断に警告として出ます。
 
 ## 情報源
 
@@ -61,7 +62,7 @@ npm、pnpm、yarn のワークスペースのメンバーであるプロジェ�
 
 パッケージの名前とバージョンは OSV.dev と GitHub に、CVE の id は NVD に送信されます。ソースコードは送信されません。
 
-非公開レジストリのパッケージは決して送信されません。ロックファイルの `resolved` URL が公開の npm レジストリではないもの（`registry.npmjs.org`、`registry.yarnpkg.com`）と、`.npmrc`（`@acme:registry=…`、`registry=…`）や `.yarnrc.yml`（`npmScopes`、`npmRegistryServer`）が別のレジストリに向けているものです。メモに名前が示され、確認はされません。それでも送信するには `privatePackages` を `"check"` にします。ほかの非公開の名前は `exclude` に記載してください。
+非公開レジストリのパッケージは決して送信されません。ロックファイルの `resolved` URL が公開の npm レジストリではないもの（`registry.npmjs.org`、`registry.yarnpkg.com`）と、`.npmrc`（`@acme:registry=…`、`registry=…`）や `.yarnrc.yml`（`npmScopes`、`npmRegistryServer`）が別のレジストリに向けているものです。`rubygems.org` 以外の取得元の gem も同じです。メモに名前が示され、確認はされません。それでも送信するには `privatePackages` を `"check"` にします。ほかの非公開の名前は `exclude` に記載してください。
 
 GitHub トークンは `api.github.com` にだけ送信されます。GitHub が拒否したトークン（HTTP 401）は、警告を出してその実行では使わず、匿名の API を使います。
 

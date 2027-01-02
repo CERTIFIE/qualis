@@ -5,6 +5,9 @@ import { analyzeSnippet } from "./helpers.js";
 
 const ruleIds = (analysis: FileAnalysis) => analysis.issues.map((i) => i.ruleId);
 
+/** Whether an example is written in JSX. */
+const isMarkup = (example: string) => /(=|=>|\(|return|&&|\?)\s*<[a-z>]/i.test(example);
+
 describe("rule examples", () => {
   const definitions = RULES.map((r) => r.definition);
 
@@ -21,21 +24,21 @@ describe("rule examples", () => {
     expect(definitions.filter((rule) => rule.rationale.length <= 40).map((rule) => rule.id)).toEqual([]);
   });
 
-  const noncompliant = definitions.flatMap((d) =>
-    d.noncompliantExample ? [[d.id, d.noncompliantExample] as const] : [],
-  );
-  const compliant = definitions.flatMap((d) => (d.compliantExample ? [[d.id, d.compliantExample] as const] : []));
+  /** The rules that need a whole project have their examples in `modules.test.ts`. */
+  const ofFiles = definitions.filter(({ id }) => !/:(import-cycle|undeclared-package)$/.test(id));
+  const noncompliant = ofFiles.flatMap((d) => (d.noncompliantExample ? [[d.id, d.noncompliantExample] as const] : []));
+  const compliant = ofFiles.flatMap((d) => (d.compliantExample ? [[d.id, d.compliantExample] as const] : []));
 
   it.each(noncompliant)("%s reports its noncompliant example", async (id, example) => {
     const result = await analyzeSnippet(example, {
-      ext: example.includes("<") && id.includes("html") ? ".tsx" : ".ts",
+      ext: isMarkup(example) ? ".tsx" : ".ts",
     });
 
     expect(ruleIds(result)).toContain(id);
   });
 
   it.each(compliant)("%s accepts its compliant example", async (id, example) => {
-    expect(ruleIds(await analyzeSnippet(example))).not.toContain(id);
+    expect(ruleIds(await analyzeSnippet(example, { ext: isMarkup(example) ? ".tsx" : ".ts" }))).not.toContain(id);
   });
 });
 
@@ -373,7 +376,7 @@ test("top", async (t) => {
   t.test("sub", () => {});
 });
 `;
-    const result = await analyzeSnippet(code);
+    const result = await analyzeSnippet(code, { nodeTypes: true });
     const lines = result.issues
       .filter((i) => i.ruleId === "typescript:no-floating-promises")
       .map((i) => i.range.startLine);

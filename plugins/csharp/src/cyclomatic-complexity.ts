@@ -26,7 +26,7 @@ function decisionPoints(node: Node): number {
     case "switch_expression_arm": {
       const pattern = node.namedChildren[0];
 
-      return pattern && pattern.text.trim() === "_" ? 0 : 1;
+      return pattern?.text.trim() === "_" ? 0 : 1;
     }
     case "binary_expression":
       return DECISION_OPERATORS.has(operatorOf(node) ?? "") ? 1 : 0;

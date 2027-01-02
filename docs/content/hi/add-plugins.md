@@ -1,7 +1,7 @@
 ---
 title: प्लगइन जोड़ें
 description: qualis कमांड के साथ आने वाले प्लगइन, उनके विकल्प, और दूसरे प्लगइन इंस्टॉल और चालू करने का तरीका।
-source: 38d2578c91356ba1
+source: 3fa01ea7ce503393
 ---
 प्लगइन Qualis को कोई भाषा सिखाते हैं, या किसी भाषा में नियम जोड़ते हैं। CLI के साथ छह प्लगइन आते हैं, जो इंस्टॉल और डिफ़ॉल्ट रूप से चालू होते हैं: अगर आपका कोड TypeScript, JavaScript, C# या Ruby में है, तो कुछ करने की ज़रूरत नहीं।
 
@@ -10,9 +10,9 @@ source: 38d2578c91356ba1
 | प्लगइन | प्रकार | किसका विश्लेषण करता है |
 |---|---|---|
 | `@qualis/plugin-typescript` | भाषा | TypeScript और JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), टाइप की जानकारी के साथ |
-| `@qualis/plugin-csharp` | भाषा | C# (`.cs`), tree-sitter से: .NET की ज़रूरत नहीं |
+| `@qualis/plugin-csharp` | भाषा | C# (`.cs`) और Razor पेज का मार्कअप (`.cshtml .razor`), tree-sitter से: .NET की ज़रूरत नहीं |
 | `@qualis/plugin-ruby` | भाषा | Ruby (`.rb .rake .gemspec .ru`) और ERB टेम्पलेट (`.erb`), tree-sitter से: Ruby की ज़रूरत नहीं। इसके Ruby on Rails के नियम वहाँ चलते हैं जहाँ प्रोजेक्ट Rails का उपयोग करता है |
-| `@qualis/plugin-eslint` | नियम पैक | TypeScript और JavaScript में ESLint और typescript-eslint के अनुशंसित नियम जोड़ता है |
+| `@qualis/plugin-eslint` | नियम पैक | TypeScript और JavaScript में ESLint और typescript-eslint के अनुशंसित नियम, ग़लतियों और पठनीयता के बारे में उनके कुछ और नियम, और हुक के बारे में React के नियम जोड़ता है |
 | `@qualis/plugin-roslyn` | नियम पैक | C# में Microsoft .NET कोड विश्लेषण नियम (CA) जोड़ता है; .NET SDK 10 चाहिए |
 | `@qualis/plugin-rubocop` | नियम पैक | Ruby में RuboCop की त्रुटि, सुरक्षा, Ruby on Rails और प्रदर्शन से जुड़ी जाँचें जोड़ता है; [RuboCop](#the-tools-for-ruby) चाहिए |
 | `@qualis/plugin-brakeman` | नियम पैक | Ruby on Rails एप्लिकेशन में Brakeman की सुरक्षा जाँचें जोड़ता है; **डिफ़ॉल्ट रूप से चालू नहीं**, [Brakeman](#the-tools-for-ruby) चाहिए |

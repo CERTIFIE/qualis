@@ -211,5 +211,308 @@
     "description": "`Time.now`、`DateTime.now`、`Date.today` を報告します。",
     "rationale": "これらは `config.time_zone` ではなく、サーバーのタイムゾーンを使います。真夜中の前後では `Date.today` と `Date.current` が別の日になり、結果はマシンによって変わります。`Time.current` と `Date.current` はアプリケーションのタイムゾーンを使います。",
     "exceptions": "タイムゾーンに依存しない `Time.now.utc`、`Time.now.to_i` などは無視されます。"
+  },
+  "ruby:no-ssrf": {
+    "source": "60b5d5933c3fc90f",
+    "name": "サーバーが呼び出すアドレスをクライアントに選ばせない",
+    "description": "アドレスがリクエストから来る HTTP 呼び出しを報告します。",
+    "rationale": "サーバーは、内部サービス、クラウドのメタデータ、マシン自身など、クライアントが届かないものに届きます。アドレスが自由だと、攻撃者はサーバーを通してそれらを読み取ります（CWE-918）。固定のリストにあるアドレスだけを受け付けてください。",
+    "exceptions": "サイトが固定のアドレスや、関数がリストと照合するアドレスは無視します。"
+  },
+  "ruby:open-cors": {
+    "source": "c41111a029d337c8",
+    "name": "すべてのサイトに応答の読み取りを許す設定はレビューする",
+    "description": "すべてのオリジンを受け入れる CORS のヘッダーやオプションを報告します。",
+    "rationale": "どのサイトも、訪問者のブラウザーからこのサーバーの応答を読めるようになります。公開データなら問題ありませんが、サインインしたユーザーや内部ネットワークのデータでは漏えいになります（CWE-942）。"
+  },
+  "ruby:logged-secret": {
+    "source": "9ee6e8088581568f",
+    "name": "パスワードやトークンをログに書かない",
+    "description": "ロガーに渡される、パスワード、キー、トークンを示す名前の変数を報告します。",
+    "rationale": "ログはコピーされ、長く保管され、多くの人やサービスに読まれます。そこに書かれた秘密は、もう秘密ではありません（CWE-532）。"
+  },
+  "ruby:weak-password-hash": {
+    "source": "2e8b25278b0572e7",
+    "name": "パスワードは遅いハッシュで保護する",
+    "description": "SHA-256 のような汎用ハッシュ、反復が 100000 回未満の PBKDF2、コストが 10 未満の bcrypt に渡されるパスワードを報告します。",
+    "rationale": "グラフィックカードは SHA-256 のハッシュを毎秒数十億回試せるため、盗まれたパスワードの表はすぐに読まれます（CWE-916）。scrypt、Argon2、bcrypt は意図的に遅く作られています。"
+  },
+  "ruby:archive-path": {
+    "source": "f5930b5d6a2052d7",
+    "name": "アーカイブのパスは書き込む前に確認する",
+    "description": "アーカイブの項目名を確認しない関数で、その名前を使って書き込まれるファイルを報告します。",
+    "rationale": "`../../.ssh/authorized_keys` という名前の項目はフォルダーの外に出て、マシンのファイルを置き換えます（CWE-22）。パスを解決し、フォルダーで始まることを確認してください。"
+  },
+  "ruby:swapped-arguments": {
+    "source": "5936454533f2eff8",
+    "name": "実引数は仮引数の順に渡す",
+    "description": "2 つの実引数が、それぞれ相手の仮引数の名前を持つ呼び出しを報告します。",
+    "rationale": "型が同じだと、2 つの順序が違うことをほかに示すものがなく、関数は間違った値で動きます（CWE-683）。",
+    "exceptions": "1 文字の名前と、引数を比較したり入れ替えたりする関数は無視します。"
+  },
+  "ruby:image-without-text": {
+    "source": "210d3dbe7e186248",
+    "name": "画像には代替テキストを付ける",
+    "description": "`alt` 属性のない画像と、名前のない画像ボタンを報告します。",
+    "rationale": "画像が見えない人には、ファイル名が読み上げられるか、何も聞こえません。`alt` は画像の内容を伝えます。飾りだけの画像なら、空の `alt` がスクリーンリーダーに読み飛ばすよう伝えます。"
+  },
+  "ruby:field-without-label": {
+    "source": "2df4efd100a43a5c",
+    "name": "フォームのフィールドにはラベルを付ける",
+    "description": "`<label>` の中になく、ファイル内に `id` に対するラベルがなく、`aria-label`、`aria-labelledby`、`title` もない `input`、`select`、`textarea` を報告します。",
+    "rationale": "ラベルがないと、スクリーンリーダーは何を入力するかを伝えられず、文字をクリックしてもフィールドに移りません。プレースホルダーはラベルではありません。最初の 1 文字で消えます。"
+  },
+  "ruby:click-without-keyboard": {
+    "source": "73df10d7fcf11af1",
+    "name": "クリックできるものはキーボードでも使えるようにする",
+    "description": "クリックには反応し、キーボードには反応しない `div` や `span` などの要素を報告します。`<button>` を使ってください。",
+    "rationale": "キーボードやスクリーンリーダーを使う人は、その要素に届かないか、押せません。`<button>` なら、その両方がそのままでできます。"
+  },
+  "ruby:unknown-aria": {
+    "source": "61cc97339e6f80f7",
+    "name": "存在する ARIA のロールと属性だけを使う",
+    "description": "WAI-ARIA 標準が定義していない `aria-*` 属性と `role` の値を報告します。",
+    "rationale": "ブラウザーは知らないロールや属性（たいていは書き間違い）を無視し、スクリーンリーダーを使う人に情報が届きません。"
+  },
+  "ruby:link-without-target": {
+    "source": "4d7cbbbb9f246ba5",
+    "name": "リンクには行き先を持たせる",
+    "description": "アドレスが空、`#`、`javascript:` のリンクと、アドレスがなくクリックに反応するリンクを報告します。操作には `<button>` を使ってください。",
+    "rationale": "スクリーンリーダーはリンクと読み上げ、キーボード、中央ボタン、「新しいタブで開く」は存在しないページを約束します。"
+  },
+  "ruby:opener-link": {
+    "source": "dad88ca9ce366e85",
+    "name": "新しいタブで開いたページに、開いた側のページを操作させない",
+    "description": "`target=\"_blank\"` と `rel=\"opener\"` を持つリンクを報告します。",
+    "rationale": "`opener` があると、新しいページはあなたのページを、それを装うページに置き換えられます（CWE-1022）。ブラウザーはこうしたリンクを自動で保護します。逆を求めなければ十分です。"
+  },
+  "ruby:duplicate-test-name": {
+    "source": "9f65e54a4b9f0aaf",
+    "name": "2 つのテストに同じ名前を付けない",
+    "description": "同じグループの別のテストと同じ名前のテストを報告します。",
+    "rationale": "片方が失敗しても、レポートではどちらか分かりません。2 つ目は書きかけのコピーで、同じことを確認していることがよくあります。"
+  },
+  "ruby:function-too-long": {
+    "source": "c95d62c6dd61f261",
+    "name": "関数は短く保つ",
+    "description": "コメントを除くコードが `max` 行（既定値 100）を超える関数とメソッドを報告します。",
+    "rationale": "長い関数は複数のことをしており、一度に読むのも、テストするのも、変えるのも難しくなります。名前の付いた部分に分ければ、それぞれの目的が分かります。",
+    "params": {
+      "max": "許容するコード行数の上限。"
+    }
+  },
+  "ruby:nesting-too-deep": {
+    "source": "aef94ff05994df90",
+    "name": "ブロックを深く入れ子にしすぎない",
+    "description": "`max` 個（既定値 4）を超える制御構造が入れ子になった関数とメソッドを報告します。",
+    "rationale": "最も内側の行を理解するには、その周りの条件をすべて覚えておく必要があります。早めの return や、内側の部分を関数にすることで階層が減ります。",
+    "params": {
+      "max": "許容する階層数の上限。"
+    }
+  },
+  "ruby:duplicate-function": {
+    "source": "8dafaea06c70654e",
+    "name": "2 つの関数に同じ本体を書かない",
+    "description": "同じクラスまたはファイルの別のものと、引数もコードも同じ関数やメソッドを報告します。",
+    "rationale": "片方で直したことが、もう片方では忘れられます。あるいは、変えるために 2 つ目をコピーし、変えないままになっています。",
+    "exceptions": "5 行未満の関数は無視します。"
+  },
+  "ruby:mergeable-if": {
+    "source": "5726a0af4ed10a21",
+    "name": "1 つにできる入れ子の if はまとめる",
+    "description": "`else` のない別の `if` だけを含む、`else` のない `if` を報告します。",
+    "rationale": "両方の条件を持つ 1 つの `if` なら、階層を 1 つ減らして同じことを書けます。",
+    "exceptions": "2 つの条件の間にコメントがある `if` は無視します。"
+  },
+  "ruby:fixed-iv": {
+    "source": "acc585070c43d9ad",
+    "name": "初期化ベクトルは毎回変える",
+    "description": "コードに書かれた初期化ベクトルを使う暗号を報告します。",
+    "rationale": "同じキーとベクトルでは同じデータが同じ結果になり、GCM では署名のキーを割り出せます（CWE-329）。メッセージごとにランダムなベクトルを使い、結果と一緒に保存してください。"
+  },
+  "ruby:nested-conditional": {
+    "source": "27351554a3060d60",
+    "name": "条件式を入れ子にしない",
+    "description": "`?:` の中にある別の条件式を報告します。",
+    "rationale": "どの `:` がどの `?` のものかを、毎回読み解かなければなりません。早めに return する `if` や値の表なら、上から下へ読めます。"
+  },
+  "ruby:no-request-regex": {
+    "source": "e65e4dbedc104b6d",
+    "name": "クライアントに正規表現を書かせない",
+    "description": "リクエストから来るもので作られた正規表現を報告します。",
+    "rationale": "わずかな文字の式でもプロセスを何時間も占有でき、数件のリクエストでサーバーが止まります（CWE-1333）。`Regexp.escape` を使うか、正規表現を使わずに文字列を検索してください。"
+  },
+  "ruby:no-external-entities": {
+    "source": "7bbf9853bfb6d6d1",
+    "name": "XML は外部エンティティなしで読み込む",
+    "description": "Nokogiri の `noent` と `dtdload` オプション、および LibXML の `default_substitute_entities = true` を報告します。",
+    "rationale": "このオプションは文書のエンティティを置き換えます。エンティティはサーバーのファイルや内部のアドレスを指せるため、XML を書く人がそれを読み取れます（CWE-611）。"
+  },
+  "ruby:unverified-jwt": {
+    "source": "808b4d9441b81259",
+    "name": "JWT の署名と有効期限を確認する",
+    "description": "`false`、アルゴリズム `none`、キーなし、または `verify_expiration: false` で使われる `JWT.decode` を報告します。",
+    "rationale": "トークンは誰でも書けます。自分が発行し、変更されていないことを示すのは署名だけで、有効期限は盗まれたトークンの被害を抑えます（CWE-347）。"
+  },
+  "ruby:insecure-cookie": {
+    "source": "0e2c008affe156eb",
+    "name": "セッション Cookie には HttpOnly と Secure を付ける",
+    "description": "`httponly` または `secure` が `false` の Cookie と、セッションやトークンを示す名前でこれらのオプションがない Cookie を報告します。",
+    "rationale": "`HttpOnly` がないと、ページのどのスクリプトも Cookie を読めます（CWE-1004）。`Secure` がないと、ブラウザーは平文でも送信します（CWE-614）。Cookie を持つ人がセッションを持ちます。"
+  },
+  "ruby:exposed-error": {
+    "source": "39fff8d8dc4c4e9a",
+    "name": "エラーの詳細をクライアントに送らない",
+    "description": "スタックや例外オブジェクト全体を渡す `render` と、本番環境での `consider_all_requests_local = true` を報告します。",
+    "rationale": "スタックには、攻撃の準備に役立つパス、バージョン、クエリが含まれます（CWE-209）。詳細はログに書き、一般的なメッセージを送ってください。"
+  },
+  "ruby:predictable-secret": {
+    "source": "c6ce2df801355e3b",
+    "name": "トークンやコードは安全な乱数生成器で作る",
+    "description": "トークン、パスワード、確認コード、ソルトを示す名前の変数、キー、メソッドに使われる `rand`、`Random`、`sample`、`shuffle` を報告します。",
+    "rationale": "これらのメソッドは速さのためのもので、秘密のためのものではありません。いくつかの値から次の値を計算できます（CWE-338）。`SecureRandom` を使ってください。"
+  },
+  "ruby:timing-unsafe-comparison": {
+    "source": "7f0c1c09ae14b72f",
+    "name": "秘密は一定時間で比較する",
+    "description": "一方の名前が署名、キー、トークンを示す 2 つの値の `==` と `!=` を報告します。",
+    "rationale": "比較は最初に異なる文字で止まるため、かかった時間から正しい文字数が分かり、秘密を 1 文字ずつ推測できます（CWE-208）。`OpenSSL.secure_compare` または `ActiveSupport::SecurityUtils.secure_compare` を使ってください。"
+  },
+  "ruby:log-injection": {
+    "source": "1ea23732400398e3",
+    "name": "リクエストの文字列はログに書く前に無害化する",
+    "description": "リクエストの一部から作られ、ログに書かれる文字列を報告します。",
+    "rationale": "改行を含む値は本物に見える行を追加し、攻撃を隠したり、ログを読む人を惑わせたりできます（CWE-117）。改行を `\\n` と表示する `inspect` で値を書いてください。"
+  },
+  "ruby:no-old-tls": {
+    "source": "1745b91173c19520",
+    "name": "古いバージョンの TLS を使わない",
+    "description": "SSL、TLS 1.0、TLS 1.1 を受け入れる `ssl_version`、`min_version`、`max_version` を報告します。",
+    "rationale": "RFC 8996 は、弱いアルゴリズムに頼る TLS 1.0 と 1.1 を禁止しています。ネットワーク上にいる人がデータを読んだり変えたりできます（CWE-327）。TLS 1.2 または 1.3 を使ってください。"
+  },
+  "ruby:short-rsa-key": {
+    "source": "43515c23b93431be",
+    "name": "RSA キーは 2048 ビット以上にする",
+    "description": "2048 ビット未満で生成される RSA キーを報告します。",
+    "rationale": "計算で求められるため、NIST SP 800-131A はこれより短いキーをもう認めていません（CWE-326）。"
+  },
+  "ruby:no-clear-text": {
+    "source": "694011b3e9047c31",
+    "name": "データを HTTP の平文で送らない",
+    "description": "`http://` で始まり、ローカルではないアドレスの呼び出しと `URI` オブジェクトを報告します。",
+    "rationale": "経路上の誰もが、パスワードを含む送受信の内容を読んだり変えたりできます（CWE-319）。`https://` を使ってください。",
+    "exceptions": "マシン自身、プライベートネットワーク、例示用に予約されたアドレスは無視します。"
+  },
+  "ruby:slow-regex": {
+    "source": "27a55811619855c5",
+    "name": "正規表現に指数時間をかけさせない",
+    "description": "`(a+)+$` のように、繰り返しの中に繰り返しがあり、同じ文字列を何通りにも分けられる正規表現を報告します。",
+    "rationale": "一致しないときはすべての分け方が試され、1 文字増えるごとに時間が倍になります。数十文字でプロセスが止まります（CWE-1333）。Ruby 3.2 以降はほとんどの式でこれを避けますが、参照や先読み・後読みを含む式では避けられません。分け方が 1 通りになるように式を書いてください。"
+  },
+  "ruby:world-writable": {
+    "source": "22b3f780579c8136",
+    "name": "ファイルを誰でも書き込めるようにしない",
+    "description": "マシンのすべてのユーザーに書き込みを許す、`0777` や `0666` のような権限を報告します。",
+    "rationale": "マシンのどのアカウントやプログラムもファイルを変更でき、後でそれを読む、または実行するものにも影響します（CWE-732）。権限は所有者だけに与えてください: `0600`、`0700`。"
+  },
+  "ruby:unlimited-retry": {
+    "source": "2f4d28e8db52b057",
+    "name": "retry には上限を設ける",
+    "description": "やり直しをやめる条件のない `rescue` にある `retry` を報告します。",
+    "rationale": "エラーが消えないとコードは永久に動き続け、すでに不調なサービスを呼び続けます（CWE-835）。試行回数を数え、最後の試行の後でエラーを発生させてください。"
+  },
+  "ruby:ignored-result": {
+    "source": "110d0722d972bcd1",
+    "name": "何も変えないメソッドの結果は使う",
+    "description": "結果が使われない `text.strip` や `list.uniq` のような呼び出しを報告します。これらのメソッドは新しい値を返し、オブジェクトはそのまま残します。",
+    "rationale": "結果を使わなければ呼び出しに効果はなく、コードは古い値のまま進みます（CWE-252）。結果を使うか、オブジェクトを変更する `!` 付きのメソッドを使ってください。"
+  },
+  "ruby:unread-collection": {
+    "source": "8e2b44443fee10be",
+    "name": "要素を入れたコレクションは読み取る",
+    "description": "メソッド内で作られ、要素が入るのに一度も読まれない配列、ハッシュ、セットを報告します。",
+    "rationale": "誰も読まないコレクションに要素を入れるのは、効果のない処理です。使うはずのコードがないか、間違えて別のコレクションを使っていることがよくあります（CWE-563）。"
+  },
+  "ruby:focused-test": {
+    "source": "c1d39508d9cc0077",
+    "name": "テストでほかのテストを除外しない",
+    "description": "`fit`、`fdescribe`、タグ `:focus`、Minitest の `focus` を報告します。",
+    "rationale": "そのテストだけが実行されます。ほかのテストは何の知らせもなく外れ、コードが壊れても結果は緑のままです。"
+  },
+  "ruby:skipped-test": {
+    "source": "d6c57d9a8c1ad27a",
+    "name": "テストを無効のままにしない",
+    "description": "`xit`、`xdescribe`、タグ `:skip` と `:pending`、および `skip` で始まるテストを報告します。",
+    "rationale": "無効にしたテストは何も守らず、すぐに忘れられます。直すか、テスト対象と一緒に削除してください。",
+    "exceptions": "一定の条件でだけテストを外す `skip if …` は無視します。"
+  },
+  "ruby:test-without-check": {
+    "source": "f69e84a80cf4bde0",
+    "name": "テストでは何かを確認する",
+    "description": "`expect`、`assert`、`refute`、またはそれらを呼ぶファイル内のメソッドを一度も呼ばないテストを報告します。",
+    "rationale": "そのようなテストは、コードが何をしても成功します。確認しないまま、緑の結果とカバレッジだけを出します。",
+    "exceptions": "コードが失敗しないことを名前が示すテスト（「does not raise」）は無視します。"
+  },
+  "ruby:unfinished-check": {
+    "source": "5d101db00452ae0f",
+    "name": "アサーションは最後まで書く",
+    "description": "後に何も続かない `expect(value)` と、マッチャーのない `expect(value).to` を報告します。",
+    "rationale": "何も比較しないため、値が間違っていてもテストは成功します。"
+  },
+  "ruby:boolean-branches": {
+    "source": "3879d3c7146eca00",
+    "name": "条件はそのまま使う",
+    "description": "条件を `true` と `false` に置き換えるだけの `if` や `?:` を報告します。",
+    "rationale": "条件はすでに真か偽です。条件またはその否定を返せば、1 行で同じことを書けます。"
+  },
+  "ruby:repeated-text": {
+    "source": "4e4743ed961510b6",
+    "name": "何度も使う文字列には名前を付ける",
+    "description": "ファイル内に `max` 回（既定値 3）を超えて書かれた、`length` 文字（既定値 10）以上の文字列を報告します。",
+    "rationale": "文字列が変わるとすべてのコピーを探す必要があり、忘れたものは何の知らせもなく失敗します。定数なら書くのは 1 回だけです。",
+    "exceptions": "`require` に渡すファイルの名前は無視します。",
+    "params": {
+      "max": "許容するコピー数の上限。",
+      "length": "数える文字列の最短の長さ。"
+    }
+  },
+  "ruby:magic-number": {
+    "source": "0ccdde1332d7cc8d",
+    "name": "数値には意味が分かる名前を付ける",
+    "description": "コードに書かれた、-1、0、1、2 以外の数値を報告します。",
+    "rationale": "`86400` を読む人は意味を推測しなければならず、変える人は同じ意味のほかの場所を探さなければなりません。定数なら、その両方が分かります。",
+    "exceptions": "定数とオプションの値、引数の既定値、インデックス、単位の付いた数値（`5.minutes`）は無視します。"
+  },
+  "ruby:global-variable": {
+    "source": "a60470d705f84890",
+    "name": "値をグローバル変数に保持しない",
+    "description": "グローバル変数（`$name`）への代入を報告します。",
+    "rationale": "どのファイルからも変えられるため、中身を誰も断言できません。同時に動く 2 つのリクエストやテストは、互いの値を変えてしまいます。定数、引数、オブジェクトなら、値の持ち主が分かります。",
+    "exceptions": "`$stdout` や `$PROGRAM_NAME` など Ruby 自身の変数は無視します。"
+  },
+  "ruby:class-variable": {
+    "source": "d3ce53f70e92b718",
+    "name": "クラスではクラス変数を使わない",
+    "description": "クラス変数（`@@name`）への代入を報告します。",
+    "rationale": "クラスは、継承するすべてのクラスとそれを共有します。1 つが設定すると、全部で変わります。クラスのインスタンス変数（`class << self` の `@name`）は、1 つのクラスだけのものです。"
+  },
+  "ruby:method-missing-alone": {
+    "source": "4d47b11fa687a5ef",
+    "name": "method_missing には respond_to_missing? を添える",
+    "description": "`respond_to_missing?` を定義しないクラスやモジュールの `method_missing` を報告します。",
+    "rationale": "オブジェクトはメソッドに応答するのに、`respond_to?` では応答しないと答えます。`method` や多くのライブラリのように先に尋ねるコードは、そのメソッドを呼びません。"
+  },
+  "ruby:rails-missing-authorization": {
+    "source": "28dcf3c855d7dfc6",
+    "name": "データを変更できる人をレビューする",
+    "description": "コントローラー自身にも継承元にもサインインしたユーザーに触れるものがない、`create`、`update`、`destroy` を持つコントローラーを報告します。",
+    "rationale": "認可のないアクションは、アドレスを知る誰もが呼び出せます（CWE-862）。ユーザーを求める `before_action` を追加してください。",
+    "exceptions": "gem のコントローラーを継承するもの、サインインに使うもの、ルートでユーザーを求めるプロジェクト（`authenticate :user do`）は無視します。"
+  },
+  "ruby:rails-unrestricted-upload": {
+    "source": "d9e74cb41dd3a62a",
+    "name": "アップロードされたファイルは既知の種類に限り、公開フォルダーの外に置く",
+    "description": "`public` に保存されるアップロードファイルと、`extension_allowlist` も `content_type_allowlist` もない CarrierWave のアップローダーを報告します。",
+    "rationale": "誰でも開けるファイルはスクリプトを含むページかもしれず、サイトはそれを自分のものとして配信します（CWE-434）。必要な種類だけを受け付け、ファイルは `public` の外に保存してください。"
   }
 }

@@ -41,7 +41,7 @@ export class PluginLoader {
     const descriptor = value as Partial<ProcessPluginDescriptor> | undefined;
 
     if (descriptor && typeof descriptor.command === "string" && !("analyzeFile" in descriptor)) {
-      const reference = {
+      const program = {
         command: descriptor.command,
         ...(descriptor.args && { args: descriptor.args }),
         ...(descriptor.env && { env: descriptor.env }),
@@ -49,7 +49,7 @@ export class PluginLoader {
         options: pluginOptions,
       };
 
-      return PluginLoader.started(new ProcessPlugin(reference, options.baseDir, options.log));
+      return PluginLoader.started(new ProcessPlugin(program, options.baseDir, options.log));
     }
 
     const plugin = value as QualisPlugin | undefined;

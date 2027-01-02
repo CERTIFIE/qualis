@@ -1,4 +1,5 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { InOrder } from "@docs/components/InOrder.tsx";
 import { useI18n } from "#i18n";
 import type { RichProps } from "./types/rich-props";
 
@@ -14,7 +15,5 @@ export function Rich({ message, params, tags }: RichProps): ReactNode {
   const { parts } = useI18n();
   const draw = { ...COMMON, ...tags };
 
-  return parts(message, params).map(({ tag, text }, i) => (
-    <Fragment key={i}>{tag === null ? text : draw[tag]?.(text)}</Fragment>
-  ));
+  return <InOrder of={parts(message, params)}>{({ tag, text }) => (tag === null ? text : draw[tag]?.(text))}</InOrder>;
 }

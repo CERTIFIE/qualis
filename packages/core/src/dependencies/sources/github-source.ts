@@ -39,7 +39,7 @@ export class GithubSource {
     const source = new GithubSource(options);
 
     return CachedQuery.run(options.cache, "github", packages, options.offline, async (missing, result) => {
-      for (const ecosystem of ["npm", "NuGet"] as Ecosystem[]) {
+      for (const ecosystem of ["npm", "NuGet", "RubyGems"] as Ecosystem[]) {
         for (const chunk of GithubSource.chunks(missing.filter((p) => p.ecosystem === ecosystem))) {
           const advisories = await source.advisories(ecosystem, chunk, result);
 

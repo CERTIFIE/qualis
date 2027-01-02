@@ -1,7 +1,7 @@
 ---
 title: Конфигурация
 description: Файл qualis.config.json: файлы, плагины, правила, отчёты, новый код, порог качества и вывод.
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis читает `qualis.config.json` (или `.qualis.json`) из корня проекта. Все поля необязательны; `qualis init` создаёт начальный файл. Файл проверяется по [config.schema.json](schemas/config.schema.json), и неверный файл останавливает анализ с кодом 2.
 
@@ -87,6 +87,17 @@ Qualis читает `qualis.config.json` (или `.qualis.json`) из корня
 ```
 
 О неизвестных идентификаторах правил и параметрах предупреждает диагностика отчёта. Правила импортированных отчётов (`external:<tool>:<rule>`, см. [Внешние замечания](external-issues.html)) принимают те же настройки, кроме `params`. [Каталог правил](rules/index.html) перечисляет все правила с их параметрами.
+
+Некоторые правила по умолчанию отключены, потому что их польза зависит от проекта: тексты, написанные много раз (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), числа без имени (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) и вывод в консоль (`eslint:no-console`, `csharp:console-output`). Включите их с помощью `"on"` или параметров:
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 Некоторые правила из пакетов **заменяют** равнозначное правило Qualis: например, `roslyn:ca5351` заменяет `csharp:no-weak-hash`, а `eslint:no-eval` заменяет `typescript:no-eval`. Заменённое правило не выполняется, пока включено заменяющее и его пакет удалось запустить (пакет Roslyn без .NET оставляет правила C# на месте). Если записать заменённое правило в `rules`, останутся оба. Диагностика отчёта перечисляет каждую замену.
 

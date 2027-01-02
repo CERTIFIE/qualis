@@ -62,8 +62,8 @@ export function RuleHero({ rule, issueCount, rulesHref, issuesHref }: RuleHeroPr
               {rule.languages.map((l) => (
                 <Chip key={l}>{l}</Chip>
               ))}
-              {rule.tags.map((t) => (
-                <Chip key={t}>#{t}</Chip>
+              {rule.tags.map((tag) => (
+                <Chip key={tag}>#{tag}</Chip>
               ))}
             </div>
           </div>

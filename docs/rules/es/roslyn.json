@@ -132,6 +132,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Diseño); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1032": {
+    "source": "6993bdb3b4c52a06",
+    "name": "Implementar constructores de excepción estándar",
+    "description": "No proporcionar el conjunto completo de constructores puede dificultar el control correcto de las excepciones. Ejecuta la regla CA1032 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Diseño); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1033": {
     "source": "a17a5a6ca1ac7da4",
     "name": "Los tipos secundarios deben poder llamar a los métodos de interfaz",
@@ -321,6 +328,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Diseño); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1200": {
+    "source": "76f023f7ebe0da60",
+    "name": "Evitar el uso de etiquetas cref con un prefijo",
+    "description": "Se debe evitar el uso de etiquetas cref con prefijos, dado que impide al compilador verificar las referencias y al IDE actualizar las referencias durante las refactorizaciones. Se permite suprimir este error en un solo sitio de documentación si cref debe usar un prefijo porque el compilador no puede encontrar el tipo mencionado. Por ejemplo, si el atributo cref menciona un atributo especial en el marco completo pero el usuario se encuentra en un archivo que compila en relación con el marco portable, o si se desea hacer referencia a un tipo en el nivel superior de Roslyn, se debe suprimir el error. No se debe suprimir el error solo por tomar un camino más corto y evitar el uso de la sintaxis completa. Ejecuta la regla CA1200 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Documentación); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1303": {
     "source": "b57b46e3f313545a",
     "name": "No pasar cadenas literal como parámetros localizados",
@@ -356,10 +370,24 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Globalización); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1309": {
+    "source": "82b99df43b760a2a",
+    "name": "Usar una comparación de cadena ordinal",
+    "description": "Una operación no lingüística de comparación de cadenas no establece el parámetro StringComparison en Ordinal ni en OrdinalIgnoreCase. Si se establece explícitamente el parámetro en StringComparison.Ordinal o StringComparison.OrdinalIgnoreCase, el código será más rápido y ganará en precisión y confiabilidad. Ejecuta la regla CA1309 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Globalización); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1310": {
     "source": "503db39de750c8e4",
     "name": "Especificar StringComparison para mayor corrección",
     "description": "Una operación de comparación de cadenas usa una sobrecarga de método que no establece un parámetro StringComparison, por lo que su comportamiento puede variar en función de la configuración regional del usuario actual. Se recomienda encarecidamente usar la sobrecarga con el parámetro StringComparison para mayor corrección y claridad de la intención. Si el resultado se va a mostrar al usuario, como los casos en que se ordena una lista de elementos para mostrarlos en un cuadro de lista, especifique \"StringComparison.CurrentCulture\" o \"StringComparison.CurrentCultureIgnoreCase\" como parámetro \"StringComparison\". Si está comparando identificadores que no distinguen mayúsculas de minúsculas, como rutas de acceso de archivos, variables de entorno o claves y valores del Registro, especifique \"StringComparison.OrdinalIgnoreCase\". De lo contrario, si compara identificadores que distinguen mayúsculas de minúsculas, especifique \"StringComparison.Ordinal\". Ejecuta la regla CA1310 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Globalización); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1311": {
+    "source": "82afcdbddfa4f276",
+    "name": "Especificar una referencia cultural o usar una versión invariable",
+    "description": "Especifique la referencia cultural para ayudar a evitar la dependencia implícita accidental en la referencia cultural actual. El uso de una versión invariable produce resultados coherentes independientemente de la referencia cultural de la aplicación. Ejecuta la regla CA1311 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Globalización); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -371,24 +399,24 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1416": {
-    "source": "a7c38421747e8778",
+    "source": "3acbc147614b5ad2",
     "name": "Validar la compatibilidad de la plataforma",
     "description": "El uso de una API dependiente de la plataforma en un componente hace que el código deje de funcionar en todas las plataformas. Ejecuta la regla CA1416 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1417": {
-    "source": "6250dc9d5ece0bc0",
+    "source": "2e8a9d8681449a31",
     "name": "No usar \"OutAttribute\" en los parámetros de cadena de P/Invokes",
     "description": "Los parámetros de cadena pasados por valor con \"OutAttribute\" pueden desestabilizar el tiempo de ejecución si la cadena es una cadena interna. Ejecuta la regla CA1417 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1418": {
-    "source": "f471012083460863",
+    "source": "27b6112fe2002ee5",
     "name": "Usar cadena de plataforma válida",
     "description": "El analizador de compatibilidad de plataforma requiere un nombre de plataforma y una versión válidos. Ejecuta la regla CA1418 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1419": {
@@ -399,10 +427,10 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1420": {
-    "source": "1af1cb21f917c1f7",
+    "source": "092108d033cf454a",
     "name": "La propiedad, el tipo o el atributo requiere marshalling en tiempo de ejecución",
     "description": "El uso de características que requieren marshalling en tiempo de ejecución cuando el marshalling en tiempo de ejecución está deshabilitada producirá excepciones en tiempo de ejecución. Ejecuta la regla CA1420 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1421": {
@@ -413,10 +441,10 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1422": {
-    "source": "ba460414eeada8a7",
+    "source": "9d3aa3c14c3cb9e4",
     "name": "Validar la compatibilidad de la plataforma",
     "description": "El uso de una API dependiente de la plataforma en un componente hace que el código deje de funcionar en todas las plataformas. Ejecuta la regla CA1422 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Interoperabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1501": {
@@ -444,6 +472,20 @@
     "source": "148390e132a6e9ef",
     "name": "Evite el acoplamiento excesivo de clases",
     "description": "Esta regla mide el acoplamiento de clase contando el número de referencias de tipo únicas que contiene un símbolo. Los símbolos que tienen un alto grado de acoplamiento de la clase pueden ser difíciles de mantener. Es una buena práctica tener tipos y métodos que exhiben un acoplamiento bajo y una alta cohesión. Para corregir esta infracción, intente rediseñar el código para reducir el número de tipos a los que está acoplado. Ejecuta la regla CA1506 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1507": {
+    "source": "d4e8c765d7bc82b8",
+    "name": "Use nameof para expresar nombres de símbolos",
+    "description": "El uso de nameof ayuda a mantener el código válido durante la refactorización. Ejecuta la regla CA1507 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1508": {
+    "source": "13a497ece406ab0d",
+    "name": "Evitar código condicional no alcanzado",
+    "description": "Evitar código condicional no alcanzado. Ejecuta la regla CA1508 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -487,6 +529,20 @@
     "name": "Evitar argumento de longitud redundante",
     "description": "Un cálculo de longitud explícito puede ser propenso a errores y se puede evitar al segmentar hasta el final del búfer. Ejecuta la regla CA1514 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1515": {
+    "source": "a77eb87842d4db43",
+    "name": "Considere la posibilidad de hacer que los tipos públicos sean internos",
+    "description": "A diferencia de una biblioteca de clases, normalmente no se hace referencia públicamente a la API de una aplicación, por lo que los tipos se pueden marcar como internos. Ejecuta la regla CA1515 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1516": {
+    "source": "c9815cbf128a7a75",
+    "name": "Uso de intrínsecos multiplataforma",
+    "description": "Esta regla detecta el uso de intrínsecos específicos de la plataforma que se pueden reemplazar por un intrínseco multiplataforma equivalente en su lugar. Ejecuta la regla CA1516 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Mantenibilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1517": {
@@ -594,6 +650,20 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Nomenclatura); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1802": {
+    "source": "e72375c7e2017e57",
+    "name": "Usar literales cuando resulte apropiado",
+    "description": "Se declara un campo static y readonly (Shared y ReadOnly en Visual Basic) y se inicializa con un valor que se puede calcular durante la compilación. Dado que el valor asignado al campo de destino se calcula en tiempo de compilación, cambie la declaración a un campo const (Const en Visual Basic) para que el valor se calcule en tiempo de compilación en lugar de en tiempo de ejecución. Ejecuta la regla CA1802 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1805": {
+    "source": "f6ccecfd99ddfabc",
+    "name": "No inicializar innecesariamente",
+    "description": "El entorno de ejecución .NET inicializa todos los campos de tipos de referencia en sus valores predeterminados antes de ejecutar el constructor. En la mayoría de los casos, la inicialización explícita de un campo en su valor predeterminado en un constructor es redundante, lo cual agrega costos de mantenimiento y puede degradar el rendimiento (por ejemplo, con un tamaño de ensamblado incrementado), por lo que la inicialización explícita puede eliminarse. En algunos casos, como el de los campos estáticos de solo lectura que mantienen su valor predeterminado de forma permanente, considere la posibilidad de cambiarlos para que sean constantes o propiedades. Ejecuta la regla CA1805 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1806": {
     "source": "f0cf9db6c0b66665",
     "name": "No omitir resultados del método",
@@ -605,6 +675,13 @@
     "source": "45d0b0638f01fe71",
     "name": "Inicializar campos estáticos de tipo de referencia insertados",
     "description": "Un tipo de referencia declara un constructor estático explícito. Para corregir una infracción de esta regla, inicialice todos los datos estáticos cuando se declara y quite el constructor estático. Ejecuta la regla CA1810 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1812": {
+    "source": "4943c8e09a7d7c90",
+    "name": "Evitar las clases internas sin instancia",
+    "description": "El código no crea ninguna instancia de un tipo de nivel de ensamblado en el ensamblado. Ejecuta la regla CA1812 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -671,6 +748,20 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1824": {
+    "source": "f81f88d5c7e16c2a",
+    "name": "Marcar ensamblados con NeutralResourcesLanguageAttribute",
+    "description": "El atributo NeutralResourcesLanguage informa a ResourceManager del lenguaje que se utilizó para mostrar los recursos de una cultura neutral para un ensamblado. Esto mejora el rendimiento de la búsqueda para el primer recurso que cargue y puede reducir el espacio de trabajo. Ejecuta la regla CA1824 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1825": {
+    "source": "f2f37386547f858f",
+    "name": "Evite las asignaciones de matriz de longitud cero",
+    "description": "Evite las asignaciones de matriz de longitud cero. Ejecuta la regla CA1825 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1826": {
     "source": "5e5742d5861c9f6f",
     "name": "No usar métodos Enumerable en las colecciones indexables",
@@ -707,10 +798,10 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1831": {
-    "source": "fd2c467b769207a3",
+    "source": "c4c31306891697ef",
     "name": "Usar AsSpan o AsMemory en lugar de indizadores basados en intervalos cuando proceda",
     "description": "El indizador basado en intervalos en los valores de cadena genera una copia de la parte solicitada de la cadena. Esta copia suele ser innecesaria cuando se usa implícitamente como valor ReadOnlySpan o ReadOnlyMemory. Use el método AsSpan para evitar la copia innecesaria. Ejecuta la regla CA1831 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1832": {
@@ -776,6 +867,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1841": {
+    "source": "1254a12bd3238d09",
+    "name": "Preferir métodos Dictionary.Contains",
+    "description": "'ContainsKey' suele ser O(1), mientras que 'Keys.Contains' puede ser O(n) en algunos casos. Además, muchas implementaciones de diccionario inicializan la colección Keys de forma diferida para reducir las asignaciones. Ejecuta la regla CA1841 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1842": {
     "source": "a66428347ba26945",
     "name": "No usar \"WhenAll\" con una sola tarea",
@@ -794,6 +892,13 @@
     "source": "267f9f4accfa5bbf",
     "name": "Proporcionar invalidaciones basadas en memoria de métodos asincrónicos al crear subclases de 'Stream'",
     "description": "Para mejorar el rendimiento, invalide los métodos asincrónicos basados en memoria al crear subclases \"Stream\". A continuación, implemente los métodos basados en matrices en términos de los métodos basados en memoria. Ejecuta la regla CA1844 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1845": {
+    "source": "bac955386eacfae3",
+    "name": "Usar \"string.Concat\" basado en span",
+    "description": "Es más eficaz usar \"AsSpan\" y \"string.Concat, en lugar de 'Substring' y un operador de concatenación. Ejecuta la regla CA1845 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -832,6 +937,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1851": {
+    "source": "8c68caeb1a304a86",
+    "name": "Posibles enumeraciones múltiples de la colección “IEnumerable”",
+    "description": "Posibles enumeraciones múltiples de la colección “IEnumerable”. Ejecuta la regla CA1851 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1852": {
     "source": "2375a8c294661137",
     "name": "Sellar tipos internos",
@@ -851,6 +963,27 @@
     "name": "Preferir el método \"IDictionary.TryGetValue(TKey, out TValue)\"",
     "description": "Preferir una llamada \"TryGetValue\" a un acceso al indexador del diccionario protegido por una comprobación \"ContainsKey\". Tanto \"ContainsKey\" como el indexador buscarían de forma exhaustiva, por lo que el uso de \"TryGetValue\" elimina la búsqueda adicional. Ejecuta la regla CA1854 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1855": {
+    "source": "53ef32d47ec034d7",
+    "name": "Preferir \"Clear\" en lugar de \"Fill\"",
+    "description": "Es más eficaz usar \"Clear\", en lugar de 'Fill' con el valor predeterminado. Ejecuta la regla CA1855 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1856": {
+    "source": "d243f6cb1623fae6",
+    "name": "Uso incorrecto del atributo ConstantExpected",
+    "description": "El atributo ConstantExpected no se aplica correctamente en el parámetro. Ejecuta la regla CA1856 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1857": {
+    "source": "3787f098254cae97",
+    "name": "Se espera una constante para el parámetro",
+    "description": "El parámetro espera una constante para un rendimiento óptimo. Ejecuta la regla CA1857 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca1858": {
@@ -902,6 +1035,27 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca1865": {
+    "source": "a26d375e7dea06d7",
+    "name": "Usar sobrecarga de caracteres",
+    "description": "La sobrecarga de caracteres es una sobrecarga con mejor rendimiento que una cadena con un solo carácter. Ejecuta la regla CA1865 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1866": {
+    "source": "31a2937b2f9ce002",
+    "name": "Usar sobrecarga de caracteres",
+    "description": "La sobrecarga de caracteres es una sobrecarga con mejor rendimiento que una cadena con un solo carácter. Ejecuta la regla CA1866 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1867": {
+    "source": "ef814ded90e81426",
+    "name": "Usar sobrecarga de caracteres",
+    "description": "La sobrecarga de caracteres es una sobrecarga con mejor rendimiento que una cadena con un solo carácter. Ejecuta la regla CA1867 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca1868": {
     "source": "19d96253da5d2679",
     "name": "Llamada innecesaria a \"Contains(item)\"",
@@ -913,6 +1067,13 @@
     "source": "2aff5ec5ea7d971f",
     "name": "Almacenamiento en caché y reutilización de instancias de \"JsonSerializerOptions\"",
     "description": "Evite crear una nueva instancia de \"JsonSerializerOptions\" para cada operación de serialización. En su lugar, almacene en caché y reutilice instancias. Las instancias \"JsonSerializerOptions\" de uso único pueden degradar considerablemente el rendimiento de la aplicación. Ejecuta la regla CA1869 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca1870": {
+    "source": "d7f7f81948c206db",
+    "name": "Usar una instancia de \"SearchValues\" almacenada en caché",
+    "description": "El uso de una instancia de \"SearchValues\" en caché es más eficaz que pasar valores a \"IndexOfAny\"/\"ContainsAny\" directamente. Ejecuta la regla CA1870 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Rendimiento); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -1015,31 +1176,45 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2013": {
-    "source": "f808ec8ff6b3728e",
+    "source": "f209f955cf9895e0",
     "name": "No use ReferenceEquals con tipos de valor",
     "description": "A los argumentos con tipo de valor se les aplica la conversión boxing de forma única para cada llamada a este método, por lo que el resultado puede ser inesperado. Ejecuta la regla CA2013 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2014": {
+    "source": "24517b8dcbbf0a1a",
+    "name": "No utilizar stackalloc en los bucles",
+    "description": "El espacio de pila asignado por una instancia de stackalloc solo se libera al final de la invocación del método actual. Si se usa en un bucle, puede producirse un crecimiento ilimitado de la pila y alcanzar condiciones de desbordamiento de esta. Ejecuta la regla CA2014 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2015": {
-    "source": "410a1178a0c24123",
+    "source": "89176fd055b43a68",
     "name": "No definir finalizadores para los tipos derivados de MemoryManager<T>",
     "description": "Agregar un finalizador a un tipo derivado de MemoryManager<T> puede permitir que se libere memoria mientras aún la esté usando un elemento Span<T>. Ejecuta la regla CA2015 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2016": {
+    "source": "ee284b620b29b097",
+    "name": "Reenviar el parámetro \"CancellationToken\" a los métodos",
+    "description": "Reenvíe el parámetro \"CancellationToken\" a los métodos para garantizar que las notificaciones de cancelación de operaciones se propagan correctamente, o bien pase \"CancellationToken.None\" explícitamente para indicar que no se propagará el token intencionalmente. Ejecuta la regla CA2016 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2017": {
-    "source": "d486f900401ee279",
+    "source": "427b8fe3950c7be9",
     "name": "El recuento de parámetros no coincide",
     "description": "El número de parámetros proporcionados en la plantilla de mensaje de registro no coincide con el número de marcadores de posición con nombre. Ejecuta la regla CA2017 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2018": {
-    "source": "b269dd94d464bd78",
+    "source": "249eae86bf1ee341",
     "name": "'Buffer.BlockCopy' espera que se copie el número de bytes para el argumento 'count'",
     "description": "'Buffer.BlockCopy' espera que se copie el número de bytes para el argumento 'count'. El uso de 'Array.Length' puede no coincidir con el número de bytes que se deben copiar. Ejecuta la regla CA2018 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2019": {
@@ -1049,32 +1224,39 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca2020": {
+    "source": "d2eeeabbffec73e9",
+    "name": "Evitar cambios de comportamiento",
+    "description": "Algunos operadores integrados agregados en .NET 7 se comportan de forma diferente al desbordarse que los operadores definidos por el usuario correspondientes en .NET 6 y versiones anteriores. Algunos operadores que anteriormente se iniciaban en un contexto desactivado ahora no se inician a menos que se ajusten dentro de un contexto activado. Además, algunos operadores que no se iniciaban anteriormente en un contexto activado ahora se inician a menos que se ajusten en un contexto no activado. Ejecuta la regla CA2020 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca2021": {
-    "source": "2e5817e3d9d85e65",
+    "source": "6e75bb9bed722774",
     "name": "No llamar a Enumerable.Cast<T> ni Enumerable.OfType<T> con tipos incompatibles",
     "description": "Enumerable.Cast<T> y Enumerable.OfType<T> requieren tipos compatibles para funcionar de forma esperada. La conversión genérica (\"unbox.any\" de IL) usada por la secuencia devuelta por Enumerable.Cast<T> iniciará InvalidCastException en tiempo de ejecución en los elementos de los tipos especificados. La comprobación de tipos genéricos (operador \"is\" de C# o \"isinst\" de IL) usada por Enumerable.OfType<T> nunca se completará correctamente con los elementos de tipos especificados, lo que provocará una secuencia vacía. La ampliación y las conversiones definidas por el usuario no se admiten con tipos genéricos. Ejecuta la regla CA2021 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2022": {
-    "source": "c74d1ffefbc7a6cc",
+    "source": "a63ea6d61a6ccdfa",
     "name": "Evite la lectura inexacta con \"Stream.Read\"",
     "description": "Una llamada a \"Stream.Read\" puede devolver menos bytes de los solicitados, lo que da lugar a código no confiable si no se comprueba el valor devuelto. Ejecuta la regla CA2022 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2023": {
-    "source": "c452a525da83e797",
+    "source": "417d252ed402f056",
     "name": "Llaves no válidas en la plantilla de mensaje",
     "description": "Las llaves presentes en la plantilla de mensaje no son válidas. Asegúrese de que las llaves de la plantilla de mensaje sean llaves de apertura o cierre válidas o que tengan caracteres de escape. Ejecuta la regla CA2023 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2024": {
-    "source": "ab708d71ffd1e7bd",
+    "source": "04ec84862ea67342",
     "name": "No use 'StreamReader.EndOfStream' en métodos asincrónicos",
     "description": "La propiedad 'StreamReader.EndOfStream' puede provocar un bloqueo sincrónico no deseado cuando no se almacena en búfer ningún dato. En su lugar, use \"StreamReader.ReadLineAsync\" directamente, que devuelve \"null\" al llegar al final de la secuencia. Ejecuta la regla CA2024 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Fiabilidad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2025": {
@@ -1134,10 +1316,10 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2200": {
-    "source": "5a0fe9df9ebd6b44",
+    "source": "2c9b67cb6999328b",
     "name": "Iniciar de nuevo para preservar los detalles de la pila",
     "description": "Iniciar de nuevo para preservar los detalles de la pila. Ejecuta la regla CA2200 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada. Cuando está habilitada sustituye a `csharp:preserve-stack-on-rethrow`.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada. Cuando está habilitada sustituye a `csharp:preserve-stack-on-rethrow`.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2201": {
@@ -1238,6 +1420,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca2234": {
+    "source": "8593d5300ce6d000",
+    "name": "Pasar objetos URI de sistema en lugar de cadenas",
+    "description": "Se realiza una llamada a un método que tiene un parámetro de cadena cuyo nombre contiene \"uri\", \"URI\", \"urn\", \"URN\", \"url\" o \"URL\". El tipo declarativo del método contiene una sobrecarga del método correspondiente que tiene un parámetro System.Uri. Ejecuta la regla CA2234 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca2235": {
     "source": "9a5d3d9bfeddb1fa",
     "name": "Marcar todos los campos no serializables",
@@ -1295,10 +1484,10 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2247": {
-    "source": "e6b9fe40ce70bbae",
+    "source": "186a213b2134d44b",
     "name": "El argumento pasado al constructor TaskCompletionSource debe ser una enumeración TaskCreationOptions en lugar de TaskContinuationOptions",
     "description": "TaskCompletionSource tiene constructores que toman elementos TaskCreationOption para controlar la tarea subyacente y constructores que toman el estado del objeto que se almacena en la tarea. Si se pasa accidentalmente un elemento TaskContinuationOption en lugar de un objeto TaskCreationOption, la llamada trata las opciones como estado. Ejecuta la regla CA2247 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2248": {
@@ -1329,6 +1518,13 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca2252": {
+    "source": "689bf73343dfe63d",
+    "name": "Esta API requiere la participación en las características en versión preliminar",
+    "description": "Un ensamblado tiene que participar en las características en versión preliminar antes de usarlos. Ejecuta la regla CA2252 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca2253": {
     "source": "cc73d931847164a5",
     "name": "Los marcadores de posición con nombre no deben ser valores numéricos",
@@ -1344,45 +1540,52 @@
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2255": {
-    "source": "f267968024765b4b",
+    "source": "5eb76a202eb9582f",
     "name": "El atributo 'ModuleInitializer' no debe usarse en bibliotecas",
     "description": "Los inicializadores de módulo están diseñados para que los use el código de aplicación para asegurarse de que los componentes de una aplicación se inicializan antes de que el código de la aplicación comience a ejecutarse. Si el código de biblioteca declara un método con \\\"ModuleInitializerAttribute\\\", puede interferir con la inicialización de la aplicación y también provocar limitaciones en las capacidades de recorte de esa aplicación. En lugar de usar métodos marcados con \\\"ModuleInitializerAttribute\\\", la biblioteca debe exponer métodos que se pueden usar para inicializar cualquier componente dentro de la biblioteca y permitir que la aplicación invoque el método durante la inicialización de la aplicación. Ejecuta la regla CA2255 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2256": {
-    "source": "5fcc4e89e7c77e6b",
+    "source": "9f8c87b10a621c6b",
     "name": "Todos los miembros declarados en interfaces primarias deben tener una implementación en una interfaz con atributos DynamicInterfaceCastableImplementation",
     "description": "Los tipos con atributos \"DynamicInterfaceCastableImplementationAttribute\" actúan como una implementación de interfaz para un tipo que implementa el tipo \"IDynamicInterfaceCastable\". Como resultado, debe proporcionar una implementación de todos los miembros definidos en las interfaces heredadas, ya que el tipo que implementa 'IDynamicInterfaceCastable' no los proporcionará de lo contrario. Ejecuta la regla CA2256 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2257": {
-    "source": "abbcaca3c0cd61a8",
+    "source": "23f93e4e1875effb",
     "name": "Los miembros definidos en una interfaz con 'DynamicInterfaceCastableImplementationAttribute' deben ser 'static'",
     "description": "Dado que un tipo que implementa 'IDynamicInterfaceCastable' no puede implementar una interfaz dinámica en metadatos, es probable que las llamadas a un miembro de interfaz de instancia que no sea una implementación explícita definida en este tipo generen errores en tiempo de ejecución. Marque los nuevos miembros de interfaz como \"estáticos\" para evitar errores en tiempo de ejecución. Ejecuta la regla CA2257 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2258": {
-    "source": "68d962c631eb439a",
+    "source": "63b0dbbaddc66a32",
     "name": "No se admite el suministro de una interfaz \"DynamicInterfaceCastableImplementation\" en Visual Basic",
     "description": "Proporcionar una interfaz con atributos \"DynamicInterfaceCastableImplementationAttribute\" funcional requiere la característica Miembros de interfaz predeterminada, que no se admite en Visual Basic. Ejecuta la regla CA2258 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2259": {
-    "source": "d39f8602fb7eed4c",
+    "source": "a67fd00932ae7375",
     "name": "“ThreadStatic” solo afecta a campos estáticos",
     "description": "“ThreadStatic” solo afecta a campos estáticos. Cuando se aplica a campos de instancia, no afecta al comportamiento. Ejecuta la regla CA2259 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2260": {
+    "source": "4687447672bb5ab9",
+    "name": "Use el parámetro de tipo correcto",
+    "description": "Las interfaces matemáticas genéricas requieren que se use el tipo derivado para el parámetro de tipo periódico. Ejecuta la regla CA2260 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2261": {
-    "source": "734bf0c38116f5b2",
+    "source": "6096fc2ca15bb56e",
     "name": "No utilice ConfigureAwaitOptions.SuppressThrowing con Task<TResult>",
     "description": "La opción ConfigureAwaitOptions.SuppressThrowing solo se admite con la Tarea no genérica, no con una Tarea<TResult>. Para usarlo con una Tarea<TResult>, primero transmítalo a la Tarea base. Ejecuta la regla CA2261 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2262": {
@@ -1392,17 +1595,38 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca2263": {
+    "source": "7594c0df4866f3cf",
+    "name": "Preferir sobrecarga genérica cuando se conoce el tipo",
+    "description": "El uso de una sobrecarga genérica es preferible a la sobrecarga \"System.Type\" cuando se conoce el tipo, lo que promueve código más limpio y más seguro para tipos con comprobaciones en tiempo de compilación mejoradas. Ejecuta la regla CA2263 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque la habilita el modo de análisis Recommended de Microsoft.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca2264": {
-    "source": "efa66755f4995505",
+    "source": "e43759fbdf8f5426",
     "name": "No pasar un valor que no acepta valores NULL a \"ArgumentNullException.ThrowIfNull\"",
     "description": "\"ArgumentNullException.ThrowIfNull\" se produce cuando el argumento pasado es \"null\". Se sabe que ciertas construcciones, como las estructuras que no aceptan valores NULL, las expresiones \"nameof()\" y \"new\", nunca son null, por lo que \"ArgumentNullException.ThrowIfNull\" nunca se iniciará. Ejecuta la regla CA2264 de Microsoft sin cambios.",
-    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
   "roslyn:ca2265": {
-    "source": "7ee61bf48ba525ac",
+    "source": "3a63e3b583bd4ad7",
     "name": "No comparar Span<T> con \"null\" o \"default\"",
     "description": "La comparación de un intervalo con \"null\" o \"default\" podría no hacer lo que se esperaba. \"default\" y el literal \"null\" se convierten implícitamente en \"Span<T>.Empty\". Quite la comparación redundante o haga el código más explícito mediante \"IsEmpty\". Ejecuta la regla CA2265 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2266": {
+    "source": "14d38206f2d27f23",
+    "name": "El punto de entrada del programa basado en archivos debe empezar por \"#!\"",
+    "description": "Cuando un programa basado en archivos consta de varios archivos, el archivo de entrada debe comenzar con una línea shebang (\"#!\") para distinguirlo claramente de los demás archivos incluidos. Ejecuta la regla CA2266 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. Está habilitada de forma predeterminada porque el SDK de .NET la notifica como advertencia de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2267": {
+    "source": "e5b13a30f464ba4c",
+    "name": "Citar espacios en blanco en valores de directiva de programa basados en archivos",
+    "description": "Antes de que se admitieran las comillas, los espacios en blanco del valor de la directiva \"#:\" de un programa basado en archivos se interpretaban literalmente. Ese formato sigue funcionando, pero está en desuso; incluya entre comillas dobles los valores que contengan espacios en blanco para que se analicen sin ambigüedades. Ejecuta la regla CA2267 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Uso); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
@@ -1525,10 +1749,52 @@
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },
+  "roslyn:ca2352": {
+    "source": "b403a7b4116751ad",
+    "name": "Un elemento DataSet o DataTable no seguro en un tipo serializable puede ser vulnerable a ataques de ejecución remota de código",
+    "description": "Un elemento DataSet o DataTable no seguro en un tipo serializable puede ser vulnerable a ataques de ejecución remota de código. Ejecuta la regla CA2352 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2353": {
+    "source": "11a9fa35c6443718",
+    "name": "Elemento DataSet o DataTable no seguro en un tipo serializable",
+    "description": "Elemento DataSet o DataTable no seguro en un tipo serializable. Ejecuta la regla CA2353 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2354": {
+    "source": "0d2c584371fc2298",
+    "name": "Un elemento DataSet o DataTable no seguro en un gráfico de objetos deserializados puede ser vulnerable a ataques de ejecución remota de código",
+    "description": "Un elemento DataSet o DataTable no seguro en un gráfico de objetos deserializados puede ser vulnerable a ataques de ejecución remota de código. Ejecuta la regla CA2354 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2355": {
+    "source": "38bfc9c40f5e3bff",
+    "name": "Se encontró un tipo DataSet o DataTable no seguro en el gráfico de objetos deserializable",
+    "description": "Se encontró un tipo DataSet o DataTable no seguro en el gráfico de objetos deserializable. Ejecuta la regla CA2355 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2356": {
+    "source": "ce54ca842a7141e5",
+    "name": "Tipo DataSet o DataTable no seguro en el gráfico de objetos deserializables web",
+    "description": "Tipo DataSet o DataTable no seguro en el gráfico de objetos deserializables web. Ejecuta la regla CA2356 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
   "roslyn:ca2361": {
     "source": "17efc2b6009d7fd9",
     "name": "Asegurarse de que la clase autogenerada que contiene DataSet.ReadXml() no se use con datos que no son de confianza",
     "description": "Asegurarse de que la clase autogenerada que contiene DataSet.ReadXml() no se use con datos que no son de confianza. Ejecuta la regla CA2361 de Microsoft sin cambios.",
+    "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
+    "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
+  },
+  "roslyn:ca2362": {
+    "source": "0f5c6aaf036f3e19",
+    "name": "Un elemento DataSet o DataTable no seguro en un tipo serializable autogenerado puede ser vulnerable a ataques de ejecución remota de código",
+    "description": "Un elemento DataSet o DataTable no seguro en un tipo serializable autogenerado puede ser vulnerable a ataques de ejecución remota de código. Ejecuta la regla CA2362 de Microsoft sin cambios.",
     "rationale": "Esta regla la define y mantiene Microsoft como parte de las reglas de análisis de código de .NET (categoría Seguridad); la página enlazada de Microsoft Learn explica el problema, cómo corregirlo y cuándo suprimirlo. Qualis ejecuta el analizador sin cambios, con la información semántica del proyecto compilado. No forma parte del modo de análisis Recommended de Microsoft, así que está deshabilitada de forma predeterminada.",
     "exceptions": "Requiere el SDK de .NET y un proyecto o una solución que MSBuild pueda cargar (restaurar). El analizador respeta las gravedades definidas en los archivos .editorconfig del proyecto."
   },

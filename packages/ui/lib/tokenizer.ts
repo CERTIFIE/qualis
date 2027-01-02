@@ -59,7 +59,30 @@ export class Tokenizer {
   static tokenize(lines: readonly string[], language?: string): Segment[][] {
     const tokenizer = new Tokenizer(language === "ruby" || language === "erb" ? Tokenizer.RUBY : Tokenizer.C_LIKE);
 
-    return lines.map((line) => (language === "erb" ? tokenizer.template(line) : tokenizer.line(line)));
+    return lines.map((line) => {
+      switch (language) {
+        case "erb":
+          return tokenizer.template(line);
+        case "razor":
+          return Tokenizer.razor(line);
+        default:
+          return tokenizer.line(line);
+      }
+    });
+  }
+
+  /** A line of a Razor page: only what starts with `@` is coloured. */
+  private static razor(line: string): Segment[] {
+    return line
+      .split(/(@\*.*?\*@|(?<![\w@])@\w[\w.]*)/)
+      .filter((text) => text !== "")
+      .map((text) => {
+        if (text.startsWith("@*")) {
+          return { text, kind: "c" };
+        }
+
+        return { text, kind: /^@\w/.test(text) ? "k" : null };
+      });
   }
 
   /** A line of an ERB template: the code between `<%` and `%>` is coloured, the text around it is not. */

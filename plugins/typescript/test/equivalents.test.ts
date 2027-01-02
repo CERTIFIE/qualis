@@ -9,6 +9,9 @@ const fromEslintPack = createRequire(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../eslint/package.json"),
 );
 
+/** The plugins of ESLint that this repository does not install. */
+const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest|import|import-x|n)\//;
+
 /** The rules a plugin prefix stands for, from the installed packages. */
 function installedRules(): Map<string, Set<string>> {
   const { builtinRules } = fromEslintPack("eslint/use-at-your-own-risk") as { builtinRules: Map<string, unknown> };
@@ -31,7 +34,7 @@ describe("equivalent rules of other linters", () => {
     const installed = installedRules();
     const missing = definitions.flatMap((d) =>
       (d.equivalents?.["eslint"] ?? [])
-        .filter((name) => !name.startsWith("react/"))
+        .filter((name) => !NOT_INSTALLED.test(name))
         .filter((name) => {
           const prefix = [...installed.keys()].find((p) => p !== "" && name.startsWith(p)) ?? "";
 
@@ -55,8 +58,54 @@ describe("equivalent rules of other linters", () => {
       "typescript:no-sql-injection",
       "typescript:dynamic-sql-review",
       "typescript:no-unsafe-html-sink",
+      "typescript:no-ssrf",
+      "typescript:no-path-traversal",
+      "typescript:no-request-code",
+      "typescript:no-nosql-injection",
+      "typescript:no-open-redirect",
+      "typescript:no-prototype-pollution",
+      "typescript:no-request-regex",
+      "typescript:no-unsafe-deserialization",
+      "typescript:no-reflected-xss",
+      "typescript:open-cors",
+      "typescript:insecure-cookie",
+      "typescript:exposed-error",
+      "typescript:unrestricted-upload",
+      "typescript:logged-secret",
+      "typescript:log-injection",
+      "typescript:unverified-jwt",
+      "typescript:predictable-secret",
+      "typescript:weak-password-hash",
+      "typescript:timing-unsafe-comparison",
+      "typescript:stored-token",
+      "typescript:no-old-tls",
+      "typescript:fixed-iv",
+      "typescript:short-rsa-key",
+      "typescript:no-clear-text",
+      "typescript:no-external-entities",
+      "typescript:slow-regex",
+      "typescript:unchecked-message",
+      "typescript:incomplete-escape",
+      "typescript:loose-domain-check",
+      "typescript:open-frame",
+      "typescript:open-electron-window",
+      "typescript:archive-path",
+      "typescript:world-writable",
+      "typescript:identical-operands",
+      "typescript:boundary-comparison",
+      "typescript:float-equality",
+      "typescript:duplicate-branches",
+      "typescript:wrong-loop-counter",
+      "typescript:ignored-result",
+      "typescript:unread-collection",
+      "typescript:overwritten-parameter",
+      "typescript:swapped-arguments",
+      "typescript:unstopped-timer",
       "typescript:cognitive-complexity",
       "typescript:commented-out-code",
+      "typescript:duplicate-function",
+      "typescript:mergeable-if",
+      "typescript:repeated-text",
     ]);
   });
 });

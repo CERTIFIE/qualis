@@ -1,7 +1,7 @@
 ---
 title: 配置
 description: qualis.config.json 文件：文件、插件、规则、报告、新代码、质量门禁和输出。
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。所有字段都是可选的；`qualis init` 会写出一个起始文件。该文件会按 [config.schema.json](schemas/config.schema.json) 验证，无效的文件会使分析以退出代码 2 停止。
 
@@ -87,6 +87,17 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 ```
 
 未知的规则 id 和参数会在报告的诊断信息中作为警告报告。导入报告的规则（`external:<tool>:<rule>`，请参阅[外部问题](external-issues.html)）接受相同的设置，`params` 除外。[规则目录](rules/index.html)列出每条规则及其参数。
+
+有些规则默认关闭，因为它们是否有用取决于项目：多次书写的文本（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、没有名称的数字（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）和控制台输出（`eslint:no-console`、`csharp:console-output`）。可以用 `"on"` 或参数启用它们：
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 规则包中的某些规则会**取代**等价的 Qualis 规则：例如 `roslyn:ca5351` 取代 `csharp:no-weak-hash`，`eslint:no-eval` 取代 `typescript:no-eval`。只要取代它的规则已启用且其规则包能够运行，被取代的规则就不会运行（没有 .NET 的 Roslyn 规则包会让 C# 规则保持原样）。在 `rules` 中写入被取代的规则会同时保留两者。报告的诊断信息会列出每一处取代。
 

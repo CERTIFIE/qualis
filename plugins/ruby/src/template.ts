@@ -1,10 +1,12 @@
-import type { LineIndex, FileMeasures } from "@qualis/plugin-api";
+import { Markup, type LineIndex, type FileMeasures } from "@qualis/plugin-api";
 import type { Comment } from "./tokens.js";
 
 /** An ERB template read as Ruby. */
 export interface Template {
   /** The Ruby code of the tags, each character at its own position; all the rest is blank. */
   ruby: string;
+  /** The markup, with the code of the tags hidden. */
+  markup: string;
   /** The comments of the template: `<%# … %>` and `<!-- … -->`. */
   comments: Comment[];
   /** How many tags hold code. */
@@ -49,6 +51,7 @@ function commentAt(content: string, start: number, end: number, lines: LineIndex
 export function readTemplate(content: string, lines: LineIndex): Template {
   const comments: Comment[] = [];
   let ruby = "";
+  let markup = "";
   let tags = 0;
   let position = 0;
 
@@ -76,6 +79,7 @@ export function readTemplate(content: string, lines: LineIndex): Template {
     }
 
     ruby += blank(content.slice(position, match.index));
+    markup += content.slice(position, match.index) + Markup.hide(content.slice(match.index, end));
     position = end;
 
     if (opening === "<%#") {
@@ -88,7 +92,9 @@ export function readTemplate(content: string, lines: LineIndex): Template {
     ruby += codeOf(opening, content.slice(match.index, end));
   }
 
-  return { ruby: ruby + blank(content.slice(position)), comments, tags };
+  const rest = content.slice(position);
+
+  return { ruby: ruby + blank(rest), markup: markup + rest, comments, tags };
 }
 
 /** The lines of a template that hold something other than its comments. */

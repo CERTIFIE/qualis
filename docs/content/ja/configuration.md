@@ -1,7 +1,7 @@
 ---
 title: 設定
 description: qualis.config.json ファイル：ファイル、プラグイン、ルール、レポート、新しいコード、品質ゲート、出力。
-source: f3e0b90d03104f84
+source: feaa1dbd57ac165d
 ---
 Qualis は、プロジェクトのルートから `qualis.config.json`（または `.qualis.json`）を読み取ります。すべての項目は任意で、`qualis init` でひな形を作成できます。ファイルは [config.schema.json](schemas/config.schema.json) で検証され、無効なファイルがあると解析は終了コード 2 で停止します。
 
@@ -87,6 +87,17 @@ Qualis は、プロジェクトのルートから `qualis.config.json`（また�
 ```
 
 不明なルールの id とパラメーターは、レポートの診断に警告として出ます。取り込んだレポートのルール（`external:<tool>:<rule>`、[外部の指摘](external-issues.html)を参照）には、`params` を除いて同じ設定を使えます。[ルールカタログ](rules/index.html)には、すべてのルールがパラメーターとともに載っています。
+
+役に立つかどうかがプロジェクトによって異なるため、既定で無効なルールがあります。何度も書かれた文字列（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、名前のない数値（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）、コンソールへの出力（`eslint:no-console`、`csharp:console-output`）です。`"on"` またはパラメーターで有効にします：
+
+```json
+{
+  "rules": {
+    "csharp:magic-number": "on",
+    "typescript:repeated-text": { "enabled": true, "params": { "max": 5 } }
+  }
+}
+```
 
 ルールパックの一部のルールは、同等の Qualis のルールを **置き換えます**。たとえば `roslyn:ca5351` は `csharp:no-weak-hash` を、`eslint:no-eval` は `typescript:no-eval` を置き換えます。置き換えるルールが有効で、そのパックを実行できた場合、置き換えられたルールは実行されません（.NET のない環境の Roslyn パックでは、C# のルールがそのまま残ります）。置き換えられたルールを `rules` に書くと、両方が残ります。レポートの診断には、置き換えがすべて記載されます。
 

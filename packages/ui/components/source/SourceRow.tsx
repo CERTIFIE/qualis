@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InOrder } from "@docs/components/InOrder.tsx";
 import type { SourceLine } from "./types/source-line";
 import { SourcePiece } from "./SourcePiece";
 import { useI18n } from "#i18n";
@@ -30,9 +31,7 @@ export function SourceRow({ line, href, isTarget }: { line: SourceLine; href: st
         <i />
       </td>
       <td>
-        {pieces.map((piece, i) => (
-          <SourcePiece key={i} piece={piece} />
-        ))}
+        <InOrder of={pieces}>{(piece) => <SourcePiece piece={piece} />}</InOrder>
         {pieces.length === 0 && " "}
       </td>
     </tr>

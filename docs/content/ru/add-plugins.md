@@ -1,7 +1,7 @@
 ---
 title: Добавить плагины
 description: Плагины, которые поставляются с командой qualis, их параметры, а также установка и включение других плагинов.
-source: 38d2578c91356ba1
+source: 3fa01ea7ce503393
 ---
 Плагины учат Qualis новому языку или добавляют к языку правила. С CLI поставляются шесть, они установлены и включены по умолчанию: если ваш код на TypeScript, JavaScript, C# или Ruby, делать ничего не нужно.
 
@@ -10,9 +10,9 @@ source: 38d2578c91356ba1
 | Плагин | Вид | Что анализирует |
 |---|---|---|
 | `@qualis/plugin-typescript` | язык | TypeScript и JavaScript (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`), со сведениями о типах |
-| `@qualis/plugin-csharp` | язык | C# (`.cs`), с помощью tree-sitter: .NET не нужен |
+| `@qualis/plugin-csharp` | язык | C# (`.cs`) и разметка страниц Razor (`.cshtml .razor`), с помощью tree-sitter: .NET не нужен |
 | `@qualis/plugin-ruby` | язык | Ruby (`.rb .rake .gemspec .ru`) и шаблоны ERB (`.erb`), с помощью tree-sitter: Ruby не нужен. Правила для Ruby on Rails выполняются там, где проект использует Rails |
-| `@qualis/plugin-eslint` | пакет правил | Добавляет к TypeScript и JavaScript рекомендуемые правила ESLint и typescript-eslint |
+| `@qualis/plugin-eslint` | пакет правил | Добавляет к TypeScript и JavaScript рекомендуемые правила ESLint и typescript-eslint, другие их правила об ошибках и читаемости, а также правила React о хуках |
 | `@qualis/plugin-roslyn` | пакет правил | Добавляет к C# правила анализа кода Microsoft .NET (CA); нужен .NET SDK 10 |
 | `@qualis/plugin-rubocop` | пакет правил | Добавляет к Ruby проверки RuboCop на ошибки, безопасность, Ruby on Rails и производительность; нужен [RuboCop](#the-tools-for-ruby) |
 | `@qualis/plugin-brakeman` | пакет правил | Добавляет к приложениям Ruby on Rails проверки безопасности Brakeman; **по умолчанию не включён**, нужен [Brakeman](#the-tools-for-ruby) |

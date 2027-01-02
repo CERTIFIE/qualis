@@ -74,8 +74,7 @@ export class SensitiveRules {
       scope: "main",
       description:
         "Reports the values given to a name that ends with password, passwd, pwd, secret, apiKey, accessKey, accessToken, authToken, privateKey or clientSecret in configuration files and in the code of languages that no plugin analyses, the passwords of connection strings, and the addresses that contain a user and a password.",
-      exceptions:
-        "References to a value kept elsewhere (`${PASSWORD}`, `{{ password }}`, `vault:…`), examples (`changeme`, `<password>`), single words outside `.env` files, default passwords of `localhost` and template files (`.env.example`) are ignored.",
+      exceptions: `References to a value kept elsewhere (\`\${PASSWORD}\`, \`{{ password }}\`, \`vault:…\`), examples (\`changeme\`, \`<password>\`), single words outside \`.env\` files, default passwords of \`localhost\` and template files (\`.env.example\`) are ignored.`,
       references: [SensitiveReferences.CWE_798, SensitiveReferences.SECRETS_CHEAT_SHEET],
     },
     {

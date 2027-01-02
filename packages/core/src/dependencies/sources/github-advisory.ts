@@ -31,7 +31,7 @@ export type GithubAdvisoryData = {
 /** A GitHub advisory as an advisory about one package version. */
 export class GithubAdvisory {
   /** How the GitHub API names the ecosystems. */
-  static readonly ECOSYSTEM = { npm: "npm", NuGet: "nuget" } as const;
+  static readonly ECOSYSTEM = { npm: "npm", NuGet: "nuget", RubyGems: "rubygems" } as const;
 
   /** The advisory for the package version; null when it is withdrawn or does not affect the version. */
   static of(advisory: GithubAdvisoryData, pkg: PackageId): Advisory | null {
