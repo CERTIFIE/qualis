@@ -737,6 +737,13 @@
     "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
     "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
   },
+  "eslint:ts-no-unnecessary-type-annotations": {
+    "source": "039a7d989b1d4fd1",
+    "name": "禁止与 TypeScript 推断出的类型相同的类型注解",
+    "description": "禁止与 TypeScript 推断出的类型相同的类型注解。原样运行 typescript-eslint 的 `@typescript-eslint/no-unnecessary-type-annotations` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
   "eslint:ts-no-unnecessary-type-arguments": {
     "source": "0e1d4c37f608c582",
     "name": "禁止与默认值相同的类型参数",
@@ -832,6 +839,13 @@
     "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
     "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
   },
+  "eslint:ts-no-unsafe-never": {
+    "source": "c55398fee938756c",
+    "name": "禁止使用 never 类型的值",
+    "description": "禁止使用 `never` 类型的值。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-never` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
   "eslint:ts-no-unsafe-return": {
     "source": "de63c2969f5c478b",
     "name": "禁止从函数返回 any 类型的值",
@@ -843,6 +857,13 @@
     "source": "8ad4f31dbd6d70c4",
     "name": "要求一元取负的操作数为数字",
     "description": "要求一元取负的操作数为数字。原样运行 typescript-eslint 的 `@typescript-eslint/no-unsafe-unary-minus` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-no-unused-destructure-type-properties": {
+    "source": "411044b323815f22",
+    "name": "禁止内联对象类型中从未被解构的成员",
+    "description": "禁止内联对象类型中从未被解构的成员。原样运行 typescript-eslint 的 `@typescript-eslint/no-unused-destructure-type-properties` 规则。",
     "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
     "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
   },
@@ -948,6 +969,13 @@
     "source": "1c8bb2e809f69aa7",
     "name": "禁止既不返回 promise 也没有 await 表达式的 async 函数",
     "description": "禁止既不返回 promise 也没有 `await` 表达式的 async 函数。原样运行 typescript-eslint 的 `@typescript-eslint/require-await` 规则。",
+    "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
+    "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
+  },
+  "eslint:ts-restrict-comparison-operands": {
+    "source": "c0f5f4c205fce4f9",
+    "name": "禁止对未定义如何转换为原始值的对象使用 <、<=、> 和 >=",
+    "description": "禁止对未定义如何转换为原始值的对象使用 `<`、`<=`、`>` 和 `>=`。原样运行 typescript-eslint 的 `@typescript-eslint/restrict-comparison-operands` 规则。",
     "rationale": "该规则由 typescript-eslint 项目定义和维护，链接页面说明了它检测的问题、选项和示例。",
     "exceptions": "需要类型信息：仅当项目有 tsconfig.json（或启用了 `typeChecked`）且文件属于某个 TypeScript 项目时才会运行。"
   },

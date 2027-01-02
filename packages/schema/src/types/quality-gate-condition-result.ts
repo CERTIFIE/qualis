@@ -24,8 +24,8 @@ export interface QualityGateConditionResult {
     | "uncheckedDependencies";
   scope: "overall" | "new";
   operator: "gt" | "lt";
-  threshold: number | ("A" | "B" | "C" | "D" | "E");
-  actual: number | null | ("A" | "B" | "C" | "D" | "E");
+  threshold: number | "A" | "B" | "C" | "D" | "E";
+  actual: number | null | "A" | "B" | "C" | "D" | "E";
   status: "passed" | "failed" | "no-data";
   /**
    * Set when the condition had no data: the policy that applied (fail turns the status into failed). Conditions that do not apply to the analysis (new code on the reference branch, or new code disabled) get ignore.
