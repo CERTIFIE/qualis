@@ -19,8 +19,23 @@ export class DepthLooks {
     6: "pointer-events-none -translate-y-[186px] scale-[0.655] opacity-0 phone:-translate-y-[140px]",
   };
 
+  /** The room above the one in front, by how many are seen behind it: as much as they stick out. */
+  private static readonly ROOM: readonly string[] = [
+    "mt-2",
+    "mt-[52px] phone:mt-[42px]",
+    "mt-[90px] phone:mt-[71px]",
+    "mt-[123px] phone:mt-[96px]",
+    "mt-[151px] phone:mt-[117px]",
+  ];
+  /** The room for all those that can be seen at once. */
+  private static readonly MOST_ROOM = "mt-[175px] phone:mt-[135px]";
+
   static of(depth: number): string {
     return DepthLooks.BY_DEPTH[Math.min(Math.max(depth, DepthLooks.PAST), DepthLooks.HIDDEN)] ?? "";
+  }
+
+  static roomFor(older: number): string {
+    return DepthLooks.ROOM[older] ?? DepthLooks.MOST_ROOM;
   }
 
   /** Whether the reader can see an evidence, and go to it. */
