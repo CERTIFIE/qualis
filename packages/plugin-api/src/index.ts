@@ -37,3 +37,5 @@ export {
   withoutCommentStars,
   type CommentInfo,
 } from "./helpers.js";
+export { Accessibility, MARKUP_RULES, type MarkupRuleId } from "./accessibility.js";
+export { Markup, type MarkupElement } from "./markup.js";

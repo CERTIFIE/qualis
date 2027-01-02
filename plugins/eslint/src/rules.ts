@@ -1,10 +1,11 @@
 import js from "@eslint/js";
 import type { Linter } from "eslint";
 import { builtinRules } from "eslint/use-at-your-own-risk";
+import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 import type { RuleDefinition } from "@qualis/plugin-api";
-import { BUG_EXTRAS, type ExtraRules } from "./extra-rules.js";
-import { CWE, EQUIVALENT, PARTIAL, SMELL_PROBLEMS, VULNERABILITIES } from "./rule-facts.js";
+import { BUG_EXTRAS, MAINTAINABILITY_EXTRAS, REACT_EXTRAS, type ExtraRules } from "./extra-rules.js";
+import { BUGS, CWE, DOCUMENTED_AT, EQUIVALENT, PARTIAL, SMELL_PROBLEMS, VULNERABILITIES } from "./rule-facts.js";
 
 type RuleMap = Record<string, Linter.RuleEntry>;
 
@@ -19,11 +20,23 @@ function isOn(entry: Linter.RuleEntry | undefined): entry is Linter.RuleEntry {
 }
 
 const TS_PREFIX = "@typescript-eslint/";
+
+export const REACT_PREFIX = "react-hooks/";
+
+/** The projects the rules come from, by the prefix of their names; ESLint has none. */
+const SOURCES = [
+  { prefix: TS_PREFIX, key: "ts-", project: "typescript-eslint" },
+  { prefix: REACT_PREFIX, key: "react-hooks-", project: "eslint-plugin-react-hooks" },
+  { prefix: "", key: "", project: "ESLint" },
+] as const;
+
+const sourceOf = (name: string) => SOURCES.find(({ prefix }) => name.startsWith(prefix)) ?? SOURCES[2];
+
 const tsRecommended = collect(tseslint.configs.recommendedTypeChecked);
 const tsStrict = collect(tseslint.configs.strictTypeChecked);
 
 /** The rules Qualis adds to the sets its authors recommend. */
-const EXTRAS: ExtraRules = { ...BUG_EXTRAS };
+const EXTRAS: ExtraRules = { ...BUG_EXTRAS, ...MAINTAINABILITY_EXTRAS, ...REACT_EXTRAS };
 
 /** Core rules typescript-eslint turns off on TypeScript files (the compiler checks them) or has its own version of. */
 export const CORE_OFF_FOR_TS = new Set([
@@ -74,7 +87,7 @@ function kindOf(key: string, meta: RuleMeta): RuleKind {
     return "vulnerability";
   }
 
-  if (meta.type === "problem" && !SMELL_PROBLEMS.test(key)) {
+  if (BUGS.has(key) || (meta.type === "problem" && !SMELL_PROBLEMS.test(key))) {
     return "bug";
   }
 
@@ -95,9 +108,10 @@ function overlapText(equivalent: string | undefined, canSupersede: boolean, proj
 function wrap(eslintName: string, meta: RuleMeta, entry: Linter.RuleEntry, enabledByDefault: boolean): WrappedRule {
   const typescriptOnly = eslintName.startsWith(TS_PREFIX);
   const requiresTypeChecking = Boolean(meta.docs?.requiresTypeChecking);
-  const key = typescriptOnly ? `ts-${eslintName.slice(TS_PREFIX.length)}` : eslintName;
-  const project = typescriptOnly ? "typescript-eslint" : "ESLint";
-  const description = (meta.docs?.description ?? eslintName).replace(/\.$/, "");
+  const { prefix, key: start, project } = sourceOf(eslintName);
+  const key = `${start}${eslintName.slice(prefix.length)}`;
+  const text = (meta.docs?.description ?? eslintName).replace(/\.$/, "");
+  const description = text.charAt(0).toUpperCase() + text.slice(1);
   const { type, severity, effortMinutes } = KINDS[kindOf(key, meta)];
   const weaknesses = CWE[key] ?? [];
   const classified =
@@ -118,6 +132,7 @@ function wrap(eslintName: string, meta: RuleMeta, entry: Linter.RuleEntry, enabl
     tags: [
       "eslint",
       ...(typescriptOnly ? ["typescript-eslint"] : []),
+      ...(prefix === REACT_PREFIX ? ["react"] : []),
       ...(requiresTypeChecking ? ["type-aware"] : []),
       ...weaknesses.map((r) => r.id.toLowerCase()),
     ],
@@ -130,7 +145,7 @@ function wrap(eslintName: string, meta: RuleMeta, entry: Linter.RuleEntry, enabl
       {
         publisher: project,
         title: `${eslintName}: ${description}`,
-        url: meta.docs?.url ?? "https://eslint.org/docs/latest/rules/",
+        url: DOCUMENTED_AT[key] ?? meta.docs?.url ?? "https://eslint.org/docs/latest/rules/",
       },
       ...weaknesses,
     ],
@@ -145,7 +160,7 @@ function wrap(eslintName: string, meta: RuleMeta, entry: Linter.RuleEntry, enabl
   return { definition, eslintName, entry, typescriptOnly, requiresTypeChecking };
 }
 
-/** The rules of the typescript-eslint plugin, which its public types leave out. */
+/** The rules of a plugin, which its public types can leave out. */
 function pluginRules(plugin: object): Record<string, { meta: RuleMeta }> {
   const hasRules = (value: object): value is { rules: Record<string, { meta: RuleMeta }> } => "rules" in value;
 
@@ -155,9 +170,16 @@ function pluginRules(plugin: object): Record<string, { meta: RuleMeta }> {
 /** A rule to wrap, its ESLint entry and whether it is on by default. */
 type Wanted = [name: string, entry: Linter.RuleEntry, enabledByDefault: boolean];
 
-/** What ESLint or typescript-eslint says of one of its rules. */
+/** What its project says of a rule. */
 function metaOf(name: string, tsRules: ReturnType<typeof pluginRules>): RuleMeta | undefined {
-  return name.startsWith(TS_PREFIX) ? tsRules[name.slice(TS_PREFIX.length)]?.meta : builtinRules.get(name)?.meta;
+  const { prefix } = sourceOf(name);
+  const own = name.slice(prefix.length);
+
+  if (prefix === TS_PREFIX) {
+    return tsRules[own]?.meta;
+  }
+
+  return prefix === REACT_PREFIX ? pluginRules(reactHooks)[own]?.meta : builtinRules.get(name)?.meta;
 }
 
 function buildRules(): WrappedRule[] {

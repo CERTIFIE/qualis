@@ -1,12 +1,17 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { ESLint, type Linter } from "eslint";
+import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import type { AnalyzeFileRequest, PrepareContext, RulePackAnalysis } from "@qualis/plugin-api";
 import { CompilerOptionsLookup } from "./compiler-options.js";
 import { findMissingDependencies } from "./dependencies.js";
-import { CORE_OFF_FOR_TS, RULES, type WrappedRule } from "./rules.js";
+import { ReactProjects } from "./react-projects.js";
+import { CORE_OFF_FOR_TS, REACT_PREFIX, RULES, type WrappedRule } from "./rules.js";
+
+/** Without its configurations, whose type ESLint does not know. */
+const REACT_HOOKS: ESLint.Plugin = { rules: reactHooks.rules };
 
 const JS_FILES = ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"];
 const TS_FILES = ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"];
@@ -49,6 +54,7 @@ function buildConfig(baseDir: string, rules: readonly WrappedRule[], typed: bool
     {
       files: JS_FILES,
       languageOptions: { ...shared, parserOptions: { ecmaFeatures: { jsx: true } } },
+      plugins: { "react-hooks": REACT_HOOKS },
       rules: entriesOf(enabled.filter((r) => !r.typescriptOnly)),
     },
     {
@@ -61,7 +67,7 @@ function buildConfig(baseDir: string, rules: readonly WrappedRule[], typed: bool
           ...(typed && { projectService: true, tsconfigRootDir: baseDir }),
         },
       },
-      plugins: { "@typescript-eslint": tseslint.plugin },
+      plugins: { "@typescript-eslint": tseslint.plugin, "react-hooks": REACT_HOOKS },
       rules: entriesOf(enabled.filter((r) => r.typescriptOnly || !CORE_OFF_FOR_TS.has(r.eslintName))),
     },
   ];
@@ -120,6 +126,7 @@ export class ProjectLinter {
   /** With type information; undefined without a TypeScript project. */
   #typed: ESLint | undefined;
   #untyped: ESLint | undefined;
+  #react: ReactProjects | undefined;
 
   /** The rules wanted are known only file by file: every rule runs, and the messages are filtered. */
   prepare(ctx: PrepareContext): void {
@@ -129,6 +136,7 @@ export class ProjectLinter {
 
     this.#untyped = createLinter(baseDir, RULES, false);
     this.#typed = undefined;
+    this.#react = new ReactProjects(baseDir);
 
     if (typeChecked) {
       this.#typed = createLinter(baseDir, options.dependencyCheck === false ? RULES : typedRules(ctx), true);
@@ -138,6 +146,14 @@ export class ProjectLinter {
   }
 
   async lint(request: AnalyzeFileRequest): Promise<LintResult> {
+    const { messages, diagnostics } = await this.run(request);
+    const isReact = this.#react?.includes(request) ?? false;
+
+    // A function called `use` or `useCache` is a hook only for React.
+    return { messages: messages.filter((m) => isReact || !m.ruleId?.startsWith(REACT_PREFIX)), diagnostics };
+  }
+
+  private async run(request: AnalyzeFileRequest): Promise<LintResult> {
     if (!this.#untyped) {
       throw new Error("The ESLint rule pack is not prepared: the host calls prepare before analyzeFile");
     }

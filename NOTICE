@@ -26,7 +26,7 @@ Bundled third-party components keep their own licenses:
   @qualis/plugin-csharp/grammar with its license) - used by @qualis/plugin-csharp
 - the tree-sitter-ruby grammar (MIT, shipped as WebAssembly in @qualis/plugin-ruby/grammar with
   its license) - used with web-tree-sitter by @qualis/plugin-ruby
-- ESLint, @eslint/js, typescript-eslint and globals (MIT) - used by @qualis/plugin-eslint;
+- ESLint, @eslint/js, typescript-eslint, eslint-plugin-react-hooks and globals (MIT) - used by @qualis/plugin-eslint;
   rule descriptions are taken from their rule metadata
 - Roslyn (Microsoft.CodeAnalysis.*) and Microsoft.CodeAnalysis.NetAnalyzers (MIT) - used by
   @qualis/plugin-roslyn; rule titles and descriptions come from the analyzers' metadata, and their

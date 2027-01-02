@@ -15,7 +15,7 @@ describe("ESLint rule pack", () => {
 
     expect(validate("plugin-manifest", manifest).errors).toEqual([]);
     expect(plugin.kind).toBe("rule-pack");
-    const sourced = /^https:\/\/(eslint\.org|typescript-eslint\.io)\//;
+    const sourced = /^https:\/\/(eslint\.org|typescript-eslint\.io|react\.dev)\//;
 
     expect(plugin.rules.filter((rule) => !sourced.test(rule.references[0]?.url ?? "")).map((rule) => rule.id)).toEqual(
       [],

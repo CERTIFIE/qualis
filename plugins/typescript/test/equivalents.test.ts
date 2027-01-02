@@ -9,6 +9,9 @@ const fromEslintPack = createRequire(
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../eslint/package.json"),
 );
 
+/** The plugins of ESLint that this repository does not install. */
+const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest)\//;
+
 /** The rules a plugin prefix stands for, from the installed packages. */
 function installedRules(): Map<string, Set<string>> {
   const { builtinRules } = fromEslintPack("eslint/use-at-your-own-risk") as { builtinRules: Map<string, unknown> };
@@ -31,7 +34,7 @@ describe("equivalent rules of other linters", () => {
     const installed = installedRules();
     const missing = definitions.flatMap((d) =>
       (d.equivalents?.["eslint"] ?? [])
-        .filter((name) => !name.startsWith("react/"))
+        .filter((name) => !NOT_INSTALLED.test(name))
         .filter((name) => {
           const prefix = [...installed.keys()].find((p) => p !== "" && name.startsWith(p)) ?? "";
 

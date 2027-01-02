@@ -7,6 +7,16 @@ const cwe = (id: number, title: string, anchor = ""): Reference => ({
   url: `https://cwe.mitre.org/data/definitions/${id}.html${anchor}`,
 });
 
+const react = (title: string, page: string): Reference => ({
+  publisher: "React",
+  title,
+  url: `https://react.dev/${page}`,
+});
+const vitest = (title: string, anchor: string): Reference => ({
+  publisher: "Vitest",
+  title,
+  url: `https://vitest.dev/api/${anchor}`,
+});
 const mdn = (title: string, url: string): Reference => ({ publisher: "MDN Web Docs", title, url });
 const node = (title: string, url: string): Reference => ({ publisher: "Node.js Documentation", title, url });
 const owasp = (title: string, url: string): Reference => ({ publisher: "OWASP", title, url });
@@ -369,4 +379,23 @@ export const REF = {
     "JSDoc Reference - @deprecated",
     "https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#deprecated",
   ),
+
+  reactKeys: react(
+    "Rendering Lists: Keeping list items in order with key",
+    "learn/rendering-lists#keeping-list-items-in-order-with-key",
+  ),
+  reactState: react("Updating Objects in State", "learn/updating-objects-in-state"),
+  reactNested: react("Preserving and Resetting State", "learn/preserving-and-resetting-state"),
+  reactConditional: react(
+    "Conditional Rendering: Logical AND operator (&&)",
+    "learn/conditional-rendering#logical-and-operator-",
+  ),
+  reactContext: react(
+    "useContext: Optimizing re-renders when passing objects and functions",
+    "reference/react/useContext#optimizing-re-renders-when-passing-objects-and-functions",
+  ),
+  vitestOnly: vitest("Test API Reference: test.only", "#test-only"),
+  vitestSkip: vitest("Test API Reference: test.skip", "#test-skip"),
+  vitestTest: vitest("Test API Reference: test", "#test"),
+  vitestExpect: vitest("expect", "expect"),
 } as const;

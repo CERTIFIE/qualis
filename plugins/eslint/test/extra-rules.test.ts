@@ -19,6 +19,29 @@ const CASES: [id: string, reported: string, accepted: string][] = [
     "let total = 0; async function add(f) { const n = await f(); total += n; }",
   ],
   ["ts-require-array-sort-compare", "export const a = [10, 9].sort();", "export const a = ['b', 'a'].sort();"],
+  ["no-nested-ternary", "const a = b ? 1 : c ? 2 : 3;", "const a = b ? 1 : 2;"],
+  ["no-shadow", "const a = 1; function f(a) { return a; }", "const a = 1; function f(b) { return b; }"],
+  ["ts-no-shadow", "const a = 1; export function f(a: number) { return a; }", "export const f = (a: number) => a;"],
+  ["no-empty-function", "function f() {}", "function f() { /* nothing to close */ }"],
+  ["ts-no-empty-function", "export function f() {}", "export class A { constructor(private b: number) {} }"],
+  ["no-console", "console.log(1);", "log(1);"],
+  ["no-magic-numbers", "const a = b * 86400;", "const DAY = 86400; const a = b[3] * 2;"],
+  ["ts-no-magic-numbers", "export const a = Date.now() * 86400;", "export class A { private readonly day = 86400; }"],
+  [
+    "ts-prefer-optional-chain",
+    "export const f = (a?: { b: string }) => a && a.b;",
+    "export const f = (a?: { b: string }) => a?.b;",
+  ],
+  [
+    "react-hooks-rules-of-hooks",
+    "import { useState } from 'react'; function A({ b }) { if (b) { useState(1); } return null; }",
+    "import { useState } from 'react'; function A() { useState(1); return null; }",
+  ],
+  [
+    "react-hooks-exhaustive-deps",
+    "import { useEffect } from 'react'; function A({ b }) { useEffect(() => { f(b); }, []); return null; }",
+    "import { useEffect } from 'react'; function A({ b }) { useEffect(() => { f(b); }, [b]); return null; }",
+  ],
   [
     "ts-switch-exhaustiveness-check",
     `${SHAPE}switch (s) { case 'circle': return 1; }\nreturn 0; }`,
@@ -37,5 +60,22 @@ describe("the rules added to the recommended ones", () => {
 
     expect(await run(reported)).toContain(`eslint:${id}`);
     expect(await run(accepted)).not.toContain(`eslint:${id}`);
+  });
+});
+
+describe("the rules about the hooks of React", () => {
+  const code = "function A({ b }) { if (b) { useCache(1); } return null; }";
+  const reported = async (files: Record<string, string>) => {
+    const { issues } = await lint({ "web/src/a.js": code, ...files }, "web/src/a.js");
+
+    return issues.filter((issue) => issue.ruleId === "eslint:react-hooks-rules-of-hooks").length;
+  };
+
+  it("run on the files of a project with React", async () => {
+    expect(await reported({ "web/package.json": '{ "dependencies": { "react": "^19.0.0" } }' })).toBe(1);
+  });
+
+  it("do not run where React is not used", async () => {
+    expect(await reported({ "package.json": '{ "dependencies": { "express": "^5.0.0" } }' })).toBe(0);
   });
 });

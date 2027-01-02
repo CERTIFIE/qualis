@@ -1,3 +1,19 @@
+import { MARKUP } from "./rules/react/accessibility.js";
+import {
+  directStateChange,
+  indexAsKey,
+  missingListKey,
+  nestedComponent,
+  newContextValue,
+  shownZero,
+} from "./rules/react/components.js";
+import {
+  duplicateTestName,
+  focusedTest,
+  skippedTest,
+  testWithoutCheck,
+  unfinishedCheck,
+} from "./rules/testing/tests.js";
 import { swappedArguments } from "./rules/arguments.js";
 import { duplicateBranches } from "./rules/branches.js";
 import { cognitiveComplexityRule } from "./rules/cognitive.js";
@@ -142,4 +158,16 @@ export const RULES: Rule[] = [
   unusedDeclaration,
   deprecatedApi,
   strictEquality,
+  missingListKey,
+  indexAsKey,
+  directStateChange,
+  nestedComponent,
+  shownZero,
+  newContextValue,
+  ...MARKUP,
+  focusedTest,
+  skippedTest,
+  testWithoutCheck,
+  unfinishedCheck,
+  duplicateTestName,
 ];
