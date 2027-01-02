@@ -1,5 +1,5 @@
 import { useI18n } from "#i18n";
-import { Chip } from "./Chip";
+import { Chip } from "../Chip";
 import type { TagChipsProps } from "./types/tag-chips-props";
 
 /** What a project is made of, a word for each part; its meaning, and where it shows, are in the title. */
