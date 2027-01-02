@@ -238,4 +238,24 @@ export const REF = {
     "action_controller_overview.html#controller-callbacks",
   ),
   railsUploads: railsGuide("Securing Rails Applications: File Uploads", "security.html#file-uploads"),
+  rspecFocus: {
+    publisher: "RSpec",
+    title: "Filtering with :focus",
+    url: "https://rspec.info/features/3-13/rspec-core/filtering/filter-run-when-matching/",
+  } satisfies Reference,
+  rspecPending: {
+    publisher: "RSpec",
+    title: "Pending and skipped examples",
+    url: "https://rspec.info/features/3-13/rspec-core/pending-and-skipped-examples/skipped-examples/",
+  } satisfies Reference,
+  rspecExpectations: {
+    publisher: "RSpec",
+    title: "RSpec Expectations",
+    url: "https://rspec.info/documentation/3.13/rspec-expectations/",
+  } satisfies Reference,
+  rspecGroups: {
+    publisher: "RSpec",
+    title: "Basic structure (describe/it)",
+    url: "https://rspec.info/features/3-13/rspec-core/example-groups/basic-structure/",
+  } satisfies Reference,
 } as const;

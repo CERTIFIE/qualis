@@ -3,6 +3,7 @@ import { Parser, type Tree } from "web-tree-sitter";
 import {
   definePlugin,
   LineIndex,
+  Markup,
   PLUGIN_API_VERSION,
   type AnalyzeFileRequest,
   type FileAnalysis,
@@ -47,6 +48,7 @@ function analyzeRuby(tree: Tree, parser: Parser, request: AnalyzeFileRequest, pr
   };
   const { issues, diagnostics } = runRules(tree.rootNode, request, {
     project,
+    markup: [],
     lines,
     comments: tokens.comments,
     functions: structure.functions,
@@ -82,6 +84,7 @@ function analyzeTemplate(parser: Parser, request: AnalyzeFileRequest, project: P
     );
     const { issues, diagnostics } = runRules(root, request, {
       project,
+      markup: Markup.read(template.markup, lines),
       lines,
       comments,
       functions: [],
