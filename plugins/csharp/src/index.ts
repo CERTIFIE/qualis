@@ -14,6 +14,7 @@ import {
   type PluginDiagnostic,
   type PluginIssue,
 } from "@qualis/plugin-api";
+import { enumsOf, projectEnums, type Enums } from "./enums.js";
 import { executableLines } from "./executable-lines.js";
 import type { Rule, RuleContext } from "./rule.js";
 import { RULES } from "./rules.js";
@@ -78,13 +79,14 @@ type Reported = { issues: PluginIssue[]; diagnostics: PluginDiagnostic[] };
 function runRules(
   root: Node,
   enabled: AnalyzeFileRequest["rules"],
-  shared: Omit<RuleContext, "params" | "constants" | "report">,
+  shared: Omit<RuleContext, "params" | "constants" | "root" | "report">,
 ): Reported {
   const suppressions = Suppressions.parse(shared.comments);
   const issues: PluginIssue[] = [];
   const constants = collectConstants(root);
   const context = (rule: Rule, params: RuleContext["params"]): RuleContext => ({
     ...shared,
+    root,
     params,
     constants,
     report(target, message, options) {
@@ -119,7 +121,7 @@ function runRules(
   return { issues, diagnostics };
 }
 
-function analyzeTree(tree: Tree, parser: Parser, request: AnalyzeFileRequest): FileAnalysis {
+function analyzeTree(tree: Tree, parser: Parser, enums: Enums, request: AnalyzeFileRequest): FileAnalysis {
   const lines = new LineIndex(request.content);
   const tokens = collectTokens(tree);
   const { code, comment } = codeAndCommentLines(tokens, lines);
@@ -135,6 +137,7 @@ function analyzeTree(tree: Tree, parser: Parser, request: AnalyzeFileRequest): F
     cognitiveComplexity: structure.cognitiveComplexity,
   };
   const { issues, diagnostics } = runRules(tree.rootNode, request.rules, {
+    enums: enums.size > 0 ? enums : enumsOf(tree.rootNode),
     lines,
     comments: tokens.comments,
     functions: structure.functions,
@@ -160,6 +163,8 @@ async function createPlugin(): Promise<LanguagePlugin> {
 
   parser.setLanguage(language);
 
+  let enums: Enums = new Map();
+
   const analyzeFile = (request: AnalyzeFileRequest): FileAnalysis => {
     const tree = parser.parse(request.content);
 
@@ -168,7 +173,7 @@ async function createPlugin(): Promise<LanguagePlugin> {
     }
 
     try {
-      return analyzeTree(tree, parser, request);
+      return analyzeTree(tree, parser, enums, request);
     } finally {
       tree.delete();
     }
@@ -182,6 +187,9 @@ async function createPlugin(): Promise<LanguagePlugin> {
     description: "Analyses C# with the tree-sitter C# grammar (syntax only, no semantic model).",
     languages: [{ id: "csharp", name: "C#", extensions: [".cs"] }],
     rules: RULES.map((r) => r.definition),
+    prepare({ files }) {
+      enums = projectEnums(files, parser);
+    },
     analyzeFile,
     dispose() {
       parser.delete();

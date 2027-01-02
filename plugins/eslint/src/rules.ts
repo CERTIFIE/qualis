@@ -3,6 +3,7 @@ import type { Linter } from "eslint";
 import { builtinRules } from "eslint/use-at-your-own-risk";
 import tseslint from "typescript-eslint";
 import type { RuleDefinition } from "@qualis/plugin-api";
+import { BUG_EXTRAS, type ExtraRules } from "./extra-rules.js";
 import { CWE, EQUIVALENT, PARTIAL, SMELL_PROBLEMS, VULNERABILITIES } from "./rule-facts.js";
 
 type RuleMap = Record<string, Linter.RuleEntry>;
@@ -21,12 +22,18 @@ const TS_PREFIX = "@typescript-eslint/";
 const tsRecommended = collect(tseslint.configs.recommendedTypeChecked);
 const tsStrict = collect(tseslint.configs.strictTypeChecked);
 
-/** Core rules typescript-eslint turns off on TypeScript files (the compiler checks them). */
-export const CORE_OFF_FOR_TS = new Set(
-  Object.entries({ ...tsStrict, ...tsRecommended })
+/** The rules Qualis adds to the sets its authors recommend. */
+const EXTRAS: ExtraRules = { ...BUG_EXTRAS };
+
+/** Core rules typescript-eslint turns off on TypeScript files (the compiler checks them) or has its own version of. */
+export const CORE_OFF_FOR_TS = new Set([
+  ...Object.entries({ ...tsStrict, ...tsRecommended })
     .filter(([name, entry]) => !name.startsWith(TS_PREFIX) && !isOn(entry))
     .map(([name]) => name),
-);
+  ...Object.keys(EXTRAS)
+    .filter((name) => name.startsWith(TS_PREFIX))
+    .map((name) => name.slice(TS_PREFIX.length)),
+]);
 
 /** Security-relevant core rules added to the recommended set. */
 const SECURITY_EXTRAS = ["no-eval", "no-implied-eval", "no-new-func"];
@@ -145,28 +152,35 @@ function pluginRules(plugin: object): Record<string, { meta: RuleMeta }> {
   return hasRules(plugin) ? plugin.rules : {};
 }
 
+/** A rule to wrap, its ESLint entry and whether it is on by default. */
+type Wanted = [name: string, entry: Linter.RuleEntry, enabledByDefault: boolean];
+
+/** What ESLint or typescript-eslint says of one of its rules. */
+function metaOf(name: string, tsRules: ReturnType<typeof pluginRules>): RuleMeta | undefined {
+  return name.startsWith(TS_PREFIX) ? tsRules[name.slice(TS_PREFIX.length)]?.meta : builtinRules.get(name)?.meta;
+}
+
 function buildRules(): WrappedRule[] {
-  const rules: WrappedRule[] = [];
   const tsRules = pluginRules(tseslint.plugin);
+  const wanted: Wanted[] = [
+    ...Object.entries(coreEnabled).map(([name, entry]): Wanted => [name, entry, true]),
+    ...Object.entries(tsStrict)
+      .filter(([name, entry]) => name.startsWith(TS_PREFIX) && isOn(entry))
+      .map(([name, entry]): Wanted => {
+        const recommended = tsRecommended[name];
 
-  for (const [name, entry] of Object.entries(coreEnabled)) {
-    const meta = builtinRules.get(name)?.meta;
+        return isOn(recommended) ? [name, recommended, true] : [name, entry, false];
+      }),
+    ...Object.entries(EXTRAS).map(([name, { entry, enabledByDefault }]): Wanted => [name, entry, enabledByDefault]),
+  ];
 
-    if (meta && isOn(entry)) {
-      rules.push(wrap(name, meta, entry, true));
-    }
-  }
+  return wanted
+    .flatMap(([name, entry, enabledByDefault]) => {
+      const meta = metaOf(name, tsRules);
 
-  for (const [name, entry] of Object.entries(tsStrict)) {
-    const meta = name.startsWith(TS_PREFIX) ? tsRules[name.slice(TS_PREFIX.length)]?.meta : undefined;
-    const recommended = tsRecommended[name];
-
-    if (meta && isOn(entry)) {
-      rules.push(isOn(recommended) ? wrap(name, meta, recommended, true) : wrap(name, meta, entry, false));
-    }
-  }
-
-  return rules.sort((a, b) => (a.definition.id < b.definition.id ? -1 : 1));
+      return meta && isOn(entry) ? [wrap(name, meta, entry, enabledByDefault)] : [];
+    })
+    .sort((a, b) => (a.definition.id < b.definition.id ? -1 : 1));
 }
 
 export const RULES: WrappedRule[] = buildRules();

@@ -17,3 +17,14 @@ export async function analyzeSnippet(
 
   return plugin.analyzeFile({ file, content: code, rules });
 }
+
+/** The lines on which a rule reports a snippet. */
+export async function linesOf(id: string, code: string): Promise<number[]> {
+  const { issues } = await analyzeSnippet(code);
+
+  return issues.filter((i) => i.ruleId === `csharp:${id}`).map((i) => i.range.startLine);
+}
+
+/** The lines on which a rule reports a list of statements, numbered from 1. */
+export const inMethod = async (id: string, statements: string[], signature = "void M()") =>
+  (await linesOf(id, `class A { ${signature} {\n${statements.join("\n")}\n} }`)).map((line) => line - 1);

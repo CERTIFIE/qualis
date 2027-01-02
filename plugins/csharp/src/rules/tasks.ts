@@ -76,7 +76,7 @@ function statementsBefore(node: Node, from: Node): Node[] {
 }
 
 /** The type and initializer of the parameter, local variable or field `name` visible from `from`, if declared in the file. */
-function declarationOf(name: string, from: Node): Declaration | undefined {
+export function declarationOf(name: string, from: Node): Declaration | undefined {
   for (let node = from.parent; node; node = node.parent) {
     const parameter = FUNCTION_TYPES.has(node.type) ? parameterNamed(node, name) : undefined;
 
@@ -115,7 +115,7 @@ function methodReturnsTask(name: string, from: Node): boolean {
   });
 }
 
-function callReturnsTask(call: Node): boolean {
+export function callReturnsTask(call: Node): boolean {
   const { receiver, name } = invocation(call);
 
   if (name === undefined) {

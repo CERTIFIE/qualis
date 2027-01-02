@@ -1,4 +1,5 @@
 import type { Rule } from "./rule.js";
+import { swappedArguments } from "./rules/arguments.js";
 import { noCommandInjection, noDebugger, noEval } from "./rules/code-execution.js";
 import { commentedOutCode, todoComment } from "./rules/comments.js";
 import { cognitiveComplexity, fileTooLong, functionComplexity, tooManyParameters } from "./rules/complexity.js";
@@ -15,6 +16,7 @@ import { railsNoDisabledSsl, railsUseTimeZone } from "./rules/rails/settings.js"
 import { railsDynamicSqlReview, railsNoSqlInjection } from "./rules/rails/sql.js";
 import { railsNoUnescapedOutput } from "./rules/rails/views.js";
 import { noCompareNaN, noEmptyRescue, noRescueException, noReturnInEnsure } from "./rules/reliability.js";
+import { unlimitedRetry } from "./rules/retries.js";
 import {
   noCertificateValidationBypass,
   noHardcodedCredentials,
@@ -22,6 +24,7 @@ import {
   noWeakCipher,
   noWeakHash,
 } from "./rules/security.js";
+import { ignoredResult, unreadCollection } from "./rules/unused-values.js";
 
 /** The rules about the language: they run on every Ruby file. */
 const RUBY_RULES: Rule[] = [
@@ -37,6 +40,10 @@ const RUBY_RULES: Rule[] = [
   noEmptyRescue,
   noReturnInEnsure,
   noCompareNaN,
+  unlimitedRetry,
+  ignoredResult,
+  unreadCollection,
+  swappedArguments,
   cognitiveComplexity,
   functionComplexity,
   tooManyParameters,

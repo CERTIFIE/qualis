@@ -11,6 +11,15 @@ tags and commits are not in this one.
 
 ### Added
 
+- Rules for mistakes in the logic, which no rule found before. TypeScript and
+  JavaScript: identical operands and branches, comparisons that miss a case,
+  wrong loop counters, unused results, collections filled and never read,
+  parameters replaced before they are read, swapped arguments, timers nobody
+  stops. C#: most of the same, and tasks that are forgotten or outlive their
+  `using`, switches that leave out a value of an enum, divisions that lose their
+  decimals. Ruby: unused results, unread collections, swapped arguments and
+  `retry` without a limit. Nine rules of ESLint and typescript-eslint outside
+  their recommended sets are on by default too.
 - The gems of `Gemfile.lock` and `gems.locked` are checked for known
   vulnerabilities, as the npm and NuGet packages are. A `Gemfile` without a
   lockfile is a warning, and gems from a source other than rubygems.org are

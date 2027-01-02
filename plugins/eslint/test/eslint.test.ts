@@ -3,25 +3,9 @@ import { describe, expect, it } from "vitest";
 import { SchemaValidator } from "@qualis/core";
 import createTypeScriptPlugin from "@qualis/plugin-typescript";
 import createPlugin from "../src/index.js";
-import { writeProject } from "./project.js";
+import { lint, writeProject } from "./project.js";
 
 const validate = SchemaValidator.validate.bind(SchemaValidator);
-const silent = { log: () => undefined };
-
-async function lint(files: Record<string, string>, target: string) {
-  const root = writeProject(files);
-  const plugin = createPlugin();
-  const file = {
-    path: target,
-    absolutePath: path.join(root, target),
-    language: target.endsWith(".js") ? "javascript" : "typescript",
-  };
-
-  await plugin.prepare?.({ baseDir: root, files: [file], rules: [], options: {}, log: silent });
-  const rules = plugin.rules.filter((r) => r.enabledByDefault).map((r) => ({ id: r.id, params: {} }));
-
-  return plugin.analyzeFile({ file, content: files[target] ?? "", rules });
-}
 
 describe("ESLint rule pack", () => {
   const plugin = createPlugin();

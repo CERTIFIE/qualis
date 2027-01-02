@@ -40,6 +40,7 @@ export const REF = {
   rubyExceptions: ruby("Exception Handling", "syntax/exceptions_rdoc.html"),
   rubyException: ruby("class Exception: built-in exception class hierarchy", "Exception.html"),
   rubyNaN: ruby("Float#nan?", "Float.html#method-i-nan-3F"),
+  rubyString: ruby("class String: Methods for Converting to New String", "String.html"),
   rubyCipher: ruby("OpenSSL::Cipher", "OpenSSL/Cipher.html"),
 
   railsSql: railsGuide("Securing Rails Applications: SQL Injection", "security.html#sql-injection"),
@@ -133,6 +134,10 @@ export const REF = {
     url: "https://www.omg.org/spec/ASCQM/1.1/PDF",
   } satisfies Reference,
 
+  cwe252: cwe(252, "Unchecked Return Value"),
+  cwe563: cwe(563, "Assignment to Variable without Use"),
+  cwe683: cwe(683, "Function Call With Incorrect Order of Arguments"),
+  cwe835: cwe(835, "Loop with Unreachable Exit Condition ('Infinite Loop')"),
   cwe22: cwe(22, "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"),
   cwe78: cwe(78, "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"),
   cwe79: cwe(79, "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"),

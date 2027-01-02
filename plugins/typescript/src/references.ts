@@ -39,6 +39,25 @@ export const REF = {
   cwe546: cwe(546, "Suspicious Comment"),
   cwe1085: cwe(1085, "Invokable Control Element with Excessive Volume of Commented-out Code"),
   cwe1164: cwe(1164, "Irrelevant Code"),
+  cwe252: cwe(252, "Unchecked Return Value"),
+  cwe683: cwe(683, "Function Call With Incorrect Order of Arguments"),
+  cwe772: cwe(772, "Missing Release of Resource after Effective Lifetime"),
+  cwe835: cwe(835, "Loop with Unreachable Exit Condition ('Infinite Loop')"),
+  cwe1041: cwe(1041, "Use of Redundant Code"),
+  cwe1077: cwe(1077, "Floating Point Comparison with Incorrect Operator"),
+
+  mdnIndexOf: mdn(
+    "Array.prototype.indexOf() - Return value",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf#return_value",
+  ),
+  mdnEpsilon: mdn(
+    "Number.EPSILON - Testing equality",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/EPSILON#testing_equality",
+  ),
+  mdnStringMethods: mdn(
+    "String - Instance methods",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#instance_methods",
+  ),
 
   mdnEval: mdn(
     "eval() - Never use direct eval()!",
