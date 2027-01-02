@@ -1,6 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterAll } from "vitest";
 import type { FileAnalysis, LanguagePlugin } from "@qualis/plugin-api";
 import createPlugin from "../src/index.js";
@@ -8,6 +9,13 @@ import createPlugin from "../src/index.js";
 const dir = mkdtempSync(path.join(tmpdir(), "qualis-ts-"));
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+/** A project with the types of Node.js installed. */
+const withNodeTypes = path.join(dir, "with-node-types");
+const NODE_TYPES = realpathSync(fileURLToPath(new URL("../../../node_modules/@types/node", import.meta.url)));
+
+mkdirSync(path.join(withNodeTypes, "node_modules/@types"), { recursive: true });
+symlinkSync(NODE_TYPES, path.join(withNodeTypes, "node_modules/@types/node"), "junction");
 
 let counter = 0;
 const silent = { log: () => undefined };
@@ -19,16 +27,18 @@ export async function analyzeSnippet(
     ext?: string;
     params?: Record<string, Record<string, number | string | boolean>>;
     typeCheck?: boolean;
+    nodeTypes?: boolean;
   } = {},
 ): Promise<FileAnalysis> {
-  const file = path.join(dir, `snippet${counter++}${options.ext ?? ".ts"}`);
+  const baseDir = options.nodeTypes ? withNodeTypes : dir;
+  const file = path.join(baseDir, `snippet${counter++}${options.ext ?? ".ts"}`);
 
   writeFileSync(file, code);
   const plugin: LanguagePlugin = createPlugin();
   const pluginFile = { path: path.basename(file), absolutePath: file, language: "typescript" };
 
   await plugin.prepare?.({
-    baseDir: dir,
+    baseDir,
     files: [pluginFile],
     rules: [],
     options: options.typeCheck === false ? { typeCheck: false } : {},

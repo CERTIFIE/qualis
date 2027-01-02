@@ -112,6 +112,10 @@ tags and commits are not in this one.
   passed on) and CA2014 (`stackalloc` in a loop), were missing from the .NET
   rules without a warning: their library was opened before the one it needs. A
   library that cannot be loaded is now an error.
+- Without a `tsconfig.json`, TypeScript took the types of `node_modules/@types`
+  from the folder Qualis was started in, not from the analysed project.
+- `qualis plugin check` runs the examples of the rules that look at several
+  files: a comment with its path starts each one.
 - The rules that the .NET SDK reports as warnings by default, such as CA2200 and
   CA2022, are on by default. They were off, because Microsoft's Recommended
   profile does not list them.

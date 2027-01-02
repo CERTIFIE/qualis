@@ -376,7 +376,7 @@ test("top", async (t) => {
   t.test("sub", () => {});
 });
 `;
-    const result = await analyzeSnippet(code);
+    const result = await analyzeSnippet(code, { nodeTypes: true });
     const lines = result.issues
       .filter((i) => i.ruleId === "typescript:no-floating-promises")
       .map((i) => i.range.startLine);

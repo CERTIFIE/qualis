@@ -36,7 +36,7 @@ function txtPlugin(name: string, analysis: string, rule: Record<string, unknown>
   apiVersion: 1, id: "txt", name: "Text", version: "1.0.0",
   languages: [{ id: "txt", name: "Text", extensions: [".txt"] }],
   rules: [${JSON.stringify(definition)}],
-  analyzeFile({ content, rules }) { ${analysis} },
+  analyzeFile({ file, content, rules }) { ${analysis} },
 };\n`,
   );
 
@@ -62,6 +62,18 @@ describe("PluginCheck", () => {
 
     expect(report.findings).toEqual([]);
     expect(report.checked).toEqual(["txt:todo"]);
+  });
+
+  it("gives a rule the files its example names", async () => {
+    const several = { noncompliantExample: "# a.txt\ndone\n# sub/b.txt\nTODO\n# c.json\n{}", compliantExample: "ok" };
+    const files = `if (!rules.length || !/^(a|sub.b|example)\\.txt$/.test(file.path)) { throw new Error(file.path); }`;
+    const plugin = txtPlugin("several", files + GOOD, several);
+
+    expect((await check(plugin)).findings).toEqual([]);
+
+    expect((await check(txtPlugin("none", GOOD, { noncompliantExample: "# a.txt\n# b.txt" }))).findings).toHaveLength(
+      1,
+    );
   });
 
   it("finds a rule whose noncompliant example raises nothing", async () => {

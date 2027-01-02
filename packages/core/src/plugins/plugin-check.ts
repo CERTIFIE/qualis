@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type {
@@ -8,8 +8,10 @@ import type {
   PluginManifest,
   RuleDefinition,
   RulePackAnalysis,
+  PluginFile,
 } from "@qualis/plugin-api";
 import type { PluginReference } from "@qualis/schema";
+import { ExampleFiles } from "./example-files.js";
 import type { PluginHandle } from "./plugin-handle.js";
 import { PluginLoader } from "./plugin-loader.js";
 import type { PluginCheckFinding, PluginCheckReport } from "./plugin-check-report.js";
@@ -114,28 +116,30 @@ export class PluginCheck {
     const code = (kind === "noncompliant" ? rule.noncompliantExample : rule.compliantExample) ?? "";
     const where = `${rule.id} (${kind} example)`;
     const dir = mkdtempSync(path.join(tmpdir(), "qualis-plugin-check-"));
-    const language = PluginCheck.languageOf(handle.manifest, rule, extension);
-    const file = { path: `example${extension}`, absolutePath: path.join(dir, `example${extension}`), language };
+    const contents = ExampleFiles.of(code, `example${extension}`);
+    const files = PluginCheck.sourcesOf(handle.manifest, rule, dir, [...contents.keys()]);
     const rules: EnabledRule[] = [
       { id: rule.id, params: Object.fromEntries((rule.params ?? []).map((p) => [p.name, p.default])) },
     ];
-    const request: AnalyzeFileRequest = { file, content: code, rules };
 
     try {
-      writeFileSync(file.absolutePath, code);
-      await handle.prepare(dir, [file], rules, PluginCheck.SILENT);
-      const first = await handle.analyzeFile(request);
-      const second = await handle.analyzeFile(request);
-
-      if (JSON.stringify(first) !== JSON.stringify(second)) {
-        this.report(`${where}: the same content gave two different results`);
+      for (const [name, content] of contents) {
+        mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+        writeFileSync(path.join(dir, name), content);
       }
 
-      for (const problem of PluginCheck.invariants(first, code, rules)) {
-        this.report(`${where}: ${problem}`);
-      }
+      await handle.prepare(dir, files, rules, PluginCheck.SILENT);
+      let raised = false;
 
-      const raised = first.issues.some((i) => i.ruleId === rule.id);
+      for (const file of files) {
+        const analysis = await this.analyzeTwice(handle, where, {
+          file,
+          content: contents.get(file.path) ?? "",
+          rules,
+        });
+
+        raised ||= analysis.issues.some((i) => i.ruleId === rule.id);
+      }
 
       if (kind === "noncompliant" && !raised && last) {
         this.report(`${rule.id}: its noncompliant example raises no ${rule.id} issue`);
@@ -151,6 +155,35 @@ export class PluginCheck {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  }
+
+  /** Analyses a file twice and reports what breaks the contract. */
+  private async analyzeTwice(handle: PluginHandle, where: string, request: AnalyzeFileRequest): Promise<Analysis> {
+    const first = await handle.analyzeFile(request);
+    const second = await handle.analyzeFile(request);
+
+    if (JSON.stringify(first) !== JSON.stringify(second)) {
+      this.report(`${where}: the same content gave two different results`);
+    }
+
+    for (const problem of PluginCheck.invariants(first, request.content, request.rules)) {
+      this.report(`${where}: ${problem}`);
+    }
+
+    return first;
+  }
+
+  /** The files of an example that are code of the rule's languages: the others, such as a `package.json`, are only there. */
+  private static sourcesOf(manifest: PluginManifest, rule: RuleDefinition, dir: string, names: string[]): PluginFile[] {
+    const extensions = PluginCheck.extensionsOf(manifest, rule);
+
+    return names
+      .filter((name) => names.length === 1 || extensions.includes(path.extname(name)))
+      .map((name) => ({
+        path: name,
+        absolutePath: path.join(dir, name),
+        language: PluginCheck.languageOf(manifest, rule, path.extname(name)),
+      }));
   }
 
   /** The extensions of the languages of a rule, in the order the manifest declares them. */

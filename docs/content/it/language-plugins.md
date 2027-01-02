@@ -1,7 +1,7 @@
 ---
 title: Guida ai plugin di linguaggio
 description: Il contratto tecnico completo di un plugin di linguaggio di Qualis, per chi aggiunge un nuovo linguaggio di programmazione: protocollo, manifest, regole, segnalazioni, posizioni, soppressioni, tutte le metriche, errori, test, distribuzione e attendibilità.
-source: efe0228d8162b634
+source: 94d3320cba1805f7
 ---
 Questa guida è il riferimento per chi aggiunge un linguaggio di programmazione a Qualis. Descrive, messaggio per messaggio e campo per campo, che cosa invia l'host, che cosa deve rispondere un plugin di linguaggio e come il core usa ogni valore. [Scrivere un plugin](plugins.html) è l'introduzione breve; questa pagina è il contratto per intero. Ogni affermazione corrisponde al codice dell'host ([`packages/core/src/plugins`]({{tree-url}}/packages/core/src/plugins), [`packages/core/src/analyze.ts`]({{tree-url}}/packages/core/src/analyze.ts)), al pacchetto dell'API ([`packages/plugin-api`]({{tree-url}}/packages/plugin-api)) e agli schemi ([`packages/schema/schemas`]({{tree-url}}/packages/schema/schemas)) di questa versione.
 
@@ -580,7 +580,7 @@ Un risultato non valido solleva un `PluginError` che elenca ogni violazione con 
 
 ### 3. Il controllo del contratto
 
-`qualis plugin check <module>`, o `qualis plugin check --command <program> [args…]` per un plugin in un processo separato, carica il plugin come fa la CLI e, per ogni regola, ne analizza gli esempi: quello non conforme deve far scattare la regola (in un tipo di file qualsiasi del suo linguaggio), quello conforme no. Controlla ogni risultato con gli schemi e le [invarianti](#invariants) (misure coerenti, segnalazioni dentro il contenuto e delle regole attive, lo stesso risultato due volte), ed elenca ciò che ha trovato; una regola senza esempi è un avviso. Termina con 1 quando il plugin viola il contratto, quindi può essere usato nella tua CI. Esegue il plugin senza la domanda sull'attendibilità, perché sei tu a indicare il tuo codice; non usarlo su un plugin di cui non ti fidi. Controlla solo ciò che gli esempi mettono alla prova: il significato di una misura (se una riga di commento ha testo), le soppressioni e le posizioni dopo testo non ASCII spettano ai tuoi test. I plugin inclusi e gli esempi dei tutorial lo superano nei test di questo repository.
+`qualis plugin check <module>`, o `qualis plugin check --command <program> [args…]` per un plugin in un processo separato, carica il plugin come fa la CLI e, per ogni regola, ne analizza gli esempi: quello non conforme deve far scattare la regola (in un tipo di file qualsiasi del suo linguaggio), quello conforme no. Una regola che guarda più file li nomina nei suoi esempi: ciascuno inizia con un commento che contiene solo il percorso (`// order.ts`, `# order.rb`). Controlla ogni risultato con gli schemi e le [invarianti](#invariants) (misure coerenti, segnalazioni dentro il contenuto e delle regole attive, lo stesso risultato due volte), ed elenca ciò che ha trovato; una regola senza esempi è un avviso. Termina con 1 quando il plugin viola il contratto, quindi può essere usato nella tua CI. Esegue il plugin senza la domanda sull'attendibilità, perché sei tu a indicare il tuo codice; non usarlo su un plugin di cui non ti fidi. Controlla solo ciò che gli esempi mettono alla prova: il significato di una misura (se una riga di commento ha testo), le soppressioni e le posizioni dopo testo non ASCII spettano ai tuoi test. I plugin inclusi e gli esempi dei tutorial lo superano nei test di questo repository.
 
 ### 4. Prova rapida del protocollo
 

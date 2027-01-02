@@ -13,6 +13,7 @@ import {
   type PluginIssue,
   type PrepareContext,
 } from "@qualis/plugin-api";
+import { compilerHost } from "./compiler-host.js";
 import { executableLines } from "./executable-lines.js";
 import { halstead } from "./halstead.js";
 import { ProjectFacts } from "./project.js";
@@ -102,9 +103,12 @@ function createPlugin(): LanguagePlugin {
     }
 
     try {
+      const settings = compilerOptions(ctx.baseDir, options.tsconfig);
+
       state.program = ts.createProgram({
         rootNames: ctx.files.map((f) => f.absolutePath),
-        options: compilerOptions(ctx.baseDir, options.tsconfig),
+        options: settings,
+        host: compilerHost(settings, ctx.baseDir),
       });
 
       state.checker = state.program.getTypeChecker();

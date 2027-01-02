@@ -94,8 +94,10 @@ export const undeclaredPackage: Rule = {
       "The package is there only because another one brings it. When that one is updated or removed the program stops working, and nobody checks the version that is used.",
     exceptions:
       "The modules of Node.js, the paths of `tsconfig.json` and projects without a `package.json` are ignored.",
-    noncompliantExample: 'import chalk from "chalk"; // not in package.json',
-    compliantExample: 'import chalk from "chalk"; // "dependencies": { "chalk": "^5.0.0" }',
+    noncompliantExample:
+      '// report.ts\nimport chalk from "chalk";\n\n// package.json\n{ "dependencies": { "commander": "^14.0.0" } }',
+    compliantExample:
+      '// report.ts\nimport chalk from "chalk";\n\n// package.json\n{ "dependencies": { "chalk": "^5.0.0" } }',
     references: [REF.npmDependencies],
   }),
   visit(node, ctx) {

@@ -1,7 +1,7 @@
 ---
 title: 语言插件指南
 description: Qualis 语言插件的完整技术契约，面向要添加新编程语言的作者：协议、清单、规则、问题、位置、抑制、全部指标、错误、测试、打包和信任。
-source: efe0228d8162b634
+source: 94d3320cba1805f7
 ---
 本指南是为 Qualis 添加编程语言的作者准备的参考。它逐条消息、逐个字段地说明宿主发送什么、语言插件必须回应什么，以及核心如何使用每个值。[编写插件](plugins.html)是简短的介绍；本页则是完整的契约。这里的每项说明都与本版本的宿主代码（[`packages/core/src/plugins`]({{tree-url}}/packages/core/src/plugins)、[`packages/core/src/analyze.ts`]({{tree-url}}/packages/core/src/analyze.ts)）、API 包（[`packages/plugin-api`]({{tree-url}}/packages/plugin-api)）和 schema（[`packages/schema/schemas`]({{tree-url}}/packages/schema/schemas)）一致。
 
@@ -580,7 +580,7 @@ try {
 
 ### 3. 契约检查
 
-`qualis plugin check <module>`（进程插件则用 `qualis plugin check --command <program> [args…]`）以与 CLI 相同的方式加载插件，并分析每条规则的示例：不合规示例必须触发规则（在其语言的任何一种文件中），合规示例则不得触发。它按照 schema 和[不变量](#invariants)检查每个结果（度量彼此一致、问题位于内容之内且属于已启用的规则、两次运行结果相同），并列出发现的内容；没有示例的规则会产生警告。如果插件违反契约，它会以 1 退出，因此可以在您的 CI 中运行。它在运行插件时不会询问是否信任，因为您指定的是自己的代码；不要对您不信任的插件使用它。它只检查示例所涉及的内容：度量的含义（注释行是否有文本）、抑制，以及非 ASCII 文本之后的位置，都应由您自己的测试负责。内置插件和教程中的示例在本仓库的测试中都能通过该检查。
+`qualis plugin check <module>`（进程插件则用 `qualis plugin check --command <program> [args…]`）以与 CLI 相同的方式加载插件，并分析每条规则的示例：不合规示例必须触发规则（在其语言的任何一种文件中），合规示例则不得触发。查看多个文件的规则会在示例中写出它们的名称：每个文件以只包含路径的注释（`// order.ts`、`# order.rb`）开头。它按照 schema 和[不变量](#invariants)检查每个结果（度量彼此一致、问题位于内容之内且属于已启用的规则、两次运行结果相同），并列出发现的内容；没有示例的规则会产生警告。如果插件违反契约，它会以 1 退出，因此可以在您的 CI 中运行。它在运行插件时不会询问是否信任，因为您指定的是自己的代码；不要对您不信任的插件使用它。它只检查示例所涉及的内容：度量的含义（注释行是否有文本）、抑制，以及非 ASCII 文本之后的位置，都应由您自己的测试负责。内置插件和教程中的示例在本仓库的测试中都能通过该检查。
 
 ### 4. 协议冒烟测试
 

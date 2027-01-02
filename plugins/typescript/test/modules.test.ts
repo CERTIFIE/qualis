@@ -112,10 +112,9 @@ describe("undeclared-package", () => {
   });
 
   it("follows its examples", async () => {
-    const { noncompliantExample = "", compliantExample = "" } = definitionOf("undeclared-package") ?? {};
-    const without = { "package.json": "{}", "a.ts": noncompliantExample };
+    const { noncompliantExample, compliantExample } = definitionOf("undeclared-package") ?? {};
 
-    expect(await issuesOf("undeclared-package", without)).toHaveLength(1);
-    expect(await issuesOf("undeclared-package", { "package.json": PACKAGE, "a.ts": compliantExample })).toEqual([]);
+    expect(await issuesOf("undeclared-package", filesOf(noncompliantExample))).toHaveLength(1);
+    expect(await issuesOf("undeclared-package", filesOf(compliantExample))).toEqual([]);
   });
 });
