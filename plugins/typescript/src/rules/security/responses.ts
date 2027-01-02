@@ -99,6 +99,18 @@ function opensHeader(node: ts.Node): boolean {
   return name?.toLowerCase() === ORIGIN_HEADER && value === "*";
 }
 
+/** `res.setHeader("Access-Control-Allow-Origin", req.headers.origin)`: whoever asks is accepted. */
+function repeatsOrigin(node: ts.Node, ctx: RuleContext): boolean {
+  const [name, value] = ts.isCallExpression(node) ? node.arguments : [];
+
+  return (
+    stringValue(name)?.toLowerCase() === ORIGIN_HEADER &&
+    value !== undefined &&
+    /\borigin\b/i.test(value.getText(ctx.sf)) &&
+    isFromRequest(value, ctx)
+  );
+}
+
 export const openCors: Rule = {
   definition: define("open-cors", {
     name: "Letting every site read the answers should be reviewed",
@@ -113,7 +125,7 @@ export const openCors: Rule = {
     references: [REF.mdnCors, REF.cwe942],
   }),
   visit(node, ctx) {
-    if (opensHeader(node) || (ts.isCallExpression(node) && opensCors(node, ctx))) {
+    if (opensHeader(node) || repeatsOrigin(node, ctx) || (ts.isCallExpression(node) && opensCors(node, ctx))) {
       ctx.report(node, "Every site can read these answers; check that the data is public, or list the sites.");
     }
   },

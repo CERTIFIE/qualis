@@ -10,7 +10,7 @@ const fromEslintPack = createRequire(
 );
 
 /** The plugins of ESLint that this repository does not install. */
-const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest|import|import-x|n)\//;
+const NOT_INSTALLED = /^(react|jsx-a11y|vitest|jest|import|import-x|n|playwright|cypress|testing-library)\//;
 
 /** The rules a plugin prefix stands for, from the installed packages. */
 function installedRules(): Map<string, Set<string>> {
@@ -69,6 +69,27 @@ describe("equivalent rules of other linters", () => {
       "typescript:no-reflected-xss",
       "typescript:open-cors",
       "typescript:insecure-cookie",
+      "typescript:cross-site-cookie",
+      "typescript:weak-content-policy",
+      "typescript:weak-transport-security",
+      "typescript:open-framing",
+      "typescript:content-type-guessing",
+      "typescript:leaky-referrer",
+      "typescript:old-xss-filter",
+      "typescript:server-disclosure",
+      "typescript:shared-private-page",
+      "typescript:session-on-static-files",
+      "typescript:missing-security-headers",
+      "typescript:missing-authorization",
+      "typescript:unchecked-object-access",
+      "typescript:overposting",
+      "typescript:unbounded-page-size",
+      "typescript:login-without-limit",
+      "typescript:change-on-get",
+      "typescript:unverified-webhook",
+      "typescript:key-in-address",
+      "typescript:exposed-api-docs",
+      "typescript:open-graphql",
       "typescript:exposed-error",
       "typescript:unrestricted-upload",
       "typescript:logged-secret",
@@ -103,6 +124,15 @@ describe("equivalent rules of other linters", () => {
       "typescript:unstopped-timer",
       "typescript:cognitive-complexity",
       "typescript:commented-out-code",
+      "typescript:jquery-html-injection",
+      "typescript:jquery-remote-code",
+      "typescript:jquery-removed-api",
+      "typescript:jquery-sync-request",
+      "typescript:jquery-attribute-state",
+      "typescript:jquery-deprecated-event",
+      "typescript:jquery-unhandled-request",
+      "typescript:jquery-repeated-search",
+      "typescript:jquery-native-equivalent",
       "typescript:duplicate-function",
       "typescript:mergeable-if",
       "typescript:repeated-text",

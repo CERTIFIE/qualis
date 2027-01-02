@@ -1,3 +1,4 @@
+import { API } from "./rules/rails/api.js";
 import type { Rule } from "./rule.js";
 import { swappedArguments } from "./rules/arguments.js";
 import { noCommandInjection, noDebugger, noEval } from "./rules/code-execution.js";
@@ -57,6 +58,7 @@ import {
 } from "./rules/security/secrets.js";
 import { duplicateTestName, focusedTest, skippedTest, testWithoutCheck, unfinishedCheck } from "./rules/testing.js";
 import { ignoredResult, unreadCollection } from "./rules/unused-values.js";
+import { crossSiteCookie, HEADER_VALUES, sharedPrivatePage } from "./rules/security/headers.js";
 
 /** The rules about the language: they run on every Ruby file. */
 const RUBY_RULES: Rule[] = [
@@ -73,6 +75,9 @@ const RUBY_RULES: Rule[] = [
   archivePath,
   unverifiedJwt,
   insecureCookie,
+  crossSiteCookie,
+  ...HEADER_VALUES,
+  sharedPrivatePage,
   openCors,
   exposedError,
   weakPasswordHash,
@@ -133,6 +138,7 @@ export const RAILS_RULES: Rule[] = [
   railsNoUnescapedOutput,
   railsMissingAuthorization,
   railsUnrestrictedUpload,
+  ...API,
   railsAnchoredFormat,
   railsNoDisabledSsl,
   railsNoSkippedValidations,

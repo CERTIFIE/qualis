@@ -271,9 +271,9 @@ describe("the filters on a small screen", () => {
 
     await userEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("true");
-    expect(document.querySelector("#facets")?.className).toBe("open");
+    expect(screen.getByRole("complementary").className).toBe("open");
     await userEvent.click(button);
-    expect(document.querySelector("#facets")?.className).toBe("");
+    expect(screen.getByRole("complementary").className).toBe("");
   });
 });
 

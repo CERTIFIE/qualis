@@ -6,7 +6,7 @@ import { contains, isFunction, namedChildrenOf, sameNode, walk } from "../../syn
 import { define } from "../define.js";
 import { args, invocation, literalText, memberAssigned, simpleName } from "../expressions.js";
 import { alwaysTrue } from "../security.js";
-import { attributeName, attributesOf, bare, isAction, memberOf, nameOf } from "./request.js";
+import { attributeName, attributesOf, bare, isAction, isInCondition, memberOf, nameOf } from "./request.js";
 
 const ORIGIN_HEADER = "access-control-allow-origin";
 
@@ -18,7 +18,7 @@ function opensHeader(assignment: Node): boolean {
   const left = assignment.childForFieldName("left");
   const value = assignment.childForFieldName("right") ?? undefined;
 
-  if (!left || !isText(value, "*")) {
+  if (!left || (!isText(value, "*") && !repeatsOrigin(value))) {
     return false;
   }
 
@@ -26,6 +26,10 @@ function opensHeader(assignment: Node): boolean {
 
   return nameOf(left) === "AccessControlAllowOrigin" || isText(key, ORIGIN_HEADER);
 }
+
+/** `Headers["Access-Control-Allow-Origin"] = Request.Headers["Origin"]`: whoever asks is accepted. */
+const repeatsOrigin = (value: Node | undefined) =>
+  value !== undefined && /Request\.Headers(\.Origin|\["Origin"\])/i.test(value.text);
 
 /** Whether a call lets every site read the answers. */
 function opensCors(call: Node): boolean {
@@ -42,7 +46,7 @@ function opensCors(call: Node): boolean {
     case "Add":
     case "Append":
     case "TryAdd":
-      return isText(first, ORIGIN_HEADER) && isText(second, "*");
+      return isText(first, ORIGIN_HEADER) && (isText(second, "*") || repeatsOrigin(second));
     default:
       return false;
   }
@@ -201,16 +205,6 @@ function caughtName(node: Node): string | undefined {
   }
 
   return undefined;
-}
-
-function isInCondition(node: Node): boolean {
-  for (let n = node.parent; n; n = n.parent) {
-    if (n.type === "if_statement") {
-      return true;
-    }
-  }
-
-  return false;
 }
 
 export const exposedError: Rule = {

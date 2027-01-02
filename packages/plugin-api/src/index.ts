@@ -27,6 +27,9 @@ export { RegexRisk } from "./regex-risk.js";
 export { RuleRunner } from "./rule-runner.js";
 export { runTool, type ToolOptions } from "./run-tool.js";
 export { runStdioPlugin } from "./stdio.js";
+export { API_RULES } from "./api-rules.js";
+export { HEADER_RULES, type HeaderRuleId } from "./http-header-rules.js";
+export { HttpHeaders, type HeaderProblems } from "./http-headers.js";
 export { LineIndex, stripBom } from "./text.js";
 export { WebAddress } from "./web-address.js";
 export {

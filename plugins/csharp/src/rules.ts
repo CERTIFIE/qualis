@@ -1,4 +1,5 @@
 import type { Rule } from "./rule.js";
+import { API } from "./rules/security/api.js";
 import { swappedArguments } from "./rules/arguments.js";
 import { noAsyncVoid, noBlockingAsync } from "./rules/async.js";
 import { duplicateBranches, duplicateCondition, incompleteSwitch } from "./rules/branches.js";
@@ -49,6 +50,7 @@ import {
 import { fileTooLong, functionComplexity, tooManyParameters } from "./rules/size.js";
 import { dynamicSqlReview, noSqlInjection } from "./rules/sql.js";
 import { overwrittenParameter, unreadCollection } from "./rules/unused-values.js";
+import { crossSiteCookie, HEADER_VALUES, missingSecurityHeaders, sharedPrivatePage } from "./rules/security/headers.js";
 
 /** The rules of the plugin, in the order of its manifest. */
 
@@ -69,6 +71,11 @@ export const RULES: Rule[] = [
   missingAuthorization,
   overposting,
   insecureCookie,
+  crossSiteCookie,
+  ...HEADER_VALUES,
+  sharedPrivatePage,
+  missingSecurityHeaders,
+  ...API,
   openCors,
   exposedError,
   unrestrictedUpload,

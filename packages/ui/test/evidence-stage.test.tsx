@@ -141,7 +141,7 @@ describe("the stage of the evidence", () => {
     render(<EvidenceStage evidence={EVIDENCE} />);
 
     expect(document.querySelectorAll("[data-slot=evidence]")).toHaveLength(7);
-    expect(document.querySelectorAll("iframe")).toHaveLength(4);
+    expect(screen.getAllByTitle(/./).filter((element) => element.matches("iframe"))).toHaveLength(4);
     expect(document.querySelectorAll("[data-slot=evidence][inert]")).toHaveLength(1);
   });
 
