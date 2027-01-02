@@ -5,6 +5,9 @@ import { analyzeSnippet } from "./helpers.js";
 
 const ruleIds = (analysis: FileAnalysis) => analysis.issues.map((i) => i.ruleId);
 
+/** Whether an example is written in JSX. */
+const isMarkup = (example: string) => /(=|=>|\(|return|&&|\?)\s*<[a-z>]/i.test(example);
+
 describe("rule examples", () => {
   const definitions = RULES.map((r) => r.definition);
 
@@ -28,14 +31,14 @@ describe("rule examples", () => {
 
   it.each(noncompliant)("%s reports its noncompliant example", async (id, example) => {
     const result = await analyzeSnippet(example, {
-      ext: example.includes("<") && id.includes("html") ? ".tsx" : ".ts",
+      ext: isMarkup(example) ? ".tsx" : ".ts",
     });
 
     expect(ruleIds(result)).toContain(id);
   });
 
   it.each(compliant)("%s accepts its compliant example", async (id, example) => {
-    expect(ruleIds(await analyzeSnippet(example))).not.toContain(id);
+    expect(ruleIds(await analyzeSnippet(example, { ext: isMarkup(example) ? ".tsx" : ".ts" }))).not.toContain(id);
   });
 });
 

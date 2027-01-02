@@ -15,6 +15,48 @@ import { dangerousHtmlReview, noUnsafeHtmlSink } from "./rules/html.js";
 import { wrongLoopCounter } from "./rules/loops.js";
 import { boundaryComparison, floatEquality, identicalOperands } from "./rules/operands.js";
 import { noFloatingPromises } from "./rules/promises.js";
+import {
+  noNosqlInjection,
+  noOpenRedirect,
+  noPathTraversal,
+  noPrototypePollution,
+  noRequestCode,
+  noRequestRegex,
+  noSsrf,
+  noUnsafeDeserialization,
+} from "./rules/security/injection.js";
+import {
+  exposedError,
+  insecureCookie,
+  noReflectedXss,
+  openCors,
+  unrestrictedUpload,
+} from "./rules/security/responses.js";
+import { logInjection, loggedSecret } from "./rules/security/logs.js";
+import {
+  predictableSecret,
+  storedToken,
+  timingUnsafeComparison,
+  unverifiedJwt,
+  weakPasswordHash,
+} from "./rules/security/secrets.js";
+import {
+  fixedIv,
+  noClearText,
+  noExternalEntities,
+  noOldTls,
+  shortRsaKey,
+  slowRegex,
+} from "./rules/security/encryption.js";
+import {
+  incompleteEscape,
+  looseDomainCheck,
+  openElectronWindow,
+  openFrame,
+  scriptUrl,
+  uncheckedMessage,
+} from "./rules/security/browser.js";
+import { archivePath, worldWritable } from "./rules/security/files.js";
 import { fileTooLong, functionComplexity, tooManyParameters } from "./rules/size.js";
 import { dynamicSqlReview, noSqlInjection } from "./rules/sql.js";
 import { unstoppedTimer } from "./rules/timers.js";
@@ -33,6 +75,40 @@ export const RULES: Rule[] = [
   dynamicSqlReview,
   noUnsafeHtmlSink,
   dangerousHtmlReview,
+  noSsrf,
+  noPathTraversal,
+  noRequestCode,
+  noNosqlInjection,
+  noOpenRedirect,
+  noPrototypePollution,
+  noRequestRegex,
+  noUnsafeDeserialization,
+  noReflectedXss,
+  openCors,
+  insecureCookie,
+  exposedError,
+  unrestrictedUpload,
+  loggedSecret,
+  logInjection,
+  unverifiedJwt,
+  predictableSecret,
+  weakPasswordHash,
+  timingUnsafeComparison,
+  storedToken,
+  noOldTls,
+  fixedIv,
+  shortRsaKey,
+  noClearText,
+  noExternalEntities,
+  slowRegex,
+  uncheckedMessage,
+  incompleteEscape,
+  looseDomainCheck,
+  scriptUrl,
+  openFrame,
+  openElectronWindow,
+  archivePath,
+  worldWritable,
   noDebugger,
 
   noCompareNaN,

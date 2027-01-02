@@ -23,10 +23,12 @@ export * from "./protocol.js";
 export { Credentials } from "./credentials.js";
 export { findExecutable } from "./executables.js";
 export type { RuleImplementation } from "./rule-implementation.js";
+export { RegexRisk } from "./regex-risk.js";
 export { RuleRunner } from "./rule-runner.js";
 export { runTool, type ToolOptions } from "./run-tool.js";
 export { runStdioPlugin } from "./stdio.js";
 export { LineIndex, stripBom } from "./text.js";
+export { WebAddress } from "./web-address.js";
 export {
   HalsteadCounter,
   isMeaningfulCommentText,
