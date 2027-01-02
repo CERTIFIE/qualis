@@ -21,6 +21,7 @@ function latest(over: Partial<MemberLatest> = {}): MemberLatest {
     issues: 10,
     debtMinutes: 60,
     debtRatio: 1,
+    tags: [],
     ...over,
   };
 }

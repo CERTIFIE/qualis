@@ -1,7 +1,7 @@
 ---
 title: Konfiguration
 description: Die Datei qualis.config.json: Dateien, Plugins, Regeln, Berichte, neuer Code, Quality Gate und Ausgabe.
-source: feaa1dbd57ac165d
+source: cb008c5ea880f786
 ---
 Qualis liest `qualis.config.json` (oder `.qualis.json`) aus dem Stammverzeichnis des Projekts. Jedes Feld ist optional; `qualis init` schreibt eine Ausgangsdatei. Die Datei wird gegen [config.schema.json](schemas/config.schema.json) validiert, und eine ungültige Datei beendet die Analyse mit Exit-Code 2.
 
@@ -19,6 +19,23 @@ Qualis liest `qualis.config.json` (oder `.qualis.json`) aus dem Stammverzeichnis
   },
   "output": { "dir": ".qualis", "formats": ["json", "sarif"] }
 }
+```
+
+## Woraus ein Projekt besteht
+
+Qualis sieht sich die Pakete, die Dateien und den Code ohne die Tests an und gibt dem Projekt die passenden Tags. Sie stehen im Bericht, im Terminal und in der [Weboberfläche](web-ui.html); eine Solution hat die Tags aller ihrer Projekte.
+
+| Tag | Wann |
+|---|---|
+| `frontend` | Seiten und Stile: ein Framework für Seiten wie React oder Blazor, Views (`.cshtml`, `.erb`, `.tsx`…), Stylesheets. |
+| `backend` | Ein Server: Express, Fastify, NestJS, ASP.NET Core, Rails und ähnliche, Routen von Next.js, ein `createServer()`. |
+| `api` | Ein Backend, das auch fremde Programme aufrufen können, nicht nur die eigenen Seiten. Eines davon genügt: Es liest den API-Schlüssel des Aufrufers, gibt anderen Anwendungen Tokens, empfängt Webhooks oder antwortet den Seiten jeder Website. Eine OpenAPI-Beschreibung zählt nur zusammen mit versionierten Adressen (`/v1/…`), weil viele Server ihre Funktionen für die eigenen Seiten beschreiben. |
+| `database` | Ein Treiber oder ein ORM, Migrationen, ein Schema oder `.sql`-Dateien. |
+
+Die Sicherheitsregeln für APIs hängen nicht von den Tags ab: Sie laufen für jeden Server. Wer eine API aufruft, steht nicht immer im Code: Fehlt ein Tag oder ist einer falsch, setze alle von Hand. Die Liste ersetzt, was Qualis findet, und `[]` bedeutet keine:
+
+```json
+{ "project": { "tags": ["backend", "api", "database"] } }
 ```
 
 ## Mehrere Projekte
@@ -50,7 +67,7 @@ Ordner mit den Namen `bin`, `build` und `coverage` können Quellcode enthalten o
 
 | Feld | Standard | Bedeutung |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Muster für Testcode. Ersetzt die Standardliste; `[]` behandelt jede Datei als Produktivcode. |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/*.cy.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/e2e/**`, `**/cypress/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | Muster für Testcode. Ersetzt die Standardliste; `[]` behandelt jede Datei als Produktivcode. |
 
 Die Standardwerte lassen Ordner wie `testing/` aus, die Testhilfen, aber auch Produktivcode enthalten können (eine Dokumentationsseite, eine ausgelieferte `*.Testing`-Bibliothek). Füge sie hinzu, wenn sie Testcode sind:
 
@@ -88,7 +105,7 @@ Jeder Schlüssel in `rules` ist eine Regel-ID. Der Wert ist einer von diesen:
 
 Unbekannte Regel-IDs und Parameter erscheinen als Warnungen in den Diagnosen des Berichts. Regeln importierter Berichte (`external:<tool>:<rule>`, siehe [Externe Befunde](external-issues.html)) akzeptieren dieselben Einstellungen, außer `params`. Der [Regelkatalog](rules/index.html) führt jede Regel mit ihren Parametern auf.
 
-Einige Regeln sind standardmäßig ausgeschaltet, weil ihr Nutzen vom Projekt abhängt: mehrfach geschriebene Texte (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), Zahlen ohne Namen (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`) und Ausgaben auf der Konsole (`eslint:no-console`, `csharp:console-output`). Sie werden mit `"on"` oder mit Parametern eingeschaltet:
+Einige Regeln sind standardmäßig ausgeschaltet, weil ihr Nutzen vom Projekt abhängt: mehrfach geschriebene Texte (`typescript:repeated-text`, `csharp:repeated-text`, `ruby:repeated-text`), Zahlen ohne Namen (`eslint:no-magic-numbers`, `eslint:ts-no-magic-numbers`, `csharp:magic-number`, `ruby:magic-number`), Ausgaben auf der Konsole (`eslint:no-console`, `csharp:console-output`), die Sicherheitsheader, die ein Server nicht sendet (`typescript:missing-security-headers`, `csharp:missing-security-headers`), und jQuery, wo die Sprache genügt (`typescript:jquery-native-equivalent`). Sie werden mit `"on"` oder mit Parametern eingeschaltet:
 
 ```json
 {

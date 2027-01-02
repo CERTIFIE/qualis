@@ -5,6 +5,7 @@ import { ComplexitySection } from "./complexity-section.js";
 import { DependenciesSection } from "./dependencies-section.js";
 import { DiagnosticsSection } from "./diagnostics-section.js";
 import { EnvironmentSection } from "./environment-section.js";
+import { ProjectTagsText } from "./project-tags-text.js";
 import { GateSection } from "./gate-section.js";
 import { MeasuresSection } from "./measures-section.js";
 import { TestsSection } from "./tests-section.js";
@@ -18,6 +19,7 @@ export class ReportSummary {
     return [
       "",
       ReportSummary.title(report),
+      ...ProjectTagsText.lines(report.project.tags),
       "",
       ...GateSection.lines(report.qualityGate),
       "",

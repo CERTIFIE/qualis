@@ -42,6 +42,7 @@ export function MemberPanel({ solution, project, place, count }: MemberPanelProp
               {project.name}
             </>
           }
+          tags={latest?.tags}
           status={
             latest ? <GateStamp status={latest.gate} /> : <StatusBadge status="no-data" label={t("term.noAnalysis")} />
           }

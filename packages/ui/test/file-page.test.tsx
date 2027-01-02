@@ -20,8 +20,10 @@ afterAll(() => demo.stop());
 const open = async (path: string, query: Query = {}) =>
   show(await page.default(props({ project: "web-shop" }, { path, ...query })));
 
+const lines = () => screen.queryAllByRole("row", { hidden: true }).filter(({ id }) => id.startsWith("L"));
+
 const line = (n: number) => {
-  const row = document.querySelector<HTMLElement>(`#L${n}`);
+  const row = lines().find(({ id }) => id === `L${n}`);
 
   if (!row) {
     throw new Error(`No line ${n}`);
@@ -49,7 +51,7 @@ describe("the source of a file", () => {
   it("is read from the project folder, unchanged since the analysis", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Web shop");
     expect(pageText()).toContain(`Read from ${demo.root}/web-shop/${TOTAL} · unchanged since the analysis`);
-    expect(document.querySelectorAll("tr[id^=L]")).toHaveLength(27);
+    expect(lines()).toHaveLength(27);
     expect(textOf(line(5))).toBe("5 let sum = 0;");
   });
 
@@ -163,7 +165,7 @@ describe("a source that is not what was analysed", () => {
 
     expect(pageText()).toContain("Source not available");
     expect(pageText()).toContain(why);
-    expect(document.querySelectorAll("tr[id^=L]")).toHaveLength(0);
+    expect(lines()).toHaveLength(0);
   });
 
   it("still lists issues and coverage by line", async () => {

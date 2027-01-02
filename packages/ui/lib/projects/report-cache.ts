@@ -118,6 +118,7 @@ export class ReportCache {
       gate: report.qualityGate.status,
       gateReasons: GateReasons.of(report.qualityGate),
       ratings: o.ratings,
+      tags: report.project.tags ?? [],
       coverage: o.coverage?.coverage ?? null,
       linesToCover: o.coverage?.linesToCover ?? null,
       duplication: o.duplication.duplicatedLinesDensity,

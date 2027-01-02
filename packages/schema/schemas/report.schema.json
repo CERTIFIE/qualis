@@ -99,6 +99,24 @@
         },
         "name": {
           "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "What the project is made of.",
+          "items": {
+            "$ref": "urn:qualis:schema:common:1#/$defs/ProjectTag"
+          }
+        },
+        "tagFiles": {
+          "type": "object",
+          "description": "The file that shows each tag the analysis found, relative to the project; a tag of the configuration has none.",
+          "propertyNames": {
+            "$ref": "urn:qualis:schema:common:1#/$defs/ProjectTag"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     },

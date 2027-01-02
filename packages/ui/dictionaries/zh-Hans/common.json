@@ -182,6 +182,19 @@
     "no-data": "无数据",
     "passed": "通过"
   },
+  "tag": {
+    "api": "API",
+    "backend": "后端",
+    "database": "数据库",
+    "foundIn": "在 {file} 中找到",
+    "frontend": "前端"
+  },
+  "tagAbout": {
+    "api": "除了自己的页面，其他人的程序也可以调用它",
+    "backend": "在服务器上运行的代码",
+    "database": "将数据保存在数据库中",
+    "frontend": "人们看到的页面和样式"
+  },
   "term": {
     "analysis": "分析",
     "complexity": "复杂度",

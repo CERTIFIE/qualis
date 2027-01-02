@@ -12,7 +12,7 @@ const ORIGIN_HEADER = "access-control-allow-origin";
 const nameIn = (key: Node) => (key.type === "simple_symbol" ? key.text.slice(1) : (literalText(key) ?? ""));
 
 /** The key and the value of `headers["A"] = "b"` and of `"A" => "b"`. */
-function entryOf(node: Node): { object: Node | undefined; key: string; value: Node } | undefined {
+export function entryOf(node: Node): { object: Node | undefined; key: string; value: Node } | undefined {
   if (node.type === "pair") {
     const value = node.childForFieldName("value");
 
@@ -25,6 +25,10 @@ function entryOf(node: Node): { object: Node | undefined; key: string; value: No
 
   return object && key && value ? { object, key: nameIn(key), value } : undefined;
 }
+
+/** `request.headers["Origin"]`: whoever asks is accepted. */
+const repeatsOrigin = (value: Node) =>
+  /^request\.(headers|env)\[["'](HTTP_)?ORIGIN["']\]$|^request\.origin$/i.test(value.text);
 
 export const openCors: Rule = {
   definition: define("open-cors", {
@@ -44,7 +48,9 @@ export const openCors: Rule = {
     const isOption = name === "origins" && receiver === null && args.some((arg) => literalText(arg) === "*");
     const entry = entryOf(node);
 
-    if (isOption || (entry?.key.toLowerCase() === ORIGIN_HEADER && literalText(entry.value) === "*")) {
+    const isHeader = entry?.key.toLowerCase() === ORIGIN_HEADER;
+
+    if (isOption || (isHeader && (literalText(entry.value) === "*" || repeatsOrigin(entry.value)))) {
       ctx.report(node, "Every site can read these answers; check that the data is public, or list the sites.");
     }
   },

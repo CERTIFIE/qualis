@@ -1,13 +1,13 @@
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { SOLUTION_SCHEMA_VERSION, type SolutionIndex } from "@qualis/schema";
+import { PROJECT_TAGS, SOLUTION_SCHEMA_VERSION, type ProjectTag, type SolutionIndex } from "@qualis/schema";
 import { ProjectBoundary } from "../project-boundary.js";
 import { ProjectFolders } from "./project-folders.js";
 
 /** The members a solution index lists. */
 export type IndexedSolution = {
   name: string;
-  members: Array<{ path: string; key: string; name: string; report?: string }>;
+  members: Array<{ path: string; key: string; name: string; report?: string; tags?: ProjectTag[] }>;
 };
 
 /** `<output>/solution.json`: the index of the reports of a solution's members. */
@@ -43,11 +43,13 @@ export class SolutionIndexFile {
       schemaVersion: SOLUTION_SCHEMA_VERSION,
       name: solution.name,
       analyzedAt: new Date().toISOString(),
+      tags: PROJECT_TAGS.filter((tag) => solution.members.some((m) => m.tags?.includes(tag))),
       members: solution.members.map((m) => ({
         path: m.path,
         key: m.key,
         name: m.name,
         ...(m.report && { report: m.report }),
+        ...(m.tags && { tags: m.tags }),
       })),
     };
     const temp = `${file}.${process.pid}.tmp`;

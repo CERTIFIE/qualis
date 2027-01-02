@@ -812,6 +812,15 @@
           }
         }
       }
+    },
+    "ProjectTag": {
+      "description": "What a project is made of. `api` is for a server that programs of others can call, not only its own pages.",
+      "enum": [
+        "frontend",
+        "backend",
+        "api",
+        "database"
+      ]
     }
   }
 }

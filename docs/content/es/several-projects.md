@@ -1,7 +1,7 @@
 ---
 title: Varios proyectos en una carpeta
 description: Monorepos, workspaces y soluciones .NET: analiza una carpeta como un proyecto o como una solución con un informe por proyecto.
-source: 969a6dbdfa2d6c37
+source: be722da6a807164b
 ---
 La carpeta donde se ejecuta `qualis analyze` es el proyecto, y su `.qualis/` contiene el análisis de todo lo que hay dentro. Cuando esa carpeta contiene claramente varios proyectos, como un monorepo con workspaces o una solución .NET con varios `.csproj`, Qualis no decide por su cuenta si es un proyecto o una solución: lo pregunta una vez y guarda la respuesta en `qualis.config.json`, para que la pregunta no se repita y la CI haga lo mismo que el equipo del desarrollador.
 
@@ -75,7 +75,7 @@ Un valor predeterminado silencioso haría que la CI diera un resultado distinto 
 ## Qué escribe el análisis de una solución
 
 - Cada proyecto se analiza como un proyecto normal, desde su propia carpeta: su propio `.qualis/report.json` y `history/`, y su propia clave y nombre (de su configuración o, si no, del nombre de su paquete o `.csproj`). Los globs de los informes de cobertura y pruebas se buscan **en la carpeta de cada proyecto**, así que `coverage/lcov.info` es la cobertura del proyecto en el que está, y un proyecto sin informe no tiene cobertura en lugar de diluir la de los demás.
-- La raíz recibe `.qualis/solution.json`, un pequeño índice ([solution.schema.json](schemas/solution.schema.json)): el nombre de la solución y, para cada miembro, su carpeta, clave, nombre e informe más reciente. Solo declara la pertenencia; las métricas combinadas se calculan a partir del último informe de cada miembro.
+- La raíz recibe `.qualis/solution.json`, un pequeño índice ([solution.schema.json](schemas/solution.schema.json)): el nombre de la solución y, para cada miembro, su carpeta, clave, nombre, informe más reciente y [etiquetas](configuration.html#what-a-project-is-made-of), con las etiquetas de toda la solución. Las métricas combinadas se calculan a partir del último informe de cada miembro.
 - El terminal muestra el resumen de la solución: una línea por proyecto con su gate, calificaciones, cobertura e incidencias, la peor calificación de cada tipo y la cobertura ponderada por líneas por cubrir, con cuántos proyectos tienen cobertura. El código de salida es `1` cuando falla el quality gate de algún proyecto y `2` cuando no se pudo analizar un proyecto.
 - [Qualis UI](web-ui.html) importa una carpeta con `.qualis/solution.json` como una solución con ese nombre y esos proyectos.
 

@@ -182,6 +182,7 @@ export interface ReportParts {
   overall?: Partial<Report["measures"]["overall"]>;
   analysis?: Partial<Report["analysis"]>;
   more?: Partial<Report>;
+  project?: Partial<Report["project"]>;
 }
 
 /** A valid report: the parts given, and the measures that follow from the files and the issues. */
@@ -196,6 +197,7 @@ export function report({
   overall,
   analysis,
   more,
+  project,
 }: ReportParts): Report {
   const functions = files.flatMap((f) => f.functions);
   const complexities = functions.map((f) => f.complexity);
@@ -232,7 +234,7 @@ export function report({
         },
       ],
     },
-    project: { key, name },
+    project: { key, name, ...project },
     analysis: {
       id: `${key}-${finishedAt}`,
       startedAt: finishedAt,

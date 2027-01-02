@@ -17,6 +17,22 @@ const vitest = (title: string, anchor: string): Reference => ({
   title,
   url: `https://vitest.dev/api/${anchor}`,
 });
+const playwright = (title: string, page: string): Reference => ({
+  publisher: "Playwright",
+  title,
+  url: `https://playwright.dev/docs/${page}`,
+});
+const cypress = (title: string, page: string): Reference => ({
+  publisher: "Cypress Documentation",
+  title,
+  url: `https://docs.cypress.io/${page}`,
+});
+const testingLibrary = (title: string, page: string): Reference => ({
+  publisher: "Testing Library",
+  title,
+  url: `https://testing-library.com/docs/${page}`,
+});
+const jquery = (title: string, url: string): Reference => ({ publisher: "jQuery", title, url });
 const mdn = (title: string, url: string): Reference => ({ publisher: "MDN Web Docs", title, url });
 const node = (title: string, url: string): Reference => ({ publisher: "Node.js Documentation", title, url });
 const owasp = (title: string, url: string): Reference => ({ publisher: "OWASP", title, url });
@@ -56,6 +72,35 @@ export const REF = {
   cwe835: cwe(835, "Loop with Unreachable Exit Condition ('Infinite Loop')"),
   cwe1041: cwe(1041, "Use of Redundant Code"),
   cwe1077: cwe(1077, "Floating Point Comparison with Incorrect Operator"),
+
+  cwe524: cwe(524, "Use of Cache Containing Sensitive Information"),
+  cwe829: cwe(829, "Inclusion of Functionality from Untrusted Control Sphere"),
+  cwe200: cwe(200, "Exposure of Sensitive Information to an Unauthorized Actor"),
+  cwe862: cwe(862, "Missing Authorization"),
+  cwe915: cwe(915, "Improperly Controlled Modification of Dynamically-Determined Object Attributes"),
+  owaspFunctionLevel: owasp(
+    "API5:2023 Broken Function Level Authorization",
+    "https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/",
+  ),
+  owaspProperty: owasp(
+    "API3:2023 Broken Object Property Level Authorization",
+    "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+  ),
+  owaspMassAssignment: owasp(
+    "Mass Assignment Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+  ),
+  owaspGraphql: owasp("GraphQL Cheat Sheet", "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html"),
+  cwe693: cwe(693, "Protection Mechanism Failure"),
+  owaspHeaders: owasp(
+    "HTTP Headers Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+  ),
+  expressStatic: {
+    publisher: "Express",
+    title: "Serving static files in Express",
+    url: "https://expressjs.com/en/starter/static-files.html",
+  } satisfies Reference,
 
   cwe20: cwe(20, "Improper Input Validation"),
   cwe22: cwe(22, "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"),
@@ -399,6 +444,40 @@ export const REF = {
   vitestSkip: vitest("Test API Reference: test.skip", "#test-skip"),
   vitestTest: vitest("Test API Reference: test", "#test"),
   vitestExpect: vitest("expect", "expect"),
+  playwrightWaiting: playwright("Page: page.waitForTimeout()", "api/class-page#page-wait-for-timeout"),
+  playwrightLoadState: playwright("Page: page.waitForLoadState()", "api/class-page#page-wait-for-load-state"),
+  playwrightAssertions: playwright("Assertions", "test-assertions"),
+  playwrightDebug: playwright("Debugging Tests", "debug"),
+  playwrightActionability: playwright("Auto-waiting: Forcing actions", "actionability#forcing-actions"),
+  playwrightBest: playwright("Best Practices: Use web first assertions", "best-practices#use-web-first-assertions"),
+  playwrightHandles: playwright("Handles", "handles"),
+  cypressWaiting: cypress(
+    "Best practices: Unnecessary Waiting",
+    "app/core-concepts/best-practices#Unnecessary-Waiting",
+  ),
+  cypressReturned: cypress(
+    "Best practices: Assigning Return Values",
+    "app/core-concepts/best-practices#Assigning-Return-Values",
+  ),
+  cypressDebug: cypress("pause", "api/commands/pause"),
+  cypressActionability: cypress("Interacting with Elements", "app/core-concepts/interacting-with-elements"),
+  cypressRetry: cypress("Retry-ability", "app/core-concepts/retry-ability"),
+  cypressQueue: cypress("Introduction to Cypress", "app/core-concepts/introduction-to-cypress"),
+  testingDebug: testingLibrary("Debugging", "dom-testing-library/api-debugging/"),
+  testingAsync: testingLibrary("Async Methods", "dom-testing-library/api-async/"),
+  testingQueries: testingLibrary("About Queries: Types of Queries", "queries/about/#types-of-queries"),
+  testingGone: testingLibrary("Appearance and Disappearance", "guide-disappearance/"),
+  testingManual: testingLibrary("About Queries: Manual Queries", "queries/about/#manual-queries"),
+  jqueryHtml: jquery("jQuery API: .html()", "https://api.jquery.com/html/"),
+  jqueryAjax: jquery("jQuery API: jQuery.ajax()", "https://api.jquery.com/jQuery.ajax/"),
+  jqueryProp: jquery("jQuery API: .prop()", "https://api.jquery.com/prop/"),
+  jqueryUpgrade19: jquery("jQuery Core 1.9 Upgrade Guide", "https://jquery.com/upgrade-guide/1.9/"),
+  jqueryUpgrade3: jquery("jQuery Core 3.0 Upgrade Guide", "https://jquery.com/upgrade-guide/3.0/"),
+  jqueryUpgrade4: jquery("jQuery Core 4.0 Upgrade Guide", "https://jquery.com/upgrade-guide/4.0/"),
+  jquerySelectors: jquery(
+    "jQuery Learning Center: Selecting Elements",
+    "https://learn.jquery.com/using-jquery-core/selecting-elements/",
+  ),
   mdnCyclicImports: mdn(
     "JavaScript modules: cyclic imports",
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#cyclic_imports",

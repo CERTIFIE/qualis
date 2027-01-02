@@ -1,4 +1,4 @@
-import type { Ratings } from "@qualis/schema";
+import type { ProjectTag, Ratings } from "@qualis/schema";
 import type { GateSummary } from "@/types/gate-summary";
 
 export type RatingKey = keyof Ratings;
@@ -19,6 +19,8 @@ export interface SolutionMetrics {
   /** Names of the projects that have the worst rating of each kind. */
   worstBy: Record<RatingKey, string[]>;
   gate: GateSummary;
+  /** What its projects are made of, each tag once. */
+  tags: ProjectTag[];
   lowestCoverage: { key: string; name: string; coverage: number } | null;
   /** Lines of code per analysed project, largest first. */
   shares: Array<{ key: string; name: string; ncloc: number }>;

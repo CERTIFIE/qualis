@@ -77,6 +77,7 @@ export const REF = {
   ),
   railsConstantize: railsApi("String#constantize", "String.html#method-i-constantize"),
   railsRegex: railsGuide("Securing Rails Applications: Regular Expressions", "security.html#regular-expressions"),
+  railsRateLimit: railsApi("ActionController::RateLimiting", "ActionController/RateLimiting/ClassMethods.html"),
   railsHsts: railsGuide(
     "Securing Rails Applications: Strict-Transport-Security Header",
     "security.html#strict-transport-security-header",

@@ -1,7 +1,7 @@
 ---
 title: Mehrere Projekte in einem Ordner
 description: Monorepos, Workspaces und .NET-Solutions: einen Ordner als ein Projekt analysieren oder als Solution mit einem Bericht je Projekt.
-source: 969a6dbdfa2d6c37
+source: be722da6a807164b
 ---
 Der Ordner, in dem `qualis analyze` läuft, ist das Projekt, und sein `.qualis/` enthält die Analyse von allem darunter. Enthält dieser Ordner erkennbar mehrere Projekte, etwa ein Monorepo mit Workspaces oder eine .NET-Solution mit mehreren `.csproj`, entscheidet Qualis nicht allein, ob es ein Projekt oder eine Solution ist: Es fragt einmal und speichert die Antwort in `qualis.config.json`. So kommt die Frage nicht wieder, und die CI macht dasselbe wie der Entwicklungsrechner.
 
@@ -75,7 +75,7 @@ Ein stillschweigender Standard würde dazu führen, dass die CI ein anderes Erge
 ## Was die Analyse einer Solution schreibt
 
 - Jedes Projekt wird wie ein normales Projekt aus seinem eigenen Ordner analysiert: mit eigener `.qualis/report.json` und eigenem `history/`, eigenem Projektschlüssel und eigenem Namen (aus seiner Konfiguration, sonst der Name seines Pakets oder seiner `.csproj`). Globs für Abdeckungs- und Testberichte werden **im Ordner jedes Projekts** gesucht. `coverage/lcov.info` ist also die Abdeckung des Projekts, in dem sie liegt, und ein Projekt ohne Bericht hat keine Abdeckung, statt die der anderen zu verwässern.
-- Das Stammverzeichnis erhält `.qualis/solution.json`, einen kleinen Index ([solution.schema.json](schemas/solution.schema.json)): den Namen der Solution und für jedes Mitglied Ordner, Schlüssel, Name und neuesten Bericht. Er beschreibt nur die Zugehörigkeit; die zusammengefassten Metriken werden aus dem neuesten Bericht jedes Mitglieds berechnet.
+- Das Stammverzeichnis erhält `.qualis/solution.json`, einen kleinen Index ([solution.schema.json](schemas/solution.schema.json)): den Namen der Solution und für jedes Mitglied Ordner, Schlüssel, Name, neuesten Bericht und [Tags](configuration.html#what-a-project-is-made-of), dazu die Tags der ganzen Solution. Die zusammengefassten Metriken werden aus dem neuesten Bericht jedes Mitglieds berechnet.
 - Das Terminal zeigt die Zusammenfassung der Solution: eine Zeile je Projekt mit Gate, Bewertungen, Abdeckung und Befunden, die schlechteste Bewertung jeder Art und die nach abzudeckenden Zeilen gewichtete Abdeckung mit der Zahl der Projekte, die eine haben. Der Exit-Code ist `1`, wenn das Quality Gate eines Projekts nicht bestanden ist, und `2`, wenn ein Projekt nicht analysiert werden konnte.
 - Die [Qualis UI](web-ui.html) importiert einen Ordner mit `.qualis/solution.json` als Solution mit diesem Namen und diesen Projekten.
 

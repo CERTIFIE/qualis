@@ -1,9 +1,9 @@
 ---
 title: 报告格式
 description: report.json 的结构，以 JSON Schema 形式发布，让任何人都能构建查看器。
-source: 31f422df05ff6476
+source: eadadfd6690f92f7
 ---
-`report.json` 是分析器与显示其结果的工具之间的唯一接口。分析器将它写入项目的 `.qualis/` 文件夹，并在 `.qualis/history/` 中保存每次近期分析的副本。它由 [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）描述，并用 `schemaVersion` 标明版本（目前为 `1.1.0`）：次要版本可以添加字段，但绝不会移除或更改字段。`@qualis/schema` 导出 TypeScript 类型，`qualis validate` 可检查任何文件。
+`report.json` 是分析器与显示其结果的工具之间的唯一接口。分析器将它写入项目的 `.qualis/` 文件夹，并在 `.qualis/history/` 中保存每次近期分析的副本。它由 [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）描述，并用 `schemaVersion` 标明版本（目前为 `1.2.0`）：次要版本可以添加字段，但绝不会移除或更改字段。`@qualis/schema` 导出 TypeScript 类型，`qualis validate` 可检查任何文件。
 
 所有路径都相对于项目根目录，并使用正斜杠。行和列从 1 开始，列以 UTF-16 代码单元计，`endColumn` 不包含在内，与 SARIF 相同。
 
@@ -13,7 +13,7 @@ source: 31f422df05ff6476
 |---|---|
 | `schemaVersion` | 报告格式的版本。 |
 | `tool` | Qualis 的版本和所用的插件（id、版本、传输方式、语言）。 |
-| `project` | `key` 和 `name`。 |
+| `project` | `key` 和 `name`；`tags`：项目由什么组成（`frontend`、`backend`、`api`、`database`）；`tagFiles`：体现每个标签的文件。 |
 | `analysis` | id、开始和结束时间、时长、git 修订版本和分支、新代码参考和合并基础；没有新代码时，`newCodeStatus` 说明原因（`disabled`、`reference-branch` 或 `unavailable`，附带消息）；`parameters`：计算评级、重复和覆盖率时使用的设置（每行开发成本、可维护性阈值、重复阈值、覆盖率报告中缺失的文件如何计算，以及依赖检查的设置）；`phases`：每个阶段所用的时间（`commands`、`vcs`、`plugins`、`files`、`external issues`、`duplication`、`coverage`、`tests`、`dependencies`、`measures`），用于查看缓慢的分析把时间花在了哪里。 |
 | `qualityGate` | 名称、`passed` 或 `failed`，以及每个条件的实际值和状态；没有数据的条件还有 `reason` 和所应用的 `onNoData` 策略。 |
 | `measures.overall` | 项目度量（见下文）。 |

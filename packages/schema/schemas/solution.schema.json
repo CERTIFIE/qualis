@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:qualis:schema:solution:1",
   "title": "Qualis solution index (.qualis/solution.json)",
-  "description": "Written in the root folder of a solution analysis. It declares membership only: each member has its own report in <member>/<output.dir>/report.json, and solution metrics are computed from those reports.",
+  "description": "Written in the root folder of a solution analysis. It lists the members and what they are made of: each member has its own report in <member>/<output.dir>/report.json, and solution metrics are computed from those reports.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -25,6 +25,14 @@
       "type": "string",
       "format": "date-time",
       "description": "When the solution was last analysed from its root."
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "What the solution is made of: the tags of its members.",
+      "items": {
+        "$ref": "urn:qualis:schema:common:1#/$defs/ProjectTag"
+      }
     },
     "members": {
       "type": "array",
@@ -51,6 +59,14 @@
           "report": {
             "type": "string",
             "description": "The member's latest report, relative to the solution root (e.g. packages/core/.qualis/report.json)."
+          },
+          "tags": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "What the member is made of.",
+            "items": {
+              "$ref": "urn:qualis:schema:common:1#/$defs/ProjectTag"
+            }
           }
         }
       }

@@ -1,3 +1,4 @@
+import { JQUERY } from "./rules/jquery/rules.js";
 import { MARKUP } from "./rules/react/accessibility.js";
 import {
   directStateChange,
@@ -14,6 +15,18 @@ import {
   testWithoutCheck,
   unfinishedCheck,
 } from "./rules/testing/tests.js";
+import {
+  checkWithoutRetry,
+  cypressAsyncTest,
+  cypressReturnedValue,
+  debugInTest,
+  elementHandle,
+  fixedWait,
+  forcedAction,
+  networkIdleWait,
+  unawaitedAction,
+} from "./rules/testing/browser.js";
+import { actionInWait, queryByStructure, waitForQuery, wrongQuery } from "./rules/testing/testing-library.js";
 import { swappedArguments } from "./rules/arguments.js";
 import { duplicateBranches } from "./rules/branches.js";
 import {
@@ -57,6 +70,14 @@ import {
   openCors,
   unrestrictedUpload,
 } from "./rules/security/responses.js";
+import {
+  crossSiteCookie,
+  HEADER_VALUES,
+  missingSecurityHeaders,
+  sessionOnStaticFiles,
+  sharedPrivatePage,
+} from "./rules/security/headers.js";
+import { API } from "./rules/security/api.js";
 import { logInjection, loggedSecret } from "./rules/security/logs.js";
 import {
   predictableSecret,
@@ -111,6 +132,12 @@ export const RULES: Rule[] = [
   noReflectedXss,
   openCors,
   insecureCookie,
+  crossSiteCookie,
+  ...HEADER_VALUES,
+  sharedPrivatePage,
+  sessionOnStaticFiles,
+  missingSecurityHeaders,
+  ...API,
   exposedError,
   unrestrictedUpload,
   loggedSecret,
@@ -174,11 +201,25 @@ export const RULES: Rule[] = [
   shownZero,
   newContextValue,
   ...MARKUP,
+  ...JQUERY,
   focusedTest,
   skippedTest,
   testWithoutCheck,
   unfinishedCheck,
   duplicateTestName,
+  fixedWait,
+  networkIdleWait,
+  debugInTest,
+  forcedAction,
+  unawaitedAction,
+  checkWithoutRetry,
+  elementHandle,
+  cypressReturnedValue,
+  cypressAsyncTest,
+  wrongQuery,
+  waitForQuery,
+  actionInWait,
+  queryByStructure,
   functionTooLong,
   nestingTooDeep,
   duplicateFunction,

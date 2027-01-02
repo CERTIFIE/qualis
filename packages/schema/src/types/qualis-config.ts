@@ -9,6 +9,12 @@ export interface QualisConfig {
   project?: {
     key?: string;
     name?: string;
+    /**
+     * What the project is made of, in place of what the analysis finds.
+     *
+     * Items: What a project is made of. `api` is for a server that programs of others can call, not only its own pages.
+     */
+    tags?: ("frontend" | "backend" | "api" | "database")[];
   };
   /**
    * false in a solution member's file: ignore the settings of the solution's root configuration.

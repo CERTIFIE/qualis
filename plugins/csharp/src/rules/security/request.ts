@@ -373,3 +373,14 @@ export function choosesSite(address: Node, ctx: RuleContext): boolean {
     !WebAddress.fixesSite(startOf(address, ctx))
   );
 }
+
+/** Whether some code runs only in some cases. */
+export function isInCondition(node: Node): boolean {
+  for (let n = node.parent; n; n = n.parent) {
+    if (n.type === "if_statement") {
+      return true;
+    }
+  }
+
+  return false;
+}

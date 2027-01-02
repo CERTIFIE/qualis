@@ -74,7 +74,7 @@ A silent default would make CI produce a different result from the developer's m
 ## What a solution analysis writes
 
 - Each project is analysed as a normal project, from its own folder: its own `.qualis/report.json` and `history/`, and its own project key and name (from its configuration, otherwise its package or `.csproj` name). Coverage and test report globs are looked up **in each project's folder**, so `coverage/lcov.info` is the coverage of the project it sits in, and a project without a report has no coverage rather than diluting the others.
-- The root gets `.qualis/solution.json`, a small index ([solution.schema.json](schemas/solution.schema.json)): the solution name and, for each member, its folder, key, name and latest report. It declares membership only; the combined metrics are computed from each member's latest report.
+- The root gets `.qualis/solution.json`, a small index ([solution.schema.json](schemas/solution.schema.json)): the solution name and, for each member, its folder, key, name, latest report and [tags](configuration.html#what-a-project-is-made-of), with the tags of the whole solution. The combined metrics are computed from each member's latest report.
 - The terminal shows the solution summary: one line per project with its gate, ratings, coverage and issues, the worst rating of each kind, and the coverage weighted by lines to cover with how many projects have coverage. The exit code is `1` when any project's quality gate failed, `2` when a project could not be analysed.
 - The [Qualis UI](web-ui.html) imports a folder with `.qualis/solution.json` as a solution with that name and those projects.
 

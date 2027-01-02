@@ -1,4 +1,5 @@
 import { Chip } from "@/components/shared/Chip";
+import { TagChips } from "@/components/shared/TagChips";
 import { Clock, Folder, History, Layers } from "@/lib/icons";
 import type { SolutionMetrics } from "@/types/solution-metrics";
 import { useI18n } from "#i18n";
@@ -9,6 +10,7 @@ export function SolutionChips({ folder, metrics }: { folder: string; metrics: So
 
   return (
     <div className="mt-3.5 flex flex-wrap gap-1.5">
+      <TagChips tags={metrics.tags} />
       <Chip title={t("solution.foundUnder", { folder })}>
         <Folder aria-hidden />
         <code>{folder}</code>

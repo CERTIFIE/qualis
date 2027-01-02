@@ -4,6 +4,7 @@ import type { Member } from "@/types/member";
 import type { MemberLatest } from "@/types/member-latest";
 import type { ProjectView } from "./projects/project-view";
 import { RatingBands } from "./rating-bands";
+import { Vocabulary } from "./vocabulary";
 import type { RatingKey, SolutionMetrics } from "@/types/solution-metrics";
 
 type Analysed = Member & { latest: MemberLatest };
@@ -44,6 +45,7 @@ export class SolutionSummary {
         maintainability: worstBy("maintainability"),
       },
       gate: SolutionSummary.gate(members),
+      tags: Vocabulary.PROJECT_TAGS.filter((tag) => analysed.some((m) => m.latest.tags.includes(tag))),
       lowestCoverage: SolutionSummary.lowestCoverage(analysed),
       shares: analysed
         .map((m) => ({ key: m.key, name: m.name, ncloc: m.latest.ncloc }))

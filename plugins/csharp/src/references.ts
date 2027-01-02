@@ -137,6 +137,36 @@ export const REF = {
   cwe1080: cwe(1080, "Source Code File with Excessive Number of Lines of Code"),
   cwe546: cwe(546, "Suspicious Comment"),
   cwe1085: cwe(1085, "Invokable Control Element with Excessive Volume of Commented-out Code"),
+  aspAntiforgery: learn(
+    undefined,
+    "Prevent Cross-Site Request Forgery (XSRF/CSRF) attacks in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery",
+  ),
+  passwordSignIn: learn(
+    undefined,
+    "SignInManager<TUser>.PasswordSignInAsync Method",
+    "https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.signinmanager-1.passwordsigninasync",
+  ),
+  ca5404: caRule("CA5404", "Do not disable token validation checks"),
+  rfc8725: {
+    publisher: "IETF",
+    id: "RFC 8725",
+    title: "JSON Web Token Best Current Practices",
+    url: "https://www.rfc-editor.org/rfc/rfc8725.html",
+  } satisfies Reference,
+  cwe347: cwe(347, "Improper Verification of Cryptographic Signature"),
+  cwe352: cwe(352, "Cross-Site Request Forgery (CSRF)"),
+  cwe693: cwe(693, "Protection Mechanism Failure"),
+  owaspHeaders: owasp(
+    "HTTP Headers Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+  ),
+  aspHsts: learn(
+    undefined,
+    "Enforce HTTPS in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/enforcing-ssl",
+  ),
+
   owaspSsrf: owasp(
     "Server-Side Request Forgery Prevention Cheat Sheet",
     "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",

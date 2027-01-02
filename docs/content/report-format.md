@@ -2,7 +2,7 @@
 title: Report format
 description: The structure of report.json, published as a JSON Schema so that anyone can build a viewer.
 ---
-`report.json` is the only interface between the analyzer and the tools that display its results. The analyzer writes it to the project's `.qualis/` folder, with a copy of each recent analysis in `.qualis/history/`. It is described by [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) and versioned with `schemaVersion` (currently `1.1.0`): fields may be added in minor versions, never removed or changed. TypeScript types are exported by `@qualis/schema`, and `qualis validate` checks any file.
+`report.json` is the only interface between the analyzer and the tools that display its results. The analyzer writes it to the project's `.qualis/` folder, with a copy of each recent analysis in `.qualis/history/`. It is described by [report.schema.json](schemas/report.schema.json) (JSON Schema 2020-12) and versioned with `schemaVersion` (currently `1.2.0`): fields may be added in minor versions, never removed or changed. TypeScript types are exported by `@qualis/schema`, and `qualis validate` checks any file.
 
 All paths are relative to the project root and use forward slashes. Lines and columns are 1-based, columns are UTF-16 code units and `endColumn` is exclusive, as in SARIF.
 
@@ -12,7 +12,7 @@ All paths are relative to the project root and use forward slashes. Lines and co
 |---|---|
 | `schemaVersion` | Version of the report format. |
 | `tool` | Qualis version and the plugins used (id, version, transport, languages). |
-| `project` | `key` and `name`. |
+| `project` | `key` and `name`; `tags`: what the project is made of (`frontend`, `backend`, `api`, `database`), and `tagFiles`: the file that shows each one. |
 | `analysis` | Id, start and end time, duration, git revision and branch, new-code reference and merge base; without new code, `newCodeStatus` says why (`disabled`, `reference-branch` or `unavailable`, with a message); `parameters`: the settings the ratings, duplications and coverage were computed with (development cost per line, maintainability thresholds, duplication thresholds, how files missing from coverage reports count, and the dependency check settings); `phases`: the time spent in each phase (`commands`, `vcs`, `plugins`, `files`, `external issues`, `duplication`, `coverage`, `tests`, `dependencies`, `measures`), to see where a slow analysis spends its time. |
 | `qualityGate` | Name, `passed` or `failed`, and each condition with its actual value and status; a condition without data also has `reason` and the `onNoData` policy that applied. |
 | `measures.overall` | Project measures (see below). |

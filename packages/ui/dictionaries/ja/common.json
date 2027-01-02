@@ -182,6 +182,19 @@
     "no-data": "データなし",
     "passed": "合格"
   },
+  "tag": {
+    "api": "API",
+    "backend": "バックエンド",
+    "database": "データベース",
+    "foundIn": "{file} で検出",
+    "frontend": "フロントエンド"
+  },
+  "tagAbout": {
+    "api": "自分のページだけでなく、他者のプログラムからも呼び出せます",
+    "backend": "サーバーで動くコード",
+    "database": "データをデータベースに保存します",
+    "frontend": "人が見るページとスタイル"
+  },
   "term": {
     "analysis": "解析",
     "complexity": "複雑度",

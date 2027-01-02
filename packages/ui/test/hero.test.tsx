@@ -159,7 +159,7 @@ describe("the issues", () => {
     await issues();
 
     expect(linkOf(/^Security hotspot/)).toBe("/p/web-shop/issues?type=security-hotspot");
-    expect(textOf(document.querySelector("details"))).toContain("Filters");
+    expect(textOf(screen.getAllByRole("group").find((group) => group.matches("details")))).toContain("Filters");
   });
 });
 

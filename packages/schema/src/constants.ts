@@ -1,11 +1,14 @@
 // The values of the contract that code needs at run time; test/constants.test.ts checks them against the schemas.
-import type { Characteristic, GateMetric, IssueType, PhaseName, Rating, Severity } from "./types/index.js";
+import type { Characteristic, GateMetric, IssueType, PhaseName, ProjectTag, Rating, Severity } from "./types/index.js";
 
 export const ISSUE_TYPES: readonly IssueType[] = ["bug", "vulnerability", "security-hotspot", "code-smell"];
 
 export const SEVERITIES: readonly Severity[] = ["blocker", "critical", "major", "minor", "info"];
 
 export const RATINGS: readonly Rating[] = ["A", "B", "C", "D", "E"];
+
+/** What a project can be made of, in the order they are shown. */
+export const PROJECT_TAGS: readonly ProjectTag[] = ["frontend", "backend", "api", "database"];
 
 export const CHARACTERISTIC_BY_TYPE: Readonly<Record<IssueType, Characteristic>> = {
   bug: "reliability",
@@ -14,10 +17,10 @@ export const CHARACTERISTIC_BY_TYPE: Readonly<Record<IssueType, Characteristic>>
   "code-smell": "maintainability",
 };
 
-export const REPORT_SCHEMA_VERSION = "1.1.0";
+export const REPORT_SCHEMA_VERSION = "1.2.0";
 
 /** Version of the solution index format (`.qualis/solution.json`). */
-export const SOLUTION_SCHEMA_VERSION = "1.0.0";
+export const SOLUTION_SCHEMA_VERSION = "1.1.0";
 
 /** The phases of an analysis, in the order they run. */
 export const PHASE_NAMES: readonly PhaseName[] = [

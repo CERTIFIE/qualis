@@ -1,7 +1,8 @@
-import type { Rating, Ratings, Report } from "@qualis/schema";
+import { PROJECT_TAGS, type Rating, type Ratings, type Report } from "@qualis/schema";
 import { ExitCodes } from "../exit-codes.js";
 import { EnvironmentSection } from "../report/environment-section.js";
 import { MeasureText } from "../report/measure-text.js";
+import { ProjectTagsText } from "../report/project-tags-text.js";
 import { SafeText } from "../terminal/safe-text.js";
 import { Style } from "../terminal/style.js";
 import type { MemberResult } from "./member-result.js";
@@ -17,6 +18,7 @@ export class SolutionSummary {
     return [
       "",
       SolutionSummary.title(name, results.length, reports),
+      ...ProjectTagsText.lines(PROJECT_TAGS.filter((tag) => reports.some((r) => r.project.tags?.includes(tag)))),
       ...(reports.length > 0 ? [SolutionSummary.measures(reports)] : []),
       "",
       ...SolutionSummary.table(results),
@@ -99,14 +101,17 @@ export class SolutionSummary {
 
   private static table(results: readonly MemberResult[]): string[] {
     const width = Math.max(7, ...results.map((r) => SafeText.line(r.report?.project.name ?? r.name).length));
+    const tags = results.map((r) => ProjectTagsText.list(r.report?.project.tags));
+    const tagsWidth = tags.some(Boolean) ? Math.max("Made of".length, ...tags.map((list) => list.length)) : 0;
+    const madeOf = tagsWidth > 0 ? `${"Made of".padEnd(tagsWidth)}  ` : "";
 
     return [
-      Style.dim(`  ${"Project".padEnd(width)}  Gate  Rel Sec Mnt  Coverage  Issues  Report`),
-      ...results.map((r) => SolutionSummary.row(r, width)),
+      Style.dim(`  ${"Project".padEnd(width)}  Gate  Rel Sec Mnt  Coverage  Issues  ${madeOf}Report`),
+      ...results.map((r) => SolutionSummary.row(r, width, tagsWidth)),
     ];
   }
 
-  private static row(result: MemberResult, width: number): string {
+  private static row(result: MemberResult, width: number, tagsWidth: number): string {
     const { report, written } = result;
 
     if (!report) {
@@ -123,6 +128,7 @@ export class SolutionSummary {
       [ratings.reliability, ratings.security, ratings.maintainability].map((r) => Style.rating(r)).join("   "),
       MeasureText.percent(coverage?.coverage).padStart(8),
       String(issues.total).padStart(6),
+      ...(tagsWidth > 0 ? [ProjectTagsText.list(report.project.tags).padEnd(tagsWidth)] : []),
       Style.dim(SafeText.line(file)),
     ];
 

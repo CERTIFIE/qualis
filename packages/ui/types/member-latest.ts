@@ -1,4 +1,4 @@
-import type { Ratings } from "@qualis/schema";
+import type { ProjectTag, Ratings } from "@qualis/schema";
 
 /** The latest analysis of a project, as far as its solution needs it. */
 export interface MemberLatest {
@@ -6,6 +6,8 @@ export interface MemberLatest {
   branch: string | null;
   gate: "passed" | "failed";
   ratings: Ratings;
+  /** What the project is made of; empty in reports of older versions. */
+  tags: readonly ProjectTag[];
   /** Percentage 0-100, null without coverage data. */
   coverage: number | null;
   linesToCover: number | null;

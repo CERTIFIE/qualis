@@ -30,6 +30,18 @@ export interface Report {
   project: {
     key: string;
     name: string;
+    /**
+     * What the project is made of.
+     *
+     * Items: What a project is made of. `api` is for a server that programs of others can call, not only its own pages.
+     */
+    tags?: ("frontend" | "backend" | "api" | "database")[];
+    /**
+     * The file that shows each tag the analysis found, relative to the project; a tag of the configuration has none.
+     */
+    tagFiles?: {
+      [k: string]: string;
+    };
   };
   analysis: {
     id: string;

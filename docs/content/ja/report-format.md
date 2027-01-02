@@ -1,9 +1,9 @@
 ---
 title: レポート形式
 description: report.json の構造。誰でもビューアーを作れるように、JSON Schema として公開しています。
-source: 31f422df05ff6476
+source: eadadfd6690f92f7
 ---
-`report.json` は、アナライザーと、その結果を表示するツールとの間の唯一のインターフェイスです。アナライザーはこれをプロジェクトの `.qualis/` フォルダーに書き出し、最近の解析それぞれのコピーを `.qualis/history/` に保存します。構造は [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）で定義され、バージョンは `schemaVersion` で示されます（現在は `1.1.0`）。マイナーバージョンでフィールドが追加されることはありますが、削除や変更は行われません。TypeScript の型は `@qualis/schema` からエクスポートされ、`qualis validate` で任意のファイルを検査できます。
+`report.json` は、アナライザーと、その結果を表示するツールとの間の唯一のインターフェイスです。アナライザーはこれをプロジェクトの `.qualis/` フォルダーに書き出し、最近の解析それぞれのコピーを `.qualis/history/` に保存します。構造は [report.schema.json](schemas/report.schema.json)（JSON Schema 2020-12）で定義され、バージョンは `schemaVersion` で示されます（現在は `1.2.0`）。マイナーバージョンでフィールドが追加されることはありますが、削除や変更は行われません。TypeScript の型は `@qualis/schema` からエクスポートされ、`qualis validate` で任意のファイルを検査できます。
 
 パスはすべてプロジェクトのルートからの相対で、スラッシュを使います。行と列は 1 から始まり、列は UTF-16 コード単位で数え、`endColumn` は範囲に含まれません。SARIF と同じです。
 
@@ -13,7 +13,7 @@ source: 31f422df05ff6476
 |---|---|
 | `schemaVersion` | レポート形式のバージョン。 |
 | `tool` | Qualis のバージョンと使用したプラグイン（id、バージョン、通信方式、言語）。 |
-| `project` | `key` と `name`。 |
+| `project` | `key` と `name`。`tags`: プロジェクトの構成（`frontend`、`backend`、`api`、`database`）。`tagFiles`: それぞれを示すファイル。 |
 | `analysis` | id、開始と終了の時刻、所要時間、git のリビジョンとブランチ、新しいコードの基準とマージベース。新しいコードがない場合は `newCodeStatus` に理由が入ります（`disabled`、`reference-branch`、`unavailable` とメッセージ）。`parameters`：評価、重複、カバレッジの計算に使った設定（1 行あたりの開発コスト、保守性のしきい値、重複のしきい値、カバレッジのレポートにないファイルの数え方、依存関係の確認の設定）。`phases`：各段階にかかった時間（`commands`、`vcs`、`plugins`、`files`、`external issues`、`duplication`、`coverage`、`tests`、`dependencies`、`measures`）。遅い解析がどこで時間を使っているかがわかります。 |
 | `qualityGate` | 名前、`passed` または `failed`、そして各条件の実際の値と状態。データのない条件には、`reason` と、適用された `onNoData` の方針も入ります。 |
 | `measures.overall` | プロジェクトの測定値（下記を参照）。 |

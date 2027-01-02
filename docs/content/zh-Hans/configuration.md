@@ -1,7 +1,7 @@
 ---
 title: 配置
 description: qualis.config.json 文件：文件、插件、规则、报告、新代码、质量门禁和输出。
-source: feaa1dbd57ac165d
+source: cb008c5ea880f786
 ---
 Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。所有字段都是可选的；`qualis init` 会写出一个起始文件。该文件会按 [config.schema.json](schemas/config.schema.json) 验证，无效的文件会使分析以退出代码 2 停止。
 
@@ -19,6 +19,23 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
   },
   "output": { "dir": ".qualis", "formats": ["json", "sarif"] }
 }
+```
+
+## 项目由什么组成
+
+Qualis 会查看除测试之外的包、文件和代码，并为项目加上适用的标签。它们显示在报告、终端和 [Web UI](web-ui.html) 中；解决方案拥有其所有项目的标签。
+
+| 标签 | 何时 |
+|---|---|
+| `frontend` | 页面和样式：React 或 Blazor 等页面框架、视图（`.cshtml`、`.erb`、`.tsx`…）、样式表。 |
+| `backend` | 服务器：Express、Fastify、NestJS、ASP.NET Core、Rails 等，Next.js 的路由，`createServer()`。 |
+| `api` | 除了自己的页面，其他人的程序也可以调用的后端。满足以下一项即可：读取调用者的 API 密钥、向其他应用提供令牌、接收 webhook，或响应任意网站的页面。OpenAPI 描述只有与带版本的地址（`/v1/…`）同时出现时才计入，因为许多服务器只是为自己的页面描述其功能。 |
+| `database` | 驱动程序或 ORM、迁移、架构或 `.sql` 文件。 |
+
+关于 API 的安全规则不依赖标签：它们会在每个服务器上运行。代码中并不总是写明谁在调用 API：当某个标签缺失或有误时，请手动设置全部标签。该列表会取代 Qualis 找到的内容，`[]` 表示没有标签：
+
+```json
+{ "project": { "tags": ["backend", "api", "database"] } }
 ```
 
 ## 多个项目
@@ -50,7 +67,7 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | 测试代码的模式。替换默认列表；`[]` 会把每个文件都视为生产代码。 |
+| `tests.sources` | `**/*.test.*`, `**/*.spec.*`, `**/*.cy.*`, `**/__tests__/**`, `**/__mocks__/**`, `**/test/**`, `**/tests/**`, `**/e2e/**`, `**/cypress/**`, `**/*.Tests/**`, `**/*.UnitTests/**`, `**/*.IntegrationTests/**`, `**/*Tests.cs`, `**/spec/**/*.rb`, `**/*_spec.rb`, `**/*_test.rb` | 测试代码的模式。替换默认列表；`[]` 会把每个文件都视为生产代码。 |
 
 默认值不包括 `testing/` 之类的文件夹，其中可能有测试辅助代码，但也可能有生产代码（文档页面、发布给用户的 `*.Testing` 库）。如果它们是测试代码，请添加：
 
@@ -88,7 +105,7 @@ Qualis 从项目根目录读取 `qualis.config.json`（或 `.qualis.json`）。�
 
 未知的规则 id 和参数会在报告的诊断信息中作为警告报告。导入报告的规则（`external:<tool>:<rule>`，请参阅[外部问题](external-issues.html)）接受相同的设置，`params` 除外。[规则目录](rules/index.html)列出每条规则及其参数。
 
-有些规则默认关闭，因为它们是否有用取决于项目：多次书写的文本（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、没有名称的数字（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）和控制台输出（`eslint:no-console`、`csharp:console-output`）。可以用 `"on"` 或参数启用它们：
+有些规则默认关闭，因为它们是否有用取决于项目：多次书写的文本（`typescript:repeated-text`、`csharp:repeated-text`、`ruby:repeated-text`）、没有名称的数字（`eslint:no-magic-numbers`、`eslint:ts-no-magic-numbers`、`csharp:magic-number`、`ruby:magic-number`）、控制台输出（`eslint:no-console`、`csharp:console-output`）、服务器没有发送的安全标头（`typescript:missing-security-headers`、`csharp:missing-security-headers`），以及语言本身就足够时使用的 jQuery（`typescript:jquery-native-equivalent`）。可以用 `"on"` 或参数启用它们：
 
 ```json
 {

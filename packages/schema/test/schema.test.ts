@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   GATE_METRICS,
   ISSUE_TYPES,
+  PROJECT_TAGS,
   PHASE_NAMES,
   RATINGS,
   SCHEMA_IDS,
@@ -61,6 +62,7 @@ describe("the schemas", () => {
   }, 60_000);
 
   it("list the values the constants hold", () => {
+    expect(PROJECT_TAGS).toEqual(enumAt("common", "/$defs/ProjectTag"));
     expect(ISSUE_TYPES).toEqual(enumAt("common", "/$defs/IssueType"));
     expect(SEVERITIES).toEqual(enumAt("common", "/$defs/Severity"));
     expect(RATINGS).toEqual(enumAt("common", "/$defs/Rating"));
