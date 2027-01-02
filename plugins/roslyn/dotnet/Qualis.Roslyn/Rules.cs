@@ -244,7 +244,10 @@ internal sealed class RuleCatalog
             };
         }
 
-        public void AddDependencyLocation(string fullPath) { }
+        public void AddDependencyLocation(string fullPath)
+        {
+            // Nothing to keep: the assemblies beside each analyzer are found when they are asked for.
+        }
 
         public Assembly LoadFromPath(string fullPath) => AssemblyLoadContext.Default.LoadFromAssemblyPath(fullPath);
     }

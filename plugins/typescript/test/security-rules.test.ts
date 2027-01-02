@@ -38,6 +38,7 @@ const CASES: [id: string, reported: number[], code: string[]][] = [
       "fs.readFileSync(path.join('a', path.basename(req.query.name)));",
       "function c(req) { const p = path.resolve('a', req.query.p); if (!p.startsWith('a')) return; fs.readFileSync(p); }",
       "fs.readFileSync('a'); fs.readFileSync(name);",
+      "function d(req) { const p = path.join('a', req.url); if (path.relative('a', p)[0] === '.') return; fs.readFileSync(p); }",
       "fs.readFileSync(pages[req.query.name]);",
       "fs.readFileSync(String(req.query.name.length));",
     ],

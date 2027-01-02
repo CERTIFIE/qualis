@@ -303,6 +303,16 @@ export function textOf(node: Node, ctx: RuleContext): string | undefined {
   return literalText(only && others.length === 0 ? only : e);
 }
 
+/** The pieces of an interpolated text: what is written, and the expressions in the braces. */
+const interpolated = (text: Node): (string | Node)[] =>
+  namedChildrenOf(text).flatMap((part): (string | Node)[] => {
+    if (part.type === "interpolation") {
+      return namedChildrenOf(part).slice(1, 2);
+    }
+
+    return part.type === "string_content" ? [part.text] : [];
+  });
+
 /** What a value is made of, from left to right: the texts that never change and the expressions between them. */
 function piecesOf(node: Node, ctx: RuleContext, depth = 0): (string | Node)[] {
   const e = bare(node);
@@ -317,15 +327,7 @@ function piecesOf(node: Node, ctx: RuleContext, depth = 0): (string | Node)[] {
   }
 
   if (e.type === "interpolated_string_expression") {
-    return namedChildrenOf(e).flatMap((part) => {
-      const [value] = part.type === "interpolation" ? namedChildrenOf(part).slice(1) : [];
-
-      if (value) {
-        return piecesOf(value, ctx, depth);
-      }
-
-      return part.type === "string_content" ? [part.text] : [];
-    });
+    return interpolated(e).flatMap((part) => (typeof part === "string" ? [part] : piecesOf(part, ctx, depth)));
   }
 
   const first = depth > MAX_DEPTH ? undefined : beginningOf(e, ctx);

@@ -113,19 +113,21 @@ const MIN_BCRYPT_COST = 10;
 
 const isPassword = (node: ts.Node) => ts.isIdentifier(node) && Credentials.isPasswordName(node.text);
 
+/** `createHash("sha256").update(password)`. */
+function isFastHash(call: ts.CallExpression): boolean {
+  const method = methodCall(call);
+  const created = method?.name === "update" ? bare(method.object) : undefined;
+  const isHash = created && ts.isCallExpression(created) && simpleName(created.expression) === "createHash";
+
+  return isHash === true && method?.args.some((arg) => containsNode(arg, isPassword)) === true;
+}
+
 /** What is weak in the way a call protects a password. */
 function weakHashing(call: ts.CallExpression, ctx: RuleContext): string | undefined {
-  const method = methodCall(call);
   const target = resolveCallee(call.expression, ctx);
 
-  // `createHash("sha256").update(password)`.
-  if (method?.name === "update" && ts.isCallExpression(bare(method.object))) {
-    const created = bare(method.object) as ts.CallExpression;
-    const isHash = simpleName(created.expression) === "createHash";
-
-    return isHash && method.args.some((arg) => containsNode(arg, isPassword))
-      ? "A fast hash does not protect a password; use scrypt, Argon2 or bcrypt."
-      : undefined;
+  if (isFastHash(call)) {
+    return "A fast hash does not protect a password; use scrypt, Argon2 or bcrypt.";
   }
 
   const [, second, third] = call.arguments;

@@ -76,6 +76,8 @@ const COMPARISONS = new Set([
   "indexOf",
   "hasOwn",
   "every",
+  // `path.relative(root, file)`, to see whether the result starts with `..`.
+  "relative",
 ]);
 
 /**

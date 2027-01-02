@@ -38,6 +38,13 @@ function isTypeOnly(statement: ts.ImportDeclaration | ts.ExportDeclaration): boo
   );
 }
 
+/** The module that a statement loads when the program runs. */
+function loadedModule(statement: ts.Statement): ts.Expression | undefined {
+  const isImport = ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement);
+
+  return isImport && !isTypeOnly(statement) ? statement.moduleSpecifier : undefined;
+}
+
 /** What the rules know about the project besides the file they look at. Each answer is found the first time it is asked. */
 export class ProjectFacts {
   private static readonly BUILTIN = new Set(builtinModules);
@@ -135,17 +142,11 @@ export class ProjectFacts {
 
     for (const [source, name] of names) {
       const dependencies = source.statements.flatMap((statement): Dependency[] => {
-        const isImport = ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement);
-        const specifier = isImport ? statement.moduleSpecifier : undefined;
-
-        if (!isImport || !specifier || isTypeOnly(statement)) {
-          return [];
-        }
-
-        const declaration = checker?.getSymbolAtLocation(specifier)?.valueDeclaration;
+        const specifier = loadedModule(statement);
+        const declaration = specifier && checker?.getSymbolAtLocation(specifier)?.valueDeclaration;
         const target = declaration && ts.isSourceFile(declaration) ? names.get(declaration) : undefined;
 
-        return target === undefined ? [] : [{ target, specifier }];
+        return specifier && target !== undefined ? [{ target, specifier }] : [];
       });
 
       graph.set(name, dependencies);
