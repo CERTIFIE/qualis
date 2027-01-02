@@ -82,6 +82,13 @@ describe.skipIf(NO_SHELL)("the release folder", () => {
     expect(checkout.read("release/assets/SHA256SUMS.txt").trimEnd().split("\n")).toHaveLength(7);
   });
 
+  it("reads the list of a package with thousands of files", () => {
+    const release = new ReleaseFolder(checkout.root);
+
+    checkout.command("npm", `head -c 2000000 /dev/zero | tr '\\0' ' '; echo '[{"filename":"big.tgz"}]'`);
+    expect(release.npmPack(checkout.root, release.npm)).toBe("big.tgz");
+  });
+
   it("says which package a command did not make", () => {
     const release = new ReleaseFolder(checkout.root);
 
