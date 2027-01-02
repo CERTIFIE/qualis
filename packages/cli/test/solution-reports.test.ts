@@ -131,6 +131,23 @@ describe("qualis result on a solution", () => {
     });
   });
 
+  it("says what the solution and each project are made of", async () => {
+    const dir = solution({
+      web: named("web", (r) => {
+        r.project.tags = ["frontend"];
+      }),
+      server: named("server", (r) => {
+        r.project.tags = ["backend", "api", "database"];
+      }),
+    });
+    const { out } = await run(["result"], dir);
+
+    expect(out).toContain("\n  Made of: frontend, backend, api, database\n");
+    expect(out).toMatch(/Issues {2}Made of {17}Report\n/);
+    expect(out).toContain("0  frontend                web/.qualis/report.json");
+    expect(out).toContain("0  backend, api, database  server/.qualis/report.json");
+  });
+
   it("shows no coverage without a report of it, and no ratings without a report", async () => {
     expect((await run(["result"], solution({ a: named("a") }))).out).toContain(" · Coverage no coverage report\n");
 

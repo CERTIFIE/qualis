@@ -62,6 +62,7 @@ export type { PluginProtocol } from "./plugin-protocol.js";
 export type { PluginReference } from "./plugin-reference.js";
 export type { PrepareParams } from "./prepare-params.js";
 export type { ProcessPluginReference } from "./process-plugin-reference.js";
+export type { ProjectTag } from "./project-tag.js";
 export type { QualisConfig } from "./qualis-config.js";
 export type { QualityGateConditionResult } from "./quality-gate-condition-result.js";
 export type { QualityGateResult } from "./quality-gate-result.js";

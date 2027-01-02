@@ -1,4 +1,4 @@
-import type { GateMetric, IssueType, Severity } from "@qualis/schema";
+import type { GateMetric, IssueType, ProjectTag, Severity } from "@qualis/schema";
 
 export type MetricKind = "rating" | "int" | "pct" | "debt";
 
@@ -11,6 +11,8 @@ export type CountMetric = {
 export class Vocabulary {
   static readonly ISSUE_TYPES: readonly IssueType[] = ["bug", "vulnerability", "security-hotspot", "code-smell"];
   static readonly SEVERITIES: readonly Severity[] = ["blocker", "critical", "major", "minor", "info"];
+
+  static readonly PROJECT_TAGS: readonly ProjectTag[] = ["frontend", "backend", "api", "database"];
 
   static readonly TYPE_COUNT_KEY = {
     bug: "bugs",

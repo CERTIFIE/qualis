@@ -171,6 +171,7 @@ export class DemoWorkspace {
         report({
           key: "platform-api",
           name: "Platform API",
+          project: { tags: ["backend", "api"], tagFiles: { backend: "package.json", api: "src/index.ts" } },
           finishedAt: new Date(Date.UTC(2026, 9, 25 + i, 8)).toISOString(),
           files,
           rules: [smell],
@@ -190,6 +191,7 @@ export class DemoWorkspace {
       report({
         key: "platform-worker",
         name: "Platform worker",
+        project: { tags: ["backend", "database"] },
         finishedAt: "2026-11-29T08:00:00.000Z",
         files: [file("Worker.cs", 60, { language: "csharp", plugin: "csharp" })],
         rules: [crash],

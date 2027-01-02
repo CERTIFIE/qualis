@@ -3,6 +3,7 @@ import { FavButton } from "@/components/favorites/FavButton";
 import { StaleChip } from "@/components/projects/StaleChip";
 import { Looks } from "@/components/shared/lib/looks";
 import { RatingBadge } from "@/components/shared/RatingBadge";
+import { TagChips } from "@/components/shared/TagChips";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { GateReasons } from "@/lib/gate-reasons";
 import { ProjectLinks } from "@/lib/project-links";
@@ -35,6 +36,11 @@ export function ProjectRow({ project }: { project: ProjectView }) {
           {solution && `${solution.name} · `}
           {folder}
         </span>
+        {latest && latest.tags.length > 0 && (
+          <span className="mt-1.5 flex flex-wrap gap-1">
+            <TagChips tags={latest.tags} />
+          </span>
+        )}
       </th>
       <td>
         {latest ? <StatusBadge status={latest.gate} /> : <StatusBadge status="no-data" label={t("term.noAnalysis")} />}

@@ -21,6 +21,7 @@ import type { RunContext } from "./analysis/run-context.js";
 import { SensitivePhase, type SensitiveIssues } from "./analysis/sensitive-phase.js";
 import { SourceTextPhase } from "./analysis/source-text-phase.js";
 import { SetupPhase, type CommandRun, type NewCode } from "./analysis/setup-phase.js";
+import { TagsPhase } from "./analysis/tags-phase.js";
 import type { AnalyzeOptions } from "./analyze-options.js";
 import { ConfigResolver } from "./config/config-resolver.js";
 import type { ResolvedConfig } from "./config/resolved-config.js";
@@ -30,6 +31,7 @@ import type { PluginHandle } from "./plugins/plugin-handle.js";
 import { PosixPaths } from "./posix-paths.js";
 import { ReportFingerprint } from "./report-fingerprint.js";
 import { Strings } from "./strings.js";
+import type { ProjectTags } from "./tags/project-tags.js";
 
 /** What the analysis of the files gives the later phases. */
 type FileResults = {
@@ -38,6 +40,7 @@ type FileResults = {
   external: ExternalIssues;
   analyzed: AnalyzedFile[];
   environment: EnvironmentReport;
+  tags: ProjectTags;
   sensitive: SensitiveIssues;
   /** Issues on the characters of the files that no language plugin analyses. */
   textIssues: Issue[];
@@ -151,9 +154,10 @@ export class Analyzer {
   private async analyzeFiles(plugins: PluginHandle[], newCode: NewCode): Promise<FileResults> {
     const { ctx } = this;
     const pluginInfos = await AnalysisContext.timed(ctx, "plugins", () => SetupPhase.loadPlugins(ctx, plugins));
-    const { run, environment } = await AnalysisContext.timed(ctx, "files", async () => ({
+    const { run, environment, tags } = await AnalysisContext.timed(ctx, "files", async () => ({
       run: await PluginsPhase.runPlugins(ctx, plugins),
       environment: await EnvironmentPhase.run(ctx, newCode),
+      tags: await TagsPhase.run(ctx),
     }));
 
     ctx.progress({ type: "phase", name: "external issues" });
@@ -168,7 +172,7 @@ export class Analyzer {
 
     analyzed.sort((a, b) => Strings.compare(a.file.path, b.file.path));
 
-    return { pluginInfos, run, external, analyzed, environment, sensitive, textIssues };
+    return { pluginInfos, run, external, analyzed, environment, tags, sensitive, textIssues };
   }
 
   /** Duplication, coverage, tests, dependencies and measures. */
@@ -262,7 +266,7 @@ export class Analyzer {
     return {
       schemaVersion: REPORT_SCHEMA_VERSION,
       tool: { name: "qualis", version: CoreVersion.VALUE, plugins: files.pluginInfos },
-      project: config.project,
+      project: Analyzer.project(config, files.tags),
       analysis: {
         id: randomUUID(),
         startedAt: this.started.toISOString(),
@@ -296,6 +300,10 @@ export class Analyzer {
       environment: files.environment,
       diagnostics: ctx.diagnostics,
     };
+  }
+
+  private static project({ project: { key, name } }: ResolvedConfig, { tags, files }: ProjectTags): Report["project"] {
+    return { key, name, tags, ...(Object.keys(files).length > 0 && { tagFiles: files }) };
   }
 
   /** The parameters of the analysis the report records, the dependency check's only when it ran. */

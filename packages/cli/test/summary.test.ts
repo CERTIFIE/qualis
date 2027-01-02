@@ -20,6 +20,16 @@ async function summaryOf(change: (r: Report) => void): Promise<string> {
 const lineOf = (text: string, start: string) => text.split("\n").find((l) => l.trimStart().startsWith(start));
 
 describe("the summary of a report", () => {
+  it("says under the name what the project is made of", async () => {
+    const made = (tags: Report["project"]["tags"]) =>
+      summaryOf((r) => {
+        r.project = { ...r.project, ...(tags && { tags }) };
+      });
+
+    expect(lineOf(await made(["database", "backend"]), "Made of")).toBe("  Made of: backend, database");
+    expect(await made([])).not.toContain("Made of");
+  });
+
   it("shows every section of a report without data", async () => {
     expect(await summaryOf(() => undefined)).toBe(
       [

@@ -7,6 +7,12 @@ export interface SolutionIndex {
    * When the solution was last analysed from its root.
    */
   analyzedAt?: string;
+  /**
+   * What the solution is made of: the tags of its members.
+   *
+   * Items: What a project is made of. `api` is for a server that programs of others can call, not only its own pages.
+   */
+  tags?: ("frontend" | "backend" | "api" | "database")[];
   members: {
     /**
      * Member folder relative to the solution root, forward slashes.
@@ -18,5 +24,11 @@ export interface SolutionIndex {
      * The member's latest report, relative to the solution root (e.g. packages/core/.qualis/report.json).
      */
     report?: string;
+    /**
+     * What the member is made of.
+     *
+     * Items: What a project is made of. `api` is for a server that programs of others can call, not only its own pages.
+     */
+    tags?: ("frontend" | "backend" | "api" | "database")[];
   }[];
 }

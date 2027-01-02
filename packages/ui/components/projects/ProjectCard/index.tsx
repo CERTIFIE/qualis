@@ -39,6 +39,7 @@ export function ProjectCard({ project, inSolution }: ProjectCardProps) {
         <CardHeading
           avatar={<ProjectAvatar name={project.name} />}
           name={project.name}
+          tags={latest.tags}
           status={<GateStamp status={latest.gate} />}
         >
           {project.key}

@@ -1,4 +1,4 @@
-import type { GateCondition, IssueType, NoDataPolicy, PluginReference, RuleSetting } from "@qualis/schema";
+import type { GateCondition, IssueType, NoDataPolicy, PluginReference, ProjectTag, RuleSetting } from "@qualis/schema";
 import type { DependencyOptions } from "../dependencies/index.js";
 
 /** The configuration of a project with every default applied. */
@@ -7,7 +7,8 @@ export interface ResolvedConfig {
   configFile: string | null;
   /** The solution root's configuration file this project inherits from (it is a solution member), if any. */
   inheritedFrom: string | null;
-  project: { key: string; name: string };
+  /** `tags` only when the configuration sets them: otherwise the analysis looks for them. */
+  project: { key: string; name: string; tags?: ProjectTag[] };
   include: string[];
   exclude: string[];
   respectGitignore: boolean;

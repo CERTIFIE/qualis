@@ -123,7 +123,7 @@ describe("qualis analyze on a folder with several projects", () => {
     const report = (p: string) => readReport(path.join(root, p, ".qualis/report.json")) as AnalysedReport;
     const core = report("packages/core");
 
-    expect(core.project).toEqual({ key: "gitcat-core", name: "@gitcat/core" });
+    expect(core.project).toEqual({ key: "gitcat-core", name: "@gitcat/core", tags: [] });
     expect(core.measures.overall.coverage.lineCoverage).toBeCloseTo(66.7, 1);
     expect(report("packages/desktop").measures.overall.coverage).toBeNull();
     expect(report("packages/website").qualityGate.status).toBe("failed");

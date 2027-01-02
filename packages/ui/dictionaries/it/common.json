@@ -201,6 +201,19 @@
     "no-data": "Nessun dato",
     "passed": "Superato"
   },
+  "tag": {
+    "api": "API",
+    "backend": "Backend",
+    "database": "Database",
+    "foundIn": "trovato in {file}",
+    "frontend": "Frontend"
+  },
+  "tagAbout": {
+    "api": "La possono chiamare anche programmi di altri, non solo le sue pagine",
+    "backend": "Codice che gira su un server",
+    "database": "Tiene i suoi dati in un database",
+    "frontend": "Pagine e stili che le persone vedono"
+  },
   "term": {
     "analysis": "Analisi",
     "complexity": "Complessità",

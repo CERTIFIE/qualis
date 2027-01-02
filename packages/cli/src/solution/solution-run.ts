@@ -123,6 +123,7 @@ export class SolutionRun {
       key: report?.project.key ?? path.posix.basename(folder),
       name: report?.project.name ?? name,
       ...(json !== undefined && { report: path.relative(root, path.resolve(json)).split(path.sep).join("/") }),
+      ...(report?.project.tags && { tags: report.project.tags }),
     };
   }
 }

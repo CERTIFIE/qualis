@@ -53,6 +53,7 @@ export class ConfigResolver {
       project: {
         key: config.project?.key ?? ConfigResolver.sanitizeKey(config.project?.name ?? folderName),
         name: config.project?.name ?? folderName,
+        ...(config.project?.tags && { tags: config.project.tags }),
       },
       include: config.include ?? ["**/*"],
       exclude: [...ConfigDefaults.BUILT_IN_EXCLUDES, ...(config.exclude ?? [])],

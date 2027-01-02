@@ -31,6 +31,18 @@ describe("the page of a solution", () => {
     expect(pageText()).toContain("Lines of code by project: Platform API 160, Platform worker 48.");
   });
 
+  it("says what it is made of, and what each project concerns", async () => {
+    await open("platform");
+    const names = (element: Element | null | undefined) =>
+      [...(element?.querySelectorAll("[title]") ?? [])]
+        .map(textOf)
+        .filter((text) => /^(Front|Back|API|Data)/.test(text));
+
+    expect(names(screen.getByRole("heading", { level: 1 }).parentElement)).toEqual(["Backend", "API", "Database"]);
+    expect(names(card("platform-api · main · 34 analyses"))).toEqual(["Backend", "API"]);
+    expect(names(card("platform-worker · main · 1 analysis"))).toEqual(["Backend", "Database"]);
+  });
+
   it("counts the gates of the projects, the failed first", async () => {
     await open("platform");
     const gates = card("Quality gates");

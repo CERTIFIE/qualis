@@ -71,6 +71,7 @@ export function SolutionPanel({ solution, members, metrics: m }: SolutionPanelPr
         <CardHeading
           avatar={<SolutionAvatar />}
           name={solution.name}
+          tags={m.tags}
           status={
             m.gate.status === "none" ? (
               <StatusBadge status="no-data" label={t("term.noAnalysis")} />

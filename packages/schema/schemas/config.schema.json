@@ -19,6 +19,14 @@
         "name": {
           "type": "string",
           "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "What the project is made of, in place of what the analysis finds.",
+          "items": {
+            "$ref": "urn:qualis:schema:common:1#/$defs/ProjectTag"
+          }
         }
       }
     },

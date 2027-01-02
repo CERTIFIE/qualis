@@ -33,7 +33,7 @@ export function ReadProjectHeader({ project, analysis, report, active, analysisP
             {project.name}
             <FavButton kind="projects" id={project.key} name={project.name} inline />
           </PageTitle>
-          <ProjectChips project={project} {...(report && { analysis: report.analysis })} />
+          <ProjectChips project={project} {...(report && { report })} />
         </div>
         <div className="flex flex-wrap items-end gap-2.5">
           <div className="grid auto-cols-[1fr] grid-flow-col items-end gap-2.5">
