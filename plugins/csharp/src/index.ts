@@ -16,6 +16,7 @@ import {
 } from "@qualis/plugin-api";
 import { factsOf, projectFacts, type ProjectFacts } from "./project.js";
 import { executableLines } from "./executable-lines.js";
+import { analyzeRazor, MARKUP, RAZOR } from "./razor.js";
 import type { Rule, RuleContext } from "./rule.js";
 import { RULES } from "./rules.js";
 import { collectConstants } from "./rules/constants.js";
@@ -166,6 +167,10 @@ async function createPlugin(): Promise<LanguagePlugin> {
   let project: ProjectFacts | undefined;
 
   const analyzeFile = (request: AnalyzeFileRequest): FileAnalysis => {
+    if (request.file.language === RAZOR) {
+      return analyzeRazor(request);
+    }
+
     const tree = parser.parse(request.content);
 
     if (!tree) {
@@ -184,11 +189,18 @@ async function createPlugin(): Promise<LanguagePlugin> {
     id: "csharp",
     name: "C#",
     version: VERSION,
-    description: "Analyses C# with the tree-sitter C# grammar (syntax only, no semantic model).",
-    languages: [{ id: "csharp", name: "C#", extensions: [".cs"] }],
-    rules: RULES.map((r) => r.definition),
+    description:
+      "Analyses C# with the tree-sitter C# grammar (syntax only, no semantic model), and the markup of Razor pages.",
+    languages: [
+      { id: "csharp", name: "C#", extensions: [".cs"] },
+      { id: RAZOR, name: "Razor", extensions: [".cshtml", ".razor"] },
+    ],
+    rules: [...RULES, ...MARKUP].map((r) => r.definition),
     prepare({ files }) {
-      project = projectFacts(files, parser);
+      project = projectFacts(
+        files.filter((file) => file.language !== RAZOR),
+        parser,
+      );
     },
     analyzeFile,
     dispose() {

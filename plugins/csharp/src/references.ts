@@ -241,6 +241,21 @@ export const REF = {
     "RandomNumberGenerator Class",
     "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.randomnumbergenerator",
   ),
+  unitTesting: learn(
+    undefined,
+    "Unit testing best practices for .NET",
+    "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+  ),
+  xunitStarted: {
+    publisher: "xUnit.net",
+    title: "Getting Started with xUnit.net v3",
+    url: "https://xunit.net/docs/getting-started/v3/getting-started",
+  },
+  fluentAssertions: {
+    publisher: "Fluent Assertions",
+    title: "Introduction",
+    url: "https://fluentassertions.com/introduction",
+  },
   regexPractices: learn(
     undefined,
     "Best practices for regular expressions in .NET",

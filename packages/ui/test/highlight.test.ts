@@ -55,6 +55,13 @@ describe("tokenize Ruby", () => {
 
     expect(Tokenizer.tokenize(lines, "erb").map((line) => line.map((s) => s.text).join(""))).toEqual(lines);
   });
+
+  it("colours the expressions of a Razor page", () => {
+    const lines = [`@if (ok) { <p class="if">@Model.Name don't</p> }`, "@* a @b *@ a@b.example @@c"];
+
+    expect(kindsIn("razor", lines)).toEqual([["k:@if", "k:@Model.Name"], ["c:@* a @b *@"]]);
+    expect(Tokenizer.tokenize(lines, "razor").map((line) => line.map((s) => s.text).join(""))).toEqual(lines);
+  });
 });
 
 describe("markRanges", () => {

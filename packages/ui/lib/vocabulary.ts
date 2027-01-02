@@ -63,6 +63,7 @@ export class Vocabulary {
     typescript: { name: "TypeScript", color: "bg-fill-typescript" },
     javascript: { name: "JavaScript", color: "bg-(--r-c)" },
     csharp: { name: "C#", color: "bg-dup" },
+    razor: { name: "Razor", color: "bg-fill-quiet" },
     ruby: { name: "Ruby", color: "bg-fill-bug" },
     erb: { name: "ERB", color: "bg-fill-major" },
   };

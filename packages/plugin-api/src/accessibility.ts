@@ -148,10 +148,13 @@ export class Accessibility {
   private readonly hasOpenLabel: boolean;
 
   constructor(private readonly elements: readonly MarkupElement[]) {
-    const targets = elements.filter((e) => /label$/i.test(e.name) && e.attributes.has("for"));
+    // ASP.NET writes the `for` of a label from its `asp-for`, and the `id` of a field from the same attribute.
+    const targets = elements
+      .filter(({ name, attributes }) => /label$/i.test(name) && (attributes.has("for") || attributes.has("asp-for")))
+      .map(({ attributes }) => attributes.get("for") ?? attributes.get("asp-for"));
 
-    this.labelled = new Set(targets.flatMap((e) => e.attributes.get("for") ?? []));
-    this.hasOpenLabel = targets.some((e) => e.attributes.get("for") === undefined);
+    this.labelled = new Set(targets.flatMap((target) => target ?? []));
+    this.hasOpenLabel = targets.includes(undefined);
   }
 
   /** The elements a rule reports, with what to say of each. */
@@ -221,7 +224,6 @@ export class Accessibility {
       return false;
     }
 
-    // ASP.NET joins a label and a field with the same `asp-for`.
     const id = attributes.get("id") ?? attributes.get("asp-for");
     const hasOpenId = attributes.has("id") && attributes.get("id") === undefined;
     const hasLabel = id !== undefined && (this.labelled.has(id) || this.hasOpenLabel);

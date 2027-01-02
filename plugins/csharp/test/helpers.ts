@@ -3,24 +3,25 @@ import createPlugin from "../src/index.js";
 
 let plugin: LanguagePlugin | undefined;
 
-/** Analyses a C# snippet with every rule enabled. */
+/** Analyses a C# snippet, or a Razor page by its path, with every rule enabled. */
 export async function analyzeSnippet(
   code: string,
-  options: { params?: Record<string, Record<string, number | string | boolean>> } = {},
+  options: { params?: Record<string, Record<string, number | string | boolean>>; path?: string } = {},
 ): Promise<FileAnalysis> {
   plugin ??= await createPlugin();
   const rules = plugin.rules.map((r) => ({
     id: r.id,
     params: { ...Object.fromEntries((r.params ?? []).map((p) => [p.name, p.default])), ...options.params?.[r.id] },
   }));
-  const file = { path: "Snippet.cs", absolutePath: "/virtual/Snippet.cs", language: "csharp" };
+  const path = options.path ?? "Snippet.cs";
+  const file = { path, absolutePath: `/virtual/${path}`, language: path.endsWith(".cs") ? "csharp" : "razor" };
 
   return plugin.analyzeFile({ file, content: code, rules });
 }
 
 /** The lines on which a rule reports a snippet. */
-export async function linesOf(id: string, code: string): Promise<number[]> {
-  const { issues } = await analyzeSnippet(code);
+export async function linesOf(id: string, code: string, path?: string): Promise<number[]> {
+  const { issues } = await analyzeSnippet(code, { path });
 
   return issues.filter((i) => i.ruleId === `csharp:${id}`).map((i) => i.range.startLine);
 }

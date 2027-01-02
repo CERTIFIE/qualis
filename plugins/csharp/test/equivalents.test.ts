@@ -45,6 +45,9 @@ describe("equivalent rules of the .NET analyzers", () => {
       "csharp:file-too-long",
       "csharp:todo-comment",
       "csharp:commented-out-code",
+      "csharp:skipped-test",
+      "csharp:test-without-check",
+      "csharp:unfinished-check",
     ]);
   });
 });
