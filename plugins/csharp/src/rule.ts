@@ -1,7 +1,7 @@
 import type { Node, Parser } from "web-tree-sitter";
 import type { FileMeasures, LineIndex, RuleDefinition, TextRange } from "@qualis/plugin-api";
 import type { FunctionInfo } from "./structure.js";
-import type { Enums } from "./enums.js";
+import type { ProjectFacts } from "./project.js";
 import type { Comment } from "./tokens.js";
 
 export const LANGUAGES = ["csharp"];
@@ -10,8 +10,8 @@ export interface RuleContext {
   params: Record<string, number | string | boolean>;
   /** Names of `const` fields and locals declared in the file. */
   constants: ReadonlySet<string>;
-  /** The values of the enums of the project. */
-  enums: Enums;
+  /** What is known about the whole project. */
+  project: ProjectFacts;
   /** The whole file. */
   root: Node;
   lines: LineIndex;

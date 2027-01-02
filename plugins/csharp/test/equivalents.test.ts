@@ -14,6 +14,18 @@ describe("equivalent rules of the .NET analyzers", () => {
   it("cover the rules that have a well-known analyzer counterpart", () => {
     expect(definitions.filter((d) => !d.equivalents).map((d) => d.id)).toEqual([
       "csharp:no-hardcoded-credentials",
+      "csharp:no-ssrf",
+      "csharp:missing-authorization",
+      "csharp:overposting",
+      "csharp:insecure-cookie",
+      "csharp:open-cors",
+      "csharp:exposed-error",
+      "csharp:unrestricted-upload",
+      "csharp:timing-unsafe-comparison",
+      "csharp:logged-secret",
+      "csharp:log-injection",
+      "csharp:no-clear-text",
+      "csharp:slow-regex",
       "csharp:no-empty-catch",
       "csharp:forgotten-task",
       "csharp:task-outlives-using",

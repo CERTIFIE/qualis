@@ -1,6 +1,5 @@
 // What a client writes in a request and the server uses as an address, a path, a query or code.
 import ts from "typescript";
-import { WebAddress } from "@qualis/plugin-api";
 import { REF } from "../../references.js";
 import { resolveCallee } from "../callees.js";
 import type { Rule, RuleContext } from "../context.js";
@@ -8,7 +7,7 @@ import { define } from "../define.js";
 import { isAssignment, simpleName } from "../expressions.js";
 import { methodCall } from "../values.js";
 import { objectOf, optionOf } from "./options.js";
-import { bare, isFromRequest, startOf } from "./request.js";
+import { bare, choosesSite, isFromRequest } from "./request.js";
 
 const CLIENTS = new Set("axios got needle superagent undici node-fetch cross-fetch ky http https request".split(" "));
 
@@ -49,7 +48,7 @@ export const noSsrf: Rule = {
   visit(node, ctx) {
     const address = ts.isCallExpression(node) ? requestedAddress(node, ctx) : undefined;
 
-    if (address && isFromRequest(address, ctx) && !WebAddress.fixesSite(startOf(address, ctx))) {
+    if (address && choosesSite(address, ctx)) {
       ctx.report(address, "The request chooses this address; accept only the ones of a fixed list.");
     }
   },
@@ -237,7 +236,7 @@ export const noOpenRedirect: Rule = {
   visit(node, ctx) {
     const address = destination(node);
 
-    if (address && isFromRequest(address, ctx) && !WebAddress.fixesSite(startOf(address, ctx))) {
+    if (address && choosesSite(address, ctx)) {
       ctx.report(address, "The request chooses this address; accept only paths of the site or a fixed list.");
     }
   },

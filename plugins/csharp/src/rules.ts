@@ -16,6 +16,24 @@ import {
   noInsecureDeserializer,
   noInsecureXmlDtd,
 } from "./rules/security.js";
+import { archivePath, missingAuthorization, overposting } from "./rules/security/actions.js";
+import { fixedIv, slowRegex } from "./rules/security/encryption.js";
+import {
+  noClearText,
+  noOpenRedirect,
+  noPathTraversal,
+  noReflectedXss,
+  noRequestRegex,
+  noSsrf,
+} from "./rules/security/injection.js";
+import { exposedError, insecureCookie, openCors, unrestrictedUpload } from "./rules/security/responses.js";
+import {
+  loggedSecret,
+  logInjection,
+  predictableSecret,
+  timingUnsafeComparison,
+  weakPasswordHash,
+} from "./rules/security/secrets.js";
 import { fileTooLong, functionComplexity, tooManyParameters } from "./rules/size.js";
 import { dynamicSqlReview, noSqlInjection } from "./rules/sql.js";
 import { overwrittenParameter, unreadCollection } from "./rules/unused-values.js";
@@ -31,6 +49,26 @@ export const RULES: Rule[] = [
   dynamicSqlReview,
   noHardcodedCredentials,
   noInsecureXmlDtd,
+  noSsrf,
+  noPathTraversal,
+  noOpenRedirect,
+  noReflectedXss,
+  noRequestRegex,
+  missingAuthorization,
+  overposting,
+  insecureCookie,
+  openCors,
+  exposedError,
+  unrestrictedUpload,
+  archivePath,
+  weakPasswordHash,
+  predictableSecret,
+  timingUnsafeComparison,
+  loggedSecret,
+  logInjection,
+  fixedIv,
+  noClearText,
+  slowRegex,
   noAsyncVoid,
   noBlockingAsync,
   preserveStackOnRethrow,

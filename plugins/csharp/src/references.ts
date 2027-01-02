@@ -22,6 +22,8 @@ const caRule = (id: string, title: string): Reference =>
   );
 
 /** Every source cited by the C# rules. Each URL was checked against the official page. */
+const owasp = (title: string, url: string): Reference => ({ publisher: "OWASP", title, url });
+
 export const REF = {
   ca5350: caRule("CA5350", "Do Not Use Weak Cryptographic Algorithms"),
   ca5351: caRule("CA5351", "Do Not Use Broken Cryptographic Algorithms"),
@@ -135,4 +137,113 @@ export const REF = {
   cwe1080: cwe(1080, "Source Code File with Excessive Number of Lines of Code"),
   cwe546: cwe(546, "Suspicious Comment"),
   cwe1085: cwe(1085, "Invokable Control Element with Excessive Volume of Commented-out Code"),
+  owaspSsrf: owasp(
+    "Server-Side Request Forgery Prevention Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+  ),
+  owaspPathTraversal: owasp("Path Traversal", "https://community.owasp.org/attacks/Path_Traversal"),
+  owaspRedirects: owasp(
+    "Unvalidated Redirects and Forwards Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+  ),
+  owaspXss: owasp(
+    "Cross Site Scripting Prevention Cheat Sheet - Safe sinks",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#safe-sinks",
+  ),
+  owaspErrors: owasp(
+    "Error Handling Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+  ),
+  owaspUpload: owasp(
+    "File Upload Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+  ),
+  owaspLogging: owasp("Logging Cheat Sheet", "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"),
+  owaspPasswords: owasp(
+    "Password Storage Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+  ),
+  owaspTls: owasp(
+    "Transport Layer Security Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+  ),
+  owaspRedos: owasp(
+    "Regular expression Denial of Service - ReDoS",
+    "https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+  ),
+  cwe22: cwe(22, "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"),
+  cwe79: cwe(79, "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"),
+  cwe117: cwe(117, "Improper Output Neutralization for Logs"),
+  cwe208: cwe(208, "Observable Timing Discrepancy"),
+  cwe209: cwe(209, "Generation of Error Message Containing Sensitive Information"),
+  cwe319: cwe(319, "Cleartext Transmission of Sensitive Information"),
+  cwe329: cwe(329, "Generation of Predictable IV with CBC Mode"),
+  cwe338: cwe(338, "Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"),
+  cwe434: cwe(434, "Unrestricted Upload of File with Dangerous Type"),
+  cwe532: cwe(532, "Insertion of Sensitive Information into Log File"),
+  cwe601: cwe(601, "URL Redirection to Untrusted Site ('Open Redirect')"),
+  cwe614: cwe(614, "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"),
+  cwe770: cwe(770, "Allocation of Resources Without Limits or Throttling"),
+  cwe916: cwe(916, "Use of Password Hash With Insufficient Computational Effort"),
+  cwe918: cwe(918, "Server-Side Request Forgery (SSRF)"),
+  cwe942: cwe(942, "Permissive Cross-domain Security Policy with Untrusted Domains"),
+  cwe1004: cwe(1004, "Sensitive Cookie Without 'HttpOnly' Flag"),
+  cwe1333: cwe(1333, "Inefficient Regular Expression Complexity"),
+  cwe862: cwe(862, "Missing Authorization"),
+  cwe915: cwe(915, "Improperly Controlled Modification of Dynamically-Determined Object Attributes"),
+  aspRedirects: learn(
+    undefined,
+    "Prevent open redirect attacks in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/preventing-open-redirects",
+  ),
+  aspCors: learn(
+    undefined,
+    "Enable Cross-Origin Requests (CORS) in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/cors",
+  ),
+  aspAuthorization: learn(
+    undefined,
+    "Simple authorization in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/authorization/simple",
+  ),
+  aspUploads: learn(
+    undefined,
+    "Upload files in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads",
+  ),
+  aspErrors: learn(
+    undefined,
+    "Handle errors in ASP.NET Core",
+    "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+  ),
+  aspOverposting: learn(
+    undefined,
+    "Implement CRUD functionality - ASP.NET MVC with EF Core (security note about overposting)",
+    "https://learn.microsoft.com/en-us/aspnet/core/data/ef-mvc/crud",
+  ),
+  fixedTimeEquals: learn(
+    undefined,
+    "CryptographicOperations.FixedTimeEquals Method",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicoperations.fixedtimeequals",
+  ),
+  cookieOptions: learn(
+    undefined,
+    "CookieOptions Class",
+    "https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.cookieoptions",
+  ),
+  symmetricIv: learn(
+    undefined,
+    "SymmetricAlgorithm.IV Property",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.symmetricalgorithm.iv",
+  ),
+  randomNumberGenerator: learn(
+    undefined,
+    "RandomNumberGenerator Class",
+    "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.randomnumbergenerator",
+  ),
+  regexPractices: learn(
+    undefined,
+    "Best practices for regular expressions in .NET",
+    "https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-regex",
+  ),
 } as const;

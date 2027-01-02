@@ -22,6 +22,7 @@ const CASES: [id: string, reported: number[], code: string[]][] = [
       "fetch(url); load(req.query.url); axios.get();",
       "const BASE = 'https://b.example/v1'; fetch(`${BASE}/${req.query.id}`);",
       "const full = 'https://c.example/' + req.query.id; fetch(full);",
+      "fetch(process.env.API + '/a/' + req.query.id); fetch(`${config.host}/${req.query.id}`); fetch('a/' + req.query.id);",
     ],
   ],
   [

@@ -24,13 +24,14 @@ describe("WebAddress", () => {
   });
 
   it("knows when the start of an address says the site", () => {
-    const starts = ["https://a.io/", "//a.io/", "/orders", "?a=", "https://a.io", "//", "/", "", "/\\a", "a"];
+    const starts = ["https://a.io/", "//a.io/", "/orders", "?a=", "https://a.io", "//", "/", "", "/\\a", "a", "a/"];
 
     expect(starts.filter((start) => WebAddress.fixesSite(start))).toEqual([
       "https://a.io/",
       "//a.io/",
       "/orders",
       "?a=",
+      "a/",
     ]);
   });
 

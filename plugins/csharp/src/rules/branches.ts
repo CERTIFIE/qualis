@@ -194,7 +194,7 @@ export const incompleteSwitch: Rule = {
     const labels = sections.flatMap((section) => namedChildrenOf(section).filter((c) => !isStatement(c)));
     const members = labels.map(memberOf);
     const [type] = members[0] ?? [];
-    const values = ctx.enums.get(type ?? "");
+    const values = ctx.project.enums.get(type ?? "");
     const hasDefault = sections.some((section) => childrenOf(section)[0]?.type === "default");
 
     if (!values || hasDefault || members.some((m) => m?.[0] !== type)) {

@@ -19,10 +19,12 @@ export class WebAddress {
 
   /**
    * Whether the start of an address already says which site it goes to, so that what follows cannot change it:
-   * `https://shop.example/…` or a path such as `/orders/…`. `//` and `/\` at the start name another site.
+   * `https://shop.example/…` or a path such as `/orders/…` and `orders/…`. `//` and `/\` at the start name another site.
    */
   static fixesSite(start: string): boolean {
-    return /^([a-z]+:)?\/\/[^/?#]+[/?#]/i.test(start) || /^\/[^/\\]/.test(start) || /^[?#]/.test(start);
+    return (
+      /^([a-z]+:)?\/\/[^/?#]+[/?#]/i.test(start) || /^\/[^/\\]/.test(start) || /^[\w.~-]*[?#]|^[\w.~-]+\//.test(start)
+    );
   }
 
   /** Whether a text is the name of a site without a path: `example.com`, `https://example.com`. */

@@ -1,5 +1,6 @@
 // What comes from an HTTP request or from the address of the page, and how far it goes in a function.
 import ts from "typescript";
+import { WebAddress } from "@qualis/plugin-api";
 import { skipParens } from "../../syntax.js";
 import { constantStringValue } from "../constants.js";
 import type { RuleContext } from "../context.js";
@@ -195,43 +196,66 @@ export function isFromRequest(node: ts.Expression, ctx: RuleContext, depth = 0):
   return isSource(e) || partsOf(e).some((part) => isFromRequest(part, ctx, depth));
 }
 
-/** The text a value always starts with: `https://a.example/` of `"https://a.example/" + id`. */
-export function startOf(node: ts.Expression, ctx: RuleContext): string {
+/** What a value is made of, from left to right: the texts that never change and the expressions between them. */
+function piecesOf(node: ts.Expression, ctx: RuleContext): (string | ts.Expression)[] {
   const e = bare(node);
   const whole = constantStringValue(e, ctx);
 
   if (whole !== undefined) {
-    return whole;
+    return [whole];
   }
 
   if (isConcatenation(e)) {
-    const left = constantStringValue(e.left, ctx);
-
-    return left === undefined ? startOf(e.left, ctx) : left + startOf(e.right, ctx);
+    return [...piecesOf(e.left, ctx), ...piecesOf(e.right, ctx)];
   }
 
   if (ts.isTemplateExpression(e)) {
-    return startOfTemplate(e, ctx);
+    return [e.head.text, ...e.templateSpans.flatMap((span) => [...piecesOf(span.expression, ctx), span.literal.text])];
   }
 
   const first = ts.isIdentifier(e) ? onlyValue(e, ctx) : convertedBy(e);
 
-  return first ? startOf(first, ctx) : "";
+  return first && first !== e ? piecesOf(first, ctx) : [e];
 }
 
-function startOfTemplate(e: ts.TemplateExpression, ctx: RuleContext): string {
-  const [first] = e.templateSpans;
-  const value = e.head.text === "" && first ? constantStringValue(first.expression, ctx) : undefined;
+/** The text a value always starts with: `https://a.example/` of `"https://a.example/" + id`. */
+export function startOf(node: ts.Expression, ctx: RuleContext): string {
+  let start = "";
 
-  return e.head.text + (value === undefined ? "" : value + (first?.literal.text ?? ""));
+  for (const piece of piecesOf(node, ctx)) {
+    if (typeof piece !== "string") {
+      break;
+    }
+
+    start += piece;
+  }
+
+  return start;
+}
+
+/** Whether the request can decide the site of an address, and not only what comes after a fixed one. */
+export function choosesSite(address: ts.Expression, ctx: RuleContext): boolean {
+  const first = piecesOf(address, ctx).find((piece) => typeof piece !== "string");
+
+  return (
+    first !== undefined &&
+    typeof first !== "string" &&
+    isFromRequest(address, ctx) &&
+    isFromRequest(first, ctx) &&
+    !WebAddress.fixesSite(startOf(address, ctx))
+  );
 }
 
 /** The value of a variable that has only one. */
 function onlyValue(e: ts.Identifier, ctx: RuleContext): ts.Expression | undefined {
   const declaration = bindingOf(e, ctx);
   const definitions = declaration && ts.isVariableDeclaration(declaration) ? definitionsOf(declaration, ctx) : [];
+  const [only] = definitions;
 
-  return definitions.length === 1 ? definitions[0]?.value : undefined;
+  // A variable that refers to itself (`a = a + b`) has more than one value, and never a start.
+  return only && definitions.length === 1 && !containsNode(only.value, (n) => ts.isIdentifier(n) && n.text === e.text)
+    ? only.value
+    : undefined;
 }
 
 /** What `new URL(…)` and `String(…)` make their value from. */
